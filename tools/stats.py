@@ -36,7 +36,7 @@ if __name__=='__main__':
             if 'build_arm' in sp or T.get('tool_type')=='TOOL_BuildArm':
                 cd=T.get('construction_demand') or {}; arm=max(arm,cd.get('metal') or 0); ae=max(ae,cd.get('energy') or 0)
             elif T.get('tool_type')=='TOOL_Weapon' or 'ammo_id' in T:
-                x=dps(sp); d+=x[0]*(1 if not isinstance(t.get('muzzle_bone'),list) else 1); r=max(r,x[1]); ly|=set(l.replace('WL_','') for l in x[2])
+                x=dps(sp); d+=x[0]; r=max(r,x[1]); ly|=set(l.replace('WL_','') for l in x[2])
         pr=u.get('production') or {}; co=u.get('consumption') or {}
         rows.append((p.split('/')[-1][:-5],p,u.get('build_metal_cost') or 0,u.get('max_health') or 0,round(d),round(r),round((u.get('navigation') or {}).get('move_speed') or 0),arm,ae,pr.get('metal') or 0,pr.get('energy') or 0,co.get('energy') or 0,sorted(ly),ty,u.get('buildable_types','')))
     json.dump(rows,open(os.path.join(LOCAL,'units.json'),'w'))

@@ -14,7 +14,7 @@ function shape(v, d) {
       const seen = {}; keys.forEach(function (k) { seen[shape(v[k], d + 1)] = 1; });
       return "{<name>: " + Object.keys(seen).slice(0, 12).join(" | ") + "}";
     }
-    return "{" + keys.sort().map(function (k) { return k + ": " + shape(v[k], d + 1); }).join(", ") + "}";
+    return "{" + keys.sort(function (a, b) { return a.localeCompare(b); }).map(function (k) { return k + ": " + shape(v[k], d + 1); }).join(", ") + "}";
   }
   return typeof v;
 }
