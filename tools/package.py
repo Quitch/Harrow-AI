@@ -5,7 +5,7 @@ from paths import REPO
 src, out = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2] if len(sys.argv) > 2 else REPO)
 p = json.load(open(os.path.join(src, "personality.json"))); tree = os.path.join(out, "pa", "ai_harrow")
 shutil.rmtree(tree, ignore_errors=True); shutil.copytree(os.path.join(src, "pa", "ai_harrow"), tree)
-ui = os.path.join(out, "ui", "mods", "com.pa.harrow-ai"); os.makedirs(ui, exist_ok=True)
+ui = os.path.join(out, "ui", "mods", "com.pa.quitch.harrow"); os.makedirs(ui, exist_ok=True)
 if out != REPO: shutil.copyfile(os.path.join(REPO, "modinfo.json"), os.path.join(out, "modinfo.json"))
 js = '''// Adds Harrow to the lobby's AI list. ES5 only: this must parse on Chromium 40.
 (function () {
