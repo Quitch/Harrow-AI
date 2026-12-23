@@ -28,14 +28,14 @@ still chosen here, and kept or dropped on its own result.
 
 | Seen in games | Settings it led to (`tools/build.py`) | Outcome |
 |---|---|---|
-| Q-Uber raids with groups of 3 to 6 mixed units, and loses few extractors itself | `sortie`, more and smaller `raid` groups | testing |
+| Q-Uber raids with groups of 3 to 6 mixed units, and loses few extractors itself | `sortie`, more and smaller `raid` groups | worse, dropped |
 | Q-Uber builds Sparks and early Strykers where Harrow built Dox | `spark`, `stryker` (the Spark also leads on health times damage for its cost) | not adopted |
 | Q-Uber gets most fabbers from vehicle factories | `bfab` | worse, dropped |
 | Q-Uber's first advanced factory stands two minutes sooner | `adv_mod`, `adv_mex`, `adv_lo` | open |
 | Q-Platinum has a launch pad by about 480 s on maps with several planets, and Harrow by 960 s | `pad_mex`, `pad_fac`, `recon`, `cannon` | cost more than it returned in the first series |
 | Q-Platinum turns to ships when it has lost the land, and wins from the water | `swim`, `sea2`, `sea_n` | testing |
 | Q-Platinum kills Harrow's Commander from orbit and with nukes | `umb`, `anti`, `sky` | testing |
-| On island maps Q-Platinum has two or three fighting ships by 150 s, and Harrow only ship fabbers | `sea_open`, `shore`, `wet_fab`, `dive` | not tested yet |
-| Q-Platinum loses 4 to 7 fabbers in 15 minutes, and Harrow 14 to 19 | `mine_sort`, `mine_n`, `land_fab` | not tested yet |
+| On island maps Q-Platinum has two or three fighting ships by 150 s, and Harrow only ship fabbers | `sea_open`, `shore`, `wet_fab`, `dive` | testing |
+| Q-Platinum loses 4 to 7 fabbers in 15 minutes, and Harrow 14 to 19 | `mine_sort`, `mine_n`, `land_fab` | testing |
 
 The opponents' extractor, factory and fabber counts were also used as yardsticks for the economy.

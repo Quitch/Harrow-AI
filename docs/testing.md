@@ -57,7 +57,8 @@ The version is the tree with the SHA-256 `dcc05daf1a97321c4a4f559c3e9413d3299980
 
 ## Development results
 
-On the `dev` maps, with a draw at 40 minutes. Wins and draws are given as a percentage of games.
+On the `dev` maps, with a draw at 40 minutes. A percentage counts a draw as half a win. [results.csv](results.csv) has one row for each game,
+and `tools/collect.py` writes it.
 
 | Series | Opponent | Games | What was tested | Result |
 |---|---|---|---|---|
@@ -69,6 +70,7 @@ On the `dev` maps, with a draw at 40 minutes. Wins and draws are given as a perc
 | p2 | Q-Platinum | 4 x 20 | earlier advanced factory; economy that follows the army ratio | 40%, 52%, 30%, 40%. The army ratio rule doesn't help |
 | p3 | Q-Platinum | 2 x 40 | late-game outlets, orbital defence, ships when ahead on land | 45%, 46%. Both had a fault that stopped the Commander's advanced extractors |
 | p4 | Q-Platinum | 2 x 40 | the same without the fault; with and without an early launch pad | without: 50% (Land 12/16, Hybrid 1/12, Orbital 7/12). With: 45% (12/16, 4/12, 2/12) |
+| p5 | Q-Platinum | 4 x 40 | the p4 version plus nuclear launchers when metal is spare, and: more small raids; a leaner build (fewer early fabbers and towers); both; smaller attack groups | 25%, 36%, 24%, 46%. More raids are worse, and nothing beats p4's 50% |
 
 What p4 showed:
 
@@ -78,3 +80,22 @@ What p4 showed:
 
 The likely cause of the fabber losses is that a fabber takes the nearest base first and ten can go out at once, so lone fabbers return to a raided
 base. This isn't proven: a server script can't read a unit's position.
+
+p5 didn't change the fabber losses: 11 to 18 in 15 minutes in every version, against 2 to 6 for Q-Platinum.
+
+## Settings of the recent versions
+
+These are the arguments for `tools/build.py`. Anything not named keeps its default, and the defaults are `absurd-1`.
+
+- **p4 a, the best so far against Q-Platinum:** `deep_rule=4 vfab=2 grid=2 umb=0.8 anti=1 sky=24 sink=2 late_cap=45 late=4 away=1 cross2=2 swim=2 sea_n=2 wet=1`
+- **p4 b:** p4 a and `pad_mex=16 pad_fac=5 cannon=1 recon=2 sea2=1 sea_fab=4`
+- **p5:** p4 a and `float_silo=2`, and then:
+  - `c`, more small raids: `sortie=4`
+  - `e`, leaner build: `fab_early=5 fab_max=8 air_fab=2 tower=0.08 pw_mex=0.45`
+  - `es`: both
+  - `d`, smaller attack groups: `att_min=7 att_mid=18 att_big=40`
+- **p6, in progress:** p4 a, and then:
+  - `s`, inner bases first: `mine_sort=FromMainBase mine_n=4`
+  - `w`, earlier ships and fewer air fabbers: `sea_open=3 shore=6 dive=4 wet_fab=3`
+  - `sw`: both, and `land_fab=7`
+  - `x`, slower new bases: `exp_delay=45`
