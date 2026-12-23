@@ -1,0 +1,8 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Leave development files out of downloaded ZIPs, so that what is left is the mod
+docs/ export-ignore
+tools/ export-ignore
+.gitattributes export-ignore
+.gitignore export-ignore

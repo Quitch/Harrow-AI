@@ -1,0 +1,9 @@
+# Generated trees and game logs
+work/
+
+# Built by tools/setup.py from the game install and other repos. Not ours to publish.
+tools/local/
+
+__pycache__/
+.vscode/
+.claude/settings.local.json
