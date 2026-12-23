@@ -34,7 +34,3 @@ jobs:
       - name: SonarQube Scan
         if: ${{ steps.auth.outcome == 'success' }}
         uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
-        with:
-          args: >
-            -Dsonar.organization=quitch
-            -Dsonar.projectKey=Quitch_Harrow-AI
