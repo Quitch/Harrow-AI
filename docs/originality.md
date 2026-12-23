@@ -1,0 +1,41 @@
+# Originality
+
+Harrow must not copy AI files or values from the base game or from Queller AI.
+
+## Rules
+
+1. The design comes from the Queller AI documentation, the unit specs under `media/pa/units` and `media/pa_ex1/units`, and games played for this project.
+2. AI data files (`pa/ai`, `pa_ex1/ai`, `pa_ex1/ai_queller`, Queller AI's and AI-Bugfixes' `pa/`, and the personality tables in the lobby scripts) are
+   opened only to confirm JSON structure. `tools/skeleton.js` does that: it prints keys and value types, and no values.
+3. The game loads the opponents' files in matches, and `tools/personalities.js` reads their personalities for the runner. It never prints them.
+4. The personality is written out in full. Nothing is cloned from Absurd.
+5. When Legion, Bugs and Exiles are added, the same rules cover those mods' own `pa/ai` files and Queller's faction folders.
+
+## AI files opened
+
+| When | File | Why | Taken |
+|---|---|---|---|
+| 2026-12-23 | `media/ui/main/game/new_game/js/ai.js`, and Queller's `new_game.js` at `a8261801` | run by `personalities.js`, so that the runner can give opponents their real personalities | names, `ai_path` and number of fields. No values were printed |
+| 2026-12-23 | the base game's `factory_builds/factory_land_builds.json`, `platoon_templates/platoon_templates.json`, `platoon_builds/platoon_misc_builds.json` and `fabber_builds/fabber_misc_builds.json` | the docs show no factory entry and no whole template file | key names and value types, through `skeleton.js`: a factory entry has no `task_type`, and templates sit under a top-level `platoon_templates` |
+
+The documentation itself prints some values: the worked examples in `architecture.md` sections 7 and 8, the example entries in `ai-engine.md`
+sections 5 and 7, the `neural_data_mod` table, and Queller's `adv_eco_mod_alone` of 0. None is reused unless the engine forces it.
+
+## What watching the opponents led to
+
+No value was copied, but test games show what an opponent builds, and that shaped some experiments. Each number in an experiment was
+still chosen here, and kept or dropped on its own result.
+
+| Seen in games | Settings it led to (`tools/build.py`) | Outcome |
+|---|---|---|
+| Q-Uber raids with groups of 3 to 6 mixed units, and loses few extractors itself | `sortie`, more and smaller `raid` groups | testing |
+| Q-Uber builds Sparks and early Strykers where Harrow built Dox | `spark`, `stryker` (the Spark also leads on health times damage for its cost) | not adopted |
+| Q-Uber gets most fabbers from vehicle factories | `bfab` | worse, dropped |
+| Q-Uber's first advanced factory stands two minutes sooner | `adv_mod`, `adv_mex`, `adv_lo` | open |
+| Q-Platinum has a launch pad by about 480 s on maps with several planets, and Harrow by 960 s | `pad_mex`, `pad_fac`, `recon`, `cannon` | cost more than it returned in the first series |
+| Q-Platinum turns to ships when it has lost the land, and wins from the water | `swim`, `sea2`, `sea_n` | testing |
+| Q-Platinum kills Harrow's Commander from orbit and with nukes | `umb`, `anti`, `sky` | testing |
+| On island maps Q-Platinum has two or three fighting ships by 150 s, and Harrow only ship fabbers | `sea_open`, `shore`, `wet_fab`, `dive` | not tested yet |
+| Q-Platinum loses 4 to 7 fabbers in 15 minutes, and Harrow 14 to 19 | `mine_sort`, `mine_n`, `land_fab` | not tested yet |
+
+The opponents' extractor, factory and fabber counts were also used as yardsticks for the economy.

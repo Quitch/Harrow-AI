@@ -1,0 +1,208 @@
+# Documentation gaps
+
+What the [Queller AI documentation](https://github.com/Quitch/Queller-AI/tree/develop/docs) didn't answer, or got wrong, while Harrow was built from it.
+The gaps are against the documentation as it stood on 2026-12-23. Unless an entry says otherwise, what was found comes from build 124757.
+
+Format: what I needed / where I looked / what was missing or wrong / how it was settled.
+
+## Confirmed
+
+### G1. A fresh game does not create its AI brains where the docs say
+- Needed: the point at which an AI starts, to build a match runner.
+- Docs: ai-engine.md section 1 ("The entire JavaScript-to-AI surface is one call, in `playing.js`"), the plumbing table
+  ("the only entry point") and section 2 step 7.
+- Found: in build 124757 both `createAIBrain` calls in `states/playing.js` (lines 1283 and 1376) are in the
+  loaded-from-replay branch. In a fresh game the brain is made from the army descriptor's `ai` and `personality`
+  when `playing_shared.js` `initArmyState` pushes it to `sim.armies`. The server log's `Loading unit map` lines
+  come during `landing`, before `playing` starts.
+
+### G2. No recipe for AI v AI matches
+- Needed: many AI v AI games with results.
+- Docs: testing.md covers probes and logs, but not how to run a match, headless or through a client.
+- Found: `server.exe --headless --state <state> --scripturl <private server-script>/ --mount-zips [["/download/x.zip","/"]]`
+  plays a full match with no client, at 10 to 20 times real time, five to seven at once on one PC. See `tools/`.
+- Trap worth documenting: `--no-waiting` lets the sim outrun the AI. At sim 60 an Absurd mirror on Alloy had 4 and 5
+  units, against 8 and 8 at speeds 3, 10 and 20. Speeds 3 to 20 match speed 1.
+- Trap worth documenting: `sim.units` in a server script holds only the units the script made. Count with
+  `army.unitsOfAnyType(['Mobile', 'Structure'])`.
+
+### G3. No factory entry is shown, and `task_type` on one is not covered
+- Docs: worked examples cover a fabber entry and a platoon entry only.
+- Found (structure check): a factory entry has `name`, `to_build`, `builders`, `instance_count`, `priority` and
+  `build_conditions`, and no `task_type`.
+
+### G4. What `AreaBuild` does is not written down
+- Docs: "`AreaBuild` - which sits on fabber entries - names a unit-map key". Nothing says what it does.
+- Found: one `AreaBuild` extractor order holds the base's other metal spots. While one fabber is on it,
+  `CanFindMetalSpotToBuildBasic` is false for the others, who then fall through to lower entries. In 4 openings per arm
+  against Idle, dropping `task_type` from the extractor entries gave 78 against 74 metal/s at 3:00 and 150 against 142 at 5:00
+  (small sample), and 3 extractors at 1:00 on Alloy against 1.
+
+### G5. A fabber entry whose builder cannot build it is retried for ever
+- Docs: the refused order is described for factories only (`FactoryManager: Attempted to order a factory`).
+- Found: the same thing happens to fabbers: `FabberManager: Attempted to order a fabber [..] to build [..], which it is
+  not able to do.` In one 15-minute game, 1,300 such orders. The entry stays the highest that passes, so the fabber does
+  nothing else. `CanFindPlaceToBuild` passes for a unit the builder cannot build. Only `buildable_types` says who can build
+  what: the Commander cannot build a radar or a Pelter, and each basic fabber can build only its own kind's advanced factory.
+
+### G6. The base-status rule is documented, but not what it means for play
+- Docs: ordinary fabbers only try Active bases, and any enemy `AntiSurface` reach over a base makes it Alerted.
+- What a reader needs next: one cheap raider beside a base stops every ordinary fabber build there, so defending outlying
+  bases early and raiding the enemy's early are economy choices. Harrow's income against Absurd was 88 metal/s at 5:00,
+  against 150 with an Idle opponent, with only 2 to 9 units lost by then.
+
+### G7. `PotentialEnergyEfficiency` is a poor trigger for power plants
+- Docs: it is a worst case with every builder at full rate. They do not say what follows from that.
+- Found: used as the only power rule, it built 9 plants (3,600 metal) by 4:37 on Skaro against 6 extractors, with energy
+  storage full. A plant-to-extractor ratio with a storage check fixed it.
+
+### G8. Squad types and `percent` have no meanings
+- Docs: engine-vocabulary.md lists nine squad types and the squad key `percent`, each with `-` for a meaning. The section
+  says only "The role a squad plays inside a platoon".
+- Needed: which squad to put tanks, artillery, raiders and anti-air in. Harrow's choices are guesses from the names.
+
+### G9. The drain and demand personality fields have no units or range
+- Docs: say what `metal_drain_check` and the other three back, not what a sensible value is or what 1.0 means.
+- The answer can be inferred from `CanAffordPotentialDrain` ("efficiency that must remain"), so a value is a fraction of
+  full efficiency. The table does not say so.
+
+### G10. Nothing explains why an army that is twice the size does not finish the game
+- Needed: what a `LandAttack` platoon does between forming and disbanding, and which outputs send it home.
+- Docs: explain the condition, the inputs and the target pick. They do not give how a platoon moves between targets, when it
+  ends, or a way to see where it is: the server log has no platoon lines even with `--ai-debug`, and the sim's script API has
+  no unit positions.
+
+### G11. A server mod with an empty `author` half-loads
+- Found: with `"author": ""`, Community Mods lists the mod and lets it be enabled, but the engine logs `error parsing mod
+  config` / `missing 'author'` and never mounts it. The lobby then asks for the mod's scene script and gets a 404, so the
+  personality is absent with no message in the UI. Not an AI matter; worth a line in testing.md, which lists the checks
+  for a mod that did not load.
+
+### G12. A base with no room leaves no trace in the debug log, and the design consequence is not stated
+
+`ai-engine.md` ("Which base an item is measured against") says that a base with no free spot for
+the unit's footprint is skipped. It does not say that the skip happens **before** the entry's
+conditions are read, so an entry with `debug` on prints nothing at all: no condition line, no
+"failed" line. Seen on Riptide (build 124757, 2026-12-23): for the first 180 s of a game, Harrow's
+bot and vehicle factory entries (priority 868/869, five fabbers and the Commander idle, metal full)
+printed no line, while air and sea factory entries with the same builders printed at every update.
+They first printed in the same update that logged `Creating a new base with id 12`, which was the
+first base on dry ground.
+
+The consequence for a build list: on a wet map `CanDeployLandFromBase` can be **true** (the planet has land
+and no enemy is known yet) while no land factory can be placed at any base. An AI whose factory entries are split by
+`CanDeployLandFromBase` alone then builds no second factory. Harrow stood on one air factory
+until about 240 s. What worked: a lower-priority air and sea factory entry that shares the instance count of the land
+entries and does not test `CanDeployLandFromBase`. On Riptide this moved Harrow from four losses in
+four games (by 14 minutes) to three wins and one undecided in four (20 minutes, v Absurd).
+
+### G13. Metal that a builder cannot reach
+
+`BaseHasEmptyMetalSpotForBasic` true together with `CanFindMetalSpotToBuildBasic` false for that builder is the
+signature of metal that this builder cannot reach (under water for bots and vehicles). The docs
+describe both tests but not the pair, nor the use of it: ask for an air or naval fabber.
+
+### G14. No worked example of an AI that plays on more than one planet
+- Docs: describe each condition and task one at a time. Nothing puts them in order, and task types have no meanings.
+- Needed in full 1v1 games: on Roc (client game, position log) stock Absurd moved its Commander to another planet at about
+  18:40, and Harrow's 170 to 240 land units stayed on a planet with no Commander to kill.
+- What worked on the first try, from the condition notes alone: a launcher entry on `PlanetWithoutPresence`; a factory entry for one orbital
+  fabber; `OrbitalFabberMoveToPlanet` on a fabber entry with no `to_build` (condition: a factory or a teleporter on this planet);
+  a teleporter by the orbital fabber where there is no factory, and one at home on `PresenceOnOtherPlanet`;
+  `TeleportFabberToPlanet` on a basic-fabber entry with `PlanetWithoutFabberWithTeleporter`; `TeleportLandToPlanet` on
+  a platoon entry with `OtherPlanetCanReceiveLandUnitAssistance`. A recipe like this in architecture.md would save the search.
+- Trap found: an orbital fabber never counts as presence, so `PlanetWithoutPresence` stays true until a ground or air fabber
+  has come through. The launcher entry needs its own cap on orbital fabbers.
+
+### G15. No economy model: how much power an income needs
+- Docs: say what each efficiency test measures. They give no way to size power against metal.
+- Measured with `debug` probes on storage (6 maps, v Absurd): between 3:00 and 5:00 Harrow had energy storage above 10% for
+  only 11 to 21% of checks, while metal storage was above 25% for 58 to 76% of them. It looked metal-starved from its unit counts and was short of power.
+- From the unit specs, the energy it takes to spend 1 metal: 45 in a basic factory (15 metal/s, 675 energy/s), 64 for a vehicle fabber
+  (11, 700), 75 for a bot fabber (7, 525) and 89 for an air fabber (9, 800). So one energy plant (600/s) carries about 13 metal/s
+  of factory work but only 7 to 9 of fabber work.
+- Probes on `MetalStorageFrac` and `EnergyStorageFrac` are the cheapest way to see which of the two holds an AI back. The docs do not suggest it.
+
+### G16. What a small raid costs an AI, and how to raid
+- Docs: hold the parts (any enemy `AntiSurface` reach makes a base Alerted; ordinary fabbers build only at Active bases; a threatened base
+  pulls every pooled unit into threat response). No page puts them together, and nothing says how to form raids or answer them.
+- Seen in 20 headless games and 5 recorded client games v Q-Uber (build 124757): by 12 minutes Harrow had lost about 15.6 extractors and
+  Q-Uber 6.2, although both sides had lost the same value (29k and 32k). The extractors fell to groups of 3 to 6 Sparks, Ants or Dox
+  with no Harrow unit within 120 of them, 20 to 40% of the way to the enemy's start.
+- `CanFindMetalSpotToBuildAdvanced` was false on half its checks while most extractors were still basic. The test runs per base, so this may only
+  mean that some bases had none left to upgrade; whether raids play a part is untested.
+- Extra fabbers (18 for 10) changed nothing: the extra extractors died too.
+
+### G17. An advanced extractor stands on top of the basic one, and both stay
+- Docs: say that nothing read in the code removes the old structure, that 47 of 49 pairs were seen in one save, and that the income of a pair was not measured.
+- Seen with no enemy (Harrow v Idle on Canyon, build 124757): 12 advanced extractors went up and no basic one was counted as destroyed. The army
+  ended with 97 extractors on a map with 90 metal spots. So a server script's destroyed count does not include upgrades.
+- Both of the pair pay, by arithmetic and not by a direct reading: over 50 late stretches with 8 or more advanced extractors (from 94 headless games),
+  a side spent 88% of its income if both pay and 114% if only the advanced one does, and nobody can keep spending more than they earn.
+  So an upgrade adds 14 metal/s for 1600 metal and pays for itself in about 115 s. The docs' open question on the income of a pair can be closed with a
+  direct reading of one army's metal income.
+
+### G18. The order of the 77 network inputs
+- Docs: list the 77 figures in groups, with counts. They do not give their order, or how the order was read.
+- Without it nobody can write a small network by hand, or read what a stock one responds to. The dev team can answer it in one list.
+
+### G19. An advanced factory needs the right kind of basic fabber, and nothing makes one
+- Docs: give each factory's builders, but do not warn about the trap. A fabber cap that counts all kinds is filled by whichever factory comes first.
+- Harrow opened with a bot works and capped fabbers at six, so its first vehicle fabber came anywhere from 90 to 810 s (presumably when a bot
+  fabber died and made room). In 9 of 60 games it never had an advanced factory. Nothing in the log says why, because an entry with no idle builder leaves no line.
+- Worth a line in architecture.md: give each advanced factory's own fabber kind an entry with its own count.
+
+### G20. Nothing says when an AI has enough army
+- `PlanetHighestEnemyArmyThreatRatio` is documented as a number, with no use for it on the production side. An AI whose land factories have an open-ended last entry spends
+  everything on land units even when the enemy cannot be reached: on Basilica Harrow held 323k of land army for nothing, while Absurd's extractors grew to 103k against its 29k.
+
+### G21. The task an advanced extractor needs depends on the builder: `AreaBuild` for an advanced fabber, the default for the Commander
+- Docs: list `AreaBuild` with no meaning. architecture.md shows it in one example and explains only what `to_build` means there.
+- Measured, Harrow v Idle, Canyon, economy 2, 900 s, one game each, the same entry for `AdvancedMetalExtractor`:
+
+  | Entry | Advanced extractors | Times its conditions passed |
+  |---|---|---|
+  | default task | 7 | 5,655 |
+  | no `placement_rules` | 6 | 5,199 |
+  | `buffer` 0 | 8 | 4,229 |
+  | no `threat` rule | 9 | 5,288 |
+  | `task_type` `AreaBuild` | **21** | 18 |
+
+- That table is for the entry whose builders are advanced fabbers. **The Commander is the other way round.** v Q-Platinum on 20 maps, Harrow had 1.35 and 1.70
+  advanced extractors at 8 minutes with the Commander's entry on the default task (two arms, 20 games each) and 0.00 and 0.03 with it on `AreaBuild`
+  (two arms, 40 games each), before any advanced fabber was out. The arms differed in other entries too.
+- **The docs caught up the same evening** (Queller-AI `6ae8ba71`, "What a builder can carry out"): a Commander carries out only a normal build, `BuilderAssist`,
+  `TransportToPlanet` and `TeleportFabberToPlanet`, and with `AreaBuild` as its top item it does nothing and probably does not reach the items below. That is marked as
+  read from the code and not run in a game. The 0.00 and 0.03 above are game evidence for it. Still open: what `AreaBuild` does, and why an advanced fabber needs it.
+- With the default task the entry passes, no build starts, and no log line says so, even with `debug` on. It held Harrow's income down in every game before this was found.
+- The basic extractor does start with the default task, and gets there sooner: 5 against 2 extractors at two minutes on Canyon, 5 against 1 on Haze.
+- To ask the dev team: what `AreaBuild` does, and why the default task fails on a spot that holds the AI's own basic extractor.
+
+### G22. A land army cannot finish an enemy that has moved into the water
+- Docs: G10 above asked why an army twice the size does not finish the game. On maps with water this is a large part of the answer, and nothing says so.
+- Seen on Shard and Lost Temple v Q-Platinum: the enemy's land base was gone and it held 2 to 3k of buildings, while Harrow's 70k to 260k of land army
+  went on for 5 to 10 minutes more. One Shard game ended 30 s after Harrow's first dozen ships. Two others were lost, because the enemy rebuilt as a navy.
+- That the enemy Commander stood in the water is inferred from this. The runner cannot read a unit's position.
+- Worth a line in architecture.md: an AI needs an entry that builds ships when it is well ahead on land and the enemy still has a surface presence.
+
+### G23. Reinforcements to another planet stop when the landing succeeds, and landed units sit still
+- Docs: say that `OtherPlanetCanReceiveLandUnitAssistance` needs an open land request, and when a request is raised. They do not spell out what follows.
+- Seen on Hemlock v Q-Platinum: the request closed once the landed army was three times what the AI had *seen* there, so the crossing stopped with 370k of army at home.
+  On the new planet 80 to 120 units sat in the pool for four minutes: `CanAttackWithPoolUnitsLand` was true on 96 to 100% of checks, but the entry also asked for
+  `EnemySurfacePresenceOnPlanet`, which stays false until something has scouted the planet.
+- Worth a line: away from the Commander's planet, do not gate an attack on having seen the enemy there.
+
+### G24. `CanDeployLandFromBase` can be true on a planet with almost no room for a land factory
+- Harrow gated its air and sea advanced factories on that test being false. On Fractured Islands it was true all game, `HaveEcoForAdvanced` passed from 180 s, and
+  no advanced factory was ever started, because there was no vehicle factory to make the fabber for the land one. Counting finished land factories works better than the test.
+
+### G25. Whether the AI's nuke count allows for the Commander's armour
+- Docs: the AI works out the missiles it needs as Commander health divided by the missile's direct `damage`. They do not say whether `armor_damage_map` is in the sum.
+- It matters. The stock nuke does 33,000 but its map gives `AT_Commander` 0.33, so a Commander takes 10,890 of its 12,500 health and lives. Without the map the
+  AI's answer is one missile, and with it two. (Harrow's own notes had used the raw 33,000.)
+- Games, land attacks off, economy 5, build 124757:
+  - v an Idle AI (a lone Commander) on Canyon, three games: launchers with one missile and with two sat loaded for 4 to 8 minutes and never fired.
+  - v a stock Easy AI, which builds a base, a loaded launcher fired within 10 to 40 s. Canyon: 141 of 188 enemy units gone in one sample. Haze: 57 of 81.
+    Both enemy Commanders lived. Whether they were inside the blast was not seen.
+  - A platoon with two launchers did not wait for both: the first missile to finish was fired by itself.
+- So the task seems to want a target worth more than a Commander alone. What it wants, and whether it ever aims two missiles at one Commander, is not written down.
