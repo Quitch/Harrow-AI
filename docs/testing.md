@@ -60,6 +60,8 @@ The version is the tree with the SHA-256 `dcc05daf1a97321c4a4f559c3e9413d3299980
 On the `dev` maps, with a draw at 40 minutes. A percentage counts a draw as half a win. [results.csv](results.csv) has one row for each game,
 and `tools/collect.py` writes it.
 
+Series v1 to v5 stopped each game after 15 to 17 minutes, so their draws are unfinished games. Those versions were compared by army and economy instead.
+
 | Series | Opponent | Games | What was tested | Result |
 |---|---|---|---|---|
 | bank1 | Absurd | 20 | `absurd-1` | 17-3 |
