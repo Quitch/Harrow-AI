@@ -802,3 +802,163 @@ v5,v5-spnt,qUber,Roc,orbital,0,draw,15.0
 v5,v5-spnt,qUber,Hemlock,orbital,0,draw,15.0
 v5,v5-spnt,qUber,Ribbon,orbital,0,draw,15.0
 v5,v5-spnt,qUber,EVAK-TWO,orbital,0,draw,15.0
+p6,p6-s,qPlatinum,Canyon,land,0,loss,22.6
+p6,p6-s,qPlatinum,Skaro,hybrid,1,loss,16.7
+p6,p6-s,qPlatinum,Outreach,hybrid,0,loss,26.6
+p6,p6-s,qPlatinum,Outreach,hybrid,1,loss,19.4
+p6,p6-s,qPlatinum,Basilica,orbital,0,loss,36.3
+p6,p6-s,qPlatinum,Basilica,orbital,1,draw,40.0
+p6,p6-s,qPlatinum,Superbowl,orbital,0,win,23.2
+p6,p6-s,qPlatinum,Superbowl,orbital,1,loss,27.9
+p6,p6-s,qPlatinum,Roc,orbital,0,win,21.8
+p6,p6-s,qPlatinum,Castle,land,1,win,17.3
+p6,p6-s,qPlatinum,Roc,orbital,1,win,38.4
+p6,p6-s,qPlatinum,Hemlock,orbital,0,loss,21.9
+p6,p6-s,qPlatinum,Hemlock,orbital,1,win,32.0
+p6,p6-s,qPlatinum,Ribbon,orbital,0,loss,12.5
+p6,p6-s,qPlatinum,Ribbon,orbital,1,win,13.8
+p6,p6-s,qPlatinum,EVAK-TWO,orbital,0,loss,26.2
+p6,p6-s,qPlatinum,EVAK-TWO,orbital,1,loss,32.6
+p6,p6-s,qPlatinum,Haze,land,0,loss,32.2
+p6,p6-s,qPlatinum,Haze,land,1,loss,23.2
+p6,p6-s,qPlatinum,Lost Temple,land,0,loss,14.6
+p6,p6-s,qPlatinum,Lost Temple,land,1,loss,19.9
+p6,p6-s,qPlatinum,Rotunda,land,0,loss,15.7
+p6,p6-s,qPlatinum,Rotunda,land,1,win,25.5
+p6,p6-s,qPlatinum,Maginot,land,0,win,17.2
+p6,p6-s,qPlatinum,Maginot,land,1,loss,33.5
+p6,p6-s,qPlatinum,Threshold,land,0,win,20.9
+p6,p6-s,qPlatinum,Canyon,land,1,loss,37.1
+p6,p6-s,qPlatinum,Threshold,land,1,loss,30.8
+p6,p6-s,qPlatinum,Fluviaat,land,0,loss,16.6
+p6,p6-s,qPlatinum,Fluviaat,land,1,win,20.2
+p6,p6-s,qPlatinum,Riptide,hybrid,0,loss,10.0
+p6,p6-s,qPlatinum,Riptide,hybrid,1,loss,16.6
+p6,p6-s,qPlatinum,Fractured Islands,hybrid,0,loss,15.0
+p6,p6-s,qPlatinum,Fractured Islands,hybrid,1,loss,16.0
+p6,p6-s,qPlatinum,Bayrange,hybrid,0,loss,21.4
+p6,p6-s,qPlatinum,Bayrange,hybrid,1,loss,20.1
+p6,p6-s,qPlatinum,Shard,hybrid,0,loss,18.4
+p6,p6-s,qPlatinum,Castle,land,0,loss,27.7
+p6,p6-s,qPlatinum,Shard,hybrid,1,loss,15.3
+p6,p6-s,qPlatinum,Skaro,hybrid,0,loss,16.6
+p6,p6-sw,qPlatinum,Skaro,hybrid,1,loss,15.8
+p6,p6-sw,qPlatinum,Outreach,hybrid,0,loss,25.7
+p6,p6-sw,qPlatinum,Castle,land,0,loss,23.1
+p6,p6-sw,qPlatinum,Outreach,hybrid,1,loss,28.7
+p6,p6-sw,qPlatinum,Basilica,orbital,0,loss,32.9
+p6,p6-sw,qPlatinum,Basilica,orbital,1,loss,38.5
+p6,p6-sw,qPlatinum,Superbowl,orbital,0,loss,16.8
+p6,p6-sw,qPlatinum,Superbowl,orbital,1,win,17.1
+p6,p6-sw,qPlatinum,Roc,orbital,0,draw,40.0
+p6,p6-sw,qPlatinum,Roc,orbital,1,loss,24.7
+p6,p6-sw,qPlatinum,Hemlock,orbital,0,loss,13.3
+p6,p6-sw,qPlatinum,Hemlock,orbital,1,loss,24.2
+p6,p6-sw,qPlatinum,Ribbon,orbital,0,loss,11.6
+p6,p6-sw,qPlatinum,Castle,land,1,win,11.9
+p6,p6-sw,qPlatinum,Ribbon,orbital,1,loss,13.2
+p6,p6-sw,qPlatinum,EVAK-TWO,orbital,0,loss,28.4
+p6,p6-sw,qPlatinum,EVAK-TWO,orbital,1,loss,26.6
+p6,p6-sw,qPlatinum,Haze,land,0,win,17.6
+p6,p6-sw,qPlatinum,Haze,land,1,loss,21.6
+p6,p6-sw,qPlatinum,Lost Temple,land,0,loss,29.3
+p6,p6-sw,qPlatinum,Canyon,land,0,loss,15.7
+p6,p6-sw,qPlatinum,Lost Temple,land,1,loss,16.1
+p6,p6-sw,qPlatinum,Rotunda,land,0,loss,10.6
+p6,p6-sw,qPlatinum,Rotunda,land,1,win,24.1
+p6,p6-sw,qPlatinum,Maginot,land,0,win,15.5
+p6,p6-sw,qPlatinum,Maginot,land,1,loss,26.2
+p6,p6-sw,qPlatinum,Threshold,land,0,win,23.3
+p6,p6-sw,qPlatinum,Threshold,land,1,loss,16.1
+p6,p6-sw,qPlatinum,Fluviaat,land,0,loss,25.1
+p6,p6-sw,qPlatinum,Fluviaat,land,1,loss,17.8
+p6,p6-sw,qPlatinum,Riptide,hybrid,0,loss,12.3
+p6,p6-sw,qPlatinum,Canyon,land,1,loss,27.0
+p6,p6-sw,qPlatinum,Riptide,hybrid,1,loss,17.4
+p6,p6-sw,qPlatinum,Fractured Islands,hybrid,0,loss,15.7
+p6,p6-sw,qPlatinum,Fractured Islands,hybrid,1,loss,17.1
+p6,p6-sw,qPlatinum,Bayrange,hybrid,0,loss,20.4
+p6,p6-sw,qPlatinum,Bayrange,hybrid,1,loss,20.6
+p6,p6-sw,qPlatinum,Shard,hybrid,0,loss,27.0
+p6,p6-sw,qPlatinum,Shard,hybrid,1,loss,11.0
+p6,p6-sw,qPlatinum,Skaro,hybrid,0,loss,21.2
+p6,p6-w,qPlatinum,Skaro,hybrid,1,loss,12.3
+p6,p6-w,qPlatinum,Outreach,hybrid,0,loss,15.8
+p6,p6-w,qPlatinum,Outreach,hybrid,1,loss,22.0
+p6,p6-w,qPlatinum,Basilica,orbital,0,loss,37.3
+p6,p6-w,qPlatinum,Basilica,orbital,1,draw,40.0
+p6,p6-w,qPlatinum,Superbowl,orbital,0,win,15.4
+p6,p6-w,qPlatinum,Superbowl,orbital,1,win,17.9
+p6,p6-w,qPlatinum,Roc,orbital,0,draw,40.0
+p6,p6-w,qPlatinum,Roc,orbital,1,win,20.2
+p6,p6-w,qPlatinum,Hemlock,orbital,0,loss,15.4
+p6,p6-w,qPlatinum,Castle,land,1,win,15.5
+p6,p6-w,qPlatinum,Hemlock,orbital,1,win,16.3
+p6,p6-w,qPlatinum,Ribbon,orbital,0,loss,18.3
+p6,p6-w,qPlatinum,Ribbon,orbital,1,loss,21.2
+p6,p6-w,qPlatinum,EVAK-TWO,orbital,0,draw,40.0
+p6,p6-w,qPlatinum,EVAK-TWO,orbital,1,loss,20.4
+p6,p6-w,qPlatinum,Haze,land,0,win,19.2
+p6,p6-w,qPlatinum,Canyon,land,0,win,24.9
+p6,p6-w,qPlatinum,Haze,land,1,win,20.6
+p6,p6-w,qPlatinum,Lost Temple,land,0,loss,27.4
+p6,p6-w,qPlatinum,Lost Temple,land,1,loss,33.0
+p6,p6-w,qPlatinum,Rotunda,land,0,win,12.4
+p6,p6-w,qPlatinum,Rotunda,land,1,loss,16.3
+p6,p6-w,qPlatinum,Maginot,land,0,win,17.6
+p6,p6-w,qPlatinum,Maginot,land,1,win,22.1
+p6,p6-w,qPlatinum,Threshold,land,0,win,17.8
+p6,p6-w,qPlatinum,Threshold,land,1,loss,26.0
+p6,p6-w,qPlatinum,Fluviaat,land,0,win,14.5
+p6,p6-w,qPlatinum,Canyon,land,1,draw,40.0
+p6,p6-w,qPlatinum,Fluviaat,land,1,loss,27.5
+p6,p6-w,qPlatinum,Riptide,hybrid,0,loss,9.6
+p6,p6-w,qPlatinum,Riptide,hybrid,1,loss,20.0
+p6,p6-w,qPlatinum,Fractured Islands,hybrid,0,loss,17.4
+p6,p6-w,qPlatinum,Fractured Islands,hybrid,1,loss,10.4
+p6,p6-w,qPlatinum,Bayrange,hybrid,0,win,24.0
+p6,p6-w,qPlatinum,Bayrange,hybrid,1,loss,11.9
+p6,p6-w,qPlatinum,Shard,hybrid,0,win,13.4
+p6,p6-w,qPlatinum,Shard,hybrid,1,loss,18.9
+p6,p6-w,qPlatinum,Skaro,hybrid,0,win,14.4
+p6,p6-w,qPlatinum,Castle,land,0,win,22.5
+p6,p6-x,qPlatinum,Skaro,hybrid,1,loss,18.2
+p6,p6-x,qPlatinum,Outreach,hybrid,0,loss,15.1
+p6,p6-x,qPlatinum,Outreach,hybrid,1,loss,15.3
+p6,p6-x,qPlatinum,Basilica,orbital,0,loss,31.8
+p6,p6-x,qPlatinum,Basilica,orbital,1,loss,18.1
+p6,p6-x,qPlatinum,Castle,land,0,loss,21.8
+p6,p6-x,qPlatinum,Superbowl,orbital,0,loss,14.8
+p6,p6-x,qPlatinum,Superbowl,orbital,1,loss,14.7
+p6,p6-x,qPlatinum,Roc,orbital,0,loss,15.8
+p6,p6-x,qPlatinum,Roc,orbital,1,loss,24.2
+p6,p6-x,qPlatinum,Hemlock,orbital,0,loss,17.7
+p6,p6-x,qPlatinum,Hemlock,orbital,1,loss,25.6
+p6,p6-x,qPlatinum,Ribbon,orbital,0,loss,13.6
+p6,p6-x,qPlatinum,Ribbon,orbital,1,loss,15.7
+p6,p6-x,qPlatinum,EVAK-TWO,orbital,0,loss,20.0
+p6,p6-x,qPlatinum,EVAK-TWO,orbital,1,draw,40.0
+p6,p6-x,qPlatinum,Castle,land,1,win,15.3
+p6,p6-x,qPlatinum,Haze,land,0,loss,18.0
+p6,p6-x,qPlatinum,Haze,land,1,loss,14.3
+p6,p6-x,qPlatinum,Lost Temple,land,0,loss,11.6
+p6,p6-x,qPlatinum,Lost Temple,land,1,loss,27.4
+p6,p6-x,qPlatinum,Rotunda,land,0,loss,18.1
+p6,p6-x,qPlatinum,Rotunda,land,1,loss,15.6
+p6,p6-x,qPlatinum,Canyon,land,0,loss,22.7
+p6,p6-x,qPlatinum,Maginot,land,0,loss,15.4
+p6,p6-x,qPlatinum,Maginot,land,1,loss,14.8
+p6,p6-x,qPlatinum,Threshold,land,0,loss,16.4
+p6,p6-x,qPlatinum,Threshold,land,1,loss,15.0
+p6,p6-x,qPlatinum,Fluviaat,land,0,loss,13.0
+p6,p6-x,qPlatinum,Fluviaat,land,1,loss,15.9
+p6,p6-x,qPlatinum,Riptide,hybrid,0,loss,23.3
+p6,p6-x,qPlatinum,Riptide,hybrid,1,loss,14.4
+p6,p6-x,qPlatinum,Fractured Islands,hybrid,0,loss,16.1
+p6,p6-x,qPlatinum,Fractured Islands,hybrid,1,loss,13.5
+p6,p6-x,qPlatinum,Canyon,land,1,loss,26.4
+p6,p6-x,qPlatinum,Bayrange,hybrid,0,loss,15.5
+p6,p6-x,qPlatinum,Bayrange,hybrid,1,loss,19.9
+p6,p6-x,qPlatinum,Shard,hybrid,0,loss,15.8
+p6,p6-x,qPlatinum,Shard,hybrid,1,loss,12.7
+p6,p6-x,qPlatinum,Skaro,hybrid,0,loss,13.9

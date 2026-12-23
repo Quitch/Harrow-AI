@@ -73,6 +73,7 @@ Series v1 to v5 stopped each game after 15 to 17 minutes, so their draws are unf
 | p3 | Q-Platinum | 2 x 40 | late-game outlets, orbital defence, ships when ahead on land | 45%, 46%. Both had a fault that stopped the Commander's advanced extractors |
 | p4 | Q-Platinum | 2 x 40 | the same without the fault; with and without an early launch pad | without: 50% (Land 12/16, Hybrid 1/12, Orbital 7/12). With: 45% (12/16, 4/12, 2/12) |
 | p5 | Q-Platinum | 4 x 40 | the p4 version plus nuclear launchers when metal is spare, and: more small raids; a leaner build (fewer early fabbers and towers); both; smaller attack groups | 25%, 36%, 24%, 46%. More raids are worse, and nothing beats p4's 50% |
+| p6 | Q-Platinum | 4 x 40 | p4 a, and: inner bases first; earlier ships and fewer air fabbers; both and more land fabbers; a 45 s wait before each new base | 26%, 48%, 16%, 4%. Anything that slows expansion loses games |
 
 What p4 showed:
 
@@ -80,10 +81,19 @@ What p4 showed:
 - **All maps:** by 15 minutes Harrow has lost 14 to 19 fabbers, against 4 to 7. Total metal lost is about the same on both sides.
 - **Islands:** Harrow's first naval factories make only ship fabbers until about 200 s.
 
-The likely cause of the fabber losses is that a fabber takes the nearest base first and ten can go out at once, so lone fabbers return to a raided
-base. This isn't proven: a server script can't read a unit's position.
+The first explanation for the fabber losses was that a fabber takes the nearest base first and ten can go out at once, so lone fabbers return to a
+raided base. **p6 refuted it:** filling inner bases first, with at most four extractor builds at once, saved no fabbers and lost games.
 
 p5 didn't change the fabber losses: 11 to 18 in 15 minutes in every version, against 2 to 6 for Q-Platinum.
+
+What each side spends by 8 minutes in p4 a (`tools/share.py`), in thousands of metal:
+
+| Maps | Side | Total | Army | Advanced extractors | Defences | Air fabbers | Power |
+|---|---|---|---|---|---|---|---|
+| Hybrid | Harrow | 34.4 | 14.5 | 1.7 | 1.7 | 1.4 | 4.8 |
+| Hybrid | Q-Platinum | 35.2 | 18.3 | 3.2 | 0.3 | 0.4 | 3.9 |
+| Land | Harrow | 39.5 | 14.9 | 1.9 | 1.9 | 0.9 | 5.1 |
+| Land | Q-Platinum | 33.5 | 16.7 | 4.0 | 0.1 | 0.3 | 3.2 |
 
 ## Settings of the recent versions
 
@@ -96,7 +106,7 @@ These are the arguments for `tools/build.py`. Anything not named keeps its defau
   - `e`, leaner build: `fab_early=5 fab_max=8 air_fab=2 tower=0.08 pw_mex=0.45`
   - `es`: both
   - `d`, smaller attack groups: `att_min=7 att_mid=18 att_big=40`
-- **p6, in progress:** p4 a, and then:
+- **p6:** p4 a, and then:
   - `s`, inner bases first: `mine_sort=FromMainBase mine_n=4`
   - `w`, earlier ships and fewer air fabbers: `sea_open=3 shore=6 dive=4 wet_fab=3`
   - `sw`: both, and `land_fab=7`
