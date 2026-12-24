@@ -59,11 +59,14 @@ def lists(params):
 def settle(given):
     """Splits text arguments into the base game's parameters and each faction's own, as numbers where the default is one"""
     params, factions = dict(PARAMS), {}
+    races = given["races"].split("+") if given.get("races") else []
+    if len(set(races)) < len(races) or not set(races) <= set(RACES):
+        sys.exit("races: some of %s, each once, with + between them" % ", ".join(RACES))
     for name, text in given.items():
         race, _, key = name.rpartition(".")
         if key not in PARAMS:
             sys.exit("unknown parameter " + name)
-        if race and race not in (given.get("races") or "").split("+"):
+        if race and race not in races:
             sys.exit(name + ": not one of the factions in races")
         if race and key in FOR_THE_TREE:
             sys.exit(name + ": the same for every faction, so give it without the faction")

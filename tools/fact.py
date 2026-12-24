@@ -43,7 +43,7 @@ def design(factors, full=False):
 
 
 def settings(text):
-    return dict(part.split("=", 1) for part in text.split(",") if part)
+    return {name: content for name, _, content in (part.partition("=") for part in text.split(",") if part)}
 
 
 def arguments(base, factors, levels):
@@ -129,7 +129,10 @@ class Series:
         self.args = args
         self.factors = [tuple(f.split(":", 1)) for f in args.factors]
         self.versions = design(len(self.factors), args.full)
-        self.jobs = schedule(self.versions, pools().get(args.maps) or args.maps.split("|"), args.both)
+        maps = pools().get(args.maps) or args.maps.split("|")
+        self.jobs = schedule(self.versions, maps, args.both)
+        # with fewer factors a pair is mixed with another factor, and with an odd number of maps a pair can be mixed with the seat
+        self.pairs = (args.full or len(self.factors) in (2, 5)) and (args.both or len(maps) % 2 == 0)
         self.units = table()
 
     def version(self, levels):
@@ -162,7 +165,7 @@ class Series:
     def show(self):
         types, names = pools("classes.json"), [name for name, _ in self.factors]
         games = [game for game in map(self.read, range(len(self.jobs))) if game]
-        lines = report("all", games, names, pairs=self.args.full or len(names) in (2, 5))
+        lines = report("all", games, names, pairs=self.pairs)
         for kind in sorted({types.get(game.map, "?") for game in games}):
             lines += report(kind, [game for game in games if types.get(game.map, "?") == kind], names)
         for levels in self.versions:

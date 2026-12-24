@@ -5,6 +5,7 @@ import json
 import os
 import sys
 
+from games import tidy
 from paths import REPO, TOOLS, WORK
 
 OUT = os.path.join(REPO, "docs", "results.csv")
@@ -12,9 +13,9 @@ HEAD = ["series", "version", "opponent", "map", "type", "harrow_seat", "result",
 
 
 def row(series, game, types):
-    if "/" in game["a"] and "/" in game["b"]:
-        sys.exit("%s: both sides are Harrow versions, and results.csv is for games against opponents" % series)
-    seat = 0 if "/" in game["a"] else 1   # Harrow's name is a folder
+    if ("/" in game["a"]) == ("/" in game["b"]):   # a version's name is a folder
+        sys.exit("%s: results.csv is for games of a Harrow version against an opponent" % series)
+    seat = 0 if "/" in game["a"] else 1
     me, other = (game["a"], game["b"]) if seat == 0 else (game["b"], game["a"])
     result = {me: "win", other: "loss"}.get(game["winner"], game["winner"])
     return {"series": series, "version": me.split("/")[-1], "opponent": other, "map": game["map"], "type": types.get(game["map"], "?"), "harrow_seat": seat,
@@ -35,8 +36,8 @@ def main(names, out=OUT):
     if os.path.exists(out):
         with open(out, encoding="utf8", newline="") as f:
             rows = list(csv.DictReader(f))
-    for name in names:
-        series = name.strip("/\\").removeprefix("exp-")
+    for name in map(tidy, names):
+        series = name.removeprefix("exp-")
         played = [row(series, game, types) for game in games(os.path.join(WORK, "games", name))]
         if not played:
             sys.exit("no games in " + os.path.join(WORK, "games", name))

@@ -81,6 +81,6 @@ def add(race, parts, units, fabbers, factories):
     """Adds a faction to the lists. parts: what lists() gives for the faction's parameters"""
     own_units, own_fabbers, own_factories = parts[:3]
     faction = Faction(race, own_units, units)
-    fabbers += filter(None, map(faction.entry, own_fabbers))
-    factories += filter(None, map(faction.entry, own_factories))
-    factories += faction.more(units)
+    fabbers.extend(filter(None, map(faction.entry, own_fabbers)))
+    factories.extend(filter(None, map(faction.entry, own_factories)))
+    factories.extend(faction.more(units))

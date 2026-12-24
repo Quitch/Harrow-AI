@@ -151,7 +151,8 @@ class Command(unittest.TestCase):
             build.settle({"no_such_setting": "1"})
 
     def test_faction_settings_that_would_change_nothing(self):
-        for given in ({"bugs.first": "tank"}, {"races": "legion", "legoin.first": "tank"}, {"races": "legion", "legion.neural": "2"},
+        for given in ({"bugs.first": "tank"}, {"races": "legion", "legoin.first": "tank"}, {"races": "legion+legion"},
+                      {"races": "bees"}, {"races": "legion", "legion.neural": "2"},
                       {"races": "legion", "legion.att_min": "9"}):
             with self.subTest(given), tempfile.TemporaryDirectory() as out, self.assertRaises(SystemExit):
                 build.main(out, given)

@@ -13,7 +13,7 @@ import threading
 import time
 import zipfile
 
-from games import in_lanes, pools
+from games import in_lanes, pools, tidy
 from paths import LOCAL, PA, WORK
 from stats import read_json, table, unit_list
 
@@ -114,40 +114,48 @@ def run_server(line, log, wall, cores):
     with open(log, "w", encoding="utf8", errors="replace") as out:
         server = subprocess.Popen(line, stdout=out, stderr=subprocess.STDOUT, cwd=os.path.dirname(SERVER),
                                   creationflags=subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS)
-        ctypes.windll.kernel32.SetProcessAffinityMask(int(server._handle), cores)
         try:
+            ctypes.windll.kernel32.SetProcessAffinityMask(int(server._handle), ctypes.c_size_t(cores))
             return server.wait(wall)
         except subprocess.TimeoutExpired:
-            server.kill()
-            return server.wait()
+            return None
+        finally:
+            server.kill()   # nothing happens when it has ended
+            server.wait()
+
+
+def messages(lines):
+    """(kind, content) for each line that ai_match.js wrote"""
+    for found in filter(None, map(MESSAGE.search, lines)):
+        try:
+            yield found.group(1), json.loads(found.group(2))
+        except ValueError:   # another line cut into this one
+            continue
+
+
+def outcome(first_lost, second_lost):
+    if first_lost == second_lost:
+        return "draw"
+    return "B" if first_lost else "A"
 
 
 def read_log(lines):
     """The outcome and the samples in a server log. A match that never ended is void."""
     out, samples = {"result": "void", "t": None}, []
-    for line in lines:
-        found = MESSAGE.search(line)
-        if not found:
-            continue
-        try:
-            content = json.loads(found.group(2))
-        except ValueError:   # another line cut into this one
-            continue
-        kind = found.group(1)
+    for kind, content in messages(lines):
         if kind == "sample":
             samples.append(content)
         elif kind in DETAILS:
             out[kind] = content
         elif kind == "result":
-            first, second = content["defeated"]
             out["t"] = content["t"]
-            out["result"] = "draw" if first == second else "B" if first else "A"
+            out["result"] = outcome(*content["defeated"])
     return out, samples
 
 
 def play(game, folder, entrants, args):
-    """One game. game: number, name, both sides, map, and whether the sides are swapped"""
-    number, gid, pair, map_name, swapped = game
+    """One game. game: number, name, both sides, and map"""
+    number, gid, pair, map_name = game
     folder = os.path.join(folder, gid)
     downloads = os.path.join(folder, "dl")
     shutil.rmtree(folder, ignore_errors=True)
@@ -162,10 +170,10 @@ def play(game, folder, entrants, args):
     shutil.rmtree(downloads, ignore_errors=True)
     out = {"gid": gid, "a": pair[0], "b": pair[1], "map": map_name, "wall": round(time.time() - started), "rc": code}
     with open(log, encoding="utf8", errors="replace") as f:
-        outcome, samples = read_log(f)
+        ended, samples = read_log(f)
     with open(os.path.join(folder, "samples.json"), "w", encoding="utf8") as f:
         json.dump(samples, f)
-    out.update(outcome)
+    out.update(ended)
     out["winner"] = {"A": pair[0], "B": pair[1]}.get(out["result"], out["result"])
     return out
 
@@ -173,7 +181,7 @@ def play(game, folder, entrants, args):
 def schedule(first, second, maps, half):
     """(number, name, sides, map) for every game: each map from both seats, or from one"""
     turns = [(name, swap) for name in maps for swap in ((0,) if half else (0, 1))]
-    return [(i, "%02d-%s-%d" % (i, re.sub(r"\W+", "", name), swap), (second, first) if swap else (first, second), name, swap)
+    return [(i, "%02d-%s-%d" % (i, re.sub(r"\W+", "", name), swap), (second, first) if swap else (first, second), name)
             for i, (name, swap) in enumerate(turns, 1)]
 
 
@@ -200,7 +208,9 @@ def options(argv):
     ap.add_argument("--speed", type=float, default=20)
     ap.add_argument("--adj", type=float, default=0, help="end a game when one side is worth this many times the other for 4 checks 30 s apart, after 600 s")
     ap.add_argument("--port", type=int, default=21000)
-    return ap.parse_args(argv)
+    args = ap.parse_args(argv)
+    args.a, args.b = tidy(args.a), tidy(args.b)
+    return args
 
 
 def main(argv=None):

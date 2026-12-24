@@ -61,6 +61,10 @@ class Lanes(unittest.TestCase):
         line = run.call_args.args[0]
         self.assertEqual((line[line.index("--a") + 1], line[line.index("--b") + 1], line[line.index("--port") + 1]), ("Easy", "v/x", "5000"))
 
+    def test_a_run_that_failed_is_an_error(self):
+        with mock.patch.object(games, "TOOLS", os.path.dirname(__file__)), self.assertRaises(games.subprocess.CalledProcessError):   # no play.py there
+            games.play_one("v/x", "Easy", "Canyon", 0, "out", 5000, 60, 90)
+
     def test_no_result_yet(self):
         self.assertIsNone(games.result("never"))
 
@@ -82,7 +86,7 @@ class Milestones(unittest.TestCase):
         self.assertEqual(count, 48)
         self.assertIn("48.0 of 48 = 100%", text)
         self.assertIn("MILESTONE", text)
-        self.assertEqual(self.play(lambda *_: "void")[0], 0, "games with a result aren't played again")
+        self.assertEqual(self.play(lambda *_: "void", "./v/m/")[0], 0, "games with a result aren't played again")
 
     def test_missing_it(self):
         text = self.play(lambda me, other, name, seat: me if seat else "draw", "v/half")[1]
@@ -173,11 +177,12 @@ class Records(unittest.TestCase):
         write_result("exp-c1/one", "v/x")
         write_result("exp-c1/deep/two", "Easy", seat=1, map_name="Nowhere")
         write_result("exp-versions/one", "v/x", other="v/old")
+        write_result("exp-others/one", "Easy", me="Hard")
         with tempfile.TemporaryDirectory() as folder:
             out = os.path.join(folder, "results.csv")
             quiet(collect.main, ["exp-c1"], out)
-            quiet(collect.main, ["exp-c1/"], out)
-            for bad in ("c1", "exp-versions"):
+            quiet(collect.main, ["./exp-c1/"], out)
+            for bad in ("c1", "exp-versions", "exp-others"):
                 with self.subTest(bad), self.assertRaises(SystemExit):
                     quiet(collect.main, [bad], out)
             with open(out, encoding="utf8", newline="") as f:

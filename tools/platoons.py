@@ -42,7 +42,7 @@ class Platoons:
 
     # --- templates
 
-    def host(self, fewest, most):
+    def host(self, most):
         return {"units": [row(self.army + " - Heavy - Artillery - SelfDestruct", 0, most), row(self.heavy, 0, most, self.p["close"]),
                           row(self.guns, 0, most // 2, "Artillery"), row(self.flak, 0, max(2, most // 8), "Escort"), row(self.boom, 0, most, "Suicide")]}
 
@@ -58,7 +58,7 @@ class Platoons:
                    ("won_cannon", "HarrowVolley", row(CANNONS, 1, 1)), ("recon", "HarrowArkyd", row(self.eyes, 1, 1)))
         one.update({name: squad for option, name, squad in options if (self.silo if option == "silo" else p[option])})
         return {
-            "HarrowBand": self.host(p["att_min"], 30), "HarrowHost": self.host(p["att_mid"], 70), "HarrowHorde": self.host(p["att_big"], 160),
+            "HarrowBand": self.host(30), "HarrowHost": self.host(70), "HarrowHorde": self.host(160),
             "HarrowCrossing": {"units": [row(self.crossers, 6, 60), row(self.flak, 0, 6, "Escort")]},
             **{name: {"units": [squad]} for name, squad in one.items()}}
 

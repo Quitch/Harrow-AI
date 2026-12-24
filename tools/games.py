@@ -14,6 +14,11 @@ def pools(name="pools.json"):
         return json.load(f)
 
 
+def tidy(name):
+    """The same name for a version or folder however it was typed: v/mine for ./v/mine/"""
+    return os.path.normpath(name).replace("\\", "/")
+
+
 def result(folder):
     """The outcome of a one-game folder under work/games, or None when it has not been played"""
     path = os.path.join(WORK, "games", folder, "results.json")
@@ -29,9 +34,10 @@ def points(game, me, other):
 
 
 def play_one(me, other, map_name, seat, folder, port, draw, wall):
+    """Raises an error when play.py fails. A game that doesn't end is void, and not an error."""
     first, second = (me, other) if seat == 0 else (other, me)
     subprocess.run([sys.executable, "play.py", "--a", first, "--b", second, "--maps", map_name, "--jobs", "1", "--half", "--out", folder, "--draw", str(draw),
-                    "--wall", str(wall), "--port", str(port)], cwd=TOOLS, stdout=subprocess.DEVNULL, check=False)
+                    "--wall", str(wall), "--port", str(port)], cwd=TOOLS, stdout=subprocess.DEVNULL, check=True)
 
 
 def in_lanes(work, jobs, lanes):

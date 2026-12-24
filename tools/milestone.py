@@ -3,7 +3,7 @@ seats, 48 games a type, to 60 minutes. A type is a milestone at 60% (docs/testin
 import argparse
 import itertools
 
-from games import in_lanes, play_one, points, pools, result
+from games import in_lanes, play_one, points, pools, result, tidy
 
 POOLS = {"land": ("land24", 1), "hybrid": ("hybrid12", 2), "orbital": ("space", 3)}   # maps, and how often each is played from each seat
 FULL, PASS = 48, 0.6
@@ -29,7 +29,9 @@ def summary(kind, played, maps):
     """Two lines for a type: its score, and its score on each map"""
     got = list(played.values())
     share = sum(got) / len(got)
-    verdict = "" if len(got) < FULL else "MILESTONE" if share >= PASS else "below 60%"
+    verdict = ""
+    if len(got) == FULL:
+        verdict = "MILESTONE" if share >= PASS else "below 60%"
     lines = ["%-8s %.1f of %d = %.0f%%  W%d L%d D%d  %s" % (kind, sum(got), len(got), 100 * share, got.count(1), got.count(0), got.count(0.5), verdict)]
     by_map = {name: [p for job, p in played.items() if job[1] == name] for name in maps}
     lines.append("    " + "  ".join("%s %g/%d" % (name, sum(p), len(p)) for name, p in by_map.items()))
@@ -47,6 +49,7 @@ def main(argv=None):
     ap.add_argument("--race", default="", help="@legion, @bugs, or @exiles: both sides play it")
     ap.add_argument("--show", action="store_true", help="only print the results so far")
     args = ap.parse_args(argv)
+    args.version = tidy(args.version)
     maps, me, other = pools(), args.version + args.race, args.opp + args.race
     jobs = schedule(args.types.split(","), maps)
     if not args.show:
