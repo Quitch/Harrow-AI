@@ -15,8 +15,9 @@ def pools(name="pools.json"):
 
 
 def tidy(name):
-    """The same name for a version or folder however it was typed: v/mine for ./v/mine/"""
-    return os.path.normpath(name).replace("\\", "/")
+    """The same name for an entrant however it was typed: v/mine@legion for ./v/mine/@legion"""
+    folder, at, faction = name.partition("@")
+    return os.path.normpath(folder.replace("\\", "/")).replace("\\", "/") + at + faction
 
 
 def result(folder):

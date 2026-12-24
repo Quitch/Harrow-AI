@@ -43,7 +43,8 @@ def design(factors, full=False):
 
 
 def settings(text):
-    return {name: content for name, content in (part.split("=", 1) for part in text.split(",") if part)}
+    pairs = (part.split("=", 1) for part in text.split(",") if part)
+    return dict(pairs)   # an error for a part without =
 
 
 def arguments(base, factors, levels):
@@ -172,6 +173,8 @@ class Series:
         for levels in self.versions:
             mine = [game for game in games if game.levels == levels]
             lines.append("   %s %.1f/%d %+.2f" % (code(levels), sum(g.score for g in mine), len(mine), sum(g.lead for g in mine) / max(1, len(mine))))
+        if not self.pairs and len(names) > 1:
+            lines.append("   Pairs aren't shown: with these factors and maps, a pair can be mixed with another effect or with the seat.")
         print("\n".join(lines))
 
 

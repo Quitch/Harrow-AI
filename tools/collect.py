@@ -5,7 +5,6 @@ import json
 import os
 import sys
 
-from games import tidy
 from paths import REPO, TOOLS, WORK
 
 OUT = os.path.join(REPO, "docs", "results.csv")
@@ -36,11 +35,12 @@ def main(names, out=OUT):
     if os.path.exists(out):
         with open(out, encoding="utf8", newline="") as f:
             rows = list(csv.DictReader(f))
-    for name in map(tidy, names):
-        series = name.removeprefix("exp-")
-        played = [row(series, game, types) for game in games(os.path.join(WORK, "games", name))]
+    root = os.path.join(WORK, "games")
+    for folder in (os.path.join(root, name) for name in names):
+        series = os.path.relpath(folder, root).replace("\\", "/").removeprefix("exp-")
+        played = [row(series, game, types) for game in games(folder)]
         if not played:
-            sys.exit("no games in " + os.path.join(WORK, "games", name))
+            sys.exit("no games in " + folder)
         rows = [r for r in rows if r["series"] != series] + played
     with open(out, "w", encoding="utf8", newline="") as f:
         writer = csv.DictWriter(f, HEAD, lineterminator="\n")

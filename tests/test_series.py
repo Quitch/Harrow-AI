@@ -65,6 +65,11 @@ class Lanes(unittest.TestCase):
         with mock.patch.object(games, "TOOLS", os.path.dirname(__file__)), self.assertRaises(games.subprocess.CalledProcessError):   # no play.py there
             games.play_one("v/x", "Easy", "Canyon", 0, "out", 5000, 60, 90)
 
+    def test_names(self):
+        for typed, name in (("./v/a/", "v/a"), (".\\v\\a\\@legion", "v/a@legion"), ("qHard@bugs", "qHard@bugs")):
+            with self.subTest(typed):
+                self.assertEqual(games.tidy(typed), name)
+
     def test_no_result_yet(self):
         self.assertIsNone(games.result("never"))
 
@@ -189,6 +194,7 @@ class Records(unittest.TestCase):
             out = os.path.join(folder, "results.csv")
             quiet(collect.main, ["exp-c1"], out)
             quiet(collect.main, ["./exp-c1/"], out)
+            quiet(collect.main, [os.path.join(games.WORK, "games", "exp-c1")], out)
             for bad in ("c1", "exp-versions", "exp-others"):
                 with self.subTest(bad), self.assertRaises(SystemExit):
                     quiet(collect.main, [bad], out)
