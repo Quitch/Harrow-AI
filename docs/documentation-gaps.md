@@ -5,6 +5,10 @@ The gaps are against the documentation as it stood on 2026-12-23. Unless an entr
 
 Format: what I needed / where I looked / what was missing or wrong / how it was settled.
 
+Now in the Queller AI documentation (2026-12-24): G1 ([#446](https://github.com/Quitch/Queller-AI/pull/446)); G3, G5, G11, G12, G14, G19, G21,
+G24, G27 and G32 ([#447](https://github.com/Quitch/Queller-AI/pull/447)); G2 ([#448](https://github.com/Quitch/Queller-AI/pull/448)). Waiting for an
+answer from PA's developers: G28, G30 and G31.
+
 ## Confirmed
 
 ### G1. A fresh game does not create its AI brains where the docs say
@@ -23,6 +27,8 @@ Format: what I needed / where I looked / what was missing or wrong / how it was 
   plays a full match with no client, at 10 to 20 times real time, five to seven at once on one PC. See `tools/`.
 - Trap worth documenting: `--no-waiting` lets the sim outrun the AI. At sim 60 an Absurd mirror on Alloy had 4 and 5
   units, against 8 and 8 at speeds 3, 10 and 20. Speeds 3 to 20 match speed 1.
+- Trap worth documenting: with `--mount-zips` the last zip mounted wins a file that two of them ship. A Legion side played beside a Bug
+  side never built anything while the Bug mod's unit list was mounted after the merged one.
 - Trap worth documenting: `sim.units` in a server script holds only the units the script made. Count with
   `army.unitsOfAnyType(['Mobile', 'Structure'])`.
 
