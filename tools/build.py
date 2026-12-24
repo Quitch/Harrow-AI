@@ -12,7 +12,7 @@ P = dict(name="Harrow", path="/pa/ai_harrow",
   sea_open=0, shore=0, shore_fac=2, dive=9, dive_open=0, mine_sort="FromBuilder", mine_n=10, land_fab=0, lend=0,
   dc_fac=4, dc_m=0.2, flak_n=3, fleet_min=6, fleet_pool=8, frig=0.4, subs=0.3, dc_hi=3,
   pads=0, pads_mex=14, fleet_sky=60, yard=0, yard_pri=1000, lasers=8, laser_n=3, won=0.0, won_army=40, won_cannon=0, won_hold=0, anti2=0, won_cross=0, step2=0, expd=0, expd_home=30, com_away=0,
-  won_silo=0, won_sky=0, won_yard=0, won_shield=0, crowd=0, crowd_fac=3)
+  won_silo=0, won_sky=0, won_yard=0, won_shield=0, crowd=0, crowd_fac=3, adv_bank=0.0, adv_bank_mex=8, adv_lead=0.0, adv_lead_army=30, adv_full=0, fab_free=0)
 
 def main(out, over):
     for k, v in over.items():
@@ -157,7 +157,10 @@ def main(out, over):
       factory("tank", "Isle Tank Yard", 866, ANY, [[noland, cnt(MEX, ">=", 9), cnt(VF, "<", O("isle"))]], shared="hw-works")]
     MASTER = {"HwVehicleWorks2": ["HwTankFab", "HwTankFab2"], "HwBotWorks2": ["HwBotFab", "HwBotFab2"], "HwAirWorks2": ["HwAirFab", "HwAirFab2"], "HwNavalWorks2": ["HwShipFab"]}
     if O("com_fac"): eco += [factory(k, "Commander " + k + " Works", 875, COM, [[cap, land, cnt(FAC, ">=", 1), rat(FAC, MEX, "<", O("fac_hot")), val("MetalStorageFrac", ">", 0.15), rat(BF, VF, ">" if k == "tank" else "<=", O("heavy"))]], shared="hw-works-com") for k in ("tank", "bot")]
-    def adv(key, name, pri, conds, n=1): return item(name, key, pri, MASTER[key], [c + ([cnt(MEX, '>=', O('adv_mex'))] if O('adv_mex') else []) + [place(key)] for c in conds], n=n, lo=O('adv_lo'), hi=8, shared="hw-works2", place_rules=rules("FromMainBaseCenter", 5))
+    ADVG = [[cnt(MEX, ">=", O("adv_mex"))] if O("adv_mex") else []] + ([[cnt(MEX, ">=", O("adv_bank_mex")), val("MetalStorageFrac", ">", O("adv_bank")), val("EnergyStorageFrac", ">", 0.3)]] if O("adv_bank") else [])
+    if O("adv_lead"): ADVG.append([cnt(MEX, ">=", O("adv_bank_mex")), t("PlanetHighestEnemyArmyThreatRatio", string0="AntiSurface", string1="AntiSurface", compare0="<", value0=O("adv_lead")), cnt("(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout", ">=", O("adv_lead_army"), False)])
+    if O("adv_full"): ADVG.append([cnt(MEX, ">=", O("adv_full")), yes("UnableToExpand")])
+    def adv(key, name, pri, conds, n=1): return item(name, key, pri, MASTER[key], [c + g + [place(key)] for c in conds for g in ADVG], n=n, lo=O('adv_lo'), hi=8, shared="hw-works2", place_rules=rules("FromMainBaseCenter", 5))
     rich = yes("HaveEcoForAdvanced")
     VF2, AF2, NF2 = "Factory & Advanced & Tank & Structure", "Factory & Advanced & Air & Structure", "Factory & Advanced & Naval & Structure"
     eco += [
@@ -194,7 +197,7 @@ def main(out, over):
           item("Pad", "OrbitalLauncher", 871, ANY, [
             [off, cnt(PAD, "<", 1), no("EnemySurfacePresenceOnPlanet"), cnt(MEX, ">=", 12), cnt(FAC, ">=", 4), place("OrbitalLauncher")],
             [off, cnt(PAD, "<", 1), cnt(MEX, ">=", O("pad_mex")), cnt(FAC, ">=", O("pad_fac")), place("OrbitalLauncher")]]
-            + ([[off, cnt(PAD, "<", 1), cnt(MEX, ">=", 6), cnt(FAC, ">=", O("crowd_fac")), no("CanFindMetalSpotToBuildBasic"), place("OrbitalLauncher")]] if O("crowd") else []), hi=4, place_rules=rules("FromMainBaseCenter", 4)),
+            + ([[off, cnt(PAD, "<", 1), cnt(MEX, ">=", 6), cnt(FAC, ">=", O("crowd_fac")), yes("UnableToExpand") if O("crowd") > 1 else no("CanFindMetalSpotToBuildBasic"), place("OrbitalLauncher")]] if O("crowd") else []), hi=4, place_rules=rules("FromMainBaseCenter", 4)),
           item("Settle", None, 1010, OF, [[off, cnt(FAC, ">=", 1, False), t("UnitCountInCelestialTransit", unit_type_string0=OFAB, compare0="<", value0=1)], [off, cnt(TELE, ">=", 1, False), t("UnitCountInCelestialTransit", unit_type_string0=OFAB, compare0="<", value0=1)]], n=1, sort=None, task="OrbitalFabberMoveToPlanet"),
           item("Gate Away", "HwGate", 1005, OF, [[cnt(TELE, "<", 1), cnt(FAC, "<", 1), place("HwGate")]], place_rules=rules("FromMainBaseCenter", 4)),
           item("Gate", "HwGate", 872, ANY + OF, [[yes("PresenceOnOtherPlanet"), cnt(TELE, "<", 1), place("HwGate")], [t("UnitCountInCelestialTransit", unit_type_string0=OFAB, compare0=">=", value0=1), cnt(TELE, "<", 1), place("HwGate")]], hi=3, place_rules=rules("FromMainBaseCenter", 4)),
@@ -243,8 +246,8 @@ def main(out, over):
     afloat1 = [cnt("Naval & Mobile & Offense", ">=", O("sea_open"))] if O("sea_open") else []
     for w, k, nm in ((B, "HwBotFab", "Bot"), (V, "HwTankFab", "Tank")):
         few = [cnt("Fabber & Basic & Mobile & Bot", "<", O("bfab"))] if O("bfab") and nm == "Bot" else []
-        works += [make(nm + " Hands Early", k, 500, w, [more(O("fab_early")) + few]),
-                  make(nm + " Hands", k, 440, w, [more(O("fab_max")) + [rat(FAB, MEX, "<", 0.6)] + few], n=1)]
+        works += [make(nm + " Hands Early", k, 500, w, [more(O("fab_free")) + few, more(O("fab_early")) + [no("UnableToExpand")] + few] if O("fab_free") else [more(O("fab_early")) + few]),
+                  make(nm + " Hands", k, 440, w, [more(O("fab_max")) + [rat(FAB, MEX, "<", 0.6)] + ([no("UnableToExpand")] if O("fab_free") else []) + few], n=1)]
     if O("land_fab"): works += [make(nm + " Hands Kept", k, 442, w, [[land, cnt(LFAB, "<", O("land_fab"))]], n=1) for w, k, nm in ((B, "HwBotFab", "Bot"), (V, "HwTankFab", "Tank"))]
     if O("vfab"): works += [make("Tank Hands Master", "HwTankFab", 505, V, [[cnt("Fabber & Basic & Mobile & Tank", "<", O("vfab")), cnt(MEX, ">=", O("vfab_mex"))]], n=1)]
     works += [make("Air Hands", "HwAirFab", 500, A, [[cnt(AFAB, "<", O("air_fab"))]] + ([[cnt("Factory & Basic & (Bot | Tank) & Structure", "<", 1), cnt(AFAB, "<", O("wet_fab")), cnt(MEX, ">=", 6)]] if O("wet") else []), n=1), ] + ([make("Air Divers", "HwAirFab", 499, A, [[cnt(AFAB, "<", O("dive")), yes("BaseHasEmptyMetalSpotForBasic"), rat(AFAB, MEX, "<", 0.6)] + ([cnt("Mobile & Offense - Commander", ">=", O("dive_open"))] if O("dive_open") else []), [cnt(MEX, "<", 3), cnt(AFAB, "<", 6)]], n=2)] if O("drown") else []) + [make("Sea Hands", "HwShipFab", 500, S, ([[cnt("Fabber & Naval & Mobile", "<", 1)], [cnt("Fabber & Naval & Mobile", "<", 2)] + afloat1] if O("sea_open") else [[cnt("Fabber & Naval & Mobile", "<", 2)]]) + ([[cnt("Factory & Basic & (Bot | Tank) & Structure", "<", 2), cnt("Fabber & Naval & Mobile", "<", O("sea_fab"))] + afloat1] if O("sea_fab") > 2 else []) + ([[noland, cnt("Fabber & Naval & Mobile", "<", 4)] + afloat1] if O("water") else []), n=1)]

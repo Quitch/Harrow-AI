@@ -78,6 +78,7 @@ Series v1 to v5 stopped each game after 15 to 17 minutes, so their draws are unf
 | p7 | Q-Platinum | 192, factorial | p4 a on the 12 Hybrid and Orbital `dev` maps, with five changes each on in half the versions | 32% overall. Fewer towers +12% (±6), advanced factory later +10%, small fleets +7%, fewer air fabbers -3%, Commander builds advanced extractors -4% (Orbital -16%) |
 | p8h | Q-Platinum | 128, factorial | p7's better settings on 8 Hybrid maps (the 6 in `dev`, Pacific, and Meso), with five changes each on in half the versions | 50% overall. Ships sooner +18% (±8), advanced factory later still +18%, the rest within 2% of nothing. With both: 22 of 32 |
 | p8o | Q-Platinum | 256, factorial | p7's better settings on 8 Orbital maps, both seats, with eight orbital changes each on in half the versions | 48% overall. Unit cannons and a scout satellite once the land is won +11% (±5). Nothing else clearly helps |
+| p9g | Q-Uber | 256, factorial, draw at 20 minutes | p8h's better settings on 16 Land and Hybrid maps, one seat, with eight changes each on in half the versions | 98-52, with 106 games unfinished (59%). Advanced factory later still +16% (±4), larger attack groups -9% |
 
 What p4 showed:
 
@@ -184,6 +185,26 @@ By map: Roc 88%, Scarred Sands 70%, Duelist System 61%, Experiencia 45%, Hemlock
 - **EVAK starts each side with 16 metal spots.** Harrow's launch pad waits for 12 to 20 extractors, so it stayed at 9 to 13 while Q-Platinum settled the second
   planet and had 19 extractors at 11 minutes and 32 at 15.
 
+### Series p9g
+
+The first long series against Q-Uber: 8 Land and 8 Hybrid maps, one seat for each version and map, stopped at 20 minutes. Of the 150 games that ended by then
+Harrow won 98. The other 106 count as half, and in them Harrow was a little behind on average, so a longer limit may lower the score.
+
+| Change | Score | Lead | Land | Hybrid |
+|---|---|---|---|---|
+| Advanced factory only from 28 extractors, not 20 | +16% ±4 | +0.19 ±0.07 | +16% | +16% |
+| No raiding groups | +5% ±4 | +0.06 ±0.07 | +8% | +3% |
+| Basic power for fewer extractors | -1% ±4 | -0.07 ±0.07 | 0% | -2% |
+| No gun towers, fewer flak towers | -2% ±4 | -0.03 ±0.07 | -9% | +5% |
+| No bombers, fewer air factories | -2% ±4 | -0.02 ±0.07 | -8% | +5% |
+| Naval factories sooner and more of them | -3% ±4 | -0.01 ±0.07 | +5% | -11% |
+| More fabbers | -4% ±4 | -0.09 ±0.07 | -11% | +3% |
+| Attack groups from 20 and 40 units, not 12 and 28 | -9% ±4 | -0.16 ±0.07 | -12% | -6% |
+
+- **Each step away from advanced factories has helped:** 14 extractors, then 20, then 28. With 28, Harrow has 17 thousand metal of land army at 12 minutes against
+  Q-Uber's 7.8. From about 18 minutes Q-Uber's advanced extractors outgrow it, so the next question is when to go advanced after all.
+- **Pacific is the weak map:** 1-12. The others run from 41% to 94%.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py`. Anything not named keeps its default, and the defaults are `absurd-1`.
@@ -221,3 +242,12 @@ These are the arguments for `tools/build.py`. Anything not named keeps its defau
   - `Follow`: `step2=1`
   - `Expd`: `expd=10`
   - `Away`: `com_away=1`
+- **p9g:** p4 a and `fleet_min=2 fleet_pool=3 tower=0.05 flak=0.1 flak_n=1 adv_mex=20 shore=6 shore_fac=2`, and then any of:
+  - `Later`: `adv_mex=28`
+  - `Ships`: `sea_r=0.6 sea_max=8 shore=4`
+  - `NoTow`: `tower=0 flak=0.04`
+  - `Fabs`: `fab_early=8 fab_max=14`
+  - `NoRaid`: `raid=0`
+  - `Big`: `att_min=20 att_mid=40`
+  - `NoBomb`: `bombers=0 air_more=0.2`
+  - `Power`: `pw_mex=0.42 pw_cap=0.75`

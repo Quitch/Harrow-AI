@@ -31,7 +31,7 @@ still chosen here, and kept or dropped on its own result.
 | Q-Uber raids with groups of 3 to 6 mixed units, and loses few extractors itself | `sortie`, more and smaller `raid` groups | worse, dropped |
 | Q-Uber builds Sparks and early Strykers where Harrow built Dox | `spark`, `stryker` (the Spark also leads on health times damage for its cost) | not adopted |
 | Q-Uber gets most fabbers from vehicle factories | `bfab` | worse, dropped |
-| Q-Uber's first advanced factory stands two minutes sooner | `adv_mod`, `adv_mex`, `adv_lo` | the opposite helps: Harrow wins more when it waits for 20 extractors |
+| Q-Uber's first advanced factory stands two minutes sooner | `adv_mod`, `adv_mex`, `adv_lo` | the opposite helps: Harrow wins more when it waits for 28 extractors |
 | Q-Platinum has a launch pad by about 480 s on maps with several planets, and Harrow by 960 s | `pad_mex`, `pad_fac`, `recon`, `cannon` | cost more than it returned in the first series |
 | Q-Platinum turns to ships when it has lost the land, and wins from the water | `swim`, `sea2`, `sea_n` | testing |
 | Q-Platinum kills Harrow's Commander from orbit and with nukes | `umb`, `anti`, `sky` | testing |
