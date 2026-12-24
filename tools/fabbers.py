@@ -55,7 +55,7 @@ class Fabbers:
             self.factory(p["first"], "Opening Works", 1000, [[count(WORKS, "<", 1), LAND]]),
             self.factory("air", "Opening Works Air", 999, [[count(WORKS, "<", 1)]]),
             entry("Opening Mine", "BasicMetalExtractor", 990, ANY, [[count(EXTRACTORS, "<", p["open_mex"]), METAL_SPOT]], n=4, shared="hw-mine",
-                  sort="FromBuilder", placement=rules("FromBaseCenter")),
+                  sort="FromBuilder", placement=rules("FromBaseCenter", self.p["mine_buf"])),
             entry("Opening Power", "HwPower", 980, ANY, [[count(POWER, "<", p["open_pw"]), place("HwPower")]], helpers=(0, 2), shared="hw-power",
                   placement=rules()),
         ]
@@ -92,14 +92,15 @@ class Fabbers:
                 [ratio(POWER, EXTRACTORS, "<", p["pw_mex"]), energy_below(0.8), count(EXTRACTORS, ">=", 4), place("HwPower")]], helpers=(0, 2),
                   shared="hw-power", placement=rules()),
             entry("Geothermal", "GeothermalPlant", 870, ANY, [[yes("CanFindEnergySpotToBuild"), count(EXTRACTORS, ">=", 6)]], n=2, helpers=(0, 2),
-                  sort="FromBuilder", placement=rules("FromBaseCenter")),
+                  sort="FromBuilder", placement=rules("FromBaseCenter", self.p["mine_buf"])),
         ]
 
     def metal(self):
         p = self.p
-        free = rules("FromBaseCenter")
+        free = rules("FromBaseCenter", p["mine_buf"])
         mines = [
-            entry("Mine", "BasicMetalExtractor", 860, BASIC, [[METAL_SPOT]], n=p["mine_n"], shared="hw-mine", sort=p["mine_sort"], placement=free),
+            entry("Mine", "BasicMetalExtractor", 860, BASIC, [[METAL_SPOT]], n=p["mine_n"], shared="hw-mine", sort=p["mine_sort"], placement=free,
+                  task="AreaBuild" if p["mine_area"] else None),
             entry("Mine Commander", "BasicMetalExtractor", 850, COMMANDER, [[METAL_SPOT, count(EXTRACTORS, "<", 8)]], sort="FromBuilder", placement=free),
             entry("Mine Veteran", "BasicMetalExtractor", 700, ADVANCED, [[METAL_SPOT]], shared="hw-mine", sort="FromBuilder", placement=free),
             entry("Deep Mine", "AdvancedMetalExtractor", 900, ADVANCED, [[ADVANCED_SPOT, count(HEAVY_WORKS, ">=", 1)]], n=p["deep_n"],
@@ -273,7 +274,7 @@ class Fabbers:
             entry("Step Through", None, 995, BASIC, [
                 [yes("PlanetWithoutFabberWithTeleporter"), count(GATES, ">=", 1, False), count(FABBERS, ">=", 4)]], n=2, task="TeleportFabberToPlanet"),
             entry("Mine Orbital", "BasicMetalExtractor", 700, ORBITAL, [[METAL_SPOT]], shared="hw-mine", sort="FromBuilder",
-                  placement=rules("FromBaseCenter")),
+                  placement=rules("FromBaseCenter", self.p["mine_buf"])),
             *self.gates(),
         ]
 

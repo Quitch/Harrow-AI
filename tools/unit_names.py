@@ -8,7 +8,7 @@ FOLDERS = {
         "HwRadar": "radar", "HwFlakTower": "air_defense", "HwGunTower": "laser_defense", "HwSmallTower": "laser_defense_single",
         "HwBotFab": "fabrication_bot", "HwTankFab": "fabrication_vehicle", "HwBotFab2": "fabrication_bot_adv", "HwTankFab2": "fabrication_vehicle_adv",
         "HwDox": "assault_bot", "HwSpark": "bot_tesla", "HwGrenadier": "bot_grenadier", "HwStinger": "bot_aa", "HwAnt": "tank_light_laser",
-        "HwInferno": "tank_armor", "HwSpinner": "aa_missile_vehicle", "HwSkitter": "land_scout", "HwLeveler": "tank_laser_adv",
+        "HwInferno": "tank_armor", "HwSpinner": "aa_missile_vehicle", "HwStryker": "attack_vehicle", "HwSkitter": "land_scout", "HwLeveler": "tank_laser_adv",
         "HwVanguard": "tank_heavy_armor", "HwStorm": "tank_flak", "HwSlammer": "assault_bot_adv", "HwGate": "teleporter",
         "HwSilo": "nuke_launcher", "HwCannon": "unit_cannon", "HwShield": "anti_nuke_launcher"},
     "air": {

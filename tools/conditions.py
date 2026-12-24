@@ -30,6 +30,7 @@ SEA_FABBERS = "Fabber & Naval & Mobile"
 ORBITAL_FABBERS = "Orbital & Fabber & Mobile"
 
 DOX = "Bot & Land & Offense & Basic & Mobile & Custom58 - Heavy - Artillery - AirDefense - SelfDestruct"
+STRYKERS = "Tank & Vehicle & Land & Offense & Basic & Mobile & Custom58 - AirDefense - Scout"
 HOME_ARMY = "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout"
 RAIDERS_AIR = "Air & Mobile & Offense - Scout"
 ORBITAL_FLEET = "Orbital & Mobile & Offense"

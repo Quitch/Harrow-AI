@@ -19,7 +19,7 @@ PARAMS = {
     "name": "Harrow", "path": "/pa/ai_harrow", "races": "", "dbg": "", "probe": 0,
     # the opening and basic fabbers
     "first": "bot", "open_mex": 3, "open_pw": 3, "fab_early": 6, "fab_free": 5, "fab_max": 10, "air_fab": 4, "wet_fab": 7, "sea_fab": 2, "dive": 9,
-    "vfab": 2, "vfab_mex": 6, "mine_n": 10, "mine_sort": "FromBuilder",
+    "vfab": 2, "vfab_mex": 6, "mine_n": 10, "mine_sort": "FromBuilder", "mine_buf": 1, "mine_area": 0,
     # basic factories: how many for each extractor, and what banked metal adds
     "fac_per_mex": 0.45, "fac_hot": 0.9, "fac_max": 26, "bank": 0.3, "bank_n": 1, "heavy": 0.35, "air_more": 0.33, "fall": 2, "sea_buf": 5,
     "late": 4, "late_mex": 12, "late_m": 0.6, "late_cap": 45, "cramp": 0.0, "cramp_hot": 1.0,
@@ -34,7 +34,7 @@ PARAMS = {
     "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "umb": 0.8, "umb_max": 16, "anti": 1, "anti_mex": 20, "radar_mex": 14,
     "eyes": 2, "eyes_land": 1, "recon": 1,
     # the mix of units
-    "inferno": 0.2, "spark": 0.6, "gren": 0.15, "van": 0.3, "frig": 0.4, "subs": 0.3, "aa_ratio": 4.0, "aa_panic": 10.0,
+    "swift": 0, "swift_n": 2, "inferno": 0.2, "spark": 0.6, "gren": 0.15, "van": 0.3, "frig": 0.4, "subs": 0.3, "aa_ratio": 4.0, "aa_panic": 10.0,
     # attacks
     "att_min": 12, "att_mid": 28, "att_big": 55, "beh_band": 0.8, "beh_host": 1.3, "close": "Close", "rain": 20, "fleet_min": 2, "fleet_pool": 3,
     "away_n": 12, "cross": 8, "cross_home": 60, "cross2": 0, "cross2_n": 20,

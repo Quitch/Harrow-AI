@@ -1,7 +1,7 @@
 """What the factories build"""
 from conditions import (
     AIR_FABBERS, BEAMS, DEEP_EXTRACTORS, DOX, EXTRACTORS, FABBERS, FABBERS_2, FREE_PLANET, HEAVY_WORKS, LAND, LAND_WORKS, MANY_PLANETS, NO_LAND, NO_SEA, ORBITAL_FABBERS,
-    ORBITAL_FIGHTERS, RAIDERS_AIR, ROOM_LEFT, SEA, SEA_FABBERS, UNREACHED_SPOT, WARSHIPS, YARDS, always, count, count_all, enemy_ratio, entry,
+    ORBITAL_FIGHTERS, RAIDERS_AIR, ROOM_LEFT, STRYKERS, SEA, SEA_FABBERS, UNREACHED_SPOT, WARSHIPS, YARDS, always, count, count_all, enemy_ratio, entry,
     metal_banked, pool, ratio, seen, yes)
 
 BOT, TANK, AIR, SHIP = ["BasicBotFactory"], ["BasicVehicleFactory"], ["BasicAirFactory"], ["BasicNavalFactory"]
@@ -86,7 +86,10 @@ class Factories:
         flown, swarmed = (enemy_ratio(">", p[k], "Air", "AntiAir") for k in ("aa_ratio", "aa_panic"))
         guard = [make("Picket Dox", "HwDox", 470, BOT, [
             [count(FABBERS, ">=", 3, False), count(DOX, "<", p["picket"] * p["picket_n"])]])] if p["picket"] else []
-        return guard + [
+        swift = [   # fast units first: nothing else catches the Dox that hunt fabbers
+            make("Stryker First", "HwStryker", 465, TANK, [[count(STRYKERS, "<", p["swift"])]]),
+            make("Dox First", "HwDox", 465, BOT, [[count(DOX, "<", p["swift"])]])] if p["swift"] else []
+        return guard + swift + [
             make("Skitter", "HwSkitter", 460, TANK, [[count("Scout & Land & Mobile", "<", p["eyes_land"])]], n=1),
             make("Spinner Sky", "HwSpinner", 435, TANK, [
                 [flown, ratio(FLAK_UNITS, LAND_UNITS, "<", 0.25)], [swarmed, ratio(FLAK_UNITS, LAND_UNITS, "<", 0.5)]], n=3, shared="hw-aa"),

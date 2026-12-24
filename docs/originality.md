@@ -32,8 +32,9 @@ such reads then found the first.
 |---|---|---|---|
 | 2026-12-24, 09:08 | Q-Uber's `platoon_builds/transfer.json` | to file [Queller-AI #450](https://github.com/Quitch/Queller-AI/issues/450) | the conditions, priority, and smallest army of the entry that sends an army through a teleporter |
 | 2026-12-24, 10:16 | the base game's `fabber_builds` and those of Queller's Casual, Bronze, and Silver tiers, the advanced extractor entries only | to see whether a PA bug affects them | the base game's six entries in full, and the priority and instance count of Queller's |
+| 2026-12-24, 12:12 | the first 600 characters of the opponents' personalities that `tools/setup.py` writes | by mistake, in a check of whether the file was there | the base game's Easy: its five `percent_*` values, which the documentation gives as the engine's defaults, and one efficiency check |
 
-Harrow's own entries for these two jobs ("Crossing" in `tools/platoons.py` and "Deep Mine" in `tools/fabbers.py`) had the same conditions and values in
+Harrow's own entries for the first two jobs ("Crossing" in `tools/platoons.py` and "Deep Mine" in `tools/fabbers.py`) had the same conditions and values in
 commit `0687483`, before both reads. The `AreaBuild` task in "Deep Mine" was an option that was off in that commit. It came on with series p4 a, on
 2026-12-23, also before the reads. The entries stay as they are. They may change only on the result of a series, and the change is noted here.
 
