@@ -14,13 +14,16 @@ it raises a launch pad and a teleporter early, and settles the other planets thr
 
 ## Where it stands
 
-| Opponent | Land | Hybrid (land and sea) | Orbital (more than one planet) | Beaten? |
-|---|---|---|---|---|
-| Absurd | 19-1 | 3-5 | 2-4 | Not yet: 24-10 overall, but only on Land |
-| Q-Gold | 7-1 | 2-4 | 4-1-1 | Development games only |
-| Q-Platinum | 5-3 | 2-4 | 1-5 | Development games only |
+Results of version m1, which is in this branch's `pa/`. Each number is over 48 games on the development maps of that type, from both seats, and
+a draw counts half:
 
-These are the results of the version in this branch's `pa/`, tag `absurd-1`. Newer experiments are in [testing](docs/testing.md).
+| Opponent | Land | Hybrid (land and sea) | Orbital (more than one planet) |
+|---|---|---|---|
+| Absurd | **93%** | **95%** | **77%** |
+| Q-Uber | **61%** | being played | not yet |
+
+60% is the mark for one map type. An opponent counts as beaten when Harrow also scores 70% overall on maps that it was never tuned on, and no version
+has done that yet. The rules and every result are in [testing](docs/testing.md).
 
 The plan: beat Absurd and Q-Uber on every map type with the base game's units, then add Legion, Bugs and Exiles, each by the same path.
 
