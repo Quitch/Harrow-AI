@@ -28,7 +28,7 @@ PARAMS = {
     "pw_pri": 862, "pw_mex": 0.55, "pw_cap": 0.9, "pw_em_eff": 0.9, "pw_em_st": 0.35, "bal_m": 0.25, "bal_e": 0.5, "bal_cap": 1.0, "bal_n": 3,
     "grid": 2, "grid_e": 0.5,
     # advanced factories and extractors
-    "adv_mex": 28, "age": 0, "adv_lo": 2, "adv_fac": 4, "adv_metal": 0.25, "hands2": 2, "sink": 2, "sink_m": 0.65, "sink_adv": 10,
+    "adv_mex": 28, "age": 0, "deep_mex": 0, "adv_lo": 2, "adv_fac": 4, "adv_metal": 0.25, "hands2": 2, "sink": 2, "sink_m": 0.65, "sink_adv": 10,
     "hold2": 0, "deep_n": 3, "deep_hi": 2, "deep_area": 1, "deep_com": 9, "dc_fac": 4, "dc_m": 0.2, "dc_hi": 3, "dc_near": 0,
     # towers, radar, and scouts
     "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "umb": 0.8, "umb_max": 16, "anti": 1, "anti_mex": 20, "radar_mex": 14,

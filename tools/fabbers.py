@@ -1,7 +1,7 @@
 """What the Commander and the fabbers build"""
 from conditions import (
     ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BOT_WORKS, CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FLAK, FREE_PLANET, FULL_PLANET, GATES,
-    HEAVY_WORKS, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_LAND, NO_METAL_SPOT, ORBITAL_FABBERS, ORBITAL_FLEET, PADS,
+    HEAVY_WORKS, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_LAND, NO_METAL_SPOT, NO_SEA, ORBITAL_FABBERS, ORBITAL_FLEET, PADS,
     POWER, RADARS, RAIDERS_AIR, RICH, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS, SHIPS, SILOS, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT,
     WORKS, YARDS, count, count_all, enemy_ratio, energy_banked, energy_below, entry, in_transit, metal_banked, place, raiders_near,
     ratio, rules, sailing, seen, value, yes)
@@ -47,7 +47,8 @@ class Fabbers:
 
     def advanced(self, key, name, priority, groups, n=1, shared="hw-works2"):
         p = self.p   # no test knows the time, so the number of works stands in for it: a long game needs advanced units on any number of extractors
-        ready = [[count(EXTRACTORS, ">=", p["adv_mex"])]] + ([[count(WORKS, ">=", p["age"])]] if p["age"] else []) if p["adv_mex"] else [[]]
+        fewest = p["deep_mex"] if p["deep_mex"] and key == "HwNavalWorks2" else p["adv_mex"]
+        ready = [[count(EXTRACTORS, ">=", fewest)]] + ([[count(WORKS, ">=", p["age"])]] if p["age"] else []) if p["adv_mex"] else [[]]
         return entry(name, key, priority, MASTERS[key], [g + r + [place(key)] for g in groups for r in ready], n=n, helpers=(self.p["adv_lo"], 8), shared=shared,
                      placement=rules(buffer=5))
 
@@ -58,12 +59,17 @@ class Fabbers:
         fly = [self.factory("air", "Opening Works Fly", 1002, [[count(WORKS, "<", 1), NO_METAL_SPOT]])] if p["fly"] else []   # metal that only fliers reach
         return fly + [
             self.factory(p["first"], "Opening Works", 1000, [[count(WORKS, "<", 1), LAND]]),
-            self.factory("air", "Opening Works Air", 999, [[count(WORKS, "<", 1)]]),
+            self.factory("air", "Opening Works Air", 999, [[count(WORKS, "<", 1)] + dry for dry in self.sea_first()]),
             entry("Opening Mine", "BasicMetalExtractor", 990, ANY, [[count(EXTRACTORS, "<", p["open_mex"]), METAL_SPOT]], n=4, shared="hw-mine",
                   sort="FromBuilder", placement=rules("FromBaseCenter", self.p["mine_buf"])),
             entry("Opening Power", "HwPower", 980, ANY, [[count(POWER, "<", p["open_pw"]), place("HwPower")]], helpers=(0, 2), shared="hw-power",
                   placement=rules()),
         ]
+
+    def sea_first(self):
+        """In the first seconds of a game the AI knows where air works fit before it knows it of sea works. So with ships first, the Commander makes an
+        extractor and then looks again."""
+        return [[LAND], [NO_SEA], [count(EXTRACTORS, ">=", 1)]] if self.p["blue"] else [[]]
 
     def blue_opening(self):
         """An all-water planet: ships first, and one air works for every few sea works"""
