@@ -206,3 +206,37 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
     Both enemy Commanders lived. Whether they were inside the blast was not seen.
   - A platoon with two launchers did not wait for both: the first missile to finish was fired by itself.
 - So the task seems to want a target worth more than a Commander alone. What it wants, and whether it ever aims two missiles at one Commander, is not written down.
+
+### G26. When the Commander-evacuation tests come true is not written down
+- Docs: `WantCommanderOffPlanet` says only that it is false when the personality switches danger responses off, and `WantCommanderOffPlanetByTeleporter`
+  that it is the same check for a teleporter. `ai-engine.md` says that a Commander leaves a planet only through a build item.
+- `ai-engine.md` does describe a danger check: enemy `Land` and `Naval` threat within the base outer radius of the Commander, against half the Commander's own
+  `Land`. It says that the Commander then keeps closer to its rally point. Whether the evacuation tests use the same check is not stated, so an author cannot tell a wrong entry from a test that
+  never fires. It matters: Q-Platinum's Commander left through a teleporter at about 830 s in recorded games, and then lived on almost undefended for 10 minutes.
+
+### G27. A parked orbital fabber seems to stop land fabbers from following
+- Docs: `PlanetWithoutFabberWithTeleporter` is "true when another live planet has the AI's teleporter, but no fabber on it and none in transit to it".
+  They do not say whether an orbital fabber counts. The note on `PlanetWithoutPresence` is explicit about it: there an orbital fabber does not count.
+- Seen on Basilica and EVAK-TWO v Q-Platinum: the orbital fabber builds the teleporter and stays beside it, and the group that sends the first land fabber
+  through did not pass. That the parked fabber is the cause is inferred, not tested alone. Gating on `PlanetWithoutPresence` and a finished teleporter works.
+
+### G28. A teleport platoon whose conditions pass can stay at home, and nothing is logged
+- In debug logs all the conditions of a `TeleportLandToPlanet` entry passed for thousands of ticks while no platoon left. In those games no other planet had
+  a finished teleporter of Harrow's.
+- Docs: they do not say that the task looks for its own destination after the conditions pass, or that a task without one is dropped with no log line.
+- Worth a line: for each task that moves units between planets, what makes a planet a valid destination.
+
+### G29. What the priority rule on unit requests means for an army at home
+- Docs: `OtherPlanetNeedsLandUnitAssistance` has the rule. A planet with its own request sees another's only if that planet's priority is strictly higher.
+  The note on `OtherPlanetCanReceiveLandUnitAssistance` does not repeat it, and nothing says what follows from it.
+- What follows: a home planet that still holds one enemy raid has an open request of its own, so a large army there can be refused the crossing for most of a game.
+  An AI that wants to use its army needs a second group that does not ask for a request, for example one on army size and a finished teleporter.
+
+### G30. The `UnitCannon` task has no description
+- The vocabulary lists the name and one use. The docs cover what a Unit Cannon builds and how it scores as a threat, but not when the task fires it, which planet
+  it picks, or whether it needs to have seen that planet.
+- Seen: Harrow's loaded cannons rarely fired. An entry that also builds a scout for the other planet is being tested.
+
+### G31. How `NavalAttack` picks its target
+- The docs say that `CanAttackWithPoolUnits` skips the neural network for this task. They do not say what the platoon heads for, or what it does against a target
+  that stands on land out of its reach. This matters on every map with much water, where Harrow is weakest.
