@@ -94,6 +94,11 @@ class Milestones(unittest.TestCase):
         text = self.play(lambda me, other, name, seat: me if seat else other, "v/even")[1]
         self.assertIn("below 60%", text)
 
+    def test_an_opponent_that_is_a_version(self):
+        with mock.patch.object(milestone, "play_one", side_effect=lambda me, other, name, seat, folder, *_: write_result(folder, other, me, other, seat, name)):
+            text = quiet(milestone.main, ["v/new", "--opp", "./v/old/", "--types", "land"])
+        self.assertIn("W0 L48 D0", text)
+
     def test_a_void_game_is_played_again(self):
         self.play(lambda *_: "void", "v/void")
         self.assertEqual(self.play(lambda me, *_: me, "v/void")[0], 48)
@@ -120,6 +125,8 @@ class Factorials(unittest.TestCase):
 
     def test_arguments(self):
         self.assertEqual(fact.arguments("a=1,b=2", [("X", "b=3"), ("Y", "c=4")], (1, 0)), {"a": "1", "b": "3"})
+        with self.assertRaises(ValueError):
+            fact.settings("races")
 
     def test_seats(self):
         versions = fact.design(5)

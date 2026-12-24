@@ -49,7 +49,7 @@ def main(argv=None):
     ap.add_argument("--race", default="", help="@legion, @bugs, or @exiles: both sides play it")
     ap.add_argument("--show", action="store_true", help="only print the results so far")
     args = ap.parse_args(argv)
-    args.version = tidy(args.version)
+    args.version, args.opp = tidy(args.version), tidy(args.opp)
     maps, me, other = pools(), args.version + args.race, args.opp + args.race
     jobs = schedule(args.types.split(","), maps)
     if not args.show:

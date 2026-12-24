@@ -14,7 +14,7 @@ from collections import defaultdict
 from typing import NamedTuple
 
 import build
-from games import in_lanes, play_one, points, pools, result
+from games import in_lanes, play_one, points, pools, result, tidy
 from lint import main as lint
 from paths import WORK
 from stats import table, worth
@@ -43,7 +43,7 @@ def design(factors, full=False):
 
 
 def settings(text):
-    return {name: content for name, _, content in (part.partition("=") for part in text.split(",") if part)}
+    return {name: content for name, content in (part.split("=", 1) for part in text.split(",") if part)}
 
 
 def arguments(base, factors, levels):
@@ -127,6 +127,7 @@ def report(label, games, names, pairs=False):
 class Series:
     def __init__(self, args):
         self.args = args
+        args.opp = tidy(args.opp)
         self.factors = [tuple(f.split(":", 1)) for f in args.factors]
         self.versions = design(len(self.factors), args.full)
         maps = pools().get(args.maps) or args.maps.split("|")
