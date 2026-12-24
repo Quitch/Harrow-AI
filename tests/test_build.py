@@ -70,7 +70,7 @@ class Whole(unittest.TestCase):
 
 class Options(unittest.TestCase):
     def test_options_add_their_entries(self):
-        added = {"blue": "Opening Works Sea", "cramp": "Cramped Tank Works", "pads": "Pad Field", "yard": "Orbit Yard", "silo": "Silo", "won_silo": "Silo Won",
+        added = {"blue": "Opening Works Sea 2", "cramp": "Cramped Tank Works", "pads": "Pad Field", "yard": "Orbit Yard", "silo": "Silo", "won_silo": "Silo Won",
                  "float_silo": "Silo Float"}
         before = named(make()[1])
         for option, name in added.items():

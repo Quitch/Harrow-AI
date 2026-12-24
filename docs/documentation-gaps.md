@@ -343,9 +343,12 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 - What it means for an author: don't put it on the first naval factory. `CanDeployLandFromBase` false, and `CanFindPlaceToBuild` for the naval factory, are enough.
   With those, six of six games opened with a naval factory.
 
-### G37. Does `buffer` count when a base is checked for room?
+### G37. `buffer` counts when a base is checked for room, and not in the direction one expects
 - Docs: "a base with no free spot for the unit's footprint is skipped, before the item's conditions are read". They don't say whether the entry's `buffer` is part
   of that footprint.
-- Seen on 2026-12-24, build 124757, on Pacific. With `buffer` 5, the naval factory's entry logged nothing for the first 70 s from one start point. With 2 or 0 it
-  was logged and built at the first check from that start point, in 8 of 8 games. So it probably counts. **Only one logged game with 5 so far:** to repeat before it goes
-  into the docs.
+- Tested on 2026-12-24, build 124757, on Pacific, with three naval factory entries that differ only in `buffer`: 0, 2, and 5. In the Commander's first pick, only
+  the entries whose base had room were logged. From one start point those were 0 and 2 (2 of 2 games), and from the mirrored one only 5 (4 of 4 games). So the clearance
+  counts, and a larger one can have room where a smaller one has none. An entry with one clearance only, 2 or 5, opened with an air factory from the start point
+  that it didn't suit, and could stay without room for over a minute.
+- Not known: why the larger clearance fits where the smaller doesn't.
+- What it means for an author: where the first factory matters, write the entry two or three times with different clearances, and one `shared_instance_count`.

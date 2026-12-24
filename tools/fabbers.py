@@ -80,7 +80,9 @@ class Fabbers:
         if not p["blue"]:
             return []
         return [
-            self.factory("sea", "Opening Works Sea", 1001, [[count(SEA_WORKS, "<", 1), NO_LAND]], buffer=2),   # SEA can be false for a while at the start
+            # SEA can be false for a while at the start, and each start point has room for another clearance
+            *[self.factory("sea", "Opening Works Sea %d" % gap, 1001, [[count(SEA_WORKS, "<", 1), NO_LAND]], shared="hw-works-sea-1", buffer=gap)
+              for gap in (0, 2, 5)],
             self.factory("sea", "Blue Sea Works", 870, [
                 [NO_LAND, SEA, count(SEA_WORKS, ">=", 1), self.room, self.cap, ratio(AIR_WORKS, SEA_WORKS, ">=", 1.0 / p["blue"])],
                 [NO_LAND, SEA, count(SEA_WORKS, "<", 2), count(AIR_WORKS, ">=", 1), count(EXTRACTORS, ">=", 4)]], shared="hw-works"),
