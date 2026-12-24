@@ -305,8 +305,8 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 - Tested on 2026-12-24, build 124757, Harrow v Absurd on Canyon, Undergrowth, Haze, and Hyde, both seats, 8 games for each version, counting the checks of a higher
   entry in the first 480 s. `buffer` 1: 4,460 to 66,530, mean 21,800. `buffer` 0: 2,008 to 8,397, mean 5,500.
 - Not known: which spots do it. A structure that stands close to the spot is a guess.
-- It cost less than it looks. In eight recorded games Harrow's basic fabbers stood still with no new building near for 2% of the time from 200 to 600 s, and 13%
-  from 600 to 800 s, against 3% to 7% for Q-Uber's.
+- It cost less than it looks. In eight recorded games Harrow's basic fabbers stood still with no new building near for 3% of the time from 200 to 600 s, and 9% to
+  11% from 600 to 1,000 s, against 3% to 8% for Q-Uber's.
 
 ### G34. The base threat response keeps most of the army out of the attack groups
 - Docs: "The unit pool" says that a base under threat pulls every mobile land and air unit out of the pool. It is one line among the ways a unit leaves, marked as
