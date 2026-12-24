@@ -601,6 +601,31 @@ Eight openings to 660 s, in the real client, on Experiencia, Haze, Hemlock, and 
 
 It walks because each entry takes the site nearest to the main base, not to the builder. It stands still because its extractor entry ends at 8 extractors and its power
 entries at their caps, and because it assists only with energy banked. Three options now deal with that: `com_near`, `com_mine`, and `lend_com`.
+Eight more openings on the same maps, with all three on (45, 20, and 0.1), changed little: 53%, 67%, 35%, and 42% building in the same four periods.
+
+### Screen s3: 16 more changes, on m2b
+
+The same 768 games as s2, with m2b as the base. It stood at 73%: 69% on Hybrid, 84% on Land, and 67% on Orbital maps, against 57%, 75%, and 55% for m2a. One
+standard error is 1.9 points, and no change passed 1.5 of them. So m2b stays as it is for full-length games.
+
+| Change | All | Hybrid | Land | Orbital | Settings |
+|---|---|---|---|---|---|
+| Attack with 5 units, not 3 | +2.2 | +6.0 | +0.2 | +0.4 | `att_min=5` |
+| Fewer fabbers on extractors at a time | +1.7 | -0.6 | -0.4 | +6.1 | `mine_n=6` |
+| More Infernos | +1.4 | +4.4 | -1.8 | +1.7 | `inferno=0.35` |
+| More Sparks | +0.9 | +5.0 | -1.8 | -0.6 | `spark=0.9` |
+| Fewer air factories | +0.6 | +2.7 | -1.8 | +0.9 | `air_more=0.2` |
+| Attack stronger enemies too | +0.6 | -1.7 | 0.0 | +3.6 | `beh_band=1.6 beh_host=3` |
+| More land fabbers | -0.1 | +0.1 | -0.4 | +0.2 | `fab_early=5 fab_free=5` |
+| Idle builders assist only with the energy store nearly full | -0.2 | +1.7 | +0.9 | -3.3 | `lend=0.9` |
+| Still more factories with one planet | -0.3 | -0.8 | -3.7 | +3.6 | `fac_alone=0.6` |
+| Less power | -0.6 | +0.6 | -4.2 | +1.7 | `pw_mex=0.42 pw_cap=0.7` |
+| Fewer factories on banked metal | -1.1 | -2.1 | -1.3 | +0.3 | `fac_hot=0.45` |
+| Two power plants in the opening, not three | -1.4 | -1.8 | -0.6 | -1.7 | `open_pw=2` |
+| More bots | -2.4 | -5.5 | +0.9 | -2.6 | `heavy=0.6` |
+| A lower `neural_data_mod` | -2.6 | -2.4 | -0.4 | -5.0 | `neural=0.7` |
+| More towers | -2.6 | -0.5 | -2.6 | -4.7 | `tower=0.1` |
+| Late factories at 25% metal | -2.6 | -3.1 | +2.1 | -6.8 | `late_m=0.25` |
 
 ## Settings of the recent versions
 
