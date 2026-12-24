@@ -1,8 +1,8 @@
 """What the factories build"""
 from conditions import (
-    AIR_FABBERS, BEAMS, EXTRACTORS, FABBERS, FABBERS_2, FREE_PLANET, HEAVY_WORKS, LAND, LAND_WORKS, MANY_PLANETS, NO_LAND, NO_SEA, ORBITAL_FABBERS,
+    AIR_FABBERS, BEAMS, DEEP_EXTRACTORS, DOX, EXTRACTORS, FABBERS, FABBERS_2, FREE_PLANET, HEAVY_WORKS, LAND, LAND_WORKS, MANY_PLANETS, NO_LAND, NO_SEA, ORBITAL_FABBERS,
     ORBITAL_FIGHTERS, RAIDERS_AIR, ROOM_LEFT, SEA, SEA_FABBERS, UNREACHED_SPOT, WARSHIPS, YARDS, always, count, count_all, enemy_ratio, entry,
-    metal_banked, ratio, seen, yes)
+    metal_banked, pool, ratio, seen, yes)
 
 BOT, TANK, AIR, SHIP = ["BasicBotFactory"], ["BasicVehicleFactory"], ["BasicAirFactory"], ["BasicNavalFactory"]
 TANK_2, AIR_2, SHIP_2 = ["HwVehicleWorks2"], ["HwAirWorks2"], ["HwNavalWorks2"]
@@ -84,7 +84,9 @@ class Factories:
     def land_units(self):
         p = self.p
         flown, swarmed = (enemy_ratio(">", p[k], "Air", "AntiAir") for k in ("aa_ratio", "aa_panic"))
-        return [
+        guard = [make("Picket Dox", "HwDox", 470, BOT, [
+            [count(FABBERS, ">=", 3, False), count(DOX, "<", p["picket"] * p["picket_n"])]])] if p["picket"] else []
+        return guard + [
             make("Skitter", "HwSkitter", 460, TANK, [[count("Scout & Land & Mobile", "<", p["eyes_land"])]], n=1),
             make("Spinner Sky", "HwSpinner", 435, TANK, [
                 [flown, ratio(FLAK_UNITS, LAND_UNITS, "<", 0.25)], [swarmed, ratio(FLAK_UNITS, LAND_UNITS, "<", 0.5)]], n=3, shared="hw-aa"),
@@ -111,17 +113,19 @@ class Factories:
 
     def sea_units(self):
         p = self.p
+        few = [pool(WARSHIPS, "<", p["idle_ships"])] if p["idle_ships"] else []   # ships that find no target only pile up
         return [
-            make("Narwhal", "HwNarwhal", 400, SHIP, [[ratio("Naval & AirDefense & Mobile & Basic", WARSHIPS, "<", p["frig"])]]),
-            make("Barracuda", "HwBarracuda", 395, SHIP, [[ratio("Sub & Naval & Mobile", WARSHIPS, "<", p["subs"])]]),
-            make("Orca", "HwOrca", 390, SHIP, [[always()]]),
+            make("Narwhal", "HwNarwhal", 400, SHIP, [[ratio("Naval & AirDefense & Mobile & Basic", WARSHIPS, "<", p["frig"])] + few]),
+            make("Barracuda", "HwBarracuda", 395, SHIP, [[ratio("Sub & Naval & Mobile", WARSHIPS, "<", p["subs"])] + few]),
+            make("Orca", "HwOrca", 390, SHIP, [few or [always()]]),
         ]
 
     def heavy_units(self):
+        few = [count(DEEP_EXTRACTORS, ">=", self.p["hold2"])] if self.p["hold2"] else []   # advanced extractors before advanced tanks
         return [
-            make("Storm", "HwStorm", 430, TANK_2, [[seen(RAIDERS_AIR), ratio("Tank & Advanced & AirDefense & Mobile", TANKS_2, "<", 0.1)]], n=1),
-            make("Vanguard", "HwVanguard", 410, TANK_2, [[ratio("Tank & Heavy & Advanced & Mobile", TANKS_2, "<", self.p["van"])]]),
-            make("Leveler", "HwLeveler", 400, TANK_2, [[always()]]),
+            make("Storm", "HwStorm", 430, TANK_2, [[seen(RAIDERS_AIR), ratio("Tank & Advanced & AirDefense & Mobile", TANKS_2, "<", 0.1)] + few], n=1),
+            make("Vanguard", "HwVanguard", 410, TANK_2, [[ratio("Tank & Heavy & Advanced & Mobile", TANKS_2, "<", self.p["van"])] + few]),
+            make("Leveler", "HwLeveler", 400, TANK_2, [few or [always()]]),
             make("Phoenix", "HwPhoenix", 410, AIR_2, [[ratio("Fighter & Advanced & Mobile", "Gunship & Mobile", "<", 0.5)]]),
             make("Kestrel", "HwKestrel", 400, AIR_2, [[always()]]),
             make("Leviathan", "HwLeviathan", 400, SHIP_2, [[always()]]),

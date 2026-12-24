@@ -1,6 +1,7 @@
 """Short names for the unit types, tests, and placement rules in Harrow's entries. Each function returns a piece of build JSON."""
 
 EXTRACTORS = "Structure & MetalProduction"
+DEEP_EXTRACTORS = "Structure & MetalProduction & Advanced"
 POWER = "Structure & EnergyProduction"
 WORKS = "Factory & Construction & Basic & Structure - Orbital"
 HEAVY_WORKS = "Factory & Construction & Advanced & Structure - Orbital"
@@ -28,6 +29,7 @@ AIR_FABBERS = "Fabber & Basic & Mobile & Air"
 SEA_FABBERS = "Fabber & Naval & Mobile"
 ORBITAL_FABBERS = "Orbital & Fabber & Mobile"
 
+DOX = "Bot & Land & Offense & Basic & Mobile & Custom58 - Heavy - Artillery - AirDefense - SelfDestruct"
 HOME_ARMY = "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout"
 RAIDERS_AIR = "Air & Mobile & Offense - Scout"
 ORBITAL_FLEET = "Orbital & Mobile & Offense"

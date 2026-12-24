@@ -29,7 +29,7 @@ PARAMS = {
     "grid": 2, "grid_e": 0.5,
     # advanced factories and extractors
     "adv_mex": 28, "adv_lo": 2, "adv_fac": 4, "adv_metal": 0.25, "hands2": 2, "sink": 2, "sink_m": 0.65, "sink_adv": 10,
-    "deep_n": 3, "deep_hi": 2, "deep_area": 1, "deep_com": 9, "dc_fac": 4, "dc_m": 0.2, "dc_hi": 3,
+    "hold2": 0, "deep_n": 3, "deep_hi": 2, "deep_area": 1, "deep_com": 9, "dc_fac": 4, "dc_m": 0.2, "dc_hi": 3, "dc_near": 0,
     # towers, radar, and scouts
     "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "umb": 0.8, "umb_max": 16, "anti": 1, "anti_mex": 20, "radar_mex": 14,
     "eyes": 2, "eyes_land": 1, "recon": 1,
@@ -38,6 +38,7 @@ PARAMS = {
     # attacks
     "att_min": 12, "att_mid": 28, "att_big": 55, "beh_band": 0.8, "beh_host": 1.3, "close": "Close", "rain": 20, "fleet_min": 2, "fleet_pool": 3,
     "away_n": 12, "cross": 8, "cross_home": 60, "cross2": 0, "cross2_n": 20,
+    "wave": 0.0, "picket": 0, "picket_n": 3, "idle_ships": 0,
     # other planets and orbit
     "pad_mex": 20, "pad_fac": 4, "crowd": 1, "crowd_fac": 3, "crowd_safe": 0.0, "settle_n": 1, "step2": 1, "gate_any": 2, "gate_pri": 985,
     "sky": 24, "pads": 0, "pads_mex": 14, "fleet_sky": 60, "yard": 0, "yard_pri": 1000, "lasers": 8, "laser_n": 3,

@@ -108,7 +108,8 @@ class Fabbers:
         if p["deep_com"]:   # a Commander can't carry out AreaBuild
             mines.append(entry("Deep Mine Commander", "AdvancedMetalExtractor", 872, COMMANDER, [
                 [ADVANCED_SPOT, count(EXTRACTORS, ">=", p["deep_com"]), count(WORKS, ">=", p["dc_fac"]), metal_banked(p["dc_m"])]],
-                               helpers=(0, p["dc_hi"]), sort="FromBuilder", placement=free))
+                               helpers=(0, p["dc_hi"]), sort="FromBuilder",
+                               placement=rules("FromBaseCenter", near=("Commander", p["dc_near"])) if p["dc_near"] else free))
         return mines
 
     def grid(self):

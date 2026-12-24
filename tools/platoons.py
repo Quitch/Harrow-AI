@@ -1,6 +1,6 @@
 """Which groups the units form, and what each group does"""
 from conditions import (
-    CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, GATES, NO_ENEMY_HERE, ORBITAL_FABBERS, PADS, SILOS, WORKS, check, count, count_all, enemy_ratio,
+    CANNONS, DOX, ENEMY_HERE, EXTRACTORS, FABBERS, GATES, NO_ENEMY_HERE, ORBITAL_FABBERS, PADS, SILOS, WORKS, check, count, count_all, enemy_ratio,
     in_transit, no, pool, value, yes)
 
 SURFACE, SKY, ORBIT = "WL_AnySurface", "WL_Air", "WL_Orbital"
@@ -55,7 +55,7 @@ class Platoons:
             "HarrowSky": row(self.orbital_fighters, 3, 40)}
         options = (("silo", "HarrowStrike", row(SILOS, p["strike_n"], max(p["strike_n"], p["strike_max"]))),
                    ("pads", "HarrowSkyFleet", row(self.orbital_fighters, 6, 60)), ("yard", "HarrowBeams", row(self.beams, p["laser_n"], 20)),
-                   ("won_cannon", "HarrowVolley", row(CANNONS, 1, 1)), ("recon", "HarrowArkyd", row(self.eyes, 1, 1)))
+                   ("won_cannon", "HarrowVolley", row(CANNONS, 1, 1)), ("picket", "HarrowPicket", row(DOX, p["picket_n"], p["picket_n"])), ("recon", "HarrowArkyd", row(self.eyes, 1, 1)))
         one.update({name: squad for option, name, squad in options if (self.silo if option == "silo" else p[option])})
         return {
             "HarrowBand": self.host(30), "HarrowHost": self.host(70), "HarrowHorde": self.host(160),
@@ -74,10 +74,20 @@ class Platoons:
 
         def attack(name, priority, fewest, *more):
             return form(name, "Harrow" + name, priority, "LandAttack", [[ENEMY_HERE, pool(self.army, ">=", fewest), *more, self.can_attack]], layers=[SURFACE])
-        return [
-            attack("Horde", 300, p["att_big"]),
-            attack("Host", 290, p["att_mid"], enemy_ratio("<", p["beh_host"])),
-            attack("Band", 280, p["att_min"], enemy_ratio("<", p["beh_band"])),
+        big, mid, few, waves = [], [], [], []
+        if p["wave"]:   # a group waits until it is this share of the whole army, or a long train of small groups dies one at a time
+            size = p["att_big"]
+            big, mid, few = ([count(self.army, "<", n / p["wave"], False)] for n in (size, p["att_mid"], p["att_min"]))
+            for step, name in enumerate(("Wave", "Flood")):
+                least = size * 2 ** (step + 1)
+                more = [count(self.army, "<", least / p["wave"], False)] if not step else []
+                waves.append(form(name, "HarrowHorde", 302 + step, "LandAttack", [
+                    [ENEMY_HERE, pool(self.army, ">=", least if not step else 150), *more, self.can_attack]], layers=[SURFACE]))
+        picket = [form("Picket", "HarrowPicket", 320, "Patrol", [[pool(DOX, ">=", p["picket_n"])]], n=p["picket"])] if p["picket"] else []
+        return picket + waves + [
+            attack("Horde", 300, p["att_big"], *big),
+            attack("Host", 290, p["att_mid"], enemy_ratio("<", p["beh_host"]), *mid),
+            attack("Band", 280, p["att_min"], enemy_ratio("<", p["beh_band"]), *few),
         ]
 
     def scouting(self):
