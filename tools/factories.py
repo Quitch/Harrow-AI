@@ -31,6 +31,10 @@ class Factories:
 
     # --- fabbers
 
+    def safe(self):
+        """Raiders kill fabbers as fast as they are made while the enemy's army is this much larger"""
+        return [enemy_ratio("<", self.p["fab_safe"])] if self.p["fab_safe"] else []
+
     def land_hands(self):
         p = self.p
         out = []
@@ -39,6 +43,7 @@ class Factories:
             if p["fab_free"]:   # past the first few, more fabbers only while there is somewhere to expand to
                 early = [[count(FABBERS, "<", p["fab_free"])], early[0] + [ROOM_LEFT]]
                 steady.append(ROOM_LEFT)
+            steady += self.safe()
             out += [make(kind + " Hands Early", key, 500, builders, early), make(kind + " Hands", key, 440, builders, [steady], n=1)]
         if p["vfab"]:   # a tank works fabber is the one that can raise the heavy works
             out.append(make("Tank Hands Master", "HwTankFab", 505, TANK, [
@@ -59,7 +64,7 @@ class Factories:
                 [count(AIR_FABBERS, "<", p["air_fab"])],
                 [count(LAND_WORKS, "<", 1), count(AIR_FABBERS, "<", p["wet_fab"]), count(EXTRACTORS, ">=", 6)]]), n=1),
             make("Air Divers", "HwAirFab", 499, AIR, self.dry_or_few([
-                [count(AIR_FABBERS, "<", p["dive"]), UNREACHED_SPOT, ratio(AIR_FABBERS, EXTRACTORS, "<", 0.6)],
+                [count(AIR_FABBERS, "<", p["dive"]), UNREACHED_SPOT, ratio(AIR_FABBERS, EXTRACTORS, "<", 0.6)] + self.safe(),
                 [count(EXTRACTORS, "<", 3), count(AIR_FABBERS, "<", 6)]]), n=2),
         ]
 
