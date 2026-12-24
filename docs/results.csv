@@ -2403,3 +2403,243 @@ p10g,p10g-x11110000,qUber,Haze,land,0,win,16.3
 p10g,p10g-x11110000,qUber,Lost Temple,land,1,loss,21.8
 p10g,p10g-x11110000,qUber,Rotunda,land,0,draw,35.0
 p10g,p10g-x11110000,qUber,Maginot,land,1,win,19.2
+ms-m1-Absurd/land,m1,Absurd,Blitz,land,0,loss,28.5
+ms-m1-Absurd/land,m1,Absurd,Blitz,land,1,win,11.4
+ms-m1-Absurd/land,m1,Absurd,Canyon,land,0,win,21.1
+ms-m1-Absurd/land,m1,Absurd,Canyon,land,1,win,15.9
+ms-m1-Absurd/land,m1,Absurd,Castle,land,0,win,23.1
+ms-m1-Absurd/land,m1,Absurd,Castle,land,1,win,15.0
+ms-m1-Absurd/land,m1,Absurd,Centax-3,land,0,win,12.7
+ms-m1-Absurd/land,m1,Absurd,Centax-3,land,1,win,17.2
+ms-m1-Absurd/land,m1,Absurd,City of Walkways,land,0,win,15.8
+ms-m1-Absurd/land,m1,Absurd,City of Walkways,land,1,win,13.7
+ms-m1-Absurd/land,m1,Absurd,Complaint Department,land,0,win,13.0
+ms-m1-Absurd/land,m1,Absurd,Complaint Department,land,1,win,13.7
+ms-m1-Absurd/land,m1,Absurd,Demi-Mirum,land,0,loss,21.8
+ms-m1-Absurd/land,m1,Absurd,Demi-Mirum,land,1,loss,37.1
+ms-m1-Absurd/land,m1,Absurd,Devil's Causeway,land,0,win,21.0
+ms-m1-Absurd/land,m1,Absurd,Devil's Causeway,land,1,draw,60.0
+ms-m1-Absurd/land,m1,Absurd,Fluviaat,land,0,win,15.6
+ms-m1-Absurd/land,m1,Absurd,Fluviaat,land,1,win,26.4
+ms-m1-Absurd/land,m1,Absurd,Fossil,land,0,win,13.7
+ms-m1-Absurd/land,m1,Absurd,Fossil,land,1,win,12.5
+ms-m1-Absurd/land,m1,Absurd,Haze,land,0,win,14.4
+ms-m1-Absurd/land,m1,Absurd,Haze,land,1,win,10.9
+ms-m1-Absurd/land,m1,Absurd,Hyde,land,0,win,26.6
+ms-m1-Absurd/land,m1,Absurd,Hyde,land,1,win,20.2
+ms-m1-Absurd/land,m1,Absurd,Janus,land,0,win,18.9
+ms-m1-Absurd/land,m1,Absurd,Janus,land,1,win,13.2
+ms-m1-Absurd/land,m1,Absurd,Line,land,0,win,34.8
+ms-m1-Absurd/land,m1,Absurd,Line,land,1,win,19.0
+ms-m1-Absurd/land,m1,Absurd,Lost Temple,land,0,win,19.5
+ms-m1-Absurd/land,m1,Absurd,Lost Temple,land,1,win,15.9
+ms-m1-Absurd/land,m1,Absurd,Maginot,land,0,win,16.4
+ms-m1-Absurd/land,m1,Absurd,Maginot,land,1,win,15.2
+ms-m1-Absurd/land,m1,Absurd,Moment,land,0,win,17.8
+ms-m1-Absurd/land,m1,Absurd,Moment,land,1,win,17.1
+ms-m1-Absurd/land,m1,Absurd,Rotunda,land,0,win,13.6
+ms-m1-Absurd/land,m1,Absurd,Rotunda,land,1,win,14.3
+ms-m1-Absurd/land,m1,Absurd,Spindel Range,land,0,win,13.9
+ms-m1-Absurd/land,m1,Absurd,Spindel Range,land,1,win,16.1
+ms-m1-Absurd/land,m1,Absurd,Tartarus,land,0,win,12.8
+ms-m1-Absurd/land,m1,Absurd,Tartarus,land,1,win,19.1
+ms-m1-Absurd/land,m1,Absurd,Threshold,land,0,win,17.1
+ms-m1-Absurd/land,m1,Absurd,Threshold,land,1,win,18.4
+ms-m1-Absurd/land,m1,Absurd,Tropics,land,0,win,15.5
+ms-m1-Absurd/land,m1,Absurd,Tropics,land,1,win,12.6
+ms-m1-Absurd/land,m1,Absurd,Turnpike,land,0,win,16.5
+ms-m1-Absurd/land,m1,Absurd,Turnpike,land,1,win,15.8
+ms-m1-Absurd/land,m1,Absurd,Undergrowth,land,0,win,14.3
+ms-m1-Absurd/land,m1,Absurd,Undergrowth,land,1,win,19.8
+ms-m1-Absurd/hybrid,m1,Absurd,Amplus,hybrid,0,win,27.4
+ms-m1-Absurd/hybrid,m1,Absurd,Amplus,hybrid,0,win,23.7
+ms-m1-Absurd/hybrid,m1,Absurd,Amplus,hybrid,1,win,27.4
+ms-m1-Absurd/hybrid,m1,Absurd,Amplus,hybrid,1,win,14.2
+ms-m1-Absurd/hybrid,m1,Absurd,Bayrange,hybrid,0,win,18.6
+ms-m1-Absurd/hybrid,m1,Absurd,Bayrange,hybrid,0,win,15.8
+ms-m1-Absurd/hybrid,m1,Absurd,Bayrange,hybrid,1,win,14.7
+ms-m1-Absurd/hybrid,m1,Absurd,Bayrange,hybrid,1,win,22.3
+ms-m1-Absurd/hybrid,m1,Absurd,Clutch II,hybrid,0,win,30.9
+ms-m1-Absurd/hybrid,m1,Absurd,Clutch II,hybrid,0,win,28.7
+ms-m1-Absurd/hybrid,m1,Absurd,Clutch II,hybrid,1,draw,60.0
+ms-m1-Absurd/hybrid,m1,Absurd,Clutch II,hybrid,1,win,32.3
+ms-m1-Absurd/hybrid,m1,Absurd,Fractured Islands,hybrid,0,win,15.8
+ms-m1-Absurd/hybrid,m1,Absurd,Fractured Islands,hybrid,0,win,12.1
+ms-m1-Absurd/hybrid,m1,Absurd,Fractured Islands,hybrid,1,win,22.4
+ms-m1-Absurd/hybrid,m1,Absurd,Fractured Islands,hybrid,1,win,20.8
+ms-m1-Absurd/hybrid,m1,Absurd,Gargantuan,hybrid,0,win,20.0
+ms-m1-Absurd/hybrid,m1,Absurd,Gargantuan,hybrid,0,win,14.6
+ms-m1-Absurd/hybrid,m1,Absurd,Gargantuan,hybrid,1,win,13.3
+ms-m1-Absurd/hybrid,m1,Absurd,Gargantuan,hybrid,1,win,12.9
+ms-m1-Absurd/hybrid,m1,Absurd,Kelvin,hybrid,0,win,25.3
+ms-m1-Absurd/hybrid,m1,Absurd,Kelvin,hybrid,0,win,28.1
+ms-m1-Absurd/hybrid,m1,Absurd,Kelvin,hybrid,1,win,17.5
+ms-m1-Absurd/hybrid,m1,Absurd,Kelvin,hybrid,1,loss,20.7
+ms-m1-Absurd/hybrid,m1,Absurd,Meso,hybrid,0,win,14.6
+ms-m1-Absurd/hybrid,m1,Absurd,Meso,hybrid,0,win,15.0
+ms-m1-Absurd/hybrid,m1,Absurd,Meso,hybrid,1,win,16.0
+ms-m1-Absurd/hybrid,m1,Absurd,Meso,hybrid,1,win,13.2
+ms-m1-Absurd/hybrid,m1,Absurd,Outreach,hybrid,0,win,13.3
+ms-m1-Absurd/hybrid,m1,Absurd,Outreach,hybrid,0,win,16.2
+ms-m1-Absurd/hybrid,m1,Absurd,Outreach,hybrid,1,win,15.7
+ms-m1-Absurd/hybrid,m1,Absurd,Outreach,hybrid,1,win,14.7
+ms-m1-Absurd/hybrid,m1,Absurd,Pacific,hybrid,0,win,16.8
+ms-m1-Absurd/hybrid,m1,Absurd,Pacific,hybrid,0,loss,17.1
+ms-m1-Absurd/hybrid,m1,Absurd,Pacific,hybrid,1,win,15.4
+ms-m1-Absurd/hybrid,m1,Absurd,Pacific,hybrid,1,win,13.3
+ms-m1-Absurd/hybrid,m1,Absurd,Riptide,hybrid,0,win,15.3
+ms-m1-Absurd/hybrid,m1,Absurd,Riptide,hybrid,0,win,19.2
+ms-m1-Absurd/hybrid,m1,Absurd,Riptide,hybrid,1,win,12.8
+ms-m1-Absurd/hybrid,m1,Absurd,Riptide,hybrid,1,win,19.3
+ms-m1-Absurd/hybrid,m1,Absurd,Shard,hybrid,0,win,14.5
+ms-m1-Absurd/hybrid,m1,Absurd,Shard,hybrid,0,win,15.7
+ms-m1-Absurd/hybrid,m1,Absurd,Shard,hybrid,1,win,13.5
+ms-m1-Absurd/hybrid,m1,Absurd,Shard,hybrid,1,win,14.9
+ms-m1-Absurd/hybrid,m1,Absurd,Skaro,hybrid,0,win,42.9
+ms-m1-Absurd/hybrid,m1,Absurd,Skaro,hybrid,0,win,27.1
+ms-m1-Absurd/hybrid,m1,Absurd,Skaro,hybrid,1,win,15.2
+ms-m1-Absurd/hybrid,m1,Absurd,Skaro,hybrid,1,win,17.6
+ms-m1-qUber/land,m1,qUber,Blitz,land,0,win,18.2
+ms-m1-qUber/land,m1,qUber,Blitz,land,1,loss,19.5
+ms-m1-qUber/land,m1,qUber,Canyon,land,0,win,26.0
+ms-m1-qUber/land,m1,qUber,Canyon,land,1,win,21.3
+ms-m1-qUber/land,m1,qUber,Castle,land,0,win,20.6
+ms-m1-qUber/land,m1,qUber,Castle,land,1,win,12.9
+ms-m1-qUber/land,m1,qUber,Centax-3,land,0,win,11.1
+ms-m1-qUber/land,m1,qUber,Centax-3,land,1,loss,23.7
+ms-m1-qUber/land,m1,qUber,City of Walkways,land,0,win,19.1
+ms-m1-qUber/land,m1,qUber,City of Walkways,land,1,win,21.3
+ms-m1-qUber/land,m1,qUber,Complaint Department,land,0,win,24.2
+ms-m1-qUber/land,m1,qUber,Complaint Department,land,1,win,17.2
+ms-m1-qUber/land,m1,qUber,Demi-Mirum,land,0,loss,19.0
+ms-m1-qUber/land,m1,qUber,Demi-Mirum,land,1,loss,29.7
+ms-m1-qUber/land,m1,qUber,Devil's Causeway,land,0,win,18.1
+ms-m1-qUber/land,m1,qUber,Devil's Causeway,land,1,loss,27.2
+ms-m1-qUber/land,m1,qUber,Fluviaat,land,0,win,17.6
+ms-m1-qUber/land,m1,qUber,Fluviaat,land,1,draw,60.0
+ms-m1-qUber/land,m1,qUber,Fossil,land,0,win,17.9
+ms-m1-qUber/land,m1,qUber,Fossil,land,1,loss,17.4
+ms-m1-qUber/land,m1,qUber,Haze,land,0,loss,31.0
+ms-m1-qUber/land,m1,qUber,Haze,land,1,loss,20.8
+ms-m1-qUber/land,m1,qUber,Hyde,land,0,loss,29.4
+ms-m1-qUber/land,m1,qUber,Hyde,land,1,loss,34.9
+ms-m1-qUber/land,m1,qUber,Janus,land,0,win,26.2
+ms-m1-qUber/land,m1,qUber,Janus,land,1,loss,27.5
+ms-m1-qUber/land,m1,qUber,Line,land,0,win,29.7
+ms-m1-qUber/land,m1,qUber,Line,land,1,loss,20.3
+ms-m1-qUber/land,m1,qUber,Lost Temple,land,0,win,29.4
+ms-m1-qUber/land,m1,qUber,Lost Temple,land,1,win,18.2
+ms-m1-qUber/land,m1,qUber,Maginot,land,0,loss,28.2
+ms-m1-qUber/land,m1,qUber,Maginot,land,1,win,13.4
+ms-m1-qUber/land,m1,qUber,Moment,land,0,win,18.2
+ms-m1-qUber/land,m1,qUber,Moment,land,1,win,21.6
+ms-m1-qUber/land,m1,qUber,Rotunda,land,0,win,24.0
+ms-m1-qUber/land,m1,qUber,Rotunda,land,1,win,18.6
+ms-m1-qUber/land,m1,qUber,Spindel Range,land,0,win,20.6
+ms-m1-qUber/land,m1,qUber,Spindel Range,land,1,loss,20.3
+ms-m1-qUber/land,m1,qUber,Tartarus,land,0,win,26.8
+ms-m1-qUber/land,m1,qUber,Tartarus,land,1,win,14.7
+ms-m1-qUber/land,m1,qUber,Threshold,land,0,loss,36.0
+ms-m1-qUber/land,m1,qUber,Threshold,land,1,win,18.0
+ms-m1-qUber/land,m1,qUber,Tropics,land,0,win,15.8
+ms-m1-qUber/land,m1,qUber,Tropics,land,1,win,24.3
+ms-m1-qUber/land,m1,qUber,Turnpike,land,0,loss,27.7
+ms-m1-qUber/land,m1,qUber,Turnpike,land,1,win,8.6
+ms-m1-qUber/land,m1,qUber,Undergrowth,land,0,loss,25.5
+ms-m1-qUber/land,m1,qUber,Undergrowth,land,1,loss,24.2
+ms-m1-Absurd/orbital,m1,Absurd,Basilica,orbital,0,win,18.8
+ms-m1-Absurd/orbital,m1,Absurd,Basilica,orbital,0,win,19.5
+ms-m1-Absurd/orbital,m1,Absurd,Basilica,orbital,0,win,17.9
+ms-m1-Absurd/orbital,m1,Absurd,Basilica,orbital,1,win,55.0
+ms-m1-Absurd/orbital,m1,Absurd,Basilica,orbital,1,win,14.7
+ms-m1-Absurd/orbital,m1,Absurd,Basilica,orbital,1,win,15.8
+ms-m1-Absurd/orbital,m1,Absurd,Duelist System,orbital,0,win,14.8
+ms-m1-Absurd/orbital,m1,Absurd,Duelist System,orbital,0,win,17.1
+ms-m1-Absurd/orbital,m1,Absurd,Duelist System,orbital,0,win,13.3
+ms-m1-Absurd/orbital,m1,Absurd,Duelist System,orbital,1,win,17.9
+ms-m1-Absurd/orbital,m1,Absurd,Duelist System,orbital,1,loss,25.0
+ms-m1-Absurd/orbital,m1,Absurd,Duelist System,orbital,1,loss,15.1
+ms-m1-Absurd/orbital,m1,Absurd,EVAK,orbital,0,loss,15.9
+ms-m1-Absurd/orbital,m1,Absurd,EVAK,orbital,0,loss,23.1
+ms-m1-Absurd/orbital,m1,Absurd,EVAK,orbital,0,loss,14.7
+ms-m1-Absurd/orbital,m1,Absurd,EVAK,orbital,1,loss,21.4
+ms-m1-Absurd/orbital,m1,Absurd,EVAK,orbital,1,loss,15.4
+ms-m1-Absurd/orbital,m1,Absurd,EVAK,orbital,1,loss,20.2
+ms-m1-Absurd/orbital,m1,Absurd,EVAK-TWO,orbital,0,loss,38.3
+ms-m1-Absurd/orbital,m1,Absurd,EVAK-TWO,orbital,0,win,16.9
+ms-m1-Absurd/orbital,m1,Absurd,EVAK-TWO,orbital,0,win,19.8
+ms-m1-Absurd/orbital,m1,Absurd,EVAK-TWO,orbital,1,draw,60.0
+ms-m1-Absurd/orbital,m1,Absurd,EVAK-TWO,orbital,1,win,21.0
+ms-m1-Absurd/orbital,m1,Absurd,EVAK-TWO,orbital,1,draw,60.0
+ms-m1-Absurd/orbital,m1,Absurd,Experiencia,orbital,0,win,22.9
+ms-m1-Absurd/orbital,m1,Absurd,Experiencia,orbital,0,win,19.7
+ms-m1-Absurd/orbital,m1,Absurd,Experiencia,orbital,0,win,18.6
+ms-m1-Absurd/orbital,m1,Absurd,Experiencia,orbital,1,win,41.6
+ms-m1-Absurd/orbital,m1,Absurd,Experiencia,orbital,1,win,21.0
+ms-m1-Absurd/orbital,m1,Absurd,Experiencia,orbital,1,loss,36.2
+ms-m1-Absurd/orbital,m1,Absurd,Hemlock,orbital,0,win,21.9
+ms-m1-Absurd/orbital,m1,Absurd,Hemlock,orbital,0,win,23.3
+ms-m1-Absurd/orbital,m1,Absurd,Hemlock,orbital,0,win,35.5
+ms-m1-Absurd/orbital,m1,Absurd,Hemlock,orbital,1,win,22.0
+ms-m1-Absurd/orbital,m1,Absurd,Hemlock,orbital,1,win,15.1
+ms-m1-Absurd/orbital,m1,Absurd,Hemlock,orbital,1,win,15.3
+ms-m1-Absurd/orbital,m1,Absurd,Roc,orbital,0,win,19.6
+ms-m1-Absurd/orbital,m1,Absurd,Roc,orbital,0,win,18.4
+ms-m1-Absurd/orbital,m1,Absurd,Roc,orbital,0,win,16.5
+ms-m1-Absurd/orbital,m1,Absurd,Roc,orbital,1,win,14.6
+ms-m1-Absurd/orbital,m1,Absurd,Roc,orbital,1,win,15.0
+ms-m1-Absurd/orbital,m1,Absurd,Roc,orbital,1,win,17.1
+ms-m1-Absurd/orbital,m1,Absurd,Scarred Sands,orbital,0,win,20.8
+ms-m1-Absurd/orbital,m1,Absurd,Scarred Sands,orbital,0,win,19.9
+ms-m1-Absurd/orbital,m1,Absurd,Scarred Sands,orbital,0,win,15.2
+ms-m1-Absurd/orbital,m1,Absurd,Scarred Sands,orbital,1,win,34.8
+ms-m1-Absurd/orbital,m1,Absurd,Scarred Sands,orbital,1,win,17.8
+ms-m1-Absurd/orbital,m1,Absurd,Scarred Sands,orbital,1,win,13.9
+ms-m1-qUber/hybrid,m1,qUber,Amplus,hybrid,0,win,21.2
+ms-m1-qUber/hybrid,m1,qUber,Amplus,hybrid,0,win,13.3
+ms-m1-qUber/hybrid,m1,qUber,Amplus,hybrid,1,loss,18.4
+ms-m1-qUber/hybrid,m1,qUber,Amplus,hybrid,1,loss,25.6
+ms-m1-qUber/hybrid,m1,qUber,Bayrange,hybrid,0,win,19.4
+ms-m1-qUber/hybrid,m1,qUber,Bayrange,hybrid,0,win,20.5
+ms-m1-qUber/hybrid,m1,qUber,Bayrange,hybrid,1,loss,50.4
+ms-m1-qUber/hybrid,m1,qUber,Bayrange,hybrid,1,win,26.9
+ms-m1-qUber/hybrid,m1,qUber,Clutch II,hybrid,0,loss,26.7
+ms-m1-qUber/hybrid,m1,qUber,Clutch II,hybrid,0,win,23.2
+ms-m1-qUber/hybrid,m1,qUber,Clutch II,hybrid,1,loss,17.8
+ms-m1-qUber/hybrid,m1,qUber,Clutch II,hybrid,1,loss,22.1
+ms-m1-qUber/hybrid,m1,qUber,Fractured Islands,hybrid,0,loss,20.5
+ms-m1-qUber/hybrid,m1,qUber,Fractured Islands,hybrid,0,loss,17.1
+ms-m1-qUber/hybrid,m1,qUber,Fractured Islands,hybrid,1,win,17.4
+ms-m1-qUber/hybrid,m1,qUber,Fractured Islands,hybrid,1,win,21.3
+ms-m1-qUber/hybrid,m1,qUber,Gargantuan,hybrid,0,win,40.5
+ms-m1-qUber/hybrid,m1,qUber,Gargantuan,hybrid,0,win,18.9
+ms-m1-qUber/hybrid,m1,qUber,Gargantuan,hybrid,1,win,14.6
+ms-m1-qUber/hybrid,m1,qUber,Gargantuan,hybrid,1,win,31.6
+ms-m1-qUber/hybrid,m1,qUber,Kelvin,hybrid,0,loss,22.8
+ms-m1-qUber/hybrid,m1,qUber,Kelvin,hybrid,0,win,28.1
+ms-m1-qUber/hybrid,m1,qUber,Kelvin,hybrid,1,loss,25.0
+ms-m1-qUber/hybrid,m1,qUber,Kelvin,hybrid,1,win,11.6
+ms-m1-qUber/hybrid,m1,qUber,Meso,hybrid,0,loss,18.4
+ms-m1-qUber/hybrid,m1,qUber,Meso,hybrid,0,win,18.1
+ms-m1-qUber/hybrid,m1,qUber,Meso,hybrid,1,win,14.5
+ms-m1-qUber/hybrid,m1,qUber,Meso,hybrid,1,win,15.3
+ms-m1-qUber/hybrid,m1,qUber,Outreach,hybrid,0,win,18.6
+ms-m1-qUber/hybrid,m1,qUber,Outreach,hybrid,0,win,24.2
+ms-m1-qUber/hybrid,m1,qUber,Outreach,hybrid,1,loss,24.9
+ms-m1-qUber/hybrid,m1,qUber,Outreach,hybrid,1,loss,31.6
+ms-m1-qUber/hybrid,m1,qUber,Pacific,hybrid,0,loss,13.7
+ms-m1-qUber/hybrid,m1,qUber,Pacific,hybrid,0,loss,21.2
+ms-m1-qUber/hybrid,m1,qUber,Pacific,hybrid,1,win,13.8
+ms-m1-qUber/hybrid,m1,qUber,Pacific,hybrid,1,loss,17.4
+ms-m1-qUber/hybrid,m1,qUber,Riptide,hybrid,0,win,25.3
+ms-m1-qUber/hybrid,m1,qUber,Riptide,hybrid,0,win,25.6
+ms-m1-qUber/hybrid,m1,qUber,Riptide,hybrid,1,win,11.6
+ms-m1-qUber/hybrid,m1,qUber,Riptide,hybrid,1,win,17.4
+ms-m1-qUber/hybrid,m1,qUber,Shard,hybrid,0,win,11.9
+ms-m1-qUber/hybrid,m1,qUber,Shard,hybrid,0,win,19.2
+ms-m1-qUber/hybrid,m1,qUber,Shard,hybrid,1,win,15.9
+ms-m1-qUber/hybrid,m1,qUber,Shard,hybrid,1,win,12.6
+ms-m1-qUber/hybrid,m1,qUber,Skaro,hybrid,0,loss,18.6
+ms-m1-qUber/hybrid,m1,qUber,Skaro,hybrid,0,win,14.8
+ms-m1-qUber/hybrid,m1,qUber,Skaro,hybrid,1,win,23.9
+ms-m1-qUber/hybrid,m1,qUber,Skaro,hybrid,1,win,17.1

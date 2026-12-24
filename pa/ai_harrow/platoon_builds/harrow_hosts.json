@@ -105,36 +105,6 @@
       ]
     },
     {
-      "name": "Harrow Reivers",
-      "to_build": "HarrowReivers",
-      "instance_count": 4,
-      "priority": 295,
-      "task_type": "LandAttack",
-      "build_conditions": [
-        [
-          {
-            "test_type": "EnemySurfacePresenceOnPlanet",
-            "boolean": true
-          },
-          {
-            "test_type": "UnitPoolCount",
-            "unit_type_string0": "Bot & Land & Offense & Basic & Mobile & Custom58 - AirDefense - Heavy - Artillery - SelfDestruct",
-            "compare0": ">=",
-            "value0": 4,
-            "boolean": false
-          },
-          {
-            "test_type": "CanAttackWithPoolUnitsLand",
-            "string0": "WL_AnySurface",
-            "string1": "WL_AnySurface"
-          }
-        ]
-      ],
-      "target_layers": [
-        "WL_AnySurface"
-      ]
-    },
-    {
       "name": "Harrow Eye Land",
       "to_build": "HarrowEyeLand",
       "instance_count": -1,
@@ -294,7 +264,7 @@
             "test_type": "UnitPoolCount",
             "unit_type_string0": "Naval & Offense & Mobile & Custom58",
             "compare0": ">=",
-            "value0": 8,
+            "value0": 3,
             "boolean": false
           },
           {
@@ -326,6 +296,154 @@
             "boolean": false
           }
         ]
+      ]
+    },
+    {
+      "name": "Harrow Volley",
+      "to_build": "HarrowVolley",
+      "instance_count": -1,
+      "priority": 320,
+      "task_type": "UnitCannon",
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitPoolCount",
+            "unit_type_string0": "Structure & Factory & Artillery & Advanced",
+            "compare0": ">=",
+            "value0": 1,
+            "boolean": false
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Harrow Far Eye",
+      "to_build": "HarrowArkyd",
+      "instance_count": 1,
+      "priority": 330,
+      "task_type": "TransferReconToPlanet",
+      "build_conditions": [
+        [
+          {
+            "test_type": "OtherPlanetNeedsReconAssistance",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitPoolCount",
+            "unit_type_string0": "Orbital & Recon & Mobile & Custom58",
+            "compare0": ">=",
+            "value0": 1,
+            "boolean": false
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Harrow Sky Eye",
+      "to_build": "HarrowArkyd",
+      "instance_count": -1,
+      "priority": 205,
+      "task_type": "OrbitalRecon",
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitPoolCount",
+            "unit_type_string0": "Orbital & Recon & Mobile & Custom58",
+            "compare0": ">=",
+            "value0": 1,
+            "boolean": false
+          },
+          {
+            "test_type": "ThisPlanetNeedsReconAssistance",
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "UnitPoolCount",
+            "unit_type_string0": "Orbital & Recon & Mobile & Custom58",
+            "compare0": ">=",
+            "value0": 1,
+            "boolean": false
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Commander",
+            "compare0": "<",
+            "value0": 1,
+            "boolean": true
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Harrow Away Host",
+      "to_build": "HarrowHost",
+      "instance_count": -1,
+      "priority": 285,
+      "task_type": "LandAttack",
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Commander",
+            "compare0": "<",
+            "value0": 1,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitPoolCount",
+            "unit_type_string0": "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout",
+            "compare0": ">=",
+            "value0": 28,
+            "boolean": false
+          },
+          {
+            "test_type": "CanAttackWithPoolUnitsLand",
+            "string0": "WL_AnySurface",
+            "string1": "WL_AnySurface"
+          }
+        ]
+      ],
+      "target_layers": [
+        "WL_AnySurface"
+      ]
+    },
+    {
+      "name": "Harrow Away Band",
+      "to_build": "HarrowBand",
+      "instance_count": 3,
+      "priority": 284,
+      "task_type": "LandAttack",
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Commander",
+            "compare0": "<",
+            "value0": 1,
+            "boolean": true
+          },
+          {
+            "test_type": "EnemySurfacePresenceOnPlanet",
+            "boolean": false
+          },
+          {
+            "test_type": "UnitPoolCount",
+            "unit_type_string0": "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout",
+            "compare0": ">=",
+            "value0": 12,
+            "boolean": false
+          },
+          {
+            "test_type": "CanAttackWithPoolUnitsLand",
+            "string0": "WL_AnySurface",
+            "string1": "WL_AnySurface"
+          }
+        ]
+      ],
+      "target_layers": [
+        "WL_AnySurface"
       ]
     },
     {

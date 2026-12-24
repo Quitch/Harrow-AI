@@ -180,6 +180,27 @@
     "HwAvenger": {
       "spec_id": "/pa/units/orbital/orbital_fighter/orbital_fighter.json"
     },
+    "HwSilo": {
+      "spec_id": "/pa/units/land/nuke_launcher/nuke_launcher.json"
+    },
+    "HwRocket": {
+      "spec_id": "/pa/units/land/nuke_launcher/nuke_launcher_ammo.json"
+    },
+    "HwOrbitYard": {
+      "spec_id": "/pa/units/orbital/orbital_factory/orbital_factory.json"
+    },
+    "HwBeam": {
+      "spec_id": "/pa/units/orbital/orbital_laser/orbital_laser.json"
+    },
+    "HwCannon": {
+      "spec_id": "/pa/units/land/unit_cannon/unit_cannon.json"
+    },
+    "HwShield": {
+      "spec_id": "/pa/units/land/anti_nuke_launcher/anti_nuke_launcher.json"
+    },
+    "HwShieldRocket": {
+      "spec_id": "/pa/units/land/anti_nuke_launcher/anti_nuke_launcher_ammo.json"
+    },
     "HwCommander": {
       "unit_types": "Commander"
     },
