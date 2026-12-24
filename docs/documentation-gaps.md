@@ -332,3 +332,20 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 - Tested on 2026-12-24, build 124757, Harrow v Absurd on Canyon and EVAK, five minutes. Every extractor entry had the rule "at least 2 allied `Commander` within 200",
   which no site can meet. Harrow had 14 and 7 extractors at five minutes, as many as usual. So the engine doesn't apply them to extractors.
 - What it means for an author: no placement rule keeps fabbers away from a spot that the enemy holds. Only the entry's conditions can.
+
+### G36. `CanDeployNavalFromBase` can be false for the first minute on a planet that is all water
+- Docs: before the AI knows where an enemy is, the test "is true when the planet has water", and on a mirrored map it tests a route to the mirrored start points.
+  Nothing says that the answer can change while the first base is set up.
+- Seen on 2026-12-24, build 124757, on Pacific, with Harrow's opening logged. From one of the two start points it was true on the first two checks, false on the
+  next four or so, and true again once the base stood. In real time that was about 2.6 s of a game that runs at up to 20x. This happened in all four games from
+  that start point in two runs of six. An opening that waited for it built an air factory first.
+- Probable cause, not tested: the test starts from the base's rally spot, and that spot moves while the first base is set up.
+- What it means for an author: don't put it on the first naval factory. `CanDeployLandFromBase` false, and `CanFindPlaceToBuild` for the naval factory, are enough.
+  With those, six of six games opened with a naval factory.
+
+### G37. Does `buffer` count when a base is checked for room?
+- Docs: "a base with no free spot for the unit's footprint is skipped, before the item's conditions are read". They don't say whether the entry's `buffer` is part
+  of that footprint.
+- Seen on 2026-12-24, build 124757, on Pacific. With `buffer` 5, the naval factory's entry logged nothing for the first 70 s from one start point. With 2 or 0 it
+  was logged and built at the first check from that start point, in 8 of 8 games. So it probably counts. **Only one logged game with 5 so far:** to repeat before it goes
+  into the docs.

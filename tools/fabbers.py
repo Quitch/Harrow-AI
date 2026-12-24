@@ -33,9 +33,12 @@ class Fabbers:
 
     # --- shapes that many entries share
 
-    def factory(self, kind, name, priority, groups, n=1, shared=None):
-        buffer = self.p["sea_buf"] if kind == "sea" else 5
+    def factory(self, kind, name, priority, groups, n=1, shared=None, buffer=None):
+        if buffer is None:
+            buffer = self.p["sea_buf"] if kind == "sea" else 5
         key = FACTORY[kind]
+        if kind == "air" and self.p["blue"] and not name.startswith("Opening"):
+            groups = [g + [count(WORKS, ">=", 1)] for g in groups]
         if kind == "sea":
             groups = [g + may for g in groups for may in sailing(self.p["lake"], self.p["lake_r"])]
         return entry(name, key, priority, ANY, [g + [place(key)] for g in groups], n=n, helpers=(0, 3), shared=shared, placement=rules(buffer=buffer))
@@ -67,9 +70,9 @@ class Fabbers:
         ]
 
     def sea_first(self):
-        """In the first seconds of a game the AI knows where air works fit before it knows it of sea works. So with ships first, the Commander makes an
-        extractor and then looks again."""
-        return [[LAND], [NO_SEA], [count(EXTRACTORS, ">=", 1)]] if self.p["blue"] else [[]]
+        """In the first seconds of a game the AI may know where air works fit and not yet where sea works do. So with ships first, the Commander makes an
+        extractor and then looks again. No other air works may pass before the first works either: see factory()."""
+        return [[LAND], [NO_SEA, NO_METAL_SPOT], [count(EXTRACTORS, ">=", 1)]] if self.p["blue"] else [[]]
 
     def blue_opening(self):
         """An all-water planet: ships first, and one air works for every few sea works"""
@@ -77,7 +80,7 @@ class Fabbers:
         if not p["blue"]:
             return []
         return [
-            self.factory("sea", "Opening Works Sea", 1001, [[count(WORKS, "<", 1), NO_LAND, SEA]]),
+            self.factory("sea", "Opening Works Sea", 1001, [[count(SEA_WORKS, "<", 1), NO_LAND]], buffer=2),   # SEA can be false for a while at the start
             self.factory("sea", "Blue Sea Works", 870, [
                 [NO_LAND, SEA, count(SEA_WORKS, ">=", 1), self.room, self.cap, ratio(AIR_WORKS, SEA_WORKS, ">=", 1.0 / p["blue"])],
                 [NO_LAND, SEA, count(SEA_WORKS, "<", 2), count(AIR_WORKS, ">=", 1), count(EXTRACTORS, ">=", 4)]], shared="hw-works"),
