@@ -394,8 +394,8 @@ The same base on the eight Orbital maps, against Q-Uber, to 40 minutes. 128 game
 | More factories where no metal spot is left | -9% ±8 | -0.08 ±0.08 |
 | Bots in a squad of their own that sidesteps | -9% ±8 | -0.09 ±0.08 |
 
-The first two are in every later version. No setting explains the maps: Basilica 3.5 and EVAK 4 of 16, EVAK-TWO 12 and Roc 10.5. Harrow won 43 of the 60
-decided games that ended before 20 minutes, and 14 of the 51 later ones.
+The first two are in every later version. No setting explains the maps: Basilica 3.5 and EVAK 4 of 16, EVAK-TWO 12 and Roc 10.5. Of the decided games,
+Harrow won 26 of the 36 that ended before 20 minutes, and 31 of the 75 later ones.
 
 **Six recorded client games** (Hemlock, EVAK, and Basilica, every unit's position every 25 s) showed why:
 
