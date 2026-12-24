@@ -42,10 +42,10 @@ class Platoons:
 
     # --- templates
 
-    def host(self, most):
+    def host(self, most, fewest=0):
         rest = self.army + " - Heavy - Artillery - SelfDestruct"
         # A General squad holds at one range, the average of its units' own, so a Dox (75) among Ants (100) may never fire. A Close one just attacks.
-        light = [row(rest, 0, most, "Close" if self.p["stand"] else "General")]
+        light = [row(rest, fewest, most, "Close" if self.p["stand"] else "General")]
         if self.p["dash"]:   # bots hold at their own range, and sidestep when they back off
             light = [dict(light[0], unit_types=rest + " - Bot"), row(rest + " - Tank", 0, most, "Fast")]
         return {"units": light + [row(self.heavy, 0, most, self.p["close"]),
@@ -63,11 +63,12 @@ class Platoons:
                    ("won_cannon", "HarrowVolley", row(CANNONS, 1, 1)),
                    ("swift", "HarrowSwift", row("(%s) | (%s)" % (DOX, STRYKERS), 4, 8)),
                    ("picket", "HarrowPicket", row(DOX, p["picket_n"], p["picket_n"])), ("recon", "HarrowArkyd", row(self.eyes, 1, 1)))
+        grab = {"HarrowGrab": self.host(160, p["grab_n"])} if p["grab"] else {}
         one.update({name: squad for option, name, squad in options if (self.silo if option == "silo" else p[option])})
         return {
             "HarrowBand": self.host(30), "HarrowHost": self.host(70), "HarrowHorde": self.host(160),
             "HarrowCrossing": {"units": [row(self.crossers, 6, 60), row(self.flak, 0, 6, "Escort")]},
-            **{name: {"units": [squad]} for name, squad in one.items()}}
+            **grab, **{name: {"units": [squad]} for name, squad in one.items()}}
 
     # --- what they do
 
@@ -97,7 +98,11 @@ class Platoons:
         kill = [form("Kill", "HarrowHorde", 305, "LandAttack", [
             [ENEMY_HERE, enemy_ratio("<", p["kill"]), count(self.army, ">=", p["kill_army"], False), pool(self.army, ">=", p["kill_n"]), self.can_attack]],
                      layers=[SURFACE])] if p["kill"] else []
-        return picket + waves + swift + kill + [
+        # A threat at any base takes the whole pool once a second, and gives it back all at once. Builds look ten times a second, but a pool count is two seconds
+        # old. So this one counts the army on the planet, and leaves it to the template to find enough of it in the pool.
+        grab = [form("Grab", "HarrowGrab", 306, "LandAttack", [[ENEMY_HERE, enemy_ratio("<", p["grab"]), count(self.army, ">=", p["grab_army"], False)]],
+                     layers=[SURFACE])] if p["grab"] else []
+        return picket + waves + swift + grab + kill + [
             attack("Horde", 300, p["att_big"], *big),
             attack("Host", 290, p["att_mid"], enemy_ratio("<", p["beh_host"]), *mid),
             attack("Band", 280, p["att_min"], enemy_ratio("<", p["beh_band"]), *few),
