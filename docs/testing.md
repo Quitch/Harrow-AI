@@ -23,6 +23,17 @@ The terms:
 **Changed 2026-12-23.** The first rule was 70% over 34 games, with nothing about map types. A version could pass it on Land games alone, and
 series 1 did. The new rule was set before any counted game against Q-Uber.
 
+## Milestones
+
+A pull request into `develop` is raised each time Harrow first does one of these against Absurd, Q-Gold, Q-Platinum, or Q-Uber:
+
+- **Map type:** scores 60% or more on one map type, over 48 games on the development maps of that type (8 maps, both seats, three times).
+- **Level:** passes the whole rule above. Only this counts as beating the opponent.
+
+One version carries each pull request. It must hold the milestones that `develop` already has, so a gain on one map type can't cost another.
+A type's milestone uses the development maps because the `accept` maps are only unseen once. A version that is really even with its opponent
+would still reach 60% about one time in ten.
+
 ## Maps
 
 - Maps come from the community's seasonal 1v1 ladder. A map that featured in more seasons is preferred.
