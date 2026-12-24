@@ -12,12 +12,10 @@ P = dict(name="Harrow", path="/pa/ai_harrow",
   sea_open=0, shore=0, shore_fac=2, dive=9, dive_open=0, mine_sort="FromBuilder", mine_n=10, land_fab=0, lend=0,
   dc_fac=4, dc_m=0.2, flak_n=3, fleet_min=6, fleet_pool=8, frig=0.4, subs=0.3, dc_hi=3,
   pads=0, pads_mex=14, fleet_sky=60, yard=0, yard_pri=1000, lasers=8, laser_n=3, won=0.0, won_army=40, won_cannon=0, won_hold=0, anti2=0, won_cross=0, step2=0, expd=0, expd_home=30, com_away=0,
-  won_silo=0, won_sky=0, won_yard=0, won_shield=0, crowd=0, crowd_fac=3, adv_bank=0.0, adv_bank_mex=8, adv_lead=0.0, adv_lead_army=30, adv_full=0, fab_free=0)
+  won_silo=0, won_sky=0, won_yard=0, won_shield=0, crowd=0, crowd_fac=3, adv_bank=0.0, adv_bank_mex=8, adv_lead=0.0, adv_lead_army=30, adv_full=0, fab_free=0, open_sea=0, races="")
 
-def main(out, over):
-    for k, v in over.items():
-        if k not in P: sys.exit("unknown param " + k)
-        P[k] = type(P[k])(float(v)) if isinstance(P[k], (int, float)) else v
+def lists(P):
+    """The unit map, the fabber, factory, and platoon entries, and the platoon templates, for one set of parameters"""
     O = lambda k: P[k]
     U = "/pa/units/"
     sp = lambda p: {"spec_id": U + p + "/" + p.split("/")[-1] + ".json"}
@@ -43,7 +41,7 @@ def main(out, over):
       "HwOrbitYard": sp("orbital/orbital_factory"), "HwBeam": sp("orbital/orbital_laser"),
       "HwCannon": sp("land/unit_cannon"), "HwShield": sp("land/anti_nuke_launcher"), "HwShieldRocket": {"spec_id": U + "land/anti_nuke_launcher/anti_nuke_launcher_ammo.json"},
       # sets
-      "HwCommander": ty("Commander"), "HwFabs": ty("Fabber & Basic & Mobile & Custom58 - Orbital"), "HwFabs2": ty("Fabber & Advanced & Mobile & Custom58 - Orbital - SupportCommander"),
+      "HwCommander": ty("Commander & Custom58" if O("races") else "Commander"), "HwFabs": ty("Fabber & Basic & Mobile & Custom58 - Orbital"), "HwFabs2": ty("Fabber & Advanced & Mobile & Custom58 - Orbital - SupportCommander"),
     }
     # --- conditions
     def t(test, **k): return dict(test_type=test, **k)
@@ -95,6 +93,7 @@ def main(out, over):
       item("Opening Mine", "BasicMetalExtractor", 990, ANY, [[cnt(MEX, "<", O("open_mex")), yes("CanFindMetalSpotToBuildBasic")]], n=4, shared="hw-mine", sort="FromBuilder", place_rules=rules(), task=O("mine_task") or None),
       item("Opening Power", "HwPower", 980, ANY, [[cnt(PWR, "<", O("open_pw")), place("HwPower")]], n=1, hi=2, shared="hw-power", place_rules=rules("FromMainBaseCenter")),
     ]
+    if O("open_sea"): eco += [factory("sea", "Opening Works Sea", 1001, SEAB, [[cnt(FAC, "<", 1), noland, naval]])]
     # power
     eco += [
       item("Power Emergency", "HwPower", 940, ANY, [[val("CurrentEnergyEfficiency", "<", O("pw_em_eff")), val("EnergyStorageFrac", "<", O("pw_em_st")), rat(PWR, MEX, "<", O("pw_cap")), place("HwPower")], [val("CurrentEnergyEfficiency", "<", 0.6), val("EnergyStorageFrac", "<", 0.05), place("HwPower")]], n=2, hi=3, shared="hw-power", place_rules=rules("FromMainBaseCenter")),
@@ -341,7 +340,7 @@ def main(out, over):
         works += [make("Rocket", "HwRocket", 500, ["HwSilo"], [[yes("FactoryHasOpenSlot", string0="harrow-silo")]])]
 
     # --- platoons
-    M = " & Mobile & Custom58"
+    M = " & Mobile" if O("races") else " & Mobile & Custom58"   # every faction's units have the same roles
     row = lambda e, lo, hi, sq: dict(unit_types=e, min_count=lo, max_count=hi, squad=sq)
     line = "(Tank | Bot) & Land & Offense" + M + " - AirDefense - Scout - Heavy - Artillery - SelfDestruct"
     slow = "(Tank | Bot) & Land & Offense & Heavy" + M; guns = "(Tank | Bot) & Land & Offense & Artillery" + M; flak = "Land & AirDefense" + M
@@ -410,6 +409,28 @@ def main(out, over):
     if O("space"): plat += [form("Crossing", "HarrowCrossing", 310, "TeleportLandToPlanet", [
         [yes("OtherPlanetCanReceiveLandUnitAssistance"), cnt(TELE, ">=", 1, False), no("EnemySurfacePresenceOnPlanet"), pool(ALLWAR, ">=", O("cross"))],
         [yes("OtherPlanetCanReceiveLandUnitAssistance"), cnt(TELE, ">=", 1, False), pool(ALLWAR, ">=", 2 * O("cross")), cnt(ALLWAR, ">=", O("cross_home"), False)]])]
+    if O("probe"):
+        PR = [("M25", val("MetalStorageFrac", ">", 0.2501)), ("M75", val("MetalStorageFrac", ">", 0.7501)), ("E10", val("EnergyStorageFrac", ">", 0.1001)), ("THR", yes("BaseThreatened", value0=9001))]
+        PR += [("P%d" % n, pool(ALLWAR, ">=", n + 0.01)) for n in (10, 20, 40, 70)] + [("R%d" % (100 * v), behind("<", v + 0.0001)) for v in (0.4, 0.6, 0.8, 1.3)]
+        PR += [("GO", go), ("N10", cnt(ALLWAR, ">=", 10.01, False)), ("N40", cnt(ALLWAR, ">=", 40.01, False)), ("N80", cnt(ALLWAR, ">=", 80.01, False)), ("N120", cnt(ALLWAR, ">=", 120.01, False))]
+        PR += [("FOE", yes("EnemySurfacePresenceOnPlanet")), ("ALONE", yes("AloneOnPlanet")), ("COM", cnt("Commander", ">=", 0.99, False)), ("TELE", cnt("Structure & Teleporter", ">=", 0.99, False)), ("NEED", yes("ThisPlanetNeedsLandUnitAssistance")), ("RECV", yes("OtherPlanetCanReceiveLandUnitAssistance")), ("HOLD", no("PlanetWithoutPresence")), ("INTEL", yes("HaveFullPlanetIntel")), ("FAB", cnt("Fabber & Mobile", ">=", 0.99, False))]
+        for n, c in PR:
+            d = form("Probe " + n, "HarrowHorde", 10000, "LandAttack", [[dict(c, debug=True), val("PlanetCount", ">=", 50000)]]); d["debug"] = True; plat.append(d)
+    return um, eco, works, plat, tpl
+
+def main(out, over):
+    mine = {}
+    for k, v in over.items():
+        race, _, key = k.rpartition(".")
+        if key not in P: sys.exit("unknown param " + k)
+        w = type(P[key])(float(v)) if isinstance(P[key], (int, float)) else v
+        if race: mine.setdefault(race, {})[key] = w
+        else: P[key] = w
+    O = lambda k: P[k]
+    um, eco, works, plat, tpl = lists(P)
+    if O("races"):
+        from races import RACES, add
+        for r in O("races").split("+"): add(r, lists(dict(P, **dict(RACES[r]["params"], **mine.get(r, {})))), um, eco, works)
     pers = dict(name=O("name"), display_name=O("name"), ai_path=O("path"), percent_vehicle=0.55, percent_bot=0.25, percent_air=0.2, percent_naval=0.0, percent_orbital=0.1, percent_land=0.8,
       metal_drain_check=O("mdrain"), energy_drain_check=O("edrain"), metal_demand_check=O("mdem"), energy_demand_check=O("edem"),
       micro_type=O("micro"), go_for_the_kill=True, priority_scout_metal_spots=True, enable_commander_danger_responses=True, neural_data_mod=O("neural"),
@@ -422,13 +443,6 @@ def main(out, over):
         f = os.path.join(root, *rel.split("/")); os.makedirs(os.path.dirname(f), exist_ok=True)
         open(f, "w", newline="\n").write(json.dumps(o, indent=2) + "\n")
     put("ai_config.json", {"unit_cap": 4000}); put("unit_maps/harrow_units.json", {"unit_map": um}); put("platoon_templates/harrow_hosts.json", {"platoon_templates": tpl})
-    if O("probe"):
-        PR = [("M25", val("MetalStorageFrac", ">", 0.2501)), ("M75", val("MetalStorageFrac", ">", 0.7501)), ("E10", val("EnergyStorageFrac", ">", 0.1001)), ("THR", yes("BaseThreatened", value0=9001))]
-        PR += [("P%d" % n, pool(ALLWAR, ">=", n + 0.01)) for n in (10, 20, 40, 70)] + [("R%d" % (100 * v), behind("<", v + 0.0001)) for v in (0.4, 0.6, 0.8, 1.3)]
-        PR += [("GO", go), ("N10", cnt(ALLWAR, ">=", 10.01, False)), ("N40", cnt(ALLWAR, ">=", 40.01, False)), ("N80", cnt(ALLWAR, ">=", 80.01, False)), ("N120", cnt(ALLWAR, ">=", 120.01, False))]
-        PR += [("FOE", yes("EnemySurfacePresenceOnPlanet")), ("ALONE", yes("AloneOnPlanet")), ("COM", cnt("Commander", ">=", 0.99, False)), ("TELE", cnt("Structure & Teleporter", ">=", 0.99, False)), ("NEED", yes("ThisPlanetNeedsLandUnitAssistance")), ("RECV", yes("OtherPlanetCanReceiveLandUnitAssistance")), ("HOLD", no("PlanetWithoutPresence")), ("INTEL", yes("HaveFullPlanetIntel")), ("FAB", cnt("Fabber & Mobile", ">=", 0.99, False))]
-        for n, c in PR:
-            d = form("Probe " + n, "HarrowHorde", 10000, "LandAttack", [[dict(c, debug=True), val("PlanetCount", ">=", 50000)]]); d["debug"] = True; plat.append(d)
     for it in eco + works + plat:
         if O("dbg") and re.search(O("dbg"), it["name"]):
             it["debug"] = True

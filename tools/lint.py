@@ -1,6 +1,6 @@
 """python lint.py <folder>: refuses a tree the docs say would misbehave or could crash the server."""
 import json, os, re, sys
-from stats import res, load
+from stats import res, load, unit_list, FACTIONS
 from paths import LOCAL
 V = open(os.path.join(LOCAL, "engine-vocabulary.md"), encoding="utf8").read()
 def section(h):
@@ -11,8 +11,10 @@ TEST = names("Build condition types"); CK = names("Build condition keys") | {"de
 INF = names("Influence types"); WL = names("World layers"); SQ = names("Squad types"); SK = names("Platoon template squad keys"); PK = names("Placement rule keys")
 READS = {m[0]: m[1] + m[2] for m in re.findall(r"^\| `(\w+)` \| [^|]*\| [^|]*\| ([^|]*)\| ([^|]*)\|", section("Build condition types"), re.M)}
 UT = set(); SPEC = {}
-for p in load("/pa/units/unit_list.json")["units"]:
-    s = res(p); SPEC[p] = {x.replace("UNITTYPE_", "") for x in s.get("unit_types", [])}; UT |= SPEC[p]
+def know(units):
+    global UT
+    for p in units: SPEC[p] = {x.replace("UNITTYPE_", "") for x in res(p).get("unit_types", [])}; UT |= SPEC[p]
+know(unit_list())
 def ev(e, types):
     tok = re.findall(r"\w+|[&|()-]", e); i = [0]
     def atom():
@@ -36,6 +38,9 @@ def main(d):
         for a, _, fs in os.walk(os.path.join(root, sub)):
             for f in fs: j = json.load(open(os.path.join(a, f))); o += j[key] if isinstance(j[key], list) else list(j[key].items())
         return o
+    for f in FACTIONS:   # a faction's units, when the tree has a map key for one of them
+        u = unit_list(f)
+        if any(v.get("spec_id") in u for _, v in tree("unit_maps", "unit_map")): know(u)
     um = dict(tree("unit_maps", "unit_map")); tp = tree("platoon_templates", "platoon_templates"); T = dict(tp)
     if len(T) != len(tp): E.append("duplicate template")
     if "unit_cap" not in json.load(open(os.path.join(root, "ai_config.json"))): E.append("no unit_cap")

@@ -194,7 +194,7 @@ Harrow won 98. The other 106 count as half, and in them Harrow was a little behi
 |---|---|---|---|---|
 | Advanced factory only from 28 extractors, not 20 | +16% ±4 | +0.19 ±0.07 | +16% | +16% |
 | No raiding groups | +5% ±4 | +0.06 ±0.07 | +8% | +3% |
-| Basic power for fewer extractors | -1% ±4 | -0.07 ±0.07 | 0% | -2% |
+| Less basic power for each extractor | -1% ±4 | -0.07 ±0.07 | 0% | -2% |
 | No gun towers, fewer flak towers | -2% ±4 | -0.03 ±0.07 | -9% | +5% |
 | No bombers, fewer air factories | -2% ±4 | -0.02 ±0.07 | -8% | +5% |
 | Naval factories sooner and more of them | -3% ±4 | -0.01 ±0.07 | +5% | -11% |

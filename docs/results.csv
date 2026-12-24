@@ -1794,3 +1794,6 @@ p9g,p9g-x11110000,qUber,Haze,land,0,draw,20.0
 p9g,p9g-x11110000,qUber,Lost Temple,land,1,draw,20.0
 p9g,p9g-x11110000,qUber,Rotunda,land,0,draw,20.0
 p9g,p9g-x11110000,qUber,Maginot,land,1,win,15.4
+tf,tf@bugs,Absurd@bugs,Canyon,land,0,win,19.7
+tf,tf@exiles,Absurd@exiles,Canyon,land,0,draw,25.0
+tf,tf@legion,Absurd@legion,Canyon,land,0,draw,25.0
