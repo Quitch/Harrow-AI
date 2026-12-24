@@ -33,16 +33,31 @@ such reads then found the first.
 | 2026-12-24, 09:08 | Q-Uber's `platoon_builds/transfer.json` | to file [Queller-AI #450](https://github.com/Quitch/Queller-AI/issues/450) | the conditions, priority, and smallest army of the entry that sends an army through a teleporter |
 | 2026-12-24, 10:16 | the base game's `fabber_builds` and those of Queller's Casual, Bronze, and Silver tiers, the advanced extractor entries only | to see whether a PA bug affects them | the base game's six entries in full, and the priority and instance count of Queller's |
 
-Harrow's own entries for these two jobs ("Crossing" and "Deep Mine" in `tools/build.py`) had the same conditions and values in commit `0687483`, before both reads.
-They stay as they are. They may change only on the result of a series, and the change is noted here.
+Harrow's own entries for these two jobs ("Crossing" in `tools/platoons.py` and "Deep Mine" in `tools/fabbers.py`) had the same conditions and values in
+commit `0687483`, before both reads. The `AreaBuild` task in "Deep Mine" was an option that was off in that commit. It came on with series p4 a, on
+2026-12-23, also before the reads. The entries stay as they are. They may change only on the result of a series, and the change is noted here.
 
 The documentation itself prints some values: the worked examples in `architecture.md` sections 7 and 8, the example entries in `ai-engine.md`
 sections 5 and 7, the `neural_data_mod` table, and Queller's `adv_eco_mod_alone` of 0. None is reused unless the engine forces it.
 
+## Audits
+
+A new agent, which shared no context with the work on Harrow, compared the version with every AI file of the base game and Queller, and with all their
+personalities. It reported no opponent's values.
+
+| Version | When | Finding |
+|---|---|---|
+| m1 | 2026-12-24 | No evidence of copying. None of the 139 condition groups with two or more tests matches one of theirs, and no template or placement rule does. The median likeness of an entry to the nearest opponent's is 0.21, where the base game and Queller score about 0.4 against each other. The nearest match is the air scout's entry: one test, a priority, and an instance count |
+
+The audit named two personality numbers that equal an opponent's and that these pages don't explain: `factory_alone_on_planet_mod` 0.5 and
+`max_basic_fabbers` 20. They were typed in on 2026-12-23, before any opponent's value was seen. They back `Need*Factory`, `Need*Fabber`, and
+`MetMin*FabberCount` conditions, and Harrow uses none of those, so they should do nothing. The next version leaves out every personality field that no
+condition of Harrow's reads.
+
 ## What watching the opponents led to
 
 No value was copied, but test games show what an opponent builds, and that shaped some experiments. Each number in an experiment was
-still chosen here, and kept or dropped on its own result.
+still chosen here, and kept or dropped on its own result. Settings that were dropped are in the generator at commit `6cfe7f9`.
 
 | Seen in games | Settings it led to (`tools/build.py`) | Outcome |
 |---|---|---|
