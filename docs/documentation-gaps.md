@@ -376,3 +376,12 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
   other two while the enemy Commander was known to be at home, and `SystemThreat` was above 0 on all three. `OtherPlanetNeedsOrbitalUnitAssistance` was true on the
   other two on every one of about 1,200 checks a minute in that time. From about 1,200 s both threats were at times 0 on every planet: nobody had seen where it went.
 - What it means for an author: a strike group can go to the enemy Commander's planet and attack only there. It needs another rule for when the Commander isn't known.
+
+### G41. One scout satellite can spend a whole game between planets
+- Docs: a planet asks for scouts until it has an orbital factory, or scouts at a density of one for each 350 of its radius. A request counts as fulfilled as soon as
+  another planet sends help, and a new one is raised if the need remains. Nothing says what that means for `TransferReconToPlanet`.
+- Seen on 2026-12-24, build 124757, in six of eight recorded games, Harrow v Q-Uber. Harrow had one Arkyd and a build that sends one whenever another planet asks. One
+  satellite is too few for a planet of radius 350 or more, so there was always a planet that asked. The satellite was in space in most samples from
+  about 440 s to 1,300 s. The AI didn't know that the enemy Commander was on another planet, so no request for land units was opened there.
+- What it means for an author: send satellites only from one planet, for example with `UnitCountOnPlanet` for the Commander, or only when the planet keeps one.
+  Build about as many as the sum of the planets' radii divided by 350.

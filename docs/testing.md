@@ -462,7 +462,7 @@ In the client against Q-Uber, 2026-12-24. The first four ended at 25 minutes at 
 
 ### Why the army stayed at home: scouts that never land, and bases without a teleporter
 
-Series orb3 was stopped after 20 of 128 games, 2026-12-24, because debug games looked much better than it did. Two checks on Basilica against Q-Uber followed:
+Series orb3 was stopped after 15 of 128 games, 2026-12-24, because debug games looked much better than it did. Two checks on Basilica against Q-Uber followed:
 
 - **Debug entries and debug logging don't change the result.** The same version with and without each won 2 of 17.
 - **The debug games had been lucky.** The versions that won four of four there won 4.5 of 16 when they were played again. One to four debug games only show
