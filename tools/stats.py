@@ -1,6 +1,7 @@
 """Unit specs, with their base specs merged in. python stats.py writes local/units.json and prints the same table."""
 import json
 import os
+import sys
 
 from paths import LOCAL, MEDIA
 
@@ -103,7 +104,10 @@ def rows():
 
 def table():
     """{path: row}, from the file that main() wrote"""
-    return {r[1]: r for r in read_json(TABLE) or ()}
+    found = read_json(TABLE)
+    if not found:
+        sys.exit("no unit table in " + TABLE + ": run setup.py, which makes it with stats.py")
+    return {r[1]: r for r in found}
 
 
 def worth(units, known):

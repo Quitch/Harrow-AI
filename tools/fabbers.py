@@ -291,7 +291,7 @@ class Fabbers:
     def gates(self):
         p = self.p
         out = []
-        if p["step2"]:   # an orbital fabber parked beside a new gate counts as that planet's fabber, which stops "Step Through"
+        if p["step2"]:   # more fabbers through the gates: it doesn't ask whether the other planet has one
             out.append(entry("Step Follow", None, 994, BASIC, [
                 [FREE_PLANET, count_all(GATES, ">=", 2), count(GATES, ">=", 1, False), count(FABBERS, ">=", 4)]], n=p["step2"],
                              task="TeleportFabberToPlanet"))

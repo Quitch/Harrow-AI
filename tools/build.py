@@ -1,6 +1,8 @@
 """Harrow generator. python build.py <out folder> [parameter=value ...]   writes personality.json and pa/ai_harrow/**
 Every number here is Harrow's own: chosen from unit specs and tuned in the rig's games. The defaults are version m1.
-A parameter can start with a faction's name (bugs.first=tank), when races=legion+bugs+exiles or some of them."""
+A parameter can start with a faction's name (bugs.first=tank), when races=legion+bugs+exiles or some of them. Such a parameter reaches the faction's
+fabbers and factories only: the platoons are the same for every faction."""
+import copy
 import json
 import os
 import re
@@ -45,6 +47,7 @@ PARAMS = {
     # the personality
     "mdrain": 0.6, "edrain": 0.75, "mdem": 0.6, "edem": 0.75, "micro": 2, "neural": 1.0, "adv_mod": 0.8, "adv_alone": 0.6, "unable": 0, "exp_delay": 0,
 }
+FOR_THE_TREE = {"name", "path", "races", "dbg", "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay"}
 
 
 def lists(params):
@@ -60,6 +63,10 @@ def settle(given):
         race, _, key = name.rpartition(".")
         if key not in PARAMS:
             sys.exit("unknown parameter " + name)
+        if race and race not in (given.get("races") or "").split("+"):
+            sys.exit(name + ": not one of the factions in races")
+        if race and key in FOR_THE_TREE:
+            sys.exit(name + ": the same for every faction, so give it without the faction")
         kind = type(PARAMS[key])
         found = kind(float(text)) if kind in (int, float) else text
         if race:
@@ -87,6 +94,7 @@ def mark_debug(entries, pattern):
     for item in entries:
         if re.search(pattern, item["name"]):
             item["debug"] = True
+            item["build_conditions"] = copy.deepcopy(item["build_conditions"])   # entries share their conditions
             for test in (test for group in item["build_conditions"] for test in group):
                 test["debug"] = True
 
@@ -101,8 +109,10 @@ def main(out, given):
     params, factions = settle(given)
     units, fabbers, factories, platoons, templates = lists(params)
     for race in params["races"].split("+") if params["races"] else ():
-        own = {**params, **RACES[race]["params"], **factions.get(race, {})}
-        add(race, lists(own), units, fabbers, factories)
+        parts = lists({**params, **RACES[race]["params"], **factions.get(race, {})})
+        if parts[3:] != (platoons, templates):
+            sys.exit("a setting for %s changes the platoons, and all factions share those" % race)
+        add(race, parts, units, fabbers, factories)
     if params["dbg"]:
         mark_debug(fabbers + factories + platoons, params["dbg"])
     shutil.rmtree(os.path.join(out, "pa"), ignore_errors=True)

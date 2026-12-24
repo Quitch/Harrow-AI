@@ -1,4 +1,4 @@
-"""Headless match runner. python play.py --a v/mine --b Absurd --maps all --jobs 4 --out dev1 [--draw 3600]
+"""Headless match runner. python play.py --a v/mine --b Absurd --maps dev --jobs 4 --out dev1 [--draw 3600]
 A name can end in @legion, @bugs or @exiles, for example qUber@legion: that side then plays the faction. setup.py --factions gets the mods.
 Sides are swapped: every map is played with A in army 0 and again in army 1 (unless --half)."""
 import argparse
@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
 import zipfile
 
@@ -46,6 +47,10 @@ class Entrants:
     def __init__(self, names):
         self.opponents = read_json(os.path.join(LOCAL, "opponents.json"))
         self.names = names
+        for name in names:
+            missing = [source for source in self.sources(name) if not os.path.isdir(source)]
+            if missing or not self.personality(name):
+                sys.exit("%s isn't an opponent or a version%s" % (name, ": no " + ", ".join(missing) if missing else ""))
         self.zips = {}   # a source folder: its zip
 
     def personality(self, name):
@@ -93,9 +98,8 @@ def match_config(armies, system, args):
     """What ai_match.js reads: the lobby's game description, the armies, and how to run the match"""
     lobby = {"armies": [{"slots": ["player"], "alliance_group": 0, "spec_tag": ""}] * 2, "system": system, "enable_lan": False, "spectators": 0,
              "password": "", "friends": [], "blocked": [], "public": False, "players": 2, "vs_ai": False, "game_options": LOBBY}
-    costs = {path: unit[2] for path, unit in table().items() if "Commander" not in unit[13]}
     return {"game": lobby, "armies": armies, "players": {}, "ranked": False,
-            "match": {"adj": args.adj, "costs": costs, "speed": args.speed, "sample": args.sample, "draw": args.draw, "describe": args.describe}}
+            "match": {"adj": args.adj, "costs": args.costs, "speed": args.speed, "sample": args.sample, "draw": args.draw, "describe": args.describe}}
 
 
 def command(folder, downloads, mounts, port, args):
@@ -105,12 +109,12 @@ def command(folder, downloads, mounts, port, args):
     return out + (["--ai-debug"] if args.debug else []) + ([] if args.speed else ["--no-waiting"])
 
 
-def run_server(line, log, wall):
-    """Runs one match below normal priority, on the cores in HARROW_CORES. Returns the exit code."""
+def run_server(line, log, wall, cores):
+    """Runs one match below normal priority. cores: a mask of the processors that it may use. Returns the exit code."""
     with open(log, "w", encoding="utf8", errors="replace") as out:
         server = subprocess.Popen(line, stdout=out, stderr=subprocess.STDOUT, cwd=os.path.dirname(SERVER),
                                   creationflags=subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS)
-        ctypes.windll.kernel32.SetProcessAffinityMask(int(server._handle), int(os.environ.get("HARROW_CORES", "0xFFFF"), 0))
+        ctypes.windll.kernel32.SetProcessAffinityMask(int(server._handle), cores)
         try:
             return server.wait(wall)
         except subprocess.TimeoutExpired:
@@ -154,7 +158,7 @@ def play(game, folder, entrants, args):
     line = command(folder, downloads, entrants.mounts(pair, downloads), args.port + number, args)
     log = os.path.join(folder, "stdout.txt")
     started = time.time()
-    code = run_server(line, log, args.wall)
+    code = run_server(line, log, args.wall, args.cores)
     shutil.rmtree(downloads, ignore_errors=True)
     out = {"gid": gid, "a": pair[0], "b": pair[1], "map": map_name, "wall": round(time.time() - started), "rc": code}
     with open(log, encoding="utf8", errors="replace") as f:
@@ -202,7 +206,12 @@ def options(argv):
 def main(argv=None):
     args = options(argv)
     maps = pools().get(args.maps) or [name.strip() for name in args.maps.split("|")]
+    args.cores = int(os.environ.get("HARROW_CORES", "0xFFFF"), 0)
+    args.costs = {path: unit[2] for path, unit in table().items() if "Commander" not in unit[13]}
     args.systems = {system["name"]: system for system in read_json(SYSTEMS)}
+    unknown = [name for name in maps if name not in args.systems]
+    if unknown:
+        sys.exit("not a pool or a map: " + ", ".join(unknown))
     placed = [name for name in maps if any(planet.get("units") for planet in args.systems[name]["planets"])]
     if placed:
         sys.exit("maps with neutral or hostile units already on them: " + ", ".join(placed))
@@ -210,13 +219,14 @@ def main(argv=None):
     os.makedirs(out, exist_ok=True)
     entrants = Entrants((args.a, args.b))
     entrants.zip_all(out)
-    results = []
+    results, writing = [], threading.Lock()
 
     def work(game):
         done = play(game, out, entrants, args)
-        results.append(done)
-        with open(os.path.join(out, "results.json"), "w", encoding="utf8") as f:
-            json.dump(list(results), f, indent=1)
+        with writing:
+            results.append(done)
+            with open(os.path.join(out, "results.json"), "w", encoding="utf8") as f:
+                json.dump(results, f, indent=1)
         print("%-28s winner=%-10s t=%s wall=%ss rc=%s" % (done["gid"], done["winner"], done["t"], done["wall"], done["rc"]), flush=True)
     in_lanes(work, schedule(args.a, args.b, maps, args.half), args.jobs)
     print(total(results, args.a, args.b))

@@ -150,9 +150,22 @@ class Command(unittest.TestCase):
         with self.assertRaises(SystemExit):
             build.settle({"no_such_setting": "1"})
 
+    def test_faction_settings_that_would_change_nothing(self):
+        for given in ({"bugs.first": "tank"}, {"races": "legion", "legoin.first": "tank"}, {"races": "legion", "legion.neural": "2"},
+                      {"races": "legion", "legion.att_min": "9"}):
+            with self.subTest(given), tempfile.TemporaryDirectory() as out, self.assertRaises(SystemExit):
+                build.main(out, given)
+
+    def test_debug_stays_on_the_entry(self):
+        with tempfile.TemporaryDirectory() as out:
+            build.main(out, {"dbg": "^Harrow Heavy Works$"})
+            with open(os.path.join(out, "pa", "ai_harrow", "fabber_builds", "harrow_hands.json"), encoding="utf8") as f:
+                entries = json.load(f)["build_list"]
+        self.assertEqual([e["name"] for e in entries if '"debug"' in json.dumps(e)], ["Harrow Heavy Works"])
+
     def test_files(self):
         with tempfile.TemporaryDirectory() as out:
-            build.main(out, {"races": "legion", "legion.att_min": "9", "dbg": "^Harrow Ant$"})
+            build.main(out, {"races": "legion", "legion.first": "tank", "dbg": "^Harrow Ant$"})
             root = os.path.join(out, "pa", "ai_harrow")
             paths = [os.path.join(place, name) for place, _, names in os.walk(root) for name in names]
             found = sorted(os.path.relpath(path, root).replace("\\", "/") for path in paths)

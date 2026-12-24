@@ -43,7 +43,7 @@ class Matches(unittest.TestCase):
     def run_main(self, *args):
         self.seen = []
 
-        def fake(line, log, _):
+        def fake(line, log, *_):
             downloads = line[line.index("--download-dir") + 1].rstrip("\\")
             with open(os.path.join(downloads, "match.json"), encoding="utf8") as f:
                 config = json.load(f)
@@ -83,6 +83,16 @@ class Matches(unittest.TestCase):
     def test_maps_with_units_on_them_are_refused(self):
         with self.assertRaises(SystemExit):
             play.main(["--maps", "Camp", "--out", "never"])
+
+    def test_names_that_are_not_there(self):
+        for args in (("--b", "Esay"), ("--b", "Easy", "--a", "v/none"), ("--b", "Easy@bees"), ("--maps", "Feild")):
+            with self.subTest(args), self.assertRaises(SystemExit):
+                play.main(["--a", "v/mine", "--maps", "Field", "--out", "never", *args])
+
+    def test_a_bad_core_mask_stops_before_any_match(self):
+        with mock.patch.dict(os.environ, {"HARROW_CORES": "0-7"}), mock.patch.object(play, "run_server") as run, self.assertRaises(ValueError):
+            play.main(["--a", "v/mine", "--b", "Easy", "--maps", "Field", "--out", "never"])
+        run.assert_not_called()
 
     def test_faction_mods_are_mounted_first(self):
         entrants = play.Entrants(("qHard@legion",))

@@ -44,6 +44,17 @@ class Lanes(unittest.TestCase):
         games.in_lanes(done.append, range(50), 4)
         self.assertEqual(sorted(done), list(range(50)))
 
+    def test_an_error_is_raised_when_the_others_are_done(self):
+        done = []
+
+        def work(job):
+            if job == 3:
+                raise KeyError(job)
+            done.append(job)
+        with self.assertRaises(KeyError):
+            games.in_lanes(work, range(20), 4)
+        self.assertEqual(len(done), 19)
+
     def test_the_command_swaps_seats(self):
         with mock.patch.object(games.subprocess, "run") as run:
             games.play_one("v/x", "Easy", "Canyon", 1, "out", 5000, 60, 90)
@@ -98,7 +109,10 @@ class Factorials(unittest.TestCase):
                 self.assertEqual(len(versions), len(set(versions)))
                 self.assertEqual({len(v) for v in versions}, {factors})
                 self.assertTrue(all(2 * sum(v[i] for v in versions) == len(versions) for i in range(factors)))
+        self.assertEqual([len(fact.design(n)) for n in range(1, 9)], [2, 4, 4, 8, 16, 16, 16, 16])
         self.assertEqual(len(fact.design(3, full=True)), 8)
+        with self.assertRaises(SystemExit):
+            fact.design(9)
 
     def test_arguments(self):
         self.assertEqual(fact.arguments("a=1,b=2", [("X", "b=3"), ("Y", "c=4")], (1, 0)), {"a": "1", "b": "3"})
@@ -108,6 +122,20 @@ class Factorials(unittest.TestCase):
         self.assertEqual(len(fact.schedule(versions, ["A", "B"], both=True)), 64)
         one = fact.schedule(versions, ["A", "B"], both=False)
         self.assertEqual(sum(seat for _, _, seat in one), 16)
+
+    def test_no_factor_follows_the_seat(self):
+        for factors in range(2, 9):
+            jobs = fact.schedule(fact.design(factors), ["A"], both=False)
+            for i in range(factors):
+                with self.subTest(factors=factors, factor=i):
+                    self.assertEqual(len({(levels[i], seat) for levels, _, seat in jobs}), 2 if factors == 3 else 4)
+
+    def test_a_void_game_does_not_count(self):
+        quiet(stats.main)
+        with mock.patch.object(fact, "play_one", side_effect=lambda me, other, name, seat, folder, *_: write_result(folder, "void", me, other, seat, name)), \
+                mock.patch.object(fact.build, "main"), mock.patch.object(fact, "lint", return_value=0):
+            text = quiet(fact.main, ["Only:late=1", "--opp", "Easy", "--maps", "Canyon", "--tag", "voids"])
+        self.assertIn("all: 0.0 of 0", text)
 
     def test_lead(self):
         units = {TANK: ["tank", TANK, 150] + [0] * 10 + [["Tank"]]}
@@ -144,10 +172,14 @@ class Records(unittest.TestCase):
     def test_collect_replaces_a_series(self):
         write_result("exp-c1/one", "v/x")
         write_result("exp-c1/deep/two", "Easy", seat=1, map_name="Nowhere")
+        write_result("exp-versions/one", "v/x", other="v/old")
         with tempfile.TemporaryDirectory() as folder:
             out = os.path.join(folder, "results.csv")
             quiet(collect.main, ["exp-c1"], out)
-            quiet(collect.main, ["exp-c1"], out)
+            quiet(collect.main, ["exp-c1/"], out)
+            for bad in ("c1", "exp-versions"):
+                with self.subTest(bad), self.assertRaises(SystemExit):
+                    quiet(collect.main, [bad], out)
             with open(out, encoding="utf8", newline="") as f:
                 rows = list(csv.DictReader(f))
         self.assertEqual([(r["series"], r["version"], r["opponent"], r["result"], r["harrow_seat"], r["type"], r["minutes"]) for r in rows], [

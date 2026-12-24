@@ -35,8 +35,8 @@ def play_one(me, other, map_name, seat, folder, port, draw, wall):
 
 
 def in_lanes(work, jobs, lanes):
-    """Calls work(job) for every job, several at a time"""
-    waiting = queue.Queue()
+    """Calls work(job) for every job, several at a time. Raises the first error at the end, so a run that broke off doesn't look finished."""
+    waiting, errors = queue.Queue(), []
     for job in jobs:
         waiting.put(job)
 
@@ -46,9 +46,14 @@ def in_lanes(work, jobs, lanes):
                 job = waiting.get_nowait()
             except queue.Empty:
                 return
-            work(job)
+            try:
+                work(job)
+            except Exception as error:
+                errors.append(error)
     threads = [threading.Thread(target=lane) for _ in range(lanes)]
     for thread in threads:
         thread.start()
     for thread in threads:
         thread.join()
+    if errors:
+        raise errors[0]

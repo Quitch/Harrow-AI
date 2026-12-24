@@ -1,7 +1,7 @@
 """python fact.py --opp qPlatinum --maps wet --tag p7 --base "a=1,b=2" M:x=1,y=2 F:z=3 ... : two-level factorial series.
-Every factor is on in half the versions, so every game counts for every factor. With up to five factors it plays the half design 2^(k-1), where the last
-factor's level is the product of the others: with five, no effect is mixed with another effect of one or two factors. With six to eight it plays 16
-versions, where no factor's effect is mixed with a pair's, but pairs are mixed with each other. Seats alternate by version and map.
+Every factor is on in half the versions, so every game counts for every factor. One or two factors get every combination. With three to five it plays the half
+design 2^(k-1), where the last factor's level is the product of the others: with five, no effect is mixed with another effect of one or two factors. With
+six to eight it plays 16 versions, where no factor's effect is mixed with a pair's, but pairs are mixed with each other. Seats alternate by version and map.
 Two measures: the score, and the lead: ln(my standing metal / theirs) averaged over 11 and 13 minutes, held within +-1.5, and at that limit once a game is
 over. On series p7 the lead agreed with the score, and told factors apart with half as many games."""
 import argparse
@@ -20,6 +20,7 @@ from paths import WORK
 from stats import table, worth
 
 LATER = ((0, 1, 2), (1, 2, 3), (0, 2, 3), (0, 1, 3))   # factors five to eight are products of three of the first four
+SEAT_BY = {1: 0, 2: 2, 3: 3, 4: 2, 5: 3}   # for each number of factors: a version's seat follows its first so many levels, and never one factor alone
 LEAD_AT, LEAD_MOST, START_WORTH = (660, 780), 1.5, 500
 
 
@@ -32,7 +33,9 @@ class Game(NamedTuple):
 
 def design(factors, full=False):
     """One tuple of 0s and 1s for each version: which factors it has on"""
-    if full:
+    if factors > 8 and not full:
+        sys.exit("more than eight factors need --full")
+    if full or factors < 3:
         return list(itertools.product((0, 1), repeat=factors))
     if factors > 5:
         return [v + tuple((sum(v[i] for i in three) + 1) % 2 for three in LATER[:factors - 4]) for v in itertools.product((0, 1), repeat=4)]
@@ -62,7 +65,7 @@ def schedule(versions, maps, both):
     jobs = []
     for turn, name in enumerate(maps):
         for levels in versions:
-            seats = (0, 1) if both else ((sum(levels[:4 if count > 5 else 3]) + turn) % 2,)
+            seats = (0, 1) if both else ((sum(levels[:SEAT_BY.get(count, 4)]) + turn) % 2,)
             jobs += [(levels, name, seat) for seat in seats]
     return jobs
 
@@ -147,18 +150,19 @@ class Series:
         play_one(self.version(levels), self.args.opp, name, seat, self.folder(number), self.args.port + 4 * number, self.args.draw, 2400)
 
     def read(self, number):
-        levels, name, seat = self.jobs[number]
+        levels, name, _ = self.jobs[number]
         game = result(self.folder(number))
-        if not game:
+        if not game or game["result"] == "void":
             return None
         score = points(game, self.version(levels), self.args.opp)
+        seat = 0 if game["a"] == self.version(levels) else 1
         with open(os.path.join(WORK, "games", self.folder(number), game["gid"], "samples.json"), encoding="utf8") as f:
             return Game(levels, name, score, lead(json.load(f), seat, score, self.units))
 
     def show(self):
         types, names = pools("classes.json"), [name for name, _ in self.factors]
         games = [game for game in map(self.read, range(len(self.jobs))) if game]
-        lines = report("all", games, names, pairs=2 < len(names) < 6)
+        lines = report("all", games, names, pairs=self.args.full or len(names) in (2, 5))
         for kind in sorted({types.get(game.map, "?") for game in games}):
             lines += report(kind, [game for game in games if types.get(game.map, "?") == kind], names)
         for levels in self.versions:

@@ -12,6 +12,8 @@ HEAD = ["series", "version", "opponent", "map", "type", "harrow_seat", "result",
 
 
 def row(series, game, types):
+    if "/" in game["a"] and "/" in game["b"]:
+        sys.exit("%s: both sides are Harrow versions, and results.csv is for games against opponents" % series)
     seat = 0 if "/" in game["a"] else 1   # Harrow's name is a folder
     me, other = (game["a"], game["b"]) if seat == 0 else (game["b"], game["a"])
     result = {me: "win", other: "loss"}.get(game["winner"], game["winner"])
@@ -34,8 +36,11 @@ def main(names, out=OUT):
         with open(out, encoding="utf8", newline="") as f:
             rows = list(csv.DictReader(f))
     for name in names:
-        series = name.removeprefix("exp-")
-        rows = [r for r in rows if r["series"] != series] + [row(series, game, types) for game in games(os.path.join(WORK, "games", name))]
+        series = name.strip("/\\").removeprefix("exp-")
+        played = [row(series, game, types) for game in games(os.path.join(WORK, "games", name))]
+        if not played:
+            sys.exit("no games in " + os.path.join(WORK, "games", name))
+        rows = [r for r in rows if r["series"] != series] + played
     with open(out, "w", encoding="utf8", newline="") as f:
         writer = csv.DictWriter(f, HEAD, lineterminator="\n")
         writer.writeheader()
