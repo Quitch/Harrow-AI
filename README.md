@@ -31,7 +31,8 @@ The plan: beat Absurd and Q-Uber on every map type with the base game's units, t
 | `docs/testing.md` | How a result is judged, and every result so far |
 | `docs/originality.md` | The rules for not copying, each AI file that was opened, and what watching the opponents led to |
 | `docs/documentation-gaps.md` | What the Queller documentation didn't answer |
-| `tools/` | The generator, a runner for AI v AI matches without a game client, and the scripts that read the results |
+| `tools/` | The generator, a runner for AI v AI matches without a game client, and the scripts that score the results |
+| `tests/` | Tests of the tools. They need neither the game nor `tools/local/` |
 
 ## Using the tools
 
@@ -44,6 +45,18 @@ python build.py ../work/v/mine tower=0.1          # generate a version with one 
 python lint.py ../work/v/mine                     # refuse a version that the docs say would misbehave
 python play.py --a v/mine --b Absurd --maps "Alloy|Riptide" --jobs 2 --out try1
 ```
+
+A match takes a few minutes for each game, and a series can run for hours. Other scripts that play or score games:
+
+| Script | What it does |
+|---|---|
+| `milestone.py` | One version against one opponent on the development maps, 48 games for each map type |
+| `fact.py` | A factorial: 16 versions, with each of up to eight changes on in half of them |
+| `collect.py` | Writes `docs/results.csv` from the results of the series that you name |
+
+The generator is `build.py`, with one module for each kind of list: `fabbers.py`, `factories.py`, `platoons.py`, and `races.py` for the factions.
+
+Run the tests from the repo's folder with `python -m unittest discover -s tests -t .`
 
 To play the faction mods too, add `--factions <folder with the mods' zips>` to `setup.py`, and end an entrant's name in `@legion`, `@bugs`, or `@exiles`.
 
