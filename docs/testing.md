@@ -498,6 +498,57 @@ Harrow won 54%.
 - **Lasers cost most on Roc,** where Harrow won 1 of 8 with them and 5.5 of 8 without: they were bought while the home planet was still fought over.
 - **Better scouts may hurt because they work.** With a planet asking all the time, the army left home in groups of three.
 
+### Eight more recorded games
+
+In the client against Q-Uber, 2026-12-24, with lasers, satellites that stay, and (in the second four) an army that gathers before it crosses.
+
+| Map | Results |
+|---|---|
+| Basilica | drew, lost at 1,392 s |
+| EVAK | drew, won at 1,452 s |
+| Experiencia | won at 889 s, lost at 1,162 s |
+| Roc | won at 1,117 s, lost at 1,202 s |
+
+Series orb5, which tested the same settings, was stopped after 11 of 128 games, because its version had the fault of two or three teleporters on a planet.
+
+**The losses are lost at home, on the ground.** This table has the land army on the planet of Harrow's Commander, in thousands of metal, Q-Uber's first:
+
+| Game | 540 s | 900 s | At the end |
+|---|---|---|---|
+| Experiencia, lost | 9 v 2 | 37 v 12 | 113 v 4 |
+| Roc, lost | 11 v 15 | 14 v 25 | 52 v 24 |
+| Basilica, lost | 10 v 4 | 14 v 19 | 91 v 29 |
+| Hemlock, lost (earlier set) | 7 v 6 | 20 v 6 | 89 v 7 |
+| EVAK, lost (earlier set) | 6 v 5 | 17 v 1 | 25 v 0 |
+
+Harrow was ahead there at 660 s in 8 of the 11 recorded Orbital games that it won. The lasers, the scouts, and the crossings of the last three series all worked on what comes later.
+
+### Ten minutes decide most games
+
+`tools/early.py` fits the result of a game on its state at 600 s: the ratio of extractors, army, factories, advanced factories, aircraft, metal used, power, and
+fabbers. On maps that it wasn't fitted on, it puts a won and a lost game in the right order 93% of the time on Land and Hybrid maps (383 games of q3), and 82% on
+Orbital maps (318 games of orb1, orb2, and orb4). At 780 s it is 95% and 87%. Extractors weigh most on Orbital maps, the army on the others.
+
+So a series can stop its games at 640 s and read the chance of a win instead of the score. That takes about a quarter of the computing time, and the chance varies
+less from game to game. It can't judge a change that works later, so a change that is kept still has to win full-length games. `tools/fact.py` now plays up to 16 changes in
+32 versions, without mixing a change with a pair of others.
+
+### Where Harrow's metal goes in the first ten minutes
+
+Harrow earns about 10% more metal than Q-Uber until 540 s, in series q3 and in orb4. But at 540 s finished units hold 86% of what it earned, against 90 to 91% for
+Q-Uber. Nine debug games, on maps of all three types, logged what it had stored:
+
+- **No energy, from 180 to 300 s.** At 240 s it had energy stored in only 33% of the checks, and energy covered 90% of the demand in 20%. On Experiencia it had none for
+  most of the time from 180 to 540 s, on Hemlock from 240 to 480 s, and on EVAK from 420 to 600 s.
+- **Metal thrown away, from 300 s.** The store was more than 95% full in 38% of the checks at 300 s, and in 22 to 35% until 540 s.
+
+The rules have a cause for each. Power stops at 0.9 plants for each extractor even when no energy is left, and only one more factory at a time goes up when metal is
+banked. Harrow also has more to feed: 9 fabbers at 240 s, where Q-Uber has 5.4, on as many power plants. A fabber draws 64 to 89 energy for each metal that it
+spends, and a bot or tank factory 25.
+
+In 22 recorded Orbital games, Harrow's Commander was building in 61% of the samples from 120 to 240 s, and Q-Uber's in 89%. From 240 to 420 s Harrow's was on an
+Umbrella in 21% of the samples and on a power plant in 16%.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.

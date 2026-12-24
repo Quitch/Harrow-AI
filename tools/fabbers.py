@@ -99,6 +99,10 @@ class Fabbers:
         work = [entry("Power Work", "HwPower", 863, ANY, [
             [ratio(POWER, BUILDERS, "<", p["pw_work"]), energy_below(0.6), count(EXTRACTORS, ">=", 4), place("HwPower")]], n=2, helpers=(0, 3),
                       shared="hw-power-work", placement=rules())] if p["pw_work"] else []
+        if p["com_pow"]:   # the strongest builder of the first minutes, and nothing that it builds is worth much without power
+            work.append(entry("Power Commander", "HwPower", 901, COMMANDER, [
+                [energy_below(p["com_pow"]), value("CurrentEnergyEfficiency", "<", 1), count(EXTRACTORS, ">=", 4), place("HwPower")]], helpers=(0, 2),
+                              placement=rules()))
         return work + [
             entry("Power Emergency", "HwPower", 940, ANY, [
                 [low, energy_below(p["pw_em_st"]), short, place("HwPower")],
@@ -362,6 +366,7 @@ class Fabbers:
     def shields(self):
         p = self.p
         out = []
+        danger = seen(BEAMS if p["umb_late"] else ORBITAL_FLEET)
         if p["umb_com"]:   # an orbital laser is the cheapest way to kill a Commander, and two Umbrellas in reach of it kill one in 6 s
             few = max(1, p["umb_com"] // 3)
             out.append(entry("Umbrella Guard", "HwUmbrella", 902, ANY, [
@@ -370,7 +375,7 @@ class Fabbers:
                              placement=rules(near=("Commander", 60), apart=(UMBRELLAS, 15))))
         if p["umb"]:
             out.append(entry("Umbrella Field", "HwUmbrella", 846, ANY, [
-                [seen(ORBITAL_FLEET), ratio(UMBRELLAS, WORKS, "<", p["umb"]), count(UMBRELLAS, "<", p["umb_max"]), place("HwUmbrella")]], n=2,
+                [danger, ratio(UMBRELLAS, WORKS, "<", p["umb"]), count(UMBRELLAS, "<", p["umb_max"]), place("HwUmbrella")]], n=2,
                              helpers=(0, 2), shared="hw-umb", placement=rules(near=(WORKS + " | Commander", 70), apart=(UMBRELLAS, 45))))
         if p["anti"]:
             few = [count(SHIELDS, "<", p["anti"]), place("HwShield")]
@@ -394,7 +399,7 @@ class Fabbers:
             entry("Gun Field", "HwSmallTower", p["tow_pri"], BASIC, [
                 [count(EXTRACTORS, ">=", 6), ratio("Structure & SurfaceDefense", EXTRACTORS, "<", p["tower"]), place("HwSmallTower")]], sort="FromBuilder",
                   placement=rules("FromBasePerimeter", near=(EXTRACTORS, 40), apart=("Structure & SurfaceDefense", p["tower_gap"]))),
-            entry("Umbrella", "HwUmbrella", 790, ANY, [[seen(ORBITAL_FLEET), count(UMBRELLAS, "<", 4), place("HwUmbrella")]], helpers=(0, 2),
+            entry("Umbrella", "HwUmbrella", 790, ANY, [[seen(BEAMS if p["umb_late"] else ORBITAL_FLEET), count(UMBRELLAS, "<", 4), place("HwUmbrella")]], helpers=(0, 2),
                   placement=rules(apart=(UMBRELLAS, 60))),
         ]
 
