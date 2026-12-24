@@ -38,12 +38,14 @@ def main(names, out=OUT):
     root = os.path.realpath(os.path.join(WORK, "games"))
     for folder in (os.path.realpath(os.path.join(root, name)) for name in names):   # its own spelling, however it was typed
         series = os.path.relpath(folder, root).replace("\\", "/").removeprefix("exp-")
+        if series == ".":
+            sys.exit("name the series' folders, not the folder that holds them all")
         played = [row(series, game, types) for game in games(folder)]
         if not played:
             sys.exit("no games in " + folder)
         if any(series.startswith(r["series"] + "/") for r in rows):
             sys.exit(series + " is part of a series that is in the table: collect that one")
-        rows = [r for r in rows if r["series"] != series] + played
+        rows = [r for r in rows if r["series"] != series and not r["series"].startswith(series + "/")] + played
     with open(out, "w", encoding="utf8", newline="") as f:
         writer = csv.DictWriter(f, HEAD, lineterminator="\n")
         writer.writeheader()

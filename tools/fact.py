@@ -184,7 +184,7 @@ class Series:
         lines = report("all", games, names, pairs)
         for kind in sorted({types.get(game.map, "?") for game in games}):
             lines += report(kind, [game for game in games if types.get(game.map, "?") == kind], names)
-        for levels in self.versions:
+        for levels in sorted({game.levels for game in games}):
             mine = [game for game in games if game.levels == levels]
             lines.append("   %s %.1f/%d %+.2f" % (code(levels), sum(g.score for g in mine), len(mine), sum(g.lead for g in mine) / max(1, len(mine))))
         if not pairs and len(names) > 1:

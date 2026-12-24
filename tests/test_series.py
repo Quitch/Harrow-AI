@@ -208,10 +208,11 @@ class Records(unittest.TestCase):
         write_result("exp-others/one", "Easy", me="Hard")
         with tempfile.TemporaryDirectory() as folder:
             out = os.path.join(folder, "results.csv")
+            quiet(collect.main, ["exp-c1/deep"], out)
             quiet(collect.main, ["exp-c1"], out)
             quiet(collect.main, ["./exp-c1/"], out)
             quiet(collect.main, [os.path.join(games.WORK, "games", "exp-c1")], out)
-            for bad in ("c1", "exp-versions", "exp-others"):
+            for bad in ("c1", "exp-versions", "exp-others", "."):
                 with self.subTest(bad), self.assertRaises(SystemExit):
                     quiet(collect.main, [bad], out)
             with self.assertRaises(SystemExit):
