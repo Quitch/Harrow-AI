@@ -44,11 +44,12 @@ class Platoons:
 
     def host(self, most):
         rest = self.army + " - Heavy - Artillery - SelfDestruct"
-        light = [row(rest, 0, most, "Close" if self.p["stand"] else "General")]   # Close units stand and fire, General ones may turn their backs
-        if self.p["dash"]:   # bots turn on the spot, so they can weave from side to side
+        # A General squad holds at one range, the average of its units' own, so a Dox (75) among Ants (100) may never fire. A Close one just attacks.
+        light = [row(rest, 0, most, "Close" if self.p["stand"] else "General")]
+        if self.p["dash"]:   # bots hold at their own range, and sidestep when they back off
             light = [dict(light[0], unit_types=rest + " - Bot"), row(rest + " - Tank", 0, most, "Fast")]
         return {"units": light + [row(self.heavy, 0, most, self.p["close"]),
-                          row(self.guns, 0, most // 2, "Artillery"), row(self.flak, 0, max(2, most // 8), "Escort"), row(self.boom, 0, most, "Suicide")]}
+                          row(self.guns, 0, most // 2, "Artillery"), row(self.flak, 0, max(2, most // 8), self.p["flak_in"]), row(self.boom, 0, most, "Suicide")]}
 
     def templates(self):
         p = self.p

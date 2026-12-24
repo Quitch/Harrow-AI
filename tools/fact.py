@@ -160,7 +160,7 @@ class Series:
 
     def play(self, number):
         levels, name, seat = self.jobs[number]
-        play_one(self.version(levels), self.args.opp, name, seat, self.folder(number), self.args.port + 4 * number, self.args.draw, 2400)
+        play_one(self.version(levels), self.args.opp, name, seat, self.folder(number), self.args.port + 4 * number, self.args.draw, 2400, self.args.adj)
 
     def read(self, folder):
         """A game from its folder's name and its result, so --show doesn't need the opponent and maps that the series was played with"""
@@ -202,6 +202,8 @@ def main(argv=None):
     ap.add_argument("--jobs", type=int, default=11)
     ap.add_argument("--draw", default="2400")
     ap.add_argument("--port", type=int, default=23100)
+    ap.add_argument("--adj", type=float, default=0, help="end a game when one side is worth this many times the other for two minutes, after 10 minutes. "
+                    "With 2, on maps with one planet, that side won 339 of 340 games that weren't drawn. On Orbital maps it won only 171 of 186.")
     ap.add_argument("--both", action="store_true", help="every version plays every map from both seats")
     ap.add_argument("--full", action="store_true", help="every combination of the factors")
     ap.add_argument("--show", action="store_true", help="only print the results so far")
