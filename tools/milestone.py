@@ -22,7 +22,7 @@ def folder(version, opponent, job):
 def scores(version, opponent, jobs):
     """Points for each game that has a result. A void game has none, so it is played again."""
     found = ((job, result(folder(version, opponent, job))) for job in jobs)
-    return {job: points(game, version, opponent) for job, game in found if game and game["result"] != "void"}
+    return {job: points(game, version) for job, game in found if game and game["result"] != "void"}
 
 
 def summary(kind, played, maps):

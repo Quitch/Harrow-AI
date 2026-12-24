@@ -56,13 +56,12 @@ def lists(params):
     return unit_map(bool(params["races"])), Fabbers(params).entries(), Factories(params).entries(), groups.entries(), groups.templates()
 
 
-def settle(given):
-    """Splits text arguments into the base game's parameters and each faction's own, as numbers where the default is one"""
-    params, factions = dict(PARAMS), {}
+def refuse_mistakes(given):
+    """Stops on an argument that would change nothing"""
     races = given["races"].split("+") if given.get("races") else []
     if len(set(races)) < len(races) or not set(races) <= set(RACES):
         sys.exit("races: some of %s, each once, with + between them" % ", ".join(RACES))
-    for name, text in given.items():
+    for name in given:
         race, _, key = name.rpartition(".")
         if key not in PARAMS:
             sys.exit("unknown parameter " + name)
@@ -70,6 +69,14 @@ def settle(given):
             sys.exit(name + ": not one of the factions in races")
         if race and key in FOR_THE_TREE:
             sys.exit(name + ": the same for every faction, so give it without the faction")
+
+
+def settle(given):
+    """Splits text arguments into the base game's parameters and each faction's own, as numbers where the default is one"""
+    refuse_mistakes(given)
+    params, factions = dict(PARAMS), {}
+    for name, text in given.items():
+        race, _, key = name.rpartition(".")
         kind = type(PARAMS[key])
         found = kind(float(text)) if kind in (int, float) else text
         if race:

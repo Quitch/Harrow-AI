@@ -175,6 +175,10 @@ class Factorials(unittest.TestCase):
         self.assertRegex(text, r"Good +score \+100%")
         self.assertRegex(text, r"Idle +score +[+-]0%")
         self.assertIn("hybrid: ", text)
+        again = quiet(fact.main, ["Good:late=1", "Idle:late=2", "Other:sink=0", "--tag", "t", "--show"])
+        self.assertEqual(again, text, "--show doesn't need the opponent or the maps")
+        with self.assertRaises(SystemExit):
+            fact.main(["Good:late=1", "--tag", "t", "--show"])
 
     def test_a_bad_version_stops_the_series(self):
         with mock.patch.object(fact.build, "main"), mock.patch.object(fact, "lint", return_value=1), self.assertRaises(SystemExit):
@@ -198,6 +202,8 @@ class Records(unittest.TestCase):
             for bad in ("c1", "exp-versions", "exp-others"):
                 with self.subTest(bad), self.assertRaises(SystemExit):
                     quiet(collect.main, [bad], out)
+            with self.assertRaises(SystemExit):
+                quiet(collect.main, ["exp-c1/deep"], out)
             with open(out, encoding="utf8", newline="") as f:
                 rows = list(csv.DictReader(f))
         self.assertEqual([(r["series"], r["version"], r["opponent"], r["result"], r["harrow_seat"], r["type"], r["minutes"]) for r in rows], [

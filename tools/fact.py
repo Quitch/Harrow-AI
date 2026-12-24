@@ -154,19 +154,24 @@ class Series:
         levels, name, seat = self.jobs[number]
         play_one(self.version(levels), self.args.opp, name, seat, self.folder(number), self.args.port + 4 * number, self.args.draw, 2400)
 
-    def read(self, number):
-        levels, name, _ = self.jobs[number]
-        game = result(self.folder(number))
+    def read(self, folder):
+        """A game from its folder's name and its result, so --show doesn't need the opponent and maps that the series was played with"""
+        game = result(folder)
         if not game or game["result"] == "void":
             return None
-        score = points(game, self.version(levels), self.args.opp)
+        levels = tuple(map(int, folder.split("/")[1].split("-")[0].removeprefix("x")))
+        if len(levels) != len(self.factors):
+            sys.exit("%s has %d factors, not %d" % (folder, len(levels), len(self.factors)))
+        score = points(game, self.version(levels))
         seat = 0 if game["a"] == self.version(levels) else 1
-        with open(os.path.join(WORK, "games", self.folder(number), game["gid"], "samples.json"), encoding="utf8") as f:
-            return Game(levels, name, score, lead(json.load(f), seat, score, self.units))
+        with open(os.path.join(WORK, "games", folder, game["gid"], "samples.json"), encoding="utf8") as f:
+            return Game(levels, game["map"], score, lead(json.load(f), seat, score, self.units))
 
     def show(self):
         types, names = pools("classes.json"), [name for name, _ in self.factors]
-        games = [game for game in map(self.read, range(len(self.jobs))) if game]
+        series = "exp-" + self.args.tag
+        found = os.listdir(os.path.join(WORK, "games", series))
+        games = [game for game in (self.read(series + "/" + name) for name in sorted(found)) if game]
         lines = report("all", games, names, pairs=self.pairs)
         for kind in sorted({types.get(game.map, "?") for game in games}):
             lines += report(kind, [game for game in games if types.get(game.map, "?") == kind], names)

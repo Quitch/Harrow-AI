@@ -29,9 +29,9 @@ def result(folder):
         return json.load(f)[0]
 
 
-def points(game, me, other):
+def points(game, me):
     """1 for a win, 0 for a loss, and half for a draw"""
-    return {me: 1, other: 0}.get(game["winner"], 0.5)
+    return {me: 1, "draw": 0.5}.get(game["winner"], 0)
 
 
 def play_one(me, other, map_name, seat, folder, port, draw, wall):
