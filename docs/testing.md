@@ -94,6 +94,7 @@ Series v1 to v5 stopped each game after 15 to 17 minutes, so their draws are unf
 | p8h | Q-Platinum | 128, factorial | p7's better settings on 8 Hybrid maps (the 6 in `dev`, Pacific, and Meso), with five changes each on in half the versions | 50% overall. Ships sooner +18% (±8), advanced factory later still +18%, the rest within 2% of nothing. With both: 22 of 32 |
 | p8o | Q-Platinum | 256, factorial | p7's better settings on 8 Orbital maps, both seats, with eight orbital changes each on in half the versions | 48% overall. Unit cannons and a scout satellite once the land is won +11% (±5). Nothing else clearly helps |
 | p9g | Q-Uber | 256, factorial, draw at 20 minutes | p8h's better settings on 16 Land and Hybrid maps, one seat, with eight changes each on in half the versions | 98-52, with 106 games unfinished (59%). Advanced factory later still +16% (±4), larger attack groups -9% |
+| p10o | Q-Platinum | 95 of 256, stopped | p8o's settings with unit cannons and no raiding groups, both seats, with eight changes each on in half the versions. Basilica, EVAK-TWO, and Hemlock only | 56%. No change stands out from chance (±9%). Stopped when its base turned out to lack a home teleporter |
 
 What p4 showed:
 
@@ -220,6 +221,20 @@ Harrow won 98. The other 106 count as half, and in them Harrow was a little behi
   Q-Uber's 7.8. From about 18 minutes Q-Uber's advanced extractors outgrow it, so the next question is when to go advanced after all.
 - **Pacific is the weak map:** 1-12. The others run from 41% to 94%.
 
+### Series p10o, and the missing home teleporter
+
+Stopped after 95 of 256 games, when three of the eight maps were all but complete. Effects on the score (±9%): advanced factory from 28 extractors, not 20, +7%;
+an early launch pad +6%; orbital factories and lasers +4%; less land production once the land is won +2%; anti-nukes 0%; Avengers -6%; five unit cannons, not
+two, -8%; nuclear launchers -12%.
+
+It was stopped because three games with a log of each planet showed a fault in every version so far. Harrow's orbital fabbers raised a teleporter on the other
+planets at 300 to 420 s, but the home planet got one at 360 s, at 600 s, and never. The home entry waited for `PresenceOnOtherPlanet`, which needs a base over
+there, and that base needs fabbers from home (G32 in [documentation-gaps.md](documentation-gaps.md)). It may also be why land fabbers told to follow the
+orbital fabber made no difference in p8o.
+
+With an entry that counts teleporters on any planet instead, the three games gave two wins and a draw, against one win and two losses. On Basilica both other
+planets had a base at 480 s, where neither was settled before. Three games prove nothing about the score: series p11o measures it.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py`. Anything not named keeps its default, and the defaults are `absurd-1`.
@@ -266,3 +281,12 @@ These are the arguments for `tools/build.py`. Anything not named keeps its defau
   - `Big`: `att_min=20 att_mid=40`
   - `NoBomb`: `bombers=0 air_more=0.2`
   - `Power`: `pw_mex=0.42 pw_cap=0.75`
+- **p10o:** p4 a and `fleet_min=2 fleet_pool=3 tower=0.05 flak=0.1 flak_n=1 adv_mex=20 shore=6 shore_fac=2 won=0.35 won_cannon=2 recon=1 raid=0`, and then any of:
+  - `Silo`: `won_silo=3`
+  - `Hold`: `won_hold=40`
+  - `Sky`: `won_sky=60`
+  - `Beam`: `won_yard=2 lasers=10`
+  - `Shld`: `won_shield=2`
+  - `Guns`: `won_cannon=5`
+  - `Crowd`: `crowd=1`
+  - `Later`: `adv_mex=28`
