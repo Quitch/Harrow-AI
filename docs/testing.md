@@ -95,6 +95,8 @@ Series v1 to v5 stopped each game after 15 to 17 minutes, so their draws are unf
 | p8o | Q-Platinum | 256, factorial | p7's better settings on 8 Orbital maps, both seats, with eight orbital changes each on in half the versions | 48% overall. Unit cannons and a scout satellite once the land is won +11% (±5). Nothing else clearly helps |
 | p9g | Q-Uber | 256, factorial, draw at 20 minutes | p8h's better settings on 16 Land and Hybrid maps, one seat, with eight changes each on in half the versions | 98-52, with 106 games unfinished (59%). Advanced factory later still +16% (±4), larger attack groups -9% |
 | p10o | Q-Platinum | 95 of 256, stopped | p8o's settings with unit cannons and no raiding groups, both seats, with eight changes each on in half the versions. Basilica, EVAK-TWO, and Hemlock only | 56%. No change stands out from chance (±9%). Stopped early to move to a base with faster crossings |
+| p10g | Q-Uber | 256, factorial, draw at 35 minutes | p9g's better settings on 16 Land and Hybrid maps, one seat, with eight changes each on in half the versions | 46% overall. Going advanced sooner -11% to -12% (±6), more factories -11%. Fewer fabbers on a full planet, a lower `neural_data_mod`, and more Sparks +3% to +5% |
+| p11o | Q-Platinum | 256, factorial | 8 Orbital maps, both seats, with eight changes each on in half the versions | 59% overall. Home teleporter with the launch pad +10% (±5), early launch pad +7%. With both: 67% of 64 |
 
 What p4 showed:
 
@@ -244,6 +246,47 @@ What decides it is the launch pad. Games with two or more finished teleporters, 
 The early pad costs army at 11 and 13 minutes (lead -0.37 ±0.09), and the score didn't show a clear gain in 95 games. Series p11o, on all eight maps, tests it again
 with a higher priority for the home teleporter in every version.
 
+### Series p11o
+
+All eight Orbital maps, both seats, 255 games that count. The score is the measure, because most of these changes act after 13 minutes.
+
+| Change | Score | Lead |
+|---|---|---|
+| Home teleporter raised with the launch pad | +10% ±5 | -0.04 ±0.07 |
+| Early launch pad | +7% ±5 | -0.39 ±0.06 |
+| Less land production, once the land is won | -1% ±5 | +0.04 ±0.07 |
+| Two orbital fabbers may travel at once | -2% ±5 | +0.01 ±0.07 |
+| Fewer factories | -3% ±5 | -0.04 ±0.07 |
+| Three land fabbers follow the orbital fabber, not one | -3% ±5 | +0.05 ±0.07 |
+| More advanced fabbers and advanced extractors | -6% ±5 | -0.03 ±0.07 |
+| Two launch pads | -8% ±5 | -0.06 ±0.07 |
+
+- **With the first two, Harrow scored 67% of 64 games:** Scarred Sands 100%, Basilica 94%, EVAK-TWO 88%, Roc 88%, Duelist System 71%, Experiencia 62%, Hemlock 38%,
+  EVAK 0%.
+- **EVAK and Hemlock are lost on the ground,** on the first planet, before the others matter. EVAK has 16 metal spots for each side. At five minutes Harrow has more
+  fabbers there than Q-Platinum (8 against 5), and fewer factories (4 against 6) and less army. The early pad widens that gap.
+- **None of these versions could send an army without a request** (G28). The next version drops the entry that tried to.
+
+### Series p10g
+
+The 16 Land and Hybrid maps of p9g against Q-Uber, one seat for each version and map, to 35 minutes: 112-135, with 9 draws.
+
+| Change | Score | Lead | Land | Hybrid |
+|---|---|---|---|---|
+| Fabbers stop at five while the planet has no room to expand | +5% ±6 | +0.08 ±0.07 | +5% | +5% |
+| `neural_data_mod` 1.0, not 1.5 | +4% ±6 | +0.05 ±0.07 | +2% | +7% |
+| More Sparks, fewer grenadiers and Infernos | +3% ±6 | 0.00 ±0.07 | +5% | +1% |
+| Attack groups from 8 and 20 units, not 12 and 28 | -5% ±6 | -0.01 ±0.07 | +5% | -15% |
+| Advanced factory when metal is stored | -11% ±6 | -0.10 ±0.07 | -20% | -2% |
+| Advanced factory when the army is well ahead | -11% ±6 | -0.05 ±0.07 | -5% | -16% |
+| Advanced factory when no metal spot is free | -12% ±6 | -0.06 ±0.07 | -14% | -10% |
+| More factories for each extractor | -11% ±6 | -0.27 ±0.07 | -20% | -1% |
+
+- **Every way of going advanced sooner loses games,** as in the three series before it. The rule stays at 28 extractors.
+- **The five bad changes hide the base.** A fit of all eight puts the version without any of them at 64%, and with the first three at 76%. Such a fit flatters the
+  settings that it picks, so the milestone games are the test.
+- **Pacific is lost every time:** 0 of 16. Outreach is won 15 times of 16, and the others run from 25% to 62%.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py`. Anything not named keeps its default, and the defaults are `absurd-1`.
@@ -299,3 +342,23 @@ These are the arguments for `tools/build.py`. Anything not named keeps its defau
   - `Guns`: `won_cannon=5`
   - `Crowd`: `crowd=1`
   - `Later`: `adv_mex=28`
+- **p11o:** p10o's base with `adv_mex=28 gate_any=1 step2=1`, and then any of:
+  - `Gate`: `gate_any=2`
+  - `Step`: `step2=3`
+  - `Two`: `settle_n=2`
+  - `Crowd`: `crowd=1`
+  - `Back`: `pads=2`
+  - `Deep`: `hands2=4 deep_n=5`
+  - `Lean`: `fac_per_mex=0.3 fac_hot=0.6`
+  - `Hold`: `won_hold=40`
+- **p10g:** p9g's base with `adv_mex=28 raid=0`, and then any of:
+  - `Bank`: `adv_bank=0.5`
+  - `Lead`: `adv_lead=0.6`
+  - `Full`: `adv_full=10`
+  - `Small`: `att_min=8 att_mid=20`
+  - `Free`: `fab_free=5`
+  - `Works`: `fac_per_mex=0.6 fac_hot=1.2`
+  - `Nerve`: `neural=1.0`
+  - `Mix`: `spark=0.6 gren=0.15 inferno=0.2`
+- **m1, the first version for all three map types:** p10g's base with `Free`, `Nerve`, and `Mix`, p11o's `Gate` and `Crowd`, `step2=1 won=0.35 won_cannon=2 recon=1`, and
+  `cross2=0`.

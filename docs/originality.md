@@ -29,10 +29,10 @@ still chosen here, and kept or dropped on its own result.
 | Seen in games | Settings it led to (`tools/build.py`) | Outcome |
 |---|---|---|
 | Q-Uber raids with groups of 3 to 6 mixed units, and loses few extractors itself | `sortie`, more and smaller `raid` groups | worse, dropped |
-| Q-Uber builds Sparks and early Strykers where Harrow built Dox | `spark`, `stryker` (the Spark also leads on health times damage for its cost) | not adopted |
+| Q-Uber builds Sparks and early Strykers where Harrow built Dox | `spark`, `stryker` (the Spark also leads on health times damage for its cost) | `spark` adopted at Harrow's own value (+3% ±6) |
 | Q-Uber gets most fabbers from vehicle factories | `bfab` | worse, dropped |
 | Q-Uber's first advanced factory stands two minutes sooner | `adv_mod`, `adv_mex`, `adv_lo` | the opposite helps: Harrow wins more when it waits for 28 extractors |
-| Q-Platinum has a launch pad by about 480 s on maps with several planets, and Harrow by 960 s | `pad_mex`, `pad_fac`, `recon`, `cannon` | cost more than it returned in the first series |
+| Q-Platinum has a launch pad by about 480 s on maps with several planets, and Harrow by 960 s | `pad_mex`, `pad_fac`, `recon`, `cannon`, `crowd` | cost more than it returned in the first series; `crowd`, on Harrow's own condition, adopted |
 | Q-Platinum turns to ships when it has lost the land, and wins from the water | `swim`, `sea2`, `sea_n` | testing |
 | Q-Platinum kills Harrow's Commander from orbit and with nukes | `umb`, `anti`, `sky` | testing |
 | On island maps Q-Platinum has two or three fighting ships by 150 s, and Harrow only ship fabbers | `sea_open`, `shore`, `wet_fab`, `dive` | no clear effect together; `shore` with fewer towers is better, adopted |
@@ -40,7 +40,7 @@ still chosen here, and kept or dropped on its own result.
 | Q-Platinum's Commander builds advanced extractors within five minutes | `dc_fac`, `deep_com`, `dc_m` | worse on Orbital maps, dropped |
 | Q-Platinum keeps two or three small groups of ships out from about 200 s | `fleet_min`, `fleet_pool` | adopted |
 | Q-Platinum spends far less on towers and flak | `tower`, `flak`, `flak_n` | better, adopted |
-| Q-Platinum finishes Orbital games with Avengers, orbital lasers, unit cannons, and nuclear missiles from another planet | `pads`, `yard`, `lasers`, `won_cannon`, `anti2` | testing |
-| Q-Platinum's Commander moves to its second planet through a teleporter, and lives there with almost no army | `com_away`, `step2`, `expd`, `won_hold` | testing |
+| Q-Platinum finishes Orbital games with Avengers, orbital lasers, unit cannons, and nuclear missiles from another planet | `pads`, `yard`, `lasers`, `won_cannon`, `anti2` | `won_cannon` adopted, the rest dropped |
+| Q-Platinum's Commander moves to its second planet through a teleporter, and lives there with almost no army | `com_away`, `step2`, `expd`, `won_hold` | no clear effect; `step2` kept |
 
 The opponents' extractor, factory and fabber counts were also used as yardsticks for the economy.
