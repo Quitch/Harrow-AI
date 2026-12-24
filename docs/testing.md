@@ -82,6 +82,11 @@ The version is the tree with the SHA-256 `dcc05daf1a97321c4a4f559c3e9413d3299980
 | m1 | Absurd | Orbital | 36-10-2 | 77% | Yes, 2026-12-24 |
 | m1 | Q-Uber | Land | 29-18-1 | 61% | Yes, 2026-12-24 |
 | m1 | Q-Uber | Hybrid | 31-17 | 65% | Yes, 2026-12-24 |
+| m2a | Q-Uber | Orbital | 29-18-1 | 61% | Yes, 2026-12-24. Not in `develop` until a version also holds the five above |
+
+- **m2a** is orb4's base with the teleporter first on a new planet, and with the army that leaves 1.5 units for each extractor behind. In orb4, the games with those
+  settings and without lasers or extra scouts went 6 of 8. That picked the version, and these 48 games are new ones. By map: Basilica 5 of 6; EVAK-TWO, Hemlock, Roc,
+  Experiencia, and Scarred Sands 4; Duelist System 2.5; EVAK 2. SHA-256 `3a257ca7854828003f9f9617e046acf5dbe4d3708d1211c878cf946a95634833`.
 
 - **Q-Uber on Land is close to the mark.** 60% of 48 games is 29 points, and m1 has 29.5. Chance alone moves such a score by 7% either way.
 - **Weakest maps:** both games lost on Demi-Mirum against Absurd, and on Haze, Hyde, Undergrowth, and Demi-Mirum against Q-Uber. Of the four games on each
