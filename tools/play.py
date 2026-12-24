@@ -1,9 +1,12 @@
 """Headless match runner. python play.py --a harrow --b Absurd --maps all --jobs 4 --out dev1 [--draw 3600]
+A name can end in @legion, @bugs or @exiles, for example qUber@legion: that side then plays the faction. setup.py --factions gets the mods.
 Sides are swapped: every map is played with A in army 0 and again in army 1 (unless --half)."""
 import argparse, ctypes, json, os, re, shutil, subprocess, sys, time, zipfile, threading, queue, hashlib
 from paths import LOCAL, PA, TOOLS, WORK
 SERVER = os.path.join(PA, "bin_x64", "server.exe")
-CMD = "/pa/units/commanders/imperial_delta/imperial_delta.json"
+CMD = {"": "/pa/units/commanders/imperial_delta/imperial_delta.json", "legion": "/pa/units/commanders/l_overwatch/l_overwatch.json",
+    "bugs": "/pa/units/commanders/bug_commander/bug_commander.json", "exiles": "/pa/units/commanders/exiles_maxim/exiles_maxim.json"}
+faction = lambda name: name.partition("@")[2]
 POOL = ["Dire Strait","Basilica","Friction","Scavenger's Recluse","Skaro","Faren","Molten Fortress","Lugaan","Outreach","Twin Peaks","Alloy","Superbowl","Plenty","Bayrange","Aquilaris","Phang Shores LE","TheClassyBarren"]
 SYSTEMS = {s["name"]: s for s in json.load(open(os.path.join(PA, r"media\ui\main\shared\default_systems.json"), encoding="utf8"))}
 OPP = json.load(open(os.path.join(LOCAL, "opponents.json"), encoding="utf8"))
@@ -19,6 +22,8 @@ def zip_tree(src, dst):
 
 def entrant(name):
     """-> (personality dict, [zip source dirs])"""
+    name, _, f = name.partition("@")
+    if f: p, srcs = entrant(name); return p, srcs + [os.path.join(LOCAL, "src", f)]
     if name in OPP:
         return OPP[name], ([os.path.join(LOCAL, "src", "queller"), os.path.join(LOCAL, "src", "aibf")] if name.startswith("qU") or name[0] == "q" else [])
     d = os.path.join(WORK, name)          # a folder with personality.json and pa/
@@ -34,13 +39,19 @@ def play(gid, a, b, mapname, out, args, port):
         p, srcs = entrant(n); pers.append(p)
         for s in srcs:
             if s not in zips: zips.append(s)
+    zips.sort(key=lambda s: os.path.basename(s) in CMD)      # the first mount wins, and AI Bugfixes must win over the faction mods
+    played = sorted({faction(n) for n in (a, b)} - {""})
+    if played:                                               # each mod ships the whole unit list, so two of them need a merged one
+        from stats import unit_list
+        with zipfile.ZipFile(os.path.join(dl, "units.zip"), "w") as z: z.writestr("pa/units/unit_list.json", json.dumps(dict(units=unit_list() + [u for f in played for u in unit_list(f)])))
+        mounts.append(["/download/units.zip", "/"])
     for i, s in enumerate(zips):
         z = "m%d.zip" % i
         shutil.copyfile(args.zipcache[s], os.path.join(dl, z)); mounts.append(["/download/" + z, "/"])
     sysm = json.loads(json.dumps(SYSTEMS[mapname]))
     armies = []
     for i, n in enumerate((a, b)):
-        armies.append(dict(slots=[dict(name="%s_%d" % (n.replace("/", "-"), i), commander=CMD, client=None, army=i, slot=0, ai=True, personality=pers[i], landing_policy="no_restriction", creator=False)],
+        armies.append(dict(slots=[dict(name="%s_%d" % (re.sub(r"[/@]", "-", n), i), commander=CMD[faction(n)], client=None, army=i, slot=0, ai=True, personality=pers[i], landing_policy="no_restriction", creator=False)],
             alliance_group=0, spec_tag="", color=[[210, 50, 44], [51, 151, 197]] if i == 0 else [[182, 54, 182], [219, 217, 37]], color_index=i, econ_rate=args.econ, personality=pers[i], landing_policy="no_restriction"))
     cfg = dict(game=dict(armies=[dict(slots=["player"], alliance_group=0, spec_tag="")] * 2, system=sysm, enable_lan=False, spectators=0, password="", friends=[], blocked=[], public=False, players=2, vs_ai=False, game_options=OPTS),
         armies=armies, players={}, ranked=False, match=dict(adj=args.adj, costs=COSTS, speed=args.speed, sample=args.sample, draw=args.draw, describe=args.describe))
