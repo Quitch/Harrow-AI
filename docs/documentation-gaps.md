@@ -324,6 +324,8 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 - Answered by the developers on 2026-12-24: it takes the whole pool once a second, for a threat at any base, until no enemy threat is seen or remembered there, which
   can be minutes after the enemy has gone. It runs before the platoon builds, but they run ten times a second, and it takes new units before they have left their
   factory. When it ends, all its units are back in the pool at once.
+- To add in the next docs batch: on `main`, only the wait for new units differs. The rest of the answer holds there too. That sentence was missing when #455 was
+  written.
 
 ### G35. Unit count rules don't apply to extractors
 - Docs: the `threat` rule "never applies to metal extractors or control points". Nothing says whether `unit_count_rules` do.
