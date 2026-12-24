@@ -297,3 +297,24 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 
 - With the crossing entries taken out, the third row held to the end of the game.
 - `UnitCount` of finished teleporters counts every planet, so it passes from the third row on.
+
+### G33. A clearance around an extractor can leave fabbers asking for the same spot for minutes
+- Docs: `buffer` is "extra clearance around the footprint". They don't say that `CanFindMetalSpotToBuildBasic` ignores it.
+- Seen: Harrow's extractor entry had `buffer` 1. At times its test passed, no build started, and the fabber checked the entry again at once, hundreds of times a
+  second. While that lasts, no entry below it is reached. The server log says nothing.
+- Tested on 2026-12-24, build 124757, Harrow v Absurd on Canyon, Undergrowth, Haze, and Hyde, both seats, 8 games for each version, counting the checks of a higher
+  entry in the first 480 s. `buffer` 1: 4,460 to 66,530, mean 21,800. `buffer` 0: 2,008 to 8,397, mean 5,500.
+- Not known: which spots do it. A structure that stands close to the spot is a guess.
+- It cost less than it looks. In ten recorded games Harrow's basic fabbers stood still with no new building near for 2% of the time from 200 to 600 s, and 13%
+  from 600 to 800 s, against 3% to 7% for Q-Uber's.
+
+### G34. The base threat response keeps most of the army out of the attack groups
+- Docs: "The unit pool" says that a base under threat pulls every mobile land and air unit out of the pool. It is one line among the ways a unit leaves, marked as
+  read from the source. Nothing says how much of a game that covers, or what it means for the pool counts that attack groups wait for.
+- Tested on 2026-12-24, build 124757, Harrow v Absurd on Canyon, Haze, and Castle, 15 minutes. Harrow had no land attack entry, so nothing else could take land
+  units from the pool. In 178 of 201 readings with 20 or more land units on the planet, the pool held none or one of them, with armies up to over 100.
+  Between those spells the whole army was back in the pool. In 135 of the 155 readings where `BaseThreatened` was false for the main base, the pool was still empty,
+  so a threat at any base is enough.
+- What it means for an author: a group that waits for 28 or 55 units in the pool rarely forms once the enemy raids, however large the army is. It is a large
+  part of the answer to G10.
+- Not asked yet: how many units it takes, what ends it, and whether the platoon builds or the response goes first. The questions are written.

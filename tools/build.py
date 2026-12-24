@@ -38,7 +38,7 @@ PARAMS = {
     # attacks
     "att_min": 12, "att_mid": 28, "att_big": 55, "beh_band": 0.8, "beh_host": 1.3, "close": "Close", "rain": 20, "fleet_min": 2, "fleet_pool": 3,
     "away_n": 12, "cross": 8, "cross_home": 60, "cross2": 0, "cross2_n": 20,
-    "wave": 0.0, "picket": 0, "picket_n": 3, "idle_ships": 0,
+    "kill": 0.0, "kill_n": 3, "kill_army": 40, "wave": 0.0, "picket": 0, "picket_n": 3, "idle_ships": 0,
     # other planets and orbit
     "pad_mex": 20, "pad_fac": 4, "crowd": 1, "crowd_fac": 3, "crowd_safe": 0.0, "settle_n": 1, "step2": 1, "gate_any": 2, "gate_pri": 985,
     "sky": 24, "pads": 0, "pads_mex": 14, "fleet_sky": 60, "yard": 0, "yard_pri": 1000, "lasers": 8, "laser_n": 3,

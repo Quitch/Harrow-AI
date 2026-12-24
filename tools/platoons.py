@@ -86,7 +86,11 @@ class Platoons:
         picket = [form("Picket", "HarrowPicket", 320, "Patrol", [[pool(DOX, ">=", p["picket_n"])]], n=p["picket"])] if p["picket"] else []
         swift = [form("Swift", "HarrowSwift", 295, "LandAttack", [[ENEMY_HERE, pool("(%s) | (%s)" % (DOX, STRYKERS), ">=", 4), self.can_attack]],
                       n=p["swift_n"], layers=[SURFACE])] if p["swift"] and p["swift_n"] else []
-        return picket + waves + swift + [
+        # A base under threat takes every unit that waits in the pool, so an army well ahead leaves a few at a time, and groups on the way merge
+        kill = [form("Kill", "HarrowHorde", 305, "LandAttack", [
+            [ENEMY_HERE, enemy_ratio("<", p["kill"]), count(self.army, ">=", p["kill_army"], False), pool(self.army, ">=", p["kill_n"]), self.can_attack]],
+                     layers=[SURFACE])] if p["kill"] else []
+        return picket + waves + swift + kill + [
             attack("Horde", 300, p["att_big"], *big),
             attack("Host", 290, p["att_mid"], enemy_ratio("<", p["beh_host"]), *mid),
             attack("Band", 280, p["att_min"], enemy_ratio("<", p["beh_band"]), *few),
