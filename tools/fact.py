@@ -1,9 +1,9 @@
 """python fact.py --opp qPlatinum --maps wet --tag p7 --base "a=1,b=2" M:x=1,y=2 F:z=3 ... : two-level factorial series.
 Every factor is on in half the versions, so every game counts for every factor. One or two factors get every combination. With three to five it plays the half
 design 2^(k-1), where the last factor's level is the product of the others: with five, no effect is mixed with another effect of one or two factors. With
-six to eight it plays 16 versions, where no factor's effect is mixed with a pair's, but pairs are mixed with each other. Seats alternate by version and map.
-Two measures: the score, and the lead: ln(my standing metal / theirs) averaged over 11 and 13 minutes, held within +-1.5, and at that limit once a game is
-over. On series p7 the lead agreed with the score, and told factors apart with half as many games."""
+six to eight it plays 16 versions, and with nine to 16 it plays 32. In both, no factor's effect is mixed with a pair's, but pairs are mixed with each other.
+Seats alternate by version and map. Three measures: the score, the lead: ln(my standing metal / theirs) averaged over 11 and 13 minutes, held within +-1.5,
+and at that limit once a game is over, and the chance of a win that the state at ten minutes gives (early.py). For the chance alone, --draw 640 is enough."""
 import argparse
 import itertools
 import json
@@ -14,6 +14,7 @@ from collections import defaultdict
 from typing import NamedTuple
 
 import build
+import early
 from games import in_lanes, play_one, points, pools, result, tidy
 from lint import main as lint
 from paths import WORK
@@ -28,16 +29,20 @@ class Game(NamedTuple):
     levels: tuple
     map: str
     score: float
-    lead: float
+    lead: float | None
     seat: int = 0
+    chance: float | None = None
 
 
 def design(factors, full=False):
     """One tuple of 0s and 1s for each version: which factors it has on"""
-    if factors > 8 and not full:
-        sys.exit("more than eight factors need --full")
+    if factors > 16 and not full:
+        sys.exit("more than 16 factors need --full")
     if full or factors < 3:
         return list(itertools.product((0, 1), repeat=factors))
+    if factors > 8:   # with five basic factors, the rest are the products of three of them, and the product of all five
+        odd = [*itertools.combinations(range(5), 3), range(5)][:factors - 5]
+        return [v + tuple(sum(v[i] for i in some) % 2 for some in odd) for v in itertools.product((0, 1), repeat=5)]
     if factors > 5:
         return [v + tuple((sum(v[i] for i in three) + 1) % 2 for three in LATER[:factors - 4]) for v in itertools.product((0, 1), repeat=4)]
     return [v + ((sum(v) + factors) % 2,) for v in itertools.product((0, 1), repeat=factors - 1)]
@@ -73,8 +78,10 @@ def schedule(versions, maps, both):
 
 
 def lead(samples, seat, score, units):
-    """How far ahead the version was, from the samples of a game"""
+    """How far ahead the version was, from the samples of a game. None when the series stopped its games before that."""
     found = []
+    if score == 0.5 and all(s["t"] < LEAD_AT[0] - 15 for s in samples):
+        return None
     for time in LEAD_AT:
         near = [s for s in samples if abs(s["t"] - time) < 16]
         if near:
@@ -101,6 +108,12 @@ def effect(games, column, on):
     return averages[1] - averages[0], math.sqrt(sum(errors))
 
 
+def early_chance(samples, seat, score, known, weights):
+    """The chance of a win at ten minutes. Once a game is over it is the score."""
+    found = early.state(samples, seat, known)
+    return early.chance(weights, found) if found else score
+
+
 def pairs_can_be_read(games):
     """Whether a pair's effect is not mixed with another factor's, nor with the seat"""
     versions, seats = {game.levels for game in games}, defaultdict(set)
@@ -121,15 +134,22 @@ def same_level(first, second):
 
 def report(label, games, names, pairs=False):
     """The score of these games, and what each factor did to it"""
-    score, leads = Game._fields.index("score"), Game._fields.index("lead")
-    total = sum(game.score for game in games)
-    lines = ["%s: %.1f of %d = %.0f%%" % (label, total, len(games), 100 * total / max(1, len(games)))]
+    score, leads, chances = (Game._fields.index(name) for name in ("score", "lead", "chance"))
+    known = {column for column in (score, leads, chances) if all(game[column] is not None for game in games)}
+    total, count = sum(game.score for game in games), max(1, len(games))
+    lines = ["%s: %.1f of %d = %.0f%%" % (label, total, len(games), 100 * total / count)]
+    if chances in known:
+        lines[0] += ", chance at ten minutes %.0f%%" % (100 * sum(game.chance for game in games) / count)
     for i, name in enumerate(names):
-        by_score, by_lead = (effect(games, column, level_of(i)) for column in (score, leads))
-        if by_score and by_lead:
-            lines.append("   %-8s score %+4.0f%% +-%.0f   lead %+.2f +-%.2f (%+.1f)" % (
-                name, 100 * by_score[0], 100 * by_score[1], *by_lead, by_lead[0] / max(by_lead[1], 1e-9)))
-    for i, j in itertools.combinations(range(len(names)), 2) if pairs else ():
+        found = {column: effect(games, column, level_of(i)) for column in known}
+        if found and all(found.values()):
+            line = "   %-8s score %+4.0f%% +-%.0f" % (name, *(100 * x for x in found[score]))
+            if leads in known:
+                line += "   lead %+.2f +-%.2f (%+.1f)" % (*found[leads], found[leads][0] / max(found[leads][1], 1e-9))
+            if chances in known:
+                line += "   chance %+.1f%% +-%.1f" % tuple(100 * x for x in found[chances])
+            lines.append(line)
+    for i, j in itertools.combinations(range(len(names)), 2) if pairs and leads in known else ():
         found = effect(games, leads, same_level(i, j))
         if found and abs(found[0]) > 1.8 * found[1]:
             lines.append("   %s x %s lead %+.2f +-%.2f" % (names[i], names[j], *found))
@@ -143,7 +163,11 @@ class Series:
         self.factors = [tuple(f.split(":", 1)) for f in args.factors]
         self.versions = design(len(self.factors), args.full)
         self.jobs = schedule(self.versions, pools().get(args.maps) or args.maps.split("|"), args.both)
-        self.units = table()
+        self.units, self.types = table(), pools("classes.json")
+        self.weights = {}
+        if os.path.exists(early.FILE):
+            with open(early.FILE, encoding="utf8") as f:
+                self.weights = json.load(f)
 
     def version(self, levels):
         return "v/%s-%s" % (self.args.tag, code(levels))
@@ -173,10 +197,13 @@ class Series:
         score = points(game, self.version(levels))
         seat = 0 if game["a"] == self.version(levels) else 1
         with open(os.path.join(WORK, "games", folder, game["gid"], "samples.json"), encoding="utf8") as f:
-            return Game(levels, game["map"], score, lead(json.load(f), seat, score, self.units), seat)
+            samples = json.load(f)
+        weights = self.weights.get(early.group(game["map"], self.types))
+        return Game(levels, game["map"], score, lead(samples, seat, score, self.units), seat,
+                    early_chance(samples, seat, score, self.units, weights) if weights else None)
 
     def show(self):
-        types, names = pools("classes.json"), [name for name, _ in self.factors]
+        types, names = self.types, [name for name, _ in self.factors]
         series = "exp-" + self.args.tag
         found = os.listdir(os.path.join(WORK, "games", series))
         games = [game for game in (self.read(series + "/" + name) for name in sorted(found)) if game]
@@ -186,7 +213,9 @@ class Series:
             lines += report(kind, [game for game in games if types.get(game.map, "?") == kind], names)
         for levels in sorted({game.levels for game in games}):
             mine = [game for game in games if game.levels == levels]
-            lines.append("   %s %.1f/%d %+.2f" % (code(levels), sum(g.score for g in mine), len(mine), sum(g.lead for g in mine) / max(1, len(mine))))
+            lines.append("   %s %.1f/%d" % (code(levels), sum(g.score for g in mine), len(mine)))
+            if all(g.lead is not None for g in mine):
+                lines[-1] += " %+.2f" % (sum(g.lead for g in mine) / len(mine))
         if not pairs and len(names) > 1:
             lines.append("   Pairs aren't shown: with these factors and maps, a pair can be mixed with another effect or with the seat.")
         print("\n".join(lines))

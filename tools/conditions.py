@@ -25,6 +25,7 @@ YARDS = "Orbital & Factory & Advanced & Structure"
 
 FABBERS = "Fabber & Basic & Mobile - Orbital"
 FABBERS_2 = "Fabber & Advanced & Mobile - Orbital"
+BUILDERS = "(Fabber & Mobile) | (Factory & Construction & Structure)"
 AIR_FABBERS = "Fabber & Basic & Mobile & Air"
 SEA_FABBERS = "Fabber & Naval & Mobile"
 ORBITAL_FABBERS = "Orbital & Fabber & Mobile"

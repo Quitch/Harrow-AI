@@ -1,7 +1,7 @@
 """What the Commander and the fabbers build"""
 from conditions import (
-    ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BEAMS, BOT_WORKS, CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_PLANET, FULL_PLANET, GATES,
-    HEAVY_WORKS, HERE, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_LAND, NO_METAL_SPOT, NO_SEA, ORBITAL_FABBERS, ORBITAL_FLEET, PADS,
+    ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BEAMS, BOT_WORKS, BUILDERS, CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_PLANET, FULL_PLANET,
+    GATES, HEAVY_WORKS, HERE, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_LAND, NO_METAL_SPOT, NO_SEA, ORBITAL_FABBERS, ORBITAL_FLEET, PADS,
     POWER, RADARS, RAIDERS_AIR, RICH, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS, SHIPS, SILOS, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT,
     WORKS, YARDS, count, count_all, enemy_ratio, energy_banked, energy_below, entry, in_transit, metal_banked, place, pool, raiders_near,
     ratio, rules, sailing, seen, value, yard_wanted, yes)
@@ -95,10 +95,14 @@ class Fabbers:
         p = self.p
         short = ratio(POWER, EXTRACTORS, "<", p["pw_cap"])
         low = value("CurrentEnergyEfficiency", "<", p["pw_em_eff"])
-        return [
+        # what draws energy is builders, not extractors
+        work = [entry("Power Work", "HwPower", 863, ANY, [
+            [ratio(POWER, BUILDERS, "<", p["pw_work"]), energy_below(0.6), count(EXTRACTORS, ">=", 4), place("HwPower")]], n=2, helpers=(0, 3),
+                      shared="hw-power-work", placement=rules())] if p["pw_work"] else []
+        return work + [
             entry("Power Emergency", "HwPower", 940, ANY, [
                 [low, energy_below(p["pw_em_st"]), short, place("HwPower")],
-                [value("CurrentEnergyEfficiency", "<", 0.6), energy_below(0.05), place("HwPower")]], n=2, helpers=(0, 3), shared="hw-power",
+                [value("CurrentEnergyEfficiency", "<", 0.6), energy_below(0.05), place("HwPower")]], n=p["pw_em_n"], helpers=(0, 3), shared="hw-power",
                   placement=rules()),
             entry("Power Emergency 2", "HwPower2", 945, ADVANCED, [[energy_below(0.7), short, place("HwPower2")]], n=2, helpers=(2, 6),
                   shared="hw-power2", placement=rules()),
