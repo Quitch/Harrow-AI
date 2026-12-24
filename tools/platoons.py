@@ -67,7 +67,7 @@ class Platoons:
         one.update({name: squad for option, name, squad in options if (self.silo if option == "silo" else p[option])})
         return {
             "HarrowBand": self.host(30), "HarrowHost": self.host(70), "HarrowHorde": self.host(160),
-            "HarrowCrossing": {"units": [row(self.crossers, 6, 60), row(self.flak, 0, 6, "Escort")]},
+            "HarrowCrossing": {"units": [row(self.crossers, self.p["cross_min"], 60), row(self.flak, 0, 6, "Escort")]},
             **grab, **{name: {"units": [squad]} for name, squad in one.items()}}
 
     # --- what they do
@@ -174,6 +174,9 @@ class Platoons:
         if p["cross2"]:
             out.append(form("Crossing Free", "HarrowCrossing", 309, "TeleportLandToPlanet", [
                 [yes("PresenceOnOtherPlanet"), count("Commander", ">=", 1), gate, NO_ENEMY_HERE, pool(self.army, ">=", p["cross2_n"])]], n=p["cross2"]))
+        if p["cross_go"]:   # small groups leave the pool as soon as they stand in it, so a test for a larger pool never passes
+            out.append(form("Crossing Now", "HarrowCrossing", 330, "TeleportLandToPlanet", [
+                [asked, gate, enemy_ratio("<", p["cross_r"]), count(self.army, ">=", p["cross_go"], False)]]))
         out.append(form("Crossing", "HarrowCrossing", 310, "TeleportLandToPlanet", [
             [asked, gate, NO_ENEMY_HERE, pool(self.army, ">=", p["cross"])],
             [asked, gate, pool(self.army, ">=", 2 * p["cross"]), count(self.army, ">=", p["cross_home"], False)]]))

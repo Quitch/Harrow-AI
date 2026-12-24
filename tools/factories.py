@@ -1,6 +1,6 @@
 """What the factories build"""
 from conditions import (
-    AIR_FABBERS, BEAMS, DEEP_EXTRACTORS, DOX, EXTRACTORS, FABBERS, FABBERS_2, FREE_PLANET, HEAVY_WORKS, LAND, LAND_WORKS, MANY_PLANETS, NO_LAND, NO_SEA, ORBITAL_FABBERS,
+    AIR_FABBERS, BEAMS, DEEP_EXTRACTORS, DOX, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_PLANET, HEAVY_WORKS, LAND, LAND_WORKS, MANY_PLANETS, NO_LAND, NO_SEA, ORBITAL_FABBERS,
     ORBITAL_FIGHTERS, RAIDERS_AIR, ROOM_LEFT, STRYKERS, SEA, SEA_FABBERS, UNREACHED_SPOT, WARSHIPS, YARDS, always, count, count_all, enemy_ratio, entry,
     metal_banked, ratio, sailing, seen, yes)
 
@@ -143,7 +143,9 @@ class Factories:
 
     def orbital(self):
         p = self.p
-        out = [make("Orbital Hands", "HwOrbitalFab", 500, PAD, [[FREE_PLANET, count_all(ORBITAL_FABBERS, "<", 1 + p["settle_n"], True)]], n=1)]
+        out = [make("Orbital Hands", "HwOrbitalFab", 500, PAD, [[FREE_PLANET, count_all(ORBITAL_FABBERS, "<", p["orb_fab"] + p["settle_n"], True)]], n=1)]
+        if p["ferry"]:
+            out.append(make("Ferry Boat", "HwFerry", 510, PAD, [[FREE_PLANET, count_all(FERRIES, "<", p["ferry"], True)]], n=1))
         if p["sky"]:
             out.append(make("Avenger", "HwAvenger", 450, PAD, [
                 [yes("EnemyOrbitalPresenceOnPlanet"), count("Orbital & Fighter & Mobile", "<", p["sky"])]]))

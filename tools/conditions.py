@@ -28,6 +28,7 @@ FABBERS_2 = "Fabber & Advanced & Mobile - Orbital"
 AIR_FABBERS = "Fabber & Basic & Mobile & Air"
 SEA_FABBERS = "Fabber & Naval & Mobile"
 ORBITAL_FABBERS = "Orbital & Fabber & Mobile"
+FERRIES = "Orbital & Transport & Mobile"
 
 DOX = "Bot & Land & Offense & Basic & Mobile & Custom58 - Heavy - Artillery - AirDefense - SelfDestruct"
 STRYKERS = "Tank & Vehicle & Land & Offense & Basic & Mobile & Custom58 - AirDefense - Scout"

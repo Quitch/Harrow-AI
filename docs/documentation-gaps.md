@@ -352,3 +352,19 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
   that it didn't suit, and could stay without room for over a minute.
 - Not known: why the larger clearance fits where the smaller doesn't.
 - What it means for an author: where the first factory matters, write the entry two or three times with different clearances, and one `shared_instance_count`.
+
+### G38. `TeleportFabberToPlanet` takes an air fabber, which can't use a teleporter
+- Docs: the task is described with "a land fabber", and nothing says what happens when the item's `builders` also fit an aircraft.
+- Seen on 2026-12-24, build 124757, Harrow v Q-Uber on Basilica, Hemlock, and EVAK, with `debug` on. The item passed all its tests, an air fabber took it, and
+  the log said `PlatoonTeleportFabberToPlanetTask: Un-teleportable unit found.` This happened one to three times a game, always at once after the pass. Nothing
+  crossed, and the item was free again a few seconds later.
+- By the unit specs, only the base bot, the base vehicle, the Commander, the Colonel, and the Kaiju set `teleportable`, so no aircraft can cross.
+- What it means for an author: name builders that include `Land`.
+
+### G39. An attack build with a small `min_count` starves the build that sends the army to another planet
+- Docs: `UnitPoolCount` counts the units that no platoon has. Nothing warns that a low-priority attack build and a crossing build compete through it.
+- Seen on 2026-12-24, build 124757, Harrow v Q-Uber on Basilica, with `debug` on. From 400 to 900 s `OtherPlanetCanReceiveLandUnitAssistance` was true on every
+  check, and a teleporter stood on both planets. The crossing build also asked for eight units in the pool, and that was true on none of 4,600 checks, though the
+  army on the planet grew past 40, then 100. An attack build with a minimum of three took the units as they came. Nothing crossed in the whole game.
+- What it means for an author: a build that should win units from another needs a higher priority and a minimum that is no larger. A count of units on the planet,
+  not in the pool, can say whether there is an army to spare.

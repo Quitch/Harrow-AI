@@ -80,5 +80,7 @@ still chosen here, and kept or dropped on its own result. Settings that were dro
 | Q-Uber sends early Dox and Strykers out in small groups | `picket`, `swift` | no gain in debug games, off |
 | Q-Uber has almost no ships on maps with a lake, and Harrow 20 thousand metal of them | `lake`: ships stay below a share of the land army, unless the enemy has a navy | adopted: +47% on the two lake maps |
 | On Pacific, Q-Uber's first factory is naval, and Harrow's was an air factory | `blue`, an older option of Harrow's own, repaired | adopted: +42% ±12 on three water maps |
+| Q-Uber has a launch pad at about one minute, and lands a fabber on a second planet by orbital transport at about 145 s. Harrow's pad stands at 185 to 400 s, and its orbital fabber lands at 300 to 410 s | `ferry`, `pad_soon` | under test |
+| On Basilica and Hemlock, Q-Uber's Commander goes through a teleporter to the second planet at about 385 s, and has almost no army there until about 700 s | `cross_go`, `cross_min`: the army crosses in small groups as soon as a planet asks for it | under test |
 
 The opponents' extractor, factory and fabber counts were also used as yardsticks for the economy.

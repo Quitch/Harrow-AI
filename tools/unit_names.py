@@ -18,7 +18,7 @@ FOLDERS = {
         "BasicNavalFactory": "naval_factory", "HwNavalWorks2": "naval_factory_adv", "HwShipFab": "fabrication_ship", "HwShipFab2": "fabrication_ship_adv",
         "HwNarwhal": "frigate", "HwOrca": "destroyer", "HwBarracuda": "attack_sub", "HwLeviathan": "battleship"},
     "orbital": {
-        "OrbitalLauncher": "orbital_launcher", "HwUmbrella": "ion_defense", "HwOrbitalFab": "orbital_fabrication_bot", "HwArkyd": "radar_satellite",
+        "OrbitalLauncher": "orbital_launcher", "HwUmbrella": "ion_defense", "HwOrbitalFab": "orbital_fabrication_bot", "HwArkyd": "radar_satellite", "HwFerry": "orbital_lander",
         "HwAvenger": "orbital_fighter", "HwOrbitYard": "orbital_factory", "HwBeam": "orbital_laser"},
 }
 MISSILES = {"HwRocket": "nuke_launcher/nuke_launcher_ammo", "HwShieldRocket": "anti_nuke_launcher/anti_nuke_launcher_ammo"}
@@ -30,5 +30,6 @@ def unit_map(factions=False):
     units.update({key: {"spec_id": "/pa/units/land/%s.json" % path} for key, path in MISSILES.items()})
     units["HwCommander"] = {"unit_types": "Commander & Custom58" if factions else "Commander"}
     units["HwFabs"] = {"unit_types": "Fabber & Basic & Mobile & Custom58 - Orbital"}
+    units["HwLandFabs"] = {"unit_types": "Fabber & Basic & Mobile & Land & Custom58 - Orbital"}   # the ones that a teleporter takes
     units["HwFabs2"] = {"unit_types": "Fabber & Advanced & Mobile & Custom58 - Orbital - SupportCommander"}
     return units
