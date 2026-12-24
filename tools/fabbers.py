@@ -51,7 +51,8 @@ class Fabbers:
 
     def opening(self):
         p = self.p
-        return [
+        fly = [self.factory("air", "Opening Works Fly", 1002, [[count(WORKS, "<", 1), NO_METAL_SPOT]])] if p["fly"] else []   # metal that only fliers reach
+        return fly + [
             self.factory(p["first"], "Opening Works", 1000, [[count(WORKS, "<", 1), LAND]]),
             self.factory("air", "Opening Works Air", 999, [[count(WORKS, "<", 1)]]),
             entry("Opening Mine", "BasicMetalExtractor", 990, ANY, [[count(EXTRACTORS, "<", p["open_mex"]), METAL_SPOT]], n=4, shared="hw-mine",

@@ -318,3 +318,9 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 - What it means for an author: a group that waits for 28 or 55 units in the pool rarely forms once the enemy raids, however large the army is. It is a large
   part of the answer to G10.
 - Not asked yet: how many units it takes, what ends it, and whether the platoon builds or the response goes first. The questions are written.
+
+### G35. Unit count rules don't apply to extractors
+- Docs: the `threat` rule "never applies to metal extractors or control points". Nothing says whether `unit_count_rules` do.
+- Tested on 2026-12-24, build 124757, Harrow v Absurd on Canyon and EVAK, five minutes. Every extractor entry had the rule "at least 2 allied `Commander` within 200",
+  which no site can meet. Harrow had 14 and 7 extractors at five minutes, as many as usual. So the engine doesn't apply them to extractors.
+- What it means for an author: no placement rule keeps fabbers away from a spot that the enemy holds. Only the entry's conditions can.

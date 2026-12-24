@@ -18,7 +18,7 @@ from unit_names import unit_map
 PARAMS = {
     "name": "Harrow", "path": "/pa/ai_harrow", "races": "", "dbg": "", "probe": 0,
     # the opening and basic fabbers
-    "first": "bot", "open_mex": 3, "open_pw": 3, "fab_early": 6, "fab_free": 5, "fab_max": 10, "air_fab": 4, "wet_fab": 7, "sea_fab": 2, "dive": 9,
+    "first": "bot", "fly": 0, "open_mex": 3, "open_pw": 3, "fab_early": 6, "fab_free": 5, "fab_max": 10, "air_fab": 4, "wet_fab": 7, "sea_fab": 2, "dive": 9,
     "vfab": 2, "vfab_mex": 6, "mine_n": 10, "mine_sort": "FromBuilder", "mine_buf": 1, "mine_area": 0,
     # basic factories: how many for each extractor, and what banked metal adds
     "fac_per_mex": 0.45, "fac_hot": 0.9, "fac_max": 26, "bank": 0.3, "bank_n": 1, "heavy": 0.35, "air_more": 0.33, "fall": 2, "sea_buf": 5,
