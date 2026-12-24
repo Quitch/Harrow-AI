@@ -36,7 +36,8 @@ PARAMS = {
     # the mix of units
     "swift": 0, "swift_n": 2, "inferno": 0.2, "spark": 0.6, "gren": 0.15, "van": 0.3, "frig": 0.4, "subs": 0.3, "aa_ratio": 4.0, "aa_panic": 10.0,
     # attacks
-    "att_min": 12, "att_mid": 28, "att_big": 55, "beh_band": 0.8, "beh_host": 1.3, "close": "Close", "rain": 20, "fleet_min": 2, "fleet_pool": 3,
+    "att_min": 12, "att_mid": 28, "att_big": 55, "beh_band": 0.8, "beh_host": 1.3, "close": "Close", "dash": 0, "stand": 0,
+    "rain": 20, "fleet_min": 2, "fleet_pool": 3,
     "away_n": 12, "cross": 8, "cross_home": 60, "cross2": 0, "cross2_n": 20,
     "kill": 0.0, "kill_n": 3, "kill_army": 40, "wave": 0.0, "picket": 0, "picket_n": 3, "idle_ships": 0,
     # other planets and orbit

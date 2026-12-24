@@ -43,7 +43,11 @@ class Platoons:
     # --- templates
 
     def host(self, most):
-        return {"units": [row(self.army + " - Heavy - Artillery - SelfDestruct", 0, most), row(self.heavy, 0, most, self.p["close"]),
+        rest = self.army + " - Heavy - Artillery - SelfDestruct"
+        light = [row(rest, 0, most, "Close" if self.p["stand"] else "General")]   # Close units stand and fire, General ones may turn their backs
+        if self.p["dash"]:   # bots turn on the spot, so they can weave from side to side
+            light = [dict(light[0], unit_types=rest + " - Bot"), row(rest + " - Tank", 0, most, "Fast")]
+        return {"units": light + [row(self.heavy, 0, most, self.p["close"]),
                           row(self.guns, 0, most // 2, "Artillery"), row(self.flak, 0, max(2, most // 8), "Escort"), row(self.boom, 0, most, "Suicide")]}
 
     def templates(self):
@@ -55,7 +59,9 @@ class Platoons:
             "HarrowSky": row(self.orbital_fighters, 3, 40)}
         options = (("silo", "HarrowStrike", row(SILOS, p["strike_n"], max(p["strike_n"], p["strike_max"]))),
                    ("pads", "HarrowSkyFleet", row(self.orbital_fighters, 6, 60)), ("yard", "HarrowBeams", row(self.beams, p["laser_n"], 20)),
-                   ("won_cannon", "HarrowVolley", row(CANNONS, 1, 1)), ("swift", "HarrowSwift", row("(%s) | (%s)" % (DOX, STRYKERS), 4, 8)), ("picket", "HarrowPicket", row(DOX, p["picket_n"], p["picket_n"])), ("recon", "HarrowArkyd", row(self.eyes, 1, 1)))
+                   ("won_cannon", "HarrowVolley", row(CANNONS, 1, 1)),
+                   ("swift", "HarrowSwift", row("(%s) | (%s)" % (DOX, STRYKERS), 4, 8)),
+                   ("picket", "HarrowPicket", row(DOX, p["picket_n"], p["picket_n"])), ("recon", "HarrowArkyd", row(self.eyes, 1, 1)))
         one.update({name: squad for option, name, squad in options if (self.silo if option == "silo" else p[option])})
         return {
             "HarrowBand": self.host(30), "HarrowHost": self.host(70), "HarrowHorde": self.host(160),
