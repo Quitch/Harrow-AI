@@ -17,6 +17,17 @@ jobs:
         with:
           fetch-depth: 0 # Shallow clones should be disabled for a better relevancy of analysis
 
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12" # tests/requirements.txt has the hash for this version
+
+      - name: Test the tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --only-binary :all: --require-hashes -r tests/requirements.txt
+          "$RUNNER_TEMP/venv/bin/python" -m coverage run -m unittest discover -s tests -t .
+          "$RUNNER_TEMP/venv/bin/python" -m coverage xml
+
       - name: Cache SonarQube packages
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:

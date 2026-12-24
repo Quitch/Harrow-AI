@@ -109,7 +109,7 @@ raided base. **p6 refuted it:** filling inner bases first, with at most four ext
 
 p5 didn't change the fabber losses: 11 to 18 in 15 minutes in every version, against 2 to 6 for Q-Platinum.
 
-What each side spends by 8 minutes in p4 a (`tools/share.py`), in thousands of metal:
+What each side spends by 8 minutes in p4 a, in thousands of metal:
 
 | Maps | Side | Total | Army | Advanced extractors | Defences | Air fabbers | Power |
 |---|---|---|---|---|---|---|---|
@@ -128,8 +128,8 @@ unit's position each 25 s, to 16 minutes. It showed:
 - **Harrow's ships stay home until there are eight,** then leave as one group and are lost near the enemy base.
 - **Q-Platinum ends up with about twice the income.** By 15 minutes it has 19 to 36 basic and 3 to 14 advanced extractors. Harrow has 2 to 19 and 0 to 6.
 - **Harrow builds factories that it can't feed.** On Skaro it had 13 factories on 9 extractors at five minutes, against 6 on 12.
-- **Ships rarely stop out of reach.** PA's developers described a bug that can do this (G31 in [documentation-gaps.md](documentation-gaps.md)). `shoreline.py`
-  finds a warship standing still, away from its factories, with no enemy in weapon range, in 24 of 1,358 readings for Harrow and 52 of 2,404 for Q-Platinum.
+- **Ships rarely stop out of reach.** PA's developers described a bug that can do this (G31 in [documentation-gaps.md](documentation-gaps.md)). A script
+  found a warship standing still, away from its factories, with no enemy in weapon range, in 24 of 1,358 readings for Harrow and 52 of 2,404 for Q-Platinum.
 
 ### Series p7
 
@@ -146,14 +146,14 @@ standard error:
 
 With the first two on, Harrow won 12 of 24 Hybrid games, where p4 a had won 1 of 12.
 
-**How the games were lost** (`tools/endings.py`):
+**How the games were lost:**
 
 - **Hybrid:** 63 of 69 losses were plain defeats, by ships or by land armies.
 - **Orbital:** in 26 of 55 losses Harrow's standing army was as large as the enemy's, or many times larger, when its Commander died. Harrow had won the
   first planet and couldn't reach the others. In most of them Q-Platinum had 40 to 240 thousand metal in orbit (up to 139 Avengers
   and 19 orbital lasers) and up to 13 nuclear launchers, and Harrow had next to nothing in orbit.
 - On **Roc**, Q-Platinum put a Halley on an asteroid and flew it into the home planet. All three of Harrow's losses there ended that way.
-- Q-Platinum's first base on another planet came at 390 to 510 s in most games, and Harrow's at 510 to 930 s (`tools/mains.py`).
+- Q-Platinum's first base on another planet came at 390 to 510 s in most games, and Harrow's at 510 to 930 s.
 
 ### Series p8h
 
@@ -289,7 +289,9 @@ The 16 Land and Hybrid maps of p9g against Q-Uber, one seat for each version and
 
 ## Settings of the recent versions
 
-These are the arguments for `tools/build.py`. Anything not named keeps its default, and the defaults are `absurd-1`.
+These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.
+Since then, `build.py` holds only the options in use, and its defaults are version m1. The scripts that read the game logs for this page are at that
+commit too.
 
 - **p4 a, the best so far against Q-Platinum:** `deep_rule=4 vfab=2 grid=2 umb=0.8 anti=1 sky=24 sink=2 late_cap=45 late=4 away=1 cross2=2 swim=2 sea_n=2 wet=1`
 - **p4 b:** p4 a and `pad_mex=16 pad_fac=5 cannon=1 recon=2 sea2=1 sea_fab=4`
