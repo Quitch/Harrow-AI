@@ -32,7 +32,7 @@ PARAMS = {
     "hold2": 0, "deep_n": 3, "deep_hi": 2, "deep_area": 1, "deep_com": 9, "dc_fac": 4, "dc_m": 0.2, "dc_hi": 3, "dc_near": 0,
     # towers, radar, and scouts
     "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "umb": 0.8, "umb_max": 16, "umb_com": 0, "anti": 1, "anti_mex": 20, "radar_mex": 14,
-    "eyes": 2, "eyes_land": 1, "recon": 1,
+    "eyes": 2, "eyes_land": 1, "recon": 1, "eyes_stay": 0,
     # the mix of units
     "swift": 0, "swift_n": 2, "inferno": 0.2, "spark": 0.6, "gren": 0.15, "van": 0.3, "frig": 0.4, "subs": 0.3, "aa_ratio": 4.0, "aa_panic": 10.0,
     # attacks
@@ -41,8 +41,8 @@ PARAMS = {
     "away_n": 12, "away_dox": 0, "cross": 8, "cross_home": 60, "cross_go": 0, "cross_keep": 0.0, "cross_r": 1.0, "cross_min": 6, "cross2": 0, "cross2_n": 20,
     "kill": 0.0, "kill_n": 3, "kill_army": 40, "grab": 0.0, "grab_n": 8, "grab_army": 30, "wave": 0.0, "picket": 0, "picket_n": 3, "lake": 0.0, "lake_r": 0.3,
     # other planets and orbit
-    "ferry": 0, "ferry_fab": 3, "pad_soon": 0, "pad_sf": 2,
-    "pad_mex": 20, "pad_fac": 4, "crowd": 1, "crowd_fac": 3, "crowd_safe": 0.0, "settle_n": 1, "orb_fab": 1, "step2": 1, "gate_any": 2, "gate_mex": 0, "gate_pri": 985,
+    "ferry": 0, "ferry_fab": 3, "ferry_tank": 0, "pad_soon": 0, "pad_sf": 2,
+    "pad_mex": 20, "pad_fac": 4, "crowd": 1, "crowd_fac": 3, "crowd_safe": 0.0, "settle_n": 1, "orb_fab": 1, "step2": 1, "gate_any": 2, "gate_mex": 0, "gate_first": 0, "gate_pri": 985,
     "sky": 24, "pads": 0, "pads_mex": 14, "fleet_sky": 60, "yard": 0, "yard_pri": 1000, "yard_mex": 14, "yard_m": 0.2, "yard_army": 0, "yard_sky": 60, "lasers": 8, "laser_n": 3, "beam_go": 0, "yard_max": 0, "rest": 0.0, "rest_army": 40,
     # ending a won game
     "won": 0.35, "won_army": 40, "won_cannon": 2, "won_silo": 0, "float_silo": 0, "silo": 0, "silo_mex": 20, "silo_fab": 2, "silo_calm": 1,

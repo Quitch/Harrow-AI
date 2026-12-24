@@ -302,7 +302,7 @@ class Fabbers:
         p = self.p
         if not p["ferry"]:
             return []
-        return [entry("Ferry", None, 1000, ON_FOOT, [[FREE_PLANET, count(FABBERS, ">=", p["ferry_fab"]), pool(FERRIES, ">=", 1)]], n=p["ferry"],
+        return [entry("Ferry", None, 1000, ["HwTankFab"] if p["ferry_tank"] else ON_FOOT, [[FREE_PLANET, count(FABBERS, ">=", p["ferry_fab"]), pool(FERRIES, ">=", 1)]], n=p["ferry"],
                       task="TransportToPlanet")]
 
     def pad(self):
@@ -322,6 +322,9 @@ class Fabbers:
     def gates(self):
         p = self.p
         out = []
+        if p["gate_first"]:   # the army can't follow before there is one, and the enemy finds a new base within minutes
+            out.append(entry("Gate First", "HwGate", 1006, ANY, [[count("Commander", "<", 1), count(GATES, "<", 1), place("HwGate")]], helpers=(0, 3),
+                             placement=rules(buffer=4)))
         if p["step2"]:   # more fabbers through the gates: it doesn't ask whether the other planet has one
             out.append(entry("Step Follow", None, 994, ON_FOOT, [
                 [FREE_PLANET, count_all(GATES, ">=", 2), count(GATES, ">=", 1, False), count(FABBERS, ">=", 4)]], n=p["step2"],

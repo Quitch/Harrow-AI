@@ -98,9 +98,9 @@ def enemy_ratio(op, number, enemy="AntiSurface", own="AntiSurface"):
     return check("PlanetHighestEnemyArmyThreatRatio", string0=enemy, string1=own, compare0=op, value0=number)
 
 
-def commander_known(where, op=">"):
-    """Whether an enemy Commander is remembered on this planet (where="Planet") or on any (where="System")"""
-    return check(where + "Threat", string0="Commander", compare0=op, value0=0)
+def enemy_commander(op=">"):
+    """Whether an enemy Commander is remembered on this planet. With "<=", none is."""
+    return check("PlanetThreat", string0="Commander", compare0=op, value0=0)
 
 
 def sailing(share, ratio_from):

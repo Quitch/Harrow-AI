@@ -1,7 +1,7 @@
 """Which groups the units form, and what each group does"""
 from conditions import (
-    CANNONS, DOX, ENEMY_HERE, EXTRACTORS, FABBERS, GATES, NO_ENEMY_HERE, ORBITAL_FABBERS, PADS, SILOS, STRYKERS, WORKS, check, commander_known, count, count_all, enemy_ratio,
-    in_transit, no, pool, ratio, value, yes)
+    CANNONS, DOX, ENEMY_HERE, EXTRACTORS, FABBERS, GATES, NO_ENEMY_HERE, ORBITAL_FABBERS, PADS, SILOS, STRYKERS, WORKS, check, count, count_all, enemy_commander,
+    enemy_ratio, in_transit, no, pool, ratio, value, yes)
 
 SURFACE, SKY, ORBIT = "WL_AnySurface", "WL_Air", "WL_Orbital"
 NEEDS_ORBITAL = yes("OtherPlanetNeedsOrbitalUnitAssistance")
@@ -136,12 +136,12 @@ class Platoons:
         if self.p["yard"]:
             enough = pool(self.beams, ">=", self.p["laser_n"])
             idle = no("CanAttackWithPoolUnits", string0=SURFACE)
-            away = [commander_known("Planet", "<="), commander_known("System")]
+            away = enemy_commander("<=")   # its own planet's request comes first, then any planet that asks
             if self.p["beam_go"]:   # to the enemy Commander's planet first
                 out += [
-                    form("Beams Go", "HarrowBeams", 345, "TransferOrbitalToPlanet", [away + [NEEDS_ORBITAL, enough]]),
+                    form("Beams Go", "HarrowBeams", 345, "TransferOrbitalToPlanet", [[away, NEEDS_ORBITAL, enough]]),
                     form("Beams", "HarrowBeams", 340, "OrbitalLaserAttack", [
-                        [enough, idle, commander_known("Planet")], [enough, idle, no("OtherPlanetNeedsOrbitalUnitAssistance")]])]
+                        [enough, idle, enemy_commander()], [enough, idle, no("OtherPlanetNeedsOrbitalUnitAssistance")]])]
             else:
                 out += [
                     form("Beams", "HarrowBeams", 340, "OrbitalLaserAttack", [[enough, idle]]),
@@ -160,8 +160,10 @@ class Platoons:
         if not self.p["recon"]:
             return []
         one = pool(self.eyes, ">=", 1)
+        # sent from home only: a satellite that any planet may send on spends the whole game between planets
+        home = [count("Commander", ">=", 1)] if self.p["eyes_stay"] else []
         return [
-            form("Far Eye", "HarrowArkyd", 330, "TransferReconToPlanet", [[yes("OtherPlanetNeedsReconAssistance"), one]], n=1),
+            form("Far Eye", "HarrowArkyd", 330, "TransferReconToPlanet", [[yes("OtherPlanetNeedsReconAssistance"), one] + home], n=1),
             form("Sky Eye", "HarrowArkyd", 205, "OrbitalRecon", [[one, yes("ThisPlanetNeedsReconAssistance")], [one, NO_COMMANDER]]),
         ]
 

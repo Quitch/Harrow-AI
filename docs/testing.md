@@ -460,6 +460,22 @@ In the client against Q-Uber, 2026-12-24. The first four ended at 25 minutes at 
 - **On other planets Harrow keeps losing its first base,** and without a teleporter there its army can't follow. The game opens a request for land units only where the
   enemy outnumbers Harrow or has a Commander, so a planet with 17 enemy extractors and four Dox asks for nothing.
 
+### Why the army stayed at home: scouts that never land, and bases without a teleporter
+
+Series orb3 was stopped after 20 of 128 games, 2026-12-24, because debug games looked much better than it did. Two checks on Basilica against Q-Uber followed:
+
+- **Debug entries and debug logging don't change the result.** The same version with and without each won 2 of 17.
+- **The debug games had been lucky.** The versions that won four of four there won 4.5 of 16 when they were played again. One to four debug games only show
+  whether a mechanism works, and they aren't counted.
+
+The logs did show what holds Harrow back on Basilica. It wins its home planet at 480 to 700 s, and then its army grows to 90 thousand metal with nothing to fight:
+
+- **Its one scout satellite was in space for most of every recorded game.** Any planet could send it on to the next planet that asked for scouts. So nobody saw
+  the enemy Commander on the other planet, and the game never opened the request that lets an army cross. With three satellites, sent only from the planet
+  with Harrow's Commander, planets asked for units during most of the time from 360 s on (`recon=3 eyes_stay=1`).
+- **The fabber that landed there built extractors and a factory first,** and seldom lived to build the teleporter. With the teleporter first, by a tank fabber,
+  there was one on another planet at 420 to 480 s in all four debug games, and in one of them more than 40 units had crossed by 600 s (`gate_first=1 ferry_tank=1`).
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.

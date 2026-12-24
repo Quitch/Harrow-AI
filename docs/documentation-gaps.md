@@ -368,3 +368,11 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
   army on the planet grew past 40, then 100. An attack build with a minimum of three took the units as they came. Nothing crossed in the whole game.
 - What it means for an author: a build that should win units from another needs a higher priority and a minimum that is no larger. A count of units on the planet,
   not in the pool, can say whether there is an army to spare.
+
+### G40. How to ask which planet the enemy Commander is on
+- Docs: the influence type `Commander` is a fixed 100,000 for each Commander, and `PlanetThreat` and `SystemThreat` take an influence type. Nothing puts the two
+  together, and no other test answers the question.
+- Seen on 2026-12-24, build 124757, Harrow v Q-Uber on Basilica, with `debug` on. `PlanetThreat` with `Commander` above 0 was true on the home planet and false on the
+  other two while the enemy Commander was known to be at home, and `SystemThreat` was above 0 on all three. `OtherPlanetNeedsOrbitalUnitAssistance` was true on the
+  other two on every one of about 1,200 checks a minute in that time. From about 1,200 s both threats were at times 0 on every planet: nobody had seen where it went.
+- What it means for an author: a strike group can go to the enemy Commander's planet and attack only there. It needs another rule for when the Commander isn't known.
