@@ -38,12 +38,24 @@ Format: what I needed / where I looked / what was missing or wrong / how it was 
   against Idle, dropping `task_type` from the extractor entries gave 78 against 74 metal/s at 3:00 and 150 against 142 at 5:00
   (small sample), and 3 extractors at 1:00 on Alloy against 1.
 
-### G5. A fabber entry whose builder cannot build it is retried for ever
-- Docs: the refused order is described for factories only (`FactoryManager: Attempted to order a factory`).
-- Found: the same thing happens to fabbers: `FabberManager: Attempted to order a fabber [..] to build [..], which it is
-  not able to do.` In one 15-minute game, 1,300 such orders. The entry stays the highest that passes, so the fabber does
-  nothing else. `CanFindPlaceToBuild` passes for a unit the builder cannot build. Only `buildable_types` says who can build
-  what: the Commander cannot build a radar or a Pelter, and each basic fabber can build only its own kind's advanced factory.
+### G5. What a fabber does with an entry its builder can't build
+- Docs: the refused order is described for factories only (`FactoryManager: Attempted to order a factory`). For a fabber they give the PA developers' reading,
+  not run in a game: with a normal entry the fabber skips to the next one, and with `AreaBuild` it probably never reaches the entries below.
+- **This entry first said that the fabber does nothing else after a refused order. That was wrong** for a normal entry. It came from one 15-minute game with
+  1,300 refused orders, where nothing isolated the cause.
+- Tested on 2026-12-24, build 124757, v Idle, four minutes on Canyon and Haze. Each version had one extra entry at the top of its fabber list, for an advanced
+  vehicle factory that its named builder can't build:
+
+  | Extra entry | Refused orders in the log | Extractors | Power plants |
+  |---|---|---|---|
+  | none | 0 and 0 | 13 and 13 | 7 and 6 |
+  | default task, bot fabbers | 82 and 53 | 13 and 13 | 7 and 6 |
+  | default task, the Commander | 31 and 50 | 13 and 13 | 7 and 6 |
+  | `AreaBuild`, bot fabbers | 0 and 0 | 4 and 4 | 3 and 3 |
+  | `AreaBuild`, the Commander | 0 and 0 | 9 and 7 | 6 and 7 |
+
+- So a normal entry costs only the log line, and an `AreaBuild` entry stops its builder with nothing in the log.
+- `CanFindPlaceToBuild` passes for a unit the builder can't build.
 
 ### G6. The base-status rule is documented, but not what it means for play
 - Docs: ordinary fabbers only try Active bases, and any enemy `AntiSurface` reach over a base makes it Alerted.
