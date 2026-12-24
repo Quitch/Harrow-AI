@@ -9,7 +9,8 @@ missing or unclear is listed in [documentation gaps](docs/documentation-gaps.md)
 
 ## How it plays
 
-It expands quickly, sends small raiding parties at the enemy's outlying bases to stop its builders, and follows with massed tanks.
+It expands quickly, stays with basic factories for a long time, and attacks with massed tanks and bots. In systems with several planets
+it raises a launch pad and a teleporter early, and settles the other planets through them.
 
 ## Where it stands
 

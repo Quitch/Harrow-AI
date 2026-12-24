@@ -2,11 +2,11 @@
   "context": "server",
   "identifier": "com.pa.quitch.harrow-dev",
   "display_name": "Harrow AI DEV",
-  "description": "An original skirmish AI for TITANS. It expands quickly, sends small raiding parties at the enemy's outlying bases to stop its builders, and follows with massed tanks. Pick Harrow in the AI list.",
+  "description": "An original skirmish AI for TITANS. It expands quickly, stays with basic factories for a long time, and attacks with massed tanks and bots. In systems with several planets it settles the others early. Pick Harrow in the AI list.",
   "author": "Quitch",
   "version": "0.1.0",
   "build": "124757",
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "signature": " ",
   "category": [
     "ai",
