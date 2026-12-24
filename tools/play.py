@@ -39,15 +39,15 @@ def play(gid, a, b, mapname, out, args, port):
         p, srcs = entrant(n); pers.append(p)
         for s in srcs:
             if s not in zips: zips.append(s)
-    zips.sort(key=lambda s: os.path.basename(s) in CMD)      # the first mount wins, and AI Bugfixes must win over the faction mods
+    zips.sort(key=lambda s: os.path.basename(s) not in CMD)  # the last mount wins, and AI Bugfixes must win over the faction mods
     played = sorted({faction(n) for n in (a, b)} - {""})
     if played:                                               # each mod ships the whole unit list, so two of them need a merged one
         from stats import unit_list
         with zipfile.ZipFile(os.path.join(dl, "units.zip"), "w") as z: z.writestr("pa/units/unit_list.json", json.dumps(dict(units=unit_list() + [u for f in played for u in unit_list(f)])))
-        mounts.append(["/download/units.zip", "/"])
     for i, s in enumerate(zips):
         z = "m%d.zip" % i
         shutil.copyfile(args.zipcache[s], os.path.join(dl, z)); mounts.append(["/download/" + z, "/"])
+    if played: mounts.append(["/download/units.zip", "/"])
     sysm = json.loads(json.dumps(SYSTEMS[mapname]))
     armies = []
     for i, n in enumerate((a, b)):
