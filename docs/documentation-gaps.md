@@ -7,8 +7,8 @@ Format: what I needed / where I looked / what was missing or wrong / how it was 
 
 Now in the Queller AI documentation (2026-12-24): G1 ([#446](https://github.com/Quitch/Queller-AI/pull/446)); G3, G5, G11, G12, G14, G19, G21,
 G24, G27 and G32 ([#447](https://github.com/Quitch/Queller-AI/pull/447)); G2 ([#448](https://github.com/Quitch/Queller-AI/pull/448)); G28,
-G29, G30 and G31 ([#449](https://github.com/Quitch/Queller-AI/pull/449)), from the developers' answers of 2026-12-24. Waiting for an answer from PA's
-developers, asked on 2026-12-24: G21, G25 and G26.
+G29, G30 and G31 ([#449](https://github.com/Quitch/Queller-AI/pull/449)), and G4, the rest of G21, G25 and G26
+([#452](https://github.com/Quitch/Queller-AI/pull/452)), from the developers' answers of 2026-12-24. Not asked yet: G8 and G18.
 
 ## Confirmed
 
@@ -195,7 +195,11 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
   read from the code and not run in a game. The 0.00 and 0.03 above are game evidence for it. Still open: what `AreaBuild` does, and why an advanced fabber needs it.
 - With the default task the entry passes, no build starts, and no log line says so, even with `debug` on. It held Harrow's income down in every game before this was found.
 - The basic extractor does start with the default task, and gets there sooner: 5 against 2 extractors at two minutes on Canyon, 5 against 1 on Haze.
-- To ask the dev team: what `AreaBuild` does, and why the default task fails on a spot that holds the AI's own basic extractor.
+- **Answered by the developers on 2026-12-24:** `AreaBuild` is only for metal and energy spots, and queues every open spot of the base. With the default task, a
+  ground fabber more than 1.5 base radii away asks for a route to the exact middle of the spot, where the AI's own basic extractor stands. There is none, so the
+  task gives up and picks the same spot again. The developers call it a bug.
+- **Tested the same day,** Harrow v Idle, 15 minutes, on Canyon and Haze: ground fabbers with the default task made 9 and 9 advanced extractors, flying ones 23 and
+  11, and ground fabbers with `AreaBuild` 16 and 16.
 
 ### G22. A land army cannot finish an enemy that has moved into the water
 - Docs: G10 above asked why an army twice the size does not finish the game. On maps with water this is a large part of the answer, and nothing says so.
@@ -225,6 +229,8 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
     Both enemy Commanders lived. Whether they were inside the blast was not seen.
   - A platoon with two launchers did not wait for both: the first missile to finish was fired by itself.
 - So the task seems to want a target worth more than a Commander alone. What it wants, and whether it ever aims two missiles at one Commander, is not written down.
+- **Answered by the developers on 2026-12-24:** the map is in the sum, so a stock Commander needs two missiles. The AI aims only at places with a known enemy
+  economy unit, which a Commander isn't. With two missiles ready it fires both. With one, it judges the base on its metal alone and doesn't wait for the second.
 
 ### G26. When the Commander-evacuation tests come true is not written down
 - Docs: `WantCommanderOffPlanet` says only that it is false when the personality switches danger responses off, and `WantCommanderOffPlanetByTeleporter`
@@ -232,6 +238,10 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 - `ai-engine.md` does describe a danger check: enemy `Land` and `Naval` threat within the base outer radius of the Commander, against half the Commander's own
   `Land`. It says that the Commander then keeps closer to its rally point. Whether the evacuation tests use the same check is not stated, so an author cannot tell a wrong entry from a test that
   never fires. It matters: Q-Platinum's Commander left through a teleporter at about 830 s in recorded games, and then lived on almost undefended for 10 minutes.
+- **Answered by the developers on 2026-12-24:** the enemy's strength against the surface on the whole planet must pass the AI's own, and another planet must be
+  clearly safer. The distance from the enemy to the Commander isn't read, and nothing is remembered.
+- **Tested the same day** in four games v Q-Uber: never true on Canyon, which has one planet, and on Hemlock true in 2,786 of the 3,215 checks where the enemy's
+  army was the stronger.
 
 ### G27. A parked orbital fabber does not stop `PlanetWithoutFabberWithTeleporter`
 - Docs: the test is "true when another live planet has the AI's teleporter, but no fabber on it and none in transit to it". They do not say whether an orbital

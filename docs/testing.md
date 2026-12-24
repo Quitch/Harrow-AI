@@ -71,6 +71,36 @@ these losses add to the doubt about Harrow on Hybrid and Orbital maps.
 The version is the tree with the SHA-256 `dcc05daf1a97321c4a4f559c3e9413d32999808f3313b287bb917daf7601c2f9`, taken over the generated folder
 (`personality.json` and `pa/`) with `find . -type f | LC_ALL=C sort | xargs -d '\n' sha256sum | sha256sum`.
 
+## Milestone results
+
+48 games on the development maps of a type, from both seats, with a draw at 60 minutes. A type is a milestone from 60%.
+
+| Version | Opponent | Type | Won-lost-drawn | Score | Milestone |
+|---|---|---|---|---|---|
+| m1 | Absurd | Land | 44-3-1 | 93% | Yes, 2026-12-24 |
+| m1 | Absurd | Hybrid | 45-2-1 | 95% | Yes, 2026-12-24 |
+| m1 | Absurd | Orbital | 36-10-2 | 77% | Yes, 2026-12-24 |
+| m1 | Q-Uber | Land | 29-18-1 | 61% | Yes, 2026-12-24 |
+| m1 | Q-Uber | Hybrid | 31-17 | 65% | Yes, 2026-12-24 |
+
+- **Q-Uber on Land is close to the mark.** 60% of 48 games is 29 points, and m1 has 29.5. Chance alone moves such a score by 7% either way.
+- **Weakest maps:** both games lost on Demi-Mirum against Absurd, and on Haze, Hyde, Undergrowth, and Demi-Mirum against Q-Uber. Of the four games on each
+  Hybrid map against Q-Uber, Harrow won one on Pacific and one on Clutch II. On EVAK, an Orbital map with 16 metal spots
+  for each side, Harrow lost all six games against Absurd.
+- **Five games were drawn,** and Harrow was ahead in all of them. Against Absurd (Devil's Causeway, Clutch II, and EVAK-TWO twice) its army was worth 2.6 to
+  over 100 times the enemy's at the end. On Clutch II it had 4,353 units and nearly a million metal of army, against an enemy with 24 units, 14 of them
+  ships. Its setting for the most units is 4,000, so it may have had no room left for ships of its own. Against Q-Uber on Fluviaat it was 3.1 times ahead after
+  an even game.
+- **One Orbital game was played twice.** The first try, on Roc, reached the runner's limit of an hour of real time at minute 57, so it had no result.
+- **A known fault, found in review after the games:** on a map with three planets, "Step Follow" can hold one land fabber for nothing. Its tests ask for any
+  empty planet and for two teleporters anywhere, so it also passes while the empty planet has no teleporter. In a debug game on Basilica the task held its one
+  place from 500 s to the end at 1,100 s, and on Experiencia for most of the time from 240 s. The version stays as it was played, and the next Orbital series
+  tests leaving the entry out.
+- **The version** is the tree with the SHA-256 `b91ca116dea87cac77432e2da23003697da711129ccef8468712f342696f82b2`, taken as described above. The present
+  `build.py` writes the same entries in the same order for every builder, but leaves out map keys that nothing uses, so its files have another hash.
+- **The opponent** is Q-Uber as it was before [Queller-AI #451](https://github.com/Quitch/Queller-AI/pull/451), which changes how it sends armies through
+  teleporters. That has no effect on Land and Hybrid maps, which have one planet.
+
 ## Development results
 
 On the `dev` maps, with a draw at 40 minutes. A percentage counts a draw as half a win. [results.csv](results.csv) has one row for each game,

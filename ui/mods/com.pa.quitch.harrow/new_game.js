@@ -18,7 +18,7 @@
     "go_for_the_kill": true,
     "priority_scout_metal_spots": true,
     "enable_commander_danger_responses": true,
-    "neural_data_mod": 1.5,
+    "neural_data_mod": 1.0,
     "adv_eco_mod": 0.8,
     "adv_eco_mod_alone": 0.6,
     "factory_build_delay_min": 0,

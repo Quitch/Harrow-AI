@@ -202,7 +202,7 @@
       "units": [
         {
           "unit_types": "Naval & Offense & Mobile & Custom58",
-          "min_count": 6,
+          "min_count": 2,
           "max_count": 60,
           "squad": "General"
         }
@@ -230,6 +230,26 @@
           "unit_types": "Orbital & Fighter & Mobile & Custom58",
           "min_count": 3,
           "max_count": 40,
+          "squad": "General"
+        }
+      ]
+    },
+    "HarrowVolley": {
+      "units": [
+        {
+          "unit_types": "Structure & Factory & Artillery & Advanced",
+          "min_count": 1,
+          "max_count": 1,
+          "squad": "General"
+        }
+      ]
+    },
+    "HarrowArkyd": {
+      "units": [
+        {
+          "unit_types": "Orbital & Recon & Mobile & Custom58",
+          "min_count": 1,
+          "max_count": 1,
           "squad": "General"
         }
       ]
