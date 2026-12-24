@@ -405,6 +405,25 @@ Harrow won 26 of the 36 that ended before 20 minutes, and 31 of the 75 later one
 - **Its army never crossed.** On Basilica 200 to 700 units stood on the first planet while Q-Uber had 50 to 100 extractors on the others. The cause is G39 in
   [documentation-gaps.md](documentation-gaps.md).
 
+### Series sh1: short games with transports
+
+128 games to 800 s on the eight Orbital maps, against Q-Uber, to set up a full-length series. Every version had transports, an army that crosses in small groups, and the
+two changes that orb1 kept. Only the lead is read, because few games end in that time.
+
+| Change | Lead |
+|---|---|
+| Fewer factories for each extractor (0.3, or 0.6 when metal is banked) | +0.20 ±0.09 |
+| The pad after 6 extractors and 2 factories, not 3 and 1 | +0.16 ±0.09 |
+| No orbital fabber | +0.12 ±0.09 |
+| No extractor builds at bases with an enemy near | +0.02 ±0.09 |
+| The home teleporter at once, not after 8 extractors | -0.03 ±0.09 |
+| More fabbers | -0.06 ±0.09 |
+| More fabbers through the teleporters | -0.12 ±0.09 |
+| The army doesn't cross in small groups | -0.15 ±0.09 |
+
+At 13 minutes Harrow had 42 extractors on Basilica and Q-Uber 42, where they had 29 and 49 in orb1. On Hemlock it was 29 and 30, not 22 and 25. On Duelist System it was
+12 and 29, not 20 and 18. The lead over all maps was no better than in orb1, so only full-length games can say whether transports win more.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.
