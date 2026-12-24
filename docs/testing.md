@@ -342,6 +342,43 @@ result. The opponents were Queller AI at `54133a68` and AI-Bugfixes at `7fb847b`
   army, and Q-Uber about one. The ships had nobody to fight. The entry behind it is "Swim Works", which takes an enemy that is beaten on land to be on
   the water. The next series tests a limit on ships that wait.
 
+### Series q3
+
+The four winners of q2 in every version, against Q-Uber, on 12 Land and 12 Hybrid maps, to 35 minutes. 384 games: 257-113 with 14 draws, **69%**.
+Land 74%, Hybrid 64%. The opponents were Queller AI at `5f4c3607` and AI-Bugfixes at `33a5833`.
+
+From this series on, a game on a map with one planet ends early when one side has been worth twice the other for two minutes, after the first ten. In 495 earlier
+games on such maps that side won 339 of the 340 that weren't drawn. On Orbital maps it won only 171 of 186, so games there play on.
+
+| Change | All | Land | Hybrid |
+|---|---|---|---|
+| Tanks attack directly, and don't hold at the squad's average range | +7% ±4 | +17% ±6 | -2% ±6 |
+| Fewer early fabbers, air fabbers, and scouts | +6% ±4 | +15% ±6 | -2% ±6 |
+| Bots in a squad of their own that sidesteps | +2% ±4 | -2% ±6 | +5% ±6 |
+| No extractor builds at bases with an enemy near | +2% ±4 | +6% ±6 | -3% ±6 |
+| Ships only up to a tenth of the land army, unless the enemy has a navy | +1% ±4 | +3% ±6 | -1% ±6 |
+| Anti-air in the squad `Defense`, not `Escort` | +1% ±4 | +7% ±6 | -6% ±6 |
+| An attack build that counts the army on the planet, not in the pool | -1% ±4 | +1% ±6 | -2% ±6 |
+| Fewer fabbers while the enemy's army is stronger | -1% ±4 | -3% ±6 | +1% ±6 |
+
+- **With the first two and without the third, Harrow won 22 of 24 Land games.** The first two are in every later version.
+- **The ship limit is for lakes.** On Demi-Mirum and Hyde, the versions with it scored 47% more than those without (32 games, ±17%). It stays too.
+- **Long games are the weak spot.** Of the decided games that ended before 20 minutes Harrow won 216 of 273, and of the later ones 41 of 97. Its units are worth
+  about 130 metal each from start to end, and Q-Uber's go from 145 to 300.
+- **Pacific was lost 15 times of 16,** and Fractured Islands and Riptide were weak (5.5 and 6 of 16). On planets without room for land factories Harrow opened with an
+  air factory, and Q-Uber with a naval one.
+
+### Ships first on water: series pac1 to pac3, and wet4
+
+- **pac1** (Pacific, 16 games): "ships first" was on in 8 games, but only 2 of them opened with a naval factory. Those were the only wins. An advanced naval factory from 14
+  extractors lost all 8 of its games.
+- **pac2** (8 games): a first repair didn't hold. 6 of 8 opened with an air factory, and one game was won.
+- **pac3** (16 games): 11 won. 11 of the 12 that opened with a naval factory, and none of the other 4. The causes are G36 and G37 in
+  [documentation-gaps.md](documentation-gaps.md).
+- **wet4** (Fractured Islands, Riptide, and Pacific, both seats, 48 games), with those causes repaired. Ships first: **+42% ±12** (lead +0.86 ±0.21). It won
+  8 of 8 on Fractured Islands, 6 of 8 on Riptide, and 3 of 8 on Pacific, against 4, 2, and 1. Fewer air fabbers and scouts, and naval factories closer together, made no
+  difference.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.

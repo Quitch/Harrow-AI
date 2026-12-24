@@ -2835,3 +2835,475 @@ q2,q2-x11110000,qUber,Maginot,land,0,win,18.7
 q2,q2-x11110000,qUber,Threshold,land,1,win,19.2
 q2,q2-x11110000,qUber,Fluviaat,land,0,win,17.3
 q2,q2-x11110000,qUber,Centax-3,land,1,win,14.1
+q3,q3-x00001111,qUber,Demi-Mirum,land,0,win,17.1
+q3,q3-x00001111,qUber,Clutch II,hybrid,1,loss,28.5
+q3,q3-x00001111,qUber,Haze,land,0,loss,24.4
+q3,q3-x00001111,qUber,Gargantuan,hybrid,1,win,13.6
+q3,q3-x00001111,qUber,Turnpike,land,0,loss,11.6
+q3,q3-x00001111,qUber,Pacific,hybrid,1,loss,16.1
+q3,q3-x00001111,qUber,Amplus,hybrid,1,win,19.8
+q3,q3-x00001111,qUber,Centax-3,land,0,win,17.8
+q3,q3-x00001111,qUber,Fractured Islands,hybrid,1,loss,19.8
+q3,q3-x00001111,qUber,Undergrowth,land,0,loss,15.2
+q3,q3-x00001111,qUber,Meso,hybrid,1,win,11.6
+q3,q3-x00001111,qUber,Maginot,land,0,loss,18.2
+q3,q3-x00001111,qUber,Kelvin,hybrid,1,win,17.1
+q3,q3-x00001111,qUber,Threshold,land,0,win,14.6
+q3,q3-x00001111,qUber,Outreach,hybrid,1,win,12.8
+q3,q3-x00001111,qUber,Fluviaat,land,0,win,18.7
+q3,q3-x00001111,qUber,Hyde,land,0,loss,24.9
+q3,q3-x00001111,qUber,Riptide,hybrid,1,loss,20.2
+q3,q3-x00001111,qUber,Janus,land,0,win,14.2
+q3,q3-x00001111,qUber,Shard,hybrid,1,win,22.4
+q3,q3-x00001111,qUber,Skaro,hybrid,1,win,14.6
+q3,q3-x00001111,qUber,Canyon,land,0,loss,28.5
+q3,q3-x00001111,qUber,Bayrange,hybrid,1,win,30.6
+q3,q3-x00001111,qUber,Line,land,0,loss,11.6
+q3,q3-x00011000,qUber,Clutch II,hybrid,0,win,18.9
+q3,q3-x00011000,qUber,Haze,land,1,loss,13.1
+q3,q3-x00011000,qUber,Gargantuan,hybrid,0,win,14.2
+q3,q3-x00011000,qUber,Turnpike,land,1,win,11.8
+q3,q3-x00011000,qUber,Amplus,hybrid,0,win,16.2
+q3,q3-x00011000,qUber,Pacific,hybrid,0,loss,15.6
+q3,q3-x00011000,qUber,Centax-3,land,1,win,18.3
+q3,q3-x00011000,qUber,Demi-Mirum,land,1,win,14.1
+q3,q3-x00011000,qUber,Fractured Islands,hybrid,0,loss,11.6
+q3,q3-x00011000,qUber,Undergrowth,land,1,win,21.9
+q3,q3-x00011000,qUber,Meso,hybrid,0,loss,24.1
+q3,q3-x00011000,qUber,Maginot,land,1,win,15.7
+q3,q3-x00011000,qUber,Kelvin,hybrid,0,win,24.5
+q3,q3-x00011000,qUber,Threshold,land,1,win,17.2
+q3,q3-x00011000,qUber,Outreach,hybrid,0,win,26.4
+q3,q3-x00011000,qUber,Fluviaat,land,1,loss,16.2
+q3,q3-x00011000,qUber,Riptide,hybrid,0,win,15.8
+q3,q3-x00011000,qUber,Hyde,land,1,loss,21.5
+q3,q3-x00011000,qUber,Janus,land,1,win,17.7
+q3,q3-x00011000,qUber,Shard,hybrid,0,win,19.9
+q3,q3-x00011000,qUber,Skaro,hybrid,0,win,16.6
+q3,q3-x00011000,qUber,Canyon,land,1,win,13.1
+q3,q3-x00011000,qUber,Bayrange,hybrid,0,loss,22.3
+q3,q3-x00011000,qUber,Line,land,1,loss,29.5
+q3,q3-x00100001,qUber,Clutch II,hybrid,0,draw,35.0
+q3,q3-x00100001,qUber,Haze,land,1,win,16.2
+q3,q3-x00100001,qUber,Gargantuan,hybrid,0,win,18.3
+q3,q3-x00100001,qUber,Turnpike,land,1,win,14.1
+q3,q3-x00100001,qUber,Amplus,hybrid,0,win,20.2
+q3,q3-x00100001,qUber,Pacific,hybrid,0,loss,12.6
+q3,q3-x00100001,qUber,Centax-3,land,1,win,11.6
+q3,q3-x00100001,qUber,Fractured Islands,hybrid,0,loss,20.9
+q3,q3-x00100001,qUber,Undergrowth,land,1,win,13.7
+q3,q3-x00100001,qUber,Meso,hybrid,0,win,16.2
+q3,q3-x00100001,qUber,Maginot,land,1,win,13.6
+q3,q3-x00100001,qUber,Kelvin,hybrid,0,loss,25.1
+q3,q3-x00100001,qUber,Threshold,land,1,win,24.3
+q3,q3-x00100001,qUber,Demi-Mirum,land,1,loss,25.9
+q3,q3-x00100001,qUber,Outreach,hybrid,0,win,17.9
+q3,q3-x00100001,qUber,Fluviaat,land,1,loss,30.0
+q3,q3-x00100001,qUber,Riptide,hybrid,0,win,13.7
+q3,q3-x00100001,qUber,Hyde,land,1,loss,19.4
+q3,q3-x00100001,qUber,Janus,land,1,loss,15.1
+q3,q3-x00100001,qUber,Shard,hybrid,0,loss,14.7
+q3,q3-x00100001,qUber,Skaro,hybrid,0,loss,28.4
+q3,q3-x00100001,qUber,Canyon,land,1,win,11.6
+q3,q3-x00100001,qUber,Bayrange,hybrid,0,win,15.5
+q3,q3-x00100001,qUber,Line,land,1,win,16.2
+q3,q3-x00110110,qUber,Clutch II,hybrid,1,win,11.6
+q3,q3-x00110110,qUber,Haze,land,0,win,12.6
+q3,q3-x00110110,qUber,Gargantuan,hybrid,1,loss,15.2
+q3,q3-x00110110,qUber,Turnpike,land,0,win,17.3
+q3,q3-x00110110,qUber,Amplus,hybrid,1,draw,35.0
+q3,q3-x00110110,qUber,Centax-3,land,0,win,12.2
+q3,q3-x00110110,qUber,Pacific,hybrid,1,loss,21.9
+q3,q3-x00110110,qUber,Fractured Islands,hybrid,1,loss,24.4
+q3,q3-x00110110,qUber,Undergrowth,land,0,loss,12.6
+q3,q3-x00110110,qUber,Meso,hybrid,1,loss,24.9
+q3,q3-x00110110,qUber,Maginot,land,0,win,17.7
+q3,q3-x00110110,qUber,Kelvin,hybrid,1,win,17.7
+q3,q3-x00110110,qUber,Threshold,land,0,win,17.2
+q3,q3-x00110110,qUber,Outreach,hybrid,1,win,18.3
+q3,q3-x00110110,qUber,Fluviaat,land,0,win,16.6
+q3,q3-x00110110,qUber,Riptide,hybrid,1,loss,15.4
+q3,q3-x00110110,qUber,Janus,land,0,win,27.4
+q3,q3-x00110110,qUber,Hyde,land,0,loss,25.0
+q3,q3-x00110110,qUber,Shard,hybrid,1,win,11.6
+q3,q3-x00110110,qUber,Demi-Mirum,land,0,win,24.3
+q3,q3-x00110110,qUber,Skaro,hybrid,1,win,15.2
+q3,q3-x00110110,qUber,Canyon,land,0,win,12.6
+q3,q3-x00110110,qUber,Bayrange,hybrid,1,loss,22.9
+q3,q3-x00110110,qUber,Line,land,0,win,17.4
+q3,q3-x01000010,qUber,Line,land,1,win,17.1
+q3,q3-x01000010,qUber,Clutch II,hybrid,0,win,18.3
+q3,q3-x01000010,qUber,Haze,land,1,win,16.9
+q3,q3-x01000010,qUber,Gargantuan,hybrid,0,draw,35.0
+q3,q3-x01000010,qUber,Turnpike,land,1,win,11.6
+q3,q3-x01000010,qUber,Amplus,hybrid,0,draw,35.0
+q3,q3-x01000010,qUber,Centax-3,land,1,win,13.2
+q3,q3-x01000010,qUber,Pacific,hybrid,0,loss,26.9
+q3,q3-x01000010,qUber,Fractured Islands,hybrid,0,loss,18.3
+q3,q3-x01000010,qUber,Undergrowth,land,1,loss,22.9
+q3,q3-x01000010,qUber,Meso,hybrid,0,draw,35.0
+q3,q3-x01000010,qUber,Maginot,land,1,win,14.2
+q3,q3-x01000010,qUber,Kelvin,hybrid,0,win,15.0
+q3,q3-x01000010,qUber,Threshold,land,1,win,15.6
+q3,q3-x01000010,qUber,Outreach,hybrid,0,win,17.1
+q3,q3-x01000010,qUber,Fluviaat,land,1,win,19.2
+q3,q3-x01000010,qUber,Riptide,hybrid,0,loss,24.6
+q3,q3-x01000010,qUber,Janus,land,1,win,17.3
+q3,q3-x01000010,qUber,Hyde,land,1,loss,31.0
+q3,q3-x01000010,qUber,Shard,hybrid,0,win,16.8
+q3,q3-x01000010,qUber,Demi-Mirum,land,1,win,17.8
+q3,q3-x01000010,qUber,Skaro,hybrid,0,loss,20.3
+q3,q3-x01000010,qUber,Canyon,land,1,win,14.4
+q3,q3-x01000010,qUber,Bayrange,hybrid,0,win,25.8
+q3,q3-x01010101,qUber,Line,land,0,win,11.6
+q3,q3-x01010101,qUber,Clutch II,hybrid,1,win,15.8
+q3,q3-x01010101,qUber,Haze,land,0,win,15.6
+q3,q3-x01010101,qUber,Gargantuan,hybrid,1,loss,12.6
+q3,q3-x01010101,qUber,Turnpike,land,0,win,15.8
+q3,q3-x01010101,qUber,Amplus,hybrid,1,win,14.7
+q3,q3-x01010101,qUber,Centax-3,land,0,win,13.2
+q3,q3-x01010101,qUber,Fractured Islands,hybrid,1,loss,25.8
+q3,q3-x01010101,qUber,Pacific,hybrid,1,loss,11.6
+q3,q3-x01010101,qUber,Undergrowth,land,0,win,12.1
+q3,q3-x01010101,qUber,Meso,hybrid,1,win,15.4
+q3,q3-x01010101,qUber,Maginot,land,0,win,13.7
+q3,q3-x01010101,qUber,Kelvin,hybrid,1,win,18.7
+q3,q3-x01010101,qUber,Threshold,land,0,win,18.2
+q3,q3-x01010101,qUber,Outreach,hybrid,1,win,13.6
+q3,q3-x01010101,qUber,Fluviaat,land,0,win,21.8
+q3,q3-x01010101,qUber,Riptide,hybrid,1,loss,17.9
+q3,q3-x01010101,qUber,Janus,land,0,loss,17.8
+q3,q3-x01010101,qUber,Shard,hybrid,1,win,11.2
+q3,q3-x01010101,qUber,Hyde,land,0,win,14.2
+q3,q3-x01010101,qUber,Skaro,hybrid,1,win,14.2
+q3,q3-x01010101,qUber,Demi-Mirum,land,0,loss,16.7
+q3,q3-x01010101,qUber,Canyon,land,0,win,14.2
+q3,q3-x01010101,qUber,Bayrange,hybrid,1,loss,15.7
+q3,q3-x01101100,qUber,Line,land,0,loss,12.6
+q3,q3-x01101100,qUber,Clutch II,hybrid,1,loss,23.4
+q3,q3-x01101100,qUber,Haze,land,0,win,15.3
+q3,q3-x01101100,qUber,Gargantuan,hybrid,1,win,10.3
+q3,q3-x01101100,qUber,Turnpike,land,0,win,11.6
+q3,q3-x01101100,qUber,Amplus,hybrid,1,win,14.1
+q3,q3-x01101100,qUber,Centax-3,land,0,win,11.6
+q3,q3-x01101100,qUber,Fractured Islands,hybrid,1,loss,26.3
+q3,q3-x01101100,qUber,Pacific,hybrid,1,loss,13.9
+q3,q3-x01101100,qUber,Undergrowth,land,0,win,15.2
+q3,q3-x01101100,qUber,Meso,hybrid,1,win,16.7
+q3,q3-x01101100,qUber,Maginot,land,0,win,16.4
+q3,q3-x01101100,qUber,Kelvin,hybrid,1,win,14.2
+q3,q3-x01101100,qUber,Threshold,land,0,win,14.1
+q3,q3-x01101100,qUber,Outreach,hybrid,1,win,15.7
+q3,q3-x01101100,qUber,Fluviaat,land,0,win,13.0
+q3,q3-x01101100,qUber,Riptide,hybrid,1,win,15.3
+q3,q3-x01101100,qUber,Janus,land,0,win,13.2
+q3,q3-x01101100,qUber,Shard,hybrid,1,win,14.2
+q3,q3-x01101100,qUber,Hyde,land,0,loss,23.4
+q3,q3-x01101100,qUber,Skaro,hybrid,1,win,11.6
+q3,q3-x01101100,qUber,Demi-Mirum,land,0,loss,20.5
+q3,q3-x01101100,qUber,Canyon,land,0,win,17.6
+q3,q3-x01101100,qUber,Bayrange,hybrid,1,win,17.2
+q3,q3-x01111011,qUber,Line,land,1,win,31.2
+q3,q3-x01111011,qUber,Clutch II,hybrid,0,win,20.4
+q3,q3-x01111011,qUber,Haze,land,1,win,12.7
+q3,q3-x01111011,qUber,Gargantuan,hybrid,0,win,15.3
+q3,q3-x01111011,qUber,Turnpike,land,1,win,11.0
+q3,q3-x01111011,qUber,Amplus,hybrid,0,loss,17.2
+q3,q3-x01111011,qUber,Centax-3,land,1,win,11.6
+q3,q3-x01111011,qUber,Fractured Islands,hybrid,0,loss,28.6
+q3,q3-x01111011,qUber,Undergrowth,land,1,win,15.3
+q3,q3-x01111011,qUber,Pacific,hybrid,0,loss,13.8
+q3,q3-x01111011,qUber,Meso,hybrid,0,loss,14.7
+q3,q3-x01111011,qUber,Maginot,land,1,win,12.7
+q3,q3-x01111011,qUber,Kelvin,hybrid,0,win,23.2
+q3,q3-x01111011,qUber,Threshold,land,1,win,14.8
+q3,q3-x01111011,qUber,Outreach,hybrid,0,win,30.6
+q3,q3-x01111011,qUber,Fluviaat,land,1,win,13.7
+q3,q3-x01111011,qUber,Riptide,hybrid,0,win,13.2
+q3,q3-x01111011,qUber,Janus,land,1,win,14.2
+q3,q3-x01111011,qUber,Shard,hybrid,0,win,14.8
+q3,q3-x01111011,qUber,Hyde,land,1,win,19.3
+q3,q3-x01111011,qUber,Skaro,hybrid,0,win,12.7
+q3,q3-x01111011,qUber,Canyon,land,1,win,15.8
+q3,q3-x01111011,qUber,Demi-Mirum,land,1,win,14.1
+q3,q3-x01111011,qUber,Bayrange,hybrid,0,win,13.6
+q3,q3-x10000100,qUber,Line,land,1,loss,21.8
+q3,q3-x10000100,qUber,Clutch II,hybrid,0,loss,16.7
+q3,q3-x10000100,qUber,Haze,land,1,win,20.6
+q3,q3-x10000100,qUber,Gargantuan,hybrid,0,win,21.4
+q3,q3-x10000100,qUber,Turnpike,land,1,win,12.6
+q3,q3-x10000100,qUber,Amplus,hybrid,0,win,11.9
+q3,q3-x10000100,qUber,Centax-3,land,1,draw,35.0
+q3,q3-x10000100,qUber,Fractured Islands,hybrid,0,win,34.1
+q3,q3-x10000100,qUber,Undergrowth,land,1,win,18.8
+q3,q3-x10000100,qUber,Meso,hybrid,0,win,18.1
+q3,q3-x10000100,qUber,Pacific,hybrid,0,win,13.8
+q3,q3-x10000100,qUber,Maginot,land,1,win,14.6
+q3,q3-x10000100,qUber,Kelvin,hybrid,0,win,21.3
+q3,q3-x10000100,qUber,Threshold,land,1,loss,17.2
+q3,q3-x10000100,qUber,Outreach,hybrid,0,win,11.6
+q3,q3-x10000100,qUber,Fluviaat,land,1,loss,18.2
+q3,q3-x10000100,qUber,Riptide,hybrid,0,loss,13.2
+q3,q3-x10000100,qUber,Janus,land,1,loss,19.3
+q3,q3-x10000100,qUber,Shard,hybrid,0,win,12.6
+q3,q3-x10000100,qUber,Hyde,land,1,win,15.8
+q3,q3-x10000100,qUber,Skaro,hybrid,0,win,14.2
+q3,q3-x10000100,qUber,Canyon,land,1,win,14.7
+q3,q3-x10000100,qUber,Bayrange,hybrid,0,win,17.4
+q3,q3-x10000100,qUber,Demi-Mirum,land,1,loss,19.6
+q3,q3-x10010011,qUber,Line,land,0,loss,17.8
+q3,q3-x10010011,qUber,Clutch II,hybrid,1,win,12.9
+q3,q3-x10010011,qUber,Haze,land,0,win,16.6
+q3,q3-x10010011,qUber,Gargantuan,hybrid,1,loss,11.6
+q3,q3-x10010011,qUber,Turnpike,land,0,loss,23.4
+q3,q3-x10010011,qUber,Amplus,hybrid,1,win,19.2
+q3,q3-x10010011,qUber,Centax-3,land,0,win,13.6
+q3,q3-x10010011,qUber,Fractured Islands,hybrid,1,win,16.4
+q3,q3-x10010011,qUber,Undergrowth,land,0,loss,15.7
+q3,q3-x10010011,qUber,Meso,hybrid,1,win,16.2
+q3,q3-x10010011,qUber,Pacific,hybrid,1,loss,11.4
+q3,q3-x10010011,qUber,Maginot,land,0,win,13.7
+q3,q3-x10010011,qUber,Kelvin,hybrid,1,win,15.2
+q3,q3-x10010011,qUber,Threshold,land,0,win,19.3
+q3,q3-x10010011,qUber,Outreach,hybrid,1,win,11.6
+q3,q3-x10010011,qUber,Fluviaat,land,0,win,20.1
+q3,q3-x10010011,qUber,Riptide,hybrid,1,win,11.6
+q3,q3-x10010011,qUber,Janus,land,0,win,12.9
+q3,q3-x10010011,qUber,Shard,hybrid,1,win,16.5
+q3,q3-x10010011,qUber,Hyde,land,0,win,20.8
+q3,q3-x10010011,qUber,Skaro,hybrid,1,win,11.6
+q3,q3-x10010011,qUber,Canyon,land,0,win,15.2
+q3,q3-x10010011,qUber,Bayrange,hybrid,1,win,14.7
+q3,q3-x10010011,qUber,Demi-Mirum,land,0,win,19.1
+q3,q3-x10101010,qUber,Line,land,0,loss,17.2
+q3,q3-x10101010,qUber,Demi-Mirum,land,0,draw,35.0
+q3,q3-x10101010,qUber,Clutch II,hybrid,1,loss,18.8
+q3,q3-x10101010,qUber,Haze,land,0,draw,35.0
+q3,q3-x10101010,qUber,Gargantuan,hybrid,1,win,15.1
+q3,q3-x10101010,qUber,Turnpike,land,0,loss,19.2
+q3,q3-x10101010,qUber,Amplus,hybrid,1,win,34.4
+q3,q3-x10101010,qUber,Centax-3,land,0,loss,20.9
+q3,q3-x10101010,qUber,Fractured Islands,hybrid,1,win,15.9
+q3,q3-x10101010,qUber,Undergrowth,land,0,win,17.7
+q3,q3-x10101010,qUber,Meso,hybrid,1,win,20.8
+q3,q3-x10101010,qUber,Maginot,land,0,win,19.7
+q3,q3-x10101010,qUber,Pacific,hybrid,1,loss,11.7
+q3,q3-x10101010,qUber,Kelvin,hybrid,1,win,32.8
+q3,q3-x10101010,qUber,Threshold,land,0,win,19.2
+q3,q3-x10101010,qUber,Outreach,hybrid,1,loss,20.3
+q3,q3-x10101010,qUber,Fluviaat,land,0,win,15.7
+q3,q3-x10101010,qUber,Riptide,hybrid,1,win,9.9
+q3,q3-x10101010,qUber,Janus,land,0,loss,21.5
+q3,q3-x10101010,qUber,Shard,hybrid,1,win,27.4
+q3,q3-x10101010,qUber,Hyde,land,0,win,14.7
+q3,q3-x10101010,qUber,Skaro,hybrid,1,win,11.6
+q3,q3-x10101010,qUber,Canyon,land,0,loss,29.1
+q3,q3-x10101010,qUber,Bayrange,hybrid,1,loss,20.9
+q3,q3-x10111101,qUber,Line,land,1,win,16.9
+q3,q3-x10111101,qUber,Demi-Mirum,land,1,loss,23.2
+q3,q3-x10111101,qUber,Clutch II,hybrid,0,win,16.8
+q3,q3-x10111101,qUber,Haze,land,1,win,19.9
+q3,q3-x10111101,qUber,Gargantuan,hybrid,0,win,12.1
+q3,q3-x10111101,qUber,Turnpike,land,1,win,10.8
+q3,q3-x10111101,qUber,Amplus,hybrid,0,win,14.7
+q3,q3-x10111101,qUber,Centax-3,land,1,win,15.2
+q3,q3-x10111101,qUber,Fractured Islands,hybrid,0,win,16.4
+q3,q3-x10111101,qUber,Undergrowth,land,1,win,17.2
+q3,q3-x10111101,qUber,Meso,hybrid,0,loss,21.9
+q3,q3-x10111101,qUber,Maginot,land,1,win,22.7
+q3,q3-x10111101,qUber,Pacific,hybrid,0,loss,17.2
+q3,q3-x10111101,qUber,Kelvin,hybrid,0,loss,22.2
+q3,q3-x10111101,qUber,Threshold,land,1,win,25.6
+q3,q3-x10111101,qUber,Outreach,hybrid,0,win,14.7
+q3,q3-x10111101,qUber,Fluviaat,land,1,win,13.6
+q3,q3-x10111101,qUber,Riptide,hybrid,0,loss,13.5
+q3,q3-x10111101,qUber,Janus,land,1,win,23.4
+q3,q3-x10111101,qUber,Shard,hybrid,0,win,13.6
+q3,q3-x10111101,qUber,Hyde,land,1,draw,35.0
+q3,q3-x10111101,qUber,Skaro,hybrid,0,loss,25.9
+q3,q3-x10111101,qUber,Canyon,land,1,win,12.1
+q3,q3-x10111101,qUber,Bayrange,hybrid,0,loss,24.0
+q3,q3-x11001001,qUber,Line,land,0,loss,23.9
+q3,q3-x11001001,qUber,Clutch II,hybrid,1,loss,15.7
+q3,q3-x11001001,qUber,Demi-Mirum,land,0,loss,20.9
+q3,q3-x11001001,qUber,Haze,land,0,win,19.2
+q3,q3-x11001001,qUber,Gargantuan,hybrid,1,win,18.2
+q3,q3-x11001001,qUber,Turnpike,land,0,win,17.5
+q3,q3-x11001001,qUber,Amplus,hybrid,1,win,13.1
+q3,q3-x11001001,qUber,Centax-3,land,0,win,13.1
+q3,q3-x11001001,qUber,Fractured Islands,hybrid,1,loss,20.0
+q3,q3-x11001001,qUber,Undergrowth,land,0,win,27.3
+q3,q3-x11001001,qUber,Meso,hybrid,1,win,15.1
+q3,q3-x11001001,qUber,Maginot,land,0,loss,18.3
+q3,q3-x11001001,qUber,Kelvin,hybrid,1,win,15.1
+q3,q3-x11001001,qUber,Pacific,hybrid,1,loss,13.7
+q3,q3-x11001001,qUber,Threshold,land,0,win,13.1
+q3,q3-x11001001,qUber,Outreach,hybrid,1,win,15.2
+q3,q3-x11001001,qUber,Fluviaat,land,0,win,19.2
+q3,q3-x11001001,qUber,Riptide,hybrid,1,loss,28.5
+q3,q3-x11001001,qUber,Janus,land,0,win,15.7
+q3,q3-x11001001,qUber,Shard,hybrid,1,loss,21.3
+q3,q3-x11001001,qUber,Hyde,land,0,win,17.2
+q3,q3-x11001001,qUber,Skaro,hybrid,1,win,11.6
+q3,q3-x11001001,qUber,Canyon,land,0,win,15.3
+q3,q3-x11001001,qUber,Bayrange,hybrid,1,win,15.2
+q3,q3-x11011110,qUber,Line,land,1,win,18.1
+q3,q3-x11011110,qUber,Clutch II,hybrid,0,loss,26.9
+q3,q3-x11011110,qUber,Demi-Mirum,land,1,win,20.7
+q3,q3-x11011110,qUber,Haze,land,1,loss,19.9
+q3,q3-x11011110,qUber,Gargantuan,hybrid,0,win,11.6
+q3,q3-x11011110,qUber,Turnpike,land,1,win,15.7
+q3,q3-x11011110,qUber,Amplus,hybrid,0,draw,35.0
+q3,q3-x11011110,qUber,Centax-3,land,1,win,12.1
+q3,q3-x11011110,qUber,Fractured Islands,hybrid,0,win,20.4
+q3,q3-x11011110,qUber,Undergrowth,land,1,win,18.6
+q3,q3-x11011110,qUber,Meso,hybrid,0,loss,34.0
+q3,q3-x11011110,qUber,Maginot,land,1,win,15.2
+q3,q3-x11011110,qUber,Kelvin,hybrid,0,win,16.6
+q3,q3-x11011110,qUber,Pacific,hybrid,0,loss,10.6
+q3,q3-x11011110,qUber,Threshold,land,1,win,16.2
+q3,q3-x11011110,qUber,Outreach,hybrid,0,win,18.8
+q3,q3-x11011110,qUber,Fluviaat,land,1,win,14.1
+q3,q3-x11011110,qUber,Riptide,hybrid,0,loss,13.6
+q3,q3-x11011110,qUber,Janus,land,1,loss,19.7
+q3,q3-x11011110,qUber,Shard,hybrid,0,win,13.5
+q3,q3-x11011110,qUber,Hyde,land,1,win,15.7
+q3,q3-x11011110,qUber,Skaro,hybrid,0,win,20.6
+q3,q3-x11011110,qUber,Canyon,land,1,win,11.6
+q3,q3-x11011110,qUber,Bayrange,hybrid,0,win,22.9
+q3,q3-x11100111,qUber,Line,land,1,win,15.1
+q3,q3-x11100111,qUber,Clutch II,hybrid,0,loss,22.5
+q3,q3-x11100111,qUber,Haze,land,1,win,18.3
+q3,q3-x11100111,qUber,Demi-Mirum,land,1,win,23.8
+q3,q3-x11100111,qUber,Gargantuan,hybrid,0,win,23.7
+q3,q3-x11100111,qUber,Turnpike,land,1,win,10.7
+q3,q3-x11100111,qUber,Amplus,hybrid,0,win,23.3
+q3,q3-x11100111,qUber,Centax-3,land,1,win,21.9
+q3,q3-x11100111,qUber,Fractured Islands,hybrid,0,draw,35.0
+q3,q3-x11100111,qUber,Undergrowth,land,1,win,21.8
+q3,q3-x11100111,qUber,Meso,hybrid,0,win,20.8
+q3,q3-x11100111,qUber,Maginot,land,1,win,14.2
+q3,q3-x11100111,qUber,Kelvin,hybrid,0,win,18.2
+q3,q3-x11100111,qUber,Threshold,land,1,win,25.9
+q3,q3-x11100111,qUber,Pacific,hybrid,0,loss,14.3
+q3,q3-x11100111,qUber,Outreach,hybrid,0,win,18.2
+q3,q3-x11100111,qUber,Fluviaat,land,1,win,17.7
+q3,q3-x11100111,qUber,Riptide,hybrid,0,loss,27.5
+q3,q3-x11100111,qUber,Janus,land,1,loss,19.8
+q3,q3-x11100111,qUber,Shard,hybrid,0,win,11.5
+q3,q3-x11100111,qUber,Hyde,land,1,win,11.2
+q3,q3-x11100111,qUber,Skaro,hybrid,0,loss,25.0
+q3,q3-x11100111,qUber,Canyon,land,1,draw,35.0
+q3,q3-x11100111,qUber,Bayrange,hybrid,0,draw,35.0
+q3,q3-x11110000,qUber,Line,land,0,win,14.3
+q3,q3-x11110000,qUber,Clutch II,hybrid,1,win,14.8
+q3,q3-x11110000,qUber,Haze,land,0,win,11.6
+q3,q3-x11110000,qUber,Gargantuan,hybrid,1,win,13.0
+q3,q3-x11110000,qUber,Demi-Mirum,land,0,loss,21.5
+q3,q3-x11110000,qUber,Turnpike,land,0,win,29.6
+q3,q3-x11110000,qUber,Amplus,hybrid,1,loss,10.6
+q3,q3-x11110000,qUber,Centax-3,land,0,win,14.2
+q3,q3-x11110000,qUber,Fractured Islands,hybrid,1,loss,24.0
+q3,q3-x11110000,qUber,Undergrowth,land,0,loss,24.0
+q3,q3-x11110000,qUber,Meso,hybrid,1,win,13.1
+q3,q3-x11110000,qUber,Maginot,land,0,win,17.2
+q3,q3-x11110000,qUber,Kelvin,hybrid,1,win,12.5
+q3,q3-x11110000,qUber,Threshold,land,0,win,18.2
+q3,q3-x11110000,qUber,Outreach,hybrid,1,win,13.1
+q3,q3-x11110000,qUber,Pacific,hybrid,1,loss,11.6
+q3,q3-x11110000,qUber,Fluviaat,land,0,win,15.1
+q3,q3-x11110000,qUber,Riptide,hybrid,1,loss,13.2
+q3,q3-x11110000,qUber,Janus,land,0,loss,25.5
+q3,q3-x11110000,qUber,Shard,hybrid,1,win,12.9
+q3,q3-x11110000,qUber,Hyde,land,0,draw,35.0
+q3,q3-x11110000,qUber,Skaro,hybrid,1,win,11.9
+q3,q3-x11110000,qUber,Canyon,land,0,win,16.7
+q3,q3-x11110000,qUber,Bayrange,hybrid,1,win,19.2
+pac1,pac1-x000,qUber,Pacific,hybrid,0,loss,13.7
+pac1,pac1-x000,qUber,Pacific,hybrid,1,loss,25.1
+pac1,pac1-x001,qUber,Pacific,hybrid,0,loss,11.6
+pac1,pac1-x001,qUber,Pacific,hybrid,1,loss,11.3
+pac1,pac1-x010,qUber,Pacific,hybrid,0,loss,12.1
+pac1,pac1-x010,qUber,Pacific,hybrid,1,loss,12.7
+pac1,pac1-x011,qUber,Pacific,hybrid,0,loss,9.7
+pac1,pac1-x011,qUber,Pacific,hybrid,1,loss,14.3
+pac1,pac1-x100,qUber,Pacific,hybrid,0,win,11.6
+pac1,pac1-x100,qUber,Pacific,hybrid,1,loss,13.7
+pac1,pac1-x101,qUber,Pacific,hybrid,0,win,7.2
+pac1,pac1-x101,qUber,Pacific,hybrid,1,loss,11.6
+pac1,pac1-x110,qUber,Pacific,hybrid,0,loss,11.4
+pac1,pac1-x110,qUber,Pacific,hybrid,1,loss,11.7
+pac1,pac1-x111,qUber,Pacific,hybrid,0,loss,11.6
+pac1,pac1-x111,qUber,Pacific,hybrid,1,loss,11.7
+pac2,pac2-x00,qUber,Pacific,hybrid,0,loss,20.5
+pac2,pac2-x00,qUber,Pacific,hybrid,1,loss,11.6
+pac2,pac2-x01,qUber,Pacific,hybrid,0,loss,14.6
+pac2,pac2-x01,qUber,Pacific,hybrid,1,loss,18.4
+pac2,pac2-x10,qUber,Pacific,hybrid,0,loss,11.7
+pac2,pac2-x10,qUber,Pacific,hybrid,1,win,16.9
+pac2,pac2-x11,qUber,Pacific,hybrid,0,loss,11.6
+pac2,pac2-x11,qUber,Pacific,hybrid,1,loss,22.5
+pac3,pac3-x000,qUber,Pacific,hybrid,0,loss,10.6
+pac3,pac3-x000,qUber,Pacific,hybrid,1,win,15.7
+pac3,pac3-x001,qUber,Pacific,hybrid,0,loss,25.7
+pac3,pac3-x001,qUber,Pacific,hybrid,1,loss,15.2
+pac3,pac3-x010,qUber,Pacific,hybrid,0,loss,11.6
+pac3,pac3-x010,qUber,Pacific,hybrid,1,win,15.0
+pac3,pac3-x011,qUber,Pacific,hybrid,0,win,13.7
+pac3,pac3-x011,qUber,Pacific,hybrid,1,win,23.1
+pac3,pac3-x100,qUber,Pacific,hybrid,0,win,12.3
+pac3,pac3-x100,qUber,Pacific,hybrid,1,win,12.8
+pac3,pac3-x101,qUber,Pacific,hybrid,0,win,14.7
+pac3,pac3-x101,qUber,Pacific,hybrid,1,loss,12.8
+pac3,pac3-x110,qUber,Pacific,hybrid,0,win,16.3
+pac3,pac3-x110,qUber,Pacific,hybrid,1,win,11.6
+pac3,pac3-x111,qUber,Pacific,hybrid,0,win,13.7
+pac3,pac3-x111,qUber,Pacific,hybrid,1,win,14.8
+wet4,wet4-x000,qUber,Fractured Islands,hybrid,0,win,16.8
+wet4,wet4-x000,qUber,Riptide,hybrid,0,loss,11.6
+wet4,wet4-x000,qUber,Riptide,hybrid,1,loss,13.2
+wet4,wet4-x000,qUber,Fractured Islands,hybrid,1,loss,18.3
+wet4,wet4-x000,qUber,Pacific,hybrid,0,loss,12.7
+wet4,wet4-x000,qUber,Pacific,hybrid,1,loss,13.2
+wet4,wet4-x001,qUber,Riptide,hybrid,0,loss,13.2
+wet4,wet4-x001,qUber,Riptide,hybrid,1,win,25.0
+wet4,wet4-x001,qUber,Fractured Islands,hybrid,0,win,13.7
+wet4,wet4-x001,qUber,Pacific,hybrid,0,loss,27.1
+wet4,wet4-x001,qUber,Pacific,hybrid,1,win,18.7
+wet4,wet4-x001,qUber,Fractured Islands,hybrid,1,loss,12.7
+wet4,wet4-x010,qUber,Riptide,hybrid,0,loss,16.6
+wet4,wet4-x010,qUber,Riptide,hybrid,1,win,12.1
+wet4,wet4-x010,qUber,Pacific,hybrid,0,loss,11.7
+wet4,wet4-x010,qUber,Pacific,hybrid,1,loss,12.7
+wet4,wet4-x010,qUber,Fractured Islands,hybrid,0,win,20.5
+wet4,wet4-x010,qUber,Fractured Islands,hybrid,1,win,20.3
+wet4,wet4-x011,qUber,Riptide,hybrid,0,loss,16.2
+wet4,wet4-x011,qUber,Riptide,hybrid,1,loss,11.6
+wet4,wet4-x011,qUber,Pacific,hybrid,0,loss,15.6
+wet4,wet4-x011,qUber,Pacific,hybrid,1,loss,19.4
+wet4,wet4-x011,qUber,Fractured Islands,hybrid,0,loss,19.9
+wet4,wet4-x011,qUber,Fractured Islands,hybrid,1,loss,18.9
+wet4,wet4-x100,qUber,Riptide,hybrid,0,win,14.7
+wet4,wet4-x100,qUber,Riptide,hybrid,1,win,12.2
+wet4,wet4-x100,qUber,Pacific,hybrid,0,loss,24.6
+wet4,wet4-x100,qUber,Pacific,hybrid,1,loss,25.7
+wet4,wet4-x100,qUber,Fractured Islands,hybrid,0,win,11.5
+wet4,wet4-x100,qUber,Fractured Islands,hybrid,1,win,11.0
+wet4,wet4-x101,qUber,Fractured Islands,hybrid,0,win,11.6
+wet4,wet4-x101,qUber,Fractured Islands,hybrid,1,win,28.5
+wet4,wet4-x101,qUber,Riptide,hybrid,0,win,17.1
+wet4,wet4-x101,qUber,Riptide,hybrid,1,loss,12.6
+wet4,wet4-x101,qUber,Pacific,hybrid,0,loss,19.9
+wet4,wet4-x101,qUber,Pacific,hybrid,1,win,8.1
+wet4,wet4-x110,qUber,Fractured Islands,hybrid,0,win,11.8
+wet4,wet4-x110,qUber,Fractured Islands,hybrid,1,win,12.2
+wet4,wet4-x110,qUber,Riptide,hybrid,0,win,11.7
+wet4,wet4-x110,qUber,Riptide,hybrid,1,win,11.6
+wet4,wet4-x110,qUber,Pacific,hybrid,0,loss,14.7
+wet4,wet4-x110,qUber,Pacific,hybrid,1,loss,24.4
+wet4,wet4-x111,qUber,Fractured Islands,hybrid,0,win,15.8
+wet4,wet4-x111,qUber,Fractured Islands,hybrid,1,win,15.0
+wet4,wet4-x111,qUber,Riptide,hybrid,0,loss,11.6
+wet4,wet4-x111,qUber,Riptide,hybrid,1,win,11.3
+wet4,wet4-x111,qUber,Pacific,hybrid,0,win,21.1
+wet4,wet4-x111,qUber,Pacific,hybrid,1,win,12.3
