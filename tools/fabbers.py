@@ -1,7 +1,7 @@
 """What the Commander and the fabbers build"""
 from conditions import (
     ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BEAMS, BOT_WORKS, BUILDERS, CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_PLANET, FULL_PLANET,
-    GATES, HEAVY_WORKS, HERE, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_LAND, NO_METAL_SPOT, NO_SEA, ORBITAL_FABBERS, ORBITAL_FLEET, PADS,
+    GATES, HEAVY_WORKS, HERE, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_LAND, NO_METAL_SPOT, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS,
     POWER, RADARS, RAIDERS_AIR, RICH, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS, SHIPS, SILOS, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT,
     WORKS, YARDS, count, count_all, enemy_ratio, energy_banked, energy_below, entry, in_transit, metal_banked, place, pool, raiders_near,
     ratio, rules, sailing, seen, value, yard_wanted, yes)
@@ -20,6 +20,7 @@ class Fabbers:
         self.p = p = params
         self.cap = count(WORKS, "<", p["fac_max"])
         self.room = ratio(WORKS, EXTRACTORS, "<", p["fac_per_mex"])
+        self.room_alone = [ONE_PLANET, ratio(WORKS, EXTRACTORS, "<", p["fac_alone"])] if p["fac_alone"] else []
         self.hot = ratio(WORKS, EXTRACTORS, "<", p["fac_hot"])
         self.bank = [metal_banked(p["bank"]), energy_banked(0.2)]
         # the land here is ours, and the enemy lives on another planet
@@ -34,7 +35,14 @@ class Fabbers:
 
     # --- shapes that many entries share
 
+    def with_room(self, groups):
+        """Nothing but the army needs metal where there is no other planet, so more factories may stand there"""
+        if not self.room_alone:
+            return groups
+        return groups + [[t for t in g if t is not self.room] + self.room_alone for g in groups if any(t is self.room for t in g)]
+
     def factory(self, kind, name, priority, groups, n=1, shared=None, buffer=None):
+        groups = self.with_room(groups)
         if buffer is None:
             buffer = self.p["sea_buf"] if kind == "sea" else 5
         key = FACTORY[kind]
@@ -91,6 +99,14 @@ class Fabbers:
 
     # --- income
 
+    def beside_commander(self, entries):
+        """The Commander looks for a site beside itself first: the strongest builder loses the most by walking"""
+        if not self.p["com_near"]:
+            return entries
+        close = rules(near=("Commander", self.p["com_near"]))
+        return [dict(e, name=e["name"] + " Beside", builders=COMMANDER, base_sort="FromBuilder", placement_rules=close) for e in entries
+                if e["builders"] == ANY] + entries
+
     def power(self):
         p = self.p
         short = ratio(POWER, EXTRACTORS, "<", p["pw_cap"])
@@ -103,7 +119,7 @@ class Fabbers:
             work.append(entry("Power Commander", "HwPower", 901, COMMANDER, [
                 [energy_below(p["com_pow"]), value("CurrentEnergyEfficiency", "<", 1), count(EXTRACTORS, ">=", 4), place("HwPower")]], helpers=(0, 2),
                               placement=rules()))
-        return work + [
+        return self.beside_commander(work + [
             entry("Power Emergency", "HwPower", 940, ANY, [
                 [low, energy_below(p["pw_em_st"]), short, place("HwPower")],
                 [value("CurrentEnergyEfficiency", "<", 0.6), energy_below(0.05), place("HwPower")]], n=p["pw_em_n"], helpers=(0, 3), shared="hw-power",
@@ -116,6 +132,7 @@ class Fabbers:
             entry("Power Ahead", "HwPower", p["pw_pri"], ANY, [
                 [ratio(POWER, EXTRACTORS, "<", p["pw_mex"]), energy_below(0.8), count(EXTRACTORS, ">=", 4), place("HwPower")]], helpers=(0, 2),
                   shared="hw-power", placement=rules()),
+        ]) + [
             entry("Geothermal", "GeothermalPlant", 870, ANY, [[yes("CanFindEnergySpotToBuild"), count(EXTRACTORS, ">=", 6)]], n=2, helpers=(0, 2),
                   sort="FromBuilder", placement=rules("FromBaseCenter", self.p["mine_buf"])),
         ]
@@ -127,7 +144,7 @@ class Fabbers:
         mines = [
             entry("Mine", "BasicMetalExtractor", 860, BASIC, [[METAL_SPOT] + calm], n=p["mine_n"], shared="hw-mine", sort=p["mine_sort"], placement=free,
                   task="AreaBuild" if p["mine_area"] else None),
-            entry("Mine Commander", "BasicMetalExtractor", 850, COMMANDER, [[METAL_SPOT, count(EXTRACTORS, "<", 8)]], sort="FromBuilder", placement=free),
+            entry("Mine Commander", "BasicMetalExtractor", 850, COMMANDER, [[METAL_SPOT, count(EXTRACTORS, "<", p["com_mine"])]], sort="FromBuilder", placement=free),
             entry("Mine Veteran", "BasicMetalExtractor", 700, ADVANCED, [[METAL_SPOT]], shared="hw-mine", sort="FromBuilder", placement=free),
             entry("Deep Mine", "AdvancedMetalExtractor", 900, ADVANCED, [[ADVANCED_SPOT, count(HEAVY_WORKS, ">=", 1)]], n=p["deep_n"],
                   helpers=(0, p["deep_hi"]), sort="FromBuilder", placement=free, task="AreaBuild" if p["deep_area"] else None),
@@ -404,4 +421,8 @@ class Fabbers:
         ]
 
     def lend_a_hand(self):
-        return [entry("Lend a Hand", None, 5, ANY, [[energy_banked(self.p["lend"])]], n=-1, task="BuilderAssist")]
+        p = self.p
+        out = [entry("Lend a Hand", None, 5, ANY, [[energy_banked(p["lend"])]], n=-1, task="BuilderAssist")]
+        if p["lend_com"]:   # the Commander draws less energy for its metal than a fabber
+            out.append(entry("Lend a Hand Commander", None, 6, COMMANDER, [[energy_banked(p["lend_com"])]], n=-1, task="BuilderAssist"))
+        return out

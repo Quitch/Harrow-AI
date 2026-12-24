@@ -554,6 +554,54 @@ spends, and a bot or tank factory 25.
 In 22 recorded Orbital games, Harrow's Commander was building in 61% of the samples from 120 to 240 s, and Q-Uber's in 89%. From 240 to 420 s Harrow's was on an
 Umbrella in 21% of the samples and on a power plant in 16%.
 
+### Screen s2: 16 changes to the opening
+
+768 games of 640 s against Q-Uber on 24 development maps, each scored with the chance of a win that its state at 600 s gives. The base was m2a, the version that
+reached the Orbital milestone. Each number is the change in that chance, in points, with one standard error of about 2.1 (4.0 on Hybrid, 3.4 on Land, 3.5 on
+Orbital maps). The base itself stood at 62%: 57% on Hybrid, 75% on Land, and 55% on Orbital maps.
+
+| Change | All | Hybrid | Land | Orbital | Settings |
+|---|---|---|---|---|---|
+| A tank factory first | **+6.9** | +11.3 | +5.4 | +4.1 | `first=tank` |
+| The Commander builds no advanced extractors | **+6.4** | +2.5 | +13.3 | +3.3 | `deep_com=0` |
+| More factories on banked metal, sooner | **+4.9** | +6.4 | +7.0 | +1.3 | `late_m=0.4 late_mex=8` |
+| Idle builders assist only with half the energy store full | +3.6 | -0.9 | +6.2 | +5.4 | `lend=0.5` |
+| Fabbers stay away from raiders | +1.6 | +6.4 | -3.1 | +1.5 | `calm=250` |
+| More factories for each extractor | +0.7 | **+9.5** | +0.8 | **-8.1** | `fac_per_mex=0.45` |
+| Fewer radars | -0.4 | +0.6 | -2.7 | +0.9 | `radar_mex=99` |
+| Fewer land fabbers | -1.1 | -3.0 | +0.9 | -1.1 | `fab_early=3 fab_free=3` |
+| A higher cap on power plants | -1.3 | -1.2 | -1.6 | -1.0 | `pw_cap=2 bal_cap=1.6` |
+| Umbrellas only once lasers are seen | -2.3 | -5.9 | -0.9 | +0.1 | `umb_late=1` |
+| A later launch pad | -2.3 | -0.8 | -2.2 | -3.9 | `pad_soon=10 pad_sf=3` |
+| The Commander builds power when energy is short | -2.4 | -1.2 | -1.1 | -4.8 | `com_pow=0.5` |
+| Fewer air fabbers | -3.8 | -4.7 | -0.4 | -6.2 | `air_fab=1 dive=3` |
+| More factories while metal is banked | -5.9 | -5.9 | -10.4 | -1.4 | `fac_hot=0.9` |
+| Power that follows the number of builders | -8.1 | -8.4 | -5.4 | -10.5 | `pw_work=0.75` |
+| Three factories at a time on banked metal | -8.1 | -13.0 | -6.7 | -4.5 | `bank_n=3` |
+
+- **More power is not the cure for the empty energy store.** Each of the three ways to build more of it lost, or did nothing. Changes that use less energy won.
+- **The number of factories depends on the number of planets.** More of them helped on Hybrid maps and hurt on Orbital maps, so `fac_alone` now sets a limit of its own
+  for systems with one planet.
+- **Noise is as large as the table says.** Changes that can't matter on Hybrid maps, such as the launch pad and the Umbrellas, still show up to 6 points there.
+
+An earlier screen, s1, was stopped after 102 games to make room for this one. Nothing in it was clear (errors of 4.8 points).
+
+The new base, **m2b**, is m2a with the first four changes and `fac_alone=0.45`.
+
+### Eight recorded openings of m2b
+
+Eight openings to 660 s, in the real client, on Experiencia, Haze, Hemlock, and Skaro. Fabbers and factories were as busy as Q-Uber's. The Commander was not:
+
+| Time, s | Harrow: building | walking | still | Q-Uber: building | walking | still |
+|---|---|---|---|---|---|---|
+| 120 to 240 | 53% | 31% | 16% | 81% | 9% | 9% |
+| 240 to 360 | 55% | 32% | 13% | 79% | 18% | 3% |
+| 360 to 480 | 49% | 37% | 14% | 74% | 20% | 6% |
+| 480 to 600 | 27% | 39% | 34% | 71% | 20% | 10% |
+
+It walks because each entry takes the site nearest to the main base, not to the builder. It stands still because its extractor entry ends at 8 extractors and its power
+entries at their caps, and because it assists only with energy banked. Three options now deal with that: `com_near`, `com_mine`, and `lend_com`.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.

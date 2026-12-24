@@ -1,6 +1,6 @@
 """What the factories build"""
 from conditions import (
-    AIR_FABBERS, BEAMS, DEEP_EXTRACTORS, DOX, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_PLANET, HEAVY_WORKS, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, NO_LAND, NO_SEA, ORBITAL_FABBERS,
+    AIR_FABBERS, BEAMS, DEEP_EXTRACTORS, DOX, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_PLANET, HEAVY_WORKS, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, NO_LAND, NO_SEA, ONE_PLANET, ORBITAL_FABBERS,
     ORBITAL_FIGHTERS, RAIDERS_AIR, ROOM_LEFT, STRYKERS, SEA, SEA_FABBERS, UNREACHED_SPOT, WARSHIPS, always, count, count_all, enemy_ratio, entry,
     metal_banked, ratio, sailing, seen, value, yard_wanted, yes)
 
@@ -91,7 +91,7 @@ class Factories:
         p = self.p
         if not p["rest"]:
             return groups
-        reasons = (value("PlanetCount", "<", 2), enemy_ratio(">=", p["rest"]), count(HOME_ARMY, "<", p["rest_army"], False),
+        reasons = (ONE_PLANET, enemy_ratio(">=", p["rest"]), count(HOME_ARMY, "<", p["rest_army"], False),
                    yes("OtherPlanetCanReceiveLandUnitAssistance"))
         return [g + [reason] for g in groups for reason in reasons]
 

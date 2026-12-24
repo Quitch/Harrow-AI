@@ -19,13 +19,13 @@ PARAMS = {
     "name": "Harrow", "path": "/pa/ai_harrow", "races": "", "dbg": "", "probe": 0,
     # the opening and basic fabbers
     "first": "bot", "fly": 0, "open_mex": 3, "open_pw": 3, "fab_early": 6, "fab_free": 5, "fab_max": 10, "fab_safe": 0.0, "air_fab": 4, "wet_fab": 7, "sea_fab": 2, "dive": 9,
-    "vfab": 2, "vfab_mex": 6, "mine_n": 10, "mine_sort": "FromBuilder", "mine_buf": 1, "mine_area": 0, "calm": 0, "calm_n": 1,
+    "vfab": 2, "vfab_mex": 6, "mine_n": 10, "com_mine": 8, "mine_sort": "FromBuilder", "mine_buf": 1, "mine_area": 0, "calm": 0, "calm_n": 1,
     # basic factories: how many for each extractor, and what banked metal adds
-    "fac_per_mex": 0.45, "fac_hot": 0.9, "fac_max": 26, "bank": 0.3, "bank_n": 1, "heavy": 0.35, "air_more": 0.33, "fall": 2, "sea_buf": 5,
+    "fac_per_mex": 0.45, "fac_alone": 0.0, "fac_hot": 0.9, "fac_max": 26, "bank": 0.3, "bank_n": 1, "heavy": 0.35, "air_more": 0.33, "fall": 2, "sea_buf": 5,
     "late": 4, "late_mex": 12, "late_m": 0.6, "late_cap": 45, "cramp": 0.0, "cramp_hot": 1.0,
     "sea_r": 1.0, "sea_max": 5, "sea_n": 2, "shore": 6, "shore_fac": 2, "swim": 2, "swim_r": 0.6, "swim_army": 30, "blue": 0, "blue_fab": 2,
     # power
-    "pw_pri": 862, "pw_mex": 0.55, "pw_cap": 0.9, "pw_em_eff": 0.9, "pw_em_st": 0.35, "pw_em_n": 2, "pw_work": 0.0, "com_pow": 0.0, "bal_m": 0.25, "bal_e": 0.5, "bal_cap": 1.0, "bal_n": 3, "lend": 0.1,
+    "pw_pri": 862, "pw_mex": 0.55, "pw_cap": 0.9, "pw_em_eff": 0.9, "pw_em_st": 0.35, "pw_em_n": 2, "pw_work": 0.0, "com_pow": 0.0, "com_near": 0, "bal_m": 0.25, "bal_e": 0.5, "bal_cap": 1.0, "bal_n": 3, "lend": 0.1, "lend_com": 0.0,
     "grid": 2, "grid_e": 0.5,
     # advanced factories and extractors
     "adv_mex": 28, "age": 0, "deep_mex": 0, "adv_lo": 2, "adv_fac": 4, "adv_metal": 0.25, "hands2": 2, "sink": 2, "sink_m": 0.65, "sink_adv": 10,

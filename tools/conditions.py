@@ -151,6 +151,7 @@ FULL_PLANET, ROOM_LEFT = yes("UnableToExpand"), no("UnableToExpand")
 ENEMY_HERE, NO_ENEMY_HERE = yes("EnemySurfacePresenceOnPlanet"), no("EnemySurfacePresenceOnPlanet")
 FREE_PLANET = yes("PlanetWithoutPresence")
 MANY_PLANETS = value("PlanetCount", ">=", 2)
+ONE_PLANET = value("PlanetCount", "<", 2)
 
 
 def rules(placement="FromMainBaseCenter", buffer=1, near=None, apart=None, threat=True):
