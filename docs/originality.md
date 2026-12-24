@@ -82,5 +82,7 @@ still chosen here, and kept or dropped on its own result. Settings that were dro
 | On Pacific, Q-Uber's first factory is naval, and Harrow's was an air factory | `blue`, an older option of Harrow's own, repaired | adopted: +42% ±12 on three water maps |
 | Q-Uber has a launch pad at about one minute, and lands a fabber on a second planet by orbital transport at about 145 s. Harrow's pad stands at 185 to 400 s, and its orbital fabber lands at 300 to 410 s | `ferry`, `pad_soon` | under test |
 | On Basilica and Hemlock, Q-Uber's Commander goes through a teleporter to the second planet at about 385 s, and has almost no army there until about 700 s | `cross_go`, `cross_min`: the army crosses in small groups as soon as a planet asks for it | under test |
+| Q-Uber's first orbital laser comes at about 940 s, and lasers then kill Harrow's extractors and its Commander | `umb_com`: Umbrellas round the Commander once a laser is seen. `yard` again, with `beam_go`: Harrow's own lasers fly to the planet with the enemy Commander | under test |
+| Q-Uber leaves the home planet to Harrow and grows on the others, while Harrow's land army there keeps growing with nothing to fight | `rest`: land production stops while home is won and no planet asks for units | under test |
 
 The opponents' extractor, factory and fabber counts were also used as yardsticks for the economy.

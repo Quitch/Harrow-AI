@@ -1,7 +1,7 @@
 """Which groups the units form, and what each group does"""
 from conditions import (
-    CANNONS, DOX, ENEMY_HERE, EXTRACTORS, FABBERS, GATES, NO_ENEMY_HERE, ORBITAL_FABBERS, PADS, SILOS, STRYKERS, WORKS, check, count, count_all, enemy_ratio,
-    in_transit, no, pool, value, yes)
+    CANNONS, DOX, ENEMY_HERE, EXTRACTORS, FABBERS, GATES, NO_ENEMY_HERE, ORBITAL_FABBERS, PADS, SILOS, STRYKERS, WORKS, check, commander_known, count, count_all, enemy_ratio,
+    in_transit, no, pool, ratio, value, yes)
 
 SURFACE, SKY, ORBIT = "WL_AnySurface", "WL_Air", "WL_Orbital"
 NEEDS_ORBITAL = yes("OtherPlanetNeedsOrbitalUnitAssistance")
@@ -135,9 +135,17 @@ class Platoons:
                 [NEEDS_ORBITAL, no("EnemyOrbitalPresenceOnPlanet"), pool(fighters, ">=", 10)], [NEEDS_ORBITAL, pool(fighters, ">=", 24)]]))
         if self.p["yard"]:
             enough = pool(self.beams, ">=", self.p["laser_n"])
-            out += [
-                form("Beams", "HarrowBeams", 340, "OrbitalLaserAttack", [[enough, no("CanAttackWithPoolUnits", string0=SURFACE)]]),
-                form("Beams Move", "HarrowBeams", 335, "TransferOrbitalToPlanet", [[NEEDS_ORBITAL, enough]])]
+            idle = no("CanAttackWithPoolUnits", string0=SURFACE)
+            away = [commander_known("Planet", "<="), commander_known("System")]
+            if self.p["beam_go"]:   # to the enemy Commander's planet first
+                out += [
+                    form("Beams Go", "HarrowBeams", 345, "TransferOrbitalToPlanet", [away + [NEEDS_ORBITAL, enough]]),
+                    form("Beams", "HarrowBeams", 340, "OrbitalLaserAttack", [
+                        [enough, idle, commander_known("Planet")], [enough, idle, no("OtherPlanetNeedsOrbitalUnitAssistance")]])]
+            else:
+                out += [
+                    form("Beams", "HarrowBeams", 340, "OrbitalLaserAttack", [[enough, idle]]),
+                    form("Beams Move", "HarrowBeams", 335, "TransferOrbitalToPlanet", [[NEEDS_ORBITAL, enough]])]
         return out
 
     def sieges(self):
@@ -175,8 +183,9 @@ class Platoons:
             out.append(form("Crossing Free", "HarrowCrossing", 309, "TeleportLandToPlanet", [
                 [yes("PresenceOnOtherPlanet"), count("Commander", ">=", 1), gate, NO_ENEMY_HERE, pool(self.army, ">=", p["cross2_n"])]], n=p["cross2"]))
         if p["cross_go"]:   # small groups leave the pool as soon as they stand in it, so a test for a larger pool never passes
-            out.append(form("Crossing Now", "HarrowCrossing", 330, "TeleportLandToPlanet", [
-                [asked, gate, enemy_ratio("<", p["cross_r"]), count(self.army, ">=", p["cross_go"], False)]]))
+            # the army keeps leaving until these fail, so they decide what stays at home
+            stays = [count(self.army, ">=", p["cross_go"], False)] + ([ratio(self.army, EXTRACTORS, ">=", p["cross_keep"])] if p["cross_keep"] else [])
+            out.append(form("Crossing Now", "HarrowCrossing", 330, "TeleportLandToPlanet", [[asked, gate, enemy_ratio("<", p["cross_r"])] + stays]))
         out.append(form("Crossing", "HarrowCrossing", 310, "TeleportLandToPlanet", [
             [asked, gate, NO_ENEMY_HERE, pool(self.army, ">=", p["cross"])],
             [asked, gate, pool(self.army, ">=", 2 * p["cross"]), count(self.army, ">=", p["cross_home"], False)]]))

@@ -1,10 +1,10 @@
 """What the Commander and the fabbers build"""
 from conditions import (
-    ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BOT_WORKS, CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_PLANET, FULL_PLANET, GATES,
-    HEAVY_WORKS, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_LAND, NO_METAL_SPOT, NO_SEA, ORBITAL_FABBERS, ORBITAL_FLEET, PADS,
+    ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BEAMS, BOT_WORKS, CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_PLANET, FULL_PLANET, GATES,
+    HEAVY_WORKS, HERE, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_LAND, NO_METAL_SPOT, NO_SEA, ORBITAL_FABBERS, ORBITAL_FLEET, PADS,
     POWER, RADARS, RAIDERS_AIR, RICH, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS, SHIPS, SILOS, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT,
     WORKS, YARDS, count, count_all, enemy_ratio, energy_banked, energy_below, entry, in_transit, metal_banked, place, pool, raiders_near,
-    ratio, rules, sailing, seen, value, yes)
+    ratio, rules, sailing, seen, value, yard_wanted, yes)
 
 COMMANDER, BASIC, ADVANCED, ORBITAL = ["HwCommander"], ["HwFabs"], ["HwFabs2"], ["HwOrbitalFab"]
 ANY = COMMANDER + BASIC + ADVANCED
@@ -343,8 +343,10 @@ class Fabbers:
                 [MANY_PLANETS, count(PADS, ">=", 1, False), count(PADS, "<", p["pads"]), count(EXTRACTORS, ">=", p["pads_mex"]), metal_banked(0.3),
                  place("OrbitalLauncher")]], helpers=(0, 4), placement=rules(buffer=4)))
         if p["yard"]:
-            out.append(entry("Orbit Yard", "HwOrbitYard", p["yard_pri"], ORBITAL, [
-                [count(YARDS, "<", p["yard"]), count(EXTRACTORS, ">=", p["pads_mex"]), metal_banked(0.2), place("HwOrbitYard")]], helpers=(0, 2),
+            when = [yard_wanted(p) + [place("HwOrbitYard")]]
+            if p["yard_max"]:   # and more of them while metal piles up
+                when.append([MANY_PLANETS, count(YARDS, ">=", 1, False), count(YARDS, "<", p["yard_max"]), metal_banked(0.4), place("HwOrbitYard")])
+            out.append(entry("Orbit Yard", "HwOrbitYard", p["yard_pri"], ORBITAL, when, helpers=(0, 2),
                              placement=rules(buffer=4, threat=False)))
         return out
 
@@ -353,6 +355,12 @@ class Fabbers:
     def shields(self):
         p = self.p
         out = []
+        if p["umb_com"]:   # an orbital laser is the cheapest way to kill a Commander, and two Umbrellas in reach of it kill one in 6 s
+            few = max(1, p["umb_com"] // 3)
+            out.append(entry("Umbrella Guard", "HwUmbrella", 902, ANY, [
+                [HERE, seen(BEAMS), count(UMBRELLAS, "<", p["umb_com"]), place("HwUmbrella")],
+                [HERE, seen(ORBITAL_FLEET), count(UMBRELLAS, "<", few), place("HwUmbrella")]], n=2, helpers=(1, 3), shared="hw-umb",
+                             placement=rules(near=("Commander", 60), apart=(UMBRELLAS, 15))))
         if p["umb"]:
             out.append(entry("Umbrella Field", "HwUmbrella", 846, ANY, [
                 [seen(ORBITAL_FLEET), ratio(UMBRELLAS, WORKS, "<", p["umb"]), count(UMBRELLAS, "<", p["umb_max"]), place("HwUmbrella")]], n=2,

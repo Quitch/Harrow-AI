@@ -1,8 +1,8 @@
 """What the factories build"""
 from conditions import (
-    AIR_FABBERS, BEAMS, DEEP_EXTRACTORS, DOX, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_PLANET, HEAVY_WORKS, LAND, LAND_WORKS, MANY_PLANETS, NO_LAND, NO_SEA, ORBITAL_FABBERS,
-    ORBITAL_FIGHTERS, RAIDERS_AIR, ROOM_LEFT, STRYKERS, SEA, SEA_FABBERS, UNREACHED_SPOT, WARSHIPS, YARDS, always, count, count_all, enemy_ratio, entry,
-    metal_banked, ratio, sailing, seen, yes)
+    AIR_FABBERS, BEAMS, DEEP_EXTRACTORS, DOX, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_PLANET, HEAVY_WORKS, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, NO_LAND, NO_SEA, ORBITAL_FABBERS,
+    ORBITAL_FIGHTERS, RAIDERS_AIR, ROOM_LEFT, STRYKERS, SEA, SEA_FABBERS, UNREACHED_SPOT, WARSHIPS, always, count, count_all, enemy_ratio, entry,
+    metal_banked, ratio, sailing, seen, value, yard_wanted, yes)
 
 BOT, TANK, AIR, SHIP = ["BasicBotFactory"], ["BasicVehicleFactory"], ["BasicAirFactory"], ["BasicNavalFactory"]
 TANK_2, AIR_2, SHIP_2 = ["HwVehicleWorks2"], ["HwAirWorks2"], ["HwNavalWorks2"]
@@ -86,6 +86,15 @@ class Factories:
 
     # --- units: the last entry of each works takes what the ones above leave
 
+    def busy(self, groups):
+        """Once the army has won this planet and no other can take it, its metal does more in orbit"""
+        p = self.p
+        if not p["rest"]:
+            return groups
+        reasons = (value("PlanetCount", "<", 2), enemy_ratio(">=", p["rest"]), count(HOME_ARMY, "<", p["rest_army"], False),
+                   yes("OtherPlanetCanReceiveLandUnitAssistance"))
+        return [g + [reason] for g in groups for reason in reasons]
+
     def land_units(self):
         p = self.p
         flown, swarmed = (enemy_ratio(">", p[k], "Air", "AntiAir") for k in ("aa_ratio", "aa_panic"))
@@ -94,6 +103,8 @@ class Factories:
         swift = [   # fast units first: nothing else catches the Dox that hunt fabbers
             make("Stryker First", "HwStryker", 465, TANK, [[count(STRYKERS, "<", p["swift"])]]),
             make("Dox First", "HwDox", 465, BOT, [[count(DOX, "<", p["swift"])]])] if p["swift"] else []
+        if p["away_dox"]:   # a few Dox decide who keeps the first base on another planet
+            guard.append(make("Away Dox", "HwDox", 510, BOT, [[count("Commander", "<", 1), count(FABBERS, ">=", 1, False), count(DOX, "<", p["away_dox"])]]))
         return guard + swift + [
             make("Skitter", "HwSkitter", 460, TANK, [[count("Scout & Land & Mobile", "<", p["eyes_land"])]], n=1),
             make("Spinner Sky", "HwSpinner", 435, TANK, [
@@ -101,11 +112,11 @@ class Factories:
             make("Stinger Sky", "HwStinger", 435, BOT, [[swarmed, ratio(FLAK_UNITS, LAND_UNITS, "<", 0.3)]], n=2, shared="hw-aa"),
             make("Spinner", "HwSpinner", 430, TANK, [[seen(RAIDERS_AIR), ratio(FLAK_UNITS, LAND_UNITS, "<", 0.12)]], n=2, shared="hw-aa"),
             make("Stinger", "HwStinger", 430, BOT, [[seen(RAIDERS_AIR), ratio(FLAK_UNITS, LAND_UNITS, "<", 0.08)]], n=2, shared="hw-aa"),
-            make("Inferno", "HwInferno", 400, TANK, [[ratio("Tank & Heavy & Basic & Mobile", TANKS, "<", p["inferno"])]]),
-            make("Ant", "HwAnt", 390, TANK, [[always()]]),
-            make("Grenadier", "HwGrenadier", 402, BOT, [[ratio("Bot & Artillery & Basic & Mobile", BOTS, "<", p["gren"])]]),
-            make("Spark", "HwSpark", 400, BOT, [[ratio("Bot & Heavy & Basic & Mobile", BOTS, "<", p["spark"])]]),
-            make("Dox", "HwDox", 390, BOT, [[always()]]),
+            make("Inferno", "HwInferno", 400, TANK, self.busy([[ratio("Tank & Heavy & Basic & Mobile", TANKS, "<", p["inferno"])]])),
+            make("Ant", "HwAnt", 390, TANK, self.busy([[always()]])),
+            make("Grenadier", "HwGrenadier", 402, BOT, self.busy([[ratio("Bot & Artillery & Basic & Mobile", BOTS, "<", p["gren"])]])),
+            make("Spark", "HwSpark", 400, BOT, self.busy([[ratio("Bot & Heavy & Basic & Mobile", BOTS, "<", p["spark"])]])),
+            make("Dox", "HwDox", 390, BOT, self.busy([[always()]])),
         ]
 
     def air_units(self):
@@ -116,7 +127,7 @@ class Factories:
             make("Hummingbird", "HwHummingbird", 420, AIR, [
                 [seen(RAIDERS_AIR), count(FIGHTERS, "<", 8)], [count(FIGHTERS, "<", 2)],
                 [seen(RAIDERS_AIR), ratio(FIGHTERS, "Bomber & Air & Mobile", "<", 1.0)]]),
-            make("Bumblebee", "HwBumblebee", 400, AIR, [[always()]]),
+            make("Bumblebee", "HwBumblebee", 400, AIR, self.busy([[always()]])),
         ]
 
     def sea_units(self):
@@ -132,10 +143,10 @@ class Factories:
         few = [count(DEEP_EXTRACTORS, ">=", self.p["hold2"])] if self.p["hold2"] else []   # advanced extractors before advanced tanks
         return [
             make("Storm", "HwStorm", 430, TANK_2, [[seen(RAIDERS_AIR), ratio("Tank & Advanced & AirDefense & Mobile", TANKS_2, "<", 0.1)] + few], n=1),
-            make("Vanguard", "HwVanguard", 410, TANK_2, [[ratio("Tank & Heavy & Advanced & Mobile", TANKS_2, "<", self.p["van"])] + few]),
-            make("Leveler", "HwLeveler", 400, TANK_2, [few or [always()]]),
-            make("Phoenix", "HwPhoenix", 410, AIR_2, [[ratio("Fighter & Advanced & Mobile", "Gunship & Mobile", "<", 0.5)]]),
-            make("Kestrel", "HwKestrel", 400, AIR_2, [[always()]]),
+            make("Vanguard", "HwVanguard", 410, TANK_2, self.busy([[ratio("Tank & Heavy & Advanced & Mobile", TANKS_2, "<", self.p["van"])] + few])),
+            make("Leveler", "HwLeveler", 400, TANK_2, self.busy([few or [always()]])),
+            make("Phoenix", "HwPhoenix", 410, AIR_2, self.busy([[ratio("Fighter & Advanced & Mobile", "Gunship & Mobile", "<", 0.5)]])),
+            make("Kestrel", "HwKestrel", 400, AIR_2, self.busy([[always()]])),
             make("Leviathan", "HwLeviathan", 400, SHIP_2, [may or [always()] for may in sailing(self.p["lake"], self.p["lake_r"])]),
         ]
 
@@ -161,9 +172,8 @@ class Factories:
             return []
         return [
             make("Beam", "HwBeam", 520, YARD, [[count_all(BEAMS, "<", p["lasers"], True)]], n=2),
-            make("Avenger Yard", "HwAvenger", 450, YARD, [[count_all(ORBITAL_FIGHTERS, "<", p["fleet_sky"], True)]]),
-            make("Orbital Hands Yard", "HwOrbitalFab", 501, PAD, [
-                [count(YARDS, "<", p["yard"]), count(EXTRACTORS, ">=", p["pads_mex"]), count(ORBITAL_FABBERS, "<", 1)]], n=1),
+            make("Avenger Yard", "HwAvenger", 450, YARD, [[count_all(ORBITAL_FIGHTERS, "<", p["yard_sky"], True)]]),
+            make("Orbital Hands Yard", "HwOrbitalFab", 520, PAD, [yard_wanted(p) + [count(ORBITAL_FABBERS, "<", 1)]], n=1),
         ]
 
     def volley(self):

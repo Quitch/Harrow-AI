@@ -98,6 +98,11 @@ def enemy_ratio(op, number, enemy="AntiSurface", own="AntiSurface"):
     return check("PlanetHighestEnemyArmyThreatRatio", string0=enemy, string1=own, compare0=op, value0=number)
 
 
+def commander_known(where, op=">"):
+    """Whether an enemy Commander is remembered on this planet (where="Planet") or on any (where="System")"""
+    return check(where + "Threat", string0="Commander", compare0=op, value0=0)
+
+
 def sailing(share, ratio_from):
     """Condition groups, any of which allows another ship: there are few, they are a small share of the land army, the enemy has a navy, or there is no
     room for land works. On a lake that reaches no enemy, ships leave for a target near its shore, never get in range, and pile up."""
@@ -122,6 +127,17 @@ def energy_below(share):
     return value("EnergyStorageFrac", "<", share)
 
 
+def yard_wanted(p):
+    """When to build an orbital factory. The orbital fabber made for it waits for the same things, or it would have nothing to do."""
+    wants = [count(YARDS, "<", p["yard"]), count(EXTRACTORS, ">=", p["yard_mex"])]
+    if p["yard_m"]:
+        wants.append(metal_banked(p["yard_m"]))
+    if p["yard_army"]:
+        wants.append(count(HOME_ARMY, ">=", p["yard_army"], False))
+    return wants
+
+
+HERE = count("Commander", ">=", 1)
 LAND, NO_LAND = yes("CanDeployLandFromBase"), no("CanDeployLandFromBase")
 SEA, NO_SEA = yes("CanDeployNavalFromBase"), no("CanDeployNavalFromBase")
 RICH = yes("HaveEcoForAdvanced")

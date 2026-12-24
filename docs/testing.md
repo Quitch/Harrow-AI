@@ -424,6 +424,42 @@ two changes that orb1 kept. Only the lead is read, because few games end in that
 At 13 minutes Harrow had 42 extractors on Basilica and Q-Uber 42, where they had 29 and 49 in orb1. On Hemlock it was 29 and 30, not 22 and 25. On Duelist System it was
 12 and 29, not 20 and 18. The lead over all maps was no better than in orb1, so only full-length games can say whether transports win more.
 
+### Series orb2: full-length games with transports
+
+Eight changes on the eight Orbital maps against Q-Uber, 40 minutes at most. Stopped at 64 of 128 games, when two changes were clearly bad and the next version
+was ready. Every version had transports, small crossing groups, and the later pad of sh1.
+
+| Change | Score | Lead |
+|---|---|---|
+| No orbital fabber | +13% ±12 | +0.17 ±0.08 |
+| No extractor builds at bases with an enemy near | +5% ±12 | -0.05 ±0.08 |
+| Fewer factories for each extractor (0.3, or 0.6 when metal is banked) | +4% ±12 | -0.02 ±0.08 |
+| The army doesn't cross in small groups | +1% ±12 | -0.11 ±0.08 |
+| The army crosses only when the home planet is safer | 0% ±12 | -0.07 ±0.08 |
+| Advanced factory from 20 extractors, not 28 | -6% ±12 | -0.07 ±0.08 |
+| Attack groups wait until they are a quarter of the army | -23% ±12 | -0.12 ±0.08 |
+| Two launch pads that make Avengers | -40% ±11 | -0.18 ±0.08 |
+
+With neither of the last two, Harrow won 11 of 16. With both it won 1 of 16.
+
+**How it lost:** in 14 of the 37 losses Harrow's land army was at least 1.5 times the enemy's when its Commander died.
+
+### Eight recorded games with transports
+
+In the client against Q-Uber, 2026-12-24. The first four ended at 25 minutes at most, the other four at 30.
+
+| Map | Results |
+|---|---|
+| Duelist System | won at 619 s and 1,043 s |
+| EVAK | won at 958 s, drew far ahead |
+| Basilica | won at 1,025 s, lost at 1,457 s |
+| Hemlock | won at 825 s, lost at 1,512 s |
+
+- **Orbital lasers beat Harrow at home.** In the lost Basilica game the first one came at about 940 s. By 1,330 s Harrow's home extractors had gone from 24 to 13,
+  and at the end no enemy land unit stood within 200 of its Commander. Three lasers kill a Commander in about 17 seconds.
+- **On other planets Harrow keeps losing its first base,** and without a teleporter there its army can't follow. The game opens a request for land units only where the
+  enemy outnumbers Harrow or has a Commander, so a planet with 17 enemy extractors and four Dox asks for nothing.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.
