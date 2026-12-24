@@ -2,8 +2,9 @@
 from conditions import (
     ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BOT_WORKS, CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FLAK, FREE_PLANET, FULL_PLANET, GATES,
     HEAVY_WORKS, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_LAND, NO_METAL_SPOT, ORBITAL_FABBERS, ORBITAL_FLEET, PADS,
-    POWER, RADARS, RAIDERS_AIR, RICH, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS, SHIPS, SILOS, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS,
-    YARDS, count, count_all, enemy_ratio, energy_banked, energy_below, entry, in_transit, metal_banked, place, raiders_near, ratio, rules, seen, value, yes)
+    POWER, RADARS, RAIDERS_AIR, RICH, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS, SHIPS, SILOS, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT,
+    WARSHIPS, WORKS, YARDS, count, count_all, enemy_ratio, energy_banked, energy_below, entry, in_transit, metal_banked, place, pool,
+    raiders_near, ratio, rules, seen, value, yes)
 
 COMMANDER, BASIC, ADVANCED, ORBITAL = ["HwCommander"], ["HwFabs"], ["HwFabs2"], ["HwOrbitalFab"]
 ANY = COMMANDER + BASIC + ADVANCED
@@ -35,6 +36,8 @@ class Fabbers:
     def factory(self, kind, name, priority, groups, n=1, shared=None):
         buffer = self.p["sea_buf"] if kind == "sea" else 5
         key = FACTORY[kind]
+        if kind == "sea" and self.p["idle_ships"]:   # on a lake that the enemy isn't on, ships only pile up
+            groups = [g + [pool(WARSHIPS, "<", self.p["idle_ships"])] for g in groups]
         return entry(name, key, priority, ANY, [g + [place(key)] for g in groups], n=n, helpers=(0, 3), shared=shared, placement=rules(buffer=buffer))
 
     def land_pair(self, name, priority, groups, **more):

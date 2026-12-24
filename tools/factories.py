@@ -119,9 +119,13 @@ class Factories:
             make("Bumblebee", "HwBumblebee", 400, AIR, [[always()]]),
         ]
 
+    def sailing(self):
+        """Ships that find no target only pile up"""
+        return [pool(WARSHIPS, "<", self.p["idle_ships"])] if self.p["idle_ships"] else []
+
     def sea_units(self):
         p = self.p
-        few = [pool(WARSHIPS, "<", p["idle_ships"])] if p["idle_ships"] else []   # ships that find no target only pile up
+        few = self.sailing()
         return [
             make("Narwhal", "HwNarwhal", 400, SHIP, [[ratio("Naval & AirDefense & Mobile & Basic", WARSHIPS, "<", p["frig"])] + few]),
             make("Barracuda", "HwBarracuda", 395, SHIP, [[ratio("Sub & Naval & Mobile", WARSHIPS, "<", p["subs"])] + few]),
@@ -136,7 +140,7 @@ class Factories:
             make("Leveler", "HwLeveler", 400, TANK_2, [few or [always()]]),
             make("Phoenix", "HwPhoenix", 410, AIR_2, [[ratio("Fighter & Advanced & Mobile", "Gunship & Mobile", "<", 0.5)]]),
             make("Kestrel", "HwKestrel", 400, AIR_2, [[always()]]),
-            make("Leviathan", "HwLeviathan", 400, SHIP_2, [[always()]]),
+            make("Leviathan", "HwLeviathan", 400, SHIP_2, [self.sailing() or [always()]]),
         ]
 
     # --- orbit, and what launchers hold

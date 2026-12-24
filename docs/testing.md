@@ -317,6 +317,31 @@ The 16 Land and Hybrid maps of p9g against Q-Uber, one seat for each version and
   settings that it picks, so the milestone games are the test.
 - **Pacific is lost every time:** 0 of 16. Outreach is won 15 times of 16, and the others run from 25% to 62%.
 
+### Series q2
+
+Settings of m1, plus a fix for fabbers that asked for the same metal spot again and again (G34 in [documentation-gaps.md](documentation-gaps.md)), against Q-Uber,
+to 35 minutes. **Stopped after 192 of 384 games:** 13 Land maps, two of them not complete, and no Hybrid map. Answers from PA's developers had shown that Harrow's
+squads were set up wrongly, so the next series starts from there. The score wasn't the reason to stop. It was 116-62 with 13 draws (64%), and one game had no
+result. The opponents were Queller AI at `54133a68` and AI-Bugfixes at `7fb847b`.
+
+| Change | Score | Lead |
+|---|---|---|
+| Attack groups from 3 units, not 12 | +16% ±6 | +0.06 ±0.07 |
+| Several fabbers build extractors around one place together | +13% ±6 | +0.09 ±0.07 |
+| Groups also attack an enemy that is somewhat stronger | +10% ±6 | +0.06 ±0.07 |
+| Advanced extractors come before advanced tanks | +7% ±6 | +0.11 ±0.07 |
+| Advanced factory only from 34 extractors, not 28 | +6% ±6 | -0.02 ±0.07 |
+| All of a big army leaves at once when it is twice the enemy's | +5% ±6 | +0.02 ±0.07 |
+| Ships first on a planet without land | +3% ±6 | -0.02 ±0.07 |
+| More bots, fewer tanks | -8% ±6 | -0.13 ±0.07 |
+
+- **The version with the first four and nothing else won 9.5 of 10.** Those four are the base of the next series.
+- **Small groups help now, and didn't before.** In p10g, groups from 8 units cost 5%. The developers' answers explain it: a threat at any base takes the whole pool
+  once a second, so a build that waits for 12 units in the pool seldom sees them.
+- **Demi-Mirum (3 of 15) and Hyde (8 of 16) have a lake.** Harrow put 7 to 9 thousand metal into ships there by 12 minutes and 20 to 24 by 17 minutes, half of its
+  army, and Q-Uber about one. The ships had nobody to fight. The entry behind it is "Swim Works", which takes an enemy that is beaten on land to be on
+  the water. The next series tests a limit on ships that wait.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.
