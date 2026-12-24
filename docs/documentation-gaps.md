@@ -226,11 +226,11 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
   `Land`. It says that the Commander then keeps closer to its rally point. Whether the evacuation tests use the same check is not stated, so an author cannot tell a wrong entry from a test that
   never fires. It matters: Q-Platinum's Commander left through a teleporter at about 830 s in recorded games, and then lived on almost undefended for 10 minutes.
 
-### G27. A parked orbital fabber seems to stop land fabbers from following
-- Docs: `PlanetWithoutFabberWithTeleporter` is "true when another live planet has the AI's teleporter, but no fabber on it and none in transit to it".
-  They do not say whether an orbital fabber counts. The note on `PlanetWithoutPresence` is explicit about it: there an orbital fabber does not count.
-- Seen on Basilica and EVAK-TWO v Q-Platinum: the orbital fabber builds the teleporter and stays beside it, and the group that sends the first land fabber
-  through did not pass. That the parked fabber is the cause is inferred, not tested alone. Gating on `PlanetWithoutPresence` and a finished teleporter works.
+### G27. A parked orbital fabber does not stop `PlanetWithoutFabberWithTeleporter`
+- Docs: the test is "true when another live planet has the AI's teleporter, but no fabber on it and none in transit to it". They do not say whether an orbital
+  fabber counts, and the note on `PlanetWithoutPresence` is explicit that there it does not.
+- **This entry first said that a parked orbital fabber seems to count. That was wrong**, and was marked as inferred. Tested on 2026-12-24 (G32): the test passed
+  for minutes with an orbital fabber beside the teleporter on both other planets. It went false when a land fabber set off.
 
 ### G28. A teleport platoon whose conditions pass can stay at home, and nothing is logged
 - In debug logs all the conditions of a `TeleportLandToPlanet` entry passed for thousands of ticks while no platoon left. In those games no other planet had
@@ -254,10 +254,18 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
   that stands on land out of its reach. This matters on every map with much water, where Harrow is weakest.
 
 ### G32. Settling another planet: which test is true at which step
-- The note on `PresenceOnOtherPlanet` says that it needs an active base on another planet. The note on `PlanetWithoutPresence` says that a base with no fabber
-  is switched off, and that an orbital fabber doesn't count.
-- What follows is written nowhere: `PresenceOnOtherPlanet` can't pass for a home teleporter that the first land fabbers are to use, because those fabbers are what
-  makes the base over there active. Harrow made this mistake. Its orbital fabbers raised a teleporter on the other planet at 300 to 420 s, and the home planet had
-  none until 600 s in one recorded game and none at all in another.
-- What passes at that step: `UnitCount` of finished teleporters, which counts every planet.
-- Worth a short recipe: the order (launch pad, orbital fabber, far teleporter, home teleporter, land fabbers), and for each step the test that is true then.
+- Docs: each planet test has its own note, and nothing puts them in order. G14 asks for the same recipe.
+- **This entry first said that `PresenceOnOtherPlanet` can't pass until land fabbers have crossed. That was wrong.** It was read from the notes, and the test
+  below was run before it was published anywhere else.
+- Tested on 2026-12-24, build 124757, with probes on Harrow's home planet in four games: Basilica v Idle, with and without Harrow's entries that send land fabbers
+  across, and Basilica and Experiencia v Q-Platinum.
+
+  | Step | `PlanetWithoutPresence` | `PresenceOnOtherPlanet` | `PlanetWithoutFabberWithTeleporter` |
+  |---|---|---|---|
+  | Launch pad up, nothing sent | true | false | false |
+  | Orbital fabber on its way, or landed with no teleporter | true | **true** | false |
+  | Teleporter finished there, orbital fabber parked beside it | true | true | **true** |
+  | A land fabber on its way to, or on, every other planet | **false** | true | **false** |
+
+- With the crossing entries taken out, the third row held to the end of the game.
+- `UnitCount` of finished teleporters counts every planet, so it passes from the third row on.

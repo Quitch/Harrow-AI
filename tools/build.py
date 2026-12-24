@@ -206,7 +206,7 @@ def lists(P):
         GATES = t("UnitCount", unit_type_string0=TELE, compare0=">=", value0=2, boolean=False)
         # an orbital fabber parked beside a new gate counts as that planet's fabber, so the test above stays false: this one asks who holds the planet
         if O("step2"): eco += [item("Step Follow", None, 994, F1, [[off, GATES, cnt(TELE, ">=", 1, False), cnt(FAB, ">=", 4)]], n=O("step2"), sort=None, task="TeleportFabberToPlanet")]
-        # PresenceOnOtherPlanet waits for a base over there, and that base waits for fabbers from here: count gates instead (2: raise ours with the pad)
+        # the home gate above everything but the far one, as soon as any gate stands (2: raise it with the pad)
         if O("gate_any"):
             there = t("UnitCount", unit_type_string0=TELE, compare0=">=", value0=1, boolean=False)
             eco += [item("Gate Home", "HwGate", O("gate_pri"), ANY, [[there, cnt(TELE, "<", 1), place("HwGate")]] + ([[off, cnt(PAD, ">=", 1, False), cnt(TELE, "<", 1), place("HwGate")]] if O("gate_any") > 1 else []), n=1, hi=4, place_rules=rules("FromMainBaseCenter", 4))]
@@ -421,8 +421,9 @@ def lists(P):
         if O("probe") > 1:   # what this AI has on each planet: planets.py reads it
             lad = lambda tag, e, ns: [("%s%d" % (tag, n), cnt(e, ">=", n - 0.01, False)) for n in ns]
             PR = lad("X", MEX, (1, 4, 8, 12, 16, 24, 32)) + lad("F", FAB, (1, 2, 4, 8)) + lad("W", FAC, (1, 2, 4, 8, 16)) + lad("N", ALLWAR, (1, 10, 40, 100)) + lad("T", "Structure & Teleporter", (1,)) + lad("O", "Orbital & Fabber & Mobile", (1,))
-            PR += lad("P", "Orbital & Factory & Basic & Structure", (1,)) + lad("S", "Orbital & Fighter & Mobile", (1, 10, 30)) + lad("C", "Commander", (1,)) + [("E1", yes("EnemySurfacePresenceOnPlanet")), ("A1", yes("EnemyOrbitalPresenceOnPlanet"))]
-        for n, c in PR:
+            PR += lad("P", "Orbital & Factory & Basic & Structure", (1,)) + lad("S", "Orbital & Fighter & Mobile", (1, 10, 30)) + lad("C", "Commander", (1,)) + [("E1", yes("EnemySurfacePresenceOnPlanet")), ("A1", yes("EnemyOrbitalPresenceOnPlanet")), ("B1", yes("PresenceOnOtherPlanet", value0=9001)), ("H1", yes("PlanetWithoutPresence", value0=9001)), ("Q1", yes("PlanetWithoutFabberWithTeleporter", value0=9001)),
+                   ("G1", t("UnitCount", unit_type_string0="Structure & Teleporter", compare0=">=", value0=0.98, boolean=False)), ("I1", t("UnitCountInCelestialTransit", unit_type_string0="Orbital & Fabber & Mobile", compare0=">=", value0=0.98))]
+        for n, c in PR:   # a probe identical to a real condition prints nothing, so each has a value no real one has
             d = form("Probe " + n, "HarrowHorde", 10000, "LandAttack", [[dict(c, debug=True), val("PlanetCount", ">=", 50000)]]); d["debug"] = True; plat.append(d)
     return um, eco, works, plat, tpl
 

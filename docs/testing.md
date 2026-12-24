@@ -94,7 +94,7 @@ Series v1 to v5 stopped each game after 15 to 17 minutes, so their draws are unf
 | p8h | Q-Platinum | 128, factorial | p7's better settings on 8 Hybrid maps (the 6 in `dev`, Pacific, and Meso), with five changes each on in half the versions | 50% overall. Ships sooner +18% (±8), advanced factory later still +18%, the rest within 2% of nothing. With both: 22 of 32 |
 | p8o | Q-Platinum | 256, factorial | p7's better settings on 8 Orbital maps, both seats, with eight orbital changes each on in half the versions | 48% overall. Unit cannons and a scout satellite once the land is won +11% (±5). Nothing else clearly helps |
 | p9g | Q-Uber | 256, factorial, draw at 20 minutes | p8h's better settings on 16 Land and Hybrid maps, one seat, with eight changes each on in half the versions | 98-52, with 106 games unfinished (59%). Advanced factory later still +16% (±4), larger attack groups -9% |
-| p10o | Q-Platinum | 95 of 256, stopped | p8o's settings with unit cannons and no raiding groups, both seats, with eight changes each on in half the versions. Basilica, EVAK-TWO, and Hemlock only | 56%. No change stands out from chance (±9%). Stopped when its base turned out to lack a home teleporter |
+| p10o | Q-Platinum | 95 of 256, stopped | p8o's settings with unit cannons and no raiding groups, both seats, with eight changes each on in half the versions. Basilica, EVAK-TWO, and Hemlock only | 56%. No change stands out from chance (±9%). Stopped early to move to a base with faster crossings |
 
 What p4 showed:
 
@@ -221,19 +221,23 @@ Harrow won 98. The other 106 count as half, and in them Harrow was a little behi
   Q-Uber's 7.8. From about 18 minutes Q-Uber's advanced extractors outgrow it, so the next question is when to go advanced after all.
 - **Pacific is the weak map:** 1-12. The others run from 41% to 94%.
 
-### Series p10o, and the missing home teleporter
+### Series p10o, and how early the launch pad comes
 
 Stopped after 95 of 256 games, when three of the eight maps were all but complete. Effects on the score (±9%): advanced factory from 28 extractors, not 20, +7%;
 an early launch pad +6%; orbital factories and lasers +4%; less land production once the land is won +2%; anti-nukes 0%; Avengers -6%; five unit cannons, not
 two, -8%; nuclear launchers -12%.
 
-It was stopped because three games with a log of each planet showed a fault in every version so far. Harrow's orbital fabbers raised a teleporter on the other
-planets at 300 to 420 s, but the home planet got one at 360 s, at 600 s, and never. The home entry waited for `PresenceOnOtherPlanet`, which needs a base over
-there, and that base needs fabbers from home (G32 in [documentation-gaps.md](documentation-gaps.md)). It may also be why land fabbers told to follow the
-orbital fabber made no difference in p8o.
+**It was stopped for a reason that turned out to be wrong.** In three recorded games the home planet's teleporter came at 360 s, at 600 s, and never, and the
+condition on Harrow's home entry was blamed. Probes then showed that this condition passes in time (G32 in [documentation-gaps.md](documentation-gaps.md)).
+What decides it is the launch pad. Games with two or more finished teleporters, on the same three maps:
 
-With an entry that counts teleporters on any planet instead, the three games gave two wins and a draw, against one win and two losses. On Basilica both other
-planets had a base at 480 s, where neither was settled before. Three games prove nothing about the score: series p11o measures it.
+| Version | At 7 minutes | At 10 minutes | Q-Platinum at 10 minutes |
+|---|---|---|---|
+| p10o without the early pad (46 games) | 0% | 7% | 52% |
+| p10o with it (47 games) | 57% | 94% | 74% |
+
+The early pad costs army at 11 and 13 minutes (lead -0.37 ±0.09), and the score didn't show a clear gain in 95 games. Series p11o, on all eight maps, tests it again
+with a higher priority for the home teleporter in every version.
 
 ## Settings of the recent versions
 
