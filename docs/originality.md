@@ -10,6 +10,8 @@ Harrow must not copy AI files or values from the base game or from Queller AI.
 3. The game loads the opponents' files in matches, and `tools/personalities.js` reads their personalities for the runner. It never prints them.
 4. The personality is written out in full. Nothing is cloned from Absurd.
 5. When Legion, Bugs and Exiles are added, the same rules cover those mods' own `pa/ai` files and Queller's faction folders.
+6. **Added 2026-12-24.** Other work, such as a bug report, can raise a question about an opponent's files. A separate agent then reads them and reports only
+   the answer, never a value. Whoever works on Harrow doesn't open them.
 
 ## AI files opened
 
@@ -17,6 +19,20 @@ Harrow must not copy AI files or values from the base game or from Queller AI.
 |---|---|---|---|
 | 2026-12-23 | `media/ui/main/game/new_game/js/ai.js`, and Queller's `new_game.js` at `a8261801` | run by `personalities.js`, so that the runner can give opponents their real personalities | names, `ai_path` and number of fields. No values were printed |
 | 2026-12-23 | the base game's `factory_builds/factory_land_builds.json`, `platoon_templates/platoon_templates.json`, `platoon_builds/platoon_misc_builds.json` and `fabber_builds/fabber_misc_builds.json` | the docs show no factory entry and no whole template file | key names and value types, through `skeleton.js`: a factory entry has no `task_type`, and templates sit under a top-level `platoon_templates` |
+| 2026-12-24, 07:25 | every build list in `pa/ai` and `pa_ex1/ai` | the Queller AI documentation didn't list the keys of an entry | the number of entries that use each key. No values were printed |
+
+### Two reads that broke rule 2
+
+Both were for bug reports, not for Harrow, but they showed values. The maintainer asked about the second on the same day, and a search of the whole session for
+such reads then found the first.
+
+| When | File | Why | Values seen |
+|---|---|---|---|
+| 2026-12-24, 09:08 | Q-Uber's `platoon_builds/transfer.json` | to file [Queller-AI #450](https://github.com/Quitch/Queller-AI/issues/450) | the conditions, priority, and smallest army of the entry that sends an army through a teleporter |
+| 2026-12-24, 10:16 | the base game's `fabber_builds` and those of Queller's Casual, Bronze, and Silver tiers, the advanced extractor entries only | to see whether a PA bug affects them | the base game's six entries in full, and the priority and instance count of Queller's |
+
+Harrow's own entries for these two jobs ("Crossing" and "Deep Mine" in `tools/build.py`) had the same conditions and values in commit `0687483`, before both reads.
+They stay as they are. They may change only on the result of a series, and the change is noted here.
 
 The documentation itself prints some values: the worked examples in `architecture.md` sections 7 and 8, the example entries in `ai-engine.md`
 sections 5 and 7, the `neural_data_mod` table, and Queller's `adv_eco_mod_alone` of 0. None is reused unless the engine forces it.
