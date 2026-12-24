@@ -81,9 +81,11 @@ The version is the tree with the SHA-256 `dcc05daf1a97321c4a4f559c3e9413d3299980
 | m1 | Absurd | Hybrid | 45-2-1 | 95% | Yes, 2026-12-24 |
 | m1 | Absurd | Orbital | 36-10-2 | 77% | Yes, 2026-12-24 |
 | m1 | Q-Uber | Land | 29-18-1 | 61% | Yes, 2026-12-24 |
+| m1 | Q-Uber | Hybrid | 31-17 | 65% | Yes, 2026-12-24 |
 
 - **Q-Uber on Land is close to the mark.** 60% of 48 games is 29 points, and m1 has 29.5. Chance alone moves such a score by 7% either way.
-- **Lost from both seats:** Demi-Mirum against Absurd, and Haze, Hyde, Undergrowth, and Demi-Mirum against Q-Uber. On EVAK, an Orbital map with 16 metal spots
+- **Weakest maps:** both games lost on Demi-Mirum against Absurd, and on Haze, Hyde, Undergrowth, and Demi-Mirum against Q-Uber. Of the four games on each
+  Hybrid map against Q-Uber, Harrow won one on Pacific and one on Clutch II. On EVAK, an Orbital map with 16 metal spots
   for each side, Harrow lost all six games against Absurd.
 - **Five games were drawn,** and Harrow was ahead in all of them. Against Absurd (Devil's Causeway, Clutch II, and EVAK-TWO twice) its army was worth 2.6 to
   over 100 times the enemy's at the end. On Clutch II it had 4,353 units and nearly a million metal of army, against an enemy with 24 units, 14 of them

@@ -20,7 +20,7 @@ a draw counts half:
 | Opponent | Land | Hybrid (land and sea) | Orbital (more than one planet) |
 |---|---|---|---|
 | Absurd | **93%** | **95%** | **77%** |
-| Q-Uber | **61%** | being played | not yet |
+| Q-Uber | **61%** | **65%** | not played yet |
 
 60% is the mark for one map type. An opponent counts as beaten when Harrow also scores 70% overall on maps that it was never tuned on, and no version
 has done that yet. The rules and every result are in [testing](docs/testing.md).
