@@ -7,8 +7,8 @@ Format: what I needed / where I looked / what was missing or wrong / how it was 
 
 Now in the Queller AI documentation (2026-12-24): G1 ([#446](https://github.com/Quitch/Queller-AI/pull/446)); G3, G5, G11, G12, G14, G19, G21,
 G24, G27 and G32 ([#447](https://github.com/Quitch/Queller-AI/pull/447)); G2 ([#448](https://github.com/Quitch/Queller-AI/pull/448)); G28,
-G29, G30 and G31 ([#449](https://github.com/Quitch/Queller-AI/pull/449)), from the developers' answers of 2026-12-24. Waiting to be sent to PA's
-developers: G21, G25 and G26.
+G29, G30 and G31 ([#449](https://github.com/Quitch/Queller-AI/pull/449)), from the developers' answers of 2026-12-24. Waiting for an answer from PA's
+developers, asked on 2026-12-24: G21, G25 and G26.
 
 ## Confirmed
 

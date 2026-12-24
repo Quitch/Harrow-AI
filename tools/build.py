@@ -12,7 +12,7 @@ P = dict(name="Harrow", path="/pa/ai_harrow",
   sea_open=0, shore=0, shore_fac=2, dive=9, dive_open=0, mine_sort="FromBuilder", mine_n=10, land_fab=0, lend=0,
   dc_fac=4, dc_m=0.2, flak_n=3, fleet_min=6, fleet_pool=8, frig=0.4, subs=0.3, dc_hi=3,
   pads=0, pads_mex=14, fleet_sky=60, yard=0, yard_pri=1000, lasers=8, laser_n=3, won=0.0, won_army=40, won_cannon=0, won_hold=0, anti2=0, won_cross=0, step2=0, gate_any=0, gate_pri=985, settle_n=1, expd=0, expd_home=30, com_away=0,
-  won_silo=0, won_sky=0, won_yard=0, won_shield=0, crowd=0, crowd_fac=3, adv_bank=0.0, adv_bank_mex=8, adv_lead=0.0, adv_lead_army=30, adv_full=0, fab_free=0, open_sea=0, races="")
+  won_silo=0, won_sky=0, won_yard=0, won_shield=0, crowd=0, crowd_fac=3, adv_bank=0.0, adv_bank_mex=8, adv_lead=0.0, adv_lead_army=30, adv_full=0, fab_free=0, open_sea=0, blue=0, blue_fab=2, races="")
 
 def lists(P):
     """The unit map, the fabber, factory, and platoon entries, and the platoon templates, for one set of parameters"""
@@ -93,7 +93,8 @@ def lists(P):
       item("Opening Mine", "BasicMetalExtractor", 990, ANY, [[cnt(MEX, "<", O("open_mex")), yes("CanFindMetalSpotToBuildBasic")]], n=4, shared="hw-mine", sort="FromBuilder", place_rules=rules(), task=O("mine_task") or None),
       item("Opening Power", "HwPower", 980, ANY, [[cnt(PWR, "<", O("open_pw")), place("HwPower")]], n=1, hi=2, shared="hw-power", place_rules=rules("FromMainBaseCenter")),
     ]
-    if O("open_sea"): eco += [factory("sea", "Opening Works Sea", 1001, SEAB, [[cnt(FAC, "<", 1), noland, naval]])]
+    if O("open_sea") or O("blue"): eco += [factory("sea", "Opening Works Sea", 1001, SEAB, [[cnt(FAC, "<", 1), noland, naval]])]
+    if O("blue"): eco += [factory("sea", "Blue Sea Works", 870, SEAB, [[noland, naval, cnt(NF, ">=", 1), rat(FAC, MEX, "<", O("fac_per_mex")), cnt(FAC, "<", O("fac_max")), rat(AF, NF, ">=", 1.0 / O("blue"))], [noland, naval, cnt(NF, "<", 2), cnt(AF, ">=", 1), cnt(MEX, ">=", 4)]], shared="hw-works")]
     # power
     eco += [
       item("Power Emergency", "HwPower", 940, ANY, [[val("CurrentEnergyEfficiency", "<", O("pw_em_eff")), val("EnergyStorageFrac", "<", O("pw_em_st")), rat(PWR, MEX, "<", O("pw_cap")), place("HwPower")], [val("CurrentEnergyEfficiency", "<", 0.6), val("EnergyStorageFrac", "<", 0.05), place("HwPower")]], n=2, hi=3, shared="hw-power", place_rules=rules("FromMainBaseCenter")),
@@ -121,14 +122,14 @@ def lists(P):
       factory("bot", "Bot Works", 868, ANY, [[room, cap, land, rat(BF, VF, "<=", O("heavy"))]], shared="hw-works"),
       factory("tank", "Tank Works Bank", 869, ANY, [bank + [cap, land, rat(BF, VF, ">", O("heavy")), rat(FAC, MEX, "<", O("fac_hot"))]], n=O("bank_n"), shared="hw-works-bank"),
       factory("bot", "Bot Works Bank", 869, ANY, [bank + [cap, land, rat(BF, VF, "<=", O("heavy")), rat(FAC, MEX, "<", O("fac_hot"))]], n=O("bank_n"), shared="hw-works-bank"),
-      factory("air", "Air Works More", 815, ANY, [[room, cap, land, rat(AF, FAC, "<", O("air_more"))], [room, cap, noland]], shared="hw-works"),
+      factory("air", "Air Works More", 815, ANY, [[room, cap, land, rat(AF, FAC, "<", O("air_more"))], [room, cap, noland] + ([rat(AF, NF, "<", 1.0 / O("blue"))] if O("blue") else [])], shared="hw-works"),
       factory("sea", "Sea Works", 818, ["HwCommander", "HwFabs", "HwFabs2"], [[naval, noland, cnt(NF, "<", 4), room, cnt(AF, ">=", 1)], [naval, seen("Naval & Mobile"), cnt(NF, "<", 2)]], shared="hw-works"),
     ]
     if O("water"): eco += [
-      factory("air", "Isle Air Works", 868, ANY, [[noland, room, cap, rat(AF, NF, "<=", 1.5)], [noland, no("CanDeployNavalFromBase"), room, cap]], shared="hw-works"),
+      factory("air", "Isle Air Works", 868, ANY, [[noland, room, cap, rat(AF, NF, "<", 1.0 / O("blue")) if O("blue") else rat(AF, NF, "<=", 1.5)], [noland, no("CanDeployNavalFromBase"), room, cap]], shared="hw-works"),
       factory("sea", "Isle Sea Works", 868, ["HwCommander", "HwFabs", "HwFabs2"], [[noland, naval, room, cap, cnt(AF, ">=", 1), rat(AF, NF, ">", 1.5)]], shared="hw-works"),
-      factory("air", "Isle Air Works Bank", 869, ANY, [[noland] + bank + [cap, rat(FAC, MEX, "<", O("fac_hot")), rat(AF, NF, "<=", 1.5)], [noland, no("CanDeployNavalFromBase")] + bank + [cap, rat(FAC, MEX, "<", O("fac_hot"))]], shared="hw-works-bank"),
-      factory("sea", "Isle Sea Works Bank", 869, ["HwCommander", "HwFabs", "HwFabs2"], [[noland, naval] + bank + [cap, cnt(AF, ">=", 1), rat(FAC, MEX, "<", O("fac_hot")), rat(AF, NF, ">", 1.5)]], shared="hw-works-bank"),
+      factory("air", "Isle Air Works Bank", 869, ANY, [[noland] + bank + [cap, rat(FAC, MEX, "<", O("fac_hot")), rat(AF, NF, "<", 1.0 / O("blue")) if O("blue") else rat(AF, NF, "<=", 1.5)], [noland, no("CanDeployNavalFromBase")] + bank + [cap, rat(FAC, MEX, "<", O("fac_hot"))]], shared="hw-works-bank"),
+      factory("sea", "Isle Sea Works Bank", 869, ["HwCommander", "HwFabs", "HwFabs2"], [[noland, naval] + bank + [cap, cnt(AF, ">=", 1), rat(FAC, MEX, "<", O("fac_hot")), rat(AF, NF, ">=", 1.0 / O("blue")) if O("blue") else rat(AF, NF, ">", 1.5)]], shared="hw-works-bank"),
     ]
     if O("late"):
         flood = [val("MetalStorageFrac", ">", O("late_m")), val("EnergyStorageFrac", ">", 0.4), cnt(MEX, ">=", O("late_mex")), cnt(FAC, "<", O("late_cap")) if O("late_cap") else cap, land]
@@ -253,7 +254,8 @@ def lists(P):
                   make(nm + " Hands", k, 440, w, [more(O("fab_max")) + [rat(FAB, MEX, "<", 0.6)] + ([no("UnableToExpand")] if O("fab_free") else []) + few], n=1)]
     if O("land_fab"): works += [make(nm + " Hands Kept", k, 442, w, [[land, cnt(LFAB, "<", O("land_fab"))]], n=1) for w, k, nm in ((B, "HwBotFab", "Bot"), (V, "HwTankFab", "Tank"))]
     if O("vfab"): works += [make("Tank Hands Master", "HwTankFab", 505, V, [[cnt("Fabber & Basic & Mobile & Tank", "<", O("vfab")), cnt(MEX, ">=", O("vfab_mex"))]], n=1)]
-    works += [make("Air Hands", "HwAirFab", 500, A, [[cnt(AFAB, "<", O("air_fab"))]] + ([[cnt("Factory & Basic & (Bot | Tank) & Structure", "<", 1), cnt(AFAB, "<", O("wet_fab")), cnt(MEX, ">=", 6)]] if O("wet") else []), n=1), ] + ([make("Air Divers", "HwAirFab", 499, A, [[cnt(AFAB, "<", O("dive")), yes("BaseHasEmptyMetalSpotForBasic"), rat(AFAB, MEX, "<", 0.6)] + ([cnt("Mobile & Offense - Commander", ">=", O("dive_open"))] if O("dive_open") else []), [cnt(MEX, "<", 3), cnt(AFAB, "<", 6)]], n=2)] if O("drown") else []) + [make("Sea Hands", "HwShipFab", 500, S, ([[cnt("Fabber & Naval & Mobile", "<", 1)], [cnt("Fabber & Naval & Mobile", "<", 2)] + afloat1] if O("sea_open") else [[cnt("Fabber & Naval & Mobile", "<", 2)]]) + ([[cnt("Factory & Basic & (Bot | Tank) & Structure", "<", 2), cnt("Fabber & Naval & Mobile", "<", O("sea_fab"))] + afloat1] if O("sea_fab") > 2 else []) + ([[noland, cnt("Fabber & Naval & Mobile", "<", 4)] + afloat1] if O("water") else []), n=1)]
+    split = (lambda gs: [x + g for g in gs for x in ([land], [no("CanDeployNavalFromBase")])] + [[noland, naval, cnt(AFAB, "<", O("blue_fab"))]]) if O("blue") else (lambda gs: gs)
+    works += [make("Air Hands", "HwAirFab", 500, A, split([[cnt(AFAB, "<", O("air_fab"))]] + ([[cnt("Factory & Basic & (Bot | Tank) & Structure", "<", 1), cnt(AFAB, "<", O("wet_fab")), cnt(MEX, ">=", 6)]] if O("wet") else [])), n=1), ] + ([make("Air Divers", "HwAirFab", 499, A, split([[cnt(AFAB, "<", O("dive")), yes("BaseHasEmptyMetalSpotForBasic"), rat(AFAB, MEX, "<", 0.6)] + ([cnt("Mobile & Offense - Commander", ">=", O("dive_open"))] if O("dive_open") else []), [cnt(MEX, "<", 3), cnt(AFAB, "<", 6)]]), n=2)] if O("drown") else []) + [make("Sea Hands", "HwShipFab", 500, S, ([[cnt("Fabber & Naval & Mobile", "<", 1)], [cnt("Fabber & Naval & Mobile", "<", 2)] + afloat1] if O("sea_open") else [[cnt("Fabber & Naval & Mobile", "<", 2)]]) + ([[cnt("Factory & Basic & (Bot | Tank) & Structure", "<", 2), cnt("Fabber & Naval & Mobile", "<", O("sea_fab"))] + afloat1] if O("sea_fab") > 2 else []) + ([[noland, cnt("Fabber & Naval & Mobile", "<", 4)] + afloat1] if O("water") else []), n=1)]
     airneed = lambda v: t("PlanetHighestEnemyArmyThreatRatio", string0="Air", string1="AntiAir", compare0=">", value0=v)
     TANKS = "Tank & Mobile & Offense & Land - AirDefense - Scout"; BOTS = "Bot & Mobile & Offense & Land - AirDefense"
     AAW = "Mobile & Land & AirDefense"; ARMY = "Mobile & Land & Offense"
