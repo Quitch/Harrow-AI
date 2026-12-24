@@ -4,68 +4,188 @@ factor's level is the product of the others: with five, no effect is mixed with 
 versions, where no factor's effect is mixed with a pair's, but pairs are mixed with each other. Seats alternate by version and map.
 Two measures: the score, and the lead: ln(my standing metal / theirs) averaged over 11 and 13 minutes, held within +-1.5, and at that limit once a game is
 over. On series p7 the lead agreed with the score, and told factors apart with half as many games."""
-import argparse,itertools,json,math,os,queue,subprocess,sys,threading
+import argparse
+import itertools
+import json
+import math
+import os
+import sys
 from collections import defaultdict
-from paths import TOOLS as R, WORK as ROOT
+from typing import NamedTuple
+
+import build
+from games import in_lanes, play_one, points, pools, result
 from lint import main as lint
-from curve import U
-WORTH=lambda u:500+sum(U[p][2]*n for p,n in u.items() if p in U and 'Commander' not in U[p][13])
-PY=sys.executable
-ap=argparse.ArgumentParser(); ap.add_argument('f',nargs='+'); ap.add_argument('--opp',default='qPlatinum'); ap.add_argument('--maps',default='wet'); ap.add_argument('--tag',required=True); ap.add_argument('--base',default='')
-ap.add_argument('--jobs',type=int,default=11); ap.add_argument('--draw',default='2400'); ap.add_argument('--port',type=int,default=23100); ap.add_argument('--both',action='store_true'); ap.add_argument('--full',action='store_true'); ap.add_argument('--show',action='store_true')
-a=ap.parse_args(); PL=json.load(open(os.path.join(R,'pools.json'))); CL=json.load(open(os.path.join(R,'classes.json'))); maps=PL.get(a.maps) or a.maps.split('|')
-F=[x.partition(':') for x in a.f]; k=len(F); arms=[]
-GEN=((0,1,2),(1,2,3),(0,2,3),(0,1,3))   # factors five to eight as products of three of the first four
-for v in itertools.product((0,1),repeat=k if a.full else 4 if k>5 else k-1):
-    if not a.full: v=v+(tuple((sum(v[i] for i in g)+1)%2 for g in GEN[:k-4]) if k>5 else ((sum(v)+k)%2,))
-    arms.append(v)
-name=lambda v:'x'+''.join(map(str,v)); jobs=[]; n=0
-for i,v in enumerate(arms):
-    d=os.path.join(ROOT,'v',a.tag+'-'+name(v)); ps=dict(p.split('=',1) for p in a.base.split(',') if p)
-    for on,(_,_,x) in zip(v,F):
-        if on: ps.update(p.split('=',1) for p in x.split(','))
-    if not a.show:
-        os.makedirs(d,exist_ok=True); subprocess.check_call([PY,'build.py',d]+['%s=%s'%q for q in ps.items()],cwd=R)
-        if lint(d): sys.exit('lint failed: '+name(v))
-for j,m in enumerate(maps):
-    for i,v in enumerate(arms):
-        for s in ((0,1) if a.both else ((sum(v[:4] if k>5 else v[:3])+j)%2,)): jobs.append((v,m,s,n)); n+=1
-Q=queue.Queue(); [Q.put(j) for j in jobs]; res=[]
-where=lambda v,n:'exp-%s/%s-0-%d'%(a.tag,name(v),n)
-def read(v,m,s,n):
-    f=os.path.join(ROOT,'games',where(v,n),'results.json')
-    if not os.path.exists(f): return
-    w=json.load(open(f))[0]['winner']; me='v/%s-%s'%(a.tag,name(v)); w=1 if w==me else 0 if w==a.opp else .5
-    g=json.load(open(f))[0]; i=0 if g['a']!=a.opp else 1; s=json.load(open(os.path.join(os.path.dirname(f),g['gid'],'samples.json'))); L=[]
-    for t in (660,780):
-        x=[q for q in s if abs(q['t']-t)<16]; L.append(max(-1.5,min(1.5,math.log(WORTH(x[-1]['units'][i])/WORTH(x[-1]['units'][1-i])))) if x else 3*w-1.5)
-    res.append((v,m,w,sum(L)/2))
-def lane():
-    while True:
-        try: v,m,s,n=Q.get_nowait()
-        except queue.Empty: return
-        me='v/%s-%s'%(a.tag,name(v)); x,y=(me,a.opp) if not s else (a.opp,me)
-        subprocess.run([PY,'play.py','--a',x,'--b',y,'--maps',m,'--jobs','1','--half','--out',where(v,n),'--draw',a.draw,'--wall','2400','--port',str(a.port+4*n)],cwd=R,stdout=subprocess.DEVNULL); read(v,m,s,n)
-if a.show: [read(*j) for j in jobs]
-else: ts=[threading.Thread(target=lane) for _ in range(a.jobs)]; [t.start() for t in ts]; [t.join() for t in ts]
-def line(label,rows):
-    print('%s: %.1f of %d = %.0f%%'%(label,sum(r[2] for r in rows),len(rows),100*sum(r[2] for r in rows)/max(1,len(rows))))
-    def means(z):
-        pm=defaultdict(list); [pm[r[1]].append(r[z]) for r in rows]; return {m:sum(x)/len(x) for m,x in pm.items()}
-    M={z:means(z) for z in (2,3)}
-    def eff(sign,z=2):
-        on=[r[z]-M[z][r[1]] for r in rows if sign(r[0])]; off=[r[z]-M[z][r[1]] for r in rows if not sign(r[0])]
-        if len(on)<2 or len(off)<2: return None
-        q=lambda x:sum((z-sum(x)/len(x))**2 for z in x)/(len(x)-1)/len(x)
-        return sum(on)/len(on)-sum(off)/len(off),(q(on)+q(off))**.5
-    for i in range(k):
-        e,l=eff(lambda v:v[i]),eff(lambda v:v[i],3)
-        if e and l: print('   %-8s score %+4.0f%% +-%.0f   lead %+.2f +-%.2f (%+.1f)'%(F[i][0],100*e[0],100*e[1],l[0],l[1],l[0]/max(l[1],1e-9)))
-    if label=='all' and 2<k<6:
-        for i,j in itertools.combinations(range(k),2):
-            e=eff(lambda v:v[i]==v[j],3)
-            if e and abs(e[0])>1.8*e[1]: print('   %s x %s lead %+.2f +-%.2f'%(F[i][0],F[j][0],e[0],e[1]))
-line('all',res)
-for c in sorted(set(CL.get(r[1],'?') for r in res)): line(c,[r for r in res if CL.get(r[1],'?')==c])
-for v in arms: x=[r[2] for r in res if r[0]==v]; l=[r[3] for r in res if r[0]==v]; print('  ',name(v),'%.1f/%d %+.2f'%(sum(x),len(x),sum(l)/max(1,len(l))),end='')
-print()
+from paths import WORK
+from stats import table, worth
+
+LATER = ((0, 1, 2), (1, 2, 3), (0, 2, 3), (0, 1, 3))   # factors five to eight are products of three of the first four
+LEAD_AT, LEAD_MOST, START_WORTH = (660, 780), 1.5, 500
+
+
+class Game(NamedTuple):
+    levels: tuple
+    map: str
+    score: float
+    lead: float
+
+
+def design(factors, full=False):
+    """One tuple of 0s and 1s for each version: which factors it has on"""
+    if full:
+        return list(itertools.product((0, 1), repeat=factors))
+    if factors > 5:
+        return [v + tuple((sum(v[i] for i in three) + 1) % 2 for three in LATER[:factors - 4]) for v in itertools.product((0, 1), repeat=4)]
+    return [v + ((sum(v) + factors) % 2,) for v in itertools.product((0, 1), repeat=factors - 1)]
+
+
+def settings(text):
+    return dict(part.split("=", 1) for part in text.split(",") if part)
+
+
+def arguments(base, factors, levels):
+    """The generator's arguments for a version. factors: (name, settings)"""
+    out = settings(base)
+    for (_, changes), on in zip(factors, levels):
+        if on:
+            out.update(settings(changes))
+    return out
+
+
+def code(levels):
+    return "x" + "".join(map(str, levels))
+
+
+def schedule(versions, maps, both):
+    """(levels, map, seat) for every game"""
+    count = len(versions[0])
+    jobs = []
+    for turn, name in enumerate(maps):
+        for levels in versions:
+            seats = (0, 1) if both else ((sum(levels[:4 if count > 5 else 3]) + turn) % 2,)
+            jobs += [(levels, name, seat) for seat in seats]
+    return jobs
+
+
+def lead(samples, seat, score, units):
+    """How far ahead the version was, from the samples of a game"""
+    found = []
+    for time in LEAD_AT:
+        near = [s for s in samples if abs(s["t"] - time) < 16]
+        if near:
+            mine, theirs = (START_WORTH + worth(near[-1]["units"][i], units) for i in (seat, 1 - seat))
+            found.append(max(-LEAD_MOST, min(LEAD_MOST, math.log(mine / theirs))))
+        else:   # the game is over
+            found.append(LEAD_MOST * (2 * score - 1))
+    return sum(found) / len(found)
+
+
+def effect(games, column, on):
+    """The mean difference between the games where on(levels) holds and the others, with its standard error. Each map's own mean is taken out first."""
+    by_map = defaultdict(list)
+    for game in games:
+        by_map[game.map].append(game[column])
+    means = {name: sum(values) / len(values) for name, values in by_map.items()}
+    sides = ([], [])
+    for game in games:
+        sides[bool(on(game.levels))].append(game[column] - means[game.map])
+    if min(map(len, sides)) < 2:
+        return None
+    averages = [sum(side) / len(side) for side in sides]
+    errors = [sum((x - average) ** 2 for x in side) / (len(side) - 1) / len(side) for side, average in zip(sides, averages)]
+    return averages[1] - averages[0], math.sqrt(sum(errors))
+
+
+def level_of(index):
+    return lambda levels: levels[index]
+
+
+def same_level(first, second):
+    return lambda levels: levels[first] == levels[second]
+
+
+def report(label, games, names, pairs=False):
+    """The score of these games, and what each factor did to it"""
+    score, leads = Game._fields.index("score"), Game._fields.index("lead")
+    total = sum(game.score for game in games)
+    lines = ["%s: %.1f of %d = %.0f%%" % (label, total, len(games), 100 * total / max(1, len(games)))]
+    for i, name in enumerate(names):
+        by_score, by_lead = (effect(games, column, level_of(i)) for column in (score, leads))
+        if by_score and by_lead:
+            lines.append("   %-8s score %+4.0f%% +-%.0f   lead %+.2f +-%.2f (%+.1f)" % (
+                name, 100 * by_score[0], 100 * by_score[1], *by_lead, by_lead[0] / max(by_lead[1], 1e-9)))
+    for i, j in itertools.combinations(range(len(names)), 2) if pairs else ():
+        found = effect(games, leads, same_level(i, j))
+        if found and abs(found[0]) > 1.8 * found[1]:
+            lines.append("   %s x %s lead %+.2f +-%.2f" % (names[i], names[j], *found))
+    return lines
+
+
+class Series:
+    def __init__(self, args):
+        self.args = args
+        self.factors = [tuple(f.split(":", 1)) for f in args.factors]
+        self.versions = design(len(self.factors), args.full)
+        self.jobs = schedule(self.versions, pools().get(args.maps) or args.maps.split("|"), args.both)
+        self.units = table()
+
+    def version(self, levels):
+        return "v/%s-%s" % (self.args.tag, code(levels))
+
+    def folder(self, number):
+        return "exp-%s/%s-0-%d" % (self.args.tag, code(self.jobs[number][0]), number)
+
+    def make_versions(self):
+        for levels in self.versions:
+            folder = os.path.join(WORK, self.version(levels))
+            build.main(folder, arguments(self.args.base, self.factors, levels))
+            if lint(folder):
+                sys.exit("lint failed: " + code(levels))
+
+    def play(self, number):
+        levels, name, seat = self.jobs[number]
+        play_one(self.version(levels), self.args.opp, name, seat, self.folder(number), self.args.port + 4 * number, self.args.draw, 2400)
+
+    def read(self, number):
+        levels, name, seat = self.jobs[number]
+        game = result(self.folder(number))
+        if not game:
+            return None
+        score = points(game, self.version(levels), self.args.opp)
+        with open(os.path.join(WORK, "games", self.folder(number), game["gid"], "samples.json"), encoding="utf8") as f:
+            return Game(levels, name, score, lead(json.load(f), seat, score, self.units))
+
+    def show(self):
+        types, names = pools("classes.json"), [name for name, _ in self.factors]
+        games = [game for game in map(self.read, range(len(self.jobs))) if game]
+        lines = report("all", games, names, pairs=2 < len(names) < 6)
+        for kind in sorted({types.get(game.map, "?") for game in games}):
+            lines += report(kind, [game for game in games if types.get(game.map, "?") == kind], names)
+        for levels in self.versions:
+            mine = [game for game in games if game.levels == levels]
+            lines.append("   %s %.1f/%d %+.2f" % (code(levels), sum(g.score for g in mine), len(mine), sum(g.lead for g in mine) / max(1, len(mine))))
+        print("\n".join(lines))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("factors", nargs="+", help="name:setting=value,...")
+    ap.add_argument("--opp", default="qPlatinum")
+    ap.add_argument("--maps", default="wet", help="a pool from pools.json, or names with | between them")
+    ap.add_argument("--tag", required=True)
+    ap.add_argument("--base", default="", help="settings that every version has")
+    ap.add_argument("--jobs", type=int, default=11)
+    ap.add_argument("--draw", default="2400")
+    ap.add_argument("--port", type=int, default=23100)
+    ap.add_argument("--both", action="store_true", help="every version plays every map from both seats")
+    ap.add_argument("--full", action="store_true", help="every combination of the factors")
+    ap.add_argument("--show", action="store_true", help="only print the results so far")
+    series = Series(ap.parse_args(argv))
+    if not series.args.show:
+        series.make_versions()
+        in_lanes(series.play, range(len(series.jobs)), series.args.jobs)
+    series.show()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,122 +1,251 @@
-"""python lint.py <folder>: refuses a tree the docs say would misbehave or could crash the server."""
-import json, os, re, sys
-from stats import res, load, unit_list, FACTIONS
+"""python lint.py <folder> ...: refuses a tree that the Queller AI documentation says would misbehave or could crash the server."""
+import json
+import os
+import re
+import sys
+
 from paths import LOCAL
-V = open(os.path.join(LOCAL, "engine-vocabulary.md"), encoding="utf8").read()
-def section(h):
-    s = V[V.index("\n## " + h) + 1:]; s = s[:s.index("\n## ", 5)] if "\n## " in s[5:] else s
-    return s
-def names(h): return set(re.findall(r"^\| `([^`]+)`", section(h), re.M))
-TEST = names("Build condition types"); CK = names("Build condition keys") | {"debug"}; IK = names("Build spec keys"); TT = names("Task types"); BS = names("Base sort modes"); PT = names("Placement types")
-INF = names("Influence types"); WL = names("World layers"); SQ = names("Squad types"); SK = names("Platoon template squad keys"); PK = names("Placement rule keys")
-READS = {m[0]: m[1] + m[2] for m in re.findall(r"^\| `(\w+)` \| [^|]*\| [^|]*\| ([^|]*)\| ([^|]*)\|", section("Build condition types"), re.M)}
-UT = set(); SPEC = {}
-def know(units):
-    global UT
-    for p in units: SPEC[p] = {x.replace("UNITTYPE_", "") for x in res(p).get("unit_types", [])}; UT |= SPEC[p]
-know(unit_list())
-def ev(e, types):
-    tok = re.findall(r"\w+|[&|()-]", e); i = [0]
+from stats import FACTIONS, res, unit_list
+
+ENGINE_KEYS = ("BasicMetalExtractor", "AdvancedMetalExtractor", "GeothermalPlant", "ControlModule", "BasicVehicleFactory", "BasicBotFactory",
+               "BasicAirFactory", "BasicNavalFactory", "OrbitalLauncher")
+COMMANDER_TASKS = ("Build", "BuilderAssist", "TransportToPlanet", "TeleportFabberToPlanet")
+ATTACK_WORDS = ("fighter_attack", "land_attack", "bomber_attack")
+NOT_INFLUENCE = ("BaseThreatened", "DistFromNearestEnemyThreat")
+WORD = re.compile(r"\w+")
+
+
+class Vocabulary:
+    """The names that the engine accepts, from Queller AI's engine-vocabulary.md"""
+
+    def __init__(self, text):
+        self.sections = {part.split("\n", 1)[0].strip(): part for part in ("\n" + text).split("\n## ")}
+        self.tests = self.names("Build condition types")
+        self.test_keys = self.names("Build condition keys") | {"debug"}
+        self.item_keys = self.names("Build spec keys")
+        self.tasks = self.names("Task types")
+        self.sorts = self.names("Base sort modes")
+        self.placements = self.names("Placement types")
+        self.placement_keys = self.names("Placement rule keys")
+        self.influences = self.names("Influence types")
+        self.layers = self.names("World layers")
+        self.squads = self.names("Squad types")
+        self.squad_keys = self.names("Platoon template squad keys")
+        self.reads = {}   # a test: the keys it reads, and how often it is worked out
+        for line in self.sections["Build condition types"].split("\n"):
+            cells = line.split("|")
+            if len(cells) > 5 and cells[1].strip().startswith("`"):
+                self.reads[cells[1].strip(" `")] = cells[4] + cells[5]
+
+    def names(self, heading):
+        return set(re.findall(r"^\| `([^`]+)`", self.sections[heading], re.M))
+
+
+def matches(expression, types):
+    """Whether a unit with these types fits a type expression. & and - bind closer than |."""
+    tokens = re.findall(r"\w+|[&|()-]", expression)
+
     def atom():
-        x = tok[i[0]]; i[0] += 1
-        if x == "(": v = orr(); i[0] += 1; return v
-        return x in types
-    def an():
-        v = atom()
-        while i[0] < len(tok) and tok[i[0]] in "&-":
-            o = tok[i[0]]; i[0] += 1; w = atom(); v = (v and w) if o == "&" else (v and not w)
-        return v
-    def orr():
-        v = an()
-        while i[0] < len(tok) and tok[i[0]] == "|": i[0] += 1; w = an(); v = v or w
-        return v
-    return orr()
-def main(d):
-    E = []; pers = json.load(open(os.path.join(d, "personality.json"))); root = os.path.join(d, pers["ai_path"].strip("/").replace("/", os.sep))
-    def tree(sub, key):
-        o = []
-        for a, _, fs in os.walk(os.path.join(root, sub)):
-            for f in fs: j = json.load(open(os.path.join(a, f))); o += j[key] if isinstance(j[key], list) else list(j[key].items())
-        return o
-    for f in FACTIONS:   # a faction's units, when the tree has a map key for one of them
-        u = unit_list(f)
-        if any(v.get("spec_id") in u for _, v in tree("unit_maps", "unit_map")): know(u)
-    um = dict(tree("unit_maps", "unit_map")); tp = tree("platoon_templates", "platoon_templates"); T = dict(tp)
-    if len(T) != len(tp): E.append("duplicate template")
-    if "unit_cap" not in json.load(open(os.path.join(root, "ai_config.json"))): E.append("no unit_cap")
-    for k in "BasicMetalExtractor AdvancedMetalExtractor GeothermalPlant ControlModule BasicVehicleFactory BasicBotFactory BasicAirFactory BasicNavalFactory OrbitalLauncher".split():
-        if k not in um: E.append("engine key missing " + k)
-    def expr(e, w):
-        bad = [x for x in re.findall(r"\w+", e) if x not in UT]
-        if bad: E.append("%s: unknown types %s" % (w, bad))
-        elif not any(ev(e, s) for s in SPEC.values()): E.append("%s: matches no unit: %s" % (w, e))
-    members = {}
-    for k, v in um.items():
-        if "spec_id" in v:
-            if v["spec_id"] not in SPEC and not v["spec_id"].endswith("_ammo.json"): E.append("no such unit " + v["spec_id"])
-            members[k] = [v["spec_id"]]
-        else: expr(v["unit_types"], "map " + k); members[k] = [p for p, s in SPEC.items() if ev(v["unit_types"], s)]
-    used = set()
-    for sub in ("fabber_builds", "factory_builds", "platoon_builds"):
-        for it in tree(sub, "build_list"):
-            w = sub[:3] + ":" + it["name"]; ks = set(it) - IK
-            if ks: E.append("%s: keys %s" % (w, ks))
-            if not it["priority"] > 0: E.append(w + ": priority 0")
-            if "instance_count" not in it: E.append(w + ": no instance_count")
-            if it.get("task_type", "Build") not in TT: E.append(w + ": task")
-            if it.get("task_type", "Build") not in ("Build", "BuilderAssist", "TransportToPlanet", "TeleportFabberToPlanet") and any("Commander" in SPEC[m] for b in it.get("builders", []) for m in members.get(b, []) if m in SPEC): E.append("%s: a Commander cannot carry out %s" % (w, it["task_type"]))
-            if it.get("base_sort", "FromMainBase") not in BS: E.append(w + ": base_sort")
-            for b in it.get("builders", []):
-                if b not in um: E.append("%s: builder %s" % (w, b))
-            tb = it.get("to_build")
-            if sub == "platoon_builds":
-                if tb not in T: E.append(w + ": template " + str(tb))
-                if "builders" in it: E.append(w + ": platoon with builders")
-            elif tb:
-                if tb not in um: E.append("%s: to_build %s" % (w, tb))
-                else:
-                    if members[tb][0].endswith("_ammo.json"): continue   # a missile is a projectile, not a unit
-                    tt = SPEC[members[tb][0]]; ok = False
-                    for b in it["builders"]:
-                        for m in members.get(b, []):
-                            bt = res(m).get("buildable_types", "")
-                            if bt and ev(bt, tt): ok = True
-                            elif bt and not ev(bt, tt) and "Commander" not in SPEC[m] | {x for x in ()}: E.append("%s: %s cannot build %s" % (w, m.split("/")[-1], tb))
-                            elif bt and not ev(bt, tt) and "imperial_delta" in m: E.append("%s: the Commander cannot build %s" % (w, tb))
-                    if not ok: E.append("%s: no builder can build %s" % (w, tb))
-            if sub == "factory_builds" and "placement_rules" in it: E.append(w + ": factory placement")
-            pr = it.get("placement_rules")
-            if pr:
-                if pr.get("placement_type", "FromBaseCenter") not in PT: E.append(w + ": placement_type")
-                if set(pr) - PK: E.append(w + ": placement keys")
-                for r in pr.get("unit_count_rules", []): expr(r["unit_type_string"], w); (r["range"] > 200) and E.append(w + ": range")
-                if "threat" in pr and pr["threat"]["influence_type"] not in INF: E.append(w + ": influence")
-            for g in it["build_conditions"]:
-                for c in g:
-                    n = c["test_type"]; rd = READS.get(n, "")
-                    if n not in TEST: E.append("%s: test %s" % (w, n)); continue
-                    used.add(n)
-                    if set(c) - CK: E.append("%s: cond keys %s" % (w, set(c) - CK))
-                    if "`compare0`" in rd and ("compare0" not in c or "value0" not in c): E.append("%s: %s no compare0" % (w, n))
-                    if "`boolean`" in rd and "boolean" not in c and "own meaning" not in rd: E.append("%s: %s no boolean" % (w, n))
-                    if "uses the builder" in rd and sub == "platoon_builds": E.append("%s: %s USES BUILDER in platoon build" % (w, n))
-                    if n == "CanFindPlaceToBuild" and (sub != "fabber_builds" or c["string0"] != tb): E.append("%s: CanFindPlaceToBuild %s" % (w, c["string0"]))
-                    if n == "UnitPoolCount" and "Mobile" not in c["unit_type_string0"] and "Structure &" not in c["unit_type_string0"]: E.append(w + ": pool count without Mobile")
-                    for s in ("unit_type_string0", "unit_type_string1"):
-                        if s in c: expr(c[s], w)
-                    if n.startswith(("CanAttack", "CanProvide")):
-                        for s in ("string0", "string1", "string2"):
-                            if s in c and c[s] not in WL and c[s] not in ("fighter_attack", "land_attack", "bomber_attack"): E.append("%s: layer %s" % (w, c[s]))
-                    elif "Threat" in n and n != "BaseThreatened" and n != "DistFromNearestEnemyThreat":
-                        for s in ("string0", "string1"):
-                            if s in c and c[s] not in INF: E.append("%s: influence %s" % (w, c[s]))
-    for n, tv in T.items():
-        for r in tv["units"]:
-            if set(r) - SK: E.append(n + ": squad keys")
-            if r.get("squad") not in SQ: E.append(n + ": squad")
-            if "Mobile" not in r["unit_types"] and not r["unit_types"].startswith("Structure &"): E.append(n + ": no Mobile")
-            expr(r["unit_types"], n)
-    for e in E: print("LINT", e)
-    print("%s: %d problems, %d map keys, %d templates, tests used %d" % (d, len(E), len(um), len(T), len(used)))
-    return 1 if E else 0
-if __name__ == "__main__": sys.exit(max(main(a) for a in sys.argv[1:]))
+        token = tokens.pop(0)
+        if token != "(":
+            return token in types
+        inside = either()
+        tokens.pop(0)
+        return inside
+
+    def both():
+        fits = atom()
+        while tokens and tokens[0] in "&-":
+            wanted = tokens.pop(0) == "&"
+            fits = (atom() == wanted) and fits
+        return fits
+
+    def either():
+        fits = both()
+        while tokens and tokens[0] == "|":
+            tokens.pop(0)
+            fits = both() or fits
+        return fits
+    return either()
+
+
+class Tree:
+    """A generated tree, and the units that it can name"""
+
+    def __init__(self, folder):
+        with open(os.path.join(folder, "personality.json"), encoding="utf8") as f:
+            self.root = os.path.join(folder, *json.load(f)["ai_path"].strip("/").split("/"))
+        self.units = self.merged("unit_maps", "unit_map")
+        self.templates = self.merged("platoon_templates", "platoon_templates")
+        self.specs = {}
+        self.know(unit_list())
+        named = {unit.get("spec_id") for unit in self.units.values()}
+        for faction in FACTIONS:   # a faction's units, when the tree has a map key for one of them
+            own = unit_list(faction)
+            if named & set(own):
+                self.know(own)
+        self.types = set().union(*self.specs.values())
+
+    def know(self, paths):
+        for path in paths:
+            self.specs[path] = {t.replace("UNITTYPE_", "") for t in res(path).get("unit_types", [])}
+
+    def files(self, folder):
+        for place, _, names in os.walk(os.path.join(self.root, folder)):
+            for name in names:
+                with open(os.path.join(place, name), encoding="utf8") as f:
+                    yield json.load(f)
+
+    def merged(self, folder, key):
+        return {name: content for data in self.files(folder) for name, content in data[key].items()}
+
+    def entries(self, folder):
+        return [item for data in self.files(folder) for item in data["build_list"]]
+
+    def members(self, key):
+        """The units behind a key of the unit map"""
+        unit = self.units.get(key, {})
+        if "spec_id" in unit:
+            return [unit["spec_id"]]
+        return [path for path, types in self.specs.items() if matches(unit["unit_types"], types)] if unit else []
+
+
+class Lint:
+    def __init__(self, tree, words):
+        self.tree, self.words = tree, words
+        self.problems = []
+        self.used = set()   # the tests that the tree uses
+
+    def report(self, *text):
+        self.problems.append(" ".join(map(str, text)))
+
+    def need(self, fine, *text):
+        if not fine:
+            self.report(*text)
+
+    def expression(self, text, where):
+        unknown = [word for word in WORD.findall(text) if word not in self.tree.types]
+        if unknown:
+            self.report(where, "unknown types", unknown)
+        elif not any(matches(text, types) for types in self.tree.specs.values()):
+            self.report(where, "matches no unit:", text)
+
+    def run(self):
+        for key in ENGINE_KEYS:
+            self.need(key in self.tree.units, "engine key missing", key)
+        for key, unit in self.tree.units.items():
+            if "spec_id" in unit:
+                self.need(unit["spec_id"] in self.tree.specs or unit["spec_id"].endswith("_ammo.json"), "no such unit", unit["spec_id"])
+            else:
+                self.expression(unit["unit_types"], "map " + key)
+        for folder in ("fabber_builds", "factory_builds", "platoon_builds"):
+            for item in self.tree.entries(folder):
+                self.entry(folder, item)
+        for name, template in self.tree.templates.items():
+            for squad in template["units"]:
+                self.squad(name, squad)
+        return self.problems
+
+    def squad(self, name, squad):
+        types = squad["unit_types"]
+        self.need(set(squad) <= self.words.squad_keys, name, "squad keys")
+        self.need(squad.get("squad") in self.words.squads, name, "squad", squad.get("squad"))
+        self.need("Mobile" in types or types.startswith("Structure &"), name, "no Mobile")
+        self.expression(types, name)
+
+    # --- an entry
+
+    def entry(self, folder, item):
+        where = "%s: %s:" % (folder, item["name"])
+        task = item.get("task_type", "Build")
+        self.need(set(item) <= self.words.item_keys, where, "keys", set(item) - self.words.item_keys)
+        self.need(item["priority"] > 0, where, "priority 0")
+        self.need("instance_count" in item, where, "no instance_count")
+        self.need(task in self.words.tasks, where, "task", task)
+        self.need(item.get("base_sort", "FromMainBase") in self.words.sorts, where, "base_sort")
+        if folder == "platoon_builds":
+            self.need(item.get("to_build") in self.tree.templates, where, "template", item.get("to_build"))
+            self.need("builders" not in item, where, "platoon with builders")
+        else:
+            self.builders(where, item, task)
+        self.need(folder != "factory_builds" or "placement_rules" not in item, where, "factory placement")
+        self.placement(where, item.get("placement_rules", {}))
+        for test in (test for group in item["build_conditions"] for test in group):
+            self.test(where, folder, item, test)
+
+    def builders(self, where, item, task):
+        specs = self.tree.specs
+        for key in item["builders"]:
+            self.need(key in self.tree.units, where, "builder", key)
+        able = [unit for key in item["builders"] for unit in self.tree.members(key) if unit in specs]
+        if task not in COMMANDER_TASKS:
+            self.need(not any("Commander" in specs[unit] for unit in able), where, "a Commander cannot carry out", task)
+        key = item.get("to_build")
+        if not key:
+            return
+        self.need(key in self.tree.units, where, "to_build", key)
+        target = self.tree.members(key)
+        if target and target[0] in specs:   # a missile is a projectile, not a unit
+            self.can_build(where, able, key, specs[target[0]])
+
+    def can_build(self, where, able, key, types):
+        buildable = {unit: res(unit).get("buildable_types", "") for unit in able}
+        refused = [unit for unit, text in buildable.items() if text and not matches(text, types)]
+        for unit in refused:   # one Commander stands for all
+            if "Commander" not in self.tree.specs[unit] or "imperial_delta" in unit:
+                self.report(where, unit.split("/")[-1], "cannot build", key)
+        self.need(any(text and unit not in refused for unit, text in buildable.items()), where, "no builder can build", key)
+
+    def placement(self, where, placed):
+        self.need(placed.get("placement_type", "FromBaseCenter") in self.words.placements, where, "placement_type")
+        self.need(set(placed) <= self.words.placement_keys, where, "placement keys")
+        for rule in placed.get("unit_count_rules", []):
+            self.expression(rule["unit_type_string"], where)
+            self.need(rule["range"] <= 200, where, "range over 200")
+        self.need("threat" not in placed or placed["threat"]["influence_type"] in self.words.influences, where, "influence")
+
+    # --- a condition
+
+    def test(self, where, folder, item, test):
+        name = test["test_type"]
+        if name not in self.words.tests:
+            self.report(where, "test", name)
+            return
+        self.used.add(name)
+        reads = self.words.reads.get(name, "")
+        self.need(set(test) <= self.words.test_keys, where, "condition keys", set(test) - self.words.test_keys)
+        self.need("`compare0`" not in reads or {"compare0", "value0"} <= set(test), where, name, "without compare0")
+        self.need("`boolean`" not in reads or "boolean" in test or "own meaning" in reads, where, name, "without boolean")
+        self.need("uses the builder" not in reads or folder != "platoon_builds", where, name, "uses the builder, and a platoon has none")
+        if name == "CanFindPlaceToBuild":
+            self.need(folder == "fabber_builds" and test["string0"] == item.get("to_build"), where, name, test["string0"])
+        if name == "UnitPoolCount":
+            self.need("Mobile" in test["unit_type_string0"] or "Structure &" in test["unit_type_string0"], where, "pool count without Mobile")
+        for key in ("unit_type_string0", "unit_type_string1"):
+            if key in test:
+                self.expression(test[key], where)
+        self.strings(where, name, [test[key] for key in ("string0", "string1", "string2") if key in test])
+
+    def strings(self, where, name, given):
+        if name.startswith(("CanAttack", "CanProvide")):
+            accepted = self.words.layers | set(ATTACK_WORDS)
+        elif "Threat" in name and name not in NOT_INFLUENCE:
+            accepted = self.words.influences
+        else:
+            return
+        for text in given:
+            self.need(text in accepted, where, name, text)
+
+
+def main(folder):
+    with open(os.path.join(LOCAL, "engine-vocabulary.md"), encoding="utf8") as f:
+        lint = Lint(Tree(folder), Vocabulary(f.read()))
+    for problem in lint.run():
+        print("LINT", problem)
+    print("%s: %d problems, %d map keys, %d templates, tests used %d" % (
+        folder, len(lint.problems), len(lint.tree.units), len(lint.tree.templates), len(lint.used)))
+    return 1 if lint.problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(max(main(folder) for folder in sys.argv[1:]))

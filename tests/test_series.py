@@ -1,0 +1,169 @@
+"""The scripts that play and count games, with play.py replaced by a function that writes a result"""
+import contextlib
+import csv
+import io
+import json
+import os
+import tempfile
+import unittest
+from unittest import mock
+
+import collect
+import fact
+import games
+import milestone
+import package
+import stats
+from .fake_game import UNITS
+
+TANK = UNITS + "land/tank/tank.json"
+
+
+def write_result(folder, winner, me="v/x", other="Easy", seat=0, map_name="Canyon", tanks=(4, 1)):
+    place = os.path.join(games.WORK, "games", folder)
+    os.makedirs(os.path.join(place, "g"), exist_ok=True)
+    first, second = (me, other) if seat == 0 else (other, me)
+    game = {"gid": "g", "a": first, "b": second, "map": map_name, "t": 900, "winner": winner, "result": "void" if winner == "void" else "A"}
+    with open(os.path.join(place, "results.json"), "w", encoding="utf8") as f:
+        json.dump([game], f)
+    units = [{TANK: n} for n in (tanks if seat == 0 else tanks[::-1])]
+    with open(os.path.join(place, "g", "samples.json"), "w", encoding="utf8") as f:
+        json.dump([{"t": 660, "units": units}], f)
+
+
+def quiet(function, *args):
+    said = io.StringIO()
+    with contextlib.redirect_stdout(said):
+        function(*args)
+    return said.getvalue()
+
+
+class Lanes(unittest.TestCase):
+    def test_every_job_runs_once(self):
+        done = []
+        games.in_lanes(done.append, range(50), 4)
+        self.assertEqual(sorted(done), list(range(50)))
+
+    def test_the_command_swaps_seats(self):
+        with mock.patch.object(games.subprocess, "run") as run:
+            games.play_one("v/x", "Easy", "Canyon", 1, "out", 5000, 60, 90)
+        line = run.call_args.args[0]
+        self.assertEqual((line[line.index("--a") + 1], line[line.index("--b") + 1], line[line.index("--port") + 1]), ("Easy", "v/x", "5000"))
+
+    def test_no_result_yet(self):
+        self.assertIsNone(games.result("never"))
+
+
+class Milestones(unittest.TestCase):
+    def play(self, winner_of, version="v/m"):
+        def fake(me, other, name, seat, folder, *_):
+            write_result(folder, winner_of(me, other, name, seat), me, other, seat, name)
+        with mock.patch.object(milestone, "play_one", side_effect=fake) as played:
+            text = quiet(milestone.main, [version, "--opp", "Easy", "--types", "hybrid", "--jobs", "3"])
+        return played.call_count, text
+
+    def test_a_type_is_48_games(self):
+        for kind in milestone.POOLS:
+            self.assertEqual(len(set(milestone.schedule([kind], games.pools()))), milestone.FULL)
+
+    def test_reaching_it(self):
+        count, text = self.play(lambda me, other, name, seat: me)
+        self.assertEqual(count, 48)
+        self.assertIn("48.0 of 48 = 100%", text)
+        self.assertIn("MILESTONE", text)
+        self.assertEqual(self.play(lambda *_: "void")[0], 0, "games with a result aren't played again")
+
+    def test_missing_it(self):
+        text = self.play(lambda me, other, name, seat: me if seat else "draw", "v/half")[1]
+        self.assertIn("75%", text)
+        text = self.play(lambda me, other, name, seat: me if seat else other, "v/even")[1]
+        self.assertIn("below 60%", text)
+
+    def test_a_void_game_is_played_again(self):
+        self.play(lambda *_: "void", "v/void")
+        self.assertEqual(self.play(lambda me, *_: me, "v/void")[0], 48)
+
+    def test_show_plays_nothing(self):
+        with mock.patch.object(milestone, "play_one") as played:
+            text = quiet(milestone.main, ["v/none", "--show"])
+        played.assert_not_called()
+        self.assertEqual(text, "v/none v Absurd\n")
+
+
+class Factorials(unittest.TestCase):
+    def test_designs_are_balanced(self):
+        for factors in range(2, 9):
+            versions = fact.design(factors)
+            with self.subTest(factors):
+                self.assertEqual(len(versions), len(set(versions)))
+                self.assertEqual({len(v) for v in versions}, {factors})
+                self.assertTrue(all(2 * sum(v[i] for v in versions) == len(versions) for i in range(factors)))
+        self.assertEqual(len(fact.design(3, full=True)), 8)
+
+    def test_arguments(self):
+        self.assertEqual(fact.arguments("a=1,b=2", [("X", "b=3"), ("Y", "c=4")], (1, 0)), {"a": "1", "b": "3"})
+
+    def test_seats(self):
+        versions = fact.design(5)
+        self.assertEqual(len(fact.schedule(versions, ["A", "B"], both=True)), 64)
+        one = fact.schedule(versions, ["A", "B"], both=False)
+        self.assertEqual(sum(seat for _, _, seat in one), 16)
+
+    def test_lead(self):
+        units = {TANK: ["tank", TANK, 150] + [0] * 10 + [["Tank"]]}
+        samples = [{"t": 660, "units": [{TANK: 10}, {}]}]
+        self.assertEqual(fact.lead([], 0, 1, units), 1.5)
+        self.assertEqual(fact.lead([], 0, 0, units), -1.5)
+        self.assertAlmostEqual(fact.lead(samples, 0, 0.5, units), fact.math.log(4) / 2)
+        self.assertAlmostEqual(fact.lead(samples, 1, 0.5, units), -fact.math.log(4) / 2)
+
+    def test_a_series_finds_the_factor_that_wins(self):
+        quiet(stats.main)
+
+        def fake(me, other, name, seat, folder, *_):
+            helped = me.split("-x")[1][0] == "1"
+            write_result(folder, me if helped else other, me, other, seat, name, (9, 1) if helped else (1, 9))
+        with mock.patch.object(fact, "play_one", side_effect=fake), mock.patch.object(fact.build, "main") as built, \
+                mock.patch.object(fact, "lint", return_value=0):
+            text = quiet(fact.main, ["Good:late=1", "Idle:late=2", "Other:sink=0", "--opp", "Easy", "--maps", "Canyon|Riptide", "--tag", "t", "--both"])
+        self.assertEqual(built.call_count, 4)
+        self.assertIn("all: 8.0 of 16 = 50%", text)
+        self.assertRegex(text, r"Good +score \+100%")
+        self.assertRegex(text, r"Idle +score +[+-]0%")
+        self.assertIn("hybrid: ", text)
+
+    def test_a_bad_version_stops_the_series(self):
+        with mock.patch.object(fact.build, "main"), mock.patch.object(fact, "lint", return_value=1), self.assertRaises(SystemExit):
+            fact.main(["A:late=1", "B:late=2", "--maps", "Canyon", "--tag", "bad"])
+
+    def test_too_few_games_for_an_effect(self):
+        self.assertIsNone(fact.effect([fact.Game((1,), "A", 1, 1)], 2, fact.level_of(0)))
+
+
+class Records(unittest.TestCase):
+    def test_collect_replaces_a_series(self):
+        write_result("exp-c1/one", "v/x")
+        write_result("exp-c1/deep/two", "Easy", seat=1, map_name="Nowhere")
+        with tempfile.TemporaryDirectory() as folder:
+            out = os.path.join(folder, "results.csv")
+            quiet(collect.main, ["exp-c1"], out)
+            quiet(collect.main, ["exp-c1"], out)
+            with open(out, encoding="utf8", newline="") as f:
+                rows = list(csv.DictReader(f))
+        self.assertEqual([(r["series"], r["version"], r["opponent"], r["result"], r["harrow_seat"], r["type"], r["minutes"]) for r in rows], [
+            ("c1", "x", "Easy", "loss", "1", "?", "15.0"), ("c1", "x", "Easy", "win", "0", "land", "15.0")])
+
+    def test_package(self):
+        with tempfile.TemporaryDirectory() as folder:
+            tree, out = os.path.join(folder, "tree"), os.path.join(folder, "mod")
+            os.makedirs(os.path.join(tree, "pa", "ai_harrow"))
+            os.makedirs(os.path.join(out, "pa", "ai_harrow", "stale"))
+            with open(os.path.join(tree, "personality.json"), "w", encoding="utf8") as f:
+                json.dump({"name": "Harrow"}, f)
+            with open(os.path.join(tree, "pa", "ai_harrow", "ai_config.json"), "w", encoding="utf8") as f:
+                f.write("{}")
+            quiet(package.main, tree, out)
+            self.assertEqual(os.listdir(os.path.join(out, "pa", "ai_harrow")), ["ai_config.json"])
+            self.assertTrue(os.path.exists(os.path.join(out, "modinfo.json")))
+            with open(os.path.join(out, "ui", "mods", "com.pa.quitch.harrow", "new_game.js"), encoding="utf8") as f:
+                self.assertIn('"name": "Harrow"', f.read())

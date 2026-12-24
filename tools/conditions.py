@@ -1,0 +1,142 @@
+"""Short names for the unit types, tests, and placement rules in Harrow's entries. Each function returns a piece of build JSON."""
+
+EXTRACTORS = "Structure & MetalProduction"
+POWER = "Structure & EnergyProduction"
+WORKS = "Factory & Construction & Basic & Structure - Orbital"
+HEAVY_WORKS = "Factory & Construction & Advanced & Structure - Orbital"
+LAND_WORKS = "Factory & Basic & (Bot | Tank) & Structure"
+BOT_WORKS = "Factory & Basic & Bot & Structure"
+TANK_WORKS = "Factory & Basic & Tank & Structure"
+AIR_WORKS = "Factory & Basic & Air & Structure"
+SEA_WORKS = "Factory & Basic & Naval & Structure"
+TANK_WORKS_2 = "Factory & Advanced & Tank & Structure"
+AIR_WORKS_2 = "Factory & Advanced & Air & Structure"
+SEA_WORKS_2 = "Factory & Advanced & Naval & Structure"
+CANNONS = "Structure & Factory & Artillery & Advanced"
+GATES = "Structure & Teleporter"
+SILOS = "Structure & Nuke"
+SHIELDS = "Structure & NukeDefense"
+UMBRELLAS = "Structure & OrbitalDefense"
+FLAK = "Structure & AirDefense"
+RADARS = "Structure & Radar"
+PADS = "Orbital & Factory & Basic & Structure"
+YARDS = "Orbital & Factory & Advanced & Structure"
+
+FABBERS = "Fabber & Basic & Mobile - Orbital"
+FABBERS_2 = "Fabber & Advanced & Mobile - Orbital"
+AIR_FABBERS = "Fabber & Basic & Mobile & Air"
+SEA_FABBERS = "Fabber & Naval & Mobile"
+ORBITAL_FABBERS = "Orbital & Fabber & Mobile"
+
+HOME_ARMY = "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout"
+RAIDERS_AIR = "Air & Mobile & Offense - Scout"
+ORBITAL_FLEET = "Orbital & Mobile & Offense"
+ORBITAL_FIGHTERS = "Orbital & Fighter & Basic & Mobile"
+BEAMS = "Orbital & LaserPlatform & Mobile"
+SHIPS = "Naval & Mobile"
+WARSHIPS = "Naval & Mobile & Offense"
+
+
+def check(name, **keys):
+    return {"test_type": name, **keys}
+
+
+def yes(name, **keys):
+    return check(name, boolean=True, **keys)
+
+
+def no(name, **keys):
+    return check(name, boolean=False, **keys)
+
+
+def value(name, op, number):
+    return check(name, compare0=op, value0=number)
+
+
+def count(types, op, number, unfinished=True):
+    """Units on this planet. The boolean says whether unfinished ones count."""
+    return check("UnitCountOnPlanet", unit_type_string0=types, compare0=op, value0=number, boolean=unfinished)
+
+
+def count_all(types, op, number, unfinished=False):
+    """Units on every planet"""
+    return check("UnitCount", unit_type_string0=types, compare0=op, value0=number, boolean=unfinished)
+
+
+def in_transit(types, op, number):
+    return check("UnitCountInCelestialTransit", unit_type_string0=types, compare0=op, value0=number)
+
+
+def pool(types, op, number):
+    """Units that no platoon has"""
+    return check("UnitPoolCount", unit_type_string0=types, compare0=op, value0=number, boolean=False)
+
+
+def ratio(types, others, op, number):
+    return check("UnitRatioOnPlanet", unit_type_string0=types, unit_type_string1=others, compare0=op, value0=number)
+
+
+def seen(types):
+    return yes("HaveSeenEnemyUnits", unit_type_string0=types)
+
+
+def place(key):
+    return check("CanFindPlaceToBuild", string0=key)
+
+
+def enemy_ratio(op, number, enemy="AntiSurface", own="AntiSurface"):
+    """The strongest enemy army's threat on this planet, over ours"""
+    return check("PlanetHighestEnemyArmyThreatRatio", string0=enemy, string1=own, compare0=op, value0=number)
+
+
+def always():
+    return count("Commander", ">=", 0)
+
+
+def metal_banked(share):
+    return value("MetalStorageFrac", ">", share)
+
+
+def energy_banked(share):
+    return value("EnergyStorageFrac", ">", share)
+
+
+def energy_below(share):
+    return value("EnergyStorageFrac", "<", share)
+
+
+LAND, NO_LAND = yes("CanDeployLandFromBase"), no("CanDeployLandFromBase")
+SEA, NO_SEA = yes("CanDeployNavalFromBase"), no("CanDeployNavalFromBase")
+RICH = yes("HaveEcoForAdvanced")
+METAL_SPOT, NO_METAL_SPOT = yes("CanFindMetalSpotToBuildBasic"), no("CanFindMetalSpotToBuildBasic")
+ADVANCED_SPOT = yes("CanFindMetalSpotToBuildAdvanced")
+UNREACHED_SPOT = yes("BaseHasEmptyMetalSpotForBasic")
+FULL_PLANET, ROOM_LEFT = yes("UnableToExpand"), no("UnableToExpand")
+ENEMY_HERE, NO_ENEMY_HERE = yes("EnemySurfacePresenceOnPlanet"), no("EnemySurfacePresenceOnPlanet")
+FREE_PLANET = yes("PlanetWithoutPresence")
+MANY_PLANETS = value("PlanetCount", ">=", 2)
+
+
+def rules(placement="FromMainBaseCenter", buffer=1, near=None, apart=None, threat=True):
+    """Placement rules. near: (types, range) that must be there. apart: (types, range) that must not."""
+    out = {"placement_type": placement, "buffer": buffer}
+    wanted = []
+    if near:
+        wanted.append({"unit_type_string": near[0], "alliance": "Ally", "compare_type": ">=", "range": near[1], "count": 1})
+    if apart:
+        wanted.append({"unit_type_string": apart[0], "alliance": "Ally", "compare_type": "<", "range": apart[1], "count": 1})
+    if wanted:
+        out["unit_count_rules"] = wanted
+    if threat:
+        out["threat"] = {"influence_type": "AntiSurface", "compare_type": "<", "radius": 20, "value": 40}
+    return out
+
+
+def entry(name, key, priority, builders, groups, n=1, shared=None, helpers=(0, 0), sort="FromMainBase", placement=None, task=None):
+    """A fabber or factory build. helpers: the fewest and most fabbers that assist (0 leaves the engine's own number)."""
+    out = {"name": "Harrow " + name, "instance_count": n, "priority": priority, "build_conditions": groups}
+    optional = {"to_build": key, "builders": builders, "shared_instance_count": shared, "min_num_assisters": helpers[0],
+                "max_num_assisters": helpers[1], "base_sort": sort if builders and placement else None,
+                "placement_rules": placement, "task_type": task}
+    out.update({k: v for k, v in optional.items() if v})
+    return out

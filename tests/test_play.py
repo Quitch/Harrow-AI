@@ -1,0 +1,95 @@
+"""The match runner, with the game server replaced by a function that writes a log"""
+import contextlib
+import io
+import json
+import os
+import unittest
+import zipfile
+from unittest import mock
+
+import games
+import play
+import stats
+from .fake_game import UNITS
+
+LOG = ["noise", 'x AIM sample {"t": 30, "units": [{}, {}]}', 'x AIM sample {"t": 60, "un', 'x AIM stats {"n": 1}']
+
+
+def ended(first_lost, second_lost):
+    return LOG + ["AIM result " + json.dumps({"t": 700, "defeated": [first_lost, second_lost]})]
+
+
+class Logs(unittest.TestCase):
+    def test_outcomes(self):
+        for lost, result in (((True, False), "B"), ((False, True), "A"), ((True, True), "draw"), ((False, False), "draw")):
+            with self.subTest(result):
+                out, samples = play.read_log(ended(*lost))
+                self.assertEqual((out["result"], out["t"], out["stats"], len(samples)), (result, 700, {"n": 1}, 1))
+
+    def test_a_match_that_never_ended(self):
+        self.assertEqual(play.read_log(LOG)[0]["result"], "void")
+
+
+class Matches(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with contextlib.redirect_stdout(io.StringIO()):
+            stats.main()
+        tree = os.path.join(games.WORK, "v", "mine")
+        os.makedirs(os.path.join(tree, "pa"), exist_ok=True)
+        with open(os.path.join(tree, "personality.json"), "w", encoding="utf8") as f:
+            json.dump({"name": "Mine"}, f)
+
+    def run_main(self, *args):
+        self.seen = []
+
+        def fake(line, log, _):
+            downloads = line[line.index("--download-dir") + 1].rstrip("\\")
+            with open(os.path.join(downloads, "match.json"), encoding="utf8") as f:
+                config = json.load(f)
+            lists = []
+            if os.path.exists(os.path.join(downloads, "units.zip")):
+                with zipfile.ZipFile(os.path.join(downloads, "units.zip")) as z:
+                    lists = json.loads(z.read("pa/units/unit_list.json"))["units"]
+            self.seen.append({"line": line, "config": config, "units": lists})
+            mine = [army["personality"]["name"] == "Mine" for army in config["armies"]]
+            with open(log, "w", encoding="utf8") as f:
+                f.write("\n".join(ended(not mine[0], not mine[1])))
+            return 0
+        said = io.StringIO()
+        with mock.patch.object(play, "run_server", side_effect=fake), contextlib.redirect_stdout(said):
+            play.main(["--a", "v/mine", "--maps", "Field", "--jobs", "1", *args])
+        return said.getvalue()
+
+    def test_both_seats(self):
+        text = self.run_main("--b", "Easy", "--out", "both")
+        self.assertIn("v/mine v Easy: W2 L0 D0 void0 score 100.0%", text)
+        self.assertEqual([m["config"]["armies"][0]["personality"]["name"] for m in self.seen], ["Mine", "Easy"])
+        self.assertEqual(self.seen[0]["config"]["match"]["costs"][UNITS + "land/tank/tank.json"], 150)
+        with open(os.path.join(games.WORK, "games", "both", "results.json"), encoding="utf8") as f:
+            self.assertEqual([game["winner"] for game in json.load(f)], ["v/mine", "v/mine"])
+
+    def test_a_faction_match_merges_the_unit_lists(self):
+        self.run_main("--b", "qHard@legion", "--out", "mixed", "--half", "--debug", "--speed", "0")
+        match = self.seen[0]
+        self.assertIn(UNITS + "land/l_tank/l_tank.json", match["units"])
+        self.assertEqual(match["config"]["armies"][1]["slots"][0]["commander"], play.COMMANDERS["legion"])
+        self.assertIn("--ai-debug", match["line"])
+        self.assertIn("--no-waiting", match["line"])
+        mounts = json.loads(match["line"][match["line"].index("--mount-zips") + 1])
+        self.assertEqual(len(mounts), 5)
+        self.assertEqual(mounts[-1][0], "/download/units.zip")
+
+    def test_maps_with_units_on_them_are_refused(self):
+        with self.assertRaises(SystemExit):
+            play.main(["--maps", "Camp", "--out", "never"])
+
+    def test_faction_mods_are_mounted_first(self):
+        entrants = play.Entrants(("qHard@legion",))
+        self.assertEqual([os.path.basename(s) for s in entrants.sources("qHard@legion")], ["queller", "aibf", "legion"])
+        folder = os.path.join(games.WORK, "mounts")
+        os.makedirs(folder, exist_ok=True)
+        entrants.zip_all(folder)
+        entrants.mounts(("qHard@legion", "qHard@legion"), folder)
+        with zipfile.ZipFile(os.path.join(folder, "m0.zip")) as z:
+            self.assertIn("pa/units/land/l_tank/l_tank.json", z.namelist())

@@ -1,0 +1,4 @@
+[run]
+source = tools
+branch = False
+omit = tools/setup.py
