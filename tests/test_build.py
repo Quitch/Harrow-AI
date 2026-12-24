@@ -9,7 +9,7 @@ from conditions import count, entry, ratio, rules
 
 ALL = "legion+bugs+exiles"
 EVERY_OPTION = {"blue": "3", "cramp": "0.65", "crowd": "2", "crowd_safe": "1.0", "pads": "4", "yard": "1", "silo": "2", "won_silo": "2", "float_silo": "2",
-                "cross2": "2", "sea_fab": "3", "probe": "1", "grab": "0.9", "kill": "0.5", "calm": "250", "fab_safe": "1.2", "idle_ships": "8", "dash": "1",
+                "cross2": "2", "sea_fab": "3", "probe": "1", "grab": "0.9", "kill": "0.5", "calm": "250", "fab_safe": "1.2", "lake": "0.1", "dash": "1",
                 "fly": "1", "picket": "2", "swift": "1", "swift_n": "2", "wave": "0.5"}
 NOTHING = dict.fromkeys(("fab_free", "vfab", "late", "fall", "sink", "shore", "won_cannon", "swim", "step2", "gate_any", "crowd", "umb", "anti", "sky",
                          "recon", "grid", "deep_com", "deep_area", "adv_mex"), "0")
@@ -86,14 +86,16 @@ class Options(unittest.TestCase):
         dry, blue = (named(make(blue=b)[2])["Air Hands"]["build_conditions"] for b in ("0", "3"))
         self.assertEqual(len(blue), 2 * len(dry) + 1)
 
-    def test_idle_ships_stop_sea_works_and_warships(self):
-        parts = make(idle_ships="8", blue="3")
+    def test_lake_limits_sea_works_and_warships(self):
+        parts = make(lake="0.1", blue="3")
         for item in parts[1] + parts[2]:
             made = item.get("to_build", "")
             if made in ("BasicNavalFactory", "HwNarwhal", "HwBarracuda", "HwOrca", "HwLeviathan"):
                 with self.subTest(item["name"]):
-                    for group in item["build_conditions"]:
-                        self.assertIn("UnitPoolCount", [test["test_type"] for test in group])
+                    tests = [json.dumps(group) for group in item["build_conditions"]]
+                    small, share, navy = (sum(mark in group for group in tests) for mark in (
+                        '"compare0": "<", "value0": 6', '"unit_type_string0": "Naval & Mobile & Offense", "unit_type_string1": "(Tank', '"string0": "Naval"'))
+                    self.assertTrue(small and share and navy)
 
     def test_grab_counts_the_army_and_not_the_pool(self):
         parts = make(grab="0.9", grab_n="8")

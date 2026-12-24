@@ -78,6 +78,6 @@ still chosen here, and kept or dropped on its own result. Settings that were dro
 | Q-Platinum's Commander moves to its second planet through a teleporter, and lives there with almost no army | `com_away`, `step2`, `expd`, `won_hold` | no clear effect; `step2` kept |
 | Q-Uber spends 1.3 thousand metal on fabbers by 300 s, and Harrow 2.3; on scouts 0.9 thousand by 780 s, and Harrow 2.4 | `fab_early`, `fab_free`, `fab_max`, `air_fab`, `dive`, `eyes`, at lower values chosen here | in series q3 |
 | Q-Uber sends early Dox and Strykers out in small groups | `picket`, `swift` | no gain in debug games, off |
-| Q-Uber has almost no ships on maps with a lake, and Harrow 20 thousand metal of them | `idle_ships`: no more ships or naval factories while 8 ships wait | in series q3 |
+| Q-Uber has almost no ships on maps with a lake, and Harrow 20 thousand metal of them | `lake`: ships stay below a share of the land army, unless the enemy has a navy | in series q3 |
 
 The opponents' extractor, factory and fabber counts were also used as yardsticks for the economy.

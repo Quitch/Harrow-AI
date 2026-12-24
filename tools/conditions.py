@@ -97,6 +97,14 @@ def enemy_ratio(op, number, enemy="AntiSurface", own="AntiSurface"):
     return check("PlanetHighestEnemyArmyThreatRatio", string0=enemy, string1=own, compare0=op, value0=number)
 
 
+def sailing(share, ratio_from):
+    """Condition groups, any of which allows another ship: there are few, they are a small share of the land army, the enemy has a navy, or there is no
+    room for land works. On a lake that reaches no enemy, ships leave for a target near its shore, never get in range, and pile up."""
+    if not share:
+        return [[]]
+    return [[count(WARSHIPS, "<", 6)], [count(LAND_WORKS, "<", 2)], [ratio(WARSHIPS, HOME_ARMY, "<", share)], [enemy_ratio(">", ratio_from, "Naval", "Naval")]]
+
+
 def always():
     return count("Commander", ">=", 0)
 

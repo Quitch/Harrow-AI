@@ -2,7 +2,7 @@
 from conditions import (
     AIR_FABBERS, BEAMS, DEEP_EXTRACTORS, DOX, EXTRACTORS, FABBERS, FABBERS_2, FREE_PLANET, HEAVY_WORKS, LAND, LAND_WORKS, MANY_PLANETS, NO_LAND, NO_SEA, ORBITAL_FABBERS,
     ORBITAL_FIGHTERS, RAIDERS_AIR, ROOM_LEFT, STRYKERS, SEA, SEA_FABBERS, UNREACHED_SPOT, WARSHIPS, YARDS, always, count, count_all, enemy_ratio, entry,
-    metal_banked, pool, ratio, seen, yes)
+    metal_banked, ratio, sailing, seen, yes)
 
 BOT, TANK, AIR, SHIP = ["BasicBotFactory"], ["BasicVehicleFactory"], ["BasicAirFactory"], ["BasicNavalFactory"]
 TANK_2, AIR_2, SHIP_2 = ["HwVehicleWorks2"], ["HwAirWorks2"], ["HwNavalWorks2"]
@@ -119,17 +119,13 @@ class Factories:
             make("Bumblebee", "HwBumblebee", 400, AIR, [[always()]]),
         ]
 
-    def sailing(self):
-        """Ships that find no target only pile up"""
-        return [pool(WARSHIPS, "<", self.p["idle_ships"])] if self.p["idle_ships"] else []
-
     def sea_units(self):
         p = self.p
-        few = self.sailing()
+        sail = sailing(p["lake"], p["lake_r"])
         return [
-            make("Narwhal", "HwNarwhal", 400, SHIP, [[ratio("Naval & AirDefense & Mobile & Basic", WARSHIPS, "<", p["frig"])] + few]),
-            make("Barracuda", "HwBarracuda", 395, SHIP, [[ratio("Sub & Naval & Mobile", WARSHIPS, "<", p["subs"])] + few]),
-            make("Orca", "HwOrca", 390, SHIP, [few or [always()]]),
+            make("Narwhal", "HwNarwhal", 400, SHIP, [[ratio("Naval & AirDefense & Mobile & Basic", WARSHIPS, "<", p["frig"])] + may for may in sail]),
+            make("Barracuda", "HwBarracuda", 395, SHIP, [[ratio("Sub & Naval & Mobile", WARSHIPS, "<", p["subs"])] + may for may in sail]),
+            make("Orca", "HwOrca", 390, SHIP, [may or [always()] for may in sail]),
         ]
 
     def heavy_units(self):
@@ -140,7 +136,7 @@ class Factories:
             make("Leveler", "HwLeveler", 400, TANK_2, [few or [always()]]),
             make("Phoenix", "HwPhoenix", 410, AIR_2, [[ratio("Fighter & Advanced & Mobile", "Gunship & Mobile", "<", 0.5)]]),
             make("Kestrel", "HwKestrel", 400, AIR_2, [[always()]]),
-            make("Leviathan", "HwLeviathan", 400, SHIP_2, [self.sailing() or [always()]]),
+            make("Leviathan", "HwLeviathan", 400, SHIP_2, [may or [always()] for may in sailing(self.p["lake"], self.p["lake_r"])]),
         ]
 
     # --- orbit, and what launchers hold

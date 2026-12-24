@@ -3,8 +3,8 @@ from conditions import (
     ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BOT_WORKS, CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FLAK, FREE_PLANET, FULL_PLANET, GATES,
     HEAVY_WORKS, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_LAND, NO_METAL_SPOT, ORBITAL_FABBERS, ORBITAL_FLEET, PADS,
     POWER, RADARS, RAIDERS_AIR, RICH, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS, SHIPS, SILOS, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT,
-    WARSHIPS, WORKS, YARDS, count, count_all, enemy_ratio, energy_banked, energy_below, entry, in_transit, metal_banked, place, pool,
-    raiders_near, ratio, rules, seen, value, yes)
+    WORKS, YARDS, count, count_all, enemy_ratio, energy_banked, energy_below, entry, in_transit, metal_banked, place, raiders_near,
+    ratio, rules, sailing, seen, value, yes)
 
 COMMANDER, BASIC, ADVANCED, ORBITAL = ["HwCommander"], ["HwFabs"], ["HwFabs2"], ["HwOrbitalFab"]
 ANY = COMMANDER + BASIC + ADVANCED
@@ -36,8 +36,8 @@ class Fabbers:
     def factory(self, kind, name, priority, groups, n=1, shared=None):
         buffer = self.p["sea_buf"] if kind == "sea" else 5
         key = FACTORY[kind]
-        if kind == "sea" and self.p["idle_ships"]:   # on a lake that the enemy isn't on, ships only pile up
-            groups = [g + [pool(WARSHIPS, "<", self.p["idle_ships"])] for g in groups]
+        if kind == "sea":
+            groups = [g + may for g in groups for may in sailing(self.p["lake"], self.p["lake_r"])]
         return entry(name, key, priority, ANY, [g + [place(key)] for g in groups], n=n, helpers=(0, 3), shared=shared, placement=rules(buffer=buffer))
 
     def land_pair(self, name, priority, groups, **more):
@@ -241,7 +241,7 @@ class Fabbers:
         p = self.p
         if not p["swim"]:
             return []
-        afloat = [SEA, ENEMY_HERE, enemy_ratio("<", p["swim_r"]), count(HOME_ARMY, ">=", p["swim_army"], False)]
+        afloat = [SEA, ENEMY_HERE, enemy_ratio("<", p["swim_r"]), count(HOME_ARMY, ">=", p["swim_army"], False)] + ([seen("Naval")] if p["lake"] else [])
         return [
             self.factory("sea", "Swim Works", 871, [afloat + [count(SEA_WORKS, "<", 2 + p["swim"])]], n=p["swim"], shared="hw-works-swim"),
             self.factory("air", "Swim Air Works", 870, [afloat + [count(AIR_WORKS, "<", 2 + p["swim"])]], shared="hw-works-swim-air"),
