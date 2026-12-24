@@ -178,8 +178,8 @@ drew one. The recorder showed:
 - **Harrow's army didn't cross.** Attack groups took the units in twelves, so the pool never reached the sixteen that a crossing asked for.
 - **Harrow's new bases stalled.** No land fabber followed the orbital fabber that built the teleporter.
 - **Later finding, 2026-12-24:** "Crossing Free", the entry that sends an army without a request, can never work (G28 in
-  [documentation-gaps.md](documentation-gaps.md)). Every version from p8o to p11o has it. In a debug game its conditions passed about ten times a second, and
-  each pass can take 6 to 60 units out of the pool for a platoon that disbands at once.
+  [documentation-gaps.md](documentation-gaps.md)). Every version from p4 a to p11o has it. In a debug game its conditions passed about ten times a second. Each
+  pass probably takes 6 to 60 units out of the pool for a platoon that disbands at once. What that costs isn't measured.
 - **Harrow's Commander never leaves home,** and a ground army killed it there.
 
 ### Series p8o
