@@ -1154,3 +1154,131 @@ p7,p7-x11111,qPlatinum,Bayrange,hybrid,1,win,24.6
 p7,p7-x11111,qPlatinum,Shard,hybrid,0,win,25.1
 p7,p7-x11111,qPlatinum,Skaro,hybrid,1,win,16.4
 p7,p7-x11111,qPlatinum,Outreach,hybrid,0,win,23.2
+p8h,p8h-x00001,qPlatinum,Riptide,hybrid,0,loss,22.4
+p8h,p8h-x00001,qPlatinum,Meso,hybrid,1,win,13.6
+p8h,p8h-x00001,qPlatinum,Fractured Islands,hybrid,1,win,19.4
+p8h,p8h-x00001,qPlatinum,Bayrange,hybrid,0,loss,24.2
+p8h,p8h-x00001,qPlatinum,Shard,hybrid,1,win,19.0
+p8h,p8h-x00001,qPlatinum,Skaro,hybrid,0,win,22.5
+p8h,p8h-x00001,qPlatinum,Outreach,hybrid,1,loss,33.4
+p8h,p8h-x00001,qPlatinum,Pacific,hybrid,0,win,17.2
+p8h,p8h-x00010,qPlatinum,Meso,hybrid,1,win,18.1
+p8h,p8h-x00010,qPlatinum,Fractured Islands,hybrid,1,loss,17.9
+p8h,p8h-x00010,qPlatinum,Riptide,hybrid,0,loss,19.7
+p8h,p8h-x00010,qPlatinum,Bayrange,hybrid,0,loss,14.6
+p8h,p8h-x00010,qPlatinum,Shard,hybrid,1,loss,15.5
+p8h,p8h-x00010,qPlatinum,Skaro,hybrid,0,win,28.5
+p8h,p8h-x00010,qPlatinum,Outreach,hybrid,1,win,19.7
+p8h,p8h-x00010,qPlatinum,Pacific,hybrid,0,loss,14.6
+p8h,p8h-x00100,qPlatinum,Meso,hybrid,0,loss,15.7
+p8h,p8h-x00100,qPlatinum,Fractured Islands,hybrid,0,loss,27.6
+p8h,p8h-x00100,qPlatinum,Riptide,hybrid,1,loss,23.8
+p8h,p8h-x00100,qPlatinum,Bayrange,hybrid,1,win,16.1
+p8h,p8h-x00100,qPlatinum,Shard,hybrid,0,win,13.7
+p8h,p8h-x00100,qPlatinum,Skaro,hybrid,1,loss,16.4
+p8h,p8h-x00100,qPlatinum,Outreach,hybrid,0,win,17.9
+p8h,p8h-x00100,qPlatinum,Pacific,hybrid,1,loss,24.9
+p8h,p8h-x00111,qPlatinum,Meso,hybrid,0,loss,33.2
+p8h,p8h-x00111,qPlatinum,Fractured Islands,hybrid,0,win,32.4
+p8h,p8h-x00111,qPlatinum,Bayrange,hybrid,1,loss,18.2
+p8h,p8h-x00111,qPlatinum,Riptide,hybrid,1,win,12.1
+p8h,p8h-x00111,qPlatinum,Shard,hybrid,0,loss,12.1
+p8h,p8h-x00111,qPlatinum,Skaro,hybrid,1,win,25.4
+p8h,p8h-x00111,qPlatinum,Outreach,hybrid,0,win,18.1
+p8h,p8h-x00111,qPlatinum,Pacific,hybrid,1,loss,22.0
+p8h,p8h-x01000,qPlatinum,Pacific,hybrid,1,loss,18.6
+p8h,p8h-x01000,qPlatinum,Meso,hybrid,0,loss,32.6
+p8h,p8h-x01000,qPlatinum,Fractured Islands,hybrid,0,loss,18.2
+p8h,p8h-x01000,qPlatinum,Bayrange,hybrid,1,win,21.4
+p8h,p8h-x01000,qPlatinum,Riptide,hybrid,1,loss,39.0
+p8h,p8h-x01000,qPlatinum,Shard,hybrid,0,win,25.0
+p8h,p8h-x01000,qPlatinum,Skaro,hybrid,1,win,12.5
+p8h,p8h-x01000,qPlatinum,Outreach,hybrid,0,win,14.7
+p8h,p8h-x01011,qPlatinum,Pacific,hybrid,1,loss,19.6
+p8h,p8h-x01011,qPlatinum,Meso,hybrid,0,loss,17.4
+p8h,p8h-x01011,qPlatinum,Fractured Islands,hybrid,0,win,24.2
+p8h,p8h-x01011,qPlatinum,Bayrange,hybrid,1,win,20.1
+p8h,p8h-x01011,qPlatinum,Shard,hybrid,0,loss,11.9
+p8h,p8h-x01011,qPlatinum,Riptide,hybrid,1,win,20.0
+p8h,p8h-x01011,qPlatinum,Skaro,hybrid,1,win,16.7
+p8h,p8h-x01011,qPlatinum,Outreach,hybrid,0,win,23.4
+p8h,p8h-x01101,qPlatinum,Pacific,hybrid,0,loss,16.6
+p8h,p8h-x01101,qPlatinum,Meso,hybrid,1,win,12.9
+p8h,p8h-x01101,qPlatinum,Fractured Islands,hybrid,1,win,22.0
+p8h,p8h-x01101,qPlatinum,Bayrange,hybrid,0,loss,32.1
+p8h,p8h-x01101,qPlatinum,Shard,hybrid,1,loss,16.3
+p8h,p8h-x01101,qPlatinum,Riptide,hybrid,0,loss,12.9
+p8h,p8h-x01101,qPlatinum,Skaro,hybrid,0,win,23.5
+p8h,p8h-x01101,qPlatinum,Outreach,hybrid,1,win,12.7
+p8h,p8h-x01110,qPlatinum,Pacific,hybrid,0,loss,27.5
+p8h,p8h-x01110,qPlatinum,Meso,hybrid,1,win,17.9
+p8h,p8h-x01110,qPlatinum,Fractured Islands,hybrid,1,win,24.6
+p8h,p8h-x01110,qPlatinum,Bayrange,hybrid,0,loss,17.9
+p8h,p8h-x01110,qPlatinum,Shard,hybrid,1,win,14.3
+p8h,p8h-x01110,qPlatinum,Skaro,hybrid,0,win,17.8
+p8h,p8h-x01110,qPlatinum,Riptide,hybrid,0,loss,12.4
+p8h,p8h-x01110,qPlatinum,Outreach,hybrid,1,loss,27.5
+p8h,p8h-x10000,qPlatinum,Pacific,hybrid,1,loss,19.9
+p8h,p8h-x10000,qPlatinum,Meso,hybrid,0,loss,20.0
+p8h,p8h-x10000,qPlatinum,Fractured Islands,hybrid,0,loss,14.4
+p8h,p8h-x10000,qPlatinum,Bayrange,hybrid,1,win,29.2
+p8h,p8h-x10000,qPlatinum,Shard,hybrid,0,loss,23.0
+p8h,p8h-x10000,qPlatinum,Skaro,hybrid,1,loss,17.0
+p8h,p8h-x10000,qPlatinum,Outreach,hybrid,0,win,26.8
+p8h,p8h-x10000,qPlatinum,Riptide,hybrid,1,loss,25.9
+p8h,p8h-x10011,qPlatinum,Pacific,hybrid,1,win,19.0
+p8h,p8h-x10011,qPlatinum,Meso,hybrid,0,loss,32.9
+p8h,p8h-x10011,qPlatinum,Fractured Islands,hybrid,0,loss,32.7
+p8h,p8h-x10011,qPlatinum,Bayrange,hybrid,1,win,24.1
+p8h,p8h-x10011,qPlatinum,Shard,hybrid,0,win,26.0
+p8h,p8h-x10011,qPlatinum,Skaro,hybrid,1,win,21.9
+p8h,p8h-x10011,qPlatinum,Outreach,hybrid,0,win,17.3
+p8h,p8h-x10011,qPlatinum,Riptide,hybrid,1,win,33.8
+p8h,p8h-x10101,qPlatinum,Pacific,hybrid,0,loss,15.8
+p8h,p8h-x10101,qPlatinum,Riptide,hybrid,0,loss,17.5
+p8h,p8h-x10101,qPlatinum,Meso,hybrid,1,win,15.0
+p8h,p8h-x10101,qPlatinum,Fractured Islands,hybrid,1,win,30.7
+p8h,p8h-x10101,qPlatinum,Bayrange,hybrid,0,win,13.4
+p8h,p8h-x10101,qPlatinum,Shard,hybrid,1,win,15.1
+p8h,p8h-x10101,qPlatinum,Skaro,hybrid,0,loss,26.4
+p8h,p8h-x10101,qPlatinum,Outreach,hybrid,1,loss,20.4
+p8h,p8h-x10110,qPlatinum,Pacific,hybrid,0,loss,18.0
+p8h,p8h-x10110,qPlatinum,Riptide,hybrid,0,win,26.7
+p8h,p8h-x10110,qPlatinum,Meso,hybrid,1,win,13.9
+p8h,p8h-x10110,qPlatinum,Fractured Islands,hybrid,1,loss,22.6
+p8h,p8h-x10110,qPlatinum,Bayrange,hybrid,0,win,16.6
+p8h,p8h-x10110,qPlatinum,Shard,hybrid,1,win,15.4
+p8h,p8h-x10110,qPlatinum,Skaro,hybrid,0,draw,40.0
+p8h,p8h-x10110,qPlatinum,Outreach,hybrid,1,win,13.2
+p8h,p8h-x11001,qPlatinum,Pacific,hybrid,0,loss,22.2
+p8h,p8h-x11001,qPlatinum,Meso,hybrid,1,win,16.6
+p8h,p8h-x11001,qPlatinum,Riptide,hybrid,0,loss,11.9
+p8h,p8h-x11001,qPlatinum,Fractured Islands,hybrid,1,loss,24.1
+p8h,p8h-x11001,qPlatinum,Bayrange,hybrid,0,win,20.3
+p8h,p8h-x11001,qPlatinum,Shard,hybrid,1,win,16.1
+p8h,p8h-x11001,qPlatinum,Skaro,hybrid,0,loss,32.0
+p8h,p8h-x11001,qPlatinum,Outreach,hybrid,1,loss,18.5
+p8h,p8h-x11010,qPlatinum,Pacific,hybrid,0,loss,13.9
+p8h,p8h-x11010,qPlatinum,Meso,hybrid,1,win,17.0
+p8h,p8h-x11010,qPlatinum,Riptide,hybrid,0,loss,13.4
+p8h,p8h-x11010,qPlatinum,Fractured Islands,hybrid,1,loss,16.5
+p8h,p8h-x11010,qPlatinum,Bayrange,hybrid,0,win,21.0
+p8h,p8h-x11010,qPlatinum,Shard,hybrid,1,loss,18.9
+p8h,p8h-x11010,qPlatinum,Skaro,hybrid,0,draw,40.0
+p8h,p8h-x11010,qPlatinum,Outreach,hybrid,1,win,19.7
+p8h,p8h-x11100,qPlatinum,Pacific,hybrid,1,loss,17.6
+p8h,p8h-x11100,qPlatinum,Meso,hybrid,0,loss,19.8
+p8h,p8h-x11100,qPlatinum,Riptide,hybrid,1,loss,17.9
+p8h,p8h-x11100,qPlatinum,Fractured Islands,hybrid,0,loss,37.0
+p8h,p8h-x11100,qPlatinum,Bayrange,hybrid,1,loss,28.7
+p8h,p8h-x11100,qPlatinum,Shard,hybrid,0,loss,32.2
+p8h,p8h-x11100,qPlatinum,Skaro,hybrid,1,draw,40.0
+p8h,p8h-x11100,qPlatinum,Outreach,hybrid,0,win,20.2
+p8h,p8h-x11111,qPlatinum,Pacific,hybrid,1,win,14.1
+p8h,p8h-x11111,qPlatinum,Meso,hybrid,0,win,18.4
+p8h,p8h-x11111,qPlatinum,Riptide,hybrid,1,win,35.1
+p8h,p8h-x11111,qPlatinum,Fractured Islands,hybrid,0,win,24.7
+p8h,p8h-x11111,qPlatinum,Bayrange,hybrid,1,loss,24.6
+p8h,p8h-x11111,qPlatinum,Shard,hybrid,0,win,14.0
+p8h,p8h-x11111,qPlatinum,Skaro,hybrid,1,win,28.5
+p8h,p8h-x11111,qPlatinum,Outreach,hybrid,0,win,13.7

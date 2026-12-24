@@ -76,6 +76,7 @@ Series v1 to v5 stopped each game after 15 to 17 minutes, so their draws are unf
 | p5 | Q-Platinum | 4 x 40 | the p4 version plus nuclear launchers when metal is spare, and: more small raids; a leaner build (fewer early fabbers and towers); both; smaller attack groups | 25%, 36%, 24%, 46%. More raids are worse, and nothing beats p4's 50% |
 | p6 | Q-Platinum | 4 x 40 | p4 a, and: inner bases first; earlier ships and fewer air fabbers; both and more land fabbers; a 45 s wait before each new base | 26%, 48%, 16%, 4%. Anything that slows expansion loses games |
 | p7 | Q-Platinum | 192, factorial | p4 a on the 12 Hybrid and Orbital `dev` maps, with five changes each on in half the versions | 32% overall. Fewer towers +12% (±6), advanced factory later +10%, small fleets +7%, fewer air fabbers -3%, Commander builds advanced extractors -4% (Orbital -16%) |
+| p8h | Q-Platinum | 128, factorial | p7's better settings on 8 Hybrid maps (the 6 in `dev`, Pacific, and Meso), with five changes each on in half the versions | 50% overall. Ships sooner +18% (±8), advanced factory later still +18%, the rest within 2% of nothing. With both: 22 of 32 |
 
 What p4 showed:
 
@@ -127,10 +128,36 @@ With the first two on, Harrow won 12 of 24 Hybrid games, where p4 a had won 1 of
 
 - **Hybrid:** 63 of 69 losses were plain defeats, by ships or by land armies.
 - **Orbital:** in 26 of 55 losses Harrow's standing army was as large as the enemy's, or many times larger, when its Commander died. Harrow had won the
-  first planet and couldn't reach the others. Q-Platinum's side of the sky held 5 to 60 thousand metal of Avengers, 2 to 19 orbital lasers, and up to 13
-  nuclear launchers, and Harrow's held nothing.
+  first planet and couldn't reach the others. In most of them Q-Platinum had 40 to 240 thousand metal in orbit (up to 139 Avengers
+  and 19 orbital lasers) and up to 13 nuclear launchers, and Harrow had next to nothing in orbit.
 - On **Roc**, Q-Platinum put a Halley on an asteroid and flew it into the home planet. All three of Harrow's losses there ended that way.
 - Q-Platinum's first base on another planet came at 390 to 510 s in most games, and Harrow's at 510 to 930 s (`tools/mains.py`).
+
+### Series p8h
+
+The same method on the Hybrid maps. The second measure, the *lead*, is the natural logarithm of Harrow's standing metal over the enemy's, averaged at 11 and
+13 minutes and cut off at ±1.5. In p7 it correlated 0.5 to 0.7 with winning. It separates versions with fewer games than the score does.
+
+| Change | Score | Lead |
+|---|---|---|
+| Naval factory from 6 extractors, when there are 2 factories | +18% ±8 | +0.15 ±0.11 |
+| Advanced factory only from 20 extractors, not 14 | +18% ±8 | +0.15 ±0.11 |
+| Fewer power plants for each extractor | +2% ±8 | +0.10 ±0.11 |
+| More frigates and submarines | +1% ±8 | +0.01 ±0.11 |
+| Fewer factories for each extractor | -1% ±8 | -0.05 ±0.11 |
+
+Harrow is weakest on the maps with the most water: 3 of 16 on Pacific, 5 on Riptide, and 7 on Fractured Islands, against 9 to 12 on the other five.
+
+### Four recorded Orbital games
+
+A version with an orbital programme (`orb3`) played Q-Platinum on Basilica and EVAK-TWO, from both seats, in the real client on 2026-12-24. It lost three and
+drew one. The recorder showed:
+
+- **Q-Platinum's Commander leaves through a teleporter** at about 830 s, and stays on its second planet with 0.2 to 2.6 thousand metal of army
+  for ten minutes. Harrow had 18 to 84 thousand at home, and often a finished teleporter on that same planet.
+- **Harrow's army didn't cross.** Attack groups took the units in twelves, so the pool never reached the sixteen that a crossing asked for.
+- **Harrow's new bases stalled.** No land fabber followed the orbital fabber that built the teleporter.
+- **Harrow's Commander never leaves home,** and a ground army killed it there.
 
 ## Settings of the recent versions
 
@@ -154,3 +181,9 @@ These are the arguments for `tools/build.py`. Anything not named keeps its defau
   - `Tower`: `tower=0.05 flak=0.1 flak_n=1`
   - `AirFab`: `air_fab=2 dive=4 wet_fab=3`
   - `AdvLate`: `adv_mex=14`
+- **p8h:** p4 a and `fleet_min=2 fleet_pool=3 tower=0.05 flak=0.1 flak_n=1 adv_mex=14`, and then any of:
+  - `Ship`: `frig=0.15 subs=0.4`
+  - `Works`: `fac_per_mex=0.35 fac_hot=0.6`
+  - `Power`: `pw_mex=0.42 pw_cap=0.75`
+  - `Shore`: `shore=6 shore_fac=2`
+  - `Later`: `adv_mex=20`

@@ -50,7 +50,7 @@ def play(gid, a, b, mapname, out, args, port):
     if args.debug: cmd.append("--ai-debug")
     t0 = time.time(); logf = open(os.path.join(gdir, "stdout.txt"), "w", encoding="utf8", errors="replace")
     pr = subprocess.Popen(cmd, stdout=logf, stderr=subprocess.STDOUT, cwd=os.path.dirname(SERVER), creationflags=subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS)
-    try: ctypes.windll.kernel32.SetProcessAffinityMask(int(pr._handle), 0xFFFF)
+    try: ctypes.windll.kernel32.SetProcessAffinityMask(int(pr._handle), int(os.environ.get("HARROW_CORES", "0xFFFF"), 0))
     except Exception as e: print('affinity', e)
     try: pr.wait(args.wall)
     except subprocess.TimeoutExpired: pr.kill(); pr.wait()
