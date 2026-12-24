@@ -12,7 +12,7 @@ P = dict(name="Harrow", path="/pa/ai_harrow",
   sea_open=0, shore=0, shore_fac=2, dive=9, dive_open=0, mine_sort="FromBuilder", mine_n=10, land_fab=0, lend=0,
   dc_fac=4, dc_m=0.2, flak_n=3, fleet_min=6, fleet_pool=8, frig=0.4, subs=0.3, dc_hi=3,
   pads=0, pads_mex=14, fleet_sky=60, yard=0, yard_pri=1000, lasers=8, laser_n=3, won=0.0, won_army=40, won_cannon=0, won_hold=0, anti2=0, won_cross=0, step2=0, gate_any=0, gate_pri=985, settle_n=1, expd=0, expd_home=30, com_away=0,
-  won_silo=0, won_sky=0, won_yard=0, won_shield=0, crowd=0, crowd_fac=3, adv_bank=0.0, adv_bank_mex=8, adv_lead=0.0, adv_lead_army=30, adv_full=0, fab_free=0, open_sea=0, blue=0, blue_fab=2, races="")
+  won_silo=0, won_sky=0, won_yard=0, won_shield=0, crowd=0, crowd_fac=3, adv_bank=0.0, adv_bank_mex=8, adv_lead=0.0, adv_lead_army=30, adv_full=0, fab_free=0, open_sea=0, blue=0, blue_fab=2, crowd_safe=0.0, cramp=0.0, cramp_hot=1.0, races="")
 
 def lists(P):
     """The unit map, the fabber, factory, and platoon entries, and the platoon templates, for one set of parameters"""
@@ -125,6 +125,10 @@ def lists(P):
       factory("air", "Air Works More", 815, ANY, [[room, cap, land, rat(AF, FAC, "<", O("air_more"))], [room, cap, noland] + ([rat(AF, NF, "<", 1.0 / O("blue"))] if O("blue") else [])], shared="hw-works"),
       factory("sea", "Sea Works", 818, ["HwCommander", "HwFabs", "HwFabs2"], [[naval, noland, cnt(NF, "<", 4), room, cnt(AF, ">=", 1)], [naval, seen("Naval & Mobile"), cnt(NF, "<", 2)]], shared="hw-works"),
     ]
+    if O("cramp"):
+        full = [no("CanFindMetalSpotToBuildBasic"), cnt(MEX, ">=", 5), cap, land]
+        eco += [factory("tank", "Cramped Tank Works", 868, ANY, [full + [rat(FAC, MEX, "<", O("cramp")), rat(BF, VF, ">", O("heavy"))], bank + full + [rat(FAC, MEX, "<", O("cramp_hot")), rat(BF, VF, ">", O("heavy"))]], shared="hw-works"),
+          factory("bot", "Cramped Bot Works", 868, ANY, [full + [rat(FAC, MEX, "<", O("cramp")), rat(BF, VF, "<=", O("heavy"))], bank + full + [rat(FAC, MEX, "<", O("cramp_hot")), rat(BF, VF, "<=", O("heavy"))]], shared="hw-works")]
     if O("water"): eco += [
       factory("air", "Isle Air Works", 868, ANY, [[noland, room, cap, rat(AF, NF, "<", 1.0 / O("blue")) if O("blue") else rat(AF, NF, "<=", 1.5)], [noland, no("CanDeployNavalFromBase"), room, cap]], shared="hw-works"),
       factory("sea", "Isle Sea Works", 868, ["HwCommander", "HwFabs", "HwFabs2"], [[noland, naval, room, cap, cnt(AF, ">=", 1), rat(AF, NF, ">", 1.5)]], shared="hw-works"),
@@ -197,7 +201,7 @@ def lists(P):
           item("Pad", "OrbitalLauncher", 871, ANY, [
             [off, cnt(PAD, "<", 1), no("EnemySurfacePresenceOnPlanet"), cnt(MEX, ">=", 12), cnt(FAC, ">=", 4), place("OrbitalLauncher")],
             [off, cnt(PAD, "<", 1), cnt(MEX, ">=", O("pad_mex")), cnt(FAC, ">=", O("pad_fac")), place("OrbitalLauncher")]]
-            + ([[off, cnt(PAD, "<", 1), cnt(MEX, ">=", 6), cnt(FAC, ">=", O("crowd_fac")), yes("UnableToExpand") if O("crowd") > 1 else no("CanFindMetalSpotToBuildBasic"), place("OrbitalLauncher")]] if O("crowd") else []), hi=4, place_rules=rules("FromMainBaseCenter", 4)),
+            + ([[off, cnt(PAD, "<", 1), cnt(MEX, ">=", 6), cnt(FAC, ">=", O("crowd_fac")), yes("UnableToExpand") if O("crowd") > 1 else no("CanFindMetalSpotToBuildBasic")] + ([t("PlanetHighestEnemyArmyThreatRatio", string0="AntiSurface", string1="AntiSurface", compare0="<", value0=O("crowd_safe"))] if O("crowd_safe") else []) + [place("OrbitalLauncher")]] if O("crowd") else []), hi=4, place_rules=rules("FromMainBaseCenter", 4)),
           item("Settle", None, 1010, OF, [[off, cnt(FAC, ">=", 1, False), t("UnitCountInCelestialTransit", unit_type_string0=OFAB, compare0="<", value0=O("settle_n"))], [off, cnt(TELE, ">=", 1, False), t("UnitCountInCelestialTransit", unit_type_string0=OFAB, compare0="<", value0=O("settle_n"))]], n=1, sort=None, task="OrbitalFabberMoveToPlanet"),
           item("Gate Away", "HwGate", 1005, OF, [[cnt(TELE, "<", 1), cnt(FAC, "<", 1), place("HwGate")]], place_rules=rules("FromMainBaseCenter", 4)),
           item("Gate", "HwGate", 872, ANY + OF, [[yes("PresenceOnOtherPlanet"), cnt(TELE, "<", 1), place("HwGate")], [t("UnitCountInCelestialTransit", unit_type_string0=OFAB, compare0=">=", value0=1), cnt(TELE, "<", 1), place("HwGate")]], hi=3, place_rules=rules("FromMainBaseCenter", 4)),
