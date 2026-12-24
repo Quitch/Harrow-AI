@@ -10,6 +10,10 @@ Harrow must not copy AI files or values from the base game or from Queller AI.
 3. The game loads the opponents' files in matches, and `tools/personalities.js` reads their personalities for the runner. It never prints them.
 4. The personality is written out in full. Nothing is cloned from Absurd.
 5. When Legion, Bugs and Exiles are added, the same rules cover those mods' own `pa/ai` files and Queller's faction folders.
+6. **Added 2026-12-24.** Other work, such as a bug report, can raise a question about an opponent's files. A new subagent, which shares no context with the
+   work on Harrow, then reads them and reports the answer without any value.
+7. **Added 2026-12-24.** Before each milestone pull request, another new subagent compares the version with the opponents' files. It reports which of Harrow's
+   entries look too similar, again without any of the opponents' values.
 
 ## AI files opened
 
@@ -17,6 +21,20 @@ Harrow must not copy AI files or values from the base game or from Queller AI.
 |---|---|---|---|
 | 2026-12-23 | `media/ui/main/game/new_game/js/ai.js`, and Queller's `new_game.js` at `a8261801` | run by `personalities.js`, so that the runner can give opponents their real personalities | names, `ai_path` and number of fields. No values were printed |
 | 2026-12-23 | the base game's `factory_builds/factory_land_builds.json`, `platoon_templates/platoon_templates.json`, `platoon_builds/platoon_misc_builds.json` and `fabber_builds/fabber_misc_builds.json` | the docs show no factory entry and no whole template file | key names and value types, through `skeleton.js`: a factory entry has no `task_type`, and templates sit under a top-level `platoon_templates` |
+| 2026-12-24, 07:25 | every build list in `pa/ai` and `pa_ex1/ai` | the Queller AI documentation didn't list the keys of an entry | the number of entries that use each key. No values were printed |
+
+### Two reads that broke rule 2
+
+Both were for bug reports, not for Harrow, but they showed values. The maintainer asked about the second on the same day, and a search of the whole session for
+such reads then found the first.
+
+| When | File | Why | Values seen |
+|---|---|---|---|
+| 2026-12-24, 09:08 | Q-Uber's `platoon_builds/transfer.json` | to file [Queller-AI #450](https://github.com/Quitch/Queller-AI/issues/450) | the conditions, priority, and smallest army of the entry that sends an army through a teleporter |
+| 2026-12-24, 10:16 | the base game's `fabber_builds` and those of Queller's Casual, Bronze, and Silver tiers, the advanced extractor entries only | to see whether a PA bug affects them | the base game's six entries in full, and the priority and instance count of Queller's |
+
+Harrow's own entries for these two jobs ("Crossing" and "Deep Mine" in `tools/build.py`) had the same conditions and values in commit `0687483`, before both reads.
+They stay as they are. They may change only on the result of a series, and the change is noted here.
 
 The documentation itself prints some values: the worked examples in `architecture.md` sections 7 and 8, the example entries in `ai-engine.md`
 sections 5 and 7, the `neural_data_mod` table, and Queller's `adv_eco_mod_alone` of 0. None is reused unless the engine forces it.
@@ -28,14 +46,19 @@ still chosen here, and kept or dropped on its own result.
 
 | Seen in games | Settings it led to (`tools/build.py`) | Outcome |
 |---|---|---|
-| Q-Uber raids with groups of 3 to 6 mixed units, and loses few extractors itself | `sortie`, more and smaller `raid` groups | testing |
-| Q-Uber builds Sparks and early Strykers where Harrow built Dox | `spark`, `stryker` (the Spark also leads on health times damage for its cost) | not adopted |
+| Q-Uber raids with groups of 3 to 6 mixed units, and loses few extractors itself | `sortie`, more and smaller `raid` groups | worse, dropped |
+| Q-Uber builds Sparks and early Strykers where Harrow built Dox | `spark`, `stryker` (the Spark also leads on health times damage for its cost) | `spark` adopted at Harrow's own value (+3% ±6) |
 | Q-Uber gets most fabbers from vehicle factories | `bfab` | worse, dropped |
-| Q-Uber's first advanced factory stands two minutes sooner | `adv_mod`, `adv_mex`, `adv_lo` | open |
-| Q-Platinum has a launch pad by about 480 s on maps with several planets, and Harrow by 960 s | `pad_mex`, `pad_fac`, `recon`, `cannon` | cost more than it returned in the first series |
+| Q-Uber's first advanced factory stands two minutes sooner | `adv_mod`, `adv_mex`, `adv_lo` | the opposite helps: Harrow wins more when it waits for 28 extractors |
+| Q-Platinum has a launch pad by about 480 s on maps with several planets, and Harrow by 960 s | `pad_mex`, `pad_fac`, `recon`, `cannon`, `crowd` | cost more than it returned in the first series; `crowd`, on Harrow's own condition, adopted |
 | Q-Platinum turns to ships when it has lost the land, and wins from the water | `swim`, `sea2`, `sea_n` | testing |
 | Q-Platinum kills Harrow's Commander from orbit and with nukes | `umb`, `anti`, `sky` | testing |
-| On island maps Q-Platinum has two or three fighting ships by 150 s, and Harrow only ship fabbers | `sea_open`, `shore`, `wet_fab`, `dive` | not tested yet |
-| Q-Platinum loses 4 to 7 fabbers in 15 minutes, and Harrow 14 to 19 | `mine_sort`, `mine_n`, `land_fab` | not tested yet |
+| On island maps Q-Platinum has two or three fighting ships by 150 s, and Harrow only ship fabbers | `sea_open`, `shore`, `wet_fab`, `dive` | no clear effect together; `shore` with fewer towers is better, adopted |
+| Q-Platinum loses 4 to 7 fabbers in 15 minutes, and Harrow 14 to 19 | `mine_sort`, `mine_n`, `land_fab` | worse, dropped |
+| Q-Platinum's Commander builds advanced extractors within five minutes | `dc_fac`, `deep_com`, `dc_m` | worse on Orbital maps, dropped |
+| Q-Platinum keeps two or three small groups of ships out from about 200 s | `fleet_min`, `fleet_pool` | adopted |
+| Q-Platinum spends far less on towers and flak | `tower`, `flak`, `flak_n` | better, adopted |
+| Q-Platinum finishes Orbital games with Avengers, orbital lasers, unit cannons, and nuclear missiles from another planet | `pads`, `yard`, `lasers`, `won_cannon`, `anti2` | `won_cannon` adopted, the rest dropped |
+| Q-Platinum's Commander moves to its second planet through a teleporter, and lives there with almost no army | `com_away`, `step2`, `expd`, `won_hold` | no clear effect; `step2` kept |
 
 The opponents' extractor, factory and fabber counts were also used as yardsticks for the economy.

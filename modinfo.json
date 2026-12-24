@@ -1,6 +1,6 @@
 {
   "context": "server",
-  "identifier": "com.pa.harrow-ai-dev",
+  "identifier": "com.pa.quitch.harrow-dev",
   "display_name": "Harrow AI DEV",
   "description": "An original skirmish AI for TITANS. It expands quickly, sends small raiding parties at the enemy's outlying bases to stop its builders, and follows with massed tanks. Pick Harrow in the AI list.",
   "author": "Quitch",
@@ -15,7 +15,7 @@
   ],
   "scenes": {
     "new_game": [
-      "coui://ui/mods/com.pa.harrow-ai/new_game.js"
+      "coui://ui/mods/com.pa.quitch.harrow/new_game.js"
     ]
   },
   "titansOnly": true

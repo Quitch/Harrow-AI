@@ -23,15 +23,31 @@ The terms:
 **Changed 2026-12-23.** The first rule was 70% over 34 games, with nothing about map types. A version could pass it on Land games alone, and
 series 1 did. The new rule was set before any counted game against Q-Uber.
 
+## Milestones
+
+A pull request into `develop` is raised each time Harrow first does one of these against Absurd, Q-Gold, Q-Platinum, or Q-Uber:
+
+- **Map type:** scores 60% or more on one map type, over 48 games on the development maps of that type, from both seats: 24 Land maps once,
+  12 Hybrid maps twice, and 8 Orbital maps three times (`tools/milestone.py`).
+- **Level:** passes the whole rule above. Only this counts as beating the opponent.
+
+One version carries each pull request. It must hold the milestones that `develop` already has, so a gain on one map type can't cost another.
+A type's milestone uses the development maps because the `accept` maps are only unseen once. A version that is really even with its opponent
+would still reach 60% about one time in ten.
+
 ## Maps
 
 - Maps come from the community's seasonal 1v1 ladder. A map that featured in more seasons is preferred.
 - Types: a map is **Orbital** when it has more than one body or a gas giant. Otherwise it is **Hybrid** when the ladder's Naval Aspect rating is
-  5 or more, and **Land** when it is 2 or less. Hopper (4) counts as Hybrid.
+  4 (the sheet's "Land Focus Hybrid") or more, and **Land** when it is 2 or less. Two maps rated 3 ("Important"), Canals and Angel's Causeway,
+  count as Hybrid to reach ten.
 - Left out: maps with neutral or hostile units already on them, because an AI can't capture neutrals (`play.py` refuses them); Mukden, whose
   second planet can't be landed on; and Headwind and Steps, where an AI's start point can be too far from metal in build 124757.
-- `tools/pools.json` holds the pools. `dev` (Land 8, Hybrid 6, Orbital 6) is for development. `ladder4` (Land 10, Hybrid 4, Orbital 3) is for counted
-  series and is never tuned on. It needs more Hybrid and Orbital maps before the next one.
+- **Changed 2026-12-24:** two seasons are enough. That adds 40 Land maps, and 4 rated 3 that join the Hybrid development maps. It adds no Orbital
+  map: all 15 usable ones with two or more seasons were in a pool already. Three `accept` maps have one season: Basin, Clutch, and Current.
+- `tools/pools.json` holds the pools. `dev` (Land 8, Hybrid 6, Orbital 6) is for development. `accept` (10 of each) is for counted series and is
+  never tuned on. The series before 2026-12-24 used `ladder4`, whose 17 maps are all in `accept`.
+  `land_reserve` holds 24 Land maps that nothing uses yet, for a second counted series.
 
 ## The runner
 
@@ -57,7 +73,10 @@ The version is the tree with the SHA-256 `dcc05daf1a97321c4a4f559c3e9413d3299980
 
 ## Development results
 
-On the `dev` maps, with a draw at 40 minutes. Wins and draws are given as a percentage of games.
+On the `dev` maps, with a draw at 40 minutes. A percentage counts a draw as half a win. [results.csv](results.csv) has one row for each game,
+and `tools/collect.py` writes it.
+
+Series v1 to v5 stopped each game after 15 to 17 minutes, so their draws are unfinished games. Those versions were compared by army and economy instead.
 
 | Series | Opponent | Games | What was tested | Result |
 |---|---|---|---|---|
@@ -69,6 +88,15 @@ On the `dev` maps, with a draw at 40 minutes. Wins and draws are given as a perc
 | p2 | Q-Platinum | 4 x 20 | earlier advanced factory; economy that follows the army ratio | 40%, 52%, 30%, 40%. The army ratio rule doesn't help |
 | p3 | Q-Platinum | 2 x 40 | late-game outlets, orbital defence, ships when ahead on land | 45%, 46%. Both had a fault that stopped the Commander's advanced extractors |
 | p4 | Q-Platinum | 2 x 40 | the same without the fault; with and without an early launch pad | without: 50% (Land 12/16, Hybrid 1/12, Orbital 7/12). With: 45% (12/16, 4/12, 2/12) |
+| p5 | Q-Platinum | 4 x 40 | the p4 version plus nuclear launchers when metal is spare, and: more small raids; a leaner build (fewer early fabbers and towers); both; smaller attack groups | 25%, 36%, 24%, 46%. More raids are worse, and nothing beats p4's 50% |
+| p6 | Q-Platinum | 4 x 40 | p4 a, and: inner bases first; earlier ships and fewer air fabbers; both and more land fabbers; a 45 s wait before each new base | 26%, 48%, 16%, 4%. Anything that slows expansion loses games |
+| p7 | Q-Platinum | 192, factorial | p4 a on the 12 Hybrid and Orbital `dev` maps, with five changes each on in half the versions | 32% overall. Fewer towers +12% (±6), advanced factory later +10%, small fleets +7%, fewer air fabbers -3%, Commander builds advanced extractors -4% (Orbital -16%) |
+| p8h | Q-Platinum | 128, factorial | p7's better settings on 8 Hybrid maps (the 6 in `dev`, Pacific, and Meso), with five changes each on in half the versions | 50% overall. Ships sooner +18% (±8), advanced factory later still +18%, the rest within 2% of nothing. With both: 22 of 32 |
+| p8o | Q-Platinum | 256, factorial | p7's better settings on 8 Orbital maps, both seats, with eight orbital changes each on in half the versions | 48% overall. Unit cannons and a scout satellite once the land is won +11% (±5). Nothing else clearly helps |
+| p9g | Q-Uber | 256, factorial, draw at 20 minutes | p8h's better settings on 16 Land and Hybrid maps, one seat, with eight changes each on in half the versions | 98-52, with 106 games unfinished (59%). Advanced factory later still +16% (±4), larger attack groups -9% |
+| p10o | Q-Platinum | 95 of 256, stopped | p8o's settings with unit cannons and no raiding groups, both seats, with eight changes each on in half the versions. Basilica, EVAK-TWO, and Hemlock only | 56%. No change stands out from chance (±9%). Stopped early to move to a base with faster crossings |
+| p10g | Q-Uber | 256, factorial, draw at 35 minutes | p9g's better settings on 16 Land and Hybrid maps, one seat, with eight changes each on in half the versions | 46% overall. Going advanced sooner -11% to -12% (±6), more factories -11%. Fewer fabbers on a full planet, a lower `neural_data_mod`, and more Sparks +3% to +5% |
+| p11o | Q-Platinum | 256, factorial | 8 Orbital maps, both seats, with eight changes each on in half the versions | 59% overall. Home teleporter with the launch pad +10% (±5), early launch pad +7%. With both: 67% of 64 |
 
 What p4 showed:
 
@@ -76,5 +104,263 @@ What p4 showed:
 - **All maps:** by 15 minutes Harrow has lost 14 to 19 fabbers, against 4 to 7. Total metal lost is about the same on both sides.
 - **Islands:** Harrow's first naval factories make only ship fabbers until about 200 s.
 
-The likely cause of the fabber losses is that a fabber takes the nearest base first and ten can go out at once, so lone fabbers return to a raided
-base. This isn't proven: a server script can't read a unit's position.
+The first explanation for the fabber losses was that a fabber takes the nearest base first and ten can go out at once, so lone fabbers return to a
+raided base. **p6 refuted it:** filling inner bases first, with at most four extractor builds at once, saved no fabbers and lost games.
+
+p5 didn't change the fabber losses: 11 to 18 in 15 minutes in every version, against 2 to 6 for Q-Platinum.
+
+What each side spends by 8 minutes in p4 a, in thousands of metal:
+
+| Maps | Side | Total | Army | Advanced extractors | Defences | Air fabbers | Power |
+|---|---|---|---|---|---|---|---|
+| Hybrid | Harrow | 34.4 | 14.5 | 1.7 | 1.7 | 1.4 | 4.8 |
+| Hybrid | Q-Platinum | 35.2 | 18.3 | 3.2 | 0.3 | 0.4 | 3.9 |
+| Land | Harrow | 39.5 | 14.9 | 1.9 | 1.9 | 0.9 | 5.1 |
+| Land | Q-Platinum | 33.5 | 16.7 | 4.0 | 0.1 | 0.3 | 3.2 |
+
+### Eight recorded games
+
+p4 a played Q-Platinum on Fractured Islands, Riptide, Bayrange, and Skaro, from both seats, in the real client on 2026-12-23. The recorder took every
+unit's position each 25 s, to 16 minutes. It showed:
+
+- **Small groups of ships kill Harrow's outer extractors and factories.** On the two island maps an enemy ship was the nearest unit for 118 of the 152
+  extractors, fabbers, factories, and towers that Harrow lost by 12 minutes. Q-Platinum keeps two or three such groups out from about 200 s.
+- **Harrow's ships stay home until there are eight,** then leave as one group and are lost near the enemy base.
+- **Q-Platinum ends up with about twice the income.** By 15 minutes it has 19 to 36 basic and 3 to 14 advanced extractors. Harrow has 2 to 19 and 0 to 6.
+- **Harrow builds factories that it can't feed.** On Skaro it had 13 factories on 9 extractors at five minutes, against 6 on 12.
+- **Ships rarely stop out of reach.** PA's developers described a bug that can do this (G31 in [documentation-gaps.md](documentation-gaps.md)). A script
+  found a warship standing still, away from its factories, with no enemy in weapon range, in 24 of 1,358 readings for Harrow and 52 of 2,404 for Q-Platinum.
+
+### Series p7
+
+`tools/fact.py` plays a factorial: each change is on in half of the 16 versions, so all 192 games count for every change. Changes in the score, with one
+standard error:
+
+| Change | All | Hybrid | Orbital |
+|---|---|---|---|
+| Fewer towers | +12% ±6 | +19% ±8 | +5% ±8 |
+| Advanced factory only from 14 extractors | +10% ±6 | +19% ±8 | +1% ±8 |
+| Groups of 2 or 3 ships | +7% ±6 | +12% ±8 | +1% ±8 |
+| Fewer air fabbers | -3% ±6 | -4% ±8 | -1% ±8 |
+| Commander builds advanced extractors early | -4% ±6 | +8% ±8 | -16% ±8 |
+
+With the first two on, Harrow won 12 of 24 Hybrid games, where p4 a had won 1 of 12.
+
+**How the games were lost:**
+
+- **Hybrid:** 63 of 69 losses were plain defeats, by ships or by land armies.
+- **Orbital:** in 26 of 55 losses Harrow's standing army was as large as the enemy's, or many times larger, when its Commander died. Harrow had won the
+  first planet and couldn't reach the others. In most of them Q-Platinum had 40 to 240 thousand metal in orbit (up to 139 Avengers
+  and 19 orbital lasers) and up to 13 nuclear launchers, and Harrow had next to nothing in orbit.
+- On **Roc**, Q-Platinum put a Halley on an asteroid and flew it into the home planet. All three of Harrow's losses there ended that way.
+- Q-Platinum's first base on another planet came at 390 to 510 s in most games, and Harrow's at 510 to 930 s.
+
+### Series p8h
+
+The same method on the Hybrid maps. The second measure, the *lead*, is the natural logarithm of Harrow's standing metal over the enemy's, averaged at 11 and
+13 minutes and cut off at ±1.5. In p7 it correlated 0.5 to 0.7 with winning. It separates versions with fewer games than the score does.
+
+| Change | Score | Lead |
+|---|---|---|
+| Naval factory from 6 extractors, when there are 2 factories | +18% ±8 | +0.15 ±0.11 |
+| Advanced factory only from 20 extractors, not 14 | +18% ±8 | +0.15 ±0.11 |
+| Fewer power plants for each extractor | +2% ±8 | +0.10 ±0.11 |
+| More frigates and submarines | +1% ±8 | +0.01 ±0.11 |
+| Fewer factories for each extractor | -1% ±8 | -0.05 ±0.11 |
+
+Harrow is weakest on the maps with the most water: 3 of 16 on Pacific, 5 on Riptide, and 7 on Fractured Islands, against 9 to 12 on the other five.
+
+### Four recorded Orbital games
+
+A version with an orbital programme (`orb3`) played Q-Platinum on Basilica and EVAK-TWO, from both seats, in the real client on 2026-12-24. It lost three and
+drew one. The recorder showed:
+
+- **Q-Platinum's Commander leaves through a teleporter** at about 830 s, and stays on its second planet with 0.2 to 2.6 thousand metal of army
+  for ten minutes. Harrow had 18 to 84 thousand at home, and often a finished teleporter on that same planet.
+- **Harrow's army didn't cross.** Attack groups took the units in twelves, so the pool never reached the sixteen that a crossing asked for.
+- **Harrow's new bases stalled.** No land fabber followed the orbital fabber that built the teleporter.
+- **Later finding, 2026-12-24:** "Crossing Free", the entry that sends an army without a request, can never work (G28 in
+  [documentation-gaps.md](documentation-gaps.md)). Every version from p4 a to p11o has it. In a debug game its conditions passed about ten times a second. Each
+  pass probably takes 6 to 60 units out of the pool for a platoon that disbands at once. What that costs isn't measured.
+- **Harrow's Commander never leaves home,** and a ground army killed it there.
+
+### Series p8o
+
+Eight changes on eight Orbital maps, both seats, 256 games. The lead at 11 and 13 minutes comes before most of these changes act, so the score counts here.
+
+| Change | Score | Lead |
+|---|---|---|
+| Two unit cannons and a scout satellite, once the land is won | +11% ±5 | +0.03 ±0.06 |
+| An orbital factory and six orbital lasers | +4% ±5 | +0.05 ±0.06 |
+| Less land production, once the land is won | +2% ±5 | +0.04 ±0.06 |
+| Expeditions of 10 units through finished teleporters | +2% ±5 | -0.08 ±0.06 |
+| The Commander may leave through a teleporter | 0% ±5 | +0.01 ±0.06 |
+| Land fabbers follow the orbital fabber | -2% ±5 | +0.04 ±0.06 |
+| A second launch pad and 30 Avengers | -3% ±5 | +0.03 ±0.06 |
+| Launch pad from 12 extractors, not 20 | -3% ±5 | -0.15 ±0.06 |
+
+By map: Roc 88%, Scarred Sands 70%, Duelist System 61%, Experiencia 45%, Hemlock 42%, Basilica 38%, EVAK-TWO 38%, EVAK 6%.
+
+- **Harrow wins the first planet and can't spend the win.** In the 60 draws its land army averaged 418 thousand metal against 65. In 31 of the 102 losses it
+  was more than 1.5 times the enemy's when the Commander died. In those 31 the enemy had nuclear launchers (27) or at least three heavy orbital units (26).
+- **It built almost none of what it had switched on.** At 25 minutes an average game had 0.1 to 0.3 orbital factories and under one orbital laser, because each
+  entry waited for stored metal that the land factories had already spent.
+- **EVAK starts each side with 16 metal spots.** Harrow's launch pad waits for 12 to 20 extractors, so it stayed at 9 to 13 while Q-Platinum settled the second
+  planet and had 19 extractors at 11 minutes and 32 at 15.
+
+### Series p9g
+
+The first long series against Q-Uber: 8 Land and 8 Hybrid maps, one seat for each version and map, stopped at 20 minutes. Of the 150 games that ended by then
+Harrow won 98. The other 106 count as half, and in them Harrow was a little behind on average, so a longer limit may lower the score.
+
+| Change | Score | Lead | Land | Hybrid |
+|---|---|---|---|---|
+| Advanced factory only from 28 extractors, not 20 | +16% ±4 | +0.19 ±0.07 | +16% | +16% |
+| No raiding groups | +5% ±4 | +0.06 ±0.07 | +8% | +3% |
+| Less basic power for each extractor | -1% ±4 | -0.07 ±0.07 | 0% | -2% |
+| No gun towers, fewer flak towers | -2% ±4 | -0.03 ±0.07 | -9% | +5% |
+| No bombers, fewer air factories | -2% ±4 | -0.02 ±0.07 | -8% | +5% |
+| Naval factories sooner and more of them | -3% ±4 | -0.01 ±0.07 | +5% | -11% |
+| More fabbers | -4% ±4 | -0.09 ±0.07 | -11% | +3% |
+| Attack groups from 20 and 40 units, not 12 and 28 | -9% ±4 | -0.16 ±0.07 | -12% | -6% |
+
+- **Each step away from advanced factories has helped:** 14 extractors, then 20, then 28. With 28, Harrow has 17 thousand metal of land army at 12 minutes against
+  Q-Uber's 7.8. From about 18 minutes Q-Uber's advanced extractors outgrow it, so the next question is when to go advanced after all.
+- **Pacific is the weak map:** 1-12. The others run from 41% to 94%.
+
+### Series p10o, and how early the launch pad comes
+
+Stopped after 95 of 256 games, when three of the eight maps were all but complete. Effects on the score (±9%): advanced factory from 28 extractors, not 20, +7%;
+an early launch pad +6%; orbital factories and lasers +4%; less land production once the land is won +2%; anti-nukes 0%; Avengers -6%; five unit cannons, not
+two, -8%; nuclear launchers -12%.
+
+**It was stopped for a reason that turned out to be wrong.** In three recorded games the home planet's teleporter came at 360 s, at 600 s, and never, and the
+condition on Harrow's home entry was blamed. Probes then showed that this condition passes in time (G32 in [documentation-gaps.md](documentation-gaps.md)).
+What decides it is the launch pad. Games with two or more finished teleporters, on the same three maps:
+
+| Version | At 7 minutes | At 10 minutes | Q-Platinum at 10 minutes |
+|---|---|---|---|
+| p10o without the early pad (46 games) | 0% | 7% | 52% |
+| p10o with it (47 games) | 57% | 94% | 74% |
+
+The early pad costs army at 11 and 13 minutes (lead -0.37 ±0.09), and the score didn't show a clear gain in 95 games. Series p11o, on all eight maps, tests it again
+with a higher priority for the home teleporter in every version.
+
+### Series p11o
+
+All eight Orbital maps, both seats, 255 games that count. The score is the measure, because most of these changes act after 13 minutes.
+
+| Change | Score | Lead |
+|---|---|---|
+| Home teleporter raised with the launch pad | +10% ±5 | -0.04 ±0.07 |
+| Early launch pad | +7% ±5 | -0.39 ±0.06 |
+| Less land production, once the land is won | -1% ±5 | +0.04 ±0.07 |
+| Two orbital fabbers may travel at once | -2% ±5 | +0.01 ±0.07 |
+| Fewer factories | -3% ±5 | -0.04 ±0.07 |
+| Three land fabbers follow the orbital fabber, not one | -3% ±5 | +0.05 ±0.07 |
+| More advanced fabbers and advanced extractors | -6% ±5 | -0.03 ±0.07 |
+| Two launch pads | -8% ±5 | -0.06 ±0.07 |
+
+- **With the first two, Harrow scored 67% of 64 games:** Scarred Sands 100%, Basilica 94%, EVAK-TWO 88%, Roc 88%, Duelist System 71%, Experiencia 62%, Hemlock 38%,
+  EVAK 0%.
+- **EVAK and Hemlock are lost on the ground,** on the first planet, before the others matter. EVAK has 16 metal spots for each side. At five minutes Harrow has more
+  fabbers there than Q-Platinum (8 against 5), and fewer factories (4 against 6) and less army. The early pad widens that gap.
+- **None of these versions could send an army without a request** (G28). The next version drops the entry that tried to.
+
+### Series p10g
+
+The 16 Land and Hybrid maps of p9g against Q-Uber, one seat for each version and map, to 35 minutes: 112-135, with 9 draws.
+
+| Change | Score | Lead | Land | Hybrid |
+|---|---|---|---|---|
+| Fabbers stop at five while the planet has no room to expand | +5% ±6 | +0.08 ±0.07 | +5% | +5% |
+| `neural_data_mod` 1.0, not 1.5 | +4% ±6 | +0.05 ±0.07 | +2% | +7% |
+| More Sparks, fewer grenadiers and Infernos | +3% ±6 | 0.00 ±0.07 | +5% | +1% |
+| Attack groups from 8 and 20 units, not 12 and 28 | -5% ±6 | -0.01 ±0.07 | +5% | -15% |
+| Advanced factory when metal is stored | -11% ±6 | -0.10 ±0.07 | -20% | -2% |
+| Advanced factory when the army is well ahead | -11% ±6 | -0.05 ±0.07 | -5% | -16% |
+| Advanced factory when no metal spot is free | -12% ±6 | -0.06 ±0.07 | -14% | -10% |
+| More factories for each extractor | -11% ±6 | -0.27 ±0.07 | -20% | -1% |
+
+- **Every way of going advanced sooner loses games,** as in the three series before it. The rule stays at 28 extractors.
+- **The five bad changes hide the base.** A fit of all eight puts the version without any of them at 64%, and with the first three at 76%. Such a fit flatters the
+  settings that it picks, so the milestone games are the test.
+- **Pacific is lost every time:** 0 of 16. Outreach is won 15 times of 16, and the others run from 25% to 62%.
+
+## Settings of the recent versions
+
+These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.
+Since then, `build.py` holds only the options in use, and its defaults are version m1. The scripts that read the game logs for this page are at that
+commit too.
+
+- **p4 a, the best so far against Q-Platinum:** `deep_rule=4 vfab=2 grid=2 umb=0.8 anti=1 sky=24 sink=2 late_cap=45 late=4 away=1 cross2=2 swim=2 sea_n=2 wet=1`
+- **p4 b:** p4 a and `pad_mex=16 pad_fac=5 cannon=1 recon=2 sea2=1 sea_fab=4`
+- **p5:** p4 a and `float_silo=2`, and then:
+  - `c`, more small raids: `sortie=4`
+  - `e`, leaner build: `fab_early=5 fab_max=8 air_fab=2 tower=0.08 pw_mex=0.45`
+  - `es`: both
+  - `d`, smaller attack groups: `att_min=7 att_mid=18 att_big=40`
+- **p6:** p4 a, and then:
+  - `s`, inner bases first: `mine_sort=FromMainBase mine_n=4`
+  - `w`, earlier ships and fewer air fabbers: `sea_open=3 shore=6 dive=4 wet_fab=3`
+  - `sw`: both, and `land_fab=7`
+  - `x`, slower new bases: `exp_delay=45`
+- **p7:** p4 a, and then any of:
+  - `Mex`: `dc_fac=2 deep_com=5 dc_m=0`
+  - `Fleet`: `fleet_min=2 fleet_pool=3`
+  - `Tower`: `tower=0.05 flak=0.1 flak_n=1`
+  - `AirFab`: `air_fab=2 dive=4 wet_fab=3`
+  - `AdvLate`: `adv_mex=14`
+- **p8h:** p4 a and `fleet_min=2 fleet_pool=3 tower=0.05 flak=0.1 flak_n=1 adv_mex=14`, and then any of:
+  - `Ship`: `frig=0.15 subs=0.4`
+  - `Works`: `fac_per_mex=0.35 fac_hot=0.6`
+  - `Power`: `pw_mex=0.42 pw_cap=0.75`
+  - `Shore`: `shore=6 shore_fac=2`
+  - `Later`: `adv_mex=20`
+- **p8o:** p4 a and `fleet_min=2 fleet_pool=3 tower=0.05 flak=0.1 flak_n=1 adv_mex=14 won=0.35`, and then any of:
+  - `Early`: `pad_mex=12`
+  - `Sky`: `pads=2 fleet_sky=30`
+  - `Yard`: `yard=1 lasers=6`
+  - `Cannon`: `won_cannon=2 recon=1`
+  - `Hold`: `won_hold=40`
+  - `Follow`: `step2=1`
+  - `Expd`: `expd=10`
+  - `Away`: `com_away=1`
+- **p9g:** p4 a and `fleet_min=2 fleet_pool=3 tower=0.05 flak=0.1 flak_n=1 adv_mex=20 shore=6 shore_fac=2`, and then any of:
+  - `Later`: `adv_mex=28`
+  - `Ships`: `sea_r=0.6 sea_max=8 shore=4`
+  - `NoTow`: `tower=0 flak=0.04`
+  - `Fabs`: `fab_early=8 fab_max=14`
+  - `NoRaid`: `raid=0`
+  - `Big`: `att_min=20 att_mid=40`
+  - `NoBomb`: `bombers=0 air_more=0.2`
+  - `Power`: `pw_mex=0.42 pw_cap=0.75`
+- **p10o:** p4 a and `fleet_min=2 fleet_pool=3 tower=0.05 flak=0.1 flak_n=1 adv_mex=20 shore=6 shore_fac=2 won=0.35 won_cannon=2 recon=1 raid=0`, and then any of:
+  - `Silo`: `won_silo=3`
+  - `Hold`: `won_hold=40`
+  - `Sky`: `won_sky=60`
+  - `Beam`: `won_yard=2 lasers=10`
+  - `Shld`: `won_shield=2`
+  - `Guns`: `won_cannon=5`
+  - `Crowd`: `crowd=1`
+  - `Later`: `adv_mex=28`
+- **p11o:** p10o's base with `adv_mex=28 gate_any=1 step2=1`, and then any of:
+  - `Gate`: `gate_any=2`
+  - `Step`: `step2=3`
+  - `Two`: `settle_n=2`
+  - `Crowd`: `crowd=1`
+  - `Back`: `pads=2`
+  - `Deep`: `hands2=4 deep_n=5`
+  - `Lean`: `fac_per_mex=0.3 fac_hot=0.6`
+  - `Hold`: `won_hold=40`
+- **p10g:** p9g's base with `adv_mex=28 raid=0`, and then any of:
+  - `Bank`: `adv_bank=0.5`
+  - `Lead`: `adv_lead=0.6`
+  - `Full`: `adv_full=10`
+  - `Small`: `att_min=8 att_mid=20`
+  - `Free`: `fab_free=5`
+  - `Works`: `fac_per_mex=0.6 fac_hot=1.2`
+  - `Nerve`: `neural=1.0`
+  - `Mix`: `spark=0.6 gren=0.15 inferno=0.2`
+- **m1, the first version for all three map types:** p10g's base with `Free`, `Nerve`, and `Mix`, p11o's `Gate` and `Crowd`, `step2=1 won=0.35 won_cannon=2 recon=1`, and
+  `cross2=0`.

@@ -1,108 +1,246 @@
-"""Headless match runner. python play.py --a harrow --b Absurd --maps all --jobs 4 --out dev1 [--draw 3600]
+"""Headless match runner. python play.py --a v/mine --b Absurd --maps dev --jobs 4 --out dev1 [--draw 3600]
+A name can end in @legion, @bugs or @exiles, for example qUber@legion: that side then plays the faction. setup.py --factions gets the mods.
 Sides are swapped: every map is played with A in army 0 and again in army 1 (unless --half)."""
-import argparse, ctypes, json, os, re, shutil, subprocess, sys, time, zipfile, threading, queue, hashlib
-from paths import LOCAL, PA, TOOLS, WORK
+import argparse
+import ctypes
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import threading
+import time
+import zipfile
+
+from games import in_lanes, pools, tidy
+from paths import LOCAL, PA, WORK
+from stats import read_json, table, unit_list
+
 SERVER = os.path.join(PA, "bin_x64", "server.exe")
-CMD = "/pa/units/commanders/imperial_delta/imperial_delta.json"
-POOL = ["Dire Strait","Basilica","Friction","Scavenger's Recluse","Skaro","Faren","Molten Fortress","Lugaan","Outreach","Twin Peaks","Alloy","Superbowl","Plenty","Bayrange","Aquilaris","Phang Shores LE","TheClassyBarren"]
-SYSTEMS = {s["name"]: s for s in json.load(open(os.path.join(PA, r"media\ui\main\shared\default_systems.json"), encoding="utf8"))}
-OPP = json.load(open(os.path.join(LOCAL, "opponents.json"), encoding="utf8"))
-OPTS = dict(dynamic_alliances=False, dynamic_alliance_victory=False, eradication_mode=False, eradication_mode_sub_commanders=False, eradication_mode_factories=False, eradication_mode_fabricators=False, bounty_mode=False, bounty_value=0.2, sandbox=False, listen_to_spectators=False, game_type="FreeForAll", land_anywhere=False, sudden_death_mode=False, shuffle_landing_zones=False)
+SYSTEMS = os.path.join(PA, "media", "ui", "main", "shared", "default_systems.json")
+COMMANDERS = {"": "/pa/units/commanders/imperial_delta/imperial_delta.json", "legion": "/pa/units/commanders/l_overwatch/l_overwatch.json",
+              "bugs": "/pa/units/commanders/bug_commander/bug_commander.json", "exiles": "/pa/units/commanders/exiles_maxim/exiles_maxim.json"}
+COLOURS = ([[210, 50, 44], [51, 151, 197]], [[182, 54, 182], [219, 217, 37]])
+LOBBY = {"dynamic_alliances": False, "dynamic_alliance_victory": False, "eradication_mode": False, "eradication_mode_sub_commanders": False,
+         "eradication_mode_factories": False, "eradication_mode_fabricators": False, "bounty_mode": False, "bounty_value": 0.2, "sandbox": False,
+         "listen_to_spectators": False, "game_type": "FreeForAll", "land_anywhere": False, "sudden_death_mode": False, "shuffle_landing_zones": False}
+MESSAGE = re.compile(r"AIM (\w+) (.*)$")
+DETAILS = ("unit", "army", "sim", "stats", "fatal")
 
-COSTS = {r[1]: r[2] for r in json.load(open(os.path.join(LOCAL, "units.json"))) if 'Commander' not in r[13]}
 
-def zip_tree(src, dst):
-    with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED, compresslevel=1) as z:
-        for d, _, fs in os.walk(src):
-            for f in fs:
-                p = os.path.join(d, f); z.write(p, os.path.relpath(p, src).replace("\\", "/"))
+def faction(name):
+    return name.partition("@")[2]
 
-def entrant(name):
-    """-> (personality dict, [zip source dirs])"""
-    if name in OPP:
-        return OPP[name], ([os.path.join(LOCAL, "src", "queller"), os.path.join(LOCAL, "src", "aibf")] if name.startswith("qU") or name[0] == "q" else [])
-    d = os.path.join(WORK, name)          # a folder with personality.json and pa/
-    p = json.load(open(os.path.join(d, "personality.json"), encoding="utf8"))
-    return p, [d]
 
-def play(gid, a, b, mapname, out, args, port):
-    gdir = os.path.join(out, gid); dl = os.path.join(gdir, "dl")
-    if os.path.exists(gdir): shutil.rmtree(gdir)
-    os.makedirs(dl)
-    pers, zips, mounts = [], [], []
-    for n in (a, b):
-        p, srcs = entrant(n); pers.append(p)
-        for s in srcs:
-            if s not in zips: zips.append(s)
-    for i, s in enumerate(zips):
-        z = "m%d.zip" % i
-        shutil.copyfile(args.zipcache[s], os.path.join(dl, z)); mounts.append(["/download/" + z, "/"])
-    sysm = json.loads(json.dumps(SYSTEMS[mapname]))
-    armies = []
-    for i, n in enumerate((a, b)):
-        armies.append(dict(slots=[dict(name="%s_%d" % (n.replace("/", "-"), i), commander=CMD, client=None, army=i, slot=0, ai=True, personality=pers[i], landing_policy="no_restriction", creator=False)],
-            alliance_group=0, spec_tag="", color=[[210, 50, 44], [51, 151, 197]] if i == 0 else [[182, 54, 182], [219, 217, 37]], color_index=i, econ_rate=args.econ, personality=pers[i], landing_policy="no_restriction"))
-    cfg = dict(game=dict(armies=[dict(slots=["player"], alliance_group=0, spec_tag="")] * 2, system=sysm, enable_lan=False, spectators=0, password="", friends=[], blocked=[], public=False, players=2, vs_ai=False, game_options=OPTS),
-        armies=armies, players={}, ranked=False, match=dict(adj=args.adj, costs=COSTS, speed=args.speed, sample=args.sample, draw=args.draw, describe=args.describe))
-    json.dump(cfg, open(os.path.join(dl, "match.json"), "w"))
-    cmd = [SERVER, "--headless", "--state", "ai_match"] + (["--no-waiting"] if not args.speed else []) + [ "--disable-replays", "--disable-upnp", "--port", str(port), "--output-dir", gdir, "--download-dir", dl + "\\",
-        "--userdatadir", gdir, "--scripturl", os.path.join(LOCAL, "server-script").replace("\\", "/") + "/", "--mount-zips", json.dumps(mounts), "--max-threads", str(args.threads), "--mt-enabled", "--ai-log", "--squelch-messages"]
-    if args.debug: cmd.append("--ai-debug")
-    t0 = time.time(); logf = open(os.path.join(gdir, "stdout.txt"), "w", encoding="utf8", errors="replace")
-    pr = subprocess.Popen(cmd, stdout=logf, stderr=subprocess.STDOUT, cwd=os.path.dirname(SERVER), creationflags=subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS)
-    try: ctypes.windll.kernel32.SetProcessAffinityMask(int(pr._handle), 0xFFFF)
-    except Exception as e: print('affinity', e)
-    try: pr.wait(args.wall)
-    except subprocess.TimeoutExpired: pr.kill(); pr.wait()
-    logf.close(); shutil.rmtree(dl, ignore_errors=True)
-    res = dict(gid=gid, a=a, b=b, map=mapname, wall=round(time.time() - t0), rc=pr.returncode, result="void", t=None)
-    samples = []
-    for line in open(os.path.join(gdir, "stdout.txt"), encoding="utf8", errors="replace"):
-        m = re.search(r"AIM (\w+) (.*)$", line)
-        if not m: continue
-        try: o = json.loads(m.group(2))
-        except ValueError: continue
-        if m.group(1) == "sample": samples.append(o)
-        if m.group(1) in ("unit", "army", "sim", "stats", "fatal"): res[m.group(1)] = o
-        if m.group(1) == "result":
-            d = o["defeated"]; res["t"] = o["t"]
-            res["result"] = "draw" if d[0] == d[1] else ("B" if d[0] else "A")
-    json.dump(samples, open(os.path.join(gdir, "samples.json"), "w"))
-    return res
+def zip_tree(folder, target):
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=1) as z:
+        for place, _, names in os.walk(folder):
+            for name in names:
+                path = os.path.join(place, name)
+                z.write(path, os.path.relpath(path, folder).replace("\\", "/"))
+
+
+class Entrants:
+    """Personalities and files, by name: an opponent, or a folder under work/ with personality.json and pa/"""
+
+    def __init__(self, names):
+        self.opponents = read_json(os.path.join(LOCAL, "opponents.json"))
+        self.names = names
+        for name in names:
+            missing = [source for source in self.sources(name) if not os.path.isdir(source)]
+            if missing or not self.personality(name):
+                sys.exit("%s isn't an opponent or a version%s" % (name, ": no " + ", ".join(missing) if missing else ""))
+        self.zips = {}   # a source folder: its zip
+
+    def personality(self, name):
+        plain = name.partition("@")[0]
+        return self.opponents.get(plain) or read_json(os.path.join(WORK, plain, "personality.json"))
+
+    def sources(self, name):
+        plain = name.partition("@")[0]
+        mods = [faction(name)] if faction(name) else []
+        if plain not in self.opponents:
+            return [os.path.join(WORK, plain)] + [os.path.join(LOCAL, "src", mod) for mod in mods]
+        return [os.path.join(LOCAL, "src", mod) for mod in (["queller", "aibf"] if plain.startswith("q") else []) + mods]
+
+    def zip_all(self, folder):
+        for name in self.names:
+            for source in self.sources(name):
+                if source not in self.zips:
+                    self.zips[source] = os.path.join(folder, "_z%d.zip" % len(self.zips))
+                    zip_tree(source, self.zips[source])
+
+    def mounts(self, pair, folder):
+        """Copies a game's files into its download folder. The last mount wins, and AI Bugfixes must win over the faction mods."""
+        sources = sorted({s: None for name in pair for s in self.sources(name)}, key=lambda s: os.path.basename(s) not in COMMANDERS)
+        out = []
+        for i, source in enumerate(sources):
+            shutil.copyfile(self.zips[source], os.path.join(folder, "m%d.zip" % i))
+            out.append(["/download/m%d.zip" % i, "/"])
+        played = sorted({faction(name) for name in pair} - {""})
+        if played:   # each mod ships the whole unit list, so two of them need a merged one
+            units = unit_list() + [unit for mod in played for unit in unit_list(mod)]
+            with zipfile.ZipFile(os.path.join(folder, "units.zip"), "w") as z:
+                z.writestr("pa/units/unit_list.json", json.dumps({"units": units}))
+            out.append(["/download/units.zip", "/"])
+        return out
+
+
+def army(name, seat, personality, econ):
+    slot = {"name": "%s_%d" % (re.sub(r"[/@]", "-", name), seat), "commander": COMMANDERS[faction(name)], "client": None, "army": seat, "slot": 0, "ai": True,
+            "personality": personality, "landing_policy": "no_restriction", "creator": False}
+    return {"slots": [slot], "alliance_group": 0, "spec_tag": "", "color": COLOURS[seat], "color_index": seat, "econ_rate": econ, "personality": personality,
+            "landing_policy": "no_restriction"}
+
+
+def match_config(armies, system, args):
+    """What ai_match.js reads: the lobby's game description, the armies, and how to run the match"""
+    lobby = {"armies": [{"slots": ["player"], "alliance_group": 0, "spec_tag": ""}] * 2, "system": system, "enable_lan": False, "spectators": 0,
+             "password": "", "friends": [], "blocked": [], "public": False, "players": 2, "vs_ai": False, "game_options": LOBBY}
+    return {"game": lobby, "armies": armies, "players": {}, "ranked": False,
+            "match": {"adj": args.adj, "costs": args.costs, "speed": args.speed, "sample": args.sample, "draw": args.draw, "describe": args.describe}}
+
+
+def command(folder, downloads, mounts, port, args):
+    out = [SERVER, "--headless", "--state", "ai_match", "--disable-replays", "--disable-upnp", "--port", str(port), "--output-dir", folder,
+           "--download-dir", downloads + "\\", "--userdatadir", folder, "--scripturl", os.path.join(LOCAL, "server-script").replace("\\", "/") + "/",
+           "--mount-zips", json.dumps(mounts), "--max-threads", str(args.threads), "--mt-enabled", "--ai-log", "--squelch-messages"]
+    return out + (["--ai-debug"] if args.debug else []) + ([] if args.speed else ["--no-waiting"])
+
+
+def run_server(line, log, wall, cores):
+    """Runs one match below normal priority. cores: a mask of the processors that it may use. Returns the exit code."""
+    with open(log, "w", encoding="utf8", errors="replace") as out:
+        server = subprocess.Popen(line, stdout=out, stderr=subprocess.STDOUT, cwd=os.path.dirname(SERVER),
+                                  creationflags=subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS)
+        try:
+            ctypes.windll.kernel32.SetProcessAffinityMask(int(server._handle), ctypes.c_size_t(cores))
+            return server.wait(wall)
+        except subprocess.TimeoutExpired:
+            return None
+        finally:
+            server.kill()   # nothing happens when it has ended
+            server.wait()
+
+
+def messages(lines):
+    """(kind, content) for each line that ai_match.js wrote"""
+    for found in filter(None, map(MESSAGE.search, lines)):
+        try:
+            yield found.group(1), json.loads(found.group(2))
+        except ValueError:   # another line cut into this one
+            continue
+
+
+def outcome(first_lost, second_lost):
+    if first_lost == second_lost:
+        return "draw"
+    return "B" if first_lost else "A"
+
+
+def read_log(lines):
+    """The outcome and the samples in a server log. A match that never ended is void."""
+    out, samples = {"result": "void", "t": None}, []
+    for kind, content in messages(lines):
+        if kind == "sample":
+            samples.append(content)
+        elif kind in DETAILS:
+            out[kind] = content
+        elif kind == "result":
+            out["t"] = content["t"]
+            out["result"] = outcome(*content["defeated"])
+    return out, samples
+
+
+def play(game, folder, entrants, args):
+    """One game. game: number, name, both sides, and map"""
+    number, gid, pair, map_name = game
+    folder = os.path.join(folder, gid)
+    downloads = os.path.join(folder, "dl")
+    shutil.rmtree(folder, ignore_errors=True)
+    os.makedirs(downloads)
+    armies = [army(name, seat, entrants.personality(name), args.econ) for seat, name in enumerate(pair)]
+    with open(os.path.join(downloads, "match.json"), "w", encoding="utf8") as f:
+        json.dump(match_config(armies, args.systems[map_name], args), f)
+    line = command(folder, downloads, entrants.mounts(pair, downloads), args.port + number, args)
+    log = os.path.join(folder, "stdout.txt")
+    started = time.time()
+    code = run_server(line, log, args.wall, args.cores)
+    shutil.rmtree(downloads, ignore_errors=True)
+    out = {"gid": gid, "a": pair[0], "b": pair[1], "map": map_name, "wall": round(time.time() - started), "rc": code}
+    with open(log, encoding="utf8", errors="replace") as f:
+        ended, samples = read_log(f)
+    with open(os.path.join(folder, "samples.json"), "w", encoding="utf8") as f:
+        json.dump(samples, f)
+    out.update(ended)
+    out["winner"] = {"A": pair[0], "B": pair[1]}.get(out["result"], out["result"])
+    return out
+
+
+def schedule(first, second, maps, half):
+    """(number, name, sides, map) for every game: each map from both seats, or from one"""
+    turns = [(name, swap) for name in maps for swap in ((0,) if half else (0, 1))]
+    return [(i, "%02d-%s-%d" % (i, re.sub(r"\W+", "", name), swap), (second, first) if swap else (first, second), name)
+            for i, (name, swap) in enumerate(turns, 1)]
+
+
+def total(results, me, other):
+    won, lost, drawn, void = (sum(r["winner"] == who for r in results) for who in (me, other, "draw", "void"))
+    return "%s v %s: W%d L%d D%d void%d score %.1f%%" % (me, other, won, lost, drawn, void, 100 * (won + drawn / 2) / max(1, won + lost + drawn))
+
+
+def options(argv):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--a", default="mod")
+    ap.add_argument("--b", default="Absurd")
+    ap.add_argument("--maps", default="dev", help="a pool from pools.json, or names with | between them")
+    ap.add_argument("--jobs", type=int, default=4)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--draw", type=int, default=3600)
+    ap.add_argument("--half", action="store_true")
+    ap.add_argument("--sample", type=int, default=30)
+    ap.add_argument("--econ", type=float, default=1.0)
+    ap.add_argument("--debug", action="store_true")
+    ap.add_argument("--describe", action="store_true")
+    ap.add_argument("--wall", type=int, default=1500)
+    ap.add_argument("--threads", type=int, default=4)
+    ap.add_argument("--speed", type=float, default=20)
+    ap.add_argument("--adj", type=float, default=0, help="end a game when one side is worth this many times the other for 4 checks 30 s apart, after 600 s")
+    ap.add_argument("--port", type=int, default=21000)
+    args = ap.parse_args(argv)
+    args.a, args.b = tidy(args.a), tidy(args.b)
+    return args
+
+
+def main(argv=None):
+    args = options(argv)
+    maps = pools().get(args.maps) or [name.strip() for name in args.maps.split("|")]
+    args.cores = int(os.environ.get("HARROW_CORES", "0xFFFF"), 0)
+    args.costs = {path: unit[2] for path, unit in table().items() if "Commander" not in unit[13]}
+    args.systems = {system["name"]: system for system in read_json(SYSTEMS)}
+    unknown = [name for name in maps if name not in args.systems]
+    if unknown:
+        sys.exit("not a pool or a map: " + ", ".join(unknown))
+    placed = [name for name in maps if any(planet.get("units") for planet in args.systems[name]["planets"])]
+    if placed:
+        sys.exit("maps with neutral or hostile units already on them: " + ", ".join(placed))
+    out = os.path.join(WORK, "games", args.out)
+    os.makedirs(out, exist_ok=True)
+    entrants = Entrants((args.a, args.b))
+    entrants.zip_all(out)
+    results, writing = [], threading.Lock()
+
+    def work(game):
+        done = play(game, out, entrants, args)
+        with writing:
+            results.append(done)
+            with open(os.path.join(out, "results.json"), "w", encoding="utf8") as f:
+                json.dump(results, f, indent=1)
+        print("%-28s winner=%-10s t=%s wall=%ss rc=%s" % (done["gid"], done["winner"], done["t"], done["wall"], done["rc"]), flush=True)
+    in_lanes(work, schedule(args.a, args.b, maps, args.half), args.jobs)
+    print(total(results, args.a, args.b))
+
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--a", default="mod"); ap.add_argument("--b", default="Absurd"); ap.add_argument("--maps", default="all"); ap.add_argument("--jobs", type=int, default=4)
-    ap.add_argument("--out", required=True); ap.add_argument("--draw", type=int, default=3600); ap.add_argument("--half", action="store_true"); ap.add_argument("--sample", type=int, default=30)
-    ap.add_argument("--econ", type=float, default=1.0); ap.add_argument("--debug", action="store_true"); ap.add_argument("--describe", action="store_true"); ap.add_argument("--wall", type=int, default=1500)
-    ap.add_argument("--threads", type=int, default=4); ap.add_argument("--speed", type=float, default=20); ap.add_argument("--adj", type=float, default=0, help="end a game when one side is worth this many times the other for 4 checks 30 s apart, after 600 s"); ap.add_argument("--port", type=int, default=21000)
-    args = ap.parse_args()
-    POOLS = json.load(open(os.path.join(TOOLS, "pools.json")))
-    maps = POOL if args.maps == "all" else POOLS[args.maps] if args.maps in POOLS else [m.strip() for m in args.maps.split("|")]
-    placed = [m for m in maps if any(p.get("units") for p in SYSTEMS[m]["planets"])]
-    if placed: sys.exit("maps with neutral or hostile units already on them: " + ", ".join(placed))
-    out = os.path.join(WORK, "games", args.out); os.makedirs(out, exist_ok=True)
-    args.zipcache = {}
-    for n in (args.a, args.b):
-        for s in entrant(n)[1]:
-            if s not in args.zipcache:
-                z = os.path.join(out, "_z%d.zip" % len(args.zipcache)); zip_tree(s, z); args.zipcache[s] = z
-    jobs = queue.Queue(); k = 0
-    for i, m in enumerate(maps):
-        for swap in ([0] if args.half else [0, 1]):
-            x, y = (args.b, args.a) if swap else (args.a, args.b); k += 1
-            jobs.put((k, "%02d-%s-%d" % (k, re.sub(r"\W+", "", m), swap), x, y, m, swap))
-    lock = threading.Lock(); results = []
-    def lane(n):
-        while True:
-            try: k, gid, x, y, m, swap = jobs.get_nowait()
-            except queue.Empty: return
-            r = play(gid, x, y, m, out, args, args.port + k)
-            r["winner"] = r["result"] if r["result"] in ("draw", "void") else (args.a if (r["result"] == "A") != bool(swap) else args.b)
-            with lock:
-                results.append(r); json.dump(results, open(os.path.join(out, "results.json"), "w"), indent=1)
-                print("%-28s winner=%-10s t=%s wall=%ss rc=%s" % (gid, r["winner"], r["t"], r["wall"], r["rc"]), flush=True)
-    ts = [threading.Thread(target=lane, args=(n,)) for n in range(args.jobs)]
-    [t.start() for t in ts]; [t.join() for t in ts]
-    w = sum(r["winner"] == args.a for r in results); l = sum(r["winner"] == args.b for r in results); d = sum(r["winner"] == "draw" for r in results); v = sum(r["winner"] == "void" for r in results)
-    print("%s v %s: W%d L%d D%d void%d score %.1f%%" % (args.a, args.b, w, l, d, v, 100 * (w + d / 2) / max(1, w + l + d)))
+    main()

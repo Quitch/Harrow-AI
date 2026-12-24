@@ -5,6 +5,11 @@ The gaps are against the documentation as it stood on 2026-12-23. Unless an entr
 
 Format: what I needed / where I looked / what was missing or wrong / how it was settled.
 
+Now in the Queller AI documentation (2026-12-24): G1 ([#446](https://github.com/Quitch/Queller-AI/pull/446)); G3, G5, G11, G12, G14, G19, G21,
+G24, G27 and G32 ([#447](https://github.com/Quitch/Queller-AI/pull/447)); G2 ([#448](https://github.com/Quitch/Queller-AI/pull/448)); G28,
+G29, G30 and G31 ([#449](https://github.com/Quitch/Queller-AI/pull/449)), from the developers' answers of 2026-12-24. Waiting for an answer from PA's
+developers, asked on 2026-12-24: G21, G25 and G26.
+
 ## Confirmed
 
 ### G1. A fresh game does not create its AI brains where the docs say
@@ -23,6 +28,8 @@ Format: what I needed / where I looked / what was missing or wrong / how it was 
   plays a full match with no client, at 10 to 20 times real time, five to seven at once on one PC. See `tools/`.
 - Trap worth documenting: `--no-waiting` lets the sim outrun the AI. At sim 60 an Absurd mirror on Alloy had 4 and 5
   units, against 8 and 8 at speeds 3, 10 and 20. Speeds 3 to 20 match speed 1.
+- Trap worth documenting: with `--mount-zips` the last zip mounted wins a file that two of them ship. A Legion side played beside a Bug
+  side never built anything while the Bug mod's unit list was mounted after the merged one.
 - Trap worth documenting: `sim.units` in a server script holds only the units the script made. Count with
   `army.unitsOfAnyType(['Mobile', 'Structure'])`.
 
@@ -38,12 +45,24 @@ Format: what I needed / where I looked / what was missing or wrong / how it was 
   against Idle, dropping `task_type` from the extractor entries gave 78 against 74 metal/s at 3:00 and 150 against 142 at 5:00
   (small sample), and 3 extractors at 1:00 on Alloy against 1.
 
-### G5. A fabber entry whose builder cannot build it is retried for ever
-- Docs: the refused order is described for factories only (`FactoryManager: Attempted to order a factory`).
-- Found: the same thing happens to fabbers: `FabberManager: Attempted to order a fabber [..] to build [..], which it is
-  not able to do.` In one 15-minute game, 1,300 such orders. The entry stays the highest that passes, so the fabber does
-  nothing else. `CanFindPlaceToBuild` passes for a unit the builder cannot build. Only `buildable_types` says who can build
-  what: the Commander cannot build a radar or a Pelter, and each basic fabber can build only its own kind's advanced factory.
+### G5. What a fabber does with an entry its builder can't build
+- Docs: the refused order is described for factories only (`FactoryManager: Attempted to order a factory`). For a fabber they give the PA developers' reading,
+  not run in a game: with a normal entry the fabber skips to the next one, and with `AreaBuild` it probably never reaches the entries below.
+- **This entry first said that the fabber does nothing else after a refused order. That was wrong** for a normal entry. It came from one 15-minute game with
+  1,300 refused orders, where nothing isolated the cause.
+- Tested on 2026-12-24, build 124757, v Idle, four minutes on Canyon and Haze. Each version had one extra entry at the top of its fabber list, for an advanced
+  vehicle factory that its named builder can't build:
+
+  | Extra entry | Refused orders in the log | Extractors | Power plants |
+  |---|---|---|---|
+  | none | 0 and 0 | 13 and 13 | 7 and 6 |
+  | default task, bot fabbers | 82 and 53 | 13 and 13 | 7 and 6 |
+  | default task, the Commander | 31 and 50 | 13 and 13 | 7 and 6 |
+  | `AreaBuild`, bot fabbers | 0 and 0 | 4 and 4 | 3 and 3 |
+  | `AreaBuild`, the Commander | 0 and 0 | 9 and 7 | 6 and 7 |
+
+- So a normal entry costs only the log line, and an `AreaBuild` entry stops its builder with nothing in the log.
+- `CanFindPlaceToBuild` passes for a unit the builder can't build.
 
 ### G6. The base-status rule is documented, but not what it means for play
 - Docs: ordinary fabbers only try Active bases, and any enemy `AntiSurface` reach over a base makes it Alerted.
@@ -206,3 +225,65 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
     Both enemy Commanders lived. Whether they were inside the blast was not seen.
   - A platoon with two launchers did not wait for both: the first missile to finish was fired by itself.
 - So the task seems to want a target worth more than a Commander alone. What it wants, and whether it ever aims two missiles at one Commander, is not written down.
+
+### G26. When the Commander-evacuation tests come true is not written down
+- Docs: `WantCommanderOffPlanet` says only that it is false when the personality switches danger responses off, and `WantCommanderOffPlanetByTeleporter`
+  that it is the same check for a teleporter. `ai-engine.md` says that a Commander leaves a planet only through a build item.
+- `ai-engine.md` does describe a danger check: enemy `Land` and `Naval` threat within the base outer radius of the Commander, against half the Commander's own
+  `Land`. It says that the Commander then keeps closer to its rally point. Whether the evacuation tests use the same check is not stated, so an author cannot tell a wrong entry from a test that
+  never fires. It matters: Q-Platinum's Commander left through a teleporter at about 830 s in recorded games, and then lived on almost undefended for 10 minutes.
+
+### G27. A parked orbital fabber does not stop `PlanetWithoutFabberWithTeleporter`
+- Docs: the test is "true when another live planet has the AI's teleporter, but no fabber on it and none in transit to it". They do not say whether an orbital
+  fabber counts, and the note on `PlanetWithoutPresence` is explicit that there it does not.
+- **This entry first said that a parked orbital fabber seems to count. That was wrong**, and was marked as inferred. Tested on 2026-12-24 (G32): the test passed
+  for minutes with an orbital fabber beside the teleporter on both other planets. It went false when a land fabber set off.
+
+### G28. A teleport platoon whose conditions pass can stay at home, and nothing is logged
+- In debug logs all the conditions of a `TeleportLandToPlanet` entry passed for thousands of ticks while no platoon left. In those games no other planet had
+  a finished teleporter of Harrow's.
+- Docs: they do not say that the task looks for its own destination after the conditions pass, or that a task without one is dropped with no log line.
+- Worth a line: for each task that moves units between planets, what makes a planet a valid destination.
+- **Answered by the developers on 2026-12-24:** the task goes only to a planet with an open land-unit request, and needs a finished teleporter on both planets.
+  Without them the platoon disbands on its first step.
+- **Tested the same day,** Harrow v Idle on Piratical System: the conditions of an entry that didn't ask for a request passed at about 3,900 checks and nothing
+  crossed. The army left when the other planet asked, and not before.
+
+### G29. What the priority rule on unit requests means for an army at home
+- Docs: `OtherPlanetNeedsLandUnitAssistance` has the rule. A planet with its own request sees another's only if that planet's priority is strictly higher.
+  The note on `OtherPlanetCanReceiveLandUnitAssistance` does not repeat it, and nothing says what follows from it.
+- What follows: a home planet that still holds one enemy raid has an open request of its own, so a large army there can be refused the crossing for most of a game.
+- **This entry first advised a second group that does not ask for a request. That was wrong.** Such a group can never cross (G28). What helps is to open the
+  request on the other planet: scout it, because a known enemy Commander always opens one.
+
+### G30. The `UnitCannon` task has no description
+- The vocabulary lists the name and one use. The docs cover what a Unit Cannon builds and how it scores as a threat, but not when the task fires it, which planet
+  it picks, or whether it needs to have seen that planet.
+- Seen: Harrow's loaded cannons rarely fired.
+- **Answered by the developers on 2026-12-24:** only a completely full cannon fires, and another one that is nearly full makes it wait. The target needs a known
+  enemy, something of value, and no known Umbrella or Stingray within 200. Any planet will do. Not tested in a game.
+
+### G31. How `NavalAttack` picks its target
+- The docs say that `CanAttackWithPoolUnits` skips the neural network for this task. They do not say what the platoon heads for, or what it does against a target
+  that stands on land out of its reach. This matters on every map with much water, where Harrow is weakest.
+- **Answered by the developers on 2026-12-24:** the task searches again from where the platoon is, by strength and not by a network. It never picks a base far
+  from water, and it can stop at the shore out of range, which is a known bug.
+- **Checked in the eight recorded games** ([testing.md](testing.md#eight-recorded-games)): ships that stop out of reach are rare there, so this isn't why Harrow
+  loses on water in the first 16 minutes.
+
+### G32. Settling another planet: which test is true at which step
+- Docs: each planet test has its own note, and nothing puts them in order. G14 asks for the same recipe.
+- **This entry first said that `PresenceOnOtherPlanet` can't pass until land fabbers have crossed. That was wrong.** It was read from the notes, and the test
+  below was run before it was published anywhere else.
+- Tested on 2026-12-24, build 124757, with probes on Harrow's home planet in four games: Basilica v Idle, with and without Harrow's entries that send land fabbers
+  across, and Basilica and Experiencia v Q-Platinum.
+
+  | Step | `PlanetWithoutPresence` | `PresenceOnOtherPlanet` | `PlanetWithoutFabberWithTeleporter` |
+  |---|---|---|---|
+  | Launch pad up, nothing sent | true | false | false |
+  | Orbital fabber on its way, or landed with no teleporter | true | **true** | false |
+  | Teleporter finished there, orbital fabber parked beside it | true | true | **true** |
+  | A land fabber on its way to, or on, every other planet | **false** | true | **false** |
+
+- With the crossing entries taken out, the third row held to the end of the game.
+- `UnitCount` of finished teleporters counts every planet, so it passes from the third row on.
