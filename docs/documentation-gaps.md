@@ -317,7 +317,8 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
   so the main base's own status doesn't decide it. A threat at any base may be enough.
 - What it means for an author: a group that waits for 28 or 55 units in the pool rarely forms once the enemy raids, however large the army is. It is a large
   part of the answer to G10.
-- Not asked yet: how many units it takes, what ends it, and whether the platoon builds or the response goes first. The questions are written.
+- Asked on 2026-12-24, no answer yet: how many units it takes, which bases count, what ends it, and whether the platoon builds or the response goes first.
+  The same message asks what each squad does.
 
 ### G35. Unit count rules don't apply to extractors
 - Docs: the `threat` rule "never applies to metal extractors or control points". Nothing says whether `unit_count_rules` do.
