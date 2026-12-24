@@ -379,6 +379,32 @@ games on such maps that side won 339 of the 340 that weren't drawn. On Orbital m
   8 of 8 on Fractured Islands, 6 of 8 on Riptide, and 3 of 8 on Pacific, against 4, 2, and 1. Fewer air fabbers and scouts, and naval factories closer together, made no
   difference.
 
+### Series orb1
+
+The same base on the eight Orbital maps, against Q-Uber, to 40 minutes. 128 games: 57-54 with 17 draws, **51%**.
+
+| Change | Score | Lead |
+|---|---|---|
+| No second fabber through a teleporter that doesn't ask whether the target has one (`step2=0`) | +9% ±8 | +0.15 ±0.08 |
+| Fewer Umbrellas | +7% ±8 | +0.17 ±0.08 |
+| A pad also when no metal spot is left at home, only if the enemy there is weaker | +7% ±8 | +0.05 ±0.08 |
+| No extractor builds at bases with an enemy near | +4% ±8 | -0.03 ±0.08 |
+| Advanced factories also from the 16th factory | +1% ±8 | -0.01 ±0.08 |
+| Anti-air in the squad `Defense` | -7% ±8 | -0.11 ±0.08 |
+| More factories where no metal spot is left | -9% ±8 | -0.08 ±0.08 |
+| Bots in a squad of their own that sidesteps | -9% ±8 | -0.09 ±0.08 |
+
+The first two are in every later version. No setting explains the maps: Basilica 3.5 and EVAK 4 of 16, EVAK-TWO 12 and Roc 10.5. Harrow won 43 of the 60
+decided games that ended before 20 minutes, and 14 of the 51 later ones.
+
+**Six recorded client games** (Hemlock, EVAK, and Basilica, every unit's position every 25 s) showed why:
+
+- **Q-Uber is on the next planet minutes before Harrow.** On Basilica its pad stood at about 60 s, and an orbital transport had put a fabber on another planet by
+  145 s. Harrow's pad stood after 180 s, and it sent an orbital fabber, which costs 1300 and got there at 300 to 410 s. A transport costs 200.
+- **Harrow won the three games in which it held another planet when Q-Uber's Commander came there.** In the two losses and the draw it never got a hold.
+- **Its army never crossed.** On Basilica 200 to 700 units stood on the first planet while Q-Uber had 50 to 100 extractors on the others. The cause is G39 in
+  [documentation-gaps.md](documentation-gaps.md).
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.
