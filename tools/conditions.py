@@ -134,6 +134,8 @@ def yard_wanted(p):
         wants.append(metal_banked(p["yard_m"]))
     if p["yard_army"]:
         wants.append(count(HOME_ARMY, ">=", p["yard_army"], False))
+    if p["yard_r"]:   # not while this planet is still fought over
+        wants.append(enemy_ratio("<", p["yard_r"]))
     return wants
 
 

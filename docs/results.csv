@@ -3514,3 +3514,129 @@ orb3,orb3-x10111101,qUber,Basilica,orbital,1,loss,20.2
 orb3,orb3-x11001001,qUber,Basilica,orbital,0,loss,19.6
 orb3,orb3-x11011110,qUber,Basilica,orbital,1,win,26.8
 orb3,orb3-x11110000,qUber,Basilica,orbital,0,loss,31.6
+orb4,orb4-x00001111,qUber,Basilica,orbital,0,draw,40.0
+orb4,orb4-x00001111,qUber,Duelist System,orbital,1,loss,23.1
+orb4,orb4-x00001111,qUber,EVAK-TWO,orbital,1,win,32.3
+orb4,orb4-x00001111,qUber,Hemlock,orbital,0,loss,16.7
+orb4,orb4-x00001111,qUber,Roc,orbital,1,win,27.6
+orb4,orb4-x00001111,qUber,EVAK,orbital,0,loss,24.7
+orb4,orb4-x00001111,qUber,Experiencia,orbital,1,loss,29.3
+orb4,orb4-x00001111,qUber,Scarred Sands,orbital,0,win,16.2
+orb4,orb4-x00011000,qUber,Duelist System,orbital,0,win,14.2
+orb4,orb4-x00011000,qUber,EVAK-TWO,orbital,0,loss,31.0
+orb4,orb4-x00011000,qUber,Basilica,orbital,1,win,25.2
+orb4,orb4-x00011000,qUber,Hemlock,orbital,1,win,13.3
+orb4,orb4-x00011000,qUber,Roc,orbital,0,loss,24.8
+orb4,orb4-x00011000,qUber,EVAK,orbital,1,win,27.0
+orb4,orb4-x00011000,qUber,Experiencia,orbital,0,loss,23.3
+orb4,orb4-x00011000,qUber,Scarred Sands,orbital,1,win,15.3
+orb4,orb4-x00100001,qUber,Duelist System,orbital,0,loss,15.6
+orb4,orb4-x00100001,qUber,EVAK-TWO,orbital,0,win,28.6
+orb4,orb4-x00100001,qUber,Basilica,orbital,1,win,19.1
+orb4,orb4-x00100001,qUber,Hemlock,orbital,1,loss,14.0
+orb4,orb4-x00100001,qUber,Roc,orbital,0,draw,40.0
+orb4,orb4-x00100001,qUber,EVAK,orbital,1,loss,36.2
+orb4,orb4-x00100001,qUber,Scarred Sands,orbital,1,loss,25.8
+orb4,orb4-x00110110,qUber,Duelist System,orbital,1,win,14.5
+orb4,orb4-x00110110,qUber,EVAK-TWO,orbital,1,win,33.3
+orb4,orb4-x00110110,qUber,Hemlock,orbital,0,loss,25.9
+orb4,orb4-x00110110,qUber,Basilica,orbital,0,win,15.8
+orb4,orb4-x00110110,qUber,Roc,orbital,1,loss,22.8
+orb4,orb4-x00110110,qUber,EVAK,orbital,0,win,14.5
+orb4,orb4-x00110110,qUber,Experiencia,orbital,1,loss,30.9
+orb4,orb4-x00110110,qUber,Scarred Sands,orbital,0,win,29.2
+orb4,orb4-x01000010,qUber,Scarred Sands,orbital,1,win,29.8
+orb4,orb4-x01000010,qUber,Duelist System,orbital,0,win,23.7
+orb4,orb4-x01000010,qUber,EVAK-TWO,orbital,0,win,22.1
+orb4,orb4-x01000010,qUber,Hemlock,orbital,1,win,11.0
+orb4,orb4-x01000010,qUber,Basilica,orbital,1,loss,35.0
+orb4,orb4-x01000010,qUber,Roc,orbital,0,win,21.8
+orb4,orb4-x01000010,qUber,EVAK,orbital,1,loss,31.0
+orb4,orb4-x01000010,qUber,Experiencia,orbital,0,win,16.9
+orb4,orb4-x01010101,qUber,Scarred Sands,orbital,0,win,19.9
+orb4,orb4-x01010101,qUber,Duelist System,orbital,1,win,25.8
+orb4,orb4-x01010101,qUber,EVAK-TWO,orbital,1,loss,28.8
+orb4,orb4-x01010101,qUber,Hemlock,orbital,0,win,16.4
+orb4,orb4-x01010101,qUber,Roc,orbital,1,win,17.4
+orb4,orb4-x01010101,qUber,Basilica,orbital,0,loss,25.9
+orb4,orb4-x01010101,qUber,EVAK,orbital,0,win,30.5
+orb4,orb4-x01010101,qUber,Experiencia,orbital,1,loss,21.2
+orb4,orb4-x01101100,qUber,Scarred Sands,orbital,0,win,23.0
+orb4,orb4-x01101100,qUber,Duelist System,orbital,1,loss,13.4
+orb4,orb4-x01101100,qUber,EVAK-TWO,orbital,1,win,22.1
+orb4,orb4-x01101100,qUber,Hemlock,orbital,0,win,25.6
+orb4,orb4-x01101100,qUber,Roc,orbital,1,loss,35.7
+orb4,orb4-x01101100,qUber,Basilica,orbital,0,win,18.0
+orb4,orb4-x01101100,qUber,EVAK,orbital,0,win,23.0
+orb4,orb4-x01101100,qUber,Experiencia,orbital,1,win,31.0
+orb4,orb4-x01111011,qUber,Scarred Sands,orbital,1,loss,25.6
+orb4,orb4-x01111011,qUber,Duelist System,orbital,0,win,18.1
+orb4,orb4-x01111011,qUber,EVAK-TWO,orbital,0,win,18.4
+orb4,orb4-x01111011,qUber,Hemlock,orbital,1,win,26.6
+orb4,orb4-x01111011,qUber,Roc,orbital,0,loss,25.7
+orb4,orb4-x01111011,qUber,EVAK,orbital,1,win,21.1
+orb4,orb4-x01111011,qUber,Basilica,orbital,1,win,16.8
+orb4,orb4-x01111011,qUber,Experiencia,orbital,0,loss,19.6
+orb4,orb4-x10000100,qUber,Scarred Sands,orbital,1,loss,24.6
+orb4,orb4-x10000100,qUber,Duelist System,orbital,0,win,14.3
+orb4,orb4-x10000100,qUber,EVAK-TWO,orbital,0,loss,22.4
+orb4,orb4-x10000100,qUber,Hemlock,orbital,1,loss,26.0
+orb4,orb4-x10000100,qUber,Roc,orbital,0,win,18.0
+orb4,orb4-x10000100,qUber,EVAK,orbital,1,loss,34.7
+orb4,orb4-x10000100,qUber,Experiencia,orbital,0,loss,27.5
+orb4,orb4-x10000100,qUber,Basilica,orbital,1,draw,40.0
+orb4,orb4-x10010011,qUber,Scarred Sands,orbital,0,win,18.4
+orb4,orb4-x10010011,qUber,Duelist System,orbital,1,win,12.4
+orb4,orb4-x10010011,qUber,EVAK-TWO,orbital,1,win,30.9
+orb4,orb4-x10010011,qUber,Hemlock,orbital,0,loss,19.3
+orb4,orb4-x10010011,qUber,Roc,orbital,1,loss,21.6
+orb4,orb4-x10010011,qUber,EVAK,orbital,0,loss,24.2
+orb4,orb4-x10010011,qUber,Experiencia,orbital,1,loss,23.2
+orb4,orb4-x10010011,qUber,Basilica,orbital,0,win,29.7
+orb4,orb4-x10101010,qUber,Scarred Sands,orbital,0,win,26.7
+orb4,orb4-x10101010,qUber,Basilica,orbital,0,win,17.0
+orb4,orb4-x10101010,qUber,Duelist System,orbital,1,loss,21.3
+orb4,orb4-x10101010,qUber,EVAK-TWO,orbital,1,loss,19.2
+orb4,orb4-x10101010,qUber,Hemlock,orbital,0,loss,27.0
+orb4,orb4-x10101010,qUber,Roc,orbital,1,win,15.3
+orb4,orb4-x10101010,qUber,EVAK,orbital,0,win,29.8
+orb4,orb4-x10101010,qUber,Experiencia,orbital,1,win,14.3
+orb4,orb4-x10111101,qUber,Scarred Sands,orbital,1,loss,25.7
+orb4,orb4-x10111101,qUber,Basilica,orbital,1,loss,17.5
+orb4,orb4-x10111101,qUber,Duelist System,orbital,0,loss,16.4
+orb4,orb4-x10111101,qUber,EVAK-TWO,orbital,0,loss,15.8
+orb4,orb4-x10111101,qUber,Hemlock,orbital,1,win,23.6
+orb4,orb4-x10111101,qUber,Roc,orbital,0,loss,25.5
+orb4,orb4-x10111101,qUber,EVAK,orbital,1,win,19.0
+orb4,orb4-x10111101,qUber,Experiencia,orbital,0,win,20.3
+orb4,orb4-x11001001,qUber,Scarred Sands,orbital,0,win,18.7
+orb4,orb4-x11001001,qUber,Duelist System,orbital,1,win,9.0
+orb4,orb4-x11001001,qUber,Basilica,orbital,0,win,18.8
+orb4,orb4-x11001001,qUber,EVAK-TWO,orbital,1,win,22.9
+orb4,orb4-x11001001,qUber,Hemlock,orbital,0,loss,27.3
+orb4,orb4-x11001001,qUber,Roc,orbital,1,loss,28.1
+orb4,orb4-x11001001,qUber,EVAK,orbital,0,win,23.2
+orb4,orb4-x11001001,qUber,Experiencia,orbital,1,loss,35.9
+orb4,orb4-x11011110,qUber,Scarred Sands,orbital,1,win,21.6
+orb4,orb4-x11011110,qUber,Duelist System,orbital,0,draw,40.0
+orb4,orb4-x11011110,qUber,Basilica,orbital,1,loss,25.3
+orb4,orb4-x11011110,qUber,EVAK-TWO,orbital,0,win,15.7
+orb4,orb4-x11011110,qUber,Hemlock,orbital,1,win,24.7
+orb4,orb4-x11011110,qUber,Roc,orbital,0,loss,20.1
+orb4,orb4-x11011110,qUber,EVAK,orbital,1,loss,27.8
+orb4,orb4-x11011110,qUber,Experiencia,orbital,0,loss,31.8
+orb4,orb4-x11100111,qUber,Scarred Sands,orbital,1,win,18.9
+orb4,orb4-x11100111,qUber,Duelist System,orbital,0,win,10.9
+orb4,orb4-x11100111,qUber,Basilica,orbital,1,win,18.7
+orb4,orb4-x11100111,qUber,EVAK-TWO,orbital,0,loss,35.3
+orb4,orb4-x11100111,qUber,Hemlock,orbital,1,win,15.1
+orb4,orb4-x11100111,qUber,Roc,orbital,0,win,24.1
+orb4,orb4-x11100111,qUber,EVAK,orbital,1,loss,36.3
+orb4,orb4-x11110000,qUber,Scarred Sands,orbital,0,win,21.0
+orb4,orb4-x11110000,qUber,Duelist System,orbital,1,loss,15.9
+orb4,orb4-x11110000,qUber,Basilica,orbital,0,win,15.1
+orb4,orb4-x11110000,qUber,EVAK-TWO,orbital,1,loss,35.2
+orb4,orb4-x11110000,qUber,Hemlock,orbital,0,loss,11.7
+orb4,orb4-x11110000,qUber,Roc,orbital,1,loss,20.0
+orb4,orb4-x11110000,qUber,EVAK,orbital,0,loss,25.5
+orb4,orb4-x11110000,qUber,Experiencia,orbital,1,loss,19.8

@@ -476,6 +476,28 @@ The logs did show what holds Harrow back on Basilica. It wins its home planet at
 - **The fabber that landed there built extractors and a factory first,** and seldom lived to build the teleporter. With the teleporter first, by a tank fabber,
   there was one on another planet at 420 to 480 s in all four debug games, and in one of them more than 40 units had crossed by 600 s (`gate_first=1 ferry_tank=1`).
 
+### Series orb4: teleporter first, scouts that stay, and lasers
+
+Eight changes on the eight Orbital maps against Q-Uber, 128 games to 40 minutes. The figures are from 125 of them; the other three finished later and are in results.csv.
+Harrow won 54%.
+
+| Change | Score | Lead |
+|---|---|---|
+| The teleporter is the first building on a new planet | +11% ±8 | +0.08 ±0.09 |
+| The army crosses only while 1.5 units for each extractor stay behind | +10% ±8 | +0.14 ±0.09 |
+| Land production rests while home is won and no planet asks for units | +6% ±9 | 0.00 ±0.09 |
+| Umbrellas round the Commander | -1% ±9 | -0.05 ±0.09 |
+| Only tank fabbers take a transport | -1% ±9 | -0.08 ±0.09 |
+| At most 6 Avengers, not 24 | -2% ±9 | +0.05 ±0.09 |
+| An orbital factory and lasers | -6% ±9 | -0.08 ±0.09 |
+| Three scout satellites that stay where they land | -13% ±8 | -0.06 ±0.09 |
+
+- **By map, against orb1:** Basilica 11 of 16 (3.5 in orb1) and EVAK 8 (4), but Experiencia 4 of 14 (10 of 16) and Roc 6.5 (10.5). The rest are about level.
+- **The teleporter build had a fault that this series still has.** Only one could be under way in the whole game, so with fabbers on two planets the second one went
+  without. With one for each planet, there was a teleporter on seven of eight planets at 480 to 600 s in four debug games.
+- **Lasers cost most on Roc,** where Harrow won 1 of 8 with them and 5.5 of 8 without: they were bought while the home planet was still fought over.
+- **Better scouts may hurt because they work.** With a planet asking all the time, the army left home in groups of three.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.

@@ -288,7 +288,7 @@ class Fabbers:
                 [FREE_PLANET, count(WORKS, ">=", 1, False), alone], [FREE_PLANET, count(GATES, ">=", 1, False), alone]], task="OrbitalFabberMoveToPlanet"),
             entry("Gate Away", "HwGate", 1005, ORBITAL, [[no_gate, count(WORKS, "<", 1), place("HwGate")]], placement=rules(buffer=4)),
             entry("Gate", "HwGate", 872, ANY + ORBITAL, [
-                f + [test, no_gate, place("HwGate")] for test in (yes("PresenceOnOtherPlanet"), in_transit(ORBITAL_FABBERS, ">=", 1)) for f in fed],
+                f + [test, no_gate, place("HwGate")] for test in (yes("PresenceOnOtherPlanet"), in_transit(ORBITAL_FABBERS, ">=", 1)) for f in fed], n=3,
                   helpers=(0, 3), placement=rules(buffer=4)),
             entry("Step Through", None, 995, ON_FOOT, [
                 [yes("PlanetWithoutFabberWithTeleporter"), count(GATES, ">=", 1, False), count(FABBERS, ">=", 4)]], n=2, task="TeleportFabberToPlanet"),
@@ -323,8 +323,8 @@ class Fabbers:
         p = self.p
         out = []
         if p["gate_first"]:   # the army can't follow before there is one, and the enemy finds a new base within minutes
-            out.append(entry("Gate First", "HwGate", 1006, ANY, [[count("Commander", "<", 1), count(GATES, "<", 1), place("HwGate")]], helpers=(0, 3),
-                             placement=rules(buffer=4)))
+            out.append(entry("Gate First", "HwGate", 1006, ANY, [[count("Commander", "<", 1), count(GATES, "<", 1), place("HwGate")]], n=3,   # planets at once
+                             helpers=(0, 3), placement=rules(buffer=4)))
         if p["step2"]:   # more fabbers through the gates: it doesn't ask whether the other planet has one
             out.append(entry("Step Follow", None, 994, ON_FOOT, [
                 [FREE_PLANET, count_all(GATES, ">=", 2), count(GATES, ">=", 1, False), count(FABBERS, ">=", 4)]], n=p["step2"],

@@ -38,12 +38,12 @@ PARAMS = {
     # attacks
     "att_min": 12, "att_mid": 28, "att_big": 55, "beh_band": 0.8, "beh_host": 1.3, "close": "Close", "dash": 0, "stand": 0, "flak_in": "Escort",
     "rain": 20, "fleet_min": 2, "fleet_pool": 3,
-    "away_n": 12, "away_dox": 0, "cross": 8, "cross_home": 60, "cross_go": 0, "cross_keep": 0.0, "cross_r": 1.0, "cross_min": 6, "cross2": 0, "cross2_n": 20,
+    "away_n": 12, "away_dox": 0, "cross": 8, "cross_home": 60, "cross_go": 0, "cross_keep": 0.0, "cross_r": 1.0, "cross_min": 6, "muster": 0.0, "cross2": 0, "cross2_n": 20,
     "kill": 0.0, "kill_n": 3, "kill_army": 40, "grab": 0.0, "grab_n": 8, "grab_army": 30, "wave": 0.0, "picket": 0, "picket_n": 3, "lake": 0.0, "lake_r": 0.3,
     # other planets and orbit
     "ferry": 0, "ferry_fab": 3, "ferry_tank": 0, "pad_soon": 0, "pad_sf": 2,
     "pad_mex": 20, "pad_fac": 4, "crowd": 1, "crowd_fac": 3, "crowd_safe": 0.0, "settle_n": 1, "orb_fab": 1, "step2": 1, "gate_any": 2, "gate_mex": 0, "gate_first": 0, "gate_pri": 985,
-    "sky": 24, "pads": 0, "pads_mex": 14, "fleet_sky": 60, "yard": 0, "yard_pri": 1000, "yard_mex": 14, "yard_m": 0.2, "yard_army": 0, "yard_sky": 60, "lasers": 8, "laser_n": 3, "beam_go": 0, "yard_max": 0, "rest": 0.0, "rest_army": 40,
+    "sky": 24, "pads": 0, "pads_mex": 14, "fleet_sky": 60, "yard": 0, "yard_pri": 1000, "yard_mex": 14, "yard_m": 0.2, "yard_army": 0, "yard_r": 0.0, "yard_sky": 60, "lasers": 8, "laser_n": 3, "beam_go": 0, "yard_max": 0, "rest": 0.0, "rest_army": 40,
     # ending a won game
     "won": 0.35, "won_army": 40, "won_cannon": 2, "won_silo": 0, "float_silo": 0, "silo": 0, "silo_mex": 20, "silo_fab": 2, "silo_calm": 1,
     "silo_army": 25, "silo_pri": 898, "strike_n": 1, "strike_max": 1,

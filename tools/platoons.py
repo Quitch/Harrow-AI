@@ -6,6 +6,7 @@ from conditions import (
 SURFACE, SKY, ORBIT = "WL_AnySurface", "WL_Air", "WL_Orbital"
 NEEDS_ORBITAL = yes("OtherPlanetNeedsOrbitalUnitAssistance")
 NO_COMMANDER = count("Commander", "<", 1)
+ASKED = "OtherPlanetCanReceiveLandUnitAssistance"
 
 
 def row(types, fewest, most, squad="General"):
@@ -80,8 +81,12 @@ class Platoons:
     def land(self):
         p = self.p
 
+        # while home is won and another planet asks for the army, these leave the pool to the crossing, which waits for a large group
+        may = [[no(ASKED)], [count(GATES, "<", 1, False)], [enemy_ratio(">=", p["muster"])]] if p["muster"] else [[]]
+
         def attack(name, priority, fewest, *more):
-            return form(name, "Harrow" + name, priority, "LandAttack", [[ENEMY_HERE, pool(self.army, ">=", fewest), *more, self.can_attack]], layers=[SURFACE])
+            return form(name, "Harrow" + name, priority, "LandAttack", [
+                [ENEMY_HERE, *free, pool(self.army, ">=", fewest), *more, self.can_attack] for free in may], layers=[SURFACE])
         big, mid, few, waves = [], [], [], []
         if p["wave"]:   # a group waits until it is this share of the whole army, or a long train of small groups dies one at a time
             size = p["att_big"]
@@ -179,7 +184,7 @@ class Platoons:
     def crossings(self):
         p = self.p
         gate = count(GATES, ">=", 1, False)
-        asked = yes("OtherPlanetCanReceiveLandUnitAssistance")
+        asked = yes(ASKED)
         out = []
         if p["cross2"]:
             out.append(form("Crossing Free", "HarrowCrossing", 309, "TeleportLandToPlanet", [
