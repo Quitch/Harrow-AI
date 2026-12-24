@@ -240,3 +240,12 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 ### G31. How `NavalAttack` picks its target
 - The docs say that `CanAttackWithPoolUnits` skips the neural network for this task. They do not say what the platoon heads for, or what it does against a target
   that stands on land out of its reach. This matters on every map with much water, where Harrow is weakest.
+
+### G32. Settling another planet: which test is true at which step
+- The note on `PresenceOnOtherPlanet` says that it needs an active base on another planet. The note on `PlanetWithoutPresence` says that a base with no fabber
+  is switched off, and that an orbital fabber doesn't count.
+- What follows is written nowhere: `PresenceOnOtherPlanet` can't pass for a home teleporter that the first land fabbers are to use, because those fabbers are what
+  makes the base over there active. Harrow made this mistake. Its orbital fabbers raised a teleporter on the other planet at 300 to 420 s, and the home planet had
+  none until 600 s in one recorded game and none at all in another.
+- What passes at that step: `UnitCount` of finished teleporters, which counts every planet.
+- Worth a short recipe: the order (launch pad, orbital fabber, far teleporter, home teleporter, land fabbers), and for each step the test that is true then.

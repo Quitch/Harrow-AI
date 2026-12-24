@@ -11,7 +11,7 @@ P = dict(name="Harrow", path="/pa/ai_harrow",
   grid=0, grid_e=0.5, umb=0.0, umb_max=16, anti=0, anti_mex=20, sky=0, calm_area=1, sink=0, sink_m=0.65, sink_adv=10, late_cap=0, float_silo=0, away=0, away_n=12, cross2=0, cross2_n=20, swim=0, swim_r=0.6, swim_army=30, sea_n=1, sea_buf=5, strike_n=1, strike_max=1, com_area=0, cannon=0, recon=0, sea2=0, sea2_r=3.0, sea_fab=2, pad_fac=4,
   sea_open=0, shore=0, shore_fac=2, dive=9, dive_open=0, mine_sort="FromBuilder", mine_n=10, land_fab=0, lend=0,
   dc_fac=4, dc_m=0.2, flak_n=3, fleet_min=6, fleet_pool=8, frig=0.4, subs=0.3, dc_hi=3,
-  pads=0, pads_mex=14, fleet_sky=60, yard=0, yard_pri=1000, lasers=8, laser_n=3, won=0.0, won_army=40, won_cannon=0, won_hold=0, anti2=0, won_cross=0, step2=0, expd=0, expd_home=30, com_away=0,
+  pads=0, pads_mex=14, fleet_sky=60, yard=0, yard_pri=1000, lasers=8, laser_n=3, won=0.0, won_army=40, won_cannon=0, won_hold=0, anti2=0, won_cross=0, step2=0, gate_any=0, gate_pri=985, settle_n=1, expd=0, expd_home=30, com_away=0,
   won_silo=0, won_sky=0, won_yard=0, won_shield=0, crowd=0, crowd_fac=3, adv_bank=0.0, adv_bank_mex=8, adv_lead=0.0, adv_lead_army=30, adv_full=0, fab_free=0, open_sea=0, races="")
 
 def lists(P):
@@ -197,7 +197,7 @@ def lists(P):
             [off, cnt(PAD, "<", 1), no("EnemySurfacePresenceOnPlanet"), cnt(MEX, ">=", 12), cnt(FAC, ">=", 4), place("OrbitalLauncher")],
             [off, cnt(PAD, "<", 1), cnt(MEX, ">=", O("pad_mex")), cnt(FAC, ">=", O("pad_fac")), place("OrbitalLauncher")]]
             + ([[off, cnt(PAD, "<", 1), cnt(MEX, ">=", 6), cnt(FAC, ">=", O("crowd_fac")), yes("UnableToExpand") if O("crowd") > 1 else no("CanFindMetalSpotToBuildBasic"), place("OrbitalLauncher")]] if O("crowd") else []), hi=4, place_rules=rules("FromMainBaseCenter", 4)),
-          item("Settle", None, 1010, OF, [[off, cnt(FAC, ">=", 1, False), t("UnitCountInCelestialTransit", unit_type_string0=OFAB, compare0="<", value0=1)], [off, cnt(TELE, ">=", 1, False), t("UnitCountInCelestialTransit", unit_type_string0=OFAB, compare0="<", value0=1)]], n=1, sort=None, task="OrbitalFabberMoveToPlanet"),
+          item("Settle", None, 1010, OF, [[off, cnt(FAC, ">=", 1, False), t("UnitCountInCelestialTransit", unit_type_string0=OFAB, compare0="<", value0=O("settle_n"))], [off, cnt(TELE, ">=", 1, False), t("UnitCountInCelestialTransit", unit_type_string0=OFAB, compare0="<", value0=O("settle_n"))]], n=1, sort=None, task="OrbitalFabberMoveToPlanet"),
           item("Gate Away", "HwGate", 1005, OF, [[cnt(TELE, "<", 1), cnt(FAC, "<", 1), place("HwGate")]], place_rules=rules("FromMainBaseCenter", 4)),
           item("Gate", "HwGate", 872, ANY + OF, [[yes("PresenceOnOtherPlanet"), cnt(TELE, "<", 1), place("HwGate")], [t("UnitCountInCelestialTransit", unit_type_string0=OFAB, compare0=">=", value0=1), cnt(TELE, "<", 1), place("HwGate")]], hi=3, place_rules=rules("FromMainBaseCenter", 4)),
           item("Step Through", None, 995, F1, [[yes("PlanetWithoutFabberWithTeleporter"), cnt(TELE, ">=", 1, False), cnt(FAB, ">=", 4)]], n=2, sort=None, task="TeleportFabberToPlanet"),
@@ -206,6 +206,10 @@ def lists(P):
         GATES = t("UnitCount", unit_type_string0=TELE, compare0=">=", value0=2, boolean=False)
         # an orbital fabber parked beside a new gate counts as that planet's fabber, so the test above stays false: this one asks who holds the planet
         if O("step2"): eco += [item("Step Follow", None, 994, F1, [[off, GATES, cnt(TELE, ">=", 1, False), cnt(FAB, ">=", 4)]], n=O("step2"), sort=None, task="TeleportFabberToPlanet")]
+        # PresenceOnOtherPlanet waits for a base over there, and that base waits for fabbers from here: count gates instead (2: raise ours with the pad)
+        if O("gate_any"):
+            there = t("UnitCount", unit_type_string0=TELE, compare0=">=", value0=1, boolean=False)
+            eco += [item("Gate Home", "HwGate", O("gate_pri"), ANY, [[there, cnt(TELE, "<", 1), place("HwGate")]] + ([[off, cnt(PAD, ">=", 1, False), cnt(TELE, "<", 1), place("HwGate")]] if O("gate_any") > 1 else []), n=1, hi=4, place_rules=rules("FromMainBaseCenter", 4))]
         if O("com_away"): eco += [item("Commander Away", None, 1020, COM, [[yes("WantCommanderOffPlanetByTeleporter"), GATES, cnt(TELE, ">=", 1, False)]], n=1, sort=None, task="TeleportFabberToPlanet")]
         # orbit is a front of its own: pads that come back when lost, a yard for the beams, and fighters to hold the sky
         AIRLESS = "Orbital & Mobile & Offense"; YARD = "Orbital & Factory & Advanced & Structure"; BEAM = "Orbital & LaserPlatform & Mobile"
@@ -293,7 +297,7 @@ def lists(P):
       make("Leviathan", "HwLeviathan", 400, S2, [[cnt("Commander", ">=", 0)]]),
     ]
 
-    if O("space"): works += [make("Orbital Hands", "HwOrbitalFab", 500, ["OrbitalLauncher"], [[yes("PlanetWithoutPresence"), t("UnitCount", unit_type_string0=OFAB, compare0="<", value0=2, boolean=True)]], n=1)]
+    if O("space"): works += [make("Orbital Hands", "HwOrbitalFab", 500, ["OrbitalLauncher"], [[yes("PlanetWithoutPresence"), t("UnitCount", unit_type_string0=OFAB, compare0="<", value0=1 + O("settle_n"), boolean=True)]], n=1)]
 
     if O("anti") or O("won_shield"): works += [make("Shield Rocket", "HwShieldRocket", 500, ["HwShield"], [[yes("FactoryHasOpenSlot", string0="harrow-shield")]])]
     if O("sky"): works += [make("Avenger", "HwAvenger", 450, ["OrbitalLauncher"], [[yes("EnemyOrbitalPresenceOnPlanet"), cnt("Orbital & Fighter & Mobile", "<", O("sky"))]])]
@@ -414,6 +418,10 @@ def lists(P):
         PR += [("P%d" % n, pool(ALLWAR, ">=", n + 0.01)) for n in (10, 20, 40, 70)] + [("R%d" % (100 * v), behind("<", v + 0.0001)) for v in (0.4, 0.6, 0.8, 1.3)]
         PR += [("GO", go), ("N10", cnt(ALLWAR, ">=", 10.01, False)), ("N40", cnt(ALLWAR, ">=", 40.01, False)), ("N80", cnt(ALLWAR, ">=", 80.01, False)), ("N120", cnt(ALLWAR, ">=", 120.01, False))]
         PR += [("FOE", yes("EnemySurfacePresenceOnPlanet")), ("ALONE", yes("AloneOnPlanet")), ("COM", cnt("Commander", ">=", 0.99, False)), ("TELE", cnt("Structure & Teleporter", ">=", 0.99, False)), ("NEED", yes("ThisPlanetNeedsLandUnitAssistance")), ("RECV", yes("OtherPlanetCanReceiveLandUnitAssistance")), ("HOLD", no("PlanetWithoutPresence")), ("INTEL", yes("HaveFullPlanetIntel")), ("FAB", cnt("Fabber & Mobile", ">=", 0.99, False))]
+        if O("probe") > 1:   # what this AI has on each planet: planets.py reads it
+            lad = lambda tag, e, ns: [("%s%d" % (tag, n), cnt(e, ">=", n - 0.01, False)) for n in ns]
+            PR = lad("X", MEX, (1, 4, 8, 12, 16, 24, 32)) + lad("F", FAB, (1, 2, 4, 8)) + lad("W", FAC, (1, 2, 4, 8, 16)) + lad("N", ALLWAR, (1, 10, 40, 100)) + lad("T", "Structure & Teleporter", (1,)) + lad("O", "Orbital & Fabber & Mobile", (1,))
+            PR += lad("P", "Orbital & Factory & Basic & Structure", (1,)) + lad("S", "Orbital & Fighter & Mobile", (1, 10, 30)) + lad("C", "Commander", (1,)) + [("E1", yes("EnemySurfacePresenceOnPlanet")), ("A1", yes("EnemyOrbitalPresenceOnPlanet"))]
         for n, c in PR:
             d = form("Probe " + n, "HarrowHorde", 10000, "LandAttack", [[dict(c, debug=True), val("PlanetCount", ">=", 50000)]]); d["debug"] = True; plat.append(d)
     return um, eco, works, plat, tpl
