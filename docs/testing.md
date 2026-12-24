@@ -27,7 +27,8 @@ series 1 did. The new rule was set before any counted game against Q-Uber.
 
 A pull request into `develop` is raised each time Harrow first does one of these against Absurd, Q-Gold, Q-Platinum, or Q-Uber:
 
-- **Map type:** scores 60% or more on one map type, over 48 games on the development maps of that type (8 maps, both seats, three times).
+- **Map type:** scores 60% or more on one map type, over 48 games on the development maps of that type, from both seats: 24 Land maps once,
+  12 Hybrid maps twice, and 8 Orbital maps three times (`tools/milestone.py`).
 - **Level:** passes the whole rule above. Only this counts as beating the opponent.
 
 One version carries each pull request. It must hold the milestones that `develop` already has, so a gain on one map type can't cost another.
@@ -42,8 +43,11 @@ would still reach 60% about one time in ten.
   count as Hybrid to reach ten.
 - Left out: maps with neutral or hostile units already on them, because an AI can't capture neutrals (`play.py` refuses them); Mukden, whose
   second planet can't be landed on; and Headwind and Steps, where an AI's start point can be too far from metal in build 124757.
+- **Changed 2026-12-24:** two seasons are enough. That adds 40 Land maps, and 4 rated 3 that join the Hybrid development maps. It adds no Orbital
+  map: all 15 usable ones with two or more seasons were in a pool already. Three `accept` maps have one season: Basin, Clutch, and Current.
 - `tools/pools.json` holds the pools. `dev` (Land 8, Hybrid 6, Orbital 6) is for development. `accept` (10 of each) is for counted series and is
   never tuned on. The series before 2026-12-24 used `ladder4`, whose 17 maps are all in `accept`.
+  `land_reserve` holds 24 Land maps that nothing uses yet, for a second counted series.
 
 ## The runner
 
