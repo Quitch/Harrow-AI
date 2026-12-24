@@ -29,6 +29,7 @@ class Game(NamedTuple):
     map: str
     score: float
     lead: float
+    seat: int = 0
 
 
 def design(factors, full=False):
@@ -100,6 +101,16 @@ def effect(games, column, on):
     return averages[1] - averages[0], math.sqrt(sum(errors))
 
 
+def pairs_can_be_read(games):
+    """Whether a pair's effect is not mixed with another factor's, nor with the seat"""
+    versions, seats = {game.levels for game in games}, defaultdict(set)
+    for game in games:
+        seats[game.levels, game.map].add(game.seat)
+    count = len(games[0].levels) if games else 0
+    seats_even = all(len(both) == 2 for both in seats.values()) or len({game.map for game in games}) % 2 == 0
+    return count > 1 and seats_even and (count == 5 or len(versions) == 2 ** count)
+
+
 def level_of(index):
     return lambda levels: levels[index]
 
@@ -131,10 +142,7 @@ class Series:
         args.opp = tidy(args.opp)
         self.factors = [tuple(f.split(":", 1)) for f in args.factors]
         self.versions = design(len(self.factors), args.full)
-        maps = pools().get(args.maps) or args.maps.split("|")
-        self.jobs = schedule(self.versions, maps, args.both)
-        # with fewer factors a pair is mixed with another factor, and with an odd number of maps a pair can be mixed with the seat
-        self.pairs = (args.full or len(self.factors) in (2, 5)) and (args.both or len(maps) % 2 == 0)
+        self.jobs = schedule(self.versions, pools().get(args.maps) or args.maps.split("|"), args.both)
         self.units = table()
 
     def version(self, levels):
@@ -159,26 +167,27 @@ class Series:
         game = result(folder)
         if not game or game["result"] == "void":
             return None
-        levels = tuple(map(int, folder.split("/")[1].split("-")[0].removeprefix("x")))
+        levels = tuple(map(int, folder.rsplit("/", 1)[1].split("-")[0].removeprefix("x")))
         if len(levels) != len(self.factors):
             sys.exit("%s has %d factors, not %d" % (folder, len(levels), len(self.factors)))
         score = points(game, self.version(levels))
         seat = 0 if game["a"] == self.version(levels) else 1
         with open(os.path.join(WORK, "games", folder, game["gid"], "samples.json"), encoding="utf8") as f:
-            return Game(levels, game["map"], score, lead(json.load(f), seat, score, self.units))
+            return Game(levels, game["map"], score, lead(json.load(f), seat, score, self.units), seat)
 
     def show(self):
         types, names = pools("classes.json"), [name for name, _ in self.factors]
         series = "exp-" + self.args.tag
         found = os.listdir(os.path.join(WORK, "games", series))
         games = [game for game in (self.read(series + "/" + name) for name in sorted(found)) if game]
-        lines = report("all", games, names, pairs=self.pairs)
+        pairs = pairs_can_be_read(games)
+        lines = report("all", games, names, pairs)
         for kind in sorted({types.get(game.map, "?") for game in games}):
             lines += report(kind, [game for game in games if types.get(game.map, "?") == kind], names)
         for levels in self.versions:
             mine = [game for game in games if game.levels == levels]
             lines.append("   %s %.1f/%d %+.2f" % (code(levels), sum(g.score for g in mine), len(mine), sum(g.lead for g in mine) / max(1, len(mine))))
-        if not self.pairs and len(names) > 1:
+        if not pairs and len(names) > 1:
             lines.append("   Pairs aren't shown: with these factors and maps, a pair can be mixed with another effect or with the seat.")
         print("\n".join(lines))
 
@@ -198,6 +207,8 @@ def main(argv=None):
     ap.add_argument("--show", action="store_true", help="only print the results so far")
     series = Series(ap.parse_args(argv))
     if not series.args.show:
+        if os.path.exists(os.path.join(WORK, "games", "exp-" + series.args.tag)):
+            sys.exit("a series with the tag %s has games already: use another tag, or --show" % series.args.tag)
         series.make_versions()
         in_lanes(series.play, range(len(series.jobs)), series.args.jobs)
     series.show()

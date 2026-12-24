@@ -31,6 +31,8 @@ def result(folder):
 
 def points(game, me):
     """1 for a win, 0 for a loss, and half for a draw"""
+    if me not in (game["a"], game["b"]):
+        sys.exit("a game of %s v %s, not of %s" % (game["a"], game["b"], me))
     return {me: 1, "draw": 0.5}.get(game["winner"], 0)
 
 

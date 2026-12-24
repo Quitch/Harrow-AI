@@ -70,6 +70,10 @@ class Lanes(unittest.TestCase):
             with self.subTest(typed):
                 self.assertEqual(games.tidy(typed), name)
 
+    def test_a_game_of_someone_else_has_no_points(self):
+        with self.assertRaises(SystemExit):
+            games.points({"a": "v/x", "b": "Easy", "winner": "v/x"}, "v/X")
+
     def test_no_result_yet(self):
         self.assertIsNone(games.result("never"))
 
@@ -150,7 +154,7 @@ class Factorials(unittest.TestCase):
         quiet(stats.main)
         with mock.patch.object(fact, "play_one", side_effect=lambda me, other, name, seat, folder, *_: write_result(folder, "void", me, other, seat, name)), \
                 mock.patch.object(fact.build, "main"), mock.patch.object(fact, "lint", return_value=0):
-            text = quiet(fact.main, ["Only:late=1", "--opp", "Easy", "--maps", "Canyon", "--tag", "voids"])
+            text = quiet(fact.main, ["Only:late=1", "--opp", "Easy", "--maps", "Canyon", "--tag", "deep/voids"])
         self.assertIn("all: 0.0 of 0", text)
 
     def test_lead(self):
@@ -177,8 +181,16 @@ class Factorials(unittest.TestCase):
         self.assertIn("hybrid: ", text)
         again = quiet(fact.main, ["Good:late=1", "Idle:late=2", "Other:sink=0", "--tag", "t", "--show"])
         self.assertEqual(again, text, "--show doesn't need the opponent or the maps")
-        with self.assertRaises(SystemExit):
-            fact.main(["Good:late=1", "--tag", "t", "--show"])
+        for wrong in (["Good:late=1", "--tag", "t", "--show"], ["A:late=1", "B:late=2", "C:sink=0", "--tag", "t"]):
+            with self.subTest(wrong), self.assertRaises(SystemExit):
+                fact.main(wrong)
+
+    def test_pairs_that_follow_the_seat_are_left_out(self):
+        for count, maps, both, read in ((2, "A", False, False), (2, "AB", False, True), (2, "A", True, True), (3, "AB", True, False), (5, "AB", False, True)):
+            with self.subTest(count=count, maps=maps, both=both):
+                played = [fact.Game(levels, name, 1, 1, seat) for levels, name, seat in fact.schedule(fact.design(count), maps, both)]
+                self.assertEqual(fact.pairs_can_be_read(played), read)
+        self.assertFalse(fact.pairs_can_be_read([]))
 
     def test_a_bad_version_stops_the_series(self):
         with mock.patch.object(fact.build, "main"), mock.patch.object(fact, "lint", return_value=1), self.assertRaises(SystemExit):
