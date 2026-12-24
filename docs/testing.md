@@ -90,6 +90,10 @@ The version is the tree with the SHA-256 `dcc05daf1a97321c4a4f559c3e9413d3299980
   ships. Its setting for the most units is 4,000, so it may have had no room left for ships of its own. Against Q-Uber on Fluviaat it was 3.1 times ahead after
   an even game.
 - **One Orbital game was played twice.** The first try, on Roc, reached the runner's limit of an hour of real time at minute 57, so it had no result.
+- **A known fault, found in review after the games:** on a map with three planets, "Step Follow" can hold one land fabber for nothing. Its tests ask for any
+  empty planet and for two teleporters anywhere, so it also passes while the empty planet has no teleporter. In a debug game on Basilica the task held its one
+  place from 500 s to the end at 1,100 s, and on Experiencia for most of the time from 240 s. The version stays as it was played, and the next Orbital series
+  tests leaving the entry out.
 - **The version** is the tree with the SHA-256 `b91ca116dea87cac77432e2da23003697da711129ccef8468712f342696f82b2`, taken as described above. The present
   `build.py` writes the same entries in the same order for every builder, but leaves out map keys that nothing uses, so its files have another hash.
 - **The opponent** is Q-Uber as it was before [Queller-AI #451](https://github.com/Quitch/Queller-AI/pull/451), which changes how it sends armies through
