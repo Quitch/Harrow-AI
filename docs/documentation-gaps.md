@@ -382,6 +382,6 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
   another planet sends help, and a new one is raised if the need remains. Nothing says what that means for `TransferReconToPlanet`.
 - Seen on 2026-12-24, build 124757, in six of eight recorded games, Harrow v Q-Uber. Harrow had one Arkyd and a build that sends one whenever another planet asks. One
   satellite is too few for a planet of radius 350 or more, so there was always a planet that asked. The satellite was in space in most samples from
-  about 440 s to 1,300 s. The AI didn't know that the enemy Commander was on another planet, so no request for land units was opened there.
-- What it means for an author: send satellites only from one planet, for example with `UnitCountOnPlanet` for the Commander, or only when the planet keeps one.
-  Build about as many as the sum of the planets' radii divided by 350.
+  about 440 s to 1,300 s. In the same games no request for land units was open on the planet with the enemy Commander. Whether the first causes the second isn't shown.
+- Not a recommendation yet. Series orb4 sent three satellites only from the planet with Harrow's Commander, and won 13% ±8 fewer games with that than without. With
+  a planet asking all the time, the army left home in small groups.

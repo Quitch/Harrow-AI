@@ -455,8 +455,8 @@ In the client against Q-Uber, 2026-12-24. The first four ended at 25 minutes at 
 | Basilica | won at 1,025 s, lost at 1,457 s |
 | Hemlock | won at 825 s, lost at 1,512 s |
 
-- **Orbital lasers beat Harrow at home.** In the lost Basilica game the first one came at about 940 s. By 1,330 s Harrow's home extractors had gone from 24 to 13,
-  and at the end no enemy land unit stood within 200 of its Commander. Three lasers kill a Commander in about 17 seconds.
+- **Lasers were there at the end of the lost Basilica game,** the first at about 940 s, and three kill a Commander in about 17 seconds. This page first said that lasers
+  beat Harrow at home. That was wrong: by then Q-Uber had 124 thousand metal of land army on Harrow's home planet, and Harrow had 20 thousand.
 - **On other planets Harrow keeps losing its first base,** and without a teleporter there its army can't follow. The game opens a request for land units only where the
   enemy outnumbers Harrow or has a Commander, so a planet with 17 enemy extractors and four Dox asks for nothing.
 
@@ -494,7 +494,7 @@ Harrow won 54%.
 
 - **By map, against orb1:** Basilica 11 of 16 (3.5 in orb1) and EVAK 8 (4), but Experiencia 4 of 14 (10 of 16) and Roc 6.5 (10.5). The rest are about level.
 - **The teleporter build had a fault that this series still has.** Only one could be under way in the whole game, so with fabbers on two planets the second one went
-  without. With one for each planet, there was a teleporter on seven of eight planets at 480 to 600 s in four debug games.
+  without. Letting three be under way was no cure, because the limit isn't for one planet: in three of four recorded games Harrow then had two or three on one planet.
 - **Lasers cost most on Roc,** where Harrow won 1 of 8 with them and 5.5 of 8 without: they were bought while the home planet was still fought over.
 - **Better scouts may hurt because they work.** With a planet asking all the time, the army left home in groups of three.
 

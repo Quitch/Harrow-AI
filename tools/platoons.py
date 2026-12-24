@@ -212,5 +212,10 @@ class Platoons:
                  "V1": "WantCommanderOffPlanet"}
         found += [(tag, yes(name, value0=9001)) for tag, name in tests.items()]
         found += [("G1", count_all(GATES, ">=", 0.98)), ("I1", in_transit(ORBITAL_FABBERS, ">=", 0.98))]
+        if self.p["probe"] > 1:   # what is stored, and what comes in for each unit spent
+            stores = (("M", "MetalStorageFrac"), ("E", "EnergyStorageFrac"))
+            found += [("%s%02d" % (tag, share), value(name, ">", share / 100 + 0.001)) for tag, name in stores for share in (2, 15, 30, 50, 75, 95)]
+            rates = (("Y", "CurrentMetalEfficiency"), ("Z", "CurrentEnergyEfficiency"))
+            found += [("%s%03d" % (tag, share), value(name, ">", share / 100 + 0.001)) for tag, name in rates for share in (70, 90, 110, 140, 190)]
         return [dict(form("Probe " + tag, "HarrowHorde", 10000, "LandAttack", [[dict(test, debug=True), value("PlanetCount", ">=", 50000)]]), debug=True)
                 for tag, test in found]
