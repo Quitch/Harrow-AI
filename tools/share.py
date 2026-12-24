@@ -1,4 +1,4 @@
-"""python share.py <games/exp-x> <variant glob> <opp> [t,t]: metal made into units and buildings (standing + lost) by group and map class, both sides, average per game"""
+"""python share.py <games/exp-x> <variant glob> <opp> [t,t] [map]: metal made into units and buildings (standing + lost) by group and map class, both sides, average per game. "map" lists the hybrid maps one by one"""
 import json,glob,os,sys
 from collections import Counter,defaultdict
 from curve import U
@@ -13,7 +13,7 @@ def group(T):
     if 'Mobile' in T: return 'armyAir' if 'Air' in T else 'armySea' if 'Naval' in T else 'army2' if 'Advanced' in T else 'army'
     return 'other'
 for f in glob.glob(os.path.join(d,gl+'-*','results.json')):
-    g=json.load(open(f))[0]; c=CL.get(g['map'],'?'); i=0 if g['a']!=opp else 1; s=json.load(open(os.path.join(os.path.dirname(f),g['gid'],'samples.json')))
+    g=json.load(open(f))[0]; c=CL.get(g['map'],'?'); c=g['map'][:8] if len(sys.argv)>5 and c=='hybrid' else c; i=0 if g['a']!=opp else 1; s=json.load(open(os.path.join(os.path.dirname(f),g['gid'],'samples.json')))
     for t in ts:
         x=[q for q in s if abs(q['t']-t)<16]
         if not x: continue

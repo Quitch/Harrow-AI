@@ -37,5 +37,9 @@ still chosen here, and kept or dropped on its own result.
 | Q-Platinum kills Harrow's Commander from orbit and with nukes | `umb`, `anti`, `sky` | testing |
 | On island maps Q-Platinum has two or three fighting ships by 150 s, and Harrow only ship fabbers | `sea_open`, `shore`, `wet_fab`, `dive` | no clear effect |
 | Q-Platinum loses 4 to 7 fabbers in 15 minutes, and Harrow 14 to 19 | `mine_sort`, `mine_n`, `land_fab` | worse, dropped |
+| Q-Platinum's Commander builds advanced extractors within five minutes | `dc_fac`, `deep_com`, `dc_m` | worse on Orbital maps, dropped |
+| Q-Platinum keeps two or three small groups of ships out from about 200 s | `fleet_min`, `fleet_pool` | adopted for the next series |
+| Q-Platinum spends far less on towers and flak | `tower`, `flak`, `flak_n` | better, adopted |
+| Q-Platinum finishes Orbital games with Avengers, orbital lasers, unit cannons, and nuclear missiles from another planet | `pads`, `yard`, `lasers`, `won_cannon`, `anti2` | testing |
 
 The opponents' extractor, factory and fabber counts were also used as yardsticks for the economy.

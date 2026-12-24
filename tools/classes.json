@@ -37,5 +37,18 @@
  "Ribbon": "orbital",
  "EVAK-TWO": "orbital",
  "Pacific": "hybrid",
- "Meso": "hybrid"
+ "Meso": "hybrid",
+ "Nogolia": "hybrid",
+ "Pier": "hybrid",
+ "Basin": "hybrid",
+ "Clutch": "hybrid",
+ "Canals": "hybrid",
+ "Angel's Causeway": "hybrid",
+ "Fulcrum": "orbital",
+ "PAX Frontier": "orbital",
+ "Shackle": "orbital",
+ "Snowball": "orbital",
+ "Tempo": "orbital",
+ "Trench": "orbital",
+ "Current": "orbital"
 }
