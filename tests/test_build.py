@@ -97,6 +97,10 @@ class Options(unittest.TestCase):
                         '"compare0": "<", "value0": 6', '"unit_type_string0": "Naval & Mobile & Offense", "unit_type_string1": "(Tank', '"string0": "Naval"'))
                     self.assertTrue(small and share and navy)
 
+    def test_age_is_another_way_to_the_advanced_factory(self):
+        groups = [len(named(make(age=age)[1])["Heavy Works"]["build_conditions"]) for age in ("0", "16")]
+        self.assertEqual(groups, [1, 2])
+
     def test_grab_counts_the_army_and_not_the_pool(self):
         parts = make(grab="0.9", grab_n="8")
         self.assertNotIn("UnitPoolCount", [test["test_type"] for test in named(parts[3])["Grab"]["build_conditions"][0]])

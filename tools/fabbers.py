@@ -46,8 +46,9 @@ class Fabbers:
                 for kind, op in (("tank", ">"), ("bot", "<="))]
 
     def advanced(self, key, name, priority, groups, n=1, shared="hw-works2"):
-        ready = [count(EXTRACTORS, ">=", self.p["adv_mex"])] if self.p["adv_mex"] else []
-        return entry(name, key, priority, MASTERS[key], [g + ready + [place(key)] for g in groups], n=n, helpers=(self.p["adv_lo"], 8), shared=shared,
+        p = self.p   # no test knows the time, so the number of works stands in for it: a long game needs advanced units on any number of extractors
+        ready = [[count(EXTRACTORS, ">=", p["adv_mex"])]] + ([[count(WORKS, ">=", p["age"])]] if p["age"] else []) if p["adv_mex"] else [[]]
+        return entry(name, key, priority, MASTERS[key], [g + r + [place(key)] for g in groups for r in ready], n=n, helpers=(self.p["adv_lo"], 8), shared=shared,
                      placement=rules(buffer=5))
 
     # --- the opening
