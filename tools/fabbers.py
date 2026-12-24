@@ -3,7 +3,7 @@ from conditions import (
     ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BOT_WORKS, CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FLAK, FREE_PLANET, FULL_PLANET, GATES,
     HEAVY_WORKS, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_LAND, NO_METAL_SPOT, ORBITAL_FABBERS, ORBITAL_FLEET, PADS,
     POWER, RADARS, RAIDERS_AIR, RICH, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS, SHIPS, SILOS, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS,
-    YARDS, count, count_all, enemy_ratio, energy_banked, energy_below, entry, in_transit, metal_banked, place, ratio, rules, seen, value, yes)
+    YARDS, count, count_all, enemy_ratio, energy_banked, energy_below, entry, in_transit, metal_banked, place, raiders_near, ratio, rules, seen, value, yes)
 
 COMMANDER, BASIC, ADVANCED, ORBITAL = ["HwCommander"], ["HwFabs"], ["HwFabs2"], ["HwOrbitalFab"]
 ANY = COMMANDER + BASIC + ADVANCED
@@ -99,8 +99,9 @@ class Fabbers:
     def metal(self):
         p = self.p
         free = rules("FromBaseCenter", p["mine_buf"])
+        calm = [raiders_near("<", p["calm_n"], p["calm"])] if p["calm"] else []   # fabbers die on the way to a base that raiders walk past
         mines = [
-            entry("Mine", "BasicMetalExtractor", 860, BASIC, [[METAL_SPOT]], n=p["mine_n"], shared="hw-mine", sort=p["mine_sort"], placement=free,
+            entry("Mine", "BasicMetalExtractor", 860, BASIC, [[METAL_SPOT] + calm], n=p["mine_n"], shared="hw-mine", sort=p["mine_sort"], placement=free,
                   task="AreaBuild" if p["mine_area"] else None),
             entry("Mine Commander", "BasicMetalExtractor", 850, COMMANDER, [[METAL_SPOT, count(EXTRACTORS, "<", 8)]], sort="FromBuilder", placement=free),
             entry("Mine Veteran", "BasicMetalExtractor", 700, ADVANCED, [[METAL_SPOT]], shared="hw-mine", sort="FromBuilder", placement=free),

@@ -79,6 +79,11 @@ def ratio(types, others, op, number):
     return check("UnitRatioOnPlanet", unit_type_string0=types, unit_type_string1=others, compare0=op, value0=number)
 
 
+def raiders_near(op, number, reach):
+    """Enemy land and air fighters that we can see within reach of the base's centre"""
+    return check("UnitCountAroundBase", string0="Enemy", unit_type_string0="Mobile & Offense", compare0=op, value0=reach, value1=number)
+
+
 def seen(types):
     return yes("HaveSeenEnemyUnits", unit_type_string0=types)
 
