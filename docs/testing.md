@@ -126,6 +126,8 @@ unit's position each 25 s, to 16 minutes. It showed:
 - **Harrow's ships stay home until there are eight,** then leave as one group and are lost near the enemy base.
 - **Q-Platinum ends up with about twice the income.** By 15 minutes it has 19 to 36 basic and 3 to 14 advanced extractors. Harrow has 2 to 19 and 0 to 6.
 - **Harrow builds factories that it can't feed.** On Skaro it had 13 factories on 9 extractors at five minutes, against 6 on 12.
+- **Ships rarely stop out of reach.** PA's developers described a bug that can do this (G31 in [documentation-gaps.md](documentation-gaps.md)). `shoreline.py`
+  finds a warship standing still, away from its factories, with no enemy in weapon range, in 24 of 1,358 readings for Harrow and 52 of 2,404 for Q-Platinum.
 
 ### Series p7
 
@@ -175,6 +177,9 @@ drew one. The recorder showed:
   for ten minutes. Harrow had 18 to 84 thousand at home, and often a finished teleporter on that same planet.
 - **Harrow's army didn't cross.** Attack groups took the units in twelves, so the pool never reached the sixteen that a crossing asked for.
 - **Harrow's new bases stalled.** No land fabber followed the orbital fabber that built the teleporter.
+- **Later finding, 2026-12-24:** "Crossing Free", the entry that sends an army without a request, can never work (G28 in
+  [documentation-gaps.md](documentation-gaps.md)). Every version from p8o to p11o has it. In a debug game its conditions passed about ten times a second, and
+  each pass can take 6 to 60 units out of the pool for a platoon that disbands at once.
 - **Harrow's Commander never leaves home,** and a ground army killed it there.
 
 ### Series p8o

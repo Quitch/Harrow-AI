@@ -6,8 +6,9 @@ The gaps are against the documentation as it stood on 2026-12-23. Unless an entr
 Format: what I needed / where I looked / what was missing or wrong / how it was settled.
 
 Now in the Queller AI documentation (2026-12-24): G1 ([#446](https://github.com/Quitch/Queller-AI/pull/446)); G3, G5, G11, G12, G14, G19, G21,
-G24, G27 and G32 ([#447](https://github.com/Quitch/Queller-AI/pull/447)); G2 ([#448](https://github.com/Quitch/Queller-AI/pull/448)). Waiting for an
-answer from PA's developers: G28, G30 and G31.
+G24, G27 and G32 ([#447](https://github.com/Quitch/Queller-AI/pull/447)); G2 ([#448](https://github.com/Quitch/Queller-AI/pull/448)); G28,
+G29, G30 and G31 ([#449](https://github.com/Quitch/Queller-AI/pull/449)), from the developers' answers of 2026-12-24. Waiting to be sent to PA's
+developers: G21, G25 and G26.
 
 ## Confirmed
 
@@ -243,21 +244,32 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
   a finished teleporter of Harrow's.
 - Docs: they do not say that the task looks for its own destination after the conditions pass, or that a task without one is dropped with no log line.
 - Worth a line: for each task that moves units between planets, what makes a planet a valid destination.
+- **Answered by the developers on 2026-12-24:** the task goes only to a planet with an open land-unit request, and needs a finished teleporter on both planets.
+  Without them the platoon disbands on its first step.
+- **Tested the same day,** Harrow v Idle on Piratical System: the conditions of an entry that didn't ask for a request passed at about 3,900 checks and nothing
+  crossed. The army left when the other planet asked, and not before.
 
 ### G29. What the priority rule on unit requests means for an army at home
 - Docs: `OtherPlanetNeedsLandUnitAssistance` has the rule. A planet with its own request sees another's only if that planet's priority is strictly higher.
   The note on `OtherPlanetCanReceiveLandUnitAssistance` does not repeat it, and nothing says what follows from it.
 - What follows: a home planet that still holds one enemy raid has an open request of its own, so a large army there can be refused the crossing for most of a game.
-  An AI that wants to use its army needs a second group that does not ask for a request, for example one on army size and a finished teleporter.
+- **This entry first advised a second group that does not ask for a request. That was wrong.** Such a group can never cross (G28). What helps is to open the
+  request on the other planet: scout it, because a known enemy Commander always opens one.
 
 ### G30. The `UnitCannon` task has no description
 - The vocabulary lists the name and one use. The docs cover what a Unit Cannon builds and how it scores as a threat, but not when the task fires it, which planet
   it picks, or whether it needs to have seen that planet.
-- Seen: Harrow's loaded cannons rarely fired. An entry that also builds a scout for the other planet is being tested.
+- Seen: Harrow's loaded cannons rarely fired.
+- **Answered by the developers on 2026-12-24:** only a completely full cannon fires, and another one that is nearly full makes it wait. The target needs a known
+  enemy, something of value, and no known Umbrella or Stingray within 200. Any planet will do. Not tested in a game.
 
 ### G31. How `NavalAttack` picks its target
 - The docs say that `CanAttackWithPoolUnits` skips the neural network for this task. They do not say what the platoon heads for, or what it does against a target
   that stands on land out of its reach. This matters on every map with much water, where Harrow is weakest.
+- **Answered by the developers on 2026-12-24:** the task searches again from where the platoon is, by strength and not by a network. It never picks a base far
+  from water, and it can stop at the shore out of range, which is a known bug.
+- **Checked in the eight recorded games** ([testing.md](testing.md#eight-recorded-games)): ships that stop out of reach are rare there, so this isn't why Harrow
+  loses on water in the first 16 minutes.
 
 ### G32. Settling another planet: which test is true at which step
 - Docs: each planet test has its own note, and nothing puts them in order. G14 asks for the same recipe.
