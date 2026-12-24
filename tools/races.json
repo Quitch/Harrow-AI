@@ -85,10 +85,7 @@
   "bugs": {
     "mark": "Custom2",
     "tag": "Bg",
-    "params": {
-      "first": "tank",
-      "deep_com": 0
-    },
+    "params": {},
     "extractors": {
       "BasicMetalExtractor": "BugBasicMetalExtractor",
       "AdvancedMetalExtractor": "BugAdvancedMetalExtractor"
@@ -169,9 +166,7 @@
   "exiles": {
     "mark": "Custom6",
     "tag": "Ex",
-    "params": {
-      "deep_com": 0
-    },
+    "params": {},
     "extractors": {
       "BasicMetalExtractor": "ExilesBasicMetalExtractor",
       "AdvancedMetalExtractor": "ExilesAdvancedMetalExtractor"

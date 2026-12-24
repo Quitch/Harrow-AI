@@ -630,8 +630,8 @@ standard error is 1.9 points, and no change passed 1.5 of them. So m2b stays as 
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.
-Since then, `build.py` holds only the options in use, and its defaults are version m1. The scripts that read the game logs for this page are at that
-commit too.
+The scripts that read the game logs for this page are at that commit too. Commit `9f0d5cb` has every option of the series after m1, with m1 as the defaults.
+Since then, `build.py` holds only the options in use, and its defaults are version m2b.
 
 - **p4 a, the best so far against Q-Platinum:** `deep_rule=4 vfab=2 grid=2 umb=0.8 anti=1 sky=24 sink=2 late_cap=45 late=4 away=1 cross2=2 swim=2 sea_n=2 wet=1`
 - **p4 b:** p4 a and `pad_mex=16 pad_fac=5 cannon=1 recon=2 sea2=1 sea_fab=4`
@@ -704,3 +704,7 @@ commit too.
   - `Mix`: `spark=0.6 gren=0.15 inferno=0.2`
 - **m1, the first version for all three map types:** p10g's base with `Free`, `Nerve`, and `Mix`, p11o's `Gate` and `Crowd`, `step2=1 won=0.35 won_cannon=2 recon=1`, and
   `cross2=0`.
+- **m2a, the first version to reach 60% against Q-Uber on Orbital maps:** `mine_buf=0 mine_area=1 hold2=5 hands2=4 deep_n=5 att_min=3 beh_band=1.2
+  beh_host=2 stand=1 fab_early=4 fab_free=4 fab_max=8 air_fab=3 dive=5 eyes=1 eyes_land=0 lake=0.1 blue=3 blue_fab=2 sea_fab=3 step2=0 umb=0.25 umb_max=4
+  ferry=2 pad_soon=6 pad_sf=2 gate_mex=8 gate_any=1 cross_go=20 cross_min=3 fac_per_mex=0.3 fac_hot=0.6 orb_fab=0 settle_n=0 gate_first=1 cross_keep=1.5`
+- **m2b:** m2a and `first=tank deep_com=0 lend=0.5 late_m=0.4 late_mex=8 fac_alone=0.45`

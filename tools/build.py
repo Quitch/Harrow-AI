@@ -1,5 +1,5 @@
 """Harrow generator. python build.py <out folder> [parameter=value ...]   writes personality.json and pa/ai_harrow/**
-Every number here is Harrow's own: chosen from unit specs and tuned in the rig's games. The defaults are version m1.
+Every number here is Harrow's own: chosen from unit specs and tuned in the rig's games. The defaults are version m2b.
 A parameter can start with a faction's name (bugs.first=tank), when races=legion+bugs+exiles or some of them. Such a parameter reaches the faction's
 fabbers and factories only: the platoons are the same for every faction."""
 import copy
@@ -18,35 +18,32 @@ from unit_names import unit_map
 PARAMS = {
     "name": "Harrow", "path": "/pa/ai_harrow", "races": "", "dbg": "", "probe": 0,
     # the opening and basic fabbers
-    "first": "bot", "fly": 0, "open_mex": 3, "open_pw": 3, "fab_early": 6, "fab_free": 5, "fab_max": 10, "fab_safe": 0.0, "air_fab": 4, "wet_fab": 7, "sea_fab": 2, "dive": 9,
-    "vfab": 2, "vfab_mex": 6, "mine_n": 10, "com_mine": 8, "mine_sort": "FromBuilder", "mine_buf": 1, "mine_area": 0, "calm": 0, "calm_n": 1,
+    "first": "tank", "open_mex": 3, "open_pw": 3, "fab_early": 4, "fab_free": 4, "fab_max": 8, "air_fab": 3, "wet_fab": 7, "sea_fab": 3, "dive": 5,
+    "vfab": 2, "vfab_mex": 6, "mine_n": 10, "com_mine": 8, "mine_sort": "FromBuilder", "mine_buf": 0, "mine_area": 1, "calm": 0, "calm_n": 1,
     # basic factories: how many for each extractor, and what banked metal adds
-    "fac_per_mex": 0.45, "fac_alone": 0.0, "fac_hot": 0.9, "fac_max": 26, "bank": 0.3, "bank_n": 1, "heavy": 0.35, "air_more": 0.33, "fall": 2, "sea_buf": 5,
-    "late": 4, "late_mex": 12, "late_m": 0.6, "late_cap": 45, "cramp": 0.0, "cramp_hot": 1.0,
-    "sea_r": 1.0, "sea_max": 5, "sea_n": 2, "shore": 6, "shore_fac": 2, "swim": 2, "swim_r": 0.6, "swim_army": 30, "blue": 0, "blue_fab": 2,
+    "fac_per_mex": 0.3, "fac_alone": 0.45, "fac_hot": 0.6, "fac_max": 26, "bank": 0.3, "bank_n": 1, "heavy": 0.35, "air_more": 0.33, "fall": 2, "sea_buf": 5,
+    "late": 4, "late_mex": 8, "late_m": 0.4, "late_cap": 45,
+    "sea_r": 1.0, "sea_max": 5, "sea_n": 2, "shore": 6, "shore_fac": 2, "swim": 2, "swim_r": 0.6, "swim_army": 30, "blue": 3, "blue_fab": 2,
     # power
-    "pw_pri": 862, "pw_mex": 0.55, "pw_cap": 0.9, "pw_em_eff": 0.9, "pw_em_st": 0.35, "pw_em_n": 2, "pw_work": 0.0, "com_pow": 0.0, "com_near": 0, "bal_m": 0.25, "bal_e": 0.5, "bal_cap": 1.0, "bal_n": 3, "lend": 0.1, "lend_com": 0.0,
-    "grid": 2, "grid_e": 0.5,
+    "pw_pri": 862, "pw_mex": 0.55, "pw_cap": 0.9, "pw_em_eff": 0.9, "pw_em_st": 0.35, "pw_em_n": 2, "com_near": 0,
+    "bal_m": 0.25, "bal_e": 0.5, "bal_cap": 1.0, "bal_n": 3, "lend": 0.5, "lend_com": 0.0, "grid": 2, "grid_e": 0.5,
     # advanced factories and extractors
-    "adv_mex": 28, "age": 0, "deep_mex": 0, "adv_lo": 2, "adv_fac": 4, "adv_metal": 0.25, "hands2": 2, "sink": 2, "sink_m": 0.65, "sink_adv": 10,
-    "hold2": 0, "deep_n": 3, "deep_hi": 2, "deep_area": 1, "deep_com": 9, "dc_fac": 4, "dc_m": 0.2, "dc_hi": 3, "dc_near": 0,
+    "adv_mex": 28, "adv_lo": 2, "adv_fac": 4, "adv_metal": 0.25, "hands2": 4, "sink": 2, "sink_m": 0.65, "sink_adv": 10, "hold2": 5, "deep_n": 5, "deep_hi": 2,
     # towers, radar, and scouts
-    "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "umb": 0.8, "umb_max": 16, "umb_com": 0, "umb_late": 0, "anti": 1, "anti_mex": 20, "radar_mex": 14,
-    "eyes": 2, "eyes_land": 1, "recon": 1, "eyes_stay": 0,
+    "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "umb": 0.25, "umb_max": 4, "anti": 1, "anti_mex": 20, "radar_mex": 14,
+    "eyes": 1, "eyes_land": 0, "recon": 1,
     # the mix of units
-    "swift": 0, "swift_n": 2, "inferno": 0.2, "spark": 0.6, "gren": 0.15, "van": 0.3, "frig": 0.4, "subs": 0.3, "aa_ratio": 4.0, "aa_panic": 10.0,
+    "inferno": 0.2, "spark": 0.6, "gren": 0.15, "van": 0.3, "frig": 0.4, "subs": 0.3, "aa_ratio": 4.0, "aa_panic": 10.0,
     # attacks
-    "att_min": 12, "att_mid": 28, "att_big": 55, "beh_band": 0.8, "beh_host": 1.3, "close": "Close", "dash": 0, "stand": 0, "flak_in": "Escort",
-    "rain": 20, "fleet_min": 2, "fleet_pool": 3,
-    "away_n": 12, "away_dox": 0, "cross": 8, "cross_home": 60, "cross_go": 0, "cross_keep": 0.0, "cross_r": 1.0, "cross_min": 6, "muster": 0.0, "cross2": 0, "cross2_n": 20,
-    "kill": 0.0, "kill_n": 3, "kill_army": 40, "grab": 0.0, "grab_n": 8, "grab_army": 30, "wave": 0.0, "picket": 0, "picket_n": 3, "lake": 0.0, "lake_r": 0.3,
+    "att_min": 3, "att_mid": 28, "att_big": 55, "beh_band": 1.2, "beh_host": 2.0, "close": "Close", "stand": 1, "flak_in": "Escort",
+    "rain": 20, "fleet_min": 2, "fleet_pool": 3, "lake": 0.1, "lake_r": 0.3,
+    # crossing to other planets
+    "away_n": 12, "cross": 8, "cross_home": 60, "cross_go": 20, "cross_keep": 1.5, "cross_r": 1.0, "cross_min": 3,
     # other planets and orbit
-    "ferry": 0, "ferry_fab": 3, "ferry_tank": 0, "pad_soon": 0, "pad_sf": 2,
-    "pad_mex": 20, "pad_fac": 4, "crowd": 1, "crowd_fac": 3, "crowd_safe": 0.0, "settle_n": 1, "orb_fab": 1, "step2": 1, "gate_any": 2, "gate_mex": 0, "gate_first": 0, "gate_pri": 985,
-    "sky": 24, "pads": 0, "pads_mex": 14, "fleet_sky": 60, "yard": 0, "yard_pri": 1000, "yard_mex": 14, "yard_m": 0.2, "yard_army": 0, "yard_r": 0.0, "yard_sky": 60, "lasers": 8, "laser_n": 3, "beam_go": 0, "yard_max": 0, "rest": 0.0, "rest_army": 40,
+    "ferry": 2, "ferry_fab": 3, "pad_soon": 6, "pad_sf": 2, "pad_mex": 20, "pad_fac": 4, "crowd": 1, "crowd_fac": 3,
+    "settle_n": 0, "orb_fab": 0, "gate_any": 1, "gate_mex": 8, "gate_first": 1, "gate_pri": 985, "sky": 24,
     # ending a won game
-    "won": 0.35, "won_army": 40, "won_cannon": 2, "won_silo": 0, "float_silo": 0, "silo": 0, "silo_mex": 20, "silo_fab": 2, "silo_calm": 1,
-    "silo_army": 25, "silo_pri": 898, "strike_n": 1, "strike_max": 1,
+    "won": 0.35, "won_army": 40, "won_cannon": 2,
     # the personality
     "mdrain": 0.6, "edrain": 0.75, "mdem": 0.6, "edem": 0.75, "micro": 2, "neural": 1.0, "adv_mod": 0.8, "adv_alone": 0.6, "unable": 0, "exp_delay": 0,
 }

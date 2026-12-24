@@ -1,10 +1,9 @@
 """Which groups the units form, and what each group does"""
 from conditions import (
-    CANNONS, DOX, ENEMY_HERE, EXTRACTORS, FABBERS, GATES, NO_ENEMY_HERE, ORBITAL_FABBERS, PADS, SILOS, STRYKERS, WORKS, check, count, count_all, enemy_commander,
-    enemy_ratio, in_transit, no, pool, ratio, value, yes)
+    CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, GATES, NO_ENEMY_HERE, ORBITAL_FABBERS, PADS, WORKS, check, count, count_all, enemy_ratio, in_transit, no,
+    pool, ratio, seen, value, yes)
 
 SURFACE, SKY, ORBIT = "WL_AnySurface", "WL_Air", "WL_Orbital"
-NEEDS_ORBITAL = yes("OtherPlanetNeedsOrbitalUnitAssistance")
 NO_COMMANDER = count("Commander", "<", 1)
 ASKED = "OtherPlanetCanReceiveLandUnitAssistance"
 
@@ -37,20 +36,16 @@ class Platoons:
         self.ships = "Naval & Offense" + mine
         self.orbital_fighters = "Orbital & Fighter" + mine
         self.eyes = "Orbital & Recon" + mine
-        self.beams = "Orbital & LaserPlatform" + mine
-        self.silo = params["silo"] or params["float_silo"] or params["won_silo"]
         self.can_attack = check("CanAttackWithPoolUnitsLand", string0=SURFACE, string1=SURFACE)
 
     # --- templates
 
-    def host(self, most, fewest=0):
+    def host(self, most):
         rest = self.army + " - Heavy - Artillery - SelfDestruct"
         # A General squad holds at one range, the average of its units' own, so a Dox (75) among Ants (100) may never fire. A Close one just attacks.
-        light = [row(rest, fewest, most, "Close" if self.p["stand"] else "General")]
-        if self.p["dash"]:   # bots hold at their own range, and sidestep when they back off
-            light = [dict(light[0], unit_types=rest + " - Bot"), row(rest + " - Tank", 0, most, "Fast")]
-        return {"units": light + [row(self.heavy, 0, most, self.p["close"]),
-                          row(self.guns, 0, most // 2, "Artillery"), row(self.flak, 0, max(2, most // 8), self.p["flak_in"]), row(self.boom, 0, most, "Suicide")]}
+        return {"units": [
+            row(rest, 0, most, "Close" if self.p["stand"] else "General"), row(self.heavy, 0, most, self.p["close"]),
+            row(self.guns, 0, most // 2, "Artillery"), row(self.flak, 0, max(2, most // 8), self.p["flak_in"]), row(self.boom, 0, most, "Suicide")]}
 
     def templates(self):
         p = self.p
@@ -59,17 +54,12 @@ class Platoons:
             "HarrowKites": row(self.fighters, 4, 60), "HarrowWatch": row(self.fighters, 2, 4), "HarrowRain": row(self.bombers, 6, 60),
             "HarrowHail": row(self.gunships, 4, 60), "HarrowFleet": row(self.ships, p["fleet_min"], 60),
             "HarrowSky": row(self.orbital_fighters, 3, 40)}
-        options = (("silo", "HarrowStrike", row(SILOS, p["strike_n"], max(p["strike_n"], p["strike_max"]))),
-                   ("pads", "HarrowSkyFleet", row(self.orbital_fighters, 6, 60)), ("yard", "HarrowBeams", row(self.beams, p["laser_n"], 20)),
-                   ("won_cannon", "HarrowVolley", row(CANNONS, 1, 1)),
-                   ("swift", "HarrowSwift", row("(%s) | (%s)" % (DOX, STRYKERS), 4, 8)),
-                   ("picket", "HarrowPicket", row(DOX, p["picket_n"], p["picket_n"])), ("recon", "HarrowArkyd", row(self.eyes, 1, 1)))
-        grab = {"HarrowGrab": self.host(160, p["grab_n"])} if p["grab"] else {}
-        one.update({name: squad for option, name, squad in options if (self.silo if option == "silo" else p[option])})
+        options = (("won_cannon", "HarrowVolley", row(CANNONS, 1, 1)), ("recon", "HarrowArkyd", row(self.eyes, 1, 1)))
+        one.update({name: squad for option, name, squad in options if p[option]})
         return {
             "HarrowBand": self.host(30), "HarrowHost": self.host(70), "HarrowHorde": self.host(160),
             "HarrowCrossing": {"units": [row(self.crossers, self.p["cross_min"], 60), row(self.flak, 0, 6, "Escort")]},
-            **grab, **{name: {"units": [squad]} for name, squad in one.items()}}
+            **{name: {"units": [squad]} for name, squad in one.items()}}
 
     # --- what they do
 
@@ -81,36 +71,13 @@ class Platoons:
     def land(self):
         p = self.p
 
-        # while home is won and another planet asks for the army, these leave the pool to the crossing, which waits for a large group
-        may = [[no(ASKED)], [count(GATES, "<", 1, False)], [enemy_ratio(">=", p["muster"])]] if p["muster"] else [[]]
-
         def attack(name, priority, fewest, *more):
             return form(name, "Harrow" + name, priority, "LandAttack", [
-                [ENEMY_HERE, *free, pool(self.army, ">=", fewest), *more, self.can_attack] for free in may], layers=[SURFACE])
-        big, mid, few, waves = [], [], [], []
-        if p["wave"]:   # a group waits until it is this share of the whole army, or a long train of small groups dies one at a time
-            size = p["att_big"]
-            big, mid, few = ([count(self.army, "<", n / p["wave"], False)] for n in (size, p["att_mid"], p["att_min"]))
-            for step, name in enumerate(("Wave", "Flood")):
-                least = size * 2 ** (step + 1)
-                more = [count(self.army, "<", least / p["wave"], False)] if not step else []
-                waves.append(form(name, "HarrowHorde", 302 + step, "LandAttack", [
-                    [ENEMY_HERE, pool(self.army, ">=", least if not step else 150), *more, self.can_attack]], layers=[SURFACE]))
-        picket = [form("Picket", "HarrowPicket", 320, "Patrol", [[pool(DOX, ">=", p["picket_n"])]], n=p["picket"])] if p["picket"] else []
-        swift = [form("Swift", "HarrowSwift", 295, "LandAttack", [[ENEMY_HERE, pool("(%s) | (%s)" % (DOX, STRYKERS), ">=", 4), self.can_attack]],
-                      n=p["swift_n"], layers=[SURFACE])] if p["swift"] and p["swift_n"] else []
-        # A base under threat takes every unit that waits in the pool, so an army well ahead leaves a few at a time, and groups on the way merge
-        kill = [form("Kill", "HarrowHorde", 305, "LandAttack", [
-            [ENEMY_HERE, enemy_ratio("<", p["kill"]), count(self.army, ">=", p["kill_army"], False), pool(self.army, ">=", p["kill_n"]), self.can_attack]],
-                     layers=[SURFACE])] if p["kill"] else []
-        # A threat at any base takes the whole pool once a second, and gives it back all at once. Builds look ten times a second, but a pool count is two seconds
-        # old. So this one counts the army on the planet, and leaves it to the template to find enough of it in the pool.
-        grab = [form("Grab", "HarrowGrab", 306, "LandAttack", [[ENEMY_HERE, enemy_ratio("<", p["grab"]), count(self.army, ">=", p["grab_army"], False)]],
-                     layers=[SURFACE])] if p["grab"] else []
-        return picket + waves + swift + grab + kill + [
-            attack("Horde", 300, p["att_big"], *big),
-            attack("Host", 290, p["att_mid"], enemy_ratio("<", p["beh_host"]), *mid),
-            attack("Band", 280, p["att_min"], enemy_ratio("<", p["beh_band"]), *few),
+                [ENEMY_HERE, pool(self.army, ">=", fewest), *more, self.can_attack]], layers=[SURFACE])
+        return [
+            attack("Horde", 300, p["att_big"]),
+            attack("Host", 290, p["att_mid"], enemy_ratio("<", p["beh_host"])),
+            attack("Band", 280, p["att_min"], enemy_ratio("<", p["beh_band"])),
         ]
 
     def scouting(self):
@@ -133,42 +100,18 @@ class Platoons:
             [pool(self.ships, ">=", self.p["fleet_pool"]), yes("CanAttackWithPoolUnits", string0=SURFACE)]])]
 
     def orbit(self):
-        fighters = self.orbital_fighters
-        out = [form("Sky", "HarrowSky", 230, "OrbitalFighterAttack", [[pool(fighters, ">=", 4), no("CanAttackWithPoolUnits", string0=ORBIT)]])]
-        if self.p["pads"]:
-            out.append(form("Sky Move", "HarrowSkyFleet", 235, "TransferOrbitalToPlanet", [
-                [NEEDS_ORBITAL, no("EnemyOrbitalPresenceOnPlanet"), pool(fighters, ">=", 10)], [NEEDS_ORBITAL, pool(fighters, ">=", 24)]]))
-        if self.p["yard"]:
-            enough = pool(self.beams, ">=", self.p["laser_n"])
-            idle = no("CanAttackWithPoolUnits", string0=SURFACE)
-            away = enemy_commander("<=")   # its own planet's request comes first, then any planet that asks
-            if self.p["beam_go"]:   # to the enemy Commander's planet first
-                out += [
-                    form("Beams Go", "HarrowBeams", 345, "TransferOrbitalToPlanet", [[away, NEEDS_ORBITAL, enough]]),
-                    form("Beams", "HarrowBeams", 340, "OrbitalLaserAttack", [
-                        [enough, idle, enemy_commander()], [enough, idle, no("OtherPlanetNeedsOrbitalUnitAssistance")]])]
-            else:
-                out += [
-                    form("Beams", "HarrowBeams", 340, "OrbitalLaserAttack", [[enough, idle]]),
-                    form("Beams Move", "HarrowBeams", 335, "TransferOrbitalToPlanet", [[NEEDS_ORBITAL, enough]])]
-        return out
+        return [form("Sky", "HarrowSky", 230, "OrbitalFighterAttack", [
+            [pool(self.orbital_fighters, ">=", 4), no("CanAttackWithPoolUnits", string0=ORBIT)]])]
 
     def sieges(self):
-        out = []
-        if self.silo:
-            out.append(form("Strike", "HarrowStrike", 400, "Nuke", [[pool(SILOS, ">=", self.p["strike_n"])]]))
-        if self.p["won_cannon"]:
-            out.append(form("Volley", "HarrowVolley", 320, "UnitCannon", [[pool(CANNONS, ">=", 1)]]))
-        return out
+        return [form("Volley", "HarrowVolley", 320, "UnitCannon", [[pool(CANNONS, ">=", 1)]])] if self.p["won_cannon"] else []
 
     def recon(self):
         if not self.p["recon"]:
             return []
         one = pool(self.eyes, ">=", 1)
-        # sent from home only: a satellite that any planet may send on spends the whole game between planets
-        home = [count("Commander", ">=", 1)] if self.p["eyes_stay"] else []
         return [
-            form("Far Eye", "HarrowArkyd", 330, "TransferReconToPlanet", [[yes("OtherPlanetNeedsReconAssistance"), one] + home], n=1),
+            form("Far Eye", "HarrowArkyd", 330, "TransferReconToPlanet", [[yes("OtherPlanetNeedsReconAssistance"), one]], n=1),
             form("Sky Eye", "HarrowArkyd", 205, "OrbitalRecon", [[one, yes("ThisPlanetNeedsReconAssistance")], [one, NO_COMMANDER]]),
         ]
 
@@ -186,9 +129,6 @@ class Platoons:
         gate = count(GATES, ">=", 1, False)
         asked = yes(ASKED)
         out = []
-        if p["cross2"]:
-            out.append(form("Crossing Free", "HarrowCrossing", 309, "TeleportLandToPlanet", [
-                [yes("PresenceOnOtherPlanet"), count("Commander", ">=", 1), gate, NO_ENEMY_HERE, pool(self.army, ">=", p["cross2_n"])]], n=p["cross2"]))
         if p["cross_go"]:   # small groups leave the pool as soon as they stand in it, so a test for a larger pool never passes
             # the army keeps leaving until these fail, so they decide what stays at home
             stays = [count(self.army, ">=", p["cross_go"], False)] + ([ratio(self.army, EXTRACTORS, ">=", p["cross_keep"])] if p["cross_keep"] else [])
