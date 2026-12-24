@@ -10,8 +10,10 @@ Harrow must not copy AI files or values from the base game or from Queller AI.
 3. The game loads the opponents' files in matches, and `tools/personalities.js` reads their personalities for the runner. It never prints them.
 4. The personality is written out in full. Nothing is cloned from Absurd.
 5. When Legion, Bugs and Exiles are added, the same rules cover those mods' own `pa/ai` files and Queller's faction folders.
-6. **Added 2026-12-24.** Other work, such as a bug report, can raise a question about an opponent's files. A separate agent then reads them and reports only
-   the answer, never a value. Whoever works on Harrow doesn't open them.
+6. **Added 2026-12-24.** Other work, such as a bug report, can raise a question about an opponent's files. A new subagent, which shares no context with the
+   work on Harrow, then reads them and reports the answer without any value.
+7. **Added 2026-12-24.** Before each milestone pull request, another new subagent compares the version with the opponents' files. It reports which of Harrow's
+   entries look too similar, again without any of the opponents' values.
 
 ## AI files opened
 
