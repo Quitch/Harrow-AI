@@ -8,7 +8,8 @@ Format: what I needed / where I looked / what was missing or wrong / how it was 
 Now in the Queller AI documentation (2026-12-24): G1 ([#446](https://github.com/Quitch/Queller-AI/pull/446)); G3, G5, G11, G12, G14, G19, G21,
 G24, G27 and G32 ([#447](https://github.com/Quitch/Queller-AI/pull/447)); G2 ([#448](https://github.com/Quitch/Queller-AI/pull/448)); G28,
 G29, G30 and G31 ([#449](https://github.com/Quitch/Queller-AI/pull/449)), and G4, the rest of G21, G25 and G26
-([#452](https://github.com/Quitch/Queller-AI/pull/452)), from the developers' answers of 2026-12-24. Not asked yet: G8 and G18.
+([#452](https://github.com/Quitch/Queller-AI/pull/452)), from the developers' answers of 2026-12-24. G7, G8, G13, G15, G17, G22, G23, G33, G34
+and G35 are in [#455](https://github.com/Quitch/Queller-AI/pull/455). Not asked yet: G18.
 
 ## Confirmed
 
@@ -79,6 +80,8 @@ G29, G30 and G31 ([#449](https://github.com/Quitch/Queller-AI/pull/449)), and G4
 - Docs: engine-vocabulary.md lists nine squad types and the squad key `percent`, each with `-` for a meaning. The section
   says only "The role a squad plays inside a platoon".
 - Needed: which squad to put tanks, artillery, raiders and anti-air in. Harrow's choices are guesses from the names.
+- Answered by the developers on 2026-12-24: each squad holds at the average range of its own units, or, in `Close`, just attacks. So two of Harrow's guesses were
+  wrong. Its `General` squad mixed Dox (range 75) with Ants (100), and its anti-air was in `Escort`, which gets no orders in a fight.
 
 ### G9. The drain and demand personality fields have no units or range
 - Docs: say what `metal_drain_check` and the other three back, not what a sensible value is or what 1.0 means.
@@ -137,9 +140,10 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 - Docs: say what each efficiency test measures. They give no way to size power against metal.
 - Measured with `debug` probes on storage (6 maps, v Absurd): between 3:00 and 5:00 Harrow had energy storage above 10% for
   only 11 to 21% of checks, while metal storage was above 25% for 58 to 76% of them. It looked metal-starved from its unit counts and was short of power.
-- From the unit specs, the energy it takes to spend 1 metal: 45 in a basic factory (15 metal/s, 675 energy/s), 64 for a vehicle fabber
-  (11, 700), 75 for a bot fabber (7, 525) and 89 for an air fabber (9, 800). So one energy plant (600/s) carries about 13 metal/s
-  of factory work but only 7 to 9 of fabber work.
+- From the unit specs, the energy it takes to spend 1 metal: 25 in a basic bot or vehicle factory (15 metal/s, 375 energy/s), 45 in an air factory
+  (15, 675), 40 in a naval one (20, 800), 64 for a vehicle fabber (11, 700), 75 for a bot fabber (7, 525) and 89 for an air fabber (9, 800). So one energy
+  plant (600/s) carries about 24 metal/s of bot or vehicle factory work but only 7 to 9 of fabber work. (The first version of this entry had the base game's
+  675 for the land factories, not the TITANS 375.)
 - Probes on `MetalStorageFrac` and `EnergyStorageFrac` are the cheapest way to see which of the two holds an AI back. The docs do not suggest it.
 
 ### G16. What a small raid costs an AI, and how to raid
@@ -317,8 +321,9 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
   so the main base's own status doesn't decide it. A threat at any base may be enough.
 - What it means for an author: a group that waits for 28 or 55 units in the pool rarely forms once the enemy raids, however large the army is. It is a large
   part of the answer to G10.
-- Asked on 2026-12-24, no answer yet: how many units it takes, which bases count, what ends it, and whether the platoon builds or the response goes first.
-  The same message asks what each squad does.
+- Answered by the developers on 2026-12-24: it takes the whole pool once a second, for a threat at any base, until no enemy threat is seen or remembered there, which
+  can be minutes after the enemy has gone. It runs before the platoon builds, but they run ten times a second, and it takes new units before they have left their
+  factory. When it ends, all its units are back in the pool at once.
 
 ### G35. Unit count rules don't apply to extractors
 - Docs: the `threat` rule "never applies to metal extractors or control points". Nothing says whether `unit_count_rules` do.
