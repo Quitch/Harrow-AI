@@ -11,7 +11,8 @@ P = dict(name="Harrow", path="/pa/ai_harrow",
   grid=0, grid_e=0.5, umb=0.0, umb_max=16, anti=0, anti_mex=20, sky=0, calm_area=1, sink=0, sink_m=0.65, sink_adv=10, late_cap=0, float_silo=0, away=0, away_n=12, cross2=0, cross2_n=20, swim=0, swim_r=0.6, swim_army=30, sea_n=1, sea_buf=5, strike_n=1, strike_max=1, com_area=0, cannon=0, recon=0, sea2=0, sea2_r=3.0, sea_fab=2, pad_fac=4,
   sea_open=0, shore=0, shore_fac=2, dive=9, dive_open=0, mine_sort="FromBuilder", mine_n=10, land_fab=0, lend=0,
   dc_fac=4, dc_m=0.2, flak_n=3, fleet_min=6, fleet_pool=8, frig=0.4, subs=0.3, dc_hi=3,
-  pads=0, pads_mex=14, fleet_sky=60, yard=0, yard_pri=1000, lasers=8, laser_n=3, won=0.0, won_army=40, won_cannon=0, won_hold=0, anti2=0, won_cross=0, step2=0, expd=0, expd_home=30, com_away=0)
+  pads=0, pads_mex=14, fleet_sky=60, yard=0, yard_pri=1000, lasers=8, laser_n=3, won=0.0, won_army=40, won_cannon=0, won_hold=0, anti2=0, won_cross=0, step2=0, expd=0, expd_home=30, com_away=0,
+  won_silo=0, won_sky=0, won_yard=0, won_shield=0, crowd=0, crowd_fac=3)
 
 def main(out, over):
     for k, v in over.items():
@@ -175,6 +176,8 @@ def main(out, over):
     HOME = "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout"
     ruling = [val("PlanetCount", ">=", 2), t("PlanetHighestEnemyArmyThreatRatio", string0="AntiSurface", string1="AntiSurface", compare0="<", value0=O("won")), cnt(HOME, ">=", O("won_army"), False)]
     if O("won_cannon"): eco += [item("Cannon Won", "HwCannon", 901, F2, [ruling + [rich, cnt(CANN, "<", O("won_cannon")), place("HwCannon")]], n=1, lo=1, hi=6, place_rules=rules("FromMainBaseCenter", 4))]
+    if O("won_silo"): eco += [item("Silo Won", "HwSilo", 902, F2, [ruling + [rich, cnt("Structure & Nuke", "<", O("won_silo")), place("HwSilo")]], n=2, lo=2, hi=8, place_rules=rules("FromMainBaseCenter", 4))]
+    if O("won_shield"): eco += [item("Shield Won", "HwShield", 903, F2, [ruling + [rich, cnt("Structure & NukeDefense", "<", O("won_shield")), place("HwShield")]], n=1, lo=2, hi=8, place_rules=rules("FromMainBaseCenter", 3))]
     if O("cannon"): eco += [item("Cannon", "HwCannon", 901, F2, [[val("PlanetCount", ">=", 2), rich, no("EnemySurfacePresenceOnPlanet"), cnt(CANN, "<", O("cannon")), place("HwCannon")]], n=1, lo=1, hi=6, place_rules=rules("FromMainBaseCenter", 4))]
     # the land is won and the enemy still stands: it has gone to the water
     if O("swim"):
@@ -190,7 +193,8 @@ def main(out, over):
         eco += [
           item("Pad", "OrbitalLauncher", 871, ANY, [
             [off, cnt(PAD, "<", 1), no("EnemySurfacePresenceOnPlanet"), cnt(MEX, ">=", 12), cnt(FAC, ">=", 4), place("OrbitalLauncher")],
-            [off, cnt(PAD, "<", 1), cnt(MEX, ">=", O("pad_mex")), cnt(FAC, ">=", O("pad_fac")), place("OrbitalLauncher")]], hi=4, place_rules=rules("FromMainBaseCenter", 4)),
+            [off, cnt(PAD, "<", 1), cnt(MEX, ">=", O("pad_mex")), cnt(FAC, ">=", O("pad_fac")), place("OrbitalLauncher")]]
+            + ([[off, cnt(PAD, "<", 1), cnt(MEX, ">=", 6), cnt(FAC, ">=", O("crowd_fac")), no("CanFindMetalSpotToBuildBasic"), place("OrbitalLauncher")]] if O("crowd") else []), hi=4, place_rules=rules("FromMainBaseCenter", 4)),
           item("Settle", None, 1010, OF, [[off, cnt(FAC, ">=", 1, False), t("UnitCountInCelestialTransit", unit_type_string0=OFAB, compare0="<", value0=1)], [off, cnt(TELE, ">=", 1, False), t("UnitCountInCelestialTransit", unit_type_string0=OFAB, compare0="<", value0=1)]], n=1, sort=None, task="OrbitalFabberMoveToPlanet"),
           item("Gate Away", "HwGate", 1005, OF, [[cnt(TELE, "<", 1), cnt(FAC, "<", 1), place("HwGate")]], place_rules=rules("FromMainBaseCenter", 4)),
           item("Gate", "HwGate", 872, ANY + OF, [[yes("PresenceOnOtherPlanet"), cnt(TELE, "<", 1), place("HwGate")], [t("UnitCountInCelestialTransit", unit_type_string0=OFAB, compare0=">=", value0=1), cnt(TELE, "<", 1), place("HwGate")]], hi=3, place_rules=rules("FromMainBaseCenter", 4)),
@@ -206,6 +210,8 @@ def main(out, over):
         if O("pads"): eco += [item("Pad Field", "OrbitalLauncher", 873, ANY, [
             [val("PlanetCount", ">=", 2), seen(AIRLESS), cnt(PAD, "<", max(1, O("pads") // 2)), cnt(MEX, ">=", 8), place("OrbitalLauncher")],
             [val("PlanetCount", ">=", 2), cnt(PAD, ">=", 1, False), cnt(PAD, "<", O("pads")), cnt(MEX, ">=", O("pads_mex")), val("MetalStorageFrac", ">", 0.3), place("OrbitalLauncher")]], n=1, hi=4, place_rules=rules("FromMainBaseCenter", 4))]
+        if O("won_sky"): eco += [item("Pad Won", "OrbitalLauncher", 904, ANY, [ruling + [cnt(PAD, "<", 3), place("OrbitalLauncher")]], n=1, hi=4, place_rules=rules("FromMainBaseCenter", 4))]
+        if O("won_yard"): eco += [item("Orbit Yard Won", "HwOrbitYard", 1000, OF, [ruling + [cnt(YARD, "<", O("won_yard")), place("HwOrbitYard")]], n=1, hi=4, place_rules=rules("FromMainBaseCenter", 4, threat=False))]
         if O("yard"): eco += [item("Orbit Yard", "HwOrbitYard", O("yard_pri"), OF, [[cnt(YARD, "<", O("yard")), cnt(MEX, ">=", O("pads_mex")), val("MetalStorageFrac", ">", 0.2), place("HwOrbitYard")]], n=1, hi=2, place_rules=rules("FromMainBaseCenter", 4, threat=False))]
     # energy that follows storage and not the extractor count: advanced extractors pay three times a basic one
     if O("grid"): eco += [
@@ -287,9 +293,12 @@ def main(out, over):
 
     if O("space"): works += [make("Orbital Hands", "HwOrbitalFab", 500, ["OrbitalLauncher"], [[yes("PlanetWithoutPresence"), t("UnitCount", unit_type_string0=OFAB, compare0="<", value0=2, boolean=True)]], n=1)]
 
-    if O("anti"): works += [make("Shield Rocket", "HwShieldRocket", 500, ["HwShield"], [[yes("FactoryHasOpenSlot", string0="harrow-shield")]])]
+    if O("anti") or O("won_shield"): works += [make("Shield Rocket", "HwShieldRocket", 500, ["HwShield"], [[yes("FactoryHasOpenSlot", string0="harrow-shield")]])]
     if O("sky"): works += [make("Avenger", "HwAvenger", 450, ["OrbitalLauncher"], [[yes("EnemyOrbitalPresenceOnPlanet"), cnt("Orbital & Fighter & Mobile", "<", O("sky"))]])]
     if O("pads"): works += [make("Avenger Fleet", "HwAvenger", 440, ["OrbitalLauncher"], [[t("UnitCount", unit_type_string0="Orbital & Fighter & Basic & Mobile", compare0="<", value0=O("fleet_sky"), boolean=True), val("MetalStorageFrac", ">", 0.15)]])]
+    if O("won_sky"): works += [make("Avenger Won", "HwAvenger", 445, ["OrbitalLauncher"], [ruling + [t("UnitCount", unit_type_string0="Orbital & Fighter & Basic & Mobile", compare0="<", value0=O("won_sky"), boolean=True)]])]
+    if O("won_yard"): works += [make("Beam Won", "HwBeam", 520, ["HwOrbitYard"], [[t("UnitCount", unit_type_string0="Orbital & LaserPlatform & Mobile", compare0="<", value0=O("lasers"), boolean=True)]], n=4),
+      make("Orbital Hands Won", "HwOrbitalFab", 501, ["OrbitalLauncher"], [ruling + [cnt("Orbital & Factory & Advanced & Structure", "<", O("won_yard")), cnt("Orbital & Fabber & Mobile", "<", 1)]], n=1)]
     if O("yard"): works += [make("Beam", "HwBeam", 520, ["HwOrbitYard"], [[t("UnitCount", unit_type_string0="Orbital & LaserPlatform & Mobile", compare0="<", value0=O("lasers"), boolean=True)]], n=2), make("Avenger Yard", "HwAvenger", 450, ["HwOrbitYard"], [[t("UnitCount", unit_type_string0="Orbital & Fighter & Basic & Mobile", compare0="<", value0=O("fleet_sky"), boolean=True)]]),
       make("Orbital Hands Yard", "HwOrbitalFab", 501, ["OrbitalLauncher"], [[cnt("Orbital & Factory & Advanced & Structure", "<", O("yard")), cnt(MEX, ">=", O("pads_mex")), cnt("Orbital & Fabber & Mobile", "<", 1)]], n=1)]
     if O("cannon") or O("won_cannon"): works += [make("Volley Slammer", "HwSlammer", 520, ["HwCannon"], [[cnt("Commander", ">=", 0)]]), make("Volley Inferno", "HwInferno", 500, ["HwCannon"], [[cnt("Commander", ">=", 0)]])]
@@ -319,7 +328,8 @@ def main(out, over):
     if O("float_silo"):
         rich_now = [rich, cnt(FAB2, ">=", 1, False), val("MetalStorageFrac", ">", O("sink_m")), val("EnergyStorageFrac", ">", 0.3), cnt("Structure & Nuke", "<", O("float_silo")), place("HwSilo")]
         eco += [item("Silo Float", "HwSilo", 904, F2, [rich_now], n=1, lo=1, hi=6, place_rules=rules("FromMainBaseCenter", 4))]
-        if not O("silo"): works += [make("Rocket", "HwRocket", 500, ["HwSilo"], [[yes("FactoryHasOpenSlot", string0="harrow-silo")]])]
+        if not O("silo") and not O("won_silo"): works += [make("Rocket", "HwRocket", 500, ["HwSilo"], [[yes("FactoryHasOpenSlot", string0="harrow-silo")]])]
+    if O("won_silo"): works += [make("Rocket", "HwRocket", 500, ["HwSilo"], [[yes("FactoryHasOpenSlot", string0="harrow-silo")]])]
     if O("silo"):
         ready = [rich, cnt(FAB2, ">=", O("silo_fab"), False), cnt("Structure & Nuke", "<", O("silo")), cnt(MEX, ">=", O("silo_mex")), place("HwSilo")]
         ARMED = "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout"
@@ -346,7 +356,7 @@ def main(out, over):
       "HarrowCrossing": dict(units=[row("(Tank | Bot) & Land & Offense" + M + " - Scout - Titan", 6, 60, "General"), row(flak, 0, 6, "Escort")]),
       "HarrowSky": dict(units=[row("Orbital & Fighter" + M, 3, 40, "General")]),
     }
-    if O("silo") or O("float_silo"): tpl["HarrowStrike"] = dict(units=[row("Structure & Nuke", O("strike_n"), max(O("strike_n"), O("strike_max")), "General")])
+    if O("silo") or O("float_silo") or O("won_silo"): tpl["HarrowStrike"] = dict(units=[row("Structure & Nuke", O("strike_n"), max(O("strike_n"), O("strike_max")), "General")])
     ALLWAR = "(Tank | Bot) & Land & Offense" + M + " - AirDefense - Scout"
     foe = yes("EnemySurfacePresenceOnPlanet") if O("foe_need") else cnt("Commander", ">=", 0)
     go = t("CanAttackWithPoolUnitsLand", string0="WL_AnySurface", string1="WL_AnySurface")
@@ -371,13 +381,13 @@ def main(out, over):
       form("Fleet", "HarrowFleet", 240, "NavalAttack", [[pool("Naval & Offense" + M, ">=", O("fleet_pool")), t("CanAttackWithPoolUnits", string0="WL_AnySurface", boolean=True)]]),
       form("Sky", "HarrowSky", 230, "OrbitalFighterAttack", [[pool("Orbital & Fighter" + M, ">=", 4), t("CanAttackWithPoolUnits", string0="WL_Orbital", boolean=False)]]),
     ]
-    if O("silo") or O("float_silo"): plat += [form("Strike", "HarrowStrike", 400, "Nuke", [[pool("Structure & Nuke", ">=", O("strike_n"))]])]
+    if O("silo") or O("float_silo") or O("won_silo"): plat += [form("Strike", "HarrowStrike", 400, "Nuke", [[pool("Structure & Nuke", ">=", O("strike_n"))]])]
     if O("sortie"): plat += [form("Sortie", "HarrowSortie", 305, "LandAttack", [[foe, cnt(MEX, ">=", O("sort_mex")), pool("(Tank | Bot) & Land & Offense" + M + " - AirDefense - Scout - Artillery - SelfDestruct", ">=", O("sort_n")), go]], n=O("sortie"), layers=["WL_AnySurface"])]
     if O("guard"): plat += [form("Guard", "HarrowGuard", 296, "Patrol", [[pool(line, ">=", O("guard_n"))]], n=O("guard"))]
-    if O("pads"):
+    if O("pads") or O("won_sky"):
         SKYF = "Orbital & Fighter" + M; tpl["HarrowSkyFleet"] = dict(units=[row(SKYF, 6, 60, "General")])
         plat += [form("Sky Move", "HarrowSkyFleet", 235, "TransferOrbitalToPlanet", [[yes("OtherPlanetNeedsOrbitalUnitAssistance"), no("EnemyOrbitalPresenceOnPlanet"), pool(SKYF, ">=", 10)], [yes("OtherPlanetNeedsOrbitalUnitAssistance"), pool(SKYF, ">=", 24)]])]
-    if O("yard"):
+    if O("yard") or O("won_yard"):
         BM = "Orbital & LaserPlatform" + M; tpl["HarrowBeams"] = dict(units=[row(BM, O("laser_n"), 20, "General")])
         plat += [form("Beams", "HarrowBeams", 340, "OrbitalLaserAttack", [[pool(BM, ">=", O("laser_n")), t("CanAttackWithPoolUnits", string0="WL_AnySurface", boolean=False)]]),
           form("Beams Move", "HarrowBeams", 335, "TransferOrbitalToPlanet", [[yes("OtherPlanetNeedsOrbitalUnitAssistance"), pool(BM, ">=", O("laser_n"))]])]

@@ -45,6 +45,8 @@ python lint.py ../work/v/mine                     # refuse a version that the do
 python play.py --a v/mine --b Absurd --maps "Alloy|Riptide" --jobs 2 --out try1
 ```
 
+To play the faction mods too, add `--factions <folder with the mods' zips>` to `setup.py`, and end an entrant's name in `@legion`, `@bugs`, or `@exiles`.
+
 `setup.py` makes `tools/local/`, which holds copies of the game's server scripts and of the opponents. They aren't covered by this
 repo's licence, so they are never committed. Set `PA_DIR` if the game isn't in Steam's default folder.
 

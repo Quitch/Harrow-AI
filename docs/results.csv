@@ -1282,3 +1282,259 @@ p8h,p8h-x11111,qPlatinum,Bayrange,hybrid,1,loss,24.6
 p8h,p8h-x11111,qPlatinum,Shard,hybrid,0,win,14.0
 p8h,p8h-x11111,qPlatinum,Skaro,hybrid,1,win,28.5
 p8h,p8h-x11111,qPlatinum,Outreach,hybrid,0,win,13.7
+p8o,p8o-x00001111,qPlatinum,Basilica,orbital,0,win,18.9
+p8o,p8o-x00001111,qPlatinum,EVAK,orbital,0,loss,14.0
+p8o,p8o-x00001111,qPlatinum,EVAK,orbital,1,loss,27.2
+p8o,p8o-x00001111,qPlatinum,Experiencia,orbital,0,loss,29.2
+p8o,p8o-x00001111,qPlatinum,Experiencia,orbital,1,draw,40.0
+p8o,p8o-x00001111,qPlatinum,Scarred Sands,orbital,0,draw,40.0
+p8o,p8o-x00001111,qPlatinum,Scarred Sands,orbital,1,loss,37.4
+p8o,p8o-x00001111,qPlatinum,Basilica,orbital,1,loss,35.4
+p8o,p8o-x00001111,qPlatinum,Duelist System,orbital,0,win,33.5
+p8o,p8o-x00001111,qPlatinum,Duelist System,orbital,1,win,16.2
+p8o,p8o-x00001111,qPlatinum,EVAK-TWO,orbital,0,loss,32.1
+p8o,p8o-x00001111,qPlatinum,EVAK-TWO,orbital,1,loss,25.6
+p8o,p8o-x00001111,qPlatinum,Hemlock,orbital,0,loss,12.8
+p8o,p8o-x00001111,qPlatinum,Hemlock,orbital,1,win,22.2
+p8o,p8o-x00001111,qPlatinum,Roc,orbital,0,win,14.2
+p8o,p8o-x00001111,qPlatinum,Roc,orbital,1,win,16.6
+p8o,p8o-x00011000,qPlatinum,EVAK,orbital,0,loss,17.8
+p8o,p8o-x00011000,qPlatinum,EVAK,orbital,1,loss,32.0
+p8o,p8o-x00011000,qPlatinum,Experiencia,orbital,0,loss,26.3
+p8o,p8o-x00011000,qPlatinum,Experiencia,orbital,1,draw,40.0
+p8o,p8o-x00011000,qPlatinum,Scarred Sands,orbital,0,win,17.6
+p8o,p8o-x00011000,qPlatinum,Scarred Sands,orbital,1,win,22.3
+p8o,p8o-x00011000,qPlatinum,Duelist System,orbital,0,win,23.0
+p8o,p8o-x00011000,qPlatinum,Duelist System,orbital,1,win,36.9
+p8o,p8o-x00011000,qPlatinum,Basilica,orbital,0,draw,40.0
+p8o,p8o-x00011000,qPlatinum,EVAK-TWO,orbital,0,loss,31.7
+p8o,p8o-x00011000,qPlatinum,EVAK-TWO,orbital,1,win,31.8
+p8o,p8o-x00011000,qPlatinum,Basilica,orbital,1,loss,31.9
+p8o,p8o-x00011000,qPlatinum,Hemlock,orbital,0,loss,31.8
+p8o,p8o-x00011000,qPlatinum,Hemlock,orbital,1,win,26.9
+p8o,p8o-x00011000,qPlatinum,Roc,orbital,0,win,13.7
+p8o,p8o-x00011000,qPlatinum,Roc,orbital,1,win,25.0
+p8o,p8o-x00100001,qPlatinum,Roc,orbital,0,win,24.6
+p8o,p8o-x00100001,qPlatinum,Roc,orbital,1,win,16.1
+p8o,p8o-x00100001,qPlatinum,EVAK,orbital,0,loss,23.2
+p8o,p8o-x00100001,qPlatinum,EVAK,orbital,1,loss,21.9
+p8o,p8o-x00100001,qPlatinum,Experiencia,orbital,0,draw,40.0
+p8o,p8o-x00100001,qPlatinum,Experiencia,orbital,1,win,25.0
+p8o,p8o-x00100001,qPlatinum,Scarred Sands,orbital,0,loss,30.8
+p8o,p8o-x00100001,qPlatinum,Scarred Sands,orbital,1,draw,40.0
+p8o,p8o-x00100001,qPlatinum,Duelist System,orbital,0,loss,20.2
+p8o,p8o-x00100001,qPlatinum,Duelist System,orbital,1,win,25.5
+p8o,p8o-x00100001,qPlatinum,EVAK-TWO,orbital,0,draw,40.0
+p8o,p8o-x00100001,qPlatinum,EVAK-TWO,orbital,1,loss,23.8
+p8o,p8o-x00100001,qPlatinum,Basilica,orbital,0,draw,40.0
+p8o,p8o-x00100001,qPlatinum,Basilica,orbital,1,draw,40.0
+p8o,p8o-x00100001,qPlatinum,Hemlock,orbital,0,loss,35.0
+p8o,p8o-x00100001,qPlatinum,Hemlock,orbital,1,loss,39.8
+p8o,p8o-x00110110,qPlatinum,Roc,orbital,0,win,24.3
+p8o,p8o-x00110110,qPlatinum,Roc,orbital,1,win,16.9
+p8o,p8o-x00110110,qPlatinum,EVAK,orbital,0,loss,19.7
+p8o,p8o-x00110110,qPlatinum,EVAK,orbital,1,loss,14.3
+p8o,p8o-x00110110,qPlatinum,Experiencia,orbital,0,win,19.7
+p8o,p8o-x00110110,qPlatinum,Experiencia,orbital,1,win,22.9
+p8o,p8o-x00110110,qPlatinum,Scarred Sands,orbital,0,draw,40.0
+p8o,p8o-x00110110,qPlatinum,Scarred Sands,orbital,1,win,21.1
+p8o,p8o-x00110110,qPlatinum,Duelist System,orbital,0,win,17.2
+p8o,p8o-x00110110,qPlatinum,Duelist System,orbital,1,draw,40.0
+p8o,p8o-x00110110,qPlatinum,EVAK-TWO,orbital,0,loss,27.6
+p8o,p8o-x00110110,qPlatinum,EVAK-TWO,orbital,1,draw,40.0
+p8o,p8o-x00110110,qPlatinum,Basilica,orbital,0,win,18.6
+p8o,p8o-x00110110,qPlatinum,Hemlock,orbital,0,loss,23.4
+p8o,p8o-x00110110,qPlatinum,Hemlock,orbital,1,win,15.6
+p8o,p8o-x00110110,qPlatinum,Basilica,orbital,1,win,13.2
+p8o,p8o-x01000010,qPlatinum,Roc,orbital,0,win,18.8
+p8o,p8o-x01000010,qPlatinum,Roc,orbital,1,win,18.6
+p8o,p8o-x01000010,qPlatinum,EVAK,orbital,0,draw,40.0
+p8o,p8o-x01000010,qPlatinum,EVAK,orbital,1,loss,17.3
+p8o,p8o-x01000010,qPlatinum,Experiencia,orbital,0,loss,35.0
+p8o,p8o-x01000010,qPlatinum,Experiencia,orbital,1,draw,40.0
+p8o,p8o-x01000010,qPlatinum,Scarred Sands,orbital,0,loss,21.8
+p8o,p8o-x01000010,qPlatinum,Scarred Sands,orbital,1,draw,40.0
+p8o,p8o-x01000010,qPlatinum,Duelist System,orbital,0,loss,14.1
+p8o,p8o-x01000010,qPlatinum,Duelist System,orbital,1,win,18.9
+p8o,p8o-x01000010,qPlatinum,EVAK-TWO,orbital,0,draw,40.0
+p8o,p8o-x01000010,qPlatinum,EVAK-TWO,orbital,1,draw,40.0
+p8o,p8o-x01000010,qPlatinum,Hemlock,orbital,0,draw,40.0
+p8o,p8o-x01000010,qPlatinum,Hemlock,orbital,1,loss,25.0
+p8o,p8o-x01000010,qPlatinum,Basilica,orbital,0,loss,34.2
+p8o,p8o-x01000010,qPlatinum,Basilica,orbital,1,draw,40.0
+p8o,p8o-x01010101,qPlatinum,Roc,orbital,0,win,17.9
+p8o,p8o-x01010101,qPlatinum,Roc,orbital,1,win,20.3
+p8o,p8o-x01010101,qPlatinum,Basilica,orbital,0,loss,36.2
+p8o,p8o-x01010101,qPlatinum,Basilica,orbital,1,draw,40.0
+p8o,p8o-x01010101,qPlatinum,EVAK,orbital,0,loss,25.5
+p8o,p8o-x01010101,qPlatinum,EVAK,orbital,1,loss,17.4
+p8o,p8o-x01010101,qPlatinum,Experiencia,orbital,0,loss,35.4
+p8o,p8o-x01010101,qPlatinum,Experiencia,orbital,1,draw,40.0
+p8o,p8o-x01010101,qPlatinum,Scarred Sands,orbital,0,win,28.5
+p8o,p8o-x01010101,qPlatinum,Scarred Sands,orbital,1,draw,40.0
+p8o,p8o-x01010101,qPlatinum,Duelist System,orbital,0,win,19.4
+p8o,p8o-x01010101,qPlatinum,Duelist System,orbital,1,draw,40.1
+p8o,p8o-x01010101,qPlatinum,EVAK-TWO,orbital,0,loss,34.7
+p8o,p8o-x01010101,qPlatinum,EVAK-TWO,orbital,1,draw,40.0
+p8o,p8o-x01010101,qPlatinum,Hemlock,orbital,0,draw,40.0
+p8o,p8o-x01010101,qPlatinum,Hemlock,orbital,1,win,18.0
+p8o,p8o-x01101100,qPlatinum,Roc,orbital,0,loss,32.4
+p8o,p8o-x01101100,qPlatinum,Roc,orbital,1,win,13.8
+p8o,p8o-x01101100,qPlatinum,Basilica,orbital,0,loss,21.3
+p8o,p8o-x01101100,qPlatinum,Basilica,orbital,1,draw,40.0
+p8o,p8o-x01101100,qPlatinum,EVAK,orbital,0,loss,22.2
+p8o,p8o-x01101100,qPlatinum,EVAK,orbital,1,loss,28.1
+p8o,p8o-x01101100,qPlatinum,Experiencia,orbital,0,loss,38.5
+p8o,p8o-x01101100,qPlatinum,Experiencia,orbital,1,draw,40.0
+p8o,p8o-x01101100,qPlatinum,Scarred Sands,orbital,0,draw,40.0
+p8o,p8o-x01101100,qPlatinum,Scarred Sands,orbital,1,draw,40.0
+p8o,p8o-x01101100,qPlatinum,Duelist System,orbital,0,win,19.1
+p8o,p8o-x01101100,qPlatinum,Duelist System,orbital,1,draw,40.0
+p8o,p8o-x01101100,qPlatinum,EVAK-TWO,orbital,0,draw,40.0
+p8o,p8o-x01101100,qPlatinum,EVAK-TWO,orbital,1,draw,40.0
+p8o,p8o-x01101100,qPlatinum,Hemlock,orbital,0,loss,27.9
+p8o,p8o-x01101100,qPlatinum,Hemlock,orbital,1,draw,40.0
+p8o,p8o-x01111011,qPlatinum,Roc,orbital,0,win,21.0
+p8o,p8o-x01111011,qPlatinum,Roc,orbital,1,win,24.2
+p8o,p8o-x01111011,qPlatinum,EVAK,orbital,0,loss,19.3
+p8o,p8o-x01111011,qPlatinum,EVAK,orbital,1,loss,34.4
+p8o,p8o-x01111011,qPlatinum,Basilica,orbital,0,loss,22.4
+p8o,p8o-x01111011,qPlatinum,Basilica,orbital,1,draw,40.0
+p8o,p8o-x01111011,qPlatinum,Experiencia,orbital,0,draw,40.0
+p8o,p8o-x01111011,qPlatinum,Experiencia,orbital,1,win,22.2
+p8o,p8o-x01111011,qPlatinum,Scarred Sands,orbital,0,win,18.8
+p8o,p8o-x01111011,qPlatinum,Scarred Sands,orbital,1,win,19.9
+p8o,p8o-x01111011,qPlatinum,Duelist System,orbital,0,win,28.9
+p8o,p8o-x01111011,qPlatinum,Duelist System,orbital,1,win,23.9
+p8o,p8o-x01111011,qPlatinum,EVAK-TWO,orbital,0,draw,40.0
+p8o,p8o-x01111011,qPlatinum,EVAK-TWO,orbital,1,loss,37.8
+p8o,p8o-x01111011,qPlatinum,Hemlock,orbital,0,win,24.9
+p8o,p8o-x01111011,qPlatinum,Hemlock,orbital,1,win,39.4
+p8o,p8o-x10000100,qPlatinum,Roc,orbital,0,win,30.9
+p8o,p8o-x10000100,qPlatinum,Roc,orbital,1,win,23.3
+p8o,p8o-x10000100,qPlatinum,EVAK,orbital,0,loss,14.5
+p8o,p8o-x10000100,qPlatinum,EVAK,orbital,1,loss,17.9
+p8o,p8o-x10000100,qPlatinum,Basilica,orbital,0,loss,33.2
+p8o,p8o-x10000100,qPlatinum,Experiencia,orbital,0,draw,40.0
+p8o,p8o-x10000100,qPlatinum,Experiencia,orbital,1,loss,37.4
+p8o,p8o-x10000100,qPlatinum,Basilica,orbital,1,draw,40.0
+p8o,p8o-x10000100,qPlatinum,Scarred Sands,orbital,0,win,19.4
+p8o,p8o-x10000100,qPlatinum,Scarred Sands,orbital,1,draw,40.0
+p8o,p8o-x10000100,qPlatinum,Duelist System,orbital,0,draw,40.0
+p8o,p8o-x10000100,qPlatinum,Duelist System,orbital,1,loss,20.4
+p8o,p8o-x10000100,qPlatinum,EVAK-TWO,orbital,0,loss,23.9
+p8o,p8o-x10000100,qPlatinum,EVAK-TWO,orbital,1,win,23.9
+p8o,p8o-x10000100,qPlatinum,Hemlock,orbital,0,loss,21.6
+p8o,p8o-x10000100,qPlatinum,Hemlock,orbital,1,win,16.2
+p8o,p8o-x10010011,qPlatinum,Roc,orbital,0,win,22.7
+p8o,p8o-x10010011,qPlatinum,Roc,orbital,1,loss,22.1
+p8o,p8o-x10010011,qPlatinum,EVAK,orbital,0,loss,17.5
+p8o,p8o-x10010011,qPlatinum,EVAK,orbital,1,loss,14.3
+p8o,p8o-x10010011,qPlatinum,Experiencia,orbital,0,draw,40.0
+p8o,p8o-x10010011,qPlatinum,Experiencia,orbital,1,win,23.3
+p8o,p8o-x10010011,qPlatinum,Basilica,orbital,0,win,23.1
+p8o,p8o-x10010011,qPlatinum,Basilica,orbital,1,win,25.4
+p8o,p8o-x10010011,qPlatinum,Scarred Sands,orbital,0,loss,19.7
+p8o,p8o-x10010011,qPlatinum,Scarred Sands,orbital,1,draw,40.0
+p8o,p8o-x10010011,qPlatinum,Duelist System,orbital,0,win,26.6
+p8o,p8o-x10010011,qPlatinum,Duelist System,orbital,1,loss,12.4
+p8o,p8o-x10010011,qPlatinum,EVAK-TWO,orbital,0,draw,40.0
+p8o,p8o-x10010011,qPlatinum,EVAK-TWO,orbital,1,win,16.9
+p8o,p8o-x10010011,qPlatinum,Hemlock,orbital,0,loss,21.6
+p8o,p8o-x10010011,qPlatinum,Hemlock,orbital,1,loss,25.0
+p8o,p8o-x10101010,qPlatinum,Roc,orbital,0,win,28.2
+p8o,p8o-x10101010,qPlatinum,Roc,orbital,1,win,18.4
+p8o,p8o-x10101010,qPlatinum,EVAK,orbital,0,win,29.3
+p8o,p8o-x10101010,qPlatinum,EVAK,orbital,1,loss,35.3
+p8o,p8o-x10101010,qPlatinum,Experiencia,orbital,0,loss,37.9
+p8o,p8o-x10101010,qPlatinum,Experiencia,orbital,1,draw,40.0
+p8o,p8o-x10101010,qPlatinum,Basilica,orbital,0,draw,40.0
+p8o,p8o-x10101010,qPlatinum,Scarred Sands,orbital,0,win,25.0
+p8o,p8o-x10101010,qPlatinum,Scarred Sands,orbital,1,win,19.5
+p8o,p8o-x10101010,qPlatinum,Basilica,orbital,1,loss,35.6
+p8o,p8o-x10101010,qPlatinum,Duelist System,orbital,0,win,23.5
+p8o,p8o-x10101010,qPlatinum,Duelist System,orbital,1,loss,16.9
+p8o,p8o-x10101010,qPlatinum,EVAK-TWO,orbital,0,loss,31.4
+p8o,p8o-x10101010,qPlatinum,EVAK-TWO,orbital,1,win,28.4
+p8o,p8o-x10101010,qPlatinum,Hemlock,orbital,0,loss,17.0
+p8o,p8o-x10101010,qPlatinum,Hemlock,orbital,1,loss,27.6
+p8o,p8o-x10111101,qPlatinum,Roc,orbital,0,win,16.2
+p8o,p8o-x10111101,qPlatinum,Roc,orbital,1,win,18.3
+p8o,p8o-x10111101,qPlatinum,EVAK,orbital,0,loss,32.3
+p8o,p8o-x10111101,qPlatinum,EVAK,orbital,1,loss,11.9
+p8o,p8o-x10111101,qPlatinum,Experiencia,orbital,0,loss,33.2
+p8o,p8o-x10111101,qPlatinum,Experiencia,orbital,1,win,34.1
+p8o,p8o-x10111101,qPlatinum,Scarred Sands,orbital,0,loss,25.1
+p8o,p8o-x10111101,qPlatinum,Scarred Sands,orbital,1,win,17.7
+p8o,p8o-x10111101,qPlatinum,Basilica,orbital,0,loss,30.6
+p8o,p8o-x10111101,qPlatinum,Basilica,orbital,1,draw,40.0
+p8o,p8o-x10111101,qPlatinum,Duelist System,orbital,0,win,21.4
+p8o,p8o-x10111101,qPlatinum,Duelist System,orbital,1,loss,18.4
+p8o,p8o-x10111101,qPlatinum,EVAK-TWO,orbital,0,loss,20.4
+p8o,p8o-x10111101,qPlatinum,EVAK-TWO,orbital,1,win,22.9
+p8o,p8o-x10111101,qPlatinum,Hemlock,orbital,0,win,27.0
+p8o,p8o-x10111101,qPlatinum,Hemlock,orbital,1,win,17.3
+p8o,p8o-x11001001,qPlatinum,Roc,orbital,0,win,18.6
+p8o,p8o-x11001001,qPlatinum,Roc,orbital,1,draw,40.0
+p8o,p8o-x11001001,qPlatinum,EVAK,orbital,0,loss,11.6
+p8o,p8o-x11001001,qPlatinum,EVAK,orbital,1,loss,19.3
+p8o,p8o-x11001001,qPlatinum,Experiencia,orbital,0,loss,33.5
+p8o,p8o-x11001001,qPlatinum,Experiencia,orbital,1,draw,40.0
+p8o,p8o-x11001001,qPlatinum,Scarred Sands,orbital,0,win,24.7
+p8o,p8o-x11001001,qPlatinum,Scarred Sands,orbital,1,win,18.4
+p8o,p8o-x11001001,qPlatinum,Duelist System,orbital,0,draw,40.0
+p8o,p8o-x11001001,qPlatinum,Duelist System,orbital,1,win,20.7
+p8o,p8o-x11001001,qPlatinum,Basilica,orbital,0,draw,40.0
+p8o,p8o-x11001001,qPlatinum,Basilica,orbital,1,win,21.6
+p8o,p8o-x11001001,qPlatinum,EVAK-TWO,orbital,0,draw,40.0
+p8o,p8o-x11001001,qPlatinum,EVAK-TWO,orbital,1,loss,18.3
+p8o,p8o-x11001001,qPlatinum,Hemlock,orbital,0,loss,22.2
+p8o,p8o-x11001001,qPlatinum,Hemlock,orbital,1,loss,37.6
+p8o,p8o-x11011110,qPlatinum,Roc,orbital,0,win,18.6
+p8o,p8o-x11011110,qPlatinum,Roc,orbital,1,win,21.4
+p8o,p8o-x11011110,qPlatinum,EVAK,orbital,0,loss,35.5
+p8o,p8o-x11011110,qPlatinum,EVAK,orbital,1,loss,29.1
+p8o,p8o-x11011110,qPlatinum,Experiencia,orbital,0,loss,22.7
+p8o,p8o-x11011110,qPlatinum,Experiencia,orbital,1,draw,40.0
+p8o,p8o-x11011110,qPlatinum,Scarred Sands,orbital,0,win,12.4
+p8o,p8o-x11011110,qPlatinum,Scarred Sands,orbital,1,win,32.4
+p8o,p8o-x11011110,qPlatinum,Duelist System,orbital,0,win,22.3
+p8o,p8o-x11011110,qPlatinum,Duelist System,orbital,1,loss,17.5
+p8o,p8o-x11011110,qPlatinum,Basilica,orbital,0,loss,28.4
+p8o,p8o-x11011110,qPlatinum,Basilica,orbital,1,draw,40.0
+p8o,p8o-x11011110,qPlatinum,EVAK-TWO,orbital,0,loss,14.8
+p8o,p8o-x11011110,qPlatinum,EVAK-TWO,orbital,1,loss,28.6
+p8o,p8o-x11011110,qPlatinum,Hemlock,orbital,0,loss,21.3
+p8o,p8o-x11011110,qPlatinum,Hemlock,orbital,1,win,17.0
+p8o,p8o-x11100111,qPlatinum,Roc,orbital,0,win,18.4
+p8o,p8o-x11100111,qPlatinum,Roc,orbital,1,draw,40.0
+p8o,p8o-x11100111,qPlatinum,EVAK,orbital,0,loss,31.8
+p8o,p8o-x11100111,qPlatinum,EVAK,orbital,1,loss,13.4
+p8o,p8o-x11100111,qPlatinum,Experiencia,orbital,0,loss,29.4
+p8o,p8o-x11100111,qPlatinum,Experiencia,orbital,1,draw,40.0
+p8o,p8o-x11100111,qPlatinum,Scarred Sands,orbital,0,win,20.8
+p8o,p8o-x11100111,qPlatinum,Scarred Sands,orbital,1,win,11.7
+p8o,p8o-x11100111,qPlatinum,Duelist System,orbital,0,loss,17.3
+p8o,p8o-x11100111,qPlatinum,Duelist System,orbital,1,loss,17.0
+p8o,p8o-x11100111,qPlatinum,Basilica,orbital,0,loss,23.0
+p8o,p8o-x11100111,qPlatinum,Basilica,orbital,1,loss,28.7
+p8o,p8o-x11100111,qPlatinum,EVAK-TWO,orbital,0,win,18.8
+p8o,p8o-x11100111,qPlatinum,EVAK-TWO,orbital,1,draw,40.0
+p8o,p8o-x11100111,qPlatinum,Hemlock,orbital,0,loss,21.4
+p8o,p8o-x11100111,qPlatinum,Hemlock,orbital,1,win,20.3
+p8o,p8o-x11110000,qPlatinum,Roc,orbital,0,draw,40.0
+p8o,p8o-x11110000,qPlatinum,Roc,orbital,1,draw,40.0
+p8o,p8o-x11110000,qPlatinum,EVAK,orbital,0,loss,20.1
+p8o,p8o-x11110000,qPlatinum,EVAK,orbital,1,draw,40.0
+p8o,p8o-x11110000,qPlatinum,Experiencia,orbital,0,win,14.5
+p8o,p8o-x11110000,qPlatinum,Experiencia,orbital,1,win,19.0
+p8o,p8o-x11110000,qPlatinum,Scarred Sands,orbital,0,win,18.3
+p8o,p8o-x11110000,qPlatinum,Scarred Sands,orbital,1,win,23.8
+p8o,p8o-x11110000,qPlatinum,Duelist System,orbital,0,win,28.8
+p8o,p8o-x11110000,qPlatinum,Duelist System,orbital,1,loss,23.4
+p8o,p8o-x11110000,qPlatinum,Basilica,orbital,0,loss,27.8
+p8o,p8o-x11110000,qPlatinum,Basilica,orbital,1,loss,22.2
+p8o,p8o-x11110000,qPlatinum,EVAK-TWO,orbital,0,loss,34.2
+p8o,p8o-x11110000,qPlatinum,EVAK-TWO,orbital,1,draw,40.0
+p8o,p8o-x11110000,qPlatinum,Hemlock,orbital,0,win,16.4
+p8o,p8o-x11110000,qPlatinum,Hemlock,orbital,1,loss,32.8

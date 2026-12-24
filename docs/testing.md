@@ -77,6 +77,7 @@ Series v1 to v5 stopped each game after 15 to 17 minutes, so their draws are unf
 | p6 | Q-Platinum | 4 x 40 | p4 a, and: inner bases first; earlier ships and fewer air fabbers; both and more land fabbers; a 45 s wait before each new base | 26%, 48%, 16%, 4%. Anything that slows expansion loses games |
 | p7 | Q-Platinum | 192, factorial | p4 a on the 12 Hybrid and Orbital `dev` maps, with five changes each on in half the versions | 32% overall. Fewer towers +12% (±6), advanced factory later +10%, small fleets +7%, fewer air fabbers -3%, Commander builds advanced extractors -4% (Orbital -16%) |
 | p8h | Q-Platinum | 128, factorial | p7's better settings on 8 Hybrid maps (the 6 in `dev`, Pacific, and Meso), with five changes each on in half the versions | 50% overall. Ships sooner +18% (±8), advanced factory later still +18%, the rest within 2% of nothing. With both: 22 of 32 |
+| p8o | Q-Platinum | 256, factorial | p7's better settings on 8 Orbital maps, both seats, with eight orbital changes each on in half the versions | 48% overall. Unit cannons and a scout satellite once the land is won +11% (±5). Nothing else clearly helps |
 
 What p4 showed:
 
@@ -159,6 +160,30 @@ drew one. The recorder showed:
 - **Harrow's new bases stalled.** No land fabber followed the orbital fabber that built the teleporter.
 - **Harrow's Commander never leaves home,** and a ground army killed it there.
 
+### Series p8o
+
+Eight changes on eight Orbital maps, both seats, 256 games. The lead at 11 and 13 minutes comes before most of these changes act, so the score counts here.
+
+| Change | Score | Lead |
+|---|---|---|
+| Two unit cannons and a scout satellite, once the land is won | +11% ±5 | +0.03 ±0.06 |
+| An orbital factory and six orbital lasers | +4% ±5 | +0.05 ±0.06 |
+| Less land production, once the land is won | +2% ±5 | +0.04 ±0.06 |
+| Expeditions of 10 units through finished teleporters | +2% ±5 | -0.08 ±0.06 |
+| The Commander may leave through a teleporter | 0% ±5 | +0.01 ±0.06 |
+| Land fabbers follow the orbital fabber | -2% ±5 | +0.04 ±0.06 |
+| A second launch pad and 30 Avengers | -3% ±5 | +0.03 ±0.06 |
+| Launch pad from 12 extractors, not 20 | -3% ±5 | -0.15 ±0.06 |
+
+By map: Roc 88%, Scarred Sands 70%, Duelist System 61%, Experiencia 45%, Hemlock 42%, Basilica 38%, EVAK-TWO 38%, EVAK 6%.
+
+- **Harrow wins the first planet and can't spend the win.** In the 60 draws its land army averaged 418 thousand metal against 65. In 31 of the 102 losses it
+  was more than 1.5 times the enemy's when the Commander died. In those 31 the enemy had nuclear launchers (27) or at least three heavy orbital units (26).
+- **It built almost none of what it had switched on.** At 25 minutes an average game had 0.1 to 0.3 orbital factories and under one orbital laser, because each
+  entry waited for stored metal that the land factories had already spent.
+- **EVAK starts each side with 16 metal spots.** Harrow's launch pad waits for 12 to 20 extractors, so it stayed at 9 to 13 while Q-Platinum settled the second
+  planet and had 19 extractors at 11 minutes and 32 at 15.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py`. Anything not named keeps its default, and the defaults are `absurd-1`.
@@ -187,3 +212,12 @@ These are the arguments for `tools/build.py`. Anything not named keeps its defau
   - `Power`: `pw_mex=0.42 pw_cap=0.75`
   - `Shore`: `shore=6 shore_fac=2`
   - `Later`: `adv_mex=20`
+- **p8o:** p4 a and `fleet_min=2 fleet_pool=3 tower=0.05 flak=0.1 flak_n=1 adv_mex=14 won=0.35`, and then any of:
+  - `Early`: `pad_mex=12`
+  - `Sky`: `pads=2 fleet_sky=30`
+  - `Yard`: `yard=1 lasers=6`
+  - `Cannon`: `won_cannon=2 recon=1`
+  - `Hold`: `won_hold=40`
+  - `Follow`: `step2=1`
+  - `Expd`: `expd=10`
+  - `Away`: `com_away=1`
