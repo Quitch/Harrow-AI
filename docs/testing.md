@@ -1010,6 +1010,9 @@ fabber, 350 to 400 metal, are gone. Options: `ferry_safe=N` (only planets that p
 **Unit cannons decide most of the recorded wins.** In four of six recorded wins on these maps Sparks from Harrow's cannons stand within 150 of Q-Uber's Commander when it dies, and in two nothing does. Harrow has 4 to 19 cannons late in a
 game, and one costs only 5,600 metal in TITANS. By the unit specs 16 Slammers do 5,760 damage a second, 16 Sparks 1,280, and a Commander has 12,500 health.
 
+On the bench a script put six cannons at Harrow's home at 700 s, on Annihilator, Zaphod, Gaf, Monday Night, Pax, and Demon's Den, and the game went on to 1,300 s. Q-Uber's Commander died in 4 of 6 games with Slammers and 1 of 6 with
+Sparks when each cannon fires alone, and in 1 of 6 and 2 of 6 when three fire together (`volley_n=3`). At 290 s Sparks had been the better load.
+
 Other things seen in recordings of m2c on systems with several planets:
 
 - **Armies go to and fro.** Up to 40 to 45% of the units that cross a teleporter cross again, where two planets both ask for an army.

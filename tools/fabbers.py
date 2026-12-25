@@ -366,7 +366,8 @@ class Fabbers:
             entry("Jig", "HwJig", 940, crew, [[GAS_GIANT, count(JIGS, "<", p["gas"]), place("HwJig")]], placement=rules(buffer=2)),
             self.orbit_gate(),
             entry("Orbit Trip", None, 900, crew, [[SOLID, FREE_BODY] + may for may in (
-                [[count(ORBITAL_FABBERS, ">=", 2)], [enemy_ratio(">=", p["quiet"])]] if p["yard"] else [[]])], task="OrbitalFabberMoveToSafePlanet"),
+                [[count(ORBITAL_FABBERS, ">=", 2)], [enemy_ratio(">=", p["quiet"])]] + ([[count(EXTRACTORS, "<", p["yard_mex"])]] if p["gas_any"] else [])
+                if p["yard"] else [[]])], task="OrbitalFabberMoveToSafePlanet"),
         ]
 
     def raid(self):
