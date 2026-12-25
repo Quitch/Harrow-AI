@@ -291,10 +291,12 @@ class Fabbers:
         out = [entry("Cannon Won", "HwCannon", 901, ADVANCED, [
             self.ruling + [RICH, count(CANNONS, "<", p["won_cannon"]), place("HwCannon")]], helpers=(1, 6), placement=rules(buffer=4))] if p["won_cannon"] else []
         if p["quiet_cannon"]:
+            banked = self.calm_home + [RICH, *spare(p), count(CANNONS, "<", p["cannon_rich"]), place("HwCannon")]
             out.append(entry("Cannon Quiet", "HwCannon", p["cannon_pri"], ADVANCED, [
                 self.calm_home + [RICH, count_all(EXTRACTORS, ">=", p["cannon_all"]), count(CANNONS, "<", p["quiet_cannon"]), *saving(p), place("HwCannon")]] + (
-                    [self.calm_home + [RICH, *spare(p), count(CANNONS, "<", p["cannon_rich"]), place("HwCannon")]] if p["cannon_rich"] else []),
-                             helpers=(2, 6), placement=rules(buffer=4)))
+                    [banked] if p["cannon_rich"] else []), helpers=(2, 6), placement=rules(buffer=4)))
+            if p["cannon_crews"]:   # more at once from banked metal
+                out.append(entry("Cannon Crews", "HwCannon", p["cannon_pri"], ADVANCED, [banked], n=p["cannon_crews"], helpers=(1, 6), placement=rules(buffer=4)))
         return out
 
     def swim_works(self):

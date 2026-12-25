@@ -45,7 +45,7 @@ PARAMS = {
     "raid": 0, "raid_mex": 16, "raid_army": 0, "gas": 8, "gas_any": 0, "gas_mex": 24, "gas_fac": 8, "gas_guard": 0.0, "gate_any": 1, "gate_mex": 8, "gate_first": 1, "gate_pri": 985, "gate_two": 0, "sky": 48, "sky_free": 0,
     # a quiet home, where the enemy lives on another planet: what the army leaves goes into orbit. Off while quiet is 0
     "quiet": 0.0, "quiet_army": 8, "quiet_mex": 8, "rest_army": 0, "rest_fac": 0, "rest_air": 0, "quiet_adv": 0, "quiet_fab": 0,
-    "rest_mex": 0.0, "rest_bank": 0.0, "lend_n": 0, "mine_up": 0, "rest_top": 800, "umb_rich": 0, "sky_rich": 0, "cannon_rich": 0, "rich_mex": 0, "umb_mex": 0, "pads_mex": 0, "quiet_fab_r": 0.8, "sky_mex": 0, "sky_lo": 4, "quiet_bombs": 0, "rain_home": 6, "quiet_hands": 1, "quiet_com": 0, "quiet_com_hi": 0, "quiet_mine": 0, "far_mine": 0,
+    "rest_mex": 0.0, "rest_bank": 0.0, "lend_n": 0, "mine_up": 0, "rest_top": 800, "umb_rich": 0, "sky_rich": 0, "cannon_rich": 0, "cannon_crews": 0, "rich_mex": 0, "umb_mex": 0, "pads_mex": 0, "quiet_fab_r": 0.8, "sky_mex": 0, "sky_lo": 4, "quiet_bombs": 0, "rain_home": 6, "quiet_hands": 1, "quiet_com": 0, "quiet_com_hi": 0, "quiet_mine": 0, "far_mine": 0,
     "yard": 0, "yard_mex": 12, "yard_fab": 2, "lasers": 8, "laser_go": 4, "laser_home": 0.0, "escort": 2.0,
     "yard_max": 0, "yard_bank": 0.25, "fleet": 0, "pads": 0, "onward": 0,
     # unit cannons at a quiet home, and what they fire: slam, spark, or dox

@@ -1017,6 +1017,34 @@ game, and one costs only 5,600 metal in TITANS. By the unit specs 16 Slammers do
 On the bench a script put six cannons at Harrow's home at 700 s, on Annihilator, Zaphod, Gaf, Monday Night, Pax, and Demon's Den, and the game went on to 1,300 s. Q-Uber's Commander died in 4 of 6 games with Slammers and 1 of 6 with
 Sparks when each cannon fires alone, and in 1 of 6 and 2 of 6 when three fire together (`volley_n=3`). At 290 s Sparks had been the better load.
 
+**Screen s10: eight changes in whole games** (16 versions, the seven maps with separate starts, one seat each, 112 games to 3,000 s, 2026-12-25). The base is t4's version with `quiet_com_hi=30 anti_n=2 anti_wide=1`. All versions together
+scored 37%, and the base itself won 1 of 7.
+
+| Change | Settings | Win chance |
+|---|---|---|
+| The home teleporter as soon as the launch pad stands | `gate_any=2` | +13% ±9 |
+| More unit cannons | `quiet_cannon=12 cannon_rich=40` | +10% ±9 |
+| Slammers in the cannons, not Sparks | `volley=slam` | +8% ±9 |
+| Transports only to safe planets below 80 extractors | `ferry_safe=80` | +6% ±9 |
+| Tank fabbers in the transports | `ferry_tank=1` | +5% ±9 |
+| Engines on a third planet | `halley=30 halley_save=1 halley_basic=12 halley_crew=3` | -6% ±9 |
+| Fewer Avengers and Umbrellas | `sky_rich=0 umb_rich=6` | -10% ±9 |
+| 12 orbital lasers, not 40 | `lasers=12` | -19% ±9 |
+
+The version with the first, second, third, and fifth change won 5 of 7, the most of the 16.
+
+How the loser's Commander died, from the unit counts every 30 s:
+
+| | Harrow's 64 losses | Q-Uber's 35 losses |
+|---|---|---|
+| Overrun: fewer than 60% of its most extractors left | 26 | 10 |
+| A strike: 20 or more structures lost in the last minute | 12 | 0 |
+| Alone: neither, and the economy stands | 26 | 25 |
+
+So well over half of Harrow's losses come while its economy is whole, and often larger than Q-Uber's. From 1,200 s on Harrow also leaves 25 to 34% of its metal unspent (77 to 83% spent before, 75% from 1,200 to 1,500 s, 66% after). Q-Uber spends 67 and 62%.
+
+**Annihilator ends by itself at 2,531 s.** All five games there that lasted so long ended at that second with both Commanders dead, and that happened on no other map. Its two planets probably collide. It is only a development map.
+
 Other things seen in recordings of m2c on systems with several planets:
 
 - **Armies go to and fro.** Up to 40 to 45% of the units that cross a teleporter cross again, where two planets both ask for an army.
