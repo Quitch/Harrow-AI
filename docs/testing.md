@@ -864,7 +864,7 @@ an orbital fabber of its own stood on the enemy's planet.
 **More Umbrellas against such landings** (`umb_net=16 umb_gap=200 sky_free=4`, series e1, seven games each, one of them stopped early): 2 wins of 7, and the same version without them 2 of 7.
 
 **Why the lasers fail, second look.** With `probe=1` and `debug` on, the AI's own tests show what it sees over the enemy's planet. In the games where 12 lasers hover, their main base there is Active,
-their group forms and disbands at each check, and `CanAttackWithPoolUnits` never passes. In most games with a kill it passed for a moment. The cause isn't known. One idea was wrong: that the
+their group forms and disbands at each check, and `CanAttackWithPoolUnits` hardly ever passes: for a moment in all eight logged games with a kill, and in eight of the other 28. The cause isn't known. One idea was wrong: that the
 AI had put its base at the planet's centre, as it does by mistake where every spot is under threat. From the centre every structure is one radius away, so counts within growing ranges would all jump at the radius. In 12
 games on six maps they rise step by step from 200 to 550, on planets with a radius of 250 to 510: the base stands on the ground.
 

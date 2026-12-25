@@ -452,9 +452,9 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 ### G49. What keeps an orbital group from attacking: the base is Active and on the ground
 - Docs, from G44: "The group needs an active base of the AI's on that planet" is marked as inferred, with low confidence.
 - Seen on 2026-12-25, build 124757, Harrow v Q-Uber on six systems where each army has its own planet, with `debug` on and tests that only log. A script put 12 orbital lasers and 30 Avengers over the enemy's planet at 200 s:
-  - in the games where they hover, the main base there is Active, so the inferred reason is wrong.
-  - `CanAttackWithPoolUnits` with `WL_AnySurface` never passes there. The count of units in the pool jumps up and down by half, because the group forms and disbands at every check. In most games with a kill the test
-    passed for a moment.
+  - in the 28 logs of games where they hover, `BaseThreatened`, which is true for every status but Active, was true in 268 of 50,476 checks. So the main base there is Active, and the inferred reason is wrong.
+  - `CanAttackWithPoolUnits` with `WL_AnySurface` hardly ever passes there. The count of units in the pool jumps up and down by half, because the group forms and disbands at every check. The test passed for a
+    moment in all eight logged games with a kill, and in eight of the other 28.
   - the base isn't at the planet's centre, where the AI puts one by mistake when every spot is under threat. `UnitCountAroundBase` at ten ranges found enemy structures from 200 to 550 away, in steps, on planets
     with a radius of 250 to 510. From the centre they would all be one radius away.
   - two land fabbers put there 13 to 15 s earlier help, but less than G44 says: the Commander died in 9 of 24 games, against 3 of 30 without. In the first runs, with 40 Avengers, it was 10 of 12 against none of about 24.
