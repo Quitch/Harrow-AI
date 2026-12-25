@@ -958,17 +958,18 @@ Short games on the seven maps from both seats (14 each, to 560 s; the first two 
 `mine_up=60` puts the extractor builds above factories, Umbrellas, and launch pads, and below the power emergencies.
 
 **Whole games with this economy** (series t4: t3's settings with `yard_mex=40 rich_mex=40 umb_mex=16 mine_up=60`, seven maps, both seats, to 3,600 s): 4-8. Two of the 14 games are void, because one side's
-Commander never got an order. Harrow has the larger economy at 600 s in nearly all of them, and still loses. On Gaf it lost at 1,872 s with 201 extractors, 2,900 land units, and 40 lasers against 21 extractors and 440 land units. Four
-recorded games of the same version show why: its lasers get to the enemy's planet in groups of 9 to 23, hover there 900 to 1,200 from the Commander for as long as the game goes on, and are shot down. The land army stays at home.
+Commander never got an order. Harrow has the larger economy at 600 s in nearly all of them, and still loses. On Gaf it lost at 1,872 s with 201 extractors, 2,900 land units, and 40 lasers against 21 extractors and 440 land units. Two
+recorded games of the same version show what its lasers do. On Monday Night and Demon's Den they get to the enemy's planet in groups of 5 to 23 and the enemy's Commander lives on. The one on Demon's Den was read more closely: they hover
+885 to 1,211 from the Commander from 1,047 s to the end of the reading at 1,529 s, and are shot down. The land army stays at home.
 
-Three changes that were meant to make the early economy cheaper were tested in a series to 930 s, stopped after the first: extra launch pads only from 40 extractors on (`pads_mex=40`) gave 34.9 extractors at
-880 s against 70.6 without it. `quiet_fab_r` (fewer fabbers for each extractor) and `sky_mex`, `sky_lo` (few Avengers at first) weren't reached. All are off.
+Three changes that were meant to make the early economy cheaper were to be tested in a series to 930 s: extra launch pads only from 40 extractors on (`pads_mex=40`), fewer fabbers for each extractor (`quiet_fab_r`), and few Avengers
+at first (`sky_mex`, `sky_lo`). The series was stopped during the first of them, so none of them is measured. All are off.
 
 On Land and Hybrid maps `mine_up=60` doesn't help: m2c with it won 13 of 16 and 12 of 16 against Q-Uber, and m2c without it 15 of 16 on Land.
 
-**Planet engines end these games.** The Queller docs report from the engine's source that the AI flies a planet by itself once it holds the thrust. A bench on 2026-12-25 confirms it: a script gave Harrow two Halleys
-on Zaphod's moon at 302 s, and Q-Uber's Commander was dead at 328 s. On Pax two Halleys on Harrow's own home planet at 700 s did the same by 730 s: Harrow's Commander first left through a teleporter for a colony, and then
-the home planet flew into the enemy's. A Halley costs 40,000 metal, and a planet needs one to five of them (`required_thrust_to_move`). Q-Uber built none in 50 games on these maps.
+**Planet engines end these games.** The Queller docs report from the engine's source that the AI flies a planet by itself once it holds the thrust. Two bench games on 2026-12-25, one of each kind, agree: a script gave Harrow two Halleys
+on Zaphod's moon at 302 s, and Q-Uber's Commander was dead at 328 s. On Pax two Halleys on Harrow's own home planet at 700 s did the same by 730 s, and Harrow's own Commander lived, so it must have
+left first. How it left wasn't read. A Halley costs 40,000 metal, and a planet needs one to five of them (`required_thrust_to_move`). Q-Uber built none in 50 games on these maps.
 
 So Harrow has options for them, off by default:
 

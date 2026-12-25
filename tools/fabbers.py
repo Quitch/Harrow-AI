@@ -173,9 +173,11 @@ class Fabbers:
         if p["far_mine"]:
             more.append(entry("Mine Far", "BasicMetalExtractor", 861 + p["mine_up"], BASIC, [[count("Commander", "<", 1), METAL_SPOT] + calm], n=p["far_mine"], sort=p["mine_sort"],
                               placement=free, task="AreaBuild" if p["mine_area"] else None))
+        ranks = (("", 0, []),) + ((("Up", p["mine_up"], [MANY_PLANETS]),) if p["mine_up"] else ())   # one planet has fewer spots, and an army on it from the start
         return rich + more + [
-            *[entry(name, "BasicMetalExtractor", 860 + p["mine_up"], crew, [[METAL_SPOT] + calm], n=p["mine_n"], shared="hw-mine", sort=p["mine_sort"], placement=free,
-                    task="AreaBuild" if p["mine_area"] and many else None) for name, crew, many in crews],
+            *[entry(" ".join(filter(None, (name, up))), "BasicMetalExtractor", 860 + rise, crew, [[METAL_SPOT] + calm + where], n=p["mine_n"], shared="hw-mine",
+                    sort=p["mine_sort"], placement=free, task="AreaBuild" if p["mine_area"] and many else None)
+              for name, crew, many in crews for up, rise, where in ranks],
             entry("Mine Commander", "BasicMetalExtractor", 850, COMMANDER, [[METAL_SPOT, count(EXTRACTORS, "<", p["com_mine"])]], sort="FromBuilder",
                   placement=free),
             entry("Mine Veteran", "BasicMetalExtractor", 700, ADVANCED, [[METAL_SPOT]], shared="hw-mine", sort="FromBuilder", placement=free),

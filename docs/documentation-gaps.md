@@ -474,9 +474,9 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
   and the longest pause between new bases fell from 142 to 72 s.
 - What it means for an author: the AI opens metal one small base at a time, so extractor builds belong near the top of the list.
 
-### G52. The planet launch, tested
+### G52. The planet launch, seen in two games
 - Docs: `ai-engine.md`, "Planet engines and the planet weapon", reports from the engine's source that the AI launches a planet by itself, skips a planet with its own Commander on it, and picks the target with the most enemy value. Nothing there was tested.
-- Tested on 2026-12-25, build 124757, Harrow v Q-Uber. Two finished Halleys on Zaphod's moon (required thrust 2) at 302 s: the enemy's Commander was dead at 318 to 328 s. Two on Harrow's own home planet on Pax at 700 s: with a build
-  for the Commander that asks `HaveThrustToMovePlanet` and `WantCommanderOffPlanetByTeleporter` and has the task `TeleportFabberToPlanet`, it left through the teleporter, the planet launched, and the enemy's Commander was dead at 730 s.
-- What it means for an author: where the enemy lives on another planet this wins at once, for 40,000 metal a Halley. The AI's own home planet can be the one that flies.
+- Seen on 2026-12-25, build 124757, Harrow v Q-Uber, one game each, to be repeated on more maps before it goes to the Queller docs. Two finished Halleys on Zaphod's moon (required thrust 2) at 302 s: the enemy's Commander was dead at 318 to 328 s. Two on Harrow's own home planet on Pax at 700 s: with a build
+  for the Commander that asks `HaveThrustToMovePlanet` and `WantCommanderOffPlanetByTeleporter` and has the task `TeleportFabberToPlanet`, the enemy's Commander was dead at 730 s and Harrow's lived. So its Commander left before the launch, by a way that wasn't read.
+- What it means for an author: where the enemy lives on another planet this can win at once, for 40,000 metal a Halley. The AI's own home planet can be the one that flies.
 - Also useful: no test on one planet says what stands on another, except counts over all planets. A cheap building that only one kind of planet gets, such as a wall, can carry such a message.
