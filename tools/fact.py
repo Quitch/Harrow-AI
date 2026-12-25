@@ -80,7 +80,7 @@ def schedule(versions, maps, both):
 def lead(samples, seat, score, units):
     """How far ahead the version was, from the samples of a game. None when the series stopped its games before that."""
     found = []
-    if score == 0.5 and all(s["t"] < LEAD_AT[0] - 15 for s in samples):
+    if 0 < score < 1 and all(s["t"] < LEAD_AT[0] - 15 for s in samples):
         return None
     for time in LEAD_AT:
         near = [s for s in samples if abs(s["t"] - time) < 16]
@@ -132,10 +132,22 @@ def same_level(first, second):
     return lambda levels: levels[first] == levels[second]
 
 
+def factor_line(name, found, columns):
+    """One factor's effects. found: the effect and its error for each column that could be read"""
+    score, leads, chances = columns
+    line = "   %-8s score %+4.0f%% +-%.0f" % (name, *(100 * x for x in found[score]))
+    if leads in found:
+        line += "   lead %+.2f +-%.2f (%+.1f)" % (*found[leads], found[leads][0] / max(found[leads][1], 1e-9))
+    if chances in found:
+        line += "   chance %+.1f%% +-%.1f" % tuple(100 * x for x in found[chances])
+    return line
+
+
 def report(label, games, names, pairs=False):
     """The score of these games, and what each factor did to it"""
-    score, leads, chances = (Game._fields.index(name) for name in ("score", "lead", "chance"))
-    known = {column for column in (score, leads, chances) if all(game[column] is not None for game in games)}
+    columns = [Game._fields.index(name) for name in ("score", "lead", "chance")]
+    leads, chances = columns[1:]
+    known = {column for column in columns if all(game[column] is not None for game in games)}
     total, count = sum(game.score for game in games), max(1, len(games))
     lines = ["%s: %.1f of %d = %.0f%%" % (label, total, len(games), 100 * total / count)]
     if chances in known:
@@ -143,12 +155,7 @@ def report(label, games, names, pairs=False):
     for i, name in enumerate(names):
         found = {column: effect(games, column, level_of(i)) for column in known}
         if found and all(found.values()):
-            line = "   %-8s score %+4.0f%% +-%.0f" % (name, *(100 * x for x in found[score]))
-            if leads in known:
-                line += "   lead %+.2f +-%.2f (%+.1f)" % (*found[leads], found[leads][0] / max(found[leads][1], 1e-9))
-            if chances in known:
-                line += "   chance %+.1f%% +-%.1f" % tuple(100 * x for x in found[chances])
-            lines.append(line)
+            lines.append(factor_line(name, found, columns))
     for i, j in itertools.combinations(range(len(names)), 2) if pairs and leads in known else ():
         found = effect(games, leads, same_level(i, j))
         if found and abs(found[0]) > 1.8 * found[1]:

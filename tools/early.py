@@ -19,8 +19,10 @@ FEATURES = (("extractors", 3), ("army", 1500), ("factories", 1), ("advanced fact
 def kind(types):
     if "MetalProduction" in types:
         return "extractors"
+    if "Structure" in types and "EnergyProduction" in types:
+        return "power"
     if "Structure" in types:
-        return "power" if "EnergyProduction" in types else "factories" if "Factory" in types else None
+        return "factories" if "Factory" in types else None
     if "Fabber" in types:
         return "fabbers"
     if "Mobile" in types and "Offense" in types and "Commander" not in types:
