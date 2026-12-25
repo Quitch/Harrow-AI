@@ -31,5 +31,6 @@ def unit_map(factions=False):
     units["HwCommander"] = {"unit_types": "Commander & Custom58" if factions else "Commander"}
     units["HwFabs"] = {"unit_types": "Fabber & Basic & Mobile & Custom58 - Orbital"}
     units["HwLandFabs"] = {"unit_types": "Fabber & Basic & Mobile & Land & Custom58 - Orbital"}   # the ones that a teleporter takes
+    units["HwLandFabs2"] = {"unit_types": "Fabber & Advanced & Mobile & Land & Custom58 - Orbital - SupportCommander"}
     units["HwFabs2"] = {"unit_types": "Fabber & Advanced & Mobile & Custom58 - Orbital - SupportCommander"}
     return units

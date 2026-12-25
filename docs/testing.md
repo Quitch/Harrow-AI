@@ -662,6 +662,23 @@ Five options deal with that: `age`, `mine_tank`, `adv_lo`, `deep_com` from the t
 then, with the income of both sides added, puts a won and a lost game in the right order 98% of the time on Land and Hybrid maps, and 94% on Orbital maps (games that were
 still on, 91 and 171).
 
+### Long Orbital games: the Commander dies at home while Harrow holds other planets
+
+m2b won 31 of its 48 Orbital games against Q-Uber, the last of them at 1538 s. Of the 15 that it lost, 10 ended with 13 or more of its factories standing, and in 6 its
+land army was the larger one, for example 389 thousand metal against 62 on Basilica. Seven ended without a launch pad.
+
+Four games on EVAK and EVAK-TWO were recorded in the client, with every unit's planet (`state-orblong`), and four more were logged with probes:
+
+- **The home planet falls on the ground.** In both recorded losses, on EVAK, Q-Uber's land army there grew to 30 to 41 thousand metal, against less than 3 of Harrow's, and stood
+  round Harrow's Commander when it died. In one of them Harrow had 29 extractors and 16 factories on a second planet that the enemy had almost left.
+- **Q-Uber's Commander changes planets.** It moved in all four games, and was on all three planets in two of them. Harrow's never left home: no entry moved it.
+- **A lost pad doesn't come back.** Its entry asks for a planet without Harrow's presence, and once every planet is held there is none. Then there are no more Avengers.
+- **The last planet stays closed.** On EVAK, Harrow's fabber lands there after Q-Uber has settled, and dies or builds nothing. Without a teleporter there no army can follow.
+
+Four options deal with that, all off by default: `com_away` moves the Commander through a teleporter while `WantCommanderOffPlanetByTeleporter` is true and the enemy's army is
+that many times Harrow's, `pad_back`, `umb_com`, and `ferry_2`, which sends an advanced fabber across. In eight debug games with `com_away=1.2 pad_back=1 umb_com=6`, four of
+them with `ferry_2=1`, Harrow won 6 and drew 2 at 40 minutes, on EVAK, EVAK-TWO, and Basilica, where m2b won 9 of 18.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.

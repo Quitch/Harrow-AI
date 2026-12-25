@@ -1,9 +1,10 @@
 """What the Commander and the fabbers build"""
 from conditions import (
-    ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BOT_WORKS, CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_PLANET, FULL_PLANET, GATES,
-    HEAVY_WORKS, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_LAND, NO_METAL_SPOT, NO_SEA, ONE_PLANET, ORBITAL_FLEET, PADS,
-    POWER, RADARS, RAIDERS_AIR, RICH, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS, SHIPS, SILOS, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, count,
-    count_all, enemy_ratio, energy_banked, energy_below, entry, metal_banked, no, place, pool, raiders_near, ratio, rules, sailing, seen, value, yes)
+    ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BEAMS, BOT_WORKS, CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_PLANET, FULL_PLANET,
+    GATES, HEAVY_WORKS, HERE, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_LAND, NO_METAL_SPOT, NO_SEA, ONE_PLANET,
+    ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS, SHIPS, SILOS, TANK_WORKS, TANK_WORKS_2, UMBRELLAS,
+    UNREACHED_SPOT, WORKS, count, count_all, enemy_ratio, energy_banked, energy_below, entry, metal_banked, no, place, pool, raiders_near, ratio, rules,
+    sailing, seen, value, yes)
 
 COMMANDER, BASIC, ADVANCED = ["HwCommander"], ["HwFabs"], ["HwFabs2"]
 ANY = COMMANDER + BASIC + ADVANCED
@@ -274,16 +275,29 @@ class Fabbers:
                   placement=rules(buffer=4)),
             entry("Step Through", None, 995, ON_FOOT, [
                 [yes("PlanetWithoutFabberWithTeleporter"), count(GATES, ">=", 1, False), count(FABBERS, ">=", 4)]], n=2, task="TeleportFabberToPlanet"),
-            *self.gates(), *self.ferries(),
+            *self.gates(), *self.ferries(), *self.flight(),
         ]
+
+    def flight(self):
+        """The Commander leaves a home that is being lost, through a gate, for a planet with less of the enemy's army. It can go back when that turns."""
+        p = self.p
+        if not p["com_away"]:
+            return []
+        return [entry("Flight", None, 1020, COMMANDER, [
+            [yes("WantCommanderOffPlanetByTeleporter"), count(GATES, ">=", 1, False), enemy_ratio(">", p["com_away"]), count_all(WORKS, ">=", 6)]],
+                      task="TeleportFabberToPlanet")]
 
     def ferries(self):
         """A transport leaves as soon as the pad stands"""
         p = self.p
         if not p["ferry"]:
             return []
-        return [entry("Ferry", None, 1000, ON_FOOT, [[FREE_PLANET, count(FABBERS, ">=", p["ferry_fab"]), pool(FERRIES, ">=", 1)]], n=p["ferry"],
-                      task="TransportToPlanet")]
+        out = [entry("Ferry", None, 1000, ON_FOOT, [[FREE_PLANET, count(FABBERS, ">=", p["ferry_fab"]), pool(FERRIES, ">=", 1)]], n=p["ferry"],
+                     task="TransportToPlanet")]
+        if p["ferry_2"]:   # it raises the gate there six times as fast as a basic one, before the planet's owner finds it
+            out.append(entry("Ferry Heavy", None, 1001, ["HwLandFabs2"], [[FREE_PLANET, count(FABBERS_2, ">=", p["ferry_2"]), pool(FERRIES, ">=", 1)]],
+                             task="TransportToPlanet"))
+        return out
 
     def pad(self):
         p = self.p
@@ -296,6 +310,8 @@ class Fabbers:
         if p["crowd"]:   # no metal spot is left at home: 1 this builder finds none, 2 the engine says so
             full = FULL_PLANET if p["crowd"] > 1 else NO_METAL_SPOT
             groups.append(first + [count(EXTRACTORS, ">=", 6), count(WORKS, ">=", p["crowd_fac"]), full, place("OrbitalLauncher")])
+        if p["pad_back"]:   # once every planet is held, only the enemy in orbit brings a lost pad back: no other works makes orbital fighters
+            groups.append([yes("EnemyOrbitalPresenceOnPlanet"), HERE, count(PADS, "<", 1), count(WORKS, ">=", p["pad_sf"]), place("OrbitalLauncher")])
         return entry("Pad", "OrbitalLauncher", 871, ANY, groups, helpers=(0, 4), placement=rules(buffer=4))
 
     def gates(self):
@@ -316,6 +332,10 @@ class Fabbers:
     def shields(self):
         p = self.p
         out = []
+        if p["umb_com"]:   # an orbital laser takes 50 s to kill a Commander, and two Umbrellas take 8 s to kill the laser
+            out.append(entry("Umbrella Guard", "HwUmbrella", 902, ANY, [
+                [HERE, seen(BEAMS), count(UMBRELLAS, "<", p["umb_com"]), place("HwUmbrella")]], n=2, helpers=(1, 3), shared="hw-umb",
+                             placement=rules(near=("Commander", 60), apart=(UMBRELLAS, 15))))
         if p["umb"]:
             out.append(entry("Umbrella Field", "HwUmbrella", 846, ANY, [
                 [seen(ORBITAL_FLEET), ratio(UMBRELLAS, WORKS, "<", p["umb"]), count(UMBRELLAS, "<", p["umb_max"]), place("HwUmbrella")]], n=2,

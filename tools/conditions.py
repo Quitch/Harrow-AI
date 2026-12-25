@@ -31,6 +31,7 @@ FERRIES = "Orbital & Transport & Mobile"
 HOME_ARMY = "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout"
 RAIDERS_AIR = "Air & Mobile & Offense - Scout"
 ORBITAL_FLEET = "Orbital & Mobile & Offense"
+BEAMS = "Orbital & LaserPlatform & Mobile"
 SHIPS = "Naval & Mobile"
 WARSHIPS = "Naval & Mobile & Offense"
 
@@ -119,6 +120,7 @@ METAL_SPOT, NO_METAL_SPOT = yes("CanFindMetalSpotToBuildBasic"), no("CanFindMeta
 ADVANCED_SPOT = yes("CanFindMetalSpotToBuildAdvanced")
 UNREACHED_SPOT = yes("BaseHasEmptyMetalSpotForBasic")
 FULL_PLANET, ROOM_LEFT = yes("UnableToExpand"), no("UnableToExpand")
+HERE = count("Commander", ">=", 1)
 ENEMY_HERE, NO_ENEMY_HERE = yes("EnemySurfacePresenceOnPlanet"), no("EnemySurfacePresenceOnPlanet")
 FREE_PLANET = yes("PlanetWithoutPresence")
 MANY_PLANETS = value("PlanetCount", ">=", 2)
