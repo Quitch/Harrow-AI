@@ -139,13 +139,14 @@ class Factories:
         p = self.p
         out = []
         if p["ferry"]:
-            out.append(make("Ferry Boat", "HwFerry", 510, PAD, [[FREE_PLANET, count_all(FERRIES, "<", p["ferry"], True)]], n=1))
+            alone = [count_all(ORBITAL_FABBERS, "<", 1, True)] if p["raid"] else []
+            out.append(make("Ferry Boat", "HwFerry", 510, PAD, [[FREE_PLANET, count_all(FERRIES, "<", p["ferry"], True)] + alone], n=1))
         if p["gas"]:
             out.append(make("Orbital Hands", "HwOrbFab", 512, PAD, [
                 [FREE_BODY, count_all(ORBITAL_FABBERS, "<", 1, True)] + ([] if p["gas_any"] else [NO_FREE_PLANET])], n=1))
         if p["raid"]:
             ready = [count(EXTRACTORS, ">=", p["raid_mex"])] + ([count(HOME_ARMY, ">=", p["raid_army"], False)] if p["raid_army"] else [])
-            out.append(make("Raid Hands", "HwOrbFab", 505, PAD, [[FREE_PLANET, *ready, count_all(ORBITAL_FABBERS, "<", p["raid"], True)]], n=2))
+            out.append(make("Raid Hands", "HwOrbFab", 515, PAD, [[FREE_PLANET, *ready, count_all(ORBITAL_FABBERS, "<", p["raid"], True)]], n=2))
         if p["sky"]:
             out.append(make("Avenger", "HwAvenger", 450, PAD, [
                 [yes("EnemyOrbitalPresenceOnPlanet"), count("Orbital & Fighter & Mobile", "<", p["sky"])]]))

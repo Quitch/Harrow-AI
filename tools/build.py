@@ -26,7 +26,7 @@ PARAMS = {
     "sea_r": 1.0, "sea_max": 5, "sea_share": 0.45, "dry": 0.0, "sea_n": 2, "shore": 6, "shore_fac": 2, "swim": 2, "swim_r": 0.6, "swim_army": 30, "blue": 3, "blue_fab": 2,
     # power
     "pw_pri": 862, "pw_mex": 0.55, "pw_cap": 0.9, "pw_em_eff": 0.9, "pw_em_st": 0.35, "pw_em_n": 2, "com_near": 45,
-    "bal_m": 0.25, "bal_e": 0.5, "bal_cap": 1.0, "bal_n": 3, "lend": 0.5, "lend_com": 0.1, "grid": 2, "grid_e": 0.5,
+    "bal_m": 0.25, "bal_e": 0.5, "bal_cap": 1.0, "bal_n": 3, "lend": 0.5, "lend_com": 0.1, "grid": 2, "grid_e": 0.5, "grid_any": 0,
     # advanced factories and extractors
     "adv_mex": 28, "adv_one": 40, "adv_all": 0, "age": 0, "adv_lo": 2, "adv_fac": 4, "adv_metal": 0.25, "hands2": 4, "sink": 2, "sink_m": 0.65, "sink_adv": 10, "hold2": 5, "deep_n": 5, "deep_hi": 2,
     "poor": 0, "poor_fac": 6, "deep_com": 0, "dc_fac": 10, "dc_m": 0.0, "dc_hi": 3,

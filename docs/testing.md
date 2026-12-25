@@ -49,6 +49,9 @@ would still reach 60% about one time in ten.
 - `tools/pools.json` holds the pools. `dev` (Land 8, Hybrid 6, Orbital 6) is for development. `accept` (10 of each) is for counted series and is
   never tuned on. The series before 2026-12-24 used `ladder4`, whose 17 maps are all in `accept`.
   `land_reserve` holds 24 Land maps that nothing uses yet, for a second counted series.
+- **Added 2026-12-25:** `space2`, eight Orbital maps that come with the game and aren't on the ladder's list: Annihilator System, Styx, Zaphod System, Gaf System,
+  Monday Night System, Pax, Piratical System, and Demon's Den System. They were picked by their structure only (several bodies, and more than one with starting areas), because the
+  ladder has no Orbital maps left. They are for development, and never for a milestone or a counted series.
 
 ## The runner
 
@@ -63,6 +66,7 @@ at speeds 3, 10 and 20. That is one game on one map, so treat it as provisional.
 | # | Tag | Opponent | Result |
 |---|---|---|---|
 | 1 | `absurd-1` | Absurd | 24-10 over 34 games (70.6%). Land 19-1, Hybrid 3-5, Orbital 2-4. It met the rule of the time at the exact minimum. **It doesn't meet the present rule** |
+| 2 | `m2c` | Q-Uber (Queller-AI `5f4c3607`) | 38-22 over 60 games (63%). Land 18-2, Hybrid 14-6, Orbital 6-14. **Failed**, 2026-12-25: 70% overall and 60% on Orbital were needed |
 
 Harrow was 11-6 from the first seat and 13-4 from the second. What this series showed map by map isn't used for tuning.
 
@@ -71,6 +75,9 @@ these losses add to the doubt about Harrow on Hybrid and Orbital maps.
 
 The version is the tree with the SHA-256 `dcc05daf1a97321c4a4f559c3e9413d32999808f3313b287bb917daf7601c2f9`, taken over the generated folder
 (`personality.json` and `pa/`) with `find . -type f | LC_ALL=C sort | xargs -d '\n' sha256sum | sha256sum`.
+
+**Series 2.** Orbital maps lost it: 30%, against 66% on the development maps. The [baseline on separate starts](#separate-starting-planets) shows why. SHA-256 of `m2c`
+`b1122c5e6e229dc446a57a5fcf8a708e3d1a3ed54e4971ae059cfdf3a8b5fa7d`, taken in the same way.
 
 ## Milestone results
 
@@ -90,6 +97,9 @@ The version is the tree with the SHA-256 `dcc05daf1a97321c4a4f559c3e9413d3299980
 | m2b | Q-Uber | Land | 36-12 | 75% | Yes, 2026-12-25 |
 | m2b | Q-Uber | Hybrid | 30-18 | 62% | Yes, 2026-12-25 |
 | m2b | Q-Uber | Orbital | 31-15-2 | 67% | Yes, 2026-12-25 |
+| m2c | Q-Uber | Land | 40-8 | 83% | Held |
+| m2c | Q-Uber | Hybrid | 35-13 | 73% | Held |
+| m2c | Q-Uber | Orbital | 31-16 of 47 | 66% | Held. One game reached the runner's limit and wasn't played again |
 
 - **m2b** is m2a with the four changes that screen s2 found, and a factory limit of its own for systems with one planet. It holds all six milestones, so it is the
   version in `develop`. Against Q-Uber it scored 68% over the 144 games. SHA-256 `9897da8beb21e04d05c75e3b0a69d65231e4a882189c5dacf477105feb1b4207`.
@@ -797,6 +807,32 @@ limits of 16 factories and 40 extractors count only where there is no other plan
 Of the ladder's Orbital maps five have a gas giant, and three of those are in the `accept` pool. The development pool `space` has none, and m2b has no entry for one. m2b
 won 8 of 8 on Ribbon and Superbowl, where the enemy shares the only other planet: those games ended after 13 to 20 minutes, before a gas giant pays. The option `gas` sends an
 orbital fabber there to build Jigs. In four test games the first stood at about 9 to 10 minutes.
+
+### Separate starting planets
+
+m2c against Q-Uber on `space2` and on the two gas giant maps Ribbon and Superbowl, from both seats, 20 games. The logs give the planet on which each army starts:
+
+| Start | Maps | Won-lost |
+|---|---|---|
+| Both on one planet | Styx, Ribbon, Superbowl | 6-0 |
+| Each on its own planet | Annihilator, Zaphod, Gaf, Monday Night, Pax, Piratical, Demon's Den | **0-14** |
+
+- **Harrow arms for a battle that doesn't happen.** At 480 to 720 s it has 14 to 50 thousand metal of land army and Q-Uber has 1 to 10. That army can't leave: the enemy's planet
+  has no teleporter that it can use. Harrow gets to 40 to 60 extractors and almost no advanced ones, because it asks for 28 on one planet first.
+- **Q-Uber wins from orbit.** Its first advanced factory stands at about 500 s and its orbital factory at about 700. Orbital lasers follow from 690 to 840 s with 20 to 50 Avengers, and
+  4 to 20 lasers kill the Commander at 1068 to 2345 s.
+- **The development pool hid this.** In almost all games on `space` both armies start on one planet.
+
+Tried first, a raid: an orbital fabber flies to the enemy's planet and raises a teleporter there (`raid=3 raid_army=20 raid_mex=10`). In recorded and logged games it does raise
+one, at 640 to 1400 s, but hardly any army comes through: "another planet can receive an army" is false at nearly every check. The first seven games on the maps above were all
+lost, five of them with `cross_calm=1`. A raid alone isn't the answer.
+
+Other things seen in recordings of m2c on systems with several planets:
+
+- **Armies go to and fro.** Up to 40 to 45% of the units that cross a teleporter cross again, where two planets both ask for an army.
+- **An army can wait behind another planet's link.** Teleporters link one to one, and the AI sends an army to the one nearest the target planet's main base. In one game 866 units
+  waited on a third planet because the teleporter at home stayed linked to another planet. A second teleporter at home (`gate_two`) didn't clear the queues.
+- **Teleporters lose power.** In some intervals of two minutes the energy store is empty 40 to 77% of the time, and a teleporter needs full power.
 
 ## Settings of the recent versions
 
