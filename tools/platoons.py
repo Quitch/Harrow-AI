@@ -56,6 +56,8 @@ class Platoons:
             "HarrowSky": row(self.orbital_fighters, 3, 40)}
         options = (("won_cannon" if p["won_cannon"] else "quiet_cannon", "HarrowVolley", row(CANNONS, 1, 1)), ("recon", "HarrowArkyd", row(self.eyes, 1, 1)))
         one.update({name: squad for option, name, squad in options if p[option]})
+        if p["volley_n"] > 1:
+            one["HarrowBarrage"] = row(CANNONS, p["volley_n"], p["volley_n"])
         orbit = {"HarrowBeams": {"units": [row(self.beams, 1, 20)]},
                  "HarrowConvoy": {"units": [row(self.beams, p["laser_go"], 20), row(self.orbital_fighters, 0, 60)]}} if p["yard"] else {}
         if p["onward"]:
@@ -123,7 +125,14 @@ class Platoons:
         return beams + [form("Sky", "HarrowSky", 230, "OrbitalFighterAttack", [[pool(self.orbital_fighters, ">=", max(4, p["sky_free"])), target]])]
 
     def sieges(self):
-        return [form("Volley", "HarrowVolley", 320, "UnitCannon", [[pool(CANNONS, ">=", 1)]])] if self.p["won_cannon"] or self.p["quiet_cannon"] else []
+        p = self.p
+        if not (p["won_cannon"] or p["quiet_cannon"]):
+            return []
+        if p["volley_n"] == 1:
+            return [form("Volley", "HarrowVolley", 320, "UnitCannon", [[pool(CANNONS, ">=", 1)]])]
+        # one load dies among a few defenders. The cannons of a group fire at the same moment.
+        return [form("Barrage", "HarrowBarrage", 321, "UnitCannon", [[pool(CANNONS, ">=", p["volley_n"])]]),
+                form("Volley", "HarrowVolley", 320, "UnitCannon", [[pool(CANNONS, ">=", 1), count(CANNONS, "<", p["volley_n"], False)]])]
 
     def strike(self):
         """No test sees a finished missile. See missiles() for how a group's launchers get ready together."""

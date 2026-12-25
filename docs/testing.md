@@ -980,6 +980,36 @@ So Harrow has options for them, off by default:
 
 First whole games: Medea won at 1,279 s and EVAK-TWO at 1,513 s, each at once after the last engine. On Pax the second engine wasn't done when Harrow lost at 1,361 s.
 
+**Engines on eight maps** (series h6-a: t4's settings with `halley=30 halley_home=20 halley_save=1 halley_works=14 halley_basic=12 halley_crew=3`; Pax, Medea, EVAK-TWO, Styx, Marshall's Artifice, Zaphod, Monday Night,
+and Piratical, both seats, to 3,600 s): 6-9, one game not finished. The control without engines was stopped after nine games, 5-3 and one not finished, because the PC ran out of memory.
+
+- **Engines on a third planet win.** Three of these games, and three of the five before them, were won 13 to 160 s after the last engine stood. In all six it stood on an asteroid, a moon, or a third planet.
+- **A planet that hits the wrong target costs the game.** On Medea and Monday Night Harrow launched its own home while nothing of its own had seen the enemy Commander for minutes. The planet flew into the enemy's economy, the
+  Commander was elsewhere, and Harrow lost both games later. No game was won with engines at home, so the next tests leave `halley_home` out. `halley_see=1`, not tested, holds the engines at home back until the enemy Commander's
+  planet is known.
+- **Q-Uber builds engines too,** in four of these games, first at 1,800 to 2,671 s.
+
+**Harrow's Commander dies alone.** Seven recorded losses on separate starts (four of t4's version, three of `d2`) were read for their last minute:
+
+| What was near the Commander | Losses |
+|---|---|
+| An army that came through a teleporter | 3 |
+| 15 to 22 Slammers from unit cannons, and nothing of Harrow's | 2 |
+| Nothing, as with nuclear missiles | 2 |
+
+No Commander died to orbital lasers. In the two games with Slammers it stood 700 to 750 from its start, where it was building an advanced extractor, with no Umbrella within 200. The [Queller docs](https://github.com/Quitch/Queller-AI/blob/develop/docs/ai-engine.md#unitcannon)
+say that a unit cannon doesn't aim at a place within 200 of a known Umbrella. So `quiet_com_hi=30` keeps the Commander from extractors once there are 30 on its planet. In four recorded games with it (Gaf and Zaphod, both
+seats) the Commander stayed within 260 of its start until its home was hit, and Harrow won two, lost one, and drew one at 2,700 s.
+
+**Often no anti-nuke stands near it.** In the lost one of those games, and in 9 of 23 earlier games in which Q-Uber had two launchers, Harrow had no anti-nuke for minutes or at all. A debug log on Piratical shows why: the test for
+a place fails, because the entry wants one within 90 of the Commander and the home is full. An anti-nuke reaches 300. `anti_wide=1` takes a place within 200 too, and `anti_n=2` builds a second one.
+
+**Most of Harrow's transports are lost.** In seven games with a debug log Harrow founded a base 30 to 130 times on planets that Q-Uber held, its home included, and gave a planet up 1 to 22 times. Each time a transport and a
+fabber, 350 to 400 metal, are gone. Options: `ferry_safe=N` (only planets that pass the safe-planet test until Harrow has N extractors) and `ferry_tank=1` (tank fabbers, which raise a teleporter in 91 s, not in 143).
+
+**Unit cannons decide most of the recorded wins.** In four of six recorded wins on these maps Sparks from Harrow's cannons stand within 150 of Q-Uber's Commander when it dies, and in two nothing does. Harrow has 4 to 19 cannons late in a
+game, and one costs only 5,600 metal in TITANS. By the unit specs 16 Slammers do 5,760 damage a second, 16 Sparks 1,280, and a Commander has 12,500 health.
+
 Other things seen in recordings of m2c on systems with several planets:
 
 - **Armies go to and fro.** Up to 40 to 45% of the units that cross a teleporter cross again, where two planets both ask for an army.

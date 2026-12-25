@@ -342,10 +342,11 @@ class Fabbers:
         # a land fabber on its way counts as presence, and then a raid finds no planet to go to
         alone = [count_all(ORBITAL_FABBERS, "<", 1)] if p["raid"] else []
         ready = [count(FABBERS, ">=", p["ferry_fab"]), pool(FERRIES, ">=", 1)] + alone
-        out = [entry("Ferry", None, 1000, ON_FOOT, [[FREE_PLANET] + ready + ([count_all(EXTRACTORS, ">=", p["ferry_safe"])] if p["ferry_safe"] else [])], n=p["ferry"],
+        crew = ["HwTankFab"] if p["ferry_tank"] else ON_FOOT   # one fabber goes to each planet, and a tank fabber raises a teleporter in 91 s, a bot in 143
+        out = [entry("Ferry", None, 1000, crew, [[FREE_PLANET] + ready + ([count_all(EXTRACTORS, ">=", p["ferry_safe"])] if p["ferry_safe"] else [])], n=p["ferry"],
                      task="TransportToPlanet")]
         if p["ferry_safe"]:   # a planet that the enemy holds takes 40 to 50 of them in a game, and each lives for seconds
-            out.append(entry("Ferry Safe", None, 1000, ON_FOOT, [[SAFE_PLANET] + ready], n=p["ferry"], task="TransportToSafePlanet"))
+            out.append(entry("Ferry Safe", None, 1000, crew, [[SAFE_PLANET] + ready], n=p["ferry"], task="TransportToSafePlanet"))
         if p["ferry_2"]:   # it raises the gate there six times as fast as a basic one, before the planet's owner finds it
             out.append(entry("Ferry Heavy", None, 1001, ["HwLandFabs2"], [[FREE_PLANET, count(FABBERS_2, ">=", p["ferry_2"]), pool(FERRIES, ">=", 1)]],
                              task="TransportToPlanet"))
@@ -492,9 +493,15 @@ class Fabbers:
                              placement=rules(buffer=3)))
         if p["anti_all"]:   # an enemy launcher on another planet is never seen from here, but the threat of the whole system has it
             few = self.calm_home + [HERE, RICH, count(FABBERS_2, ">=", 2, False), count(SHIELDS, "<", 1), place("HwShield")]
-            out.append(entry("Shield Quiet", "HwShield", p["anti_pri"], ADVANCED, [
-                [check("SystemThreat", string0="Nuke", compare0=">", value0=0)] + few, [count_all(EXTRACTORS, ">=", p["anti_all"])] + few], helpers=(2, 6),
+            reasons = [[check("SystemThreat", string0="Nuke", compare0=">", value0=0)] + few, [count_all(EXTRACTORS, ">=", p["anti_all"])] + few]
+            if p["anti_n"] > 1:   # one launcher stops one missile at a time
+                reasons.append(self.calm_home + [HERE, RICH, count(SHIELDS, ">=", 1, False), count(SHIELDS, "<", p["anti_n"]),
+                                                 count_all(EXTRACTORS, ">=", 2 * p["anti_all"]), place("HwShield")])
+            out.append(entry("Shield Quiet", "HwShield", p["anti_pri"], ADVANCED, reasons, helpers=(2, 6), shared="hw-shield-quiet",
                              placement=rules(near=("Commander", 90), buffer=3)))
+            if p["anti_wide"]:   # a crowded home has no room beside the Commander, and one reaches 300
+                out.append(entry("Shield Quiet Wide", "HwShield", p["anti_pri"] - 1, ADVANCED, reasons, helpers=(2, 6), shared="hw-shield-quiet",
+                                 placement=rules(near=("Commander", 200), buffer=1)))
         return out
 
     def silos(self):
