@@ -90,7 +90,13 @@ class Milestones(unittest.TestCase):
 
     def test_a_type_is_48_games(self):
         for kind in milestone.POOLS:
-            self.assertEqual(len(set(milestone.schedule([kind], games.pools()))), milestone.FULL)
+            self.assertEqual(len(set(milestone.schedule([kind]))), milestone.FULL)
+            self.assertEqual(len(set(milestone.schedule([kind], counted=True))), milestone.COUNTED)
+
+    def test_the_counted_series_shares_no_map_with_the_milestones(self):
+        ours, theirs = ({job[1] for job in milestone.schedule(milestone.POOLS, counted)} for counted in (False, True))
+        self.assertFalse(ours & theirs)
+        self.assertEqual(theirs, set(games.pools()["accept"]))
 
     def test_reaching_it(self):
         count, text = self.play(lambda me, other, name, seat: me)
@@ -113,6 +119,24 @@ class Milestones(unittest.TestCase):
     def test_a_void_game_is_played_again(self):
         self.play(lambda *_: "void", "v/void")
         self.assertEqual(self.play(lambda me, *_: me, "v/void")[0], 48)
+
+    def counted(self, version, winner_of):
+        def fake(me, other, name, seat, folder, *_):
+            write_result(folder, winner_of(me, other, folder, seat), me, other, seat, name)
+        with mock.patch.object(milestone, "play_one", side_effect=fake) as played:
+            return played, quiet(milestone.main, [version, "--opp", "Easy", "--counted"])
+
+    def test_a_level_needs_all_types(self):
+        played, text = self.counted("v/all", lambda me, *_: me)
+        self.assertEqual(played.call_count, 60)
+        self.assertIn("LEVEL BEATEN", text)
+        text = self.counted("v/dry", lambda me, other, folder, seat: other if "/hybrid/" in folder and seat else me)[1]
+        self.assertIn("50.0 of 60 = 83%  level not beaten", text)
+
+    def test_a_series_that_is_not_complete_has_no_verdict(self):
+        text = self.counted("v/part", lambda me, other, folder, seat: "void" if "/land/" in folder and seat else me)[1]
+        self.assertIn("50.0 of 50 = 100%", text)
+        self.assertNotIn("BEATEN", text.upper())
 
     def test_show_plays_nothing(self):
         with mock.patch.object(milestone, "play_one") as played:

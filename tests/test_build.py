@@ -89,6 +89,19 @@ class Options(unittest.TestCase):
         self.assertEqual((len(shared), len(own)), (1, 2))
         self.assertEqual([t["value0"] for t in own[1] if t["test_type"] == "PlanetCount"], [2])
 
+    def test_limits_that_count_only_on_one_planet(self):
+        for setting, name in (("adv_one", "Heavy Works"), ("late_one", "Late Tank Works")):
+            groups = named(make(**{setting: "17"})[1])[name]["build_conditions"]
+            limited = [any(t.get("value0") == 17 for t in g) for g in groups]
+            alone = [any(t["test_type"] == "PlanetCount" and t["compare0"] == "<" for t in g) for g in groups]
+            self.assertEqual((limited, alone), ([True, False], [True, False]), name)
+
+    def test_gas_brings_its_crew_and_its_works(self):
+        for on in (False, True):
+            _, fabbers, factories, *_ = make(gas="8" if on else "0")
+            self.assertEqual([name in named(fabbers) for name in ("Jig", "Orbit Trip", "Orbit Gate")], [on] * 3)
+            self.assertEqual("Orbital Hands" in named(factories), on)
+
     def test_blue_limits_air_fabbers_on_water(self):
         dry, blue = (named(make(blue=b)[2])["Air Hands"]["build_conditions"] for b in ("0", "3"))
         self.assertEqual(len(blue), 2 * len(dry) + 1)
@@ -108,7 +121,7 @@ class Options(unittest.TestCase):
         self.assertEqual([make(stand=stand)[4]["HarrowBand"]["units"][0]["squad"] for stand in ("0", "1")], ["General", "Close"])
 
     def test_age_is_another_way_to_the_advanced_factory(self):
-        groups = [len(named(make(age=age)[1])["Heavy Works"]["build_conditions"]) for age in ("0", "16")]
+        groups = [len(named(make(age=age, adv_one="0")[1])["Heavy Works"]["build_conditions"]) for age in ("0", "16")]
         self.assertEqual(groups, [1, 2])
 
     def test_mine_tasks(self):
@@ -176,6 +189,10 @@ class Command(unittest.TestCase):
         params, _ = build.settle({"late": "3", "won": "0.5", "first": "tank"})
         self.assertEqual((params["late"], params["won"], params["first"]), (3, 0.5, "tank"))
         self.assertIsInstance(params["late"], int)
+
+    def test_a_fraction_for_a_whole_number(self):
+        with self.assertRaises(SystemExit):
+            build.settle({"late": "0.5"})
 
     def test_unknown_setting(self):
         with self.assertRaises(SystemExit):

@@ -15,8 +15,9 @@ The terms:
 - 20 Land, 20 Hybrid and 20 Orbital games: 10 maps of each type, each played from both seats.
 - A game still running at 60 minutes of game time is a draw and counts half.
 - The series is played once. If it fails, the result is reported, and a new series needs a changed version.
+- A game that reaches the runner's limit of real time has no result, and is played again.
 - The version is frozen and tagged before the first game. Development games never count.
-- Games are played by `tools/play.py`, without a client, at 20 times normal speed. Three games in the real client follow, one for each map type.
+- Games are played by `tools/milestone.py --counted`, without a client, at 20 times normal speed. Three games in the real client follow, one for each map type.
   They check that the mod loads from the lobby and plays the same way, and they aren't counted.
 - The opponents that decide it are Absurd and Queller AI's Q-Uber. Q-Gold and Q-Platinum are steps on the way.
 
@@ -768,7 +769,7 @@ One standard error is 3.5 points for all maps, 5.5 for Hybrid, and 4.3 for Land.
 | Advanced factories from 40 extractors, not 28 | +5.1 | +7.0 | +3.2 | | `adv_mex=40` |
 | The middle attack group forms at 16 units, not 28 | +3.7 | +4.0 | +3.5 | -9.8, +10.0 | `att_mid=16` |
 | Extra factories on banked metal stop at 16 factories, not 45 | +2.7 | -0.5 | +5.9 | +7.8, +7.9 | `late_cap=16` |
-| No land units past a guard against an enemy at sea | +2.1 | +6.4 | -2.2 | | `dry=0.35` |
+| Nothing: a mistake kept `dry` off | +2.1 | +6.4 | -2.2 | | `dry=0.35` |
 | Fewer advanced fabbers on extractors at a time | +1.4 | +0.4 | +2.4 | | `deep_n=3` |
 | The Commander builds near itself, and always has something to do | +0.7 | -1.4 | +2.8 | +10.2, +0.1 | `com_near=45 com_mine=20 lend_com=0.1` |
 | The middle group attacks an enemy up to 1.2 times as strong, not 2 times | +0.5 | -2.0 | +3.0 | | `beh_host=1.2` |
@@ -781,12 +782,14 @@ One standard error is 3.5 points for all maps, 5.5 for Hybrid, and 4.3 for Land.
 | More Infernos | -7.5 | -4.2 | -10.8 | | `inferno=0.35` |
 | The first factory near the Commander, bots where tanks have no room | **-10.8** | -8.4 | -13.3 | | `open_near=90 open_alt=1` |
 
-- **The nearer first factory loses,** on 13 of the 16 maps. It brings the factory forward on Meso, and Meso itself lost 19 points (±23). The cause isn't known.
+- **The nearer first factory loses,** on 12 of the 16 maps. It brings the factory forward on Meso, and Meso itself lost 19 points (±23). The cause isn't known.
 - **Each step away from advanced factories has helped again:** 14, 20, 28, and now 40 extractors.
-- `dry` is worth 44 points on Bayrange (±13) and 18 on Pacific (±14). On Land maps no enemy has a navy, so its -2.2 there is chance, and a measure of it.
+- **`dry` did nothing here.** `build.py` cut its 0.35 to 0, because its default was a whole number, so both halves of the games are the same version. The figures in that
+  row are chance, and a measure of it: among them is +44 on Bayrange, with an error of ±13. So an effect on one map says little, however large. `build.py` now
+  refuses such a setting. No earlier series had one.
 - `mine_n` is best at 10: 6 lost 5.3 points in s6, and 14 loses 7.0.
 
-**The next version, m2c,** takes what helped in one screen and didn't hurt in the other: `calm`, `dry`, the Commander's three, and from o7 `sky`, `com_away`, and `pad_back`. The
+**The next version, m2c,** takes what helped in one screen and didn't hurt in the other: `calm`, the Commander's three, and from o7 `sky`, `com_away`, and `pad_back`. The
 limits of 16 factories and 40 extractors count only where there is no other planet (`late_one`, `adv_one`), because on Orbital maps they lost or weren't tested.
 
 ### Gas giants

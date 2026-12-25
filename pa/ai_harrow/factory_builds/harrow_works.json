@@ -1207,30 +1207,6 @@
       ]
     },
     {
-      "name": "Harrow Orbital Hands",
-      "instance_count": 1,
-      "priority": 500,
-      "build_conditions": [
-        [
-          {
-            "test_type": "PlanetWithoutPresence",
-            "boolean": true
-          },
-          {
-            "test_type": "UnitCount",
-            "unit_type_string0": "Orbital & Fabber & Mobile",
-            "compare0": "<",
-            "value0": 0,
-            "boolean": true
-          }
-        ]
-      ],
-      "to_build": "HwOrbitalFab",
-      "builders": [
-        "OrbitalLauncher"
-      ]
-    },
-    {
       "name": "Harrow Ferry Boat",
       "instance_count": 1,
       "priority": 510,
@@ -1255,6 +1231,34 @@
       ]
     },
     {
+      "name": "Harrow Orbital Hands",
+      "instance_count": 1,
+      "priority": 512,
+      "build_conditions": [
+        [
+          {
+            "test_type": "SafePlanetOrGasGiantWithoutPresence",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCount",
+            "unit_type_string0": "Fabber & Orbital & Mobile",
+            "compare0": "<",
+            "value0": 1,
+            "boolean": true
+          },
+          {
+            "test_type": "PlanetWithoutPresence",
+            "boolean": false
+          }
+        ]
+      ],
+      "to_build": "HwOrbFab",
+      "builders": [
+        "OrbitalLauncher"
+      ]
+    },
+    {
       "name": "Harrow Avenger",
       "instance_count": -1,
       "priority": 450,
@@ -1268,7 +1272,7 @@
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "Orbital & Fighter & Mobile",
             "compare0": "<",
-            "value0": 24,
+            "value0": 48,
             "boolean": true
           }
         ]

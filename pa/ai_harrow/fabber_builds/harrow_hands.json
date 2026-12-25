@@ -1175,6 +1175,192 @@
       }
     },
     {
+      "name": "Harrow Power Emergency Beside",
+      "instance_count": 2,
+      "priority": 940,
+      "build_conditions": [
+        [
+          {
+            "test_type": "CurrentEnergyEfficiency",
+            "compare0": "<",
+            "value0": 0.9
+          },
+          {
+            "test_type": "EnergyStorageFrac",
+            "compare0": "<",
+            "value0": 0.35
+          },
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Structure & EnergyProduction",
+            "unit_type_string1": "Structure & MetalProduction",
+            "compare0": "<",
+            "value0": 0.9
+          },
+          {
+            "test_type": "CanFindPlaceToBuild",
+            "string0": "HwPower"
+          }
+        ],
+        [
+          {
+            "test_type": "CurrentEnergyEfficiency",
+            "compare0": "<",
+            "value0": 0.6
+          },
+          {
+            "test_type": "EnergyStorageFrac",
+            "compare0": "<",
+            "value0": 0.05
+          },
+          {
+            "test_type": "CanFindPlaceToBuild",
+            "string0": "HwPower"
+          }
+        ]
+      ],
+      "to_build": "HwPower",
+      "builders": [
+        "HwCommander"
+      ],
+      "shared_instance_count": "hw-power",
+      "max_num_assisters": 3,
+      "base_sort": "FromBuilder",
+      "placement_rules": {
+        "placement_type": "FromMainBaseCenter",
+        "buffer": 1,
+        "unit_count_rules": [
+          {
+            "unit_type_string": "Commander",
+            "alliance": "Ally",
+            "compare_type": ">=",
+            "range": 45,
+            "count": 1
+          }
+        ],
+        "threat": {
+          "influence_type": "AntiSurface",
+          "compare_type": "<",
+          "radius": 20,
+          "value": 40
+        }
+      }
+    },
+    {
+      "name": "Harrow Power Balance Beside",
+      "instance_count": 3,
+      "priority": 941,
+      "build_conditions": [
+        [
+          {
+            "test_type": "MetalStorageFrac",
+            "compare0": ">",
+            "value0": 0.25
+          },
+          {
+            "test_type": "EnergyStorageFrac",
+            "compare0": "<",
+            "value0": 0.5
+          },
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Structure & EnergyProduction",
+            "unit_type_string1": "Structure & MetalProduction",
+            "compare0": "<",
+            "value0": 1.0
+          },
+          {
+            "test_type": "CanFindPlaceToBuild",
+            "string0": "HwPower"
+          }
+        ]
+      ],
+      "to_build": "HwPower",
+      "builders": [
+        "HwCommander"
+      ],
+      "shared_instance_count": "hw-power-bal",
+      "max_num_assisters": 3,
+      "base_sort": "FromBuilder",
+      "placement_rules": {
+        "placement_type": "FromMainBaseCenter",
+        "buffer": 1,
+        "unit_count_rules": [
+          {
+            "unit_type_string": "Commander",
+            "alliance": "Ally",
+            "compare_type": ">=",
+            "range": 45,
+            "count": 1
+          }
+        ],
+        "threat": {
+          "influence_type": "AntiSurface",
+          "compare_type": "<",
+          "radius": 20,
+          "value": 40
+        }
+      }
+    },
+    {
+      "name": "Harrow Power Ahead Beside",
+      "instance_count": 1,
+      "priority": 862,
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Structure & EnergyProduction",
+            "unit_type_string1": "Structure & MetalProduction",
+            "compare0": "<",
+            "value0": 0.55
+          },
+          {
+            "test_type": "EnergyStorageFrac",
+            "compare0": "<",
+            "value0": 0.8
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & MetalProduction",
+            "compare0": ">=",
+            "value0": 4,
+            "boolean": true
+          },
+          {
+            "test_type": "CanFindPlaceToBuild",
+            "string0": "HwPower"
+          }
+        ]
+      ],
+      "to_build": "HwPower",
+      "builders": [
+        "HwCommander"
+      ],
+      "shared_instance_count": "hw-power",
+      "max_num_assisters": 2,
+      "base_sort": "FromBuilder",
+      "placement_rules": {
+        "placement_type": "FromMainBaseCenter",
+        "buffer": 1,
+        "unit_count_rules": [
+          {
+            "unit_type_string": "Commander",
+            "alliance": "Ally",
+            "compare_type": ">=",
+            "range": 45,
+            "count": 1
+          }
+        ],
+        "threat": {
+          "influence_type": "AntiSurface",
+          "compare_type": "<",
+          "radius": 20,
+          "value": 40
+        }
+      }
+    },
+    {
       "name": "Harrow Power Emergency",
       "instance_count": 2,
       "priority": 940,
@@ -1429,6 +1615,14 @@
           {
             "test_type": "CanFindMetalSpotToBuildBasic",
             "boolean": true
+          },
+          {
+            "test_type": "UnitCountAroundBase",
+            "string0": "Enemy",
+            "unit_type_string0": "Mobile & Offense",
+            "compare0": "<",
+            "value0": 250,
+            "value1": 1
           }
         ]
       ],
@@ -1464,7 +1658,7 @@
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "Structure & MetalProduction",
             "compare0": "<",
-            "value0": 8,
+            "value0": 20,
             "boolean": true
           }
         ]
@@ -2691,14 +2885,65 @@
             "boolean": true
           },
           {
+            "test_type": "CanDeployLandFromBase",
+            "boolean": true
+          },
+          {
+            "test_type": "PlanetCount",
+            "compare0": "<",
+            "value0": 2
+          },
+          {
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "Factory & Construction & Basic & Structure - Orbital",
             "compare0": "<",
-            "value0": 45,
+            "value0": 16,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Factory & Basic & Bot & Structure",
+            "unit_type_string1": "Factory & Basic & Tank & Structure",
+            "compare0": ">",
+            "value0": 0.35
+          },
+          {
+            "test_type": "CanFindPlaceToBuild",
+            "string0": "BasicVehicleFactory"
+          }
+        ],
+        [
+          {
+            "test_type": "MetalStorageFrac",
+            "compare0": ">",
+            "value0": 0.4
+          },
+          {
+            "test_type": "EnergyStorageFrac",
+            "compare0": ">",
+            "value0": 0.4
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & MetalProduction",
+            "compare0": ">=",
+            "value0": 8,
             "boolean": true
           },
           {
             "test_type": "CanDeployLandFromBase",
+            "boolean": true
+          },
+          {
+            "test_type": "PlanetCount",
+            "compare0": ">=",
+            "value0": 2
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Construction & Basic & Structure - Orbital",
+            "compare0": "<",
+            "value0": 45,
             "boolean": true
           },
           {
@@ -2758,14 +3003,65 @@
             "boolean": true
           },
           {
+            "test_type": "CanDeployLandFromBase",
+            "boolean": true
+          },
+          {
+            "test_type": "PlanetCount",
+            "compare0": "<",
+            "value0": 2
+          },
+          {
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "Factory & Construction & Basic & Structure - Orbital",
             "compare0": "<",
-            "value0": 45,
+            "value0": 16,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Factory & Basic & Bot & Structure",
+            "unit_type_string1": "Factory & Basic & Tank & Structure",
+            "compare0": "<=",
+            "value0": 0.35
+          },
+          {
+            "test_type": "CanFindPlaceToBuild",
+            "string0": "BasicBotFactory"
+          }
+        ],
+        [
+          {
+            "test_type": "MetalStorageFrac",
+            "compare0": ">",
+            "value0": 0.4
+          },
+          {
+            "test_type": "EnergyStorageFrac",
+            "compare0": ">",
+            "value0": 0.4
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & MetalProduction",
+            "compare0": ">=",
+            "value0": 8,
             "boolean": true
           },
           {
             "test_type": "CanDeployLandFromBase",
+            "boolean": true
+          },
+          {
+            "test_type": "PlanetCount",
+            "compare0": ">=",
+            "value0": 2
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Construction & Basic & Structure - Orbital",
+            "compare0": "<",
+            "value0": 45,
             "boolean": true
           },
           {
@@ -3786,6 +4082,51 @@
             "boolean": true
           },
           {
+            "test_type": "PlanetCount",
+            "compare0": "<",
+            "value0": 2
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & MetalProduction",
+            "compare0": ">=",
+            "value0": 40,
+            "boolean": true
+          },
+          {
+            "test_type": "CanFindPlaceToBuild",
+            "string0": "HwVehicleWorks2"
+          }
+        ],
+        [
+          {
+            "test_type": "HaveEcoForAdvanced",
+            "boolean": true
+          },
+          {
+            "test_type": "CanDeployLandFromBase",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Advanced & Tank & Structure",
+            "compare0": "<",
+            "value0": 1,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Basic & Tank & Structure",
+            "compare0": ">=",
+            "value0": 1,
+            "boolean": true
+          },
+          {
+            "test_type": "PlanetCount",
+            "compare0": ">=",
+            "value0": 2
+          },
+          {
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "Structure & MetalProduction",
             "compare0": ">=",
@@ -3859,6 +4200,63 @@
             "value0": 0.25
           },
           {
+            "test_type": "PlanetCount",
+            "compare0": "<",
+            "value0": 2
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & MetalProduction",
+            "compare0": ">=",
+            "value0": 40,
+            "boolean": true
+          },
+          {
+            "test_type": "CanFindPlaceToBuild",
+            "string0": "HwVehicleWorks2"
+          }
+        ],
+        [
+          {
+            "test_type": "HaveEcoForAdvanced",
+            "boolean": true
+          },
+          {
+            "test_type": "CanDeployLandFromBase",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Advanced & Tank & Structure",
+            "compare0": "<",
+            "value0": 4,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Advanced & Tank & Structure",
+            "compare0": ">=",
+            "value0": 1,
+            "boolean": false
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Advanced & Mobile - Orbital",
+            "compare0": ">=",
+            "value0": 2,
+            "boolean": true
+          },
+          {
+            "test_type": "MetalStorageFrac",
+            "compare0": ">",
+            "value0": 0.25
+          },
+          {
+            "test_type": "PlanetCount",
+            "compare0": ">=",
+            "value0": 2
+          },
+          {
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "Structure & MetalProduction",
             "compare0": ">=",
@@ -3920,6 +4318,51 @@
             "boolean": true
           },
           {
+            "test_type": "PlanetCount",
+            "compare0": "<",
+            "value0": 2
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & MetalProduction",
+            "compare0": ">=",
+            "value0": 40,
+            "boolean": true
+          },
+          {
+            "test_type": "CanFindPlaceToBuild",
+            "string0": "HwAirWorks2"
+          }
+        ],
+        [
+          {
+            "test_type": "HaveEcoForAdvanced",
+            "boolean": true
+          },
+          {
+            "test_type": "CanDeployLandFromBase",
+            "boolean": false
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Advanced & Air & Structure",
+            "compare0": "<",
+            "value0": 2,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Basic & Air & Structure",
+            "compare0": ">=",
+            "value0": 2,
+            "boolean": true
+          },
+          {
+            "test_type": "PlanetCount",
+            "compare0": ">=",
+            "value0": 2
+          },
+          {
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "Structure & MetalProduction",
             "compare0": ">=",
@@ -3956,6 +4399,54 @@
             "compare0": ">=",
             "value0": 2,
             "boolean": true
+          },
+          {
+            "test_type": "PlanetCount",
+            "compare0": "<",
+            "value0": 2
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & MetalProduction",
+            "compare0": ">=",
+            "value0": 40,
+            "boolean": true
+          },
+          {
+            "test_type": "CanFindPlaceToBuild",
+            "string0": "HwAirWorks2"
+          }
+        ],
+        [
+          {
+            "test_type": "HaveEcoForAdvanced",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Basic & (Bot | Tank) & Structure",
+            "compare0": "<",
+            "value0": 2,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Construction & Advanced & Structure - Orbital",
+            "compare0": "<",
+            "value0": 1,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Basic & Air & Structure",
+            "compare0": ">=",
+            "value0": 2,
+            "boolean": true
+          },
+          {
+            "test_type": "PlanetCount",
+            "compare0": ">=",
+            "value0": 2
           },
           {
             "test_type": "UnitCountOnPlanet",
@@ -4023,6 +4514,55 @@
             "boolean": true
           },
           {
+            "test_type": "PlanetCount",
+            "compare0": "<",
+            "value0": 2
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & MetalProduction",
+            "compare0": ">=",
+            "value0": 40,
+            "boolean": true
+          },
+          {
+            "test_type": "CanFindPlaceToBuild",
+            "string0": "HwNavalWorks2"
+          }
+        ],
+        [
+          {
+            "test_type": "HaveEcoForAdvanced",
+            "boolean": true
+          },
+          {
+            "test_type": "CanDeployLandFromBase",
+            "boolean": false
+          },
+          {
+            "test_type": "CanDeployNavalFromBase",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Advanced & Naval & Structure",
+            "compare0": "<",
+            "value0": 1,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Basic & Naval & Structure",
+            "compare0": ">=",
+            "value0": 1,
+            "boolean": true
+          },
+          {
+            "test_type": "PlanetCount",
+            "compare0": ">=",
+            "value0": 2
+          },
+          {
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "Structure & MetalProduction",
             "compare0": ">=",
@@ -4068,6 +4608,63 @@
             "compare0": ">=",
             "value0": 1,
             "boolean": true
+          },
+          {
+            "test_type": "PlanetCount",
+            "compare0": "<",
+            "value0": 2
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & MetalProduction",
+            "compare0": ">=",
+            "value0": 40,
+            "boolean": true
+          },
+          {
+            "test_type": "CanFindPlaceToBuild",
+            "string0": "HwNavalWorks2"
+          }
+        ],
+        [
+          {
+            "test_type": "HaveEcoForAdvanced",
+            "boolean": true
+          },
+          {
+            "test_type": "CanDeployNavalFromBase",
+            "boolean": true
+          },
+          {
+            "test_type": "HaveSeenEnemyUnits",
+            "boolean": true,
+            "unit_type_string0": "Naval & Mobile"
+          },
+          {
+            "test_type": "PlanetHighestEnemyArmyThreatRatio",
+            "string0": "Naval",
+            "string1": "Naval",
+            "compare0": ">",
+            "value0": 1.0
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Advanced & Naval & Structure",
+            "compare0": "<",
+            "value0": 2,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Basic & Naval & Structure",
+            "compare0": ">=",
+            "value0": 1,
+            "boolean": true
+          },
+          {
+            "test_type": "PlanetCount",
+            "compare0": ">=",
+            "value0": 2
           },
           {
             "test_type": "UnitCountOnPlanet",
@@ -4138,6 +4735,61 @@
             "compare0": "<",
             "value0": 10,
             "boolean": true
+          },
+          {
+            "test_type": "PlanetCount",
+            "compare0": "<",
+            "value0": 2
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & MetalProduction",
+            "compare0": ">=",
+            "value0": 40,
+            "boolean": true
+          },
+          {
+            "test_type": "CanFindPlaceToBuild",
+            "string0": "HwVehicleWorks2"
+          }
+        ],
+        [
+          {
+            "test_type": "HaveEcoForAdvanced",
+            "boolean": true
+          },
+          {
+            "test_type": "CanDeployLandFromBase",
+            "boolean": true
+          },
+          {
+            "test_type": "MetalStorageFrac",
+            "compare0": ">",
+            "value0": 0.65
+          },
+          {
+            "test_type": "EnergyStorageFrac",
+            "compare0": ">",
+            "value0": 0.3
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Advanced & Tank & Structure",
+            "compare0": ">=",
+            "value0": 1,
+            "boolean": false
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Advanced & Tank & Structure",
+            "compare0": "<",
+            "value0": 10,
+            "boolean": true
+          },
+          {
+            "test_type": "PlanetCount",
+            "compare0": ">=",
+            "value0": 2
           },
           {
             "test_type": "UnitCountOnPlanet",
@@ -4765,6 +5417,74 @@
             "boolean": true
           },
           {
+            "test_type": "PlanetCount",
+            "compare0": "<",
+            "value0": 2
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & MetalProduction",
+            "compare0": ">=",
+            "value0": 40,
+            "boolean": true
+          },
+          {
+            "test_type": "CanFindPlaceToBuild",
+            "string0": "HwNavalWorks2"
+          }
+        ],
+        [
+          {
+            "test_type": "HaveEcoForAdvanced",
+            "boolean": true
+          },
+          {
+            "test_type": "CanDeployNavalFromBase",
+            "boolean": true
+          },
+          {
+            "test_type": "EnemySurfacePresenceOnPlanet",
+            "boolean": true
+          },
+          {
+            "test_type": "PlanetHighestEnemyArmyThreatRatio",
+            "string0": "AntiSurface",
+            "string1": "AntiSurface",
+            "compare0": "<",
+            "value0": 0.6
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout",
+            "compare0": ">=",
+            "value0": 30,
+            "boolean": false
+          },
+          {
+            "test_type": "HaveSeenEnemyUnits",
+            "boolean": true,
+            "unit_type_string0": "Naval"
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Advanced & Naval & Structure",
+            "compare0": "<",
+            "value0": 1,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Basic & Naval & Structure",
+            "compare0": ">=",
+            "value0": 1,
+            "boolean": true
+          },
+          {
+            "test_type": "PlanetCount",
+            "compare0": ">=",
+            "value0": 2
+          },
+          {
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "Structure & MetalProduction",
             "compare0": ">=",
@@ -4932,6 +5652,77 @@
             "test_type": "CanFindPlaceToBuild",
             "string0": "OrbitalLauncher"
           }
+        ],
+        [
+          {
+            "test_type": "SafePlanetOrGasGiantWithoutPresence",
+            "boolean": true
+          },
+          {
+            "test_type": "PlanetWithoutPresence",
+            "boolean": false
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Orbital & Factory & Basic & Structure",
+            "compare0": "<",
+            "value0": 1,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & MetalProduction",
+            "compare0": ">=",
+            "value0": 24,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Construction & Basic & Structure - Orbital",
+            "compare0": ">=",
+            "value0": 8,
+            "boolean": true
+          },
+          {
+            "test_type": "CanFindPlaceToBuild",
+            "string0": "OrbitalLauncher"
+          }
+        ],
+        [
+          {
+            "test_type": "PlanetCount",
+            "compare0": ">=",
+            "value0": 2
+          },
+          {
+            "test_type": "EnemyOrbitalPresenceOnPlanet",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Commander",
+            "compare0": ">=",
+            "value0": 1,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Orbital & Factory & Basic & Structure",
+            "compare0": "<",
+            "value0": 1,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Construction & Basic & Structure - Orbital",
+            "compare0": ">=",
+            "value0": 2,
+            "boolean": true
+          },
+          {
+            "test_type": "CanFindPlaceToBuild",
+            "string0": "OrbitalLauncher"
+          }
         ]
       ],
       "to_build": "OrbitalLauncher",
@@ -4941,97 +5732,6 @@
         "HwFabs2"
       ],
       "max_num_assisters": 4,
-      "base_sort": "FromMainBase",
-      "placement_rules": {
-        "placement_type": "FromMainBaseCenter",
-        "buffer": 4,
-        "threat": {
-          "influence_type": "AntiSurface",
-          "compare_type": "<",
-          "radius": 20,
-          "value": 40
-        }
-      }
-    },
-    {
-      "name": "Harrow Settle",
-      "instance_count": 1,
-      "priority": 1010,
-      "build_conditions": [
-        [
-          {
-            "test_type": "PlanetWithoutPresence",
-            "boolean": true
-          },
-          {
-            "test_type": "UnitCountOnPlanet",
-            "unit_type_string0": "Factory & Construction & Basic & Structure - Orbital",
-            "compare0": ">=",
-            "value0": 1,
-            "boolean": false
-          },
-          {
-            "test_type": "UnitCountInCelestialTransit",
-            "unit_type_string0": "Orbital & Fabber & Mobile",
-            "compare0": "<",
-            "value0": 0
-          }
-        ],
-        [
-          {
-            "test_type": "PlanetWithoutPresence",
-            "boolean": true
-          },
-          {
-            "test_type": "UnitCountOnPlanet",
-            "unit_type_string0": "Structure & Teleporter",
-            "compare0": ">=",
-            "value0": 1,
-            "boolean": false
-          },
-          {
-            "test_type": "UnitCountInCelestialTransit",
-            "unit_type_string0": "Orbital & Fabber & Mobile",
-            "compare0": "<",
-            "value0": 0
-          }
-        ]
-      ],
-      "builders": [
-        "HwOrbitalFab"
-      ],
-      "task_type": "OrbitalFabberMoveToPlanet"
-    },
-    {
-      "name": "Harrow Gate Away",
-      "instance_count": 1,
-      "priority": 1005,
-      "build_conditions": [
-        [
-          {
-            "test_type": "UnitCountOnPlanet",
-            "unit_type_string0": "Structure & Teleporter",
-            "compare0": "<",
-            "value0": 1,
-            "boolean": true
-          },
-          {
-            "test_type": "UnitCountOnPlanet",
-            "unit_type_string0": "Factory & Construction & Basic & Structure - Orbital",
-            "compare0": "<",
-            "value0": 1,
-            "boolean": true
-          },
-          {
-            "test_type": "CanFindPlaceToBuild",
-            "string0": "HwGate"
-          }
-        ]
-      ],
-      "to_build": "HwGate",
-      "builders": [
-        "HwOrbitalFab"
-      ],
       "base_sort": "FromMainBase",
       "placement_rules": {
         "placement_type": "FromMainBaseCenter",
@@ -5058,6 +5758,13 @@
             "boolean": true
           },
           {
+            "test_type": "UnitCount",
+            "unit_type_string0": "Fabber & Orbital & Mobile",
+            "compare0": "<",
+            "value0": 1,
+            "boolean": true
+          },
+          {
             "test_type": "PresenceOnOtherPlanet",
             "boolean": true
           },
@@ -5082,60 +5789,15 @@
             "boolean": true
           },
           {
+            "test_type": "UnitCount",
+            "unit_type_string0": "Fabber & Orbital & Mobile",
+            "compare0": "<",
+            "value0": 1,
+            "boolean": true
+          },
+          {
             "test_type": "PresenceOnOtherPlanet",
             "boolean": true
-          },
-          {
-            "test_type": "UnitCountOnPlanet",
-            "unit_type_string0": "Structure & Teleporter",
-            "compare0": "<",
-            "value0": 1,
-            "boolean": true
-          },
-          {
-            "test_type": "CanFindPlaceToBuild",
-            "string0": "HwGate"
-          }
-        ],
-        [
-          {
-            "test_type": "UnitCountOnPlanet",
-            "unit_type_string0": "Commander",
-            "compare0": "<",
-            "value0": 1,
-            "boolean": true
-          },
-          {
-            "test_type": "UnitCountInCelestialTransit",
-            "unit_type_string0": "Orbital & Fabber & Mobile",
-            "compare0": ">=",
-            "value0": 1
-          },
-          {
-            "test_type": "UnitCountOnPlanet",
-            "unit_type_string0": "Structure & Teleporter",
-            "compare0": "<",
-            "value0": 1,
-            "boolean": true
-          },
-          {
-            "test_type": "CanFindPlaceToBuild",
-            "string0": "HwGate"
-          }
-        ],
-        [
-          {
-            "test_type": "UnitCountOnPlanet",
-            "unit_type_string0": "Structure & MetalProduction",
-            "compare0": ">=",
-            "value0": 8,
-            "boolean": true
-          },
-          {
-            "test_type": "UnitCountInCelestialTransit",
-            "unit_type_string0": "Orbital & Fabber & Mobile",
-            "compare0": ">=",
-            "value0": 1
           },
           {
             "test_type": "UnitCountOnPlanet",
@@ -5154,8 +5816,7 @@
       "builders": [
         "HwCommander",
         "HwFabs",
-        "HwFabs2",
-        "HwOrbitalFab"
+        "HwFabs2"
       ],
       "max_num_assisters": 3,
       "base_sort": "FromMainBase",
@@ -5200,35 +5861,6 @@
         "HwLandFabs"
       ],
       "task_type": "TeleportFabberToPlanet"
-    },
-    {
-      "name": "Harrow Mine Orbital",
-      "instance_count": 1,
-      "priority": 700,
-      "build_conditions": [
-        [
-          {
-            "test_type": "CanFindMetalSpotToBuildBasic",
-            "boolean": true
-          }
-        ]
-      ],
-      "to_build": "BasicMetalExtractor",
-      "builders": [
-        "HwOrbitalFab"
-      ],
-      "shared_instance_count": "hw-mine",
-      "base_sort": "FromBuilder",
-      "placement_rules": {
-        "placement_type": "FromBaseCenter",
-        "buffer": 0,
-        "threat": {
-          "influence_type": "AntiSurface",
-          "compare_type": "<",
-          "radius": 20,
-          "value": 40
-        }
-      }
     },
     {
       "name": "Harrow Gate First",
@@ -5350,6 +5982,150 @@
         "HwLandFabs"
       ],
       "task_type": "TransportToPlanet"
+    },
+    {
+      "name": "Harrow Flight",
+      "instance_count": 1,
+      "priority": 1020,
+      "build_conditions": [
+        [
+          {
+            "test_type": "WantCommanderOffPlanetByTeleporter",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & Teleporter",
+            "compare0": ">=",
+            "value0": 1,
+            "boolean": false
+          },
+          {
+            "test_type": "PlanetHighestEnemyArmyThreatRatio",
+            "string0": "AntiSurface",
+            "string1": "AntiSurface",
+            "compare0": ">",
+            "value0": 1.2
+          },
+          {
+            "test_type": "UnitCount",
+            "unit_type_string0": "Factory & Construction & Basic & Structure - Orbital",
+            "compare0": ">=",
+            "value0": 6,
+            "boolean": false
+          }
+        ]
+      ],
+      "builders": [
+        "HwCommander"
+      ],
+      "task_type": "TeleportFabberToPlanet"
+    },
+    {
+      "name": "Harrow Jig",
+      "instance_count": 1,
+      "priority": 940,
+      "build_conditions": [
+        [
+          {
+            "test_type": "PlanetIsGasGiant",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Orbital & Structure & MetalProduction",
+            "compare0": "<",
+            "value0": 8,
+            "boolean": true
+          },
+          {
+            "test_type": "CanFindPlaceToBuild",
+            "string0": "HwJig"
+          }
+        ]
+      ],
+      "to_build": "HwJig",
+      "builders": [
+        "HwOrbFabs"
+      ],
+      "base_sort": "FromMainBase",
+      "placement_rules": {
+        "placement_type": "FromMainBaseCenter",
+        "buffer": 2,
+        "threat": {
+          "influence_type": "AntiSurface",
+          "compare_type": "<",
+          "radius": 20,
+          "value": 40
+        }
+      }
+    },
+    {
+      "name": "Harrow Orbit Gate",
+      "instance_count": 1,
+      "priority": 1007,
+      "build_conditions": [
+        [
+          {
+            "test_type": "PlanetIsGasGiant",
+            "boolean": false
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Commander",
+            "compare0": "<",
+            "value0": 1,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & Teleporter",
+            "compare0": "<",
+            "value0": 1,
+            "boolean": true
+          },
+          {
+            "test_type": "CanFindPlaceToBuild",
+            "string0": "HwGate"
+          }
+        ]
+      ],
+      "to_build": "HwGate",
+      "builders": [
+        "HwOrbFabs"
+      ],
+      "base_sort": "FromMainBase",
+      "placement_rules": {
+        "placement_type": "FromMainBaseCenter",
+        "buffer": 4,
+        "threat": {
+          "influence_type": "AntiSurface",
+          "compare_type": "<",
+          "radius": 20,
+          "value": 40
+        }
+      }
+    },
+    {
+      "name": "Harrow Orbit Trip",
+      "instance_count": 1,
+      "priority": 900,
+      "build_conditions": [
+        [
+          {
+            "test_type": "PlanetIsGasGiant",
+            "boolean": false
+          },
+          {
+            "test_type": "SafePlanetOrGasGiantWithoutPresence",
+            "boolean": true
+          }
+        ]
+      ],
+      "builders": [
+        "HwOrbFabs"
+      ],
+      "task_type": "OrbitalFabberMoveToSafePlanet"
     },
     {
       "name": "Harrow Grid Heavy",
@@ -5929,6 +6705,24 @@
         "HwCommander",
         "HwFabs",
         "HwFabs2"
+      ],
+      "task_type": "BuilderAssist"
+    },
+    {
+      "name": "Harrow Lend a Hand Commander",
+      "instance_count": -1,
+      "priority": 6,
+      "build_conditions": [
+        [
+          {
+            "test_type": "EnergyStorageFrac",
+            "compare0": ">",
+            "value0": 0.1
+          }
+        ]
+      ],
+      "builders": [
+        "HwCommander"
       ],
       "task_type": "BuilderAssist"
     }
