@@ -8,7 +8,8 @@ Format: what I needed / where I looked / what was missing or wrong / how it was 
 Now in the Queller AI documentation (2026-12-24): G1 ([#446](https://github.com/Quitch/Queller-AI/pull/446)); G3, G5, G11, G12, G14, G19, G21,
 G24, G27 and G32 ([#447](https://github.com/Quitch/Queller-AI/pull/447)); G2 ([#448](https://github.com/Quitch/Queller-AI/pull/448)); G28,
 G29, G30 and G31 ([#449](https://github.com/Quitch/Queller-AI/pull/449)), and G4, the rest of G21, G25 and G26
-([#452](https://github.com/Quitch/Queller-AI/pull/452)), from the developers' answers of 2026-12-24. Not asked yet: G8 and G18.
+([#452](https://github.com/Quitch/Queller-AI/pull/452)), from the developers' answers of 2026-12-24. G7, G8, G13, G15, G17, G22, G23, G33, G34
+and G35 are in [#455](https://github.com/Quitch/Queller-AI/pull/455). Not asked yet: G18.
 
 ## Confirmed
 
@@ -79,6 +80,8 @@ G29, G30 and G31 ([#449](https://github.com/Quitch/Queller-AI/pull/449)), and G4
 - Docs: engine-vocabulary.md lists nine squad types and the squad key `percent`, each with `-` for a meaning. The section
   says only "The role a squad plays inside a platoon".
 - Needed: which squad to put tanks, artillery, raiders and anti-air in. Harrow's choices are guesses from the names.
+- Answered by the developers on 2026-12-24: each squad holds at the average range of its own units, or, in `Close`, just attacks. So two of Harrow's guesses were
+  wrong. Its `General` squad mixed Dox (range 75) with Ants (100), and its anti-air was in `Escort`, which gets no orders in a fight.
 
 ### G9. The drain and demand personality fields have no units or range
 - Docs: say what `metal_drain_check` and the other three back, not what a sensible value is or what 1.0 means.
@@ -137,9 +140,10 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 - Docs: say what each efficiency test measures. They give no way to size power against metal.
 - Measured with `debug` probes on storage (6 maps, v Absurd): between 3:00 and 5:00 Harrow had energy storage above 10% for
   only 11 to 21% of checks, while metal storage was above 25% for 58 to 76% of them. It looked metal-starved from its unit counts and was short of power.
-- From the unit specs, the energy it takes to spend 1 metal: 45 in a basic factory (15 metal/s, 675 energy/s), 64 for a vehicle fabber
-  (11, 700), 75 for a bot fabber (7, 525) and 89 for an air fabber (9, 800). So one energy plant (600/s) carries about 13 metal/s
-  of factory work but only 7 to 9 of fabber work.
+- From the unit specs, the energy it takes to spend 1 metal: 25 in a basic bot or vehicle factory (15 metal/s, 375 energy/s), 45 in an air factory
+  (15, 675), 40 in a naval one (20, 800), 64 for a vehicle fabber (11, 700), 75 for a bot fabber (7, 525) and 89 for an air fabber (9, 800). So one energy
+  plant (600/s) carries about 24 metal/s of bot or vehicle factory work but only 7 to 9 of fabber work. (The first version of this entry had the base game's
+  675 for the land factories, not the TITANS 375.)
 - Probes on `MetalStorageFrac` and `EnergyStorageFrac` are the cheapest way to see which of the two holds an AI back. The docs do not suggest it.
 
 ### G16. What a small raid costs an AI, and how to raid
@@ -297,3 +301,87 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 
 - With the crossing entries taken out, the third row held to the end of the game.
 - `UnitCount` of finished teleporters counts every planet, so it passes from the third row on.
+
+### G33. A clearance around an extractor can leave fabbers asking for the same spot for minutes
+- Docs: `buffer` is "extra clearance around the footprint". They don't say that `CanFindMetalSpotToBuildBasic` ignores it.
+- Seen: Harrow's extractor entry had `buffer` 1. At times its test passed, no build started, and the fabber checked the entry again at once, hundreds of times a
+  second. While that lasts, no entry below it is reached. The server log says nothing.
+- Tested on 2026-12-24, build 124757, Harrow v Absurd on Canyon, Undergrowth, Haze, and Hyde, both seats, 8 games for each version, counting the checks of a higher
+  entry in the first 480 s. `buffer` 1: 4,460 to 66,530, mean 21,800. `buffer` 0: 2,008 to 8,397, mean 5,500.
+- Not known: which spots do it. A structure that stands close to the spot is a guess.
+- It cost less than it looks. In eight recorded games Harrow's basic fabbers stood still with no new building near for 3% of the time from 200 to 600 s, and 9% to
+  11% from 600 to 1,000 s, against 3% to 8% for Q-Uber's.
+
+### G34. The base threat response keeps most of the army out of the attack groups
+- Docs: "The unit pool" says that a base under threat pulls every mobile land and air unit out of the pool. It is one line among the ways a unit leaves, marked as
+  read from the source. Nothing says how much of a game that covers, or what it means for the pool counts that attack groups wait for.
+- Tested on 2026-12-24, build 124757, Harrow v Absurd on Canyon, Haze, and Castle, 15 minutes. Harrow had no land attack entry, so nothing else could take land
+  units from the pool. In 178 of 201 readings with 20 or more land units on the planet, the pool held none or one of them, with armies up to over 100.
+  Between those spells the whole army was back in the pool. In 135 of the 155 readings where `BaseThreatened` was false for the main base, the pool was still empty,
+  so the main base's own status doesn't decide it. A threat at any base may be enough.
+- What it means for an author: a group that waits for 28 or 55 units in the pool rarely forms once the enemy raids, however large the army is. It is a large
+  part of the answer to G10.
+- Answered by the developers on 2026-12-24: it takes the whole pool once a second, for a threat at any base, until no enemy threat is seen or remembered there, which
+  can be minutes after the enemy has gone. It runs before the platoon builds, but they run ten times a second, and it takes new units before they have left their
+  factory. When it ends, all its units are back in the pool at once.
+- To add in the next docs batch: on `main`, only the wait for new units differs. The rest of the answer holds there too. That sentence was missing when #455 was
+  written.
+
+### G35. Unit count rules don't apply to extractors
+- Docs: the `threat` rule "never applies to metal extractors or control points". Nothing says whether `unit_count_rules` do.
+- Tested on 2026-12-24, build 124757, Harrow v Absurd on Canyon and EVAK, five minutes. Every extractor entry had the rule "at least 2 allied `Commander` within 200",
+  which no site can meet. Harrow had 14 and 7 extractors at five minutes, as many as usual. So the engine doesn't apply them to extractors.
+- What it means for an author: no placement rule keeps fabbers away from a spot that the enemy holds. Only the entry's conditions can.
+
+### G36. `CanDeployNavalFromBase` can be false for the first minute on a planet that is all water
+- Docs: before the AI knows where an enemy is, the test "is true when the planet has water", and on a mirrored map it tests a route to the mirrored start points.
+  Nothing says that the answer can change while the first base is set up.
+- Seen on 2026-12-24, build 124757, on Pacific, with Harrow's opening logged. From one of the two start points it was true on the first two checks, false on the
+  next four or so, and true again once the base stood. In real time that was about 2.6 s of a game that runs at up to 20x. This happened in all four games from
+  that start point in two runs of six. An opening that waited for it built an air factory first.
+- Probable cause, not tested: the test starts from the base's rally spot, and that spot moves while the first base is set up.
+- What it means for an author: don't put it on the first naval factory. `CanDeployLandFromBase` false, and `CanFindPlaceToBuild` for the naval factory, are enough.
+  With those, six of six games opened with a naval factory.
+
+### G37. `buffer` counts when a base is checked for room, and not in the direction one expects
+- Docs: "a base with no free spot for the unit's footprint is skipped, before the item's conditions are read". They don't say whether the entry's `buffer` is part
+  of that footprint.
+- Tested on 2026-12-24, build 124757, on Pacific, with three naval factory entries that differ only in `buffer`: 0, 2, and 5. In the Commander's first pick, only
+  the entries whose base had room were logged. From one start point those were 0 and 2 (2 of 2 games), and from the mirrored one only 5 (4 of 4 games). So the clearance
+  counts, and a larger one can have room where a smaller one has none. An entry with one clearance only, 2 or 5, opened with an air factory from the start point
+  that it didn't suit, and could stay without room for over a minute.
+- Not known: why the larger clearance fits where the smaller doesn't.
+- What it means for an author: where the first factory matters, write the entry two or three times with different clearances, and one `shared_instance_count`.
+
+### G38. `TeleportFabberToPlanet` takes an air fabber, which can't use a teleporter
+- Docs: the task is described with "a land fabber", and nothing says what happens when the item's `builders` also fit an aircraft.
+- Seen on 2026-12-24, build 124757, Harrow v Q-Uber on Basilica, Hemlock, and EVAK, with `debug` on. The item passed all its tests, an air fabber took it, and
+  the log said `PlatoonTeleportFabberToPlanetTask: Un-teleportable unit found.` This happened one to three times a game, always at once after the pass. Nothing
+  crossed, and the item was free again a few seconds later.
+- By the unit specs, only the base bot, the base vehicle, the Commander, the Colonel, and the Kaiju set `teleportable`, so no aircraft can cross.
+- What it means for an author: name builders that include `Land`.
+
+### G39. An attack build with a small `min_count` starves the build that sends the army to another planet
+- Docs: `UnitPoolCount` counts the units that no platoon has. Nothing warns that a low-priority attack build and a crossing build compete through it.
+- Seen on 2026-12-24, build 124757, Harrow v Q-Uber on Basilica, with `debug` on. From 400 to 900 s `OtherPlanetCanReceiveLandUnitAssistance` was true on every
+  check, and a teleporter stood on both planets. The crossing build also asked for eight units in the pool, and that was true on none of 4,600 checks, though the
+  army on the planet grew past 40, then 100. An attack build with a minimum of three took the units as they came. Nothing crossed in the whole game.
+- What it means for an author: a build that should win units from another needs a higher priority and a minimum that is no larger. A count of units on the planet,
+  not in the pool, can say whether there is an army to spare.
+
+### G40. How to ask which planet the enemy Commander is on
+- Docs: the influence type `Commander` is a fixed 100,000 for each Commander, and `PlanetThreat` and `SystemThreat` take an influence type. Nothing puts the two
+  together, and no other test answers the question.
+- Seen on 2026-12-24, build 124757, Harrow v Q-Uber on Basilica, with `debug` on. `PlanetThreat` with `Commander` above 0 was true on the home planet and false on the
+  other two while the enemy Commander was known to be at home, and `SystemThreat` was above 0 on all three. `OtherPlanetNeedsOrbitalUnitAssistance` was true on the
+  other two on every one of about 1,200 checks a minute in that time. From about 1,200 s both threats were at times 0 on every planet: nobody had seen where it went.
+- What it means for an author: a strike group can go to the enemy Commander's planet and attack only there. It needs another rule for when the Commander isn't known.
+
+### G41. One scout satellite can spend a whole game between planets
+- Docs: a planet asks for scouts until it has an orbital factory, or scouts at a density of one for each 350 of its radius. A request counts as fulfilled as soon as
+  another planet sends help, and a new one is raised if the need remains. Nothing says what that means for `TransferReconToPlanet`.
+- Seen on 2026-12-24, build 124757, in six of eight recorded games, Harrow v Q-Uber. Harrow had one Arkyd and a build that sends one whenever another planet asks. One
+  satellite is too few for a planet of radius 350 or more, so there was always a planet that asked. The satellite was in space in most samples from
+  about 440 s to 1,300 s. In the same games no request for land units was open on the planet with the enemy Commander. Whether the first causes the second isn't shown.
+- Not a recommendation yet. Series orb4 sent three satellites only from the planet with Harrow's Commander, and won 13% ±8 fewer games with that than without. With
+  a planet asking all the time, the army left home in small groups.

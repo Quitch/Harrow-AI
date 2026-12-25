@@ -8,10 +8,11 @@ import races
 from conditions import count, entry, ratio, rules
 
 ALL = "legion+bugs+exiles"
-EVERY_OPTION = {"blue": "3", "cramp": "0.65", "crowd": "2", "crowd_safe": "1.0", "pads": "4", "yard": "1", "silo": "2", "won_silo": "2", "float_silo": "2",
-                "cross2": "2", "sea_fab": "3", "probe": "1"}
-NOTHING = dict.fromkeys(("fab_free", "vfab", "late", "fall", "sink", "shore", "won_cannon", "swim", "step2", "gate_any", "crowd", "umb", "anti", "sky",
-                         "recon", "grid", "deep_com", "deep_area", "adv_mex"), "0")
+EVERY_OPTION = {"crowd": "2", "gate_any": "2", "probe": "2", "calm": "250", "com_near": "45", "lend_com": "0.1", "deep_com": "12",
+                "age": "12", "mine_tank": "1"}
+NOTHING = dict.fromkeys(("fab_free", "vfab", "late", "fall", "sink", "shore", "won_cannon", "swim", "gate_any", "gate_first", "gate_mex", "crowd", "umb",
+                         "anti", "sky", "recon", "grid", "adv_mex", "blue", "lake", "stand", "ferry", "pad_soon", "cross_go", "cross_keep", "hold2",
+                         "mine_area", "fac_alone"), "0")
 
 
 def make(**given):
@@ -69,26 +70,52 @@ class Whole(unittest.TestCase):
 
 class Options(unittest.TestCase):
     def test_options_add_their_entries(self):
-        added = {"blue": "Opening Works Sea", "cramp": "Cramped Tank Works", "pads": "Pad Field", "yard": "Orbit Yard", "silo": "Silo", "won_silo": "Silo Won",
-                 "float_silo": "Silo Float"}
-        before = named(make()[1])
+        added = {"blue": "Opening Works Sea 2", "ferry": "Ferry", "gate_first": "Gate First", "com_near": "Power Ahead Beside",
+                 "lend_com": "Lend a Hand Commander",
+                 "deep_com": "Deep Mine Commander", "mine_tank": "Mine Tank"}
         for option, name in added.items():
             with self.subTest(option):
-                self.assertNotIn(name, before)
-                self.assertIn(name, named(make(**{option: "2"})[1]))
+                without, given = (named(make(**{option: number})[1]) for number in ("0", "2"))
+                self.assertNotIn(name, without)
+                self.assertIn(name, given)
 
-    def test_one_missile_entry_for_any_silo(self):
-        rockets = [item for item in make(silo="2", won_silo="1", float_silo="1")[2] if item["to_build"] == "HwRocket"]
-        self.assertEqual(len(rockets), 1)
+    def test_the_commander_looks_beside_itself_first(self):
+        names = [item["name"] for item in make(com_near="45")[1]]
+        for kind in ("Emergency", "Balance", "Ahead"):
+            self.assertLess(names.index("Harrow Power %s Beside" % kind), names.index("Harrow Power " + kind))
+
+    def test_one_planet_has_its_own_factory_limit(self):
+        shared, own = (named(make(fac_alone=share)[1])["Tank Works"]["build_conditions"] for share in ("0", "0.45"))
+        self.assertEqual((len(shared), len(own)), (1, 2))
+        self.assertEqual([t["value0"] for t in own[1] if t["test_type"] == "PlanetCount"], [2])
 
     def test_blue_limits_air_fabbers_on_water(self):
         dry, blue = (named(make(blue=b)[2])["Air Hands"]["build_conditions"] for b in ("0", "3"))
         self.assertEqual(len(blue), 2 * len(dry) + 1)
 
-    def test_deep_mine_task(self):
-        self.assertEqual(named(make()[1])["Deep Mine"]["task_type"], "AreaBuild")
-        self.assertNotIn("task_type", named(make(deep_area="0")[1])["Deep Mine"])
-        self.assertNotIn("task_type", named(make()[1])["Deep Mine Commander"])
+    def test_lake_limits_sea_works_and_warships(self):
+        parts = make(lake="0.1", blue="3")
+        for item in parts[1] + parts[2]:
+            made = item.get("to_build", "")
+            if made in ("BasicNavalFactory", "HwNarwhal", "HwBarracuda", "HwOrca", "HwLeviathan"):
+                with self.subTest(item["name"]):
+                    tests = [json.dumps(group) for group in item["build_conditions"]]
+                    small, share, navy = (sum(mark in group for group in tests) for mark in (
+                        '"compare0": "<", "value0": 6', '"unit_type_string0": "Naval & Mobile & Offense", "unit_type_string1": "(Tank', '"string0": "Naval"'))
+                    self.assertTrue(small and share and navy)
+
+    def test_squads(self):
+        self.assertEqual([make(stand=stand)[4]["HarrowBand"]["units"][0]["squad"] for stand in ("0", "1")], ["General", "Close"])
+
+    def test_age_is_another_way_to_the_advanced_factory(self):
+        groups = [len(named(make(age=age)[1])["Heavy Works"]["build_conditions"]) for age in ("0", "16")]
+        self.assertEqual(groups, [1, 2])
+
+    def test_mine_tasks(self):
+        entries = named(make(deep_com="12")[1])
+        self.assertEqual([entries[name]["task_type"] for name in ("Mine", "Deep Mine")], ["AreaBuild", "AreaBuild"])
+        for name in ("Mine Commander", "Deep Mine Commander"):   # a Commander can't carry out AreaBuild
+            self.assertNotIn("task_type", entries[name])
 
     def test_probes_never_form_and_never_match_a_real_test(self):
         plain, probed = make()[3], make(probe="1")[3]
@@ -116,6 +143,15 @@ class Factions(unittest.TestCase):
             own = [item for item in self.fabbers if item["name"].startswith("Harrow %s " % tag)]
             self.assertTrue(own)
             self.assertNotIn("Custom58", json.dumps(own))
+
+    def test_every_faction_can_reach_another_planet(self):
+        """A pad entry for a transport or an orbital fabber that can pass, and the entry that boards it"""
+        for tag in ("Lg", "Bg", "Ex"):
+            with self.subTest(tag):
+                boats = named(self.factories)["%s Ferry Boat" % tag]
+                self.assertEqual(boats["builders"], ["Hw%sOrbitalLauncher" % tag])
+                self.assertIn(boats["to_build"], self.units)
+                self.assertEqual(named(self.fabbers)["%s Ferry" % tag]["task_type"], "TransportToPlanet")
 
     def test_missing_roles_leave_entries_out(self):
         self.assertNotIn("HwGrenadier", races.RACES["legion"]["units"])

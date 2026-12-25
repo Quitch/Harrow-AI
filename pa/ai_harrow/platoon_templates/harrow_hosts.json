@@ -6,7 +6,7 @@
           "unit_types": "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout - Heavy - Artillery - SelfDestruct",
           "min_count": 0,
           "max_count": 30,
-          "squad": "General"
+          "squad": "Close"
         },
         {
           "unit_types": "(Tank | Bot) & Land & Offense & Heavy & Mobile & Custom58",
@@ -40,7 +40,7 @@
           "unit_types": "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout - Heavy - Artillery - SelfDestruct",
           "min_count": 0,
           "max_count": 70,
-          "squad": "General"
+          "squad": "Close"
         },
         {
           "unit_types": "(Tank | Bot) & Land & Offense & Heavy & Mobile & Custom58",
@@ -74,7 +74,7 @@
           "unit_types": "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout - Heavy - Artillery - SelfDestruct",
           "min_count": 0,
           "max_count": 160,
-          "squad": "General"
+          "squad": "Close"
         },
         {
           "unit_types": "(Tank | Bot) & Land & Offense & Heavy & Mobile & Custom58",
@@ -102,39 +102,19 @@
         }
       ]
     },
-    "HarrowReivers": {
+    "HarrowCrossing": {
       "units": [
         {
-          "unit_types": "Bot & Land & Offense & Basic & Mobile & Custom58 - AirDefense - Heavy - Artillery - SelfDestruct",
-          "min_count": 4,
-          "max_count": 7,
-          "squad": "Fast"
-        }
-      ]
-    },
-    "HarrowSortie": {
-      "units": [
-        {
-          "unit_types": "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout - Artillery - SelfDestruct",
-          "min_count": 5,
-          "max_count": 8,
+          "unit_types": "(Tank | Bot) & Land & Offense & Mobile & Custom58 - Scout - Titan",
+          "min_count": 3,
+          "max_count": 60,
           "squad": "General"
         },
         {
           "unit_types": "Land & AirDefense & Mobile & Custom58",
           "min_count": 0,
-          "max_count": 1,
+          "max_count": 6,
           "squad": "Escort"
-        }
-      ]
-    },
-    "HarrowGuard": {
-      "units": [
-        {
-          "unit_types": "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout - Heavy - Artillery - SelfDestruct",
-          "min_count": 3,
-          "max_count": 5,
-          "squad": "General"
         }
       ]
     },
@@ -205,22 +185,6 @@
           "min_count": 2,
           "max_count": 60,
           "squad": "General"
-        }
-      ]
-    },
-    "HarrowCrossing": {
-      "units": [
-        {
-          "unit_types": "(Tank | Bot) & Land & Offense & Mobile & Custom58 - Scout - Titan",
-          "min_count": 6,
-          "max_count": 60,
-          "squad": "General"
-        },
-        {
-          "unit_types": "Land & AirDefense & Mobile & Custom58",
-          "min_count": 0,
-          "max_count": 6,
-          "squad": "Escort"
         }
       ]
     },

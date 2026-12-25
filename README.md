@@ -10,17 +10,17 @@ missing or unclear is listed in [documentation gaps](docs/documentation-gaps.md)
 ## How it plays
 
 It expands quickly, stays with basic factories for a long time, and attacks with massed tanks and bots. In systems with several planets
-it raises a launch pad and a teleporter early, and settles the other planets through them.
+it raises a launch pad early, sends a fabber to another planet by transport, and then sends the army through teleporters.
 
 ## Where it stands
 
-Results of version m1, which is in this branch's `pa/`. Each number is over 48 games on the development maps of that type, from both seats, and
+Results of version m2b, which is in this branch's `pa/`. Each number is over 48 games on the development maps of that type, from both seats, and
 a draw counts half:
 
 | Opponent | Land | Hybrid (land and sea) | Orbital (more than one planet) |
 |---|---|---|---|
-| Absurd | **93%** | **95%** | **77%** |
-| Q-Uber | **61%** | **65%** | not played yet |
+| Absurd | **100%** | **95%** | **73%** |
+| Q-Uber | **75%** | **62%** | **67%** |
 
 60% is the mark for one map type. An opponent counts as beaten when Harrow also scores 70% overall on maps that it was never tuned on, and no version
 has done that yet. The rules and every result are in [testing](docs/testing.md).
@@ -55,7 +55,8 @@ A match takes a few minutes for each game, and a series can run for hours. Other
 | Script | What it does |
 |---|---|
 | `milestone.py` | One version against one opponent on the development maps, 48 games for each map type |
-| `fact.py` | A factorial: 16 versions, with each of up to eight changes on in half of them |
+| `fact.py` | A factorial: up to 32 versions, with each of up to 16 changes on in half of them |
+| `early.py` | Fits the chance of a win on the state at ten minutes, so that `fact.py` can judge short games |
 | `collect.py` | Writes `docs/results.csv` from the results of the series that you name |
 
 The generator is `build.py`, with one module for each kind of list: `fabbers.py`, `factories.py`, `platoons.py`, and `races.py` for the factions.

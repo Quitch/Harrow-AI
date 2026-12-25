@@ -36,11 +36,11 @@ def points(game, me):
     return {me: 1, "draw": 0.5}.get(game["winner"], 0)
 
 
-def play_one(me, other, map_name, seat, folder, port, draw, wall):
+def play_one(me, other, map_name, seat, folder, port, draw, wall, adj=0):
     """Raises an error when play.py fails. A game that doesn't end is void, and not an error."""
     first, second = (me, other) if seat == 0 else (other, me)
     subprocess.run([sys.executable, "play.py", "--a", first, "--b", second, "--maps", map_name, "--jobs", "1", "--half", "--out", folder, "--draw", str(draw),
-                    "--wall", str(wall), "--port", str(port)], cwd=TOOLS, stdout=subprocess.DEVNULL, check=True)
+                    "--wall", str(wall), "--port", str(port), "--adj", str(adj)], cwd=TOOLS, stdout=subprocess.DEVNULL, check=True)
 
 
 def in_lanes(work, jobs, lanes):

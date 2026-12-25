@@ -1,6 +1,7 @@
 """Short names for the unit types, tests, and placement rules in Harrow's entries. Each function returns a piece of build JSON."""
 
 EXTRACTORS = "Structure & MetalProduction"
+DEEP_EXTRACTORS = "Structure & MetalProduction & Advanced"
 POWER = "Structure & EnergyProduction"
 WORKS = "Factory & Construction & Basic & Structure - Orbital"
 HEAVY_WORKS = "Factory & Construction & Advanced & Structure - Orbital"
@@ -20,19 +21,17 @@ UMBRELLAS = "Structure & OrbitalDefense"
 FLAK = "Structure & AirDefense"
 RADARS = "Structure & Radar"
 PADS = "Orbital & Factory & Basic & Structure"
-YARDS = "Orbital & Factory & Advanced & Structure"
 
 FABBERS = "Fabber & Basic & Mobile - Orbital"
 FABBERS_2 = "Fabber & Advanced & Mobile - Orbital"
 AIR_FABBERS = "Fabber & Basic & Mobile & Air"
 SEA_FABBERS = "Fabber & Naval & Mobile"
 ORBITAL_FABBERS = "Orbital & Fabber & Mobile"
+FERRIES = "Orbital & Transport & Mobile"
 
 HOME_ARMY = "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout"
 RAIDERS_AIR = "Air & Mobile & Offense - Scout"
 ORBITAL_FLEET = "Orbital & Mobile & Offense"
-ORBITAL_FIGHTERS = "Orbital & Fighter & Basic & Mobile"
-BEAMS = "Orbital & LaserPlatform & Mobile"
 SHIPS = "Naval & Mobile"
 WARSHIPS = "Naval & Mobile & Offense"
 
@@ -76,6 +75,11 @@ def ratio(types, others, op, number):
     return check("UnitRatioOnPlanet", unit_type_string0=types, unit_type_string1=others, compare0=op, value0=number)
 
 
+def raiders_near(op, number, reach):
+    """Enemy land and air fighters that we can see within reach of the base's centre"""
+    return check("UnitCountAroundBase", string0="Enemy", unit_type_string0="Mobile & Offense", compare0=op, value0=reach, value1=number)
+
+
 def seen(types):
     return yes("HaveSeenEnemyUnits", unit_type_string0=types)
 
@@ -87,6 +91,14 @@ def place(key):
 def enemy_ratio(op, number, enemy="AntiSurface", own="AntiSurface"):
     """The strongest enemy army's threat on this planet, over ours"""
     return check("PlanetHighestEnemyArmyThreatRatio", string0=enemy, string1=own, compare0=op, value0=number)
+
+
+def sailing(share, ratio_from):
+    """Condition groups, any of which allows another ship: there are few, they are a small share of the land army, the enemy has a navy, or there is no
+    room for land works. On a lake that reaches no enemy, ships leave for a target near its shore, never get in range, and pile up."""
+    if not share:
+        return [[]]
+    return [[count(WARSHIPS, "<", 6)], [count(LAND_WORKS, "<", 2)], [ratio(WARSHIPS, HOME_ARMY, "<", share)], [enemy_ratio(">", ratio_from, "Naval", "Naval")]]
 
 
 def always():
@@ -115,6 +127,7 @@ FULL_PLANET, ROOM_LEFT = yes("UnableToExpand"), no("UnableToExpand")
 ENEMY_HERE, NO_ENEMY_HERE = yes("EnemySurfacePresenceOnPlanet"), no("EnemySurfacePresenceOnPlanet")
 FREE_PLANET = yes("PlanetWithoutPresence")
 MANY_PLANETS = value("PlanetCount", ">=", 2)
+ONE_PLANET = value("PlanetCount", "<", 2)
 
 
 def rules(placement="FromMainBaseCenter", buffer=1, near=None, apart=None, threat=True):

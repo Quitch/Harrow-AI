@@ -2,6 +2,7 @@
 import contextlib
 import csv
 import io
+import itertools
 import json
 import os
 import tempfile
@@ -9,6 +10,7 @@ import unittest
 from unittest import mock
 
 import collect
+import early
 import fact
 import games
 import milestone
@@ -16,7 +18,7 @@ import package
 import stats
 from .fake_game import UNITS
 
-TANK = UNITS + "land/tank/tank.json"
+TANK, MINE = UNITS + "land/tank/tank.json", UNITS + "land/mine/mine.json"
 
 
 def write_result(folder, winner, me="v/x", other="Easy", seat=0, map_name="Canyon", tanks=(4, 1)):
@@ -121,16 +123,22 @@ class Milestones(unittest.TestCase):
 
 class Factorials(unittest.TestCase):
     def test_designs_are_balanced(self):
-        for factors in range(2, 9):
+        for factors in range(2, 17):
             versions = fact.design(factors)
             with self.subTest(factors):
                 self.assertEqual(len(versions), len(set(versions)))
                 self.assertEqual({len(v) for v in versions}, {factors})
                 self.assertTrue(all(2 * sum(v[i] for v in versions) == len(versions) for i in range(factors)))
-        self.assertEqual([len(fact.design(n)) for n in range(1, 9)], [2, 4, 4, 8, 16, 16, 16, 16])
+        self.assertEqual([len(fact.design(n)) for n in range(1, 17)], [2, 4, 4, 8] + 4 * [16] + 8 * [32])
         self.assertEqual(len(fact.design(3, full=True)), 8)
         with self.assertRaises(SystemExit):
-            fact.design(9)
+            fact.design(17)
+
+    def test_no_factor_is_mixed_with_a_pair(self):
+        for factors in (8, 16):
+            signs = [[2 * level - 1 for level in v] for v in fact.design(factors)]
+            for a, b, c in itertools.combinations(range(factors), 3):
+                self.assertEqual(sum(v[a] * v[b] * v[c] for v in signs), 0, (factors, a, b, c))
 
     def test_arguments(self):
         self.assertEqual(fact.arguments("a=1,b=2", [("X", "b=3"), ("Y", "c=4")], (1, 0)), {"a": "1", "b": "3"})
@@ -144,7 +152,7 @@ class Factorials(unittest.TestCase):
         self.assertEqual(sum(seat for _, _, seat in one), 16)
 
     def test_no_factor_follows_the_seat(self):
-        for factors in range(2, 9):
+        for factors in range(2, 17):
             jobs = fact.schedule(fact.design(factors), ["A"], both=False)
             for i in range(factors):
                 with self.subTest(factors=factors, factor=i):
@@ -162,6 +170,7 @@ class Factorials(unittest.TestCase):
         samples = [{"t": 660, "units": [{TANK: 10}, {}]}]
         self.assertEqual(fact.lead([], 0, 1, units), 1.5)
         self.assertEqual(fact.lead([], 0, 0, units), -1.5)
+        self.assertIsNone(fact.lead([{"t": 640, "units": [{}, {}]}], 0, 0.5, units), "a series of short games")
         self.assertAlmostEqual(fact.lead(samples, 0, 0.5, units), fact.math.log(4) / 2)
         self.assertAlmostEqual(fact.lead(samples, 1, 0.5, units), -fact.math.log(4) / 2)
 
@@ -198,6 +207,66 @@ class Factorials(unittest.TestCase):
 
     def test_too_few_games_for_an_effect(self):
         self.assertIsNone(fact.effect([fact.Game((1,), "A", 1, 1)], 2, fact.level_of(0)))
+
+
+class TenMinutes(unittest.TestCase):
+    def setUp(self):
+        quiet(stats.main)
+        self.known = stats.table()
+
+    @staticmethod
+    def sample(mine, theirs, at=600):
+        return {"t": at, "units": [mine, theirs], "lost": [{}, {TANK: 1}]}
+
+    def test_the_state_is_the_same_from_both_seats(self):
+        samples = [self.sample({}, {}, 300), self.sample({MINE: 7, TANK: 10}, {MINE: 2})]
+        first, second = (early.state(samples, seat, self.known) for seat in (0, 1))
+        self.assertAlmostEqual(first[0], early.math.log(2))
+        for a, b in zip(first, second):
+            self.assertAlmostEqual(a, -b)
+
+    def test_a_game_that_ended_has_no_state(self):
+        for samples in ([], [self.sample({}, {}, 500)], [{"t": 600, "units": [{}, {}]}]):
+            with self.subTest(samples):
+                self.assertIsNone(early.state(samples, 0, self.known))
+
+    def test_equations(self):
+        self.assertEqual([round(x, 9) for x in early.solve([[4, 2], [2, 3]], [8, 7])], [1.25, 1.5])
+
+    def test_order(self):
+        self.assertEqual(early.right_order([0.9, 0.5, 0.5, 0.1], [1, 1, 0, 0]), 0.875)
+        self.assertNotEqual(early.right_order([0.5], [1]), early.right_order([0.5], [1]), "not a number")
+
+    def test_the_fit_finds_what_wins(self):
+        for number, (name, mines) in enumerate(itertools.product(("Canyon", "Riptide"), ((9, 2), (8, 3), (2, 9), (3, 8)))):
+            folder = "exp-fit/x-%d" % number
+            write_result(folder, "v/x" if mines[0] > mines[1] else "Easy", map_name=name)
+            with open(os.path.join(games.WORK, "games", folder, "g", "samples.json"), "w", encoding="utf8") as f:
+                json.dump([self.sample({MINE: mines[0]}, {MINE: mines[1]})], f)
+        write_result("exp-fit/void", "void")
+        os.makedirs(os.path.join(games.WORK, "games", "exp-fit", "not-played"), exist_ok=True)
+        with tempfile.TemporaryDirectory() as place, mock.patch.object(early, "FILE", os.path.join(place, "early.json")):
+            with open(early.FILE, "w", encoding="utf8") as f:
+                json.dump({"orbital": [7]}, f)
+            self.assertIn("ground: 8 games, right order 1.00", quiet(early.main, ["exp-fit"]))
+            with open(early.FILE, encoding="utf8") as f:
+                fits = json.load(f)
+            self.assertEqual(fits["orbital"], [7], "a type of map that the series doesn't have keeps its fit")
+            weights = fits["ground"]
+            ahead = early.state([self.sample({MINE: 9}, {MINE: 2})], 0, self.known)
+            self.assertGreater(early.chance(weights, ahead), 0.7)
+            self.assertGreater(fact.early_chance([self.sample({MINE: 9}, {MINE: 2})], 0, 0.5, self.known, weights), 0.7)
+        self.assertEqual(fact.early_chance([], 0, 1, self.known, weights), 1)
+
+    def test_two_harrow_versions_are_no_series_to_fit(self):
+        write_result("exp-own/one", "v/x", other="v/y")
+        with self.assertRaisesRegex(SystemExit, "against an opponent"):
+            quiet(early.main, ["exp-own"])
+
+    def test_nothing_to_fit(self):
+        write_result("exp-nofit/one", "v/x")
+        with self.assertRaises(SystemExit):
+            quiet(early.main, ["exp-nofit"])
 
 
 class Records(unittest.TestCase):

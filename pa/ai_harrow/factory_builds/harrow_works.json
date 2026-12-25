@@ -10,7 +10,7 @@
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "Fabber & Basic & Mobile - Orbital",
             "compare0": "<",
-            "value0": 5,
+            "value0": 4,
             "boolean": true
           }
         ],
@@ -19,7 +19,7 @@
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "Fabber & Basic & Mobile - Orbital",
             "compare0": "<",
-            "value0": 6,
+            "value0": 4,
             "boolean": true
           },
           {
@@ -43,7 +43,7 @@
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "Fabber & Basic & Mobile - Orbital",
             "compare0": "<",
-            "value0": 10,
+            "value0": 8,
             "boolean": true
           },
           {
@@ -74,7 +74,7 @@
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "Fabber & Basic & Mobile - Orbital",
             "compare0": "<",
-            "value0": 5,
+            "value0": 4,
             "boolean": true
           }
         ],
@@ -83,7 +83,7 @@
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "Fabber & Basic & Mobile - Orbital",
             "compare0": "<",
-            "value0": 6,
+            "value0": 4,
             "boolean": true
           },
           {
@@ -107,7 +107,7 @@
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "Fabber & Basic & Mobile - Orbital",
             "compare0": "<",
-            "value0": 10,
+            "value0": 8,
             "boolean": true
           },
           {
@@ -162,14 +162,35 @@
       "build_conditions": [
         [
           {
+            "test_type": "CanDeployLandFromBase",
+            "boolean": true
+          },
+          {
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "Fabber & Basic & Mobile & Air",
             "compare0": "<",
-            "value0": 4,
+            "value0": 3,
             "boolean": true
           }
         ],
         [
+          {
+            "test_type": "CanDeployNavalFromBase",
+            "boolean": false
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile & Air",
+            "compare0": "<",
+            "value0": 3,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "CanDeployLandFromBase",
+            "boolean": true
+          },
           {
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "Factory & Basic & (Bot | Tank) & Structure",
@@ -191,6 +212,50 @@
             "value0": 6,
             "boolean": true
           }
+        ],
+        [
+          {
+            "test_type": "CanDeployNavalFromBase",
+            "boolean": false
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Basic & (Bot | Tank) & Structure",
+            "compare0": "<",
+            "value0": 1,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile & Air",
+            "compare0": "<",
+            "value0": 7,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & MetalProduction",
+            "compare0": ">=",
+            "value0": 6,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "CanDeployLandFromBase",
+            "boolean": false
+          },
+          {
+            "test_type": "CanDeployNavalFromBase",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile & Air",
+            "compare0": "<",
+            "value0": 2,
+            "boolean": true
+          }
         ]
       ],
       "to_build": "HwAirFab",
@@ -205,10 +270,14 @@
       "build_conditions": [
         [
           {
+            "test_type": "CanDeployLandFromBase",
+            "boolean": true
+          },
+          {
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "Fabber & Basic & Mobile & Air",
             "compare0": "<",
-            "value0": 9,
+            "value0": 5,
             "boolean": true
           },
           {
@@ -225,6 +294,34 @@
         ],
         [
           {
+            "test_type": "CanDeployNavalFromBase",
+            "boolean": false
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile & Air",
+            "compare0": "<",
+            "value0": 5,
+            "boolean": true
+          },
+          {
+            "test_type": "BaseHasEmptyMetalSpotForBasic",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile & Air",
+            "unit_type_string1": "Structure & MetalProduction",
+            "compare0": "<",
+            "value0": 0.6
+          }
+        ],
+        [
+          {
+            "test_type": "CanDeployLandFromBase",
+            "boolean": true
+          },
+          {
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "Structure & MetalProduction",
             "compare0": "<",
@@ -236,6 +333,43 @@
             "unit_type_string0": "Fabber & Basic & Mobile & Air",
             "compare0": "<",
             "value0": 6,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "CanDeployNavalFromBase",
+            "boolean": false
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & MetalProduction",
+            "compare0": "<",
+            "value0": 3,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile & Air",
+            "compare0": "<",
+            "value0": 6,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "CanDeployLandFromBase",
+            "boolean": false
+          },
+          {
+            "test_type": "CanDeployNavalFromBase",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile & Air",
+            "compare0": "<",
+            "value0": 2,
             "boolean": true
           }
         ]
@@ -258,6 +392,22 @@
             "value0": 2,
             "boolean": true
           }
+        ],
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Basic & (Bot | Tank) & Structure",
+            "compare0": "<",
+            "value0": 2,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Naval & Mobile",
+            "compare0": "<",
+            "value0": 3,
+            "boolean": true
+          }
         ]
       ],
       "to_build": "HwShipFab",
@@ -275,7 +425,7 @@
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "Scout & Land & Mobile",
             "compare0": "<",
-            "value0": 1,
+            "value0": 0,
             "boolean": true
           }
         ]
@@ -283,46 +433,6 @@
       "to_build": "HwSkitter",
       "builders": [
         "BasicVehicleFactory"
-      ]
-    },
-    {
-      "name": "Harrow Firefly",
-      "instance_count": 1,
-      "priority": 510,
-      "build_conditions": [
-        [
-          {
-            "test_type": "UnitCountOnPlanet",
-            "unit_type_string0": "Scout & Air & Mobile",
-            "compare0": "<",
-            "value0": 2,
-            "boolean": true
-          }
-        ]
-      ],
-      "to_build": "HwFirefly",
-      "builders": [
-        "BasicAirFactory"
-      ]
-    },
-    {
-      "name": "Harrow Hummingbird Sky",
-      "instance_count": -1,
-      "priority": 505,
-      "build_conditions": [
-        [
-          {
-            "test_type": "PlanetHighestEnemyArmyThreatRatio",
-            "string0": "Air",
-            "string1": "AntiAir",
-            "compare0": ">",
-            "value0": 4.0
-          }
-        ]
-      ],
-      "to_build": "HwHummingbird",
-      "builders": [
-        "BasicAirFactory"
       ]
     },
     {
@@ -550,6 +660,46 @@
       ]
     },
     {
+      "name": "Harrow Firefly",
+      "instance_count": 1,
+      "priority": 510,
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Scout & Air & Mobile",
+            "compare0": "<",
+            "value0": 1,
+            "boolean": true
+          }
+        ]
+      ],
+      "to_build": "HwFirefly",
+      "builders": [
+        "BasicAirFactory"
+      ]
+    },
+    {
+      "name": "Harrow Hummingbird Sky",
+      "instance_count": -1,
+      "priority": 505,
+      "build_conditions": [
+        [
+          {
+            "test_type": "PlanetHighestEnemyArmyThreatRatio",
+            "string0": "Air",
+            "string1": "AntiAir",
+            "compare0": ">",
+            "value0": 4.0
+          }
+        ]
+      ],
+      "to_build": "HwHummingbird",
+      "builders": [
+        "BasicAirFactory"
+      ]
+    },
+    {
       "name": "Harrow Hummingbird",
       "instance_count": -1,
       "priority": 420,
@@ -629,6 +779,61 @@
             "unit_type_string1": "Naval & Mobile & Offense",
             "compare0": "<",
             "value0": 0.4
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Naval & Mobile & Offense",
+            "compare0": "<",
+            "value0": 6,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Naval & AirDefense & Mobile & Basic",
+            "unit_type_string1": "Naval & Mobile & Offense",
+            "compare0": "<",
+            "value0": 0.4
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Basic & (Bot | Tank) & Structure",
+            "compare0": "<",
+            "value0": 2,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Naval & AirDefense & Mobile & Basic",
+            "unit_type_string1": "Naval & Mobile & Offense",
+            "compare0": "<",
+            "value0": 0.4
+          },
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Naval & Mobile & Offense",
+            "unit_type_string1": "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout",
+            "compare0": "<",
+            "value0": 0.1
+          }
+        ],
+        [
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Naval & AirDefense & Mobile & Basic",
+            "unit_type_string1": "Naval & Mobile & Offense",
+            "compare0": "<",
+            "value0": 0.4
+          },
+          {
+            "test_type": "PlanetHighestEnemyArmyThreatRatio",
+            "string0": "Naval",
+            "string1": "Naval",
+            "compare0": ">",
+            "value0": 0.3
           }
         ]
       ],
@@ -649,6 +854,61 @@
             "unit_type_string1": "Naval & Mobile & Offense",
             "compare0": "<",
             "value0": 0.3
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Naval & Mobile & Offense",
+            "compare0": "<",
+            "value0": 6,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Sub & Naval & Mobile",
+            "unit_type_string1": "Naval & Mobile & Offense",
+            "compare0": "<",
+            "value0": 0.3
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Basic & (Bot | Tank) & Structure",
+            "compare0": "<",
+            "value0": 2,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Sub & Naval & Mobile",
+            "unit_type_string1": "Naval & Mobile & Offense",
+            "compare0": "<",
+            "value0": 0.3
+          },
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Naval & Mobile & Offense",
+            "unit_type_string1": "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout",
+            "compare0": "<",
+            "value0": 0.1
+          }
+        ],
+        [
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Sub & Naval & Mobile",
+            "unit_type_string1": "Naval & Mobile & Offense",
+            "compare0": "<",
+            "value0": 0.3
+          },
+          {
+            "test_type": "PlanetHighestEnemyArmyThreatRatio",
+            "string0": "Naval",
+            "string1": "Naval",
+            "compare0": ">",
+            "value0": 0.3
           }
         ]
       ],
@@ -665,10 +925,37 @@
         [
           {
             "test_type": "UnitCountOnPlanet",
-            "unit_type_string0": "Commander",
-            "compare0": ">=",
-            "value0": 0,
+            "unit_type_string0": "Naval & Mobile & Offense",
+            "compare0": "<",
+            "value0": 6,
             "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Basic & (Bot | Tank) & Structure",
+            "compare0": "<",
+            "value0": 2,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Naval & Mobile & Offense",
+            "unit_type_string1": "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout",
+            "compare0": "<",
+            "value0": 0.1
+          }
+        ],
+        [
+          {
+            "test_type": "PlanetHighestEnemyArmyThreatRatio",
+            "string0": "Naval",
+            "string1": "Naval",
+            "compare0": ">",
+            "value0": 0.3
           }
         ]
       ],
@@ -687,7 +974,7 @@
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "Fabber & Advanced & Mobile - Orbital",
             "compare0": "<",
-            "value0": 2,
+            "value0": 4,
             "boolean": true
           }
         ],
@@ -696,7 +983,7 @@
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "Fabber & Advanced & Mobile - Orbital",
             "compare0": "<",
-            "value0": 4,
+            "value0": 8,
             "boolean": true
           },
           {
@@ -770,6 +1057,13 @@
             "unit_type_string1": "Tank & Advanced & Mobile & Offense & Land",
             "compare0": "<",
             "value0": 0.1
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & MetalProduction & Advanced",
+            "compare0": ">=",
+            "value0": 5,
+            "boolean": true
           }
         ]
       ],
@@ -790,6 +1084,13 @@
             "unit_type_string1": "Tank & Advanced & Mobile & Offense & Land",
             "compare0": "<",
             "value0": 0.3
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & MetalProduction & Advanced",
+            "compare0": ">=",
+            "value0": 5,
+            "boolean": true
           }
         ]
       ],
@@ -806,9 +1107,9 @@
         [
           {
             "test_type": "UnitCountOnPlanet",
-            "unit_type_string0": "Commander",
+            "unit_type_string0": "Structure & MetalProduction & Advanced",
             "compare0": ">=",
-            "value0": 0,
+            "value0": 5,
             "boolean": true
           }
         ]
@@ -866,10 +1167,37 @@
         [
           {
             "test_type": "UnitCountOnPlanet",
-            "unit_type_string0": "Commander",
-            "compare0": ">=",
-            "value0": 0,
+            "unit_type_string0": "Naval & Mobile & Offense",
+            "compare0": "<",
+            "value0": 6,
             "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Basic & (Bot | Tank) & Structure",
+            "compare0": "<",
+            "value0": 2,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Naval & Mobile & Offense",
+            "unit_type_string1": "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout",
+            "compare0": "<",
+            "value0": 0.1
+          }
+        ],
+        [
+          {
+            "test_type": "PlanetHighestEnemyArmyThreatRatio",
+            "string0": "Naval",
+            "string1": "Naval",
+            "compare0": ">",
+            "value0": 0.3
           }
         ]
       ],
@@ -892,7 +1220,7 @@
             "test_type": "UnitCount",
             "unit_type_string0": "Orbital & Fabber & Mobile",
             "compare0": "<",
-            "value0": 2,
+            "value0": 0,
             "boolean": true
           }
         ]
@@ -903,21 +1231,27 @@
       ]
     },
     {
-      "name": "Harrow Shield Rocket",
-      "instance_count": -1,
-      "priority": 500,
+      "name": "Harrow Ferry Boat",
+      "instance_count": 1,
+      "priority": 510,
       "build_conditions": [
         [
           {
-            "test_type": "FactoryHasOpenSlot",
-            "boolean": true,
-            "string0": "harrow-shield"
+            "test_type": "PlanetWithoutPresence",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCount",
+            "unit_type_string0": "Orbital & Transport & Mobile",
+            "compare0": "<",
+            "value0": 2,
+            "boolean": true
           }
         ]
       ],
-      "to_build": "HwShieldRocket",
+      "to_build": "HwFerry",
       "builders": [
-        "HwShield"
+        "OrbitalLauncher"
       ]
     },
     {
@@ -940,6 +1274,31 @@
         ]
       ],
       "to_build": "HwAvenger",
+      "builders": [
+        "OrbitalLauncher"
+      ]
+    },
+    {
+      "name": "Harrow Arkyd",
+      "instance_count": 1,
+      "priority": 470,
+      "build_conditions": [
+        [
+          {
+            "test_type": "PlanetCount",
+            "compare0": ">=",
+            "value0": 2
+          },
+          {
+            "test_type": "UnitCount",
+            "unit_type_string0": "Orbital & Recon & Mobile",
+            "compare0": "<",
+            "value0": 1,
+            "boolean": true
+          }
+        ]
+      ],
+      "to_build": "HwArkyd",
       "builders": [
         "OrbitalLauncher"
       ]
@@ -985,28 +1344,21 @@
       ]
     },
     {
-      "name": "Harrow Arkyd",
-      "instance_count": 1,
-      "priority": 470,
+      "name": "Harrow Shield Rocket",
+      "instance_count": -1,
+      "priority": 500,
       "build_conditions": [
         [
           {
-            "test_type": "PlanetCount",
-            "compare0": ">=",
-            "value0": 2
-          },
-          {
-            "test_type": "UnitCount",
-            "unit_type_string0": "Orbital & Recon & Mobile",
-            "compare0": "<",
-            "value0": 1,
-            "boolean": true
+            "test_type": "FactoryHasOpenSlot",
+            "boolean": true,
+            "string0": "harrow-shield"
           }
         ]
       ],
-      "to_build": "HwArkyd",
+      "to_build": "HwShieldRocket",
       "builders": [
-        "OrbitalLauncher"
+        "HwShield"
       ]
     }
   ]
