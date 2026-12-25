@@ -8,7 +8,8 @@ import races
 from conditions import count, entry, ratio, rules
 
 ALL = "legion+bugs+exiles"
-EVERY_OPTION = {"crowd": "2", "gate_any": "2", "probe": "2", "calm": "250", "com_near": "45", "lend_com": "0.1"}
+EVERY_OPTION = {"crowd": "2", "gate_any": "2", "probe": "2", "calm": "250", "com_near": "45", "lend_com": "0.1", "deep_com": "12",
+                "age": "12", "mine_tank": "1"}
 NOTHING = dict.fromkeys(("fab_free", "vfab", "late", "fall", "sink", "shore", "won_cannon", "swim", "gate_any", "gate_first", "gate_mex", "crowd", "umb",
                          "anti", "sky", "recon", "grid", "adv_mex", "blue", "lake", "stand", "ferry", "pad_soon", "cross_go", "cross_keep", "hold2",
                          "mine_area", "fac_alone"), "0")
@@ -69,7 +70,9 @@ class Whole(unittest.TestCase):
 
 class Options(unittest.TestCase):
     def test_options_add_their_entries(self):
-        added = {"blue": "Opening Works Sea 2", "ferry": "Ferry", "gate_first": "Gate First", "com_near": "Power Ahead Beside", "lend_com": "Lend a Hand Commander"}
+        added = {"blue": "Opening Works Sea 2", "ferry": "Ferry", "gate_first": "Gate First", "com_near": "Power Ahead Beside",
+                 "lend_com": "Lend a Hand Commander",
+                 "deep_com": "Deep Mine Commander", "mine_tank": "Mine Tank"}
         for option, name in added.items():
             with self.subTest(option):
                 without, given = (named(make(**{option: number})[1]) for number in ("0", "2"))
@@ -104,10 +107,15 @@ class Options(unittest.TestCase):
     def test_squads(self):
         self.assertEqual([make(stand=stand)[4]["HarrowBand"]["units"][0]["squad"] for stand in ("0", "1")], ["General", "Close"])
 
+    def test_age_is_another_way_to_the_advanced_factory(self):
+        groups = [len(named(make(age=age)[1])["Heavy Works"]["build_conditions"]) for age in ("0", "16")]
+        self.assertEqual(groups, [1, 2])
+
     def test_mine_tasks(self):
-        entries = named(make()[1])
+        entries = named(make(deep_com="12")[1])
         self.assertEqual([entries[name]["task_type"] for name in ("Mine", "Deep Mine")], ["AreaBuild", "AreaBuild"])
-        self.assertNotIn("task_type", entries["Mine Commander"])   # a Commander can't carry out AreaBuild
+        for name in ("Mine Commander", "Deep Mine Commander"):   # a Commander can't carry out AreaBuild
+            self.assertNotIn("task_type", entries[name])
 
     def test_probes_never_form_and_never_match_a_real_test(self):
         plain, probed = make()[3], make(probe="1")[3]

@@ -58,8 +58,9 @@ class Fabbers:
                 for kind, op in (("tank", ">"), ("bot", "<="))]
 
     def advanced(self, key, name, priority, groups, n=1, shared="hw-works2"):
-        ready = [count(EXTRACTORS, ">=", self.p["adv_mex"])] if self.p["adv_mex"] else []
-        return entry(name, key, priority, MASTERS[key], [g + ready + [place(key)] for g in groups], n=n, helpers=(self.p["adv_lo"], 8), shared=shared,
+        p = self.p   # no test knows the time, so the number of works stands in for it: a long game needs advanced units on any number of extractors
+        ready = ([[count(EXTRACTORS, ">=", p["adv_mex"])]] if p["adv_mex"] else [[]]) + ([[count(WORKS, ">=", p["age"])]] if p["age"] else [])
+        return entry(name, key, priority, MASTERS[key], [g + r + [place(key)] for g in groups for r in ready], n=n, helpers=(p["adv_lo"], 8), shared=shared,
                      placement=rules(buffer=5))
 
     # --- the opening
@@ -130,9 +131,15 @@ class Fabbers:
         p = self.p
         free = rules("FromBaseCenter", p["mine_buf"])
         calm = [raiders_near("<", p["calm_n"], p["calm"])] if p["calm"] else []   # fabbers die on the way to a base that raiders walk past
-        return [
-            entry("Mine", "BasicMetalExtractor", 860, BASIC, [[METAL_SPOT] + calm], n=p["mine_n"], shared="hw-mine", sort=p["mine_sort"], placement=free,
-                  task="AreaBuild" if p["mine_area"] else None),
+        # once the works stand, the Commander has little else to do. It can't carry out AreaBuild.
+        rich = [entry("Deep Mine Commander", "AdvancedMetalExtractor", 872, COMMANDER, [
+            [ADVANCED_SPOT, count(EXTRACTORS, ">=", p["deep_com"]), count(WORKS, ">=", p["dc_fac"]), metal_banked(p["dc_m"])]],
+                      helpers=(0, p["dc_hi"]), sort="FromBuilder", placement=free)] if p["deep_com"] else []
+        # AreaBuild holds a fabber for a round of many spots, and only a tank fabber can start the heavy works
+        crews = (("Mine", ["HwBotFab", "HwAirFab", "HwShipFab"], True), ("Mine Tank", ["HwTankFab"], False)) if p["mine_tank"] else (("Mine", BASIC, True),)
+        return rich + [
+            *[entry(name, "BasicMetalExtractor", 860, crew, [[METAL_SPOT] + calm], n=p["mine_n"], shared="hw-mine", sort=p["mine_sort"], placement=free,
+                    task="AreaBuild" if p["mine_area"] and many else None) for name, crew, many in crews],
             entry("Mine Commander", "BasicMetalExtractor", 850, COMMANDER, [[METAL_SPOT, count(EXTRACTORS, "<", p["com_mine"])]], sort="FromBuilder",
                   placement=free),
             entry("Mine Veteran", "BasicMetalExtractor", 700, ADVANCED, [[METAL_SPOT]], shared="hw-mine", sort="FromBuilder", placement=free),
