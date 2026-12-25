@@ -848,6 +848,19 @@ ready at the same moment, or the first goes alone ([gap G45](documentation-gaps.
 metal is short. Harrow's third advanced extractor stands at 901 s (median of 33 games), Q-Uber's at 661. With the Commander on advanced extractors at a quiet home (`quiet_com=10`)
 income at 960 s was 710 and 653, against 561 and 613 without (seven games each, to 1,000 s).
 
+**Unit cannons raid well and don't decide games.** On the bench, three cannons at Harrow's home at 290 s that fire 16 Sparks a load killed the Commander by 900 s in 3 of 6 games. With Slammers or
+Dox they killed it in none of 6 each, with a fabber in each load in 2 of 6 (Sparks) and 1 of 6 (Slammers), and without cannons it died in 1 of 6. In whole games (series c1, seven each) three cannons,
+six cannons with fabbers, and six cannons with `quiet_adv=12` won 2 each: 6 of 21. The first cannon stands at 690 to 990 s.
+
+**A teleporter on the enemy's planet and 60 Sparks at home at 400 s aren't enough either:** 2 kills of 18 by 800 s, at 440 and 513 s, and none of 6 with three scouts that show where the Commander is. In
+some games the far teleporter is lost before the army comes, in some the army goes to a third planet, and in the rest 40 or more arrive and die. Whole games have neither at 400 s, so this wasn't built.
+
+**How Harrow dies there.** Eight recorded games of `d2` (the quiet home with cannons, more Umbrellas round the Commander, and an anti-nuke). In all three losses looked at, an orbital
+fabber of Q-Uber's raised a teleporter on Harrow's home planet, 450 to 850 from the Commander, and 75 to 750 land units came through it. Q-Uber tries this all the time: 32 such teleporters in seven games,
+the first at 280 to 630 s. Most fall before anything comes. Harrow has 60 to 100 land units at home and starts for the teleporter within 15 s of seeing it, but they need two minutes to cross the planet
+([gap G48](documentation-gaps.md)). Its Avengers kill an orbital fabber within 30 to 60 s, and the teleporter takes 22 s to build. Harrow's own wins in these games came from orbital lasers, once
+an orbital fabber of its own stood on the enemy's planet.
+
 Other things seen in recordings of m2c on systems with several planets:
 
 - **Armies go to and fro.** Up to 40 to 45% of the units that cross a teleporter cross again, where two planets both ask for an army.

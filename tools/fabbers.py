@@ -451,12 +451,16 @@ class Fabbers:
         out = []
         if p["umb_com"]:   # an orbital laser takes 50 s to kill a Commander, and two Umbrellas take 8 s to kill the laser
             out.append(entry("Umbrella Guard", "HwUmbrella", 902, ANY, [
-                [HERE, *sign, count(UMBRELLAS, "<", p["umb_com"]), place("HwUmbrella")] for sign in self.from_orbit(BEAMS)], n=2, helpers=(1, 3), shared="hw-umb",
+                [HERE, *sign, count(UMBRELLAS, "<", p["umb_com"] + p["umb_net"]), place("HwUmbrella")] for sign in self.from_orbit(BEAMS)], n=2, helpers=(1, 3), shared="hw-umb",
                              placement=rules(near=("Commander", 60), apart=(UMBRELLAS, 15))))
         if p["umb_wall"]:   # five lasers kill a Commander in 5 s. Each costs as much as eight Umbrellas
             out.append(entry("Umbrella Wall", "HwUmbrella", 903, ANY, [
                 [HERE, MANY_PLANETS, *sign, count(UMBRELLAS, "<", p["umb_wall"]), ratio(UMBRELLAS, EXTRACTORS, "<", p["umb_wall_r"]), place("HwUmbrella")]
                 for sign in self.from_orbit(BEAMS)], n=2, helpers=(1, 3), shared="hw-umb", placement=rules(near=("Commander", 90), apart=(UMBRELLAS, 14))))
+        if p["umb_net"]:   # an orbital fabber raises a teleporter in 22 s, and an Umbrella kills one in a second or two from 200 away
+            out.append(entry("Umbrella Net", "HwUmbrella", p["umb_net_pri"], ANY, [
+                self.calm_home + [HERE, count(EXTRACTORS, ">=", p["umb_net_mex"]), count(UMBRELLAS, "<", p["umb_net"]), place("HwUmbrella")]], n=p["umb_net_n"],
+                             helpers=(1, 3), sort="FromBuilder", placement=rules("FromBaseCenter", near=(EXTRACTORS, 50), apart=(UMBRELLAS, p["umb_gap"]))))
         if p["umb"]:
             out.append(entry("Umbrella Field", "HwUmbrella", 846, ANY, [
                 [*sign, ratio(UMBRELLAS, WORKS, "<", p["umb"]), count(UMBRELLAS, "<", p["umb_max"]), place("HwUmbrella")]

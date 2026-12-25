@@ -423,3 +423,25 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
   stayed below 1 in 12 games with two full launchers. The server's list of the army's units doesn't have it either.
 - What worked: the missile build also asks for two finished launchers (`UnitCountOnPlanet`, `Structure & Nuke`, `>=` 2). Both missiles then start and finish together, and the group
   fires both. Two launchers put at Harrow's home at 290 s killed Q-Uber's Commander by 900 s in 6 of 12 games. In 10 of the 12 the first strike took 31 to 45 of its structures.
+
+### G46. Teleporters link one to one, so one planet's army can wait behind another's
+- Docs: "The AI links to the teleporter closest to the main base on the target planet", and a platoon at a teleporter waits for the link with no time limit. Nothing says that a
+  teleporter holds one link at a time, or what that does with three planets.
+- Seen on 2026-12-24 and 2026-12-25, build 124757, in recorded games of Harrow v Q-Uber on Basilica and EVAK. In one of them 866 land units stood on a third planet for minutes, because the
+  teleporter at home stayed linked to another planet. A second teleporter at home didn't help: both armies still went for the one nearest the main base.
+- What it means for an author: on a system of three or more planets, don't let two planets send an army to the same place at the same time.
+
+### G47. Unit cannons in whole games
+- Docs: the `UnitCannon` task is described from the code: it fires only when full, and where no known Umbrella or Stingray is near. "Not run" is the marker.
+- Tested on 2026-12-25, build 124757, Harrow v Q-Uber on six systems where each army has its own planet. A script put three cannons and 20 Jigs at Harrow's home at 290 s, and Harrow's
+  entry put one cannon in each platoon. All three loads fired and landed: loads of 16 Sparks killed the enemy Commander by 900 s in 3 of 6 games, and Slammers or Dox in none of 6 each. With no
+  cannon it died in one of 6.
+- In 21 whole games with three or six such cannons Harrow won 6: the raids don't replace an army.
+- What it means for an author: one cannon in a platoon never waits for another. `FactorySlotsEmpty` passes for the first unit of each load only.
+
+### G48. An army takes two minutes to cross a planet
+- Docs: the base threat response and the attack tasks say when an army goes, not how long it takes.
+- Measured on 2026-12-25, build 124757, in seven recorded games of Harrow v Q-Uber on planets of radius 400 to 520, with a reading every 10 to 27 s. Land units that moved
+  covered 6.5 to 8 a second at the median, on both sides, though their specs say 10 for tanks and 14 to 20 for bots: a platoon travels as one group, and the way is longer than the straight line.
+- What it means for an author: an enemy teleporter on the far side of the home planet, 700 to 950 away, has two minutes before the army is there. Of 32 enemy teleporters on the planet of
+  Harrow's Commander, one was reached by eight of its land units within a minute. It stood 275 from the Commander.
