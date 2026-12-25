@@ -823,9 +823,30 @@ m2c against Q-Uber on `space2` and on the two gas giant maps Ribbon and Superbow
   4 to 20 lasers kill the Commander at 1068 to 2345 s.
 - **The development pool hid this.** In almost all games on `space` both armies start on one planet.
 
-Tried first, a raid: an orbital fabber flies to the enemy's planet and raises a teleporter there (`raid=3 raid_army=20 raid_mex=10`). In recorded and logged games it does raise
-one, at 640 to 1400 s, but hardly any army comes through: "another planet can receive an army" is false at nearly every check. The first seven games on the maps above were all
-lost, five of them with `cross_calm=1`. A raid alone isn't the answer.
+What was tried on the seven maps, on 2026-12-25:
+
+| Change | Settings | Result |
+|---|---|---|
+| A raid: an orbital fabber raises a teleporter on the enemy's planet | `raid=3 raid_army=20 raid_mex=10` | 1-9, and 0-2 with `cross_calm=1`, then stopped. The teleporter stands at 640 to 1400 s, and hardly any army comes through |
+| Umbrellas that see an enemy who comes from space | `umb_sky=1 umb_com=4` | needed (m2c built none in 14 games), not enough: about 1-8 with two settings, then stopped |
+| A quiet home: while the enemy lives elsewhere, no more land army than holds the planet, and more fabbers, extractors, and ferries | `quiet=0.15 rest_army=15 rest_fac=5 rest_mex=0.6 quiet_fab=36 quiet_mine=14 far_mine=16 quiet_adv=20 ferry=4` | income at 950 s 752 metal a second, against 402 for m2c and 650 for Q-Uber |
+| The same with an orbital factory, lasers, and Avengers | `yard=1 yard_max=6 lasers=40 laser_go=10 escort=3` | about half of the games won, up from 0-14. Most wins come from the larger economy, not from the lasers |
+
+**Why the lasers fail.** In recordings 20 to 40 orbital lasers hover for 5 to 10 minutes over the enemy's planet, 200 to 1,300 from the Commander, and enemy fighters shoot them. A test
+bench found the cause: a copy of the runner in which a script puts chosen units on the map. Twelve lasers and 40 Avengers over the enemy's planet killed the Commander in none
+of about 24 games, and with two land fabbers of Harrow's on the ground near them in 10 of 12 games. Orbital groups attack only from a planet where the AI has a live
+base ([gap G44](documentation-gaps.md)). Harrow's own strike force, sent from home against four Umbrellas and 20 fighters, killed the Commander in 2 of 12 games within ten minutes.
+
+**A nuclear strike needs no base there.** One missile takes 10,890 of a Commander's 12,500 health, so two at once kill it, and in 50 games on these maps Q-Uber almost never had an
+anti-nuke. On the bench two launchers put at Harrow's home at 290 s killed the Commander by 900 s in 6 of 12 games, and in 10 of the 12 the first strike took 31 to 45 structures. Both missiles must be
+ready at the same moment, or the first goes alone ([gap G45](documentation-gaps.md)).
+
+**In whole games the launchers lose** (`nuke=2` or `nuke=4 nuke_mex=30`, seven games each, and `nuke=4` without the orbital factory): 3-18, where the same version without them had won
+6 of 15. The first launcher stands at 755 to 1230 s, so the first strike comes after 1,100 s, and by then Q-Uber has an anti-nuke in 18 of 21 games. The metal for them is missing elsewhere.
+
+**Where the growth stops.** From 300 to 600 s the store of 1,500 metal is over 30% full in most checks while 60 to 70% of the fabbers and the Commander have nothing to build, and from 700 s on
+metal is short. Harrow's third advanced extractor stands at 901 s (median of 33 games), Q-Uber's at 661. With the Commander on advanced extractors at a quiet home (`quiet_com=10`)
+income at 960 s was 710 and 653, against 561 and 613 without (seven games each, to 1,000 s).
 
 Other things seen in recordings of m2c on systems with several planets:
 

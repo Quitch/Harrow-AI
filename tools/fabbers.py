@@ -3,7 +3,7 @@ from conditions import (
     ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, ANCHORS, BEAMS, BOT_WORKS, CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_BODY,
     FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, HEAVY_WORKS, HERE, HOME_ARMY, JIGS, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
     NO_LAND, NO_METAL_SPOT, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS,
-    SHIPS, SILOS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, count, count_all, enemy_ratio, energy_banked, energy_below, entry,
+    SHIPS, SILOS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, check, count, count_all, enemy_ratio, energy_banked, energy_below, entry,
     metal_banked, no, place, pool, quiet, raiders_near, ratio, rules, sailing, seen, value, yes)
 
 COMMANDER, BASIC, ADVANCED = ["HwCommander"], ["HwFabs"], ["HwFabs2"]
@@ -30,7 +30,7 @@ class Fabbers:
     def entries(self):
         """Order matters only between entries of the same priority"""
         parts = (self.opening, self.blue_opening, self.power, self.metal, self.works, self.late_works, self.sea_answer, self.wet_works,
-                 self.diver_works, self.heavy_works, self.shore_works, self.won_works, self.swim_works, self.space, self.grid, self.shields,
+                 self.diver_works, self.heavy_works, self.shore_works, self.won_works, self.swim_works, self.space, self.grid, self.shields, self.silos,
                  self.eyes_and_towers, self.lend_a_hand)
         return [e for part in parts for e in part()]
 
@@ -161,6 +161,9 @@ class Fabbers:
                       helpers=(0, p["dc_hi"]), sort="FromBuilder", placement=free)] if p["deep_com"] else []
         # AreaBuild holds a fabber for a round of many spots, and only a tank fabber can start the heavy works
         crews = (("Mine", ["HwBotFab", "HwAirFab", "HwShipFab"], True), ("Mine Tank", ["HwTankFab"], False)) if p["mine_tank"] else (("Mine", BASIC, True),)
+        if p["quiet_com"]:   # it stands still at a quiet home, with the strongest build arm that needs no factory
+            rich.append(entry("Deep Mine Commander Quiet", "AdvancedMetalExtractor", 873, COMMANDER, [
+                self.calm_home + [ADVANCED_SPOT, count(EXTRACTORS, ">=", p["quiet_com"]), metal_banked(0.3)]], sort="FromBuilder", placement=free))
         more = []   # an entry's number holds for every planet together
         if p["quiet_mine"]:
             more.append(entry("Mine Quiet", "BasicMetalExtractor", 859, BASIC, [self.calm_home + [METAL_SPOT]], n=p["quiet_mine"], sort=p["mine_sort"],
@@ -281,10 +284,13 @@ class Fabbers:
 
     def won_works(self):
         p = self.p
-        if not p["won_cannon"]:
-            return []
-        return [entry("Cannon Won", "HwCannon", 901, ADVANCED, [
-            self.ruling + [RICH, count(CANNONS, "<", p["won_cannon"]), place("HwCannon")]], helpers=(1, 6), placement=rules(buffer=4))]
+        out = [entry("Cannon Won", "HwCannon", 901, ADVANCED, [
+            self.ruling + [RICH, count(CANNONS, "<", p["won_cannon"]), place("HwCannon")]], helpers=(1, 6), placement=rules(buffer=4))] if p["won_cannon"] else []
+        if p["quiet_cannon"]:
+            out.append(entry("Cannon Quiet", "HwCannon", p["cannon_pri"], ADVANCED, [
+                self.calm_home + [RICH, count_all(EXTRACTORS, ">=", p["cannon_all"]), count(CANNONS, "<", p["quiet_cannon"]), place("HwCannon")]],
+                             helpers=(2, 6), placement=rules(buffer=4)))
+        return out
 
     def swim_works(self):
         """The land is won and the enemy still stands: it has gone to the water"""
@@ -447,6 +453,10 @@ class Fabbers:
             out.append(entry("Umbrella Guard", "HwUmbrella", 902, ANY, [
                 [HERE, *sign, count(UMBRELLAS, "<", p["umb_com"]), place("HwUmbrella")] for sign in self.from_orbit(BEAMS)], n=2, helpers=(1, 3), shared="hw-umb",
                              placement=rules(near=("Commander", 60), apart=(UMBRELLAS, 15))))
+        if p["umb_wall"]:   # five lasers kill a Commander in 5 s. Each costs as much as eight Umbrellas
+            out.append(entry("Umbrella Wall", "HwUmbrella", 903, ANY, [
+                [HERE, MANY_PLANETS, *sign, count(UMBRELLAS, "<", p["umb_wall"]), ratio(UMBRELLAS, EXTRACTORS, "<", p["umb_wall_r"]), place("HwUmbrella")]
+                for sign in self.from_orbit(BEAMS)], n=2, helpers=(1, 3), shared="hw-umb", placement=rules(near=("Commander", 90), apart=(UMBRELLAS, 14))))
         if p["umb"]:
             out.append(entry("Umbrella Field", "HwUmbrella", 846, ANY, [
                 [*sign, ratio(UMBRELLAS, WORKS, "<", p["umb"]), count(UMBRELLAS, "<", p["umb_max"]), place("HwUmbrella")]
@@ -457,7 +467,21 @@ class Fabbers:
             out.append(entry("Shield", "HwShield", 899, ADVANCED, [
                 [RICH, seen(SILOS)] + few, [RICH, count(EXTRACTORS, ">=", p["anti_mex"]), NO_ENEMY_HERE] + few], helpers=(2, 6),
                              placement=rules(buffer=3)))
+        if p["anti_all"]:   # an enemy launcher on another planet is never seen from here, but the threat of the whole system has it
+            few = self.calm_home + [HERE, RICH, count(FABBERS_2, ">=", 2, False), count(SHIELDS, "<", 1), place("HwShield")]
+            out.append(entry("Shield Quiet", "HwShield", p["anti_pri"], ADVANCED, [
+                [check("SystemThreat", string0="Nuke", compare0=">", value0=0)] + few, [count_all(EXTRACTORS, ">=", p["anti_all"])] + few], helpers=(2, 6),
+                             placement=rules(near=("Commander", 90), buffer=3)))
         return out
+
+    def silos(self):
+        """One missile does a third of its damage to a Commander, so only two at once kill it"""
+        p = self.p
+        if not p["nuke"]:
+            return []
+        ready = self.calm_home + [RICH, count_all(EXTRACTORS, ">=", p["nuke_mex"]), count(FABBERS_2, ">=", p["nuke_hands"], False),
+                                  count(SILOS, "<", p["nuke"]), metal_banked(p["nuke_bank"]), place("HwSilo")]
+        return [entry("Silo", "HwSilo", p["nuke_pri"], ADVANCED, [ready], n=p["nuke"], helpers=(2, 8), placement=rules(buffer=4))]
 
     def eyes_and_towers(self):
         p = self.p

@@ -1,6 +1,6 @@
 """Which groups the units form, and what each group does"""
 from conditions import (
-    CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, GATES, NO_ENEMY_HERE, PADS, WORKS, check, count, count_all, enemy_commander, enemy_ratio, no, pool, ratio, seen, value, yes)
+    CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, GATES, NO_ENEMY_HERE, PADS, SILOS, WORKS, check, count, count_all, enemy_commander, enemy_ratio, no, pool, ratio, seen, value, yes)
 
 SURFACE, SKY, ORBIT = "WL_AnySurface", "WL_Air", "WL_Orbital"
 NO_COMMANDER = count("Commander", "<", 1)
@@ -54,10 +54,12 @@ class Platoons:
             "HarrowKites": row(self.fighters, 4, 60), "HarrowWatch": row(self.fighters, 2, 4), "HarrowRain": row(self.bombers, 6, 60),
             "HarrowHail": row(self.gunships, 4, 60), "HarrowFleet": row(self.ships, p["fleet_min"], 60),
             "HarrowSky": row(self.orbital_fighters, 3, 40)}
-        options = (("won_cannon", "HarrowVolley", row(CANNONS, 1, 1)), ("recon", "HarrowArkyd", row(self.eyes, 1, 1)))
+        options = (("won_cannon" if p["won_cannon"] else "quiet_cannon", "HarrowVolley", row(CANNONS, 1, 1)), ("recon", "HarrowArkyd", row(self.eyes, 1, 1)))
         one.update({name: squad for option, name, squad in options if p[option]})
         orbit = {"HarrowBeams": {"units": [row(self.beams, 1, 20)]},
                  "HarrowConvoy": {"units": [row(self.beams, p["laser_go"], 20), row(self.orbital_fighters, 0, 60)]}} if p["yard"] else {}
+        if p["nuke"]:
+            orbit["HarrowStrike"] = {"units": [row(SILOS, p["nuke_need"], p["nuke_need"])]}
         return {
             **orbit, "HarrowBand": self.host(30), "HarrowHost": self.host(70), "HarrowHorde": self.host(160),
             "HarrowCrossing": {"units": [row(self.crossers, self.p["cross_min"], 60), row(self.flak, 0, 6, "Escort")]},
@@ -67,7 +69,7 @@ class Platoons:
 
     def entries(self):
         """Order matters only between entries of the same priority"""
-        parts = (self.land, self.scouting, self.air, self.sea, self.orbit, self.sieges, self.recon, self.away, self.crossings, self.probes)
+        parts = (self.land, self.scouting, self.air, self.sea, self.orbit, self.sieges, self.strike, self.recon, self.away, self.crossings, self.probes)
         return [e for part in parts for e in part()]
 
     def land(self):
@@ -108,12 +110,18 @@ class Platoons:
             form("Convoy", "HarrowConvoy", 345, "TransferOrbitalToPlanet", [
                 [enemy_commander("<="), yes("OtherPlanetNeedsOrbitalUnitAssistance"), pool(self.beams, ">=", p["laser_go"])]]),
             form("Beams", "HarrowBeams", 340, "OrbitalLaserAttack", [
-                [pool(self.beams, ">=", 1), NO_COMMANDER], [pool(self.beams, ">=", 1), ENEMY_HERE]])] if p["yard"] else []
-        return beams + [form("Sky", "HarrowSky", 230, "OrbitalFighterAttack", [
-            [pool(self.orbital_fighters, ">=", 4), no("CanAttackWithPoolUnits", string0=ORBIT)]])]
+                [pool(self.beams, ">=", 1), NO_COMMANDER], [pool(self.beams, ">=", 1), ENEMY_HERE, enemy_ratio(">=", p["laser_home"])]])] if p["yard"] else []
+        # the attack test passes for a few seconds a minute, even with the enemy's fighters over the planet all the time, and the group waits in the pool
+        target = yes("EnemyOrbitalPresenceOnPlanet") if p["sky_free"] else no("CanAttackWithPoolUnits", string0=ORBIT)
+        return beams + [form("Sky", "HarrowSky", 230, "OrbitalFighterAttack", [[pool(self.orbital_fighters, ">=", max(4, p["sky_free"])), target]])]
 
     def sieges(self):
-        return [form("Volley", "HarrowVolley", 320, "UnitCannon", [[pool(CANNONS, ">=", 1)]])] if self.p["won_cannon"] else []
+        return [form("Volley", "HarrowVolley", 320, "UnitCannon", [[pool(CANNONS, ">=", 1)]])] if self.p["won_cannon"] or self.p["quiet_cannon"] else []
+
+    def strike(self):
+        """No test sees a finished missile. See missiles() for how a group's launchers get ready together."""
+        p = self.p
+        return [form("Strike", "HarrowStrike", 400, "Nuke", [[pool(SILOS, ">=", p["nuke_need"])]])] if p["nuke"] else []
 
     def recon(self):
         if not self.p["recon"]:

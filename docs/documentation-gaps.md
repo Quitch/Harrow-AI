@@ -400,4 +400,26 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 - Seen on 2026-12-25, build 124757, Harrow v Idle on Zaphod System, with `debug` on, where each army has its own planet. `OtherPlanetNeedsOrbitalUnitAssistance` was false at
   home until Harrow had a unit on its way to another planet. Two orbital lasers then left by `TransferOrbitalToPlanet`, attacked by `OrbitalLaserAttack` 30 seconds later, and the
   enemy Commander was dead at 643 s.
-- What it means for an author: a strike group needs no more than an orbital fabber sent ahead with `OrbitalFabberMoveToPlanet`.
+- What it means for an author: an orbital fabber sent ahead with `OrbitalFabberMoveToPlanet` is enough to get a strike group there. Against an enemy that shoots, it isn't enough to
+  make the group attack: see G44.
+
+### G44. Orbital groups on the enemy's planet don't attack without a live base there
+- Docs: `OrbitalLaserAttack` and `OrbitalFighterAttack` are described by what they do, not by what they need. The note on `PlanetWithoutPresence` lists when the AI
+  switches off its bases on a planet. Nothing connects the two.
+- Seen on 2026-12-25, build 124757, Harrow v Q-Uber on six systems where each army has its own planet. A script put 12 orbital lasers and 40 Avengers over the enemy's
+  planet at 200 s:
+  - with nothing else there, the lasers killed the enemy Commander in none of about 24 games. The group formed and disbanded again and again, `CanAttackWithPoolUnits`
+    stayed false, and the units drifted. The enemy Commander, its surface units, and its orbital units were all known.
+  - with two land fabbers of Harrow's on the ground near the lasers, the Commander died within 40 to 150 s in 10 of 12 games, also with three Umbrellas beside it.
+  - with one orbital factory, an anchor, or an orbital fabber: 0 to 3 of 6 each. With the tasks `BomberAttack`, `LandAttack`, `NavalAttack`, `Artillery`, or `ThreatResponse` in place of
+    `OrbitalLaserAttack`: 0 or 1 of 6.
+- In whole games the same shows as 20 to 40 lasers that hover for 5 to 10 minutes, 200 to 1,300 from the enemy Commander, while enemy fighters shoot them.
+- Open question for the developers: what an orbital attack task needs before it picks a target, and why its group disbands.
+
+### G45. No test sees a finished missile
+- Docs: with enough missiles ready the AI fires them all at once, and with fewer it can fire one at a base. So an author wants the group to form when two are ready. The
+  two slot tests are for factory builds, and nothing says whether a unit count sees a missile.
+- Seen on 2026-12-25, build 124757. A finished missile in its launcher isn't counted: `UnitCountOnPlanet` with `Mobile & Orbital & Interplanetary - Custom58`, the missile's own types,
+  stayed below 1 in 12 games with two full launchers. The server's list of the army's units doesn't have it either.
+- What worked: the missile build also asks for two finished launchers (`UnitCountOnPlanet`, `Structure & Nuke`, `>=` 2). Both missiles then start and finish together, and the group
+  fires both. Two launchers put at Harrow's home at 290 s killed Q-Uber's Commander by 900 s in 6 of 12 games. In 10 of the 12 the first strike took 31 to 45 of its structures.
