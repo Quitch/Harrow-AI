@@ -73,10 +73,11 @@ class Platoons:
         def attack(name, priority, fewest, *more):
             return form(name, "Harrow" + name, priority, "LandAttack", [
                 [ENEMY_HERE, pool(self.army, ">=", fewest), *more, self.can_attack]], layers=[SURFACE])
+        few = [count(self.army, "<", p["mass"], False)] if p["mass"] else []   # a big army that leaves in small groups arrives as a trickle
         return [
             attack("Horde", 300, p["att_big"]),
-            attack("Host", 290, p["att_mid"], enemy_ratio("<", p["beh_host"])),
-            attack("Band", 280, p["att_min"], enemy_ratio("<", p["beh_band"])),
+            attack("Host", 290, p["att_mid"], enemy_ratio("<", p["beh_host"]), *few),
+            attack("Band", 280, p["att_min"], enemy_ratio("<", p["beh_band"]), *few),
         ]
 
     def scouting(self):
@@ -127,14 +128,18 @@ class Platoons:
         p = self.p
         gate = count(GATES, ">=", 1, False)
         asked = yes(ASKED)
+        # two planets that both ask send their armies to and fro
+        calm = [no("ThisPlanetNeedsLandUnitAssistance")] if p["cross_calm"] else []
         out = []
         if p["cross_go"]:   # small groups leave the pool as soon as they stand in it, so a test for a larger pool never passes
             # the army keeps leaving until these fail, so they decide what stays at home
             stays = [count(self.army, ">=", p["cross_go"], False)] + ([ratio(self.army, EXTRACTORS, ">=", p["cross_keep"])] if p["cross_keep"] else [])
-            out.append(form("Crossing Now", "HarrowCrossing", 330, "TeleportLandToPlanet", [[asked, gate, enemy_ratio("<", p["cross_r"])] + stays]))
+            burst = [pool(self.army, ">=", p["cross_pool"])] if p["cross_pool"] else []
+            out.append(form("Crossing Now", "HarrowCrossing", 330, "TeleportLandToPlanet", [[asked, gate, enemy_ratio("<", p["cross_r"])] + stays + calm + burst],
+                            n=p["cross_n"]))
         out.append(form("Crossing", "HarrowCrossing", 310, "TeleportLandToPlanet", [
-            [asked, gate, NO_ENEMY_HERE, pool(self.army, ">=", p["cross"])],
-            [asked, gate, pool(self.army, ">=", 2 * p["cross"]), count(self.army, ">=", p["cross_home"], False)]]))
+            [asked, gate, NO_ENEMY_HERE, pool(self.army, ">=", p["cross_pool"] or p["cross"])],
+            [asked, gate, pool(self.army, ">=", p["cross_pool"] or 2 * p["cross"]), count(self.army, ">=", p["cross_home"], False)] + calm], n=p["cross_n"]))
         return out
 
     def probes(self):

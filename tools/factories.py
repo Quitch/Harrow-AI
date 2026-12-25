@@ -1,6 +1,6 @@
 """What the factories build"""
 from conditions import (
-    AIR_FABBERS, DEEP_EXTRACTORS, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, HEAVY_WORKS, LAND, LAND_WORKS, MANY_PLANETS,
+    AIR_FABBERS, DEEP_EXTRACTORS, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, HEAVY_WORKS, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS,
     NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, RAIDERS_AIR, ROOM_LEFT, SEA, SEA_FABBERS, UNREACHED_SPOT, WARSHIPS, always, count, count_all, enemy_ratio, entry, ratio, sailing, seen, yes)
 
 BOT, TANK, AIR, SHIP = ["BasicBotFactory"], ["BasicVehicleFactory"], ["BasicAirFactory"], ["BasicNavalFactory"]
@@ -143,6 +143,9 @@ class Factories:
         if p["gas"]:
             out.append(make("Orbital Hands", "HwOrbFab", 512, PAD, [
                 [FREE_BODY, count_all(ORBITAL_FABBERS, "<", 1, True)] + ([] if p["gas_any"] else [NO_FREE_PLANET])], n=1))
+        if p["raid"]:
+            ready = [count(EXTRACTORS, ">=", p["raid_mex"])] + ([count(HOME_ARMY, ">=", p["raid_army"], False)] if p["raid_army"] else [])
+            out.append(make("Raid Hands", "HwOrbFab", 505, PAD, [[FREE_PLANET, *ready, count_all(ORBITAL_FABBERS, "<", p["raid"], True)]], n=2))
         if p["sky"]:
             out.append(make("Avenger", "HwAvenger", 450, PAD, [
                 [yes("EnemyOrbitalPresenceOnPlanet"), count("Orbital & Fighter & Mobile", "<", p["sky"])]]))

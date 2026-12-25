@@ -63,6 +63,8 @@ class Fabbers:
         ready = [[count(EXTRACTORS, ">=", p["adv_mex"])]] if p["adv_mex"] else [[]]
         if p["adv_one"]:
             ready = [[ONE_PLANET, count(EXTRACTORS, ">=", p["adv_one"])], [MANY_PLANETS] + ready[0]]
+        if p["adv_all"]:   # one planet of several seldom has that many
+            ready.append([MANY_PLANETS, count_all(EXTRACTORS, ">=", p["adv_all"]), count(EXTRACTORS, ">=", 12)])
         ready += [[count(WORKS, ">=", p["age"])]] if p["age"] else []
         if p["poor"]:   # a planet with few metal spots never has that many extractors: this builder finds no free spot
             ready += [[NO_METAL_SPOT, count(EXTRACTORS, ">=", p["poor"]), count(WORKS, ">=", p["poor_fac"])], self.ruling]
@@ -290,7 +292,7 @@ class Fabbers:
                   placement=rules(buffer=4)),
             entry("Step Through", None, 995, ON_FOOT, [
                 [yes("PlanetWithoutFabberWithTeleporter"), count(GATES, ">=", 1, False), count(FABBERS, ">=", 4)]], n=2, task="TeleportFabberToPlanet"),
-            *self.gates(), *self.ferries(), *self.flight(), *self.gas(),
+            *self.gates(), *self.ferries(), *self.flight(), *self.gas(), *self.raid(),
         ]
 
     def flight(self):
@@ -326,9 +328,23 @@ class Fabbers:
                        placement=rules(buffer=2))] if p["gas_guard"] else []
         return guard + [
             entry("Jig", "HwJig", 940, crew, [[GAS_GIANT, count(JIGS, "<", p["gas"]), place("HwJig")]], placement=rules(buffer=2)),
-            entry("Orbit Gate", "HwGate", 1007, crew, [[SOLID, count("Commander", "<", 1), count(GATES, "<", 1), place("HwGate")]], placement=rules(buffer=4)),
             entry("Orbit Trip", None, 900, crew, [[SOLID, FREE_BODY]], task="OrbitalFabberMoveToSafePlanet"),
         ]
+
+    def raid(self):
+        """A land fabber dies before it has raised a gate among the enemy's army: 95 seconds of work. An orbital one needs 22, out of the army's reach."""
+        p = self.p
+        crew = ["HwOrbFabs"]
+        out = [entry("Orbit Gate", "HwGate", 1007, crew, [[SOLID, count("Commander", "<", 1), count(GATES, "<", 1), place("HwGate")]],
+                     placement=rules(buffer=4))] if p["raid"] or p["gas"] else []
+        if p["raid"]:
+            ready = [count(EXTRACTORS, ">=", p["raid_mex"])] + ([count(HOME_ARMY, ">=", p["raid_army"], False)] if p["raid_army"] else [])
+            out += [
+                entry("Raid Gate Home", "HwGate", p["gate_pri"], ANY, [[FREE_PLANET, count(PADS, ">=", 1, False), count(GATES, "<", 1), *ready, place("HwGate")]],
+                      helpers=(0, 4), placement=rules(buffer=4)),
+                entry("Raid", None, 905, crew, [[SOLID, FREE_PLANET, count(GATES, ">=", 1, False)]], n=p["raid"], task="OrbitalFabberMoveToPlanet"),
+            ]
+        return out
 
     def pad(self):
         p = self.p
@@ -355,6 +371,10 @@ class Fabbers:
         if p["gate_first"]:   # the army can't follow before there is one, and the enemy finds a new base within minutes
             out.append(entry("Gate First", "HwGate", 1006, ANY, [[count("Commander", "<", 1), count(GATES, "<", 1), place("HwGate")]], helpers=(0, 3),
                              placement=rules(buffer=4)))
+        if p["gate_two"]:   # a gate links to one other at a time, so the armies of two planets can't both come here through one
+            out.append(entry("Gate Second", "HwGate", 868, ANY, [
+                [value("PlanetCount", ">=", 3), count_all(GATES, ">=", 3), count(GATES, ">=", 1, False), count(GATES, "<", 2), count(WORKS, ">=", 4), place("HwGate")]],
+                             helpers=(0, 4), placement=rules(buffer=4)))
         if p["gate_any"]:   # the home gate, as soon as any gate stands. 2: as soon as the pad stands
             groups = [[count_all(GATES, ">=", 1), count(GATES, "<", 1), place("HwGate")]]
             if p["gate_any"] > 1:

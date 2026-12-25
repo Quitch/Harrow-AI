@@ -61,8 +61,8 @@ The audit named two personality numbers that equal an opponent's and that these 
 `max_basic_fabbers` 20. They were typed in on 2026-12-23, before any opponent's value was seen. They back `Need*Factory`, `Need*Fabber`, and
 `MetMin*FabberCount` conditions, and Harrow uses none of those, so they should do nothing. The audit of m2b named the same two and five more: `percent_bot`
 and `percent_air`, which are the engine's documented defaults, `min_advanced_fabbers`, `fabber_to_factory_ratio_basic`, and `fabber_alone_on_planet_mod`. m2b
-still has all of them, because it plays with the personality that its games were scored with. The next version leaves out every personality field that no
-condition of Harrow's reads.
+still has all of them, because it plays with the personality that its games were scored with. m2c leaves out every personality field that no condition of
+Harrow's reads.
 
 ## What watching the opponents led to
 
@@ -100,5 +100,6 @@ still chosen here, and kept or dropped on its own result. Settings that were dro
 | In one start on Meso, Q-Uber's first factory stands at 37 s, 50 units from its Commander, and Harrow's at 64 s, 128 units away | `open_near`: the first factory goes near the Commander if there is room | lost 10.8 points in screen s7: off |
 | On Riptide, Q-Uber has no land army at 15 minutes and seven times Harrow's ships | `dry`, `sea_max`, `sea_share`, at values chosen here | `sea_max` and `sea_share` lost in screen s7: off. `dry` was meant to be in it, but a mistake kept it off, so it isn't tested yet |
 | Q-Uber goes to the gas giant on Ribbon and Superbowl and builds a Jig there at 13 to 16 minutes (seen in the unit counts of the samples, 2026-12-25) | `gas`, `gas_mex`, `gas_fac`: an orbital fabber goes there and builds Jigs. The Jig's cost and income are from its unit spec, and the conditions from the documentation | in m2c, late in a game |
+| In a recorded game on Basilica (2026-12-25), Q-Uber had lost Harrow's home planet. An orbital fabber of its raised a teleporter there at about 2,080 s, and about 100 of its units came through every 40 s. The land fabbers that Harrow lands by transport on a planet Q-Uber holds die within a minute or two | `raid`: once a planet is not held, orbital fabbers go there and raise the teleporter. The numbers are from the unit specs: 1,000 metal, 45 a second for an orbital fabber and 11 for a vehicle fabber | in test |
 
 The opponents' extractor, factory and fabber counts were also used as yardsticks for the economy.
