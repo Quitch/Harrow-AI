@@ -41,7 +41,7 @@ PARAMS = {
     # crossing to other planets
     "away_n": 12, "cross": 8, "cross_home": 60, "cross_go": 20, "cross_keep": 1.5, "cross_r": 1.0, "cross_min": 3, "cross_calm": 0, "cross_n": -1, "cross_pool": 0,
     # other planets and orbit
-    "ferry": 2, "ferry_fab": 3, "ferry_2": 0, "pad_soon": 6, "pad_sf": 2, "pad_mex": 20, "pad_fac": 4, "pad_back": 1, "crowd": 1, "crowd_fac": 3,
+    "ferry": 2, "ferry_safe": 0, "ferry_fab": 3, "ferry_2": 0, "pad_soon": 6, "pad_sf": 2, "pad_mex": 20, "pad_fac": 4, "pad_back": 1, "crowd": 1, "crowd_fac": 3,
     "raid": 0, "raid_mex": 16, "raid_army": 0, "gas": 8, "gas_any": 0, "gas_mex": 24, "gas_fac": 8, "gas_guard": 0.0, "gate_any": 1, "gate_mex": 8, "gate_first": 1, "gate_pri": 985, "gate_two": 0, "sky": 48, "sky_free": 0,
     # a quiet home, where the enemy lives on another planet: what the army leaves goes into orbit. Off while quiet is 0
     "quiet": 0.0, "quiet_army": 8, "quiet_mex": 8, "rest_army": 0, "rest_fac": 0, "rest_air": 0, "quiet_adv": 0, "quiet_fab": 0,
@@ -55,7 +55,7 @@ PARAMS = {
     # halley_basic: so many basic fabbers there, which build more for their metal than advanced ones.
     # halley_works: the first advanced factory from so many extractors on, where home can be moved. halley_save: nothing else takes the metal meanwhile
     # cata: Catalysts on a metal planet, the same way
-    "halley": 0, "halley_crew": 8, "halley_pri": 1004, "halley_n": 1, "halley_send": 0, "halley_home": 0, "halley_save": 0, "halley_works": 0, "halley_basic": 0, "cata": 0,
+    "halley": 0, "halley_crew": 8, "halley_pri": 1004, "halley_n": 1, "halley_see": 0, "halley_send": 0, "halley_home": 0, "halley_save": 0, "halley_works": 0, "halley_basic": 0, "cata": 0,
     # nuclear launchers at a quiet home, that hold their fire until nuke_need missiles are ready
     "nuke": 0, "nuke_need": 2, "nuke_mex": 40, "nuke_pri": 905, "nuke_hands": 2, "nuke_bank": 0.0,
     # ending a won game

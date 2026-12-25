@@ -136,6 +136,7 @@ FULL_PLANET, ROOM_LEFT = yes("UnableToExpand"), no("UnableToExpand")
 HERE = count("Commander", ">=", 1)
 ENEMY_HERE, NO_ENEMY_HERE = yes("EnemySurfacePresenceOnPlanet"), no("EnemySurfacePresenceOnPlanet")
 FREE_PLANET, NO_FREE_PLANET = yes("PlanetWithoutPresence"), no("PlanetWithoutPresence")
+SAFE_PLANET = yes("SafePlanetWithoutPresence")   # not one where an army was seen and that we have not looked at for minutes
 FREE_BODY = yes("SafePlanetOrGasGiantWithoutPresence")   # an orbital fabber holds a planet for this one
 GAS_GIANT, SOLID = yes("PlanetIsGasGiant"), no("PlanetIsGasGiant")
 MANY_PLANETS = value("PlanetCount", ">=", 2)

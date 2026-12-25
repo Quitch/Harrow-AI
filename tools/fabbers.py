@@ -2,7 +2,7 @@
 from conditions import (
     ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, ANCHORS, BEAMS, BOT_WORKS, CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_BODY,
     FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, GUN_TOWERS, HEAVY_WORKS, HERE, HOME_ARMY, JIGS, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
-    NO_LAND, NO_METAL_SPOT, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS,
+    NO_LAND, NO_METAL_SPOT, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SAFE_PLANET, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS,
     SHIPS, SILOS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WALLS, WORKS, YARDS, awake, check, count, count_all, enemy_ratio, energy_banked, energy_below, enemy_commander, entry,
     launch_site, metal_banked, no, place, pool, quiet, raiders_near, ratio, rules, sailing, saving, seen, spare, value, yes)
 
@@ -341,8 +341,11 @@ class Fabbers:
             return []
         # a land fabber on its way counts as presence, and then a raid finds no planet to go to
         alone = [count_all(ORBITAL_FABBERS, "<", 1)] if p["raid"] else []
-        out = [entry("Ferry", None, 1000, ON_FOOT, [[FREE_PLANET, count(FABBERS, ">=", p["ferry_fab"]), pool(FERRIES, ">=", 1)] + alone], n=p["ferry"],
+        ready = [count(FABBERS, ">=", p["ferry_fab"]), pool(FERRIES, ">=", 1)] + alone
+        out = [entry("Ferry", None, 1000, ON_FOOT, [[FREE_PLANET] + ready + ([count_all(EXTRACTORS, ">=", p["ferry_safe"])] if p["ferry_safe"] else [])], n=p["ferry"],
                      task="TransportToPlanet")]
+        if p["ferry_safe"]:   # a planet that the enemy holds takes 40 to 50 of them in a game, and each lives for seconds
+            out.append(entry("Ferry Safe", None, 1000, ON_FOOT, [[SAFE_PLANET] + ready], n=p["ferry"], task="TransportToSafePlanet"))
         if p["ferry_2"]:   # it raises the gate there six times as fast as a basic one, before the planet's owner finds it
             out.append(entry("Ferry Heavy", None, 1001, ["HwLandFabs2"], [[FREE_PLANET, count(FABBERS_2, ">=", p["ferry_2"]), pool(FERRIES, ">=", 1)]],
                              task="TransportToPlanet"))
@@ -517,8 +520,9 @@ class Fabbers:
             sites += away
             out += [entry("Engine Works " + kind, key, p["halley_pri"], builders, [r + [count(HEAVY_WORKS, "<", 1), place(key)] for r in away], shared="hw-engine-works", **crew)
                     for kind, key, builders in (("Tank", "HwVehicleWorks2", ["HwTankFab"]), ("Bot", "HwBotWorks2", ["HwBotFab"]))]
-        if p["halley_home"]:
-            sites += [site + self.calm_home + [HERE, yes("PresenceOnOtherPlanet"), count(EXTRACTORS, ">=", p["halley_home"]), count(FABBERS_2, ">=", 2, False)]
+        if p["halley_home"]:   # a planet that flies where the enemy's Commander isn't costs a home for nothing
+            aim = [check("SystemThreat", string0="Commander", compare0=">", value0=0)] if p["halley_see"] else []
+            sites += [site + aim + self.calm_home + [HERE, yes("PresenceOnOtherPlanet"), count(EXTRACTORS, ">=", p["halley_home"]), count(FABBERS_2, ">=", 2, False)]
                       for site in launch_site()]
             if p["halley_works"]:
                 out.append(entry("Engine Works Home", "HwVehicleWorks2", 1002, ["HwTankFab", "HwTankFab2"], [
