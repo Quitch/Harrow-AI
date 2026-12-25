@@ -734,6 +734,67 @@ Four options deal with that, all off by default: `com_away` moves the Commander 
 that many times Harrow's, `pad_back`, `umb_com`, and `ferry_2`, which sends an advanced fabber across. In eight debug games with `com_away=1.2 pad_back=1 umb_com=6`, four of
 them with `ferry_2=1`, Harrow won 6 and drew 2 at 40 minutes, on EVAK, EVAK-TWO, and Basilica, where m2b won 9 of 18.
 
+### Series o7: eight changes to long Orbital games
+
+128 whole games on the eight Orbital development maps against Q-Uber, one seat for each version and map. All 16 versions together won 67%. One standard error is 7.3 points,
+so only the largest effects say much.
+
+| Change | Score | Settings |
+|---|---|---|
+| Up to 48 Avengers, not 24 | +9.7 | `sky=48` |
+| The Commander leaves a home that is being lost | +5.9 | `com_away=1.2` |
+| Land units stay home below 0.75 for each extractor, not 1.5 | +3.5 | `cross_keep=0.75` |
+| A lost launch pad comes back | +2.8 | `pad_back=1` |
+| Up to six Umbrellas near the Commander | +0.3 | `umb_com=6` |
+| Attack with 5 units, not 3 | -0.3 | `att_min=5` |
+| An advanced fabber crosses too | **-9.7** | `ferry_2=1` |
+| Four transports, not two | **-12.2** | `ferry=4` |
+
+- **EVAK is the weak map:** 2 of 16. The others run from 10 of 16 to 15 of 16.
+- **There a land army doesn't decide the game.** Of 17 games on EVAK and EVAK-TWO in which Harrow had at least 2.5 times the enemy's land army at 20 minutes, it lost 13.
+  In one it had 232 thousand metal of land units against 53 at 30 minutes, and lost 3 minutes later.
+- **Harrow never has an advanced factory on EVAK.** The entry asks for 28 extractors on one planet, and the planets there have 32, 40, and 27 metal spots, with an enemy on
+  them too. So it gets no unit cannon and no advanced tanks, while Q-Uber has 4 to 14 advanced factories. The option `poor` opens the advanced factories where a
+  builder finds no free metal spot, and on a planet that is won.
+
+### Screen s7: 16 changes on Land and Hybrid maps
+
+512 games on the 16 Land and Hybrid development maps, stopped at 25 minutes, with m2b as the base. Harrow stood at 75% over all versions: 66% on Hybrid maps and 84% on Land.
+One standard error is 3.5 points for all maps, 5.5 for Hybrid, and 4.3 for Land. Six changes are second looks at s6.
+
+| Change | All | Hybrid | Land | In s6, Hybrid and Land | Settings |
+|---|---|---|---|---|---|
+| Fabbers stay away from raiders | +6.8 | **+10.5** | +3.1 | -5.3, +4.3 | `calm=250` |
+| Advanced factories from 40 extractors, not 28 | +5.1 | +7.0 | +3.2 | | `adv_mex=40` |
+| The middle attack group forms at 16 units, not 28 | +3.7 | +4.0 | +3.5 | -9.8, +10.0 | `att_mid=16` |
+| Extra factories on banked metal stop at 16 factories, not 45 | +2.7 | -0.5 | +5.9 | +7.8, +7.9 | `late_cap=16` |
+| No land units past a guard against an enemy at sea | +2.1 | +6.4 | -2.2 | | `dry=0.35` |
+| Fewer advanced fabbers on extractors at a time | +1.4 | +0.4 | +2.4 | | `deep_n=3` |
+| The Commander builds near itself, and always has something to do | +0.7 | -1.4 | +2.8 | +10.2, +0.1 | `com_near=45 com_mine=20 lend_com=0.1` |
+| The middle group attacks an enemy up to 1.2 times as strong, not 2 times | +0.5 | -2.0 | +3.0 | | `beh_host=1.2` |
+| Fewer air factories | -0.4 | +0.4 | -1.2 | | `air_more=0.2` |
+| At most 18 factories from income, not 26 | -0.6 | -0.4 | -0.8 | | `fac_max=18` |
+| Up to 14 fabbers | -1.2 | +4.2 | -6.6 | -0.3, +5.8 | `fab_max=14` |
+| Up to nine naval factories | -2.2 | -0.4 | -4.1 | | `sea_max=9 sea_share=0.7` |
+| Ships only up to 4% of the land army on lakes | -3.3 | -4.9 | -1.8 | +5.4, +6.0 | `lake=0.04` |
+| More fabbers on extractors at a time | -7.0 | -5.7 | -8.2 | | `mine_n=14` |
+| More Infernos | -7.5 | -4.2 | -10.8 | | `inferno=0.35` |
+| The first factory near the Commander, bots where tanks have no room | **-10.8** | -8.4 | -13.3 | | `open_near=90 open_alt=1` |
+
+- **The nearer first factory loses,** on 13 of the 16 maps. It brings the factory forward on Meso, and Meso itself lost 19 points (±23). The cause isn't known.
+- **Each step away from advanced factories has helped again:** 14, 20, 28, and now 40 extractors.
+- `dry` is worth 44 points on Bayrange (±13) and 18 on Pacific (±14). On Land maps no enemy has a navy, so its -2.2 there is chance, and a measure of it.
+- `mine_n` is best at 10: 6 lost 5.3 points in s6, and 14 loses 7.0.
+
+**The next version, m2c,** takes what helped in one screen and didn't hurt in the other: `calm`, `dry`, the Commander's three, and from o7 `sky`, `com_away`, and `pad_back`. The
+limits of 16 factories and 40 extractors count only where there is no other planet (`late_one`, `adv_one`), because on Orbital maps they lost or weren't tested.
+
+### Gas giants
+
+Of the ladder's Orbital maps five have a gas giant, and three of those are in the `accept` pool. The development pool `space` has none, and m2b has no entry for one. m2b
+won 8 of 8 on Ribbon and Superbowl, where the enemy shares the only other planet: those games ended after 13 to 20 minutes, before a gas giant pays. The option `gas` sends an
+orbital fabber there to build Jigs. In four test games the first stood at about 9 to 10 minutes.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.

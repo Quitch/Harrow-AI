@@ -21,11 +21,14 @@ UMBRELLAS = "Structure & OrbitalDefense"
 FLAK = "Structure & AirDefense"
 RADARS = "Structure & Radar"
 PADS = "Orbital & Factory & Basic & Structure"
+JIGS = "Orbital & Structure & MetalProduction"
+ANCHORS = "Orbital & Structure & Defense - MetalProduction - Factory"
 
 FABBERS = "Fabber & Basic & Mobile - Orbital"
 FABBERS_2 = "Fabber & Advanced & Mobile - Orbital"
 AIR_FABBERS = "Fabber & Basic & Mobile & Air"
 SEA_FABBERS = "Fabber & Naval & Mobile"
+ORBITAL_FABBERS = "Fabber & Orbital & Mobile"
 FERRIES = "Orbital & Transport & Mobile"
 
 HOME_ARMY = "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout"
@@ -122,7 +125,9 @@ UNREACHED_SPOT = yes("BaseHasEmptyMetalSpotForBasic")
 FULL_PLANET, ROOM_LEFT = yes("UnableToExpand"), no("UnableToExpand")
 HERE = count("Commander", ">=", 1)
 ENEMY_HERE, NO_ENEMY_HERE = yes("EnemySurfacePresenceOnPlanet"), no("EnemySurfacePresenceOnPlanet")
-FREE_PLANET = yes("PlanetWithoutPresence")
+FREE_PLANET, NO_FREE_PLANET = yes("PlanetWithoutPresence"), no("PlanetWithoutPresence")
+FREE_BODY = yes("SafePlanetOrGasGiantWithoutPresence")   # an orbital fabber holds a planet for this one
+GAS_GIANT, SOLID = yes("PlanetIsGasGiant"), no("PlanetIsGasGiant")
 MANY_PLANETS = value("PlanetCount", ">=", 2)
 ONE_PLANET = value("PlanetCount", "<", 2)
 

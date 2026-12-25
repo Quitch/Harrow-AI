@@ -22,14 +22,14 @@ PARAMS = {
     "vfab": 2, "vfab_mex": 6, "mine_n": 10, "com_mine": 8, "mine_sort": "FromBuilder", "mine_buf": 0, "mine_area": 1, "mine_tank": 0, "calm": 0, "calm_n": 1,
     # basic factories: how many for each extractor, and what banked metal adds
     "fac_per_mex": 0.3, "fac_alone": 0.45, "fac_hot": 0.6, "fac_max": 26, "bank": 0.3, "bank_n": 1, "heavy": 0.35, "air_more": 0.33, "fall": 2, "sea_buf": 5,
-    "late": 4, "late_mex": 8, "late_m": 0.4, "late_cap": 45,
+    "late": 4, "late_mex": 8, "late_m": 0.4, "late_cap": 45, "late_one": 0,
     "sea_r": 1.0, "sea_max": 5, "sea_share": 0.45, "dry": 0, "sea_n": 2, "shore": 6, "shore_fac": 2, "swim": 2, "swim_r": 0.6, "swim_army": 30, "blue": 3, "blue_fab": 2,
     # power
     "pw_pri": 862, "pw_mex": 0.55, "pw_cap": 0.9, "pw_em_eff": 0.9, "pw_em_st": 0.35, "pw_em_n": 2, "com_near": 0,
     "bal_m": 0.25, "bal_e": 0.5, "bal_cap": 1.0, "bal_n": 3, "lend": 0.5, "lend_com": 0.0, "grid": 2, "grid_e": 0.5,
     # advanced factories and extractors
-    "adv_mex": 28, "age": 0, "adv_lo": 2, "adv_fac": 4, "adv_metal": 0.25, "hands2": 4, "sink": 2, "sink_m": 0.65, "sink_adv": 10, "hold2": 5, "deep_n": 5, "deep_hi": 2,
-    "deep_com": 0, "dc_fac": 10, "dc_m": 0.0, "dc_hi": 3,
+    "adv_mex": 28, "adv_one": 0, "age": 0, "adv_lo": 2, "adv_fac": 4, "adv_metal": 0.25, "hands2": 4, "sink": 2, "sink_m": 0.65, "sink_adv": 10, "hold2": 5, "deep_n": 5, "deep_hi": 2,
+    "poor": 0, "poor_fac": 6, "deep_com": 0, "dc_fac": 10, "dc_m": 0.0, "dc_hi": 3,
     # towers, radar, and scouts
     "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "umb": 0.25, "umb_max": 4, "umb_com": 0, "anti": 1, "anti_mex": 20, "radar_mex": 14,
     "eyes": 1, "eyes_land": 0, "recon": 1,
@@ -42,7 +42,7 @@ PARAMS = {
     "away_n": 12, "cross": 8, "cross_home": 60, "cross_go": 20, "cross_keep": 1.5, "cross_r": 1.0, "cross_min": 3,
     # other planets and orbit
     "ferry": 2, "ferry_fab": 3, "ferry_2": 0, "pad_soon": 6, "pad_sf": 2, "pad_mex": 20, "pad_fac": 4, "pad_back": 0, "crowd": 1, "crowd_fac": 3,
-    "gate_any": 1, "gate_mex": 8, "gate_first": 1, "gate_pri": 985, "sky": 24,
+    "gas": 0, "gas_any": 0, "gas_mex": 10, "gas_fac": 4, "gas_guard": 0.0, "gate_any": 1, "gate_mex": 8, "gate_first": 1, "gate_pri": 985, "sky": 24,
     # ending a won game
     "com_away": 0.0, "won": 0.35, "won_army": 40, "won_cannon": 2,
     # the personality

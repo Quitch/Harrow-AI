@@ -19,7 +19,7 @@ FOLDERS = {
         "HwNarwhal": "frigate", "HwOrca": "destroyer", "HwBarracuda": "attack_sub", "HwLeviathan": "battleship"},
     "orbital": {
         "OrbitalLauncher": "orbital_launcher", "HwUmbrella": "ion_defense", "HwArkyd": "radar_satellite", "HwFerry": "orbital_lander",
-        "HwAvenger": "orbital_fighter"},
+        "HwAvenger": "orbital_fighter", "HwOrbFab": "orbital_fabrication_bot", "HwJig": "mining_platform", "HwAnchor": "defense_satellite"},
 }
 MISSILES = {"HwRocket": "nuke_launcher/nuke_launcher_ammo", "HwShieldRocket": "anti_nuke_launcher/anti_nuke_launcher_ammo"}
 
@@ -32,5 +32,6 @@ def unit_map(factions=False):
     units["HwFabs"] = {"unit_types": "Fabber & Basic & Mobile & Custom58 - Orbital"}
     units["HwLandFabs"] = {"unit_types": "Fabber & Basic & Mobile & Land & Custom58 - Orbital"}   # the ones that a teleporter takes
     units["HwLandFabs2"] = {"unit_types": "Fabber & Advanced & Mobile & Land & Custom58 - Orbital - SupportCommander"}
+    units["HwOrbFabs"] = {"unit_types": "Orbital & Fabber & Mobile & Custom58"}
     units["HwFabs2"] = {"unit_types": "Fabber & Advanced & Mobile & Custom58 - Orbital - SupportCommander"}
     return units
