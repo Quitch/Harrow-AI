@@ -1056,7 +1056,17 @@ Few loads reach the Commander, which fits the rule that a cannon doesn't aim wit
 has 94 to 208 extractors at the end of the five games that lasted. A load of Sparks costs 1,680 metal and takes a cannon's own build arm 37 s, a load of Slammers 8,000 and 178 s. So the next version keeps the Sparks, fired alone, and has more
 cannons sooner.
 
-**Annihilator ends by itself at 2,531 s.** All five games there that lasted so long ended at that second with both Commanders dead, and that happened on no other map. Its two planets probably collide. It is only a development map.
+**Series u: more cannons in whole games.** The seven maps with separate starts, both seats, to 3,600 s, 2026-12-25. Both versions are s10's base with `gate_any=2 ferry_tank=1 ferry_safe=80`:
+
+| Version | Settings | Won-lost-drawn | Score |
+|---|---|---|---|
+| u1 | `quiet_cannon=12 cannon_rich=40 cannon_crews=3` | 7-4-3 | 61% |
+| u2 | `quiet_cannon=24 cannon_rich=60 cannon_crews=5` | 7-5-2 | 57% |
+
+Together that is 59% over 28 games, against 37% for the versions of s10. Harrow has 10 to 103 cannons at the end of most games. The worst map is Demon's Den (1 of 4), then Pax (1 win and a draw of 4). In two of the five draws Harrow ends far ahead (230 extractors
+against 20 on Pax, 301 against 80 on Monday Night) and can't finish.
+
+**Annihilator ends by itself at 2,531 s.** All six games there that lasted so long ended at that second with both Commanders dead, and that happened on no other map. Its two planets probably collide. It is only a development map.
 
 Other things seen in recordings of m2c on systems with several planets:
 

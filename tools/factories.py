@@ -203,8 +203,10 @@ class Factories:
     def volley(self):
         if not self.p["won_cannon"] and not self.p["quiet_cannon"]:
             return []
-        # the first unit of each load: a fabber on the enemy's planet raises a teleporter, and lets the groups in orbit attack there
-        hands = [make("Volley Hands", "HwBotFab", 540, CANNON, [[yes("FactorySlotsEmpty", string0="harrow-cannon")]], helpers=(self.p["volley_min"], self.p["volley_help"]))] if self.p["volley_fab"] else []
+        # the first unit of each load: groups in orbit attack only where something with economic value stands on the ground, and a scout or a fabber has it
+        first = "HwBotFab" if self.p["volley_fab"] else "HwSkitter"
+        hands = [make("Volley First", first, 540, CANNON, [[yes("FactorySlotsEmpty", string0="harrow-cannon")]],
+                      helpers=(self.p["volley_min"], self.p["volley_help"]))] if self.p["volley_fab"] or self.p["volley_eye"] else []
         if self.p["volley"] != "slam":
             return hands + [make("Volley", {"spark": "HwSpark", "dox": "HwDox"}[self.p["volley"]], 520, CANNON, [saving(self.p) or [always()]], helpers=(self.p["volley_min"], self.p["volley_help"]))]
         return hands + [make("Volley Slammer", "HwSlammer", 520, CANNON, [[always()]]), make("Volley Inferno", "HwInferno", 500, CANNON, [[always()]])]
