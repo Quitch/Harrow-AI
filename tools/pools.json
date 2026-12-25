@@ -266,5 +266,15 @@
   "Pax",
   "Piratical System",
   "Demon's Den System"
+ ],
+ "engine": [
+  "Pax",
+  "Medea",
+  "EVAK-TWO",
+  "Styx",
+  "Marshall's Artifice",
+  "Zaphod System",
+  "Monday Night System",
+  "Piratical System"
  ]
 }

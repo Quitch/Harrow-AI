@@ -957,6 +957,28 @@ Short games on the seven maps from both seats (14 each, to 560 s; the first two 
 
 `mine_up=60` puts the extractor builds above factories, Umbrellas, and launch pads, and below the power emergencies.
 
+**Whole games with this economy** (series t4: t3's settings with `yard_mex=40 rich_mex=40 umb_mex=16 mine_up=60`, seven maps, both seats, to 3,600 s): 5-7. Two of the 14 games are void, because one side's
+Commander never got an order. Harrow has the larger economy at 600 s in nearly all of them, and still loses. On Gaf it lost at 1,872 s with 201 extractors, 2,900 land units, and 40 lasers against 21 extractors and 440 land units. Four
+recorded games of the same version show why: its lasers get to the enemy's planet in groups of 9 to 23, hover there 900 to 1,200 from the Commander for as long as the game goes on, and are shot down. The land army stays at home.
+
+Three changes that were meant to make the early economy cheaper were tested in a series to 930 s, stopped after the first: extra launch pads only from 40 extractors on (`pads_mex=40`) gave 34.9 extractors at
+880 s against 70.6 without it. `quiet_fab_r` (fewer fabbers for each extractor) and `sky_mex`, `sky_lo` (few Avengers at first) weren't reached. All are off.
+
+On Land and Hybrid maps `mine_up=60` doesn't help: m2c with it won 13 of 16 and 12 of 16 against Q-Uber, and m2c without it 15 of 16 on Land.
+
+**Planet engines end these games.** The Queller docs report from the engine's source that the AI flies a planet by itself once it holds the thrust. A bench on 2026-12-25 confirms it: a script gave Harrow two Halleys
+on Zaphod's moon at 302 s, and Q-Uber's Commander was dead at 328 s. On Pax two Halleys on Harrow's own home planet at 700 s did the same by 730 s: Harrow's Commander first left through a teleporter for a colony, and then
+the home planet flew into the enemy's. A Halley costs 40,000 metal, and a planet needs one to five of them (`required_thrust_to_move`). Q-Uber built none in 50 games on these maps.
+
+So Harrow has options for them, off by default:
+
+- `halley=N`: from N extractors on every planet together, on a planet that can be moved and has neither Commander, an advanced factory, a crew of `halley_crew` advanced fabbers, `halley_basic` basic ones, and the engines. One
+  planet at a time. A wall, built only at a quiet home, tells the other planets that the enemy lives elsewhere: no test sees that from there.
+- `halley_home=N`: the same at home, from N extractors there on, if Harrow also holds another planet. The Commander leaves when the engines are done.
+- `halley_works=N`: the advanced factory at such a home from N extractors on. `halley_save=1`: no lasers, cannons, or land units for other planets while an engine is under way.
+
+First whole games: Medea won at 1,279 s and EVAK-TWO at 1,513 s, each at once after the last engine. On Pax the second engine wasn't done when Harrow lost at 1,361 s.
+
 Other things seen in recordings of m2c on systems with several planets:
 
 - **Armies go to and fro.** Up to 40 to 45% of the units that cross a teleporter cross again, where two planets both ask for an army.

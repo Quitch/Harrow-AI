@@ -1,6 +1,6 @@
 """Which groups the units form, and what each group does"""
 from conditions import (
-    CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, GATES, MANY_PLANETS, NO_ENEMY_HERE, PADS, SILOS, WORKS, check, count, count_all, enemy_commander, enemy_ratio, no, pool, ratio, seen, value, yes)
+    CANNONS, ENEMY_HERE, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, GATES, HEAVY_WORKS, MANY_PLANETS, NO_ENEMY_HERE, PADS, SILOS, WORKS, check, count, count_all, enemy_commander, enemy_ratio, no, pool, ratio, seen, value, yes)
 
 SURFACE, SKY, ORBIT = "WL_AnySurface", "WL_Air", "WL_Orbital"
 NO_COMMANDER = count("Commander", "<", 1)
@@ -173,11 +173,13 @@ class Platoons:
         steps = (
             ("X", EXTRACTORS, (1, 4, 8, 12, 16, 24, 32)), ("F", FABBERS, (1, 2, 4, 8)), ("W", WORKS, (1, 2, 4, 8, 16)), ("N", self.army, (1, 10, 40, 100)),
             ("T", GATES, (1,)), ("P", PADS, (1,)), ("L", "Orbital & LaserPlatform & Mobile", (1, 4, 8, 16, 24)), ("S", "Orbital & Fighter & Mobile", (1, 10, 30)), ("C", "Commander", (1,)))
+        if self.p["halley"]:
+            steps += (("En", ENGINES, (1, 2, 3)), ("Hw", HEAVY_WORKS, (1, 2)), ("Hf", FABBERS_2, (1, 2, 4, 8, 12)))
         found = [("%s%d" % (tag, n), count(types, ">=", n - 0.01, False)) for tag, types, numbers in steps for n in numbers]
         # a probe identical to a real test logs nothing, so each has a value that no real one has
         tests = {"E1": "EnemySurfacePresenceOnPlanet", "A1": "EnemyOrbitalPresenceOnPlanet", "B1": "PresenceOnOtherPlanet", "H1": "PlanetWithoutPresence",
                  "Q1": "PlanetWithoutFabberWithTeleporter", "R1": "OtherPlanetCanReceiveLandUnitAssistance", "D1": "ThisPlanetNeedsLandUnitAssistance",
-                 "V1": "WantCommanderOffPlanet", "J1": "OtherPlanetNeedsOrbitalUnitAssistance", "K1": "ThisPlanetNeedsOrbitalUnitAssistance"}
+                 "V1": "WantCommanderOffPlanet", "J1": "OtherPlanetNeedsOrbitalUnitAssistance", "K1": "ThisPlanetNeedsOrbitalUnitAssistance", "Mv1": "PlanetCanBeUsedAsKineticWeapon"}
         found += [(tag, yes(name, value0=9001)) for tag, name in tests.items()]
         # enemy structures near the main base
         found += [("O%d" % (reach // 100), check("UnitCountAroundBase", string0="Enemy", unit_type_string0="Structure", compare0=">=", value0=reach, value1=3)) for reach in (300, 620)]

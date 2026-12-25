@@ -1,7 +1,7 @@
 """What the factories build"""
 from conditions import (
     AIR_FABBERS, BEAMS, DEEP_EXTRACTORS, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, HEAVY_WORKS, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS,
-    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, RAIDERS_AIR, ROOM_LEFT, SEA, SEA_FABBERS, SILOS, UNREACHED_SPOT, WARSHIPS, always, awake, count, count_all, enemy_commander, enemy_ratio, entry, quiet, ratio, sailing, seen, spare, yes)
+    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, RAIDERS_AIR, ROOM_LEFT, SEA, SEA_FABBERS, SILOS, UNREACHED_SPOT, WARSHIPS, always, awake, count, count_all, enemy_commander, enemy_ratio, entry, launch_site, quiet, ratio, sailing, saving, seen, spare, yes)
 
 BOT, TANK, AIR, SHIP = ["BasicBotFactory"], ["BasicVehicleFactory"], ["BasicAirFactory"], ["BasicNavalFactory"]
 TANK_2, AIR_2, SHIP_2 = ["HwVehicleWorks2"], ["HwAirWorks2"], ["HwNavalWorks2"]
@@ -42,6 +42,10 @@ class Factories:
             if p["quiet_fab"]:   # no raider kills them there, so more of them pay
                 out.append(make(kind + " Hands Quiet", key, 441, builders, [
                     quiet(p) + [count(FABBERS, "<", p["quiet_fab"]), ratio(FABBERS, EXTRACTORS, "<", p["quiet_fab_r"]), ROOM_LEFT]], n=p["quiet_hands"]))
+        if p["halley_basic"]:   # a body to launch may have no metal spots, and the usual number of fabbers follows those
+            out += [make(kind + " Hands Engine", key, 507, builders, [
+                site + [count("Commander", "<", 1), count(FABBERS, "<", p["halley_basic"]), count_all(EXTRACTORS, ">=", p["halley"] // 2)] for site in launch_site()], n=2)
+                    for builders, key, kind in ((BOT, "HwBotFab", "Bot"), (TANK, "HwTankFab", "Tank"))]
         if p["vfab"]:   # a tank works fabber is the one that can raise the heavy works
             out.append(make("Tank Hands Master", "HwTankFab", 505, TANK, [
                 [count("Fabber & Basic & Mobile & Tank", "<", p["vfab"]), count(EXTRACTORS, ">=", p["vfab_mex"])]], n=1))
@@ -79,6 +83,8 @@ class Factories:
                 [count(FABBERS_2, "<", hands)], [count(FABBERS_2, "<", 2 * hands), ratio(FABBERS_2, HEAVY_WORKS, "<", 1.5)]], n=1),
             make("High Hands", "HwAirFab2", 500, AIR_2, [[count(FABBERS_2, "<", 2)]], n=1),
             make("Deep Hands", "HwShipFab2", 500, SHIP_2, [[count(FABBERS_2, "<", 2)]], n=1),
+            *([make("Engine Crew " + kind, key, 530, works, [site + [count(FABBERS_2, "<", self.p["halley_crew"])] for site in launch_site()])
+               for kind, key, works in (("Tank", "HwTankFab2", TANK_2), ("Bot", "HwBotFab2", ["HwBotWorks2"]))] if self.p["halley"] or self.p["halley_home"] else []),
         ]
 
     # --- units: the last entry of each works takes what the ones above leave
@@ -89,11 +95,12 @@ class Factories:
         if not p["rest_army"]:
             return groups
         reasons = [*awake(p), count(HOME_ARMY, "<", p["rest_army"], False), yes("OtherPlanetCanReceiveLandUnitAssistance")]
+        reasons = [[test] for test in reasons[:-1]] + [[reasons[-1], *saving(p)]]
         if p["rest_mex"]:   # the enemy's army comes through a gate or by unit cannon in the end, so the guard grows with what it guards
-            reasons.append(ratio(HOME_ARMY, EXTRACTORS, "<", p["rest_mex"]))
+            reasons.append([ratio(HOME_ARMY, EXTRACTORS, "<", p["rest_mex"])])
         if p["rest_bank"]:   # in a long game the caps would leave more than half of the metal unused
             groups = [g + [count(HOME_ARMY, "<", p["rest_top"], False)] for g in groups]   # thousands wait there and only slow the game
-        reasons = [[test] for test in reasons] + ([spare(p)] if p["rest_bank"] else [])
+        reasons += [spare(p)] if p["rest_bank"] else []
         return [g + reason for g in groups for reason in reasons]
 
     def land_units(self):
@@ -179,7 +186,7 @@ class Factories:
             stock = [quiet(p) + [count(ORBITAL_FIGHTERS, "<", p["fleet"])]] if p["fleet"] else []
             out += [
                 make("Yard Hands", "HwOrbFab", 514, PAD, [quiet(p) + [count(EXTRACTORS, ">=", p["yard_mex"]), count(ORBITAL_FABBERS, "<", p["yard_fab"])]], n=1),
-                make("Beam", "HwBeam", 500, YARD, [[count_all(BEAMS, "<", p["lasers"], True)]]),
+                make("Beam", "HwBeam", 500, YARD, [[count_all(BEAMS, "<", p["lasers"], True), *saving(p)]]),
                 make("Avenger Convoy", "HwAvenger", 445, PAD, [convoy] + stock), make("Avenger Yard", "HwAvenger", 510, YARD, [convoy])]
         if p["sky"]:
             known = yes("EnemyOrbitalPresenceOnPlanet")
@@ -198,7 +205,7 @@ class Factories:
         # the first unit of each load: a fabber on the enemy's planet raises a teleporter, and lets the groups in orbit attack there
         hands = [make("Volley Hands", "HwBotFab", 540, CANNON, [[yes("FactorySlotsEmpty", string0="harrow-cannon")]])] if self.p["volley_fab"] else []
         if self.p["volley"] != "slam":
-            return hands + [make("Volley", {"spark": "HwSpark", "dox": "HwDox"}[self.p["volley"]], 520, CANNON, [[always()]])]
+            return hands + [make("Volley", {"spark": "HwSpark", "dox": "HwDox"}[self.p["volley"]], 520, CANNON, [saving(self.p) or [always()]])]
         return hands + [make("Volley Slammer", "HwSlammer", 520, CANNON, [[always()]]), make("Volley Inferno", "HwInferno", 500, CANNON, [[always()]])]
 
     def missiles(self):

@@ -16,6 +16,8 @@ SEA_WORKS_2 = "Factory & Advanced & Naval & Structure"
 CANNONS = "Structure & Factory & Artillery & Advanced"
 GATES = "Structure & Teleporter"
 SILOS = "Structure & Nuke"
+ENGINES = "Structure & PlanetEngine"
+WALLS = "Structure & Wall"
 SHIELDS = "Structure & NukeDefense"
 UMBRELLAS = "Structure & OrbitalDefense"
 FLAK = "Structure & AirDefense"
@@ -148,6 +150,17 @@ def quiet(p):
 def awake(p):
     """The opposite of quiet, as tests of which any one is enough"""
     return [ONE_PLANET, enemy_commander(), enemy_ratio(">=", p["quiet"])]
+
+
+def launch_site():
+    """A planet that engines can move, without the enemy's Commander on it, and still without the thrust"""
+    here = [yes("PlanetCanBeUsedAsKineticWeapon"), no("HaveThrustToMovePlanet"), enemy_commander("<=")]
+    return [here + [count_all(ENGINES, "<", 1, True)], here + [count(ENGINES, ">=", 1)]]   # one planet at a time
+
+
+def saving(p):
+    """Tests that fail while an engine stands or is being built: it needs all the metal"""
+    return [count_all(ENGINES, "<", 1, True)] if p["halley_save"] else []
 
 
 def spare(p):

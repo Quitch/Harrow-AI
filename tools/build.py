@@ -50,6 +50,12 @@ PARAMS = {
     "yard_max": 0, "yard_bank": 0.25, "fleet": 0, "pads": 0, "onward": 0,
     # unit cannons at a quiet home, and what they fire: slam, spark, or dox
     "quiet_cannon": 0, "cannon_all": 30, "cannon_pri": 906, "volley": "slam", "volley_fab": 0,
+    # planet engines, from so many extractors on: halley_crew advanced fabbers build them where neither Commander is.
+    # halley_home: at home too, once two gates stand, and the Commander leaves through one when they are done.
+    # halley_basic: so many basic fabbers there, which build more for their metal than advanced ones.
+    # halley_works: the first advanced factory from so many extractors on, where home can be moved. halley_save: nothing else takes the metal meanwhile
+    # cata: Catalysts on a metal planet, the same way
+    "halley": 0, "halley_crew": 8, "halley_pri": 1004, "halley_n": 1, "halley_send": 0, "halley_home": 0, "halley_save": 0, "halley_works": 0, "halley_basic": 0, "cata": 0,
     # nuclear launchers at a quiet home, that hold their fire until nuke_need missiles are ready
     "nuke": 0, "nuke_need": 2, "nuke_mex": 40, "nuke_pri": 905, "nuke_hands": 2, "nuke_bank": 0.0,
     # ending a won game
@@ -65,7 +71,7 @@ def lists(params):
     groups = Platoons(params)
     if params["yard"] and not params["quiet"]:
         sys.exit("yard needs quiet: nothing else says when home can spare the metal")
-    return unit_map(bool(params["races"]), bool(params["yard"])), Fabbers(params).entries(), Factories(params).entries(), groups.entries(), groups.templates()
+    return unit_map(bool(params["races"]), bool(params["yard"]), bool(params["halley"] or params["cata"] or params["halley_home"])), Fabbers(params).entries(), Factories(params).entries(), groups.entries(), groups.templates()
 
 
 def refuse_mistakes(given):

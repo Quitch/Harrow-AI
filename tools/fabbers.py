@@ -3,8 +3,8 @@ from conditions import (
     ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, ANCHORS, BEAMS, BOT_WORKS, CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_BODY,
     FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, GUN_TOWERS, HEAVY_WORKS, HERE, HOME_ARMY, JIGS, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
     NO_LAND, NO_METAL_SPOT, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS,
-    SHIPS, SILOS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, check, count, count_all, enemy_ratio, energy_banked, energy_below, entry,
-    metal_banked, no, place, pool, quiet, raiders_near, ratio, rules, sailing, seen, spare, value, yes)
+    SHIPS, SILOS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WALLS, WORKS, YARDS, awake, check, count, count_all, enemy_ratio, energy_banked, energy_below, enemy_commander, entry,
+    launch_site, metal_banked, no, place, pool, quiet, raiders_near, ratio, rules, sailing, saving, seen, spare, value, yes)
 
 COMMANDER, BASIC, ADVANCED = ["HwCommander"], ["HwFabs"], ["HwFabs2"]
 ANY = COMMANDER + BASIC + ADVANCED
@@ -290,7 +290,7 @@ class Fabbers:
             self.ruling + [RICH, count(CANNONS, "<", p["won_cannon"]), place("HwCannon")]], helpers=(1, 6), placement=rules(buffer=4))] if p["won_cannon"] else []
         if p["quiet_cannon"]:
             out.append(entry("Cannon Quiet", "HwCannon", p["cannon_pri"], ADVANCED, [
-                self.calm_home + [RICH, count_all(EXTRACTORS, ">=", p["cannon_all"]), count(CANNONS, "<", p["quiet_cannon"]), place("HwCannon")]] + (
+                self.calm_home + [RICH, count_all(EXTRACTORS, ">=", p["cannon_all"]), count(CANNONS, "<", p["quiet_cannon"]), *saving(p), place("HwCannon")]] + (
                     [self.calm_home + [RICH, *spare(p), count(CANNONS, "<", p["cannon_rich"]), place("HwCannon")]] if p["cannon_rich"] else []),
                              helpers=(2, 6), placement=rules(buffer=4)))
         return out
@@ -320,7 +320,7 @@ class Fabbers:
                   placement=rules(buffer=4)),
             entry("Step Through", None, 995, ON_FOOT, [
                 [yes("PlanetWithoutFabberWithTeleporter"), count(GATES, ">=", 1, False), count(FABBERS, ">=", 4)]], n=2, task="TeleportFabberToPlanet"),
-            *self.gates(), *self.ferries(), *self.flight(), *self.gas(), *self.raid(), *self.yard(),
+            *self.gates(), *self.ferries(), *self.flight(), *self.gas(), *self.raid(), *self.yard(), *self.engines(),
         ]
 
     def flight(self):
@@ -382,7 +382,9 @@ class Fabbers:
         if not p["yard"]:
             return []
         crew = ["HwOrbFabs"]
-        yards = [self.calm_home + [count(YARDS, "<", p["yard"]), count(EXTRACTORS, ">=", p["yard_mex"]), place("HwOrbitYard")]]
+        yards = [self.calm_home + [count(YARDS, "<", p["yard"]), count(EXTRACTORS, ">=", p["yard_mex"]), *saving(p), place("HwOrbitYard")]]
+        if p["halley_home"]:   # a home that engines can move wins without lasers
+            yards[0].append(no("PlanetCanBeUsedAsKineticWeapon"))
         if p["yard_max"]:   # each takes 60 metal and 2000 energy a second
             yards.append(self.calm_home + [count(YARDS, ">=", 1, False), count(YARDS, "<", p["yard_max"]), metal_banked(p["yard_bank"]), energy_banked(0.3),
                                            place("HwOrbitYard")])
@@ -498,6 +500,41 @@ class Fabbers:
         ready = self.calm_home + [RICH, count_all(EXTRACTORS, ">=", p["nuke_mex"]), count(FABBERS_2, ">=", p["nuke_hands"], False),
                                   count(SILOS, "<", p["nuke"]), metal_banked(p["nuke_bank"]), place("HwSilo")]
         return [entry("Silo", "HwSilo", p["nuke_pri"], ADVANCED, [ready], n=p["nuke"], helpers=(2, 8), placement=rules(buffer=4))]
+
+    def engines(self):
+        """Planet engines. With enough of them on a planet, the AI flies it into the one where the enemy's Commander and economy are worth most, and waits only
+        while its own Commander is on either. On a third planet an advanced factory makes the crew. At home the crew is there, and the Commander leaves."""
+        p = self.p
+        if not (p["halley"] or p["halley_home"] or p["cata"]):
+            return []
+        out = [entry("Flag", "HwWall", 866, ANY, [self.calm_home + [HERE, count_all(WALLS, "<", 1, True), place("HwWall")]], placement=rules(buffer=1))]
+        crew = {"helpers": (4, 30), "placement": rules(buffer=3)}
+        sites = []
+        if p["halley"]:
+            away = [site + [count("Commander", "<", 1), count_all(WALLS, ">=", 1), count_all(EXTRACTORS, ">=", p["halley"])] for site in launch_site()]
+            sites += away
+            out += [entry("Engine Works " + kind, key, p["halley_pri"], builders, [r + [count(HEAVY_WORKS, "<", 1), place(key)] for r in away], shared="hw-engine-works", **crew)
+                    for kind, key, builders in (("Tank", "HwVehicleWorks2", ["HwTankFab"]), ("Bot", "HwBotWorks2", ["HwBotFab"]))]
+        if p["halley_home"]:
+            sites += [site + self.calm_home + [HERE, yes("PresenceOnOtherPlanet"), count(EXTRACTORS, ">=", p["halley_home"]), count(FABBERS_2, ">=", 2, False)]
+                      for site in launch_site()]
+            if p["halley_works"]:
+                out.append(entry("Engine Works Home", "HwVehicleWorks2", 1002, ["HwTankFab", "HwTankFab2"], [
+                    site + self.calm_home + [HERE, count(HEAVY_WORKS, "<", 1), count(EXTRACTORS, ">=", p["halley_works"]), place("HwVehicleWorks2")] for site in launch_site()],
+                                 helpers=(4, 12), placement=rules(buffer=5)))
+            out.append(entry("Flight Before Launch", None, 1021, COMMANDER, [
+                [yes("HaveThrustToMovePlanet"), yes("WantCommanderOffPlanetByTeleporter"), count(GATES, ">=", 1, False)]], task="TeleportFabberToPlanet"))
+        if sites:
+            out.append(entry("Engine", "HwEngine", p["halley_pri"], ADVANCED, [r + [place("HwEngine")] for r in sites], n=p["halley_n"], **crew))
+        if p["halley_send"]:
+            out.append(entry("Engine Crew Out", None, 1003, ["HwLandFabs2"], [
+                self.calm_home + [HERE, count(GATES, ">=", 1, False), count_all(GATES, ">=", 2), count_all(EXTRACTORS, ">=", p["halley"]),
+                                  count(FABBERS_2, ">=", p["halley_send"])]], n=2, task="TeleportFabberToPlanet"))
+        if p["cata"]:
+            out.append(entry("Catalyst", "ControlModule", p["halley_pri"] - 1, ADVANCED, [
+                [yes("PlanetHasUseablePlanetWeapon"), yes("CanFindControlPointToBuild"), enemy_commander("<="), count_all(WALLS, ">=", 1),
+                 count_all(EXTRACTORS, ">=", p["cata"])]], helpers=(4, 30)))
+        return out
 
     def eyes_and_towers(self):
         p = self.p

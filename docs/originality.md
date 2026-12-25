@@ -112,5 +112,6 @@ still chosen here, and kept or dropped on its own result. Settings that were dro
 | No game: from the debug log of Harrow's own lasers | `onward`: lasers that wait over a third planet go on to the enemy's Commander | no win of 6, off |
 | Harrow spends 27 to 60% of its metal from 18 minutes on, and Q-Uber 65 to 80% (unit counts in the samples of Harrow's own series, 2026-12-25). Harrow's Commander dies to 2 to 24 lasers and up to 16 Omegas with four Umbrellas near it | `rest_bank`, `rest_top`, `umb_rich`, `sky_rich`, `cannon_rich`, `rich_mex`: banked metal lifts the caps of the quiet home. The numbers were chosen here | in test |
 | Harrow's extractors stop at about 16 from 200 to 450 s, and Q-Uber's don't (unit counts, 2026-12-25). The cause came from Harrow's own debug log and the documentation's rule for new bases | `mine_up`: extractors above factories in the fabber list. `umb_mex`: the first Umbrellas wait for 16 extractors | +38% extractors at 510 s, in test |
+| No game: from the Queller docs' section on planet engines and the Halley's unit spec, after Harrow's lasers failed. Q-Platinum's Halley on Roc had been seen in the series of 2026-12-24 | `halley`, `halley_home`, and the options beside them. The numbers were chosen here | in test |
 
 The opponents' extractor, factory and fabber counts were also used as yardsticks for the economy.
