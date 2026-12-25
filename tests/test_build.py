@@ -161,11 +161,6 @@ class Factions(unittest.TestCase):
         moved = races.RACES["bugs"]["units"]["HwSkitter"]
         self.assertEqual(named(self.factories)["Bg Skitter"]["builders"], ["HwBg" + moved["works"]])
 
-    def test_bug_orbital_fabbers_make_no_extractors(self):
-        for item in self.fabbers:
-            if item["name"].startswith("Harrow Bg") and "MetalExtractor" in item.get("to_build", ""):
-                self.assertFalse([b for b in item["builders"] if "OrbitalFab" in b])
-
     def test_extra_units(self):
         for unit in races.RACES["bugs"]["more"]:
             self.assertEqual(self.units["HwBg" + unit["name"]]["spec_id"], unit["unit"])

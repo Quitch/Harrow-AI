@@ -26,7 +26,6 @@ FABBERS = "Fabber & Basic & Mobile - Orbital"
 FABBERS_2 = "Fabber & Advanced & Mobile - Orbital"
 AIR_FABBERS = "Fabber & Basic & Mobile & Air"
 SEA_FABBERS = "Fabber & Naval & Mobile"
-ORBITAL_FABBERS = "Orbital & Fabber & Mobile"
 FERRIES = "Orbital & Transport & Mobile"
 
 HOME_ARMY = "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout"
@@ -60,10 +59,6 @@ def count(types, op, number, unfinished=True):
 def count_all(types, op, number, unfinished=False):
     """Units on every planet"""
     return check("UnitCount", unit_type_string0=types, compare0=op, value0=number, boolean=unfinished)
-
-
-def in_transit(types, op, number):
-    return check("UnitCountInCelestialTransit", unit_type_string0=types, compare0=op, value0=number)
 
 
 def pool(types, op, number):

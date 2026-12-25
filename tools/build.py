@@ -42,7 +42,7 @@ PARAMS = {
     "away_n": 12, "cross": 8, "cross_home": 60, "cross_go": 20, "cross_keep": 1.5, "cross_r": 1.0, "cross_min": 3,
     # other planets and orbit
     "ferry": 2, "ferry_fab": 3, "pad_soon": 6, "pad_sf": 2, "pad_mex": 20, "pad_fac": 4, "crowd": 1, "crowd_fac": 3,
-    "settle_n": 0, "orb_fab": 0, "gate_any": 1, "gate_mex": 8, "gate_first": 1, "gate_pri": 985, "sky": 24,
+    "gate_any": 1, "gate_mex": 8, "gate_first": 1, "gate_pri": 985, "sky": 24,
     # ending a won game
     "won": 0.35, "won_army": 40, "won_cannon": 2,
     # the personality
@@ -88,16 +88,13 @@ def settle(given):
 
 
 def personality(p):
+    """Without the fields that only the Need* and MetMin* tests read (percent_*, the fabber and factory ratios): Harrow has none of those tests"""
     return {
-        "name": p["name"], "display_name": p["name"], "ai_path": p["path"], "percent_vehicle": 0.55, "percent_bot": 0.25, "percent_air": 0.2,
-        "percent_naval": 0.0, "percent_orbital": 0.1, "percent_land": 0.8, "metal_drain_check": p["mdrain"], "energy_drain_check": p["edrain"],
+        "name": p["name"], "display_name": p["name"], "ai_path": p["path"], "metal_drain_check": p["mdrain"], "energy_drain_check": p["edrain"],
         "metal_demand_check": p["mdem"], "energy_demand_check": p["edem"], "micro_type": p["micro"], "go_for_the_kill": True,
         "priority_scout_metal_spots": True, "enable_commander_danger_responses": True, "neural_data_mod": p["neural"], "adv_eco_mod": p["adv_mod"],
         "adv_eco_mod_alone": p["adv_alone"], "factory_build_delay_min": 0, "factory_build_delay_max": 0, "unable_to_expand_delay": p["unable"],
-        "per_expansion_delay": p["exp_delay"], "fabber_to_factory_ratio_basic": 2.0, "fabber_to_factory_ratio_advanced": 1.5,
-        "fabber_alone_on_planet_mod": 1.5, "factory_alone_on_planet_mod": 0.5, "basic_to_advanced_factory_ratio": 1.0, "min_basic_fabbers": 6,
-        "max_basic_fabbers": 20, "min_advanced_fabbers": 2, "max_advanced_fabbers": 6, "starting_location_evaluation_radius": 350,
-        "personality_tags": ["Harrow"]}
+        "per_expansion_delay": p["exp_delay"], "starting_location_evaluation_radius": 350, "personality_tags": ["Harrow"]}
 
 
 def mark_debug(entries, pattern):

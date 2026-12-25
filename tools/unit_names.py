@@ -18,8 +18,8 @@ FOLDERS = {
         "BasicNavalFactory": "naval_factory", "HwNavalWorks2": "naval_factory_adv", "HwShipFab": "fabrication_ship", "HwShipFab2": "fabrication_ship_adv",
         "HwNarwhal": "frigate", "HwOrca": "destroyer", "HwBarracuda": "attack_sub", "HwLeviathan": "battleship"},
     "orbital": {
-        "OrbitalLauncher": "orbital_launcher", "HwUmbrella": "ion_defense", "HwOrbitalFab": "orbital_fabrication_bot", "HwArkyd": "radar_satellite", "HwFerry": "orbital_lander",
-        "HwAvenger": "orbital_fighter", "HwOrbitYard": "orbital_factory", "HwBeam": "orbital_laser"},
+        "OrbitalLauncher": "orbital_launcher", "HwUmbrella": "ion_defense", "HwArkyd": "radar_satellite", "HwFerry": "orbital_lander",
+        "HwAvenger": "orbital_fighter"},
 }
 MISSILES = {"HwRocket": "nuke_launcher/nuke_launcher_ammo", "HwShieldRocket": "anti_nuke_launcher/anti_nuke_launcher_ammo"}
 

@@ -1,12 +1,11 @@
 """What the Commander and the fabbers build"""
 from conditions import (
     ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BOT_WORKS, CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_PLANET, FULL_PLANET, GATES,
-    HEAVY_WORKS, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_LAND, NO_METAL_SPOT, NO_SEA, ONE_PLANET, ORBITAL_FABBERS,
-    ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS, SHIPS, SILOS, TANK_WORKS, TANK_WORKS_2, UMBRELLAS,
-    UNREACHED_SPOT, WORKS, count, count_all, enemy_ratio, energy_banked, energy_below, entry, in_transit, metal_banked, no, place, pool, raiders_near,
-    ratio, rules, sailing, seen, value, yes)
+    HEAVY_WORKS, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_LAND, NO_METAL_SPOT, NO_SEA, ONE_PLANET, ORBITAL_FLEET, PADS,
+    POWER, RADARS, RAIDERS_AIR, RICH, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS, SHIPS, SILOS, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, count,
+    count_all, enemy_ratio, energy_banked, energy_below, entry, metal_banked, no, place, pool, raiders_near, ratio, rules, sailing, seen, value, yes)
 
-COMMANDER, BASIC, ADVANCED, ORBITAL = ["HwCommander"], ["HwFabs"], ["HwFabs2"], ["HwOrbitalFab"]
+COMMANDER, BASIC, ADVANCED = ["HwCommander"], ["HwFabs"], ["HwFabs2"]
 ANY = COMMANDER + BASIC + ADVANCED
 ON_FOOT = ["HwLandFabs"]   # aircraft and ships can't use a teleporter
 FACTORY = {"bot": "BasicBotFactory", "tank": "BasicVehicleFactory", "air": "BasicAirFactory", "sea": "BasicNavalFactory"}
@@ -264,30 +263,22 @@ class Fabbers:
             self.advanced("HwNavalWorks2", "Swim Deep Works", 872, [[RICH] + afloat + [count(SEA_WORKS_2, "<", 1), count(SEA_WORKS, ">=", 1)]]),
         ]
 
-    # --- other planets: a pad, an orbital fabber that lands and raises a gate, then fabbers and armies through the gates
+    # --- other planets: a pad, transports that take fabbers over, a gate at each end, then fabbers and armies through the gates
 
     def space(self):
         p = self.p
-        alone = in_transit(ORBITAL_FABBERS, "<", p["settle_n"])
-        no_gate = count(GATES, "<", 1)
         fed = [[count("Commander", "<", 1)], [count(EXTRACTORS, ">=", p["gate_mex"])]] if p["gate_mex"] else [[]]   # at home, income comes first
         return [
             self.pad(),
-            entry("Settle", None, 1010, ORBITAL, [
-                [FREE_PLANET, count(WORKS, ">=", 1, False), alone], [FREE_PLANET, count(GATES, ">=", 1, False), alone]], task="OrbitalFabberMoveToPlanet"),
-            entry("Gate Away", "HwGate", 1005, ORBITAL, [[no_gate, count(WORKS, "<", 1), place("HwGate")]], placement=rules(buffer=4)),
-            entry("Gate", "HwGate", 872, ANY + ORBITAL, [
-                f + [test, no_gate, place("HwGate")] for test in (yes("PresenceOnOtherPlanet"), in_transit(ORBITAL_FABBERS, ">=", 1)) for f in fed],
-                  helpers=(0, 3), placement=rules(buffer=4)),
+            entry("Gate", "HwGate", 872, ANY, [f + [yes("PresenceOnOtherPlanet"), count(GATES, "<", 1), place("HwGate")] for f in fed], helpers=(0, 3),
+                  placement=rules(buffer=4)),
             entry("Step Through", None, 995, ON_FOOT, [
                 [yes("PlanetWithoutFabberWithTeleporter"), count(GATES, ">=", 1, False), count(FABBERS, ">=", 4)]], n=2, task="TeleportFabberToPlanet"),
-            entry("Mine Orbital", "BasicMetalExtractor", 700, ORBITAL, [[METAL_SPOT]], shared="hw-mine", sort="FromBuilder",
-                  placement=rules("FromBaseCenter", self.p["mine_buf"])),
             *self.gates(), *self.ferries(),
         ]
 
     def ferries(self):
-        """A transport is a tenth of the price of an orbital fabber and two teleporters, and leaves as soon as the pad stands"""
+        """A transport leaves as soon as the pad stands"""
         p = self.p
         if not p["ferry"]:
             return []

@@ -30,9 +30,7 @@ class Faction:
             self.names[key] = key
         elif "unit_types" in unit:
             self.names[key] = self.own_key(key)
-            # a landed orbital fabber builds little
-            more = " - Amphibious" if self.race == "bugs" and key == "HwFabs2" else ""
-            units[self.names[key]] = {"unit_types": unit["unit_types"].replace("Custom58", self.mark) + more}
+            units[self.names[key]] = {"unit_types": unit["unit_types"].replace("Custom58", self.mark)}
         elif role:
             self.names[key] = self.own_key(key)
             units[self.names[key]] = {"spec_id": role["unit"] if isinstance(role, dict) else role}
@@ -50,8 +48,6 @@ class Faction:
         borrowed = key and self.names[key] == key
         if key and not borrowed:   # a borrowed builder can't make the faction's own
             who = [b for b in who if self.names.get(b) != b]
-        if self.race == "bugs" and key in self.table["extractors"]:
-            who = [b for b in who if "OrbitalFab" not in b]
         covered = all(b in self.base for b in who) and (not key or borrowed)
         return [] if covered else who
 
