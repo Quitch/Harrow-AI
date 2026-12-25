@@ -336,7 +336,7 @@ The 16 Land and Hybrid maps of p9g against Q-Uber, one seat for each version and
 
 ### Series q2
 
-Settings of m1, plus a fix for fabbers that asked for the same metal spot again and again (G34 in [documentation-gaps.md](documentation-gaps.md)), against Q-Uber,
+Settings of m1, plus a fix for fabbers that asked for the same metal spot again and again (G33 in [documentation-gaps.md](documentation-gaps.md)), against Q-Uber,
 to 35 minutes. **Stopped after 192 of 384 games:** 13 Land maps, two of them not complete, and no Hybrid map. Answers from PA's developers had shown that Harrow's
 squads were set up wrongly, so the next series starts from there. The score wasn't the reason to stop. It was 116-62 with 13 draws (64%), and one game had no
 result. The opponents were Queller AI at `54133a68` and AI-Bugfixes at `7fb847b`.

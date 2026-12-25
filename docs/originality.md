@@ -39,7 +39,7 @@ commit `0687483`, before both reads. The `AreaBuild` task in "Deep Mine" was an 
 2026-12-23, also before the reads. They may change only on the result of a series, and the change is noted here:
 
 - **"Deep Mine", in m2a:** up to five at a time instead of three (`deep_n`), with twice as many advanced fabbers to build them (`hands2`), as one change of series
-  q2 (+7% ±6); and no clearance around extractors (`mine_buf=0`), which is the fix for gap G34 and applies to every extractor entry.
+  q2 (+7% ±6); and no clearance around extractors (`mine_buf=0`), which is the fix for gap G33 and applies to every extractor entry.
 - **"Crossing", in m2a:** groups from three units instead of six (`cross_min`), and a second entry, "Crossing Now", that sends the army while enough of it stays at
   home (`cross_go`). Series sh1 kept both: without them the lead fell by 0.15 ±0.09. In series orb2 they made no difference to the score (1% ±12). What stays at
   home grew to 1.5 units for each extractor (`cross_keep`) with series orb4 (+10% ±8).
