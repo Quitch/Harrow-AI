@@ -41,7 +41,7 @@ class Factories:
             out += [make(kind + " Hands Early", key, 500, builders, early), make(kind + " Hands", key, 440, builders, [steady], n=1)]
             if p["quiet_fab"]:   # no raider kills them there, so more of them pay
                 out.append(make(kind + " Hands Quiet", key, 441, builders, [
-                    quiet(p) + [count(FABBERS, "<", p["quiet_fab"]), ratio(FABBERS, EXTRACTORS, "<", 0.8), ROOM_LEFT]], n=p["quiet_hands"]))
+                    quiet(p) + [count(FABBERS, "<", p["quiet_fab"]), ratio(FABBERS, EXTRACTORS, "<", p["quiet_fab_r"]), ROOM_LEFT]], n=p["quiet_hands"]))
         if p["vfab"]:   # a tank works fabber is the one that can raise the heavy works
             out.append(make("Tank Hands Master", "HwTankFab", 505, TANK, [
                 [count("Fabber & Basic & Mobile & Tank", "<", p["vfab"]), count(EXTRACTORS, ">=", p["vfab_mex"])]], n=1))
@@ -182,8 +182,11 @@ class Factories:
                 make("Beam", "HwBeam", 500, YARD, [[count_all(BEAMS, "<", p["lasers"], True)]]),
                 make("Avenger Convoy", "HwAvenger", 445, PAD, [convoy] + stock), make("Avenger Yard", "HwAvenger", 510, YARD, [convoy])]
         if p["sky"]:
-            out.append(make("Avenger", "HwAvenger", 450, PAD, [
-                [yes("EnemyOrbitalPresenceOnPlanet"), count("Orbital & Fighter & Mobile", "<", p["sky"])]] + (
+            known = yes("EnemyOrbitalPresenceOnPlanet")
+            fleet = [[known, count("Orbital & Fighter & Mobile", "<", p["sky"])]]
+            if p["sky_mex"]:   # an orbital fabber needs a few of them, and lasers don't come before the enemy has grown too
+                fleet = [fleet[0] + [count_all(EXTRACTORS, ">=", p["sky_mex"])], [known, count("Orbital & Fighter & Mobile", "<", p["sky_lo"])]]
+            out.append(make("Avenger", "HwAvenger", 450, PAD, fleet + (
                     [[MANY_PLANETS, *spare(p), count(ORBITAL_FIGHTERS, "<", p["sky_rich"])]] if p["sky_rich"] else [])))
         if p["recon"]:
             out.append(make("Arkyd", "HwArkyd", 470, PAD, [[MANY_PLANETS, count_all("Orbital & Recon & Mobile", "<", p["recon"], True)]], n=1))

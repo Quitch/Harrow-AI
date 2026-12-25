@@ -83,6 +83,16 @@ function watch(m) {
             lead = s === 0 ? 0 : (s > 0) === (lead > 0) ? lead + s : s;
             if (Math.abs(lead) >= 4) { say('adjudged', { t: Math.round(t), w: [w0, w1] }); dead = lead > 0 ? [false, true] : [true, false]; }
         }
+        // now and then an AI never gives its Commander an order, and such a game says nothing about either side
+        if (m.starts && t > 150 && t < 200) {
+            var still = _.map(_.range(sim.armies.length), function (i) { return !!m.starts[i] && !dead[i] && _.size(alive[i]) < 2; });
+            if (_.some(still)) {
+                over = true;
+                say('stuck', { t: Math.round(t), armies: still });
+                setTimeout(function () { server.exit(); }, 200);
+                return;
+            }
+        }
         if (_.some(dead) || t >= m.draw) {
             over = true;
             say('result', { t: Math.round(t), defeated: dead, units: counts() });

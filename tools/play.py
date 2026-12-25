@@ -26,7 +26,7 @@ LOBBY = {"dynamic_alliances": False, "dynamic_alliance_victory": False, "eradica
          "eradication_mode_factories": False, "eradication_mode_fabricators": False, "bounty_mode": False, "bounty_value": 0.2, "sandbox": False,
          "listen_to_spectators": False, "game_type": "FreeForAll", "land_anywhere": False, "sudden_death_mode": False, "shuffle_landing_zones": False}
 MESSAGE = re.compile(r"AIM (\w+) (.*)$")
-DETAILS = ("unit", "army", "sim", "stats", "fatal")
+DETAILS = ("unit", "army", "sim", "stats", "fatal", "stuck")
 
 
 def faction(name):
@@ -99,7 +99,8 @@ def match_config(armies, system, args):
     lobby = {"armies": [{"slots": ["player"], "alliance_group": 0, "spec_tag": ""}] * 2, "system": system, "enable_lan": False, "spectators": 0,
              "password": "", "friends": [], "blocked": [], "public": False, "players": 2, "vs_ai": False, "game_options": LOBBY}
     return {"game": lobby, "armies": armies, "players": {}, "ranked": False,
-            "match": {"adj": args.adj, "costs": args.costs, "speed": args.speed, "sample": args.sample, "draw": args.draw, "describe": args.describe}}
+            "match": {"adj": args.adj, "costs": args.costs, "speed": args.speed, "sample": args.sample, "draw": args.draw, "describe": args.describe,
+                      "starts": [not slot["personality"].get("idle") for army in armies for slot in army["slots"]]}}
 
 
 def command(folder, downloads, mounts, port, args):
@@ -232,7 +233,10 @@ def main(argv=None):
     results, writing = [], threading.Lock()
 
     def work(game):
-        done = play(game, out, entrants, args)
+        for _ in range(3):
+            done = play(game, out, entrants, args)
+            if "stuck" not in done:
+                break
         with writing:
             results.append(done)
             with open(os.path.join(out, "results.json"), "w", encoding="utf8") as f:

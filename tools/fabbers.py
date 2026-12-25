@@ -387,7 +387,8 @@ class Fabbers:
             yards.append(self.calm_home + [count(YARDS, ">=", 1, False), count(YARDS, "<", p["yard_max"]), metal_banked(p["yard_bank"]), energy_banked(0.3),
                                            place("HwOrbitYard")])
         more = [entry("Pad Second", "OrbitalLauncher", 903, ANY, [
-            self.calm_home + [count(PADS, ">=", 1, False), count(PADS, "<", p["pads"]), metal_banked(p["yard_bank"]), place("OrbitalLauncher")]],
+            self.calm_home + [count(PADS, ">=", 1, False), count(PADS, "<", p["pads"]), metal_banked(p["yard_bank"]), place("OrbitalLauncher")]
+            + ([count_all(EXTRACTORS, ">=", p["pads_mex"])] if p["pads_mex"] else [])],   # one costs as much as 16 extractors
                       helpers=(0, 4), placement=rules(buffer=4))] if p["pads"] else []
         return more + [
             entry("Orbit Yard", "HwOrbitYard", 1000, crew, yards, helpers=(1, 4), placement=rules(buffer=4, threat=False)),

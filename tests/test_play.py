@@ -40,7 +40,7 @@ class Matches(unittest.TestCase):
         with open(os.path.join(tree, "personality.json"), "w", encoding="utf8") as f:
             json.dump({"name": "Mine"}, f)
 
-    def run_main(self, *args):
+    def run_main(self, *args, stuck=0):
         self.seen = []
 
         def fake(line, log, *_):
@@ -53,8 +53,9 @@ class Matches(unittest.TestCase):
                     lists = json.loads(z.read("pa/units/unit_list.json"))["units"]
             self.seen.append({"line": line, "config": config, "units": lists})
             mine = [army["personality"]["name"] == "Mine" for army in config["armies"]]
+            never_began = LOG + ['AIM stuck {"t": 151, "armies": [false, true]}']
             with open(log, "w", encoding="utf8") as f:
-                f.write("\n".join(ended(not mine[0], not mine[1])))
+                f.write("\n".join(never_began if len(self.seen) <= stuck else ended(not mine[0], not mine[1])))
             return 0
         said = io.StringIO()
         with mock.patch.object(play, "run_server", side_effect=fake), contextlib.redirect_stdout(said):
@@ -68,6 +69,13 @@ class Matches(unittest.TestCase):
         self.assertEqual(self.seen[0]["config"]["match"]["costs"][UNITS + "land/tank/tank.json"], 150)
         with open(os.path.join(games.WORK, "games", "both", "results.json"), encoding="utf8") as f:
             self.assertEqual([game["winner"] for game in json.load(f)], ["v/mine", "v/mine"])
+
+    def test_a_game_that_never_began_is_played_again(self):
+        self.assertIn("W1 L0 D0 void0", self.run_main("--b", "Easy", "--out", "again", "--half", stuck=2))
+        self.assertEqual(self.seen[0]["config"]["match"]["starts"], [True, True])
+        self.assertEqual(len(self.seen), 3)
+        self.assertIn("W0 L0 D0 void1", self.run_main("--b", "Easy", "--out", "again", "--half", stuck=9))
+        self.assertEqual(len(self.seen), 3)
 
     def test_a_faction_match_merges_the_unit_lists(self):
         self.run_main("--b", "qHard@legion", "--out", "mixed", "--half", "--debug", "--speed", "0")
