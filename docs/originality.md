@@ -98,4 +98,7 @@ still chosen here, and kept or dropped on its own result. Settings that were dro
 | Q-Uber has 5 to 11 advanced extractors by 16 minutes and grows to 45 to 65 extractors, where Harrow stays near 20 with none | `age`, `mine_tank`, `adv_lo`, `fab_max`, and `deep_com` from the tenth factory on, all on Harrow's own conditions | under test |
 | In long Orbital games Q-Uber's Commander changes planets, and Harrow's dies on the home planet while Harrow holds others | `com_away` again, now only when the enemy's army here is stronger, and with bases on other planets to go to | under test |
 
+| In one start on Meso, Q-Uber's first factory stands at 37 s, 50 units from its Commander, and Harrow's at 64 s, 128 units away | `open_near`: the first factory goes near the Commander if there is room | under test |
+| On Riptide, Q-Uber has no land army at 15 minutes and seven times Harrow's ships | `dry`, `sea_max`, `sea_share`, at values chosen here | under test |
+
 The opponents' extractor, factory and fabber counts were also used as yardsticks for the economy.

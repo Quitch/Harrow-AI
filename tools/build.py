@@ -18,12 +18,12 @@ from unit_names import unit_map
 PARAMS = {
     "name": "Harrow", "path": "/pa/ai_harrow", "races": "", "dbg": "", "probe": 0,
     # the opening and basic fabbers
-    "first": "tank", "open_mex": 3, "open_pw": 3, "fab_early": 4, "fab_free": 4, "fab_max": 8, "air_fab": 3, "wet_fab": 7, "sea_fab": 3, "dive": 5,
+    "first": "tank", "open_near": 0, "open_alt": 0, "open_mex": 3, "open_pw": 3, "fab_early": 4, "fab_free": 4, "fab_max": 8, "air_fab": 3, "wet_fab": 7, "sea_fab": 3, "dive": 5,
     "vfab": 2, "vfab_mex": 6, "mine_n": 10, "com_mine": 8, "mine_sort": "FromBuilder", "mine_buf": 0, "mine_area": 1, "mine_tank": 0, "calm": 0, "calm_n": 1,
     # basic factories: how many for each extractor, and what banked metal adds
     "fac_per_mex": 0.3, "fac_alone": 0.45, "fac_hot": 0.6, "fac_max": 26, "bank": 0.3, "bank_n": 1, "heavy": 0.35, "air_more": 0.33, "fall": 2, "sea_buf": 5,
     "late": 4, "late_mex": 8, "late_m": 0.4, "late_cap": 45,
-    "sea_r": 1.0, "sea_max": 5, "sea_n": 2, "shore": 6, "shore_fac": 2, "swim": 2, "swim_r": 0.6, "swim_army": 30, "blue": 3, "blue_fab": 2,
+    "sea_r": 1.0, "sea_max": 5, "sea_share": 0.45, "dry": 0, "sea_n": 2, "shore": 6, "shore_fac": 2, "swim": 2, "swim_r": 0.6, "swim_army": 30, "blue": 3, "blue_fab": 2,
     # power
     "pw_pri": 862, "pw_mex": 0.55, "pw_cap": 0.9, "pw_em_eff": 0.9, "pw_em_st": 0.35, "pw_em_n": 2, "com_near": 0,
     "bal_m": 0.25, "bal_e": 0.5, "bal_cap": 1.0, "bal_n": 3, "lend": 0.5, "lend_com": 0.0, "grid": 2, "grid_e": 0.5,

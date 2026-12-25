@@ -662,6 +662,61 @@ Five options deal with that: `age`, `mine_tank`, `adv_lo`, `deep_com` from the t
 then, with the income of both sides added, puts a won and a lost game in the right order 98% of the time on Land and Hybrid maps, and 94% on Orbital maps (games that were
 still on, 91 and 171).
 
+The long losses on Land and Hybrid maps look alike. Both sides are level at 10 minutes. From 10 to 15 minutes Q-Uber then puts 12 thousand metal in extractors, and
+Harrow 3 thousand. Neither side wastes metal (92 to 95% of it is spent), and both lose about as much. Harrow's income stays at 170 to 215 metal a second from 11
+minutes on, while Q-Uber's reaches 240 to 270 at 18.
+
+### Screen s6: 16 changes to the middle game
+
+768 games on the 24 development maps, stopped at 25 minutes, with m2b as the base (without entries that can never pass). A game that had ended counts as won or lost, and one
+that was still on with the chance that its state gives. One standard error is 3.2 points for all maps, and 5.3 to 5.8 for one type.
+
+| Change | All | Hybrid | Land | Orbital | Settings |
+|---|---|---|---|---|---|
+| Extra factories on banked metal stop at 16 factories, not 45 | +4.0 | +7.8 | +7.9 | -3.8 | `late_cap=16` |
+| Ships only up to 4% of the land army on lakes | +3.5 | +5.4 | +6.0 | -1.0 | `lake=0.04` |
+| The Commander builds near itself, and always has something to do | +3.2 | **+10.2** | +0.1 | -0.8 | `com_near=45 com_mine=20 lend_com=0.1` |
+| Bombers attack in groups of 10, not 20 | +1.0 | -1.5 | -0.7 | +5.2 | `rain=10` |
+| Attack with 5 units, not 3 | +0.9 | -0.6 | -1.3 | +4.8 | `att_min=5` |
+| Up to 14 fabbers | +0.5 | -0.3 | +5.8 | -4.0 | `fab_max=14` |
+| Fabbers stay away from raiders | -0.5 | -5.3 | +4.3 | -0.5 | `calm=250` |
+| Half as many advanced fabbers | -0.8 | +0.3 | +1.1 | -3.6 | `hands2=2` |
+| More towers | -1.7 | -5.1 | +2.0 | -2.1 | `tower=0.12` |
+| An advanced factory from the 12th factory on, whatever the extractors | -2.9 | -4.4 | -1.0 | -3.4 | `age=12` |
+| The middle attack group forms at 16 units, not 28 | -3.0 | -9.8 | +10.0 | -9.1 | `att_mid=16` |
+| The Commander builds advanced extractors from the 12th factory on | -3.6 | -7.5 | -1.3 | -1.8 | `deep_com=12` |
+| At least five helpers on an advanced factory | -4.8 | -7.4 | -2.9 | -4.2 | `adv_lo=5` |
+| Fewer fabbers on extractors at a time | -5.3 | -4.9 | -7.0 | -4.0 | `mine_n=6` |
+| A tank fabber stays free of `AreaBuild` | **-6.7** | -4.4 | -2.5 | -13.3 | `mine_tank=1` |
+| Advanced factories from 16 extractors, not 28 | **-19.6** | -18.9 | -22.5 | -17.3 | `adv_mex=16` |
+
+- **An earlier advanced economy loses.** All five options for it lost, and the one that brings it soonest lost most. Q-Uber's advanced extractors in long games are
+  a result of its lead, or Harrow can't afford them while it still attacks.
+- **Three changes go into the next version for one-planet maps:** `late_cap`, `lake`, and the Commander's three.
+- `mine_n=6` gained 1.7 points in s3 and lost 5.3 here, and `att_mid` helps on Land maps as much as it hurts on the others. So a result below about 6 points
+  needs a second look.
+
+Screen s5 was the same list and isn't counted: it ran with the runner's `--adj 1`, which ends a game at about 11 minutes in favour of the side that is ahead.
+
+### Slow openings on some starts
+
+By map and seat, the metal that Harrow has spent at 240 s, over what Q-Uber has, runs from 0.74 to 1.48 in s6. Where it is below 0.95, Harrow wins little: none of 16 games
+on Meso from the first seat, and 7.5 of 32 on Bayrange.
+
+- **Meso, first seat:** the first site with room for a tank factory is 128 units away, so the factory stands at about 64 s, and Q-Uber's, 50 units away, at 37 s. Entries that
+  ask for a site near the Commander must have a higher priority than the plain one: with the same priority the AI picks one at random. That raised 0.74 to 0.86 to 0.91.
+- **Bayrange:** a tank factory has no room at the start and a bot factory has, but Harrow asked for an air factory next. With the bot factory as the second choice, two openings
+  stood at 0.94 and 1.08, against 0.91 and 0.94 before.
+- **Elsewhere a nearer site changes nothing:** one opening from each seat of the 16 Land and Hybrid maps came out at -0.02 on average.
+
+The options are `open_near` and `open_alt`, and screen s7 plays them in full games.
+
+### On water maps, land units have nothing to shoot at
+
+On Riptide, from the second seat, Harrow won 2 of 16 games of s6. At 900 s it held 12 thousand metal of land units there and 3 of ships, and Q-Uber no land units and 21 of
+ships. Two options deal with that: `dry` stops land production past a guard while the enemy's navy is the stronger one and it has almost no land army, and
+`sea_max` with `sea_share` allows more naval factories.
+
 ### Long Orbital games: the Commander dies at home while Harrow holds other planets
 
 m2b won 31 of its 48 Orbital games against Q-Uber, the last of them at 1538 s. Of the 15 that it lost, 10 ended with 13 or more of its factories standing, and in 6 its

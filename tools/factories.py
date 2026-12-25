@@ -83,6 +83,11 @@ class Factories:
     def land_units(self):
         p = self.p
         flown, swarmed = (enemy_ratio(">", p[k], "Air", "AntiAir") for k in ("aa_ratio", "aa_panic"))
+        # against an enemy that lives on the water, a land army has nothing to shoot at, so past a guard the metal goes to ships
+        ashore = [[count(LAND_UNITS, "<", 12)], [enemy_ratio("<=", 1, "Naval", "Naval")], [enemy_ratio(">=", p["dry"], "Land", "Land")]] if p["dry"] else [[]]
+
+        def fight(name, key, priority, builders, tests):
+            return make(name, key, priority, builders, [(tests + may) or [always()] for may in ashore])
         return [
             make("Skitter", "HwSkitter", 460, TANK, [[count("Scout & Land & Mobile", "<", p["eyes_land"])]], n=1),
             make("Spinner Sky", "HwSpinner", 435, TANK, [
@@ -90,11 +95,11 @@ class Factories:
             make("Stinger Sky", "HwStinger", 435, BOT, [[swarmed, ratio(FLAK_UNITS, LAND_UNITS, "<", 0.3)]], n=2, shared="hw-aa"),
             make("Spinner", "HwSpinner", 430, TANK, [[seen(RAIDERS_AIR), ratio(FLAK_UNITS, LAND_UNITS, "<", 0.12)]], n=2, shared="hw-aa"),
             make("Stinger", "HwStinger", 430, BOT, [[seen(RAIDERS_AIR), ratio(FLAK_UNITS, LAND_UNITS, "<", 0.08)]], n=2, shared="hw-aa"),
-            make("Inferno", "HwInferno", 400, TANK, [[ratio("Tank & Heavy & Basic & Mobile", TANKS, "<", p["inferno"])]]),
-            make("Ant", "HwAnt", 390, TANK, [[always()]]),
-            make("Grenadier", "HwGrenadier", 402, BOT, [[ratio("Bot & Artillery & Basic & Mobile", BOTS, "<", p["gren"])]]),
-            make("Spark", "HwSpark", 400, BOT, [[ratio("Bot & Heavy & Basic & Mobile", BOTS, "<", p["spark"])]]),
-            make("Dox", "HwDox", 390, BOT, [[always()]]),
+            fight("Inferno", "HwInferno", 400, TANK, [ratio("Tank & Heavy & Basic & Mobile", TANKS, "<", p["inferno"])]),
+            fight("Ant", "HwAnt", 390, TANK, []),
+            fight("Grenadier", "HwGrenadier", 402, BOT, [ratio("Bot & Artillery & Basic & Mobile", BOTS, "<", p["gren"])]),
+            fight("Spark", "HwSpark", 400, BOT, [ratio("Bot & Heavy & Basic & Mobile", BOTS, "<", p["spark"])]),
+            fight("Dox", "HwDox", 390, BOT, []),
         ]
 
     def air_units(self):

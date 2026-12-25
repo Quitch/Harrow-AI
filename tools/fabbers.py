@@ -41,7 +41,7 @@ class Fabbers:
             return groups
         return groups + [[t for t in g if t is not self.room] + self.room_alone for g in groups if any(t is self.room for t in g)]
 
-    def factory(self, kind, name, priority, groups, n=1, shared=None, buffer=None):
+    def factory(self, kind, name, priority, groups, n=1, shared=None, buffer=None, near=None):
         groups = self.with_room(groups)
         if buffer is None:
             buffer = self.p["sea_buf"] if kind == "sea" else 5
@@ -50,7 +50,8 @@ class Fabbers:
             groups = [g + [count(WORKS, ">=", 1)] for g in groups]
         if kind == "sea":
             groups = [g + may for g in groups for may in sailing(self.p["lake"], self.p["lake_r"])]
-        return entry(name, key, priority, ANY, [g + [place(key)] for g in groups], n=n, helpers=(0, 3), shared=shared, placement=rules(buffer=buffer))
+        return entry(name, key, priority, ANY, [g + [place(key)] for g in groups], n=n, helpers=(0, 3), shared=shared,
+                     placement=rules(buffer=buffer, near=near))
 
     def land_pair(self, name, priority, groups, **more):
         """A tank and a bot entry. groups(mix) gives the condition groups, and mix picks the kind that is short of its share."""
@@ -67,9 +68,15 @@ class Fabbers:
 
     def opening(self):
         p = self.p
-        return [
-            self.factory(p["first"], "Opening Works", 1000, [[count(WORKS, "<", 1), LAND]]),
-            self.factory("air", "Opening Works Air", 999, [[count(WORKS, "<", 1)] + dry for dry in self.sea_first()]),
+        # on tight ground the first site with room round it can be a walk of 40 s away, so a site near the Commander comes first
+        close = [self.factory(p["first"], "Opening Works Near %d" % gap, 1001 + gap, [[count(WORKS, "<", 1), LAND]], shared="hw-works-1", buffer=gap,
+                              near=("Commander", p["open_near"])) for gap in (5, 2, 0)] if p["open_near"] else []
+        # where one kind of land works has no room, the other can have some
+        other = [self.factory({"tank": "bot", "bot": "tank"}[p["first"]], "Opening Works Other", 999, [[count(WORKS, "<", 1), LAND]], shared="hw-works-1")
+                 ] if p["open_alt"] else []
+        return close + [
+            self.factory(p["first"], "Opening Works", 1000, [[count(WORKS, "<", 1), LAND]], shared="hw-works-1" if close or other else None)] + other + [
+            self.factory("air", "Opening Works Air", 998 if other else 999, [[count(WORKS, "<", 1)] + dry for dry in self.sea_first()]),
             entry("Opening Mine", "BasicMetalExtractor", 990, ANY, [[count(EXTRACTORS, "<", p["open_mex"]), METAL_SPOT]], n=4, shared="hw-mine",
                   sort="FromBuilder", placement=rules("FromBaseCenter", self.p["mine_buf"])),
             entry("Opening Power", "HwPower", 980, ANY, [[count(POWER, "<", p["open_pw"]), place("HwPower")]], helpers=(0, 2), shared="hw-power",
@@ -189,7 +196,7 @@ class Fabbers:
     def sea_answer(self):
         p = self.p
         return [self.factory("sea", "Sea Answer", 870, [
-            [SEA, seen(SHIPS), self.sea_need(), count(EXTRACTORS, ">=", 7), count(SEA_WORKS, "<", p["sea_max"]), ratio(SEA_WORKS, WORKS, "<", 0.45)]],
+            [SEA, seen(SHIPS), self.sea_need(), count(EXTRACTORS, ">=", 7), count(SEA_WORKS, "<", p["sea_max"]), ratio(SEA_WORKS, WORKS, "<", p["sea_share"])]],
                              n=p["sea_n"], shared="hw-works-sea")]
 
     def sea_need(self):
