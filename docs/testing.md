@@ -1007,6 +1007,10 @@ a place fails, because the entry wants one within 90 of the Commander and the ho
 **Most of Harrow's transports are lost.** In seven games with a debug log Harrow founded a base 30 to 130 times on planets that Q-Uber held, its home included, and gave a planet up 1 to 22 times. Each time a transport and a
 fabber, 350 to 400 metal, are gone. Options: `ferry_safe=N` (only planets that pass the safe-planet test until Harrow has N extractors) and `ferry_tank=1` (tank fabbers, which raise a teleporter in 91 s, not in 143).
 
+**How soon the other planets are settled.** Short games on the seven maps from both seats, to 615 s, with the version that later became the base of screen s10. Its first extractor away from home stands at 451 s and its first teleporter there at 504 s
+(medians of 14 games), and it has 46.9 extractors at 600 s against 34.7. With `gas_any=1`, which also lets a lone orbital fabber settle planets, it has 44.9 against 39.0 (12 games), so that stays off. Three more variants were planned and not
+played, because the series slowed the screen beside it.
+
 **Unit cannons decide most of the recorded wins.** In four of six recorded wins on these maps Sparks from Harrow's cannons stand within 150 of Q-Uber's Commander when it dies, and in two nothing does. Harrow has 4 to 19 cannons late in a
 game, and one costs only 5,600 metal in TITANS. By the unit specs 16 Slammers do 5,760 damage a second, 16 Sparks 1,280, and a Commander has 12,500 health.
 
