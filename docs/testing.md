@@ -82,11 +82,23 @@ The version is the tree with the SHA-256 `dcc05daf1a97321c4a4f559c3e9413d3299980
 | m1 | Absurd | Orbital | 36-10-2 | 77% | Yes, 2026-12-24 |
 | m1 | Q-Uber | Land | 29-18-1 | 61% | Yes, 2026-12-24 |
 | m1 | Q-Uber | Hybrid | 31-17 | 65% | Yes, 2026-12-24 |
-| m2a | Q-Uber | Orbital | 29-18-1 | 61% | Yes, 2026-12-24. Not in `develop` until a version also holds the five above |
+| m2a | Q-Uber | Orbital | 29-18-1 | 61% | Yes, 2026-12-24. m2b carries it into `develop` |
+| m2b | Absurd | Land | 48-0 | 100% | Yes, 2026-12-25 |
+| m2b | Absurd | Hybrid | 45-2-1 | 95% | Yes, 2026-12-25 |
+| m2b | Absurd | Orbital | 33-11-4 | 73% | Yes, 2026-12-25 |
+| m2b | Q-Uber | Land | 36-12 | 75% | Yes, 2026-12-25 |
+| m2b | Q-Uber | Hybrid | 30-18 | 62% | Yes, 2026-12-25 |
+| m2b | Q-Uber | Orbital | 31-15-2 | 67% | Yes, 2026-12-25 |
 
+- **m2b** is m2a with the four changes that screen s2 found, and a factory limit of its own for systems with one planet. It holds all six milestones, so it is the
+  version in `develop`. Against Q-Uber it scored 68% over the 144 games. SHA-256 `9897da8beb21e04d05c75e3b0a69d65231e4a882189c5dacf477105feb1b4207`.
+- **Its weakest maps against Q-Uber:** both games lost on Maginot, Devil's Causeway, and Blitz (Land), one of four won on Gargantuan (Hybrid), and one of six on EVAK
+  (Orbital).
 - **m2a** is orb4's base with the teleporter first on a new planet, and with the army that leaves 1.5 units for each extractor behind. In orb4, the games with those
   settings and without lasers or extra scouts went 6 of 8. That picked the version, and these 48 games are new ones. By map: Basilica 5 of 6; EVAK-TWO, Hemlock, Roc,
   Experiencia, and Scarred Sands 4; Duelist System 2.5; EVAK 2. SHA-256 `3a257ca7854828003f9f9617e046acf5dbe4d3708d1211c878cf946a95634833`.
+
+Notes on m1:
 
 - **Q-Uber on Land is close to the mark.** 60% of 48 games is 29 points, and m1 has 29.5. Chance alone moves such a score by 7% either way.
 - **Weakest maps:** both games lost on Demi-Mirum against Absurd, and on Haze, Hyde, Undergrowth, and Demi-Mirum against Q-Uber. Of the four games on each
@@ -626,6 +638,29 @@ standard error is 1.9 points, and no change passed 1.5 of them. So m2b stays as 
 | A lower `neural_data_mod` | -2.6 | -2.4 | -0.4 | -5.0 | `neural=0.7` |
 | More towers | -2.6 | -0.5 | -2.6 | -4.7 | `tower=0.1` |
 | Late factories at 25% metal | -2.6 | -3.1 | +2.1 | -6.8 | `late_m=0.25` |
+
+### The middle game: why m2b loses long games
+
+In the 144 games against Q-Uber, m2b won 81 of the 90 that ended within 20 minutes, and 17 of the 54 longer ones:
+
+| Length | Land | Hybrid | Orbital |
+|---|---|---|---|
+| Up to 15 minutes | 11 of 12 | 12 of 12 | 13 of 14 |
+| 15 to 20 minutes | 22 of 26 | 12 of 15 | 11 of 11 |
+| Longer | 3 of 10 | 6 of 21 | 8 of 23, a draw counted as half |
+
+In 23 of the 45 losses its army was worth more than 1.2 times Q-Uber's at 15 minutes. So it leads, doesn't finish, and is outgrown.
+
+- **It has no advanced economy.** The rule waits for 28 extractors, and raids keep it near 20. In the lost games on Clutch II, Kelvin, and Skaro it had no
+  advanced factory until 20 minutes or later, and no advanced extractors. Q-Uber had 5 to 11 advanced extractors by 16 minutes, and spent about 1.3 to 1.5 times
+  as much metal by 24.
+- **Even when the rule passes, the factory comes late.** In a debug game on Skaro only two fabbers could start it, and both were away on `AreaBuild` rounds of extractors
+  for about two minutes. With two helpers it then took about five minutes to build.
+- **It never has more than about 9 fabbers.** Q-Uber has 13 to 16 by 15 minutes.
+
+Five options deal with that: `age`, `mine_tank`, `adv_lo`, `deep_com` from the tenth factory on, and a higher `fab_max`. Their screen stops games at 25 minutes. The state
+then, with the income of both sides added, puts a won and a lost game in the right order 98% of the time on Land and Hybrid maps, and 94% on Orbital maps (games that were
+still on, 91 and 171).
 
 ## Settings of the recent versions
 
