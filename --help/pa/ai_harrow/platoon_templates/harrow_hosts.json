@@ -1,0 +1,222 @@
+{
+  "platoon_templates": {
+    "HarrowBand": {
+      "units": [
+        {
+          "unit_types": "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout - Heavy - Artillery - SelfDestruct",
+          "min_count": 0,
+          "max_count": 30,
+          "squad": "Close"
+        },
+        {
+          "unit_types": "(Tank | Bot) & Land & Offense & Heavy & Mobile & Custom58",
+          "min_count": 0,
+          "max_count": 30,
+          "squad": "Close"
+        },
+        {
+          "unit_types": "(Tank | Bot) & Land & Offense & Artillery & Mobile & Custom58",
+          "min_count": 0,
+          "max_count": 15,
+          "squad": "Artillery"
+        },
+        {
+          "unit_types": "Land & AirDefense & Mobile & Custom58",
+          "min_count": 0,
+          "max_count": 3,
+          "squad": "Escort"
+        },
+        {
+          "unit_types": "Bot & SelfDestruct & Mobile & Custom58",
+          "min_count": 0,
+          "max_count": 30,
+          "squad": "Suicide"
+        }
+      ]
+    },
+    "HarrowHost": {
+      "units": [
+        {
+          "unit_types": "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout - Heavy - Artillery - SelfDestruct",
+          "min_count": 0,
+          "max_count": 70,
+          "squad": "Close"
+        },
+        {
+          "unit_types": "(Tank | Bot) & Land & Offense & Heavy & Mobile & Custom58",
+          "min_count": 0,
+          "max_count": 70,
+          "squad": "Close"
+        },
+        {
+          "unit_types": "(Tank | Bot) & Land & Offense & Artillery & Mobile & Custom58",
+          "min_count": 0,
+          "max_count": 35,
+          "squad": "Artillery"
+        },
+        {
+          "unit_types": "Land & AirDefense & Mobile & Custom58",
+          "min_count": 0,
+          "max_count": 8,
+          "squad": "Escort"
+        },
+        {
+          "unit_types": "Bot & SelfDestruct & Mobile & Custom58",
+          "min_count": 0,
+          "max_count": 70,
+          "squad": "Suicide"
+        }
+      ]
+    },
+    "HarrowHorde": {
+      "units": [
+        {
+          "unit_types": "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout - Heavy - Artillery - SelfDestruct",
+          "min_count": 0,
+          "max_count": 160,
+          "squad": "Close"
+        },
+        {
+          "unit_types": "(Tank | Bot) & Land & Offense & Heavy & Mobile & Custom58",
+          "min_count": 0,
+          "max_count": 160,
+          "squad": "Close"
+        },
+        {
+          "unit_types": "(Tank | Bot) & Land & Offense & Artillery & Mobile & Custom58",
+          "min_count": 0,
+          "max_count": 80,
+          "squad": "Artillery"
+        },
+        {
+          "unit_types": "Land & AirDefense & Mobile & Custom58",
+          "min_count": 0,
+          "max_count": 20,
+          "squad": "Escort"
+        },
+        {
+          "unit_types": "Bot & SelfDestruct & Mobile & Custom58",
+          "min_count": 0,
+          "max_count": 160,
+          "squad": "Suicide"
+        }
+      ]
+    },
+    "HarrowCrossing": {
+      "units": [
+        {
+          "unit_types": "(Tank | Bot) & Land & Offense & Mobile & Custom58 - Scout - Titan",
+          "min_count": 3,
+          "max_count": 60,
+          "squad": "General"
+        },
+        {
+          "unit_types": "Land & AirDefense & Mobile & Custom58",
+          "min_count": 0,
+          "max_count": 6,
+          "squad": "Escort"
+        }
+      ]
+    },
+    "HarrowEyeLand": {
+      "units": [
+        {
+          "unit_types": "Scout & Land & Mobile & Custom58",
+          "min_count": 1,
+          "max_count": 1,
+          "squad": "General"
+        }
+      ]
+    },
+    "HarrowEyeAir": {
+      "units": [
+        {
+          "unit_types": "Scout & Air & Mobile & Custom58",
+          "min_count": 1,
+          "max_count": 1,
+          "squad": "General"
+        }
+      ]
+    },
+    "HarrowKites": {
+      "units": [
+        {
+          "unit_types": "Fighter & Air & Mobile & Custom58",
+          "min_count": 4,
+          "max_count": 60,
+          "squad": "General"
+        }
+      ]
+    },
+    "HarrowWatch": {
+      "units": [
+        {
+          "unit_types": "Fighter & Air & Mobile & Custom58",
+          "min_count": 2,
+          "max_count": 4,
+          "squad": "General"
+        }
+      ]
+    },
+    "HarrowRain": {
+      "units": [
+        {
+          "unit_types": "Bomber & Air & Mobile & Custom58",
+          "min_count": 6,
+          "max_count": 60,
+          "squad": "General"
+        }
+      ]
+    },
+    "HarrowHail": {
+      "units": [
+        {
+          "unit_types": "Gunship & Air & Mobile & Custom58",
+          "min_count": 4,
+          "max_count": 60,
+          "squad": "General"
+        }
+      ]
+    },
+    "HarrowFleet": {
+      "units": [
+        {
+          "unit_types": "Naval & Offense & Mobile & Custom58",
+          "min_count": 2,
+          "max_count": 60,
+          "squad": "General"
+        }
+      ]
+    },
+    "HarrowSky": {
+      "units": [
+        {
+          "unit_types": "Orbital & Fighter & Mobile & Custom58",
+          "min_count": 3,
+          "max_count": 40,
+          "squad": "General"
+        }
+      ]
+    },
+    "HarrowVolley": {
+      "units": [
+        {
+          "unit_types": "Structure & Factory & Artillery & Advanced",
+          "min_count": 1,
+          "max_count": 1,
+          "squad": "General"
+        }
+      ]
+    },
+    "HarrowArkyd": {
+      "units": [
+        {
+          "unit_types": "Orbital & Recon & Mobile & Custom58",
+          "min_count": 1,
+          "max_count": 1,
+          "squad": "General"
+        }
+      ]
+    }
+  }
+}

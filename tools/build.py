@@ -31,7 +31,7 @@ PARAMS = {
     "adv_mex": 28, "adv_one": 40, "adv_all": 0, "age": 0, "adv_lo": 2, "adv_fac": 4, "adv_metal": 0.25, "hands2": 4, "sink": 2, "sink_m": 0.65, "sink_adv": 10, "hold2": 5, "deep_n": 5, "deep_hi": 2,
     "poor": 0, "poor_fac": 6, "deep_com": 0, "dc_fac": 10, "dc_m": 0.0, "dc_hi": 3,
     # towers, radar, and scouts
-    "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "umb": 0.25, "umb_max": 4, "umb_com": 0, "umb_sky": 0, "umb_pre": 0, "umb_wall": 0, "umb_wall_r": 0.4, "umb_net": 0, "umb_net_mex": 10, "umb_gap": 220, "umb_net_n": 2, "umb_net_pri": 903, "anti": 1, "anti_mex": 20, "anti_all": 0, "anti_pri": 904, "radar_mex": 14,
+    "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "umb": 0.25, "umb_max": 4, "umb_com": 0, "umb_sky": 0, "umb_pre": 0, "umb_wall": 0, "umb_wall_r": 0.4, "umb_net": 0, "umb_net_mex": 10, "umb_gap": 220, "umb_net_n": 2, "umb_net_pri": 903, "fort": 0, "fort_mex": 25, "fort_pri": 904, "anti": 1, "anti_mex": 20, "anti_all": 0, "anti_pri": 904, "radar_mex": 14,
     "eyes": 1, "eyes_land": 0, "recon": 1,
     # the mix of units
     "inferno": 0.2, "spark": 0.6, "gren": 0.15, "van": 0.3, "frig": 0.4, "subs": 0.3, "aa_ratio": 4.0, "aa_panic": 10.0,
@@ -45,9 +45,9 @@ PARAMS = {
     "raid": 0, "raid_mex": 16, "raid_army": 0, "gas": 8, "gas_any": 0, "gas_mex": 24, "gas_fac": 8, "gas_guard": 0.0, "gate_any": 1, "gate_mex": 8, "gate_first": 1, "gate_pri": 985, "gate_two": 0, "sky": 48, "sky_free": 0,
     # a quiet home, where the enemy lives on another planet: what the army leaves goes into orbit. Off while quiet is 0
     "quiet": 0.0, "quiet_army": 8, "quiet_mex": 8, "rest_army": 0, "rest_fac": 0, "rest_air": 0, "quiet_adv": 0, "quiet_fab": 0,
-    "rest_mex": 0.0, "quiet_hands": 1, "quiet_com": 0, "quiet_mine": 0, "far_mine": 0,
+    "rest_mex": 0.0, "quiet_hands": 1, "quiet_com": 0, "quiet_com_hi": 0, "quiet_mine": 0, "far_mine": 0,
     "yard": 0, "yard_mex": 12, "yard_fab": 2, "lasers": 8, "laser_go": 4, "laser_home": 0.0, "escort": 2.0,
-    "yard_max": 0, "yard_bank": 0.25, "fleet": 0, "pads": 0,
+    "yard_max": 0, "yard_bank": 0.25, "fleet": 0, "pads": 0, "onward": 0,
     # unit cannons at a quiet home, and what they fire: slam, spark, or dox
     "quiet_cannon": 0, "cannon_all": 30, "cannon_pri": 906, "volley": "slam", "volley_fab": 0,
     # nuclear launchers at a quiet home, that hold their fire until nuke_need missiles are ready

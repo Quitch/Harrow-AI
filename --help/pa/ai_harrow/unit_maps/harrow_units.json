@@ -1,0 +1,208 @@
+{
+  "unit_map": {
+    "BasicMetalExtractor": {
+      "spec_id": "/pa/units/land/metal_extractor/metal_extractor.json"
+    },
+    "AdvancedMetalExtractor": {
+      "spec_id": "/pa/units/land/metal_extractor_adv/metal_extractor_adv.json"
+    },
+    "GeothermalPlant": {
+      "spec_id": "/pa/units/land/geothermal/geothermal.json"
+    },
+    "ControlModule": {
+      "spec_id": "/pa/units/land/control_module/control_module.json"
+    },
+    "BasicVehicleFactory": {
+      "spec_id": "/pa/units/land/vehicle_factory/vehicle_factory.json"
+    },
+    "BasicBotFactory": {
+      "spec_id": "/pa/units/land/bot_factory/bot_factory.json"
+    },
+    "HwVehicleWorks2": {
+      "spec_id": "/pa/units/land/vehicle_factory_adv/vehicle_factory_adv.json"
+    },
+    "HwBotWorks2": {
+      "spec_id": "/pa/units/land/bot_factory_adv/bot_factory_adv.json"
+    },
+    "HwPower": {
+      "spec_id": "/pa/units/land/energy_plant/energy_plant.json"
+    },
+    "HwPower2": {
+      "spec_id": "/pa/units/land/energy_plant_adv/energy_plant_adv.json"
+    },
+    "HwRadar": {
+      "spec_id": "/pa/units/land/radar/radar.json"
+    },
+    "HwFlakTower": {
+      "spec_id": "/pa/units/land/air_defense/air_defense.json"
+    },
+    "HwGunTower": {
+      "spec_id": "/pa/units/land/laser_defense/laser_defense.json"
+    },
+    "HwSmallTower": {
+      "spec_id": "/pa/units/land/laser_defense_single/laser_defense_single.json"
+    },
+    "HwBotFab": {
+      "spec_id": "/pa/units/land/fabrication_bot/fabrication_bot.json"
+    },
+    "HwTankFab": {
+      "spec_id": "/pa/units/land/fabrication_vehicle/fabrication_vehicle.json"
+    },
+    "HwBotFab2": {
+      "spec_id": "/pa/units/land/fabrication_bot_adv/fabrication_bot_adv.json"
+    },
+    "HwTankFab2": {
+      "spec_id": "/pa/units/land/fabrication_vehicle_adv/fabrication_vehicle_adv.json"
+    },
+    "HwDox": {
+      "spec_id": "/pa/units/land/assault_bot/assault_bot.json"
+    },
+    "HwSpark": {
+      "spec_id": "/pa/units/land/bot_tesla/bot_tesla.json"
+    },
+    "HwGrenadier": {
+      "spec_id": "/pa/units/land/bot_grenadier/bot_grenadier.json"
+    },
+    "HwStinger": {
+      "spec_id": "/pa/units/land/bot_aa/bot_aa.json"
+    },
+    "HwAnt": {
+      "spec_id": "/pa/units/land/tank_light_laser/tank_light_laser.json"
+    },
+    "HwInferno": {
+      "spec_id": "/pa/units/land/tank_armor/tank_armor.json"
+    },
+    "HwSpinner": {
+      "spec_id": "/pa/units/land/aa_missile_vehicle/aa_missile_vehicle.json"
+    },
+    "HwStryker": {
+      "spec_id": "/pa/units/land/attack_vehicle/attack_vehicle.json"
+    },
+    "HwSkitter": {
+      "spec_id": "/pa/units/land/land_scout/land_scout.json"
+    },
+    "HwLeveler": {
+      "spec_id": "/pa/units/land/tank_laser_adv/tank_laser_adv.json"
+    },
+    "HwVanguard": {
+      "spec_id": "/pa/units/land/tank_heavy_armor/tank_heavy_armor.json"
+    },
+    "HwStorm": {
+      "spec_id": "/pa/units/land/tank_flak/tank_flak.json"
+    },
+    "HwSlammer": {
+      "spec_id": "/pa/units/land/assault_bot_adv/assault_bot_adv.json"
+    },
+    "HwGate": {
+      "spec_id": "/pa/units/land/teleporter/teleporter.json"
+    },
+    "HwSilo": {
+      "spec_id": "/pa/units/land/nuke_launcher/nuke_launcher.json"
+    },
+    "HwCannon": {
+      "spec_id": "/pa/units/land/unit_cannon/unit_cannon.json"
+    },
+    "HwShield": {
+      "spec_id": "/pa/units/land/anti_nuke_launcher/anti_nuke_launcher.json"
+    },
+    "BasicAirFactory": {
+      "spec_id": "/pa/units/air/air_factory/air_factory.json"
+    },
+    "HwAirWorks2": {
+      "spec_id": "/pa/units/air/air_factory_adv/air_factory_adv.json"
+    },
+    "HwAirFab": {
+      "spec_id": "/pa/units/air/fabrication_aircraft/fabrication_aircraft.json"
+    },
+    "HwAirFab2": {
+      "spec_id": "/pa/units/air/fabrication_aircraft_adv/fabrication_aircraft_adv.json"
+    },
+    "HwFirefly": {
+      "spec_id": "/pa/units/air/air_scout/air_scout.json"
+    },
+    "HwHummingbird": {
+      "spec_id": "/pa/units/air/fighter/fighter.json"
+    },
+    "HwBumblebee": {
+      "spec_id": "/pa/units/air/bomber/bomber.json"
+    },
+    "HwPhoenix": {
+      "spec_id": "/pa/units/air/fighter_adv/fighter_adv.json"
+    },
+    "HwKestrel": {
+      "spec_id": "/pa/units/air/gunship/gunship.json"
+    },
+    "BasicNavalFactory": {
+      "spec_id": "/pa/units/sea/naval_factory/naval_factory.json"
+    },
+    "HwNavalWorks2": {
+      "spec_id": "/pa/units/sea/naval_factory_adv/naval_factory_adv.json"
+    },
+    "HwShipFab": {
+      "spec_id": "/pa/units/sea/fabrication_ship/fabrication_ship.json"
+    },
+    "HwShipFab2": {
+      "spec_id": "/pa/units/sea/fabrication_ship_adv/fabrication_ship_adv.json"
+    },
+    "HwNarwhal": {
+      "spec_id": "/pa/units/sea/frigate/frigate.json"
+    },
+    "HwOrca": {
+      "spec_id": "/pa/units/sea/destroyer/destroyer.json"
+    },
+    "HwBarracuda": {
+      "spec_id": "/pa/units/sea/attack_sub/attack_sub.json"
+    },
+    "HwLeviathan": {
+      "spec_id": "/pa/units/sea/battleship/battleship.json"
+    },
+    "OrbitalLauncher": {
+      "spec_id": "/pa/units/orbital/orbital_launcher/orbital_launcher.json"
+    },
+    "HwUmbrella": {
+      "spec_id": "/pa/units/orbital/ion_defense/ion_defense.json"
+    },
+    "HwArkyd": {
+      "spec_id": "/pa/units/orbital/radar_satellite/radar_satellite.json"
+    },
+    "HwFerry": {
+      "spec_id": "/pa/units/orbital/orbital_lander/orbital_lander.json"
+    },
+    "HwAvenger": {
+      "spec_id": "/pa/units/orbital/orbital_fighter/orbital_fighter.json"
+    },
+    "HwOrbFab": {
+      "spec_id": "/pa/units/orbital/orbital_fabrication_bot/orbital_fabrication_bot.json"
+    },
+    "HwJig": {
+      "spec_id": "/pa/units/orbital/mining_platform/mining_platform.json"
+    },
+    "HwAnchor": {
+      "spec_id": "/pa/units/orbital/defense_satellite/defense_satellite.json"
+    },
+    "HwRocket": {
+      "spec_id": "/pa/units/land/nuke_launcher/nuke_launcher_ammo.json"
+    },
+    "HwShieldRocket": {
+      "spec_id": "/pa/units/land/anti_nuke_launcher/anti_nuke_launcher_ammo.json"
+    },
+    "HwCommander": {
+      "unit_types": "Commander"
+    },
+    "HwFabs": {
+      "unit_types": "Fabber & Basic & Mobile & Custom58 - Orbital"
+    },
+    "HwLandFabs": {
+      "unit_types": "Fabber & Basic & Mobile & Land & Custom58 - Orbital"
+    },
+    "HwLandFabs2": {
+      "unit_types": "Fabber & Advanced & Mobile & Land & Custom58 - Orbital - SupportCommander"
+    },
+    "HwOrbFabs": {
+      "unit_types": "Orbital & Fabber & Mobile & Custom58"
+    },
+    "HwFabs2": {
+      "unit_types": "Fabber & Advanced & Mobile & Custom58 - Orbital - SupportCommander"
+    }
+  }
+}

@@ -9,7 +9,8 @@ Now in the Queller AI documentation (2026-12-24): G1 ([#446](https://github.com/
 G24, G27 and G32 ([#447](https://github.com/Quitch/Queller-AI/pull/447)); G2 ([#448](https://github.com/Quitch/Queller-AI/pull/448)); G28,
 G29, G30 and G31 ([#449](https://github.com/Quitch/Queller-AI/pull/449)), and G4, the rest of G21, G25 and G26
 ([#452](https://github.com/Quitch/Queller-AI/pull/452)), from the developers' answers of 2026-12-24. G7, G8, G13, G15, G17, G22, G23, G33, G34
-and G35 are in [#455](https://github.com/Quitch/Queller-AI/pull/455). Not asked yet: G18.
+and G35 are in [#455](https://github.com/Quitch/Queller-AI/pull/455). G36 to G48, and one line on G34, are in [#457](https://github.com/Quitch/Queller-AI/pull/457) (2026-12-25).
+Not asked yet: G18.
 
 ## Confirmed
 
@@ -341,7 +342,7 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
   that start point in two runs of six. An opening that waited for it built an air factory first.
 - Probable cause, not tested: the test starts from the base's rally spot, and that spot moves while the first base is set up.
 - What it means for an author: don't put it on the first naval factory. `CanDeployLandFromBase` false, and `CanFindPlaceToBuild` for the naval factory, are enough.
-  With those, six of six games opened with a naval factory.
+  With those, on three copies of the entry with different clearances (G37), six of six games opened with a naval factory.
 
 ### G37. `buffer` counts when a base is checked for room, and not in the direction one expects
 - Docs: "a base with no free spot for the unit's footprint is skipped, before the item's conditions are read". They don't say whether the entry's `buffer` is part
@@ -416,6 +417,8 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 - In whole games the same shows as 20 to 40 lasers that hover for 5 to 10 minutes, 200 to 1,300 from the enemy Commander, while enemy fighters shoot them.
 - Open question for the developers: what an orbital attack task needs before it picks a target, and why its group disbands.
 
+- Later on 2026-12-25 G49 corrected this: in most of these games a base was there, and Active. It was at the planet's centre.
+
 ### G45. No test sees a finished missile
 - Docs: with enough missiles ready the AI fires them all at once, and with fewer it can fire one at a base. So an author wants the group to form when two are ready. The
   two slot tests are for factory builds, and nothing says whether a unit count sees a missile.
@@ -445,3 +448,20 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
   covered 6.5 to 8 a second at the median, on both sides, though their specs say 10 for tanks and 14 to 20 for bots: a platoon travels as one group, and the way is longer than the straight line.
 - What it means for an author: an enemy teleporter on the far side of the home planet, 700 to 950 away, has two minutes before the army is there. Of 32 enemy teleporters on the planet of
   Harrow's Commander, one was reached by eight of its land units within a minute. It stood 275 from the Commander.
+
+### G49. Orbital units that arrive first put the base at the planet's centre, and then don't attack
+- Docs: the row "First base" says that a new unit on a planet with no AI base, where every spot is under more enemy than allied threat, puts the base at the planet's centre, and that the AI plays badly there from
+  then on. G44 went into the docs as "orbital groups need a live base there".
+- Seen on 2026-12-25, build 124757, Harrow v Q-Uber on six systems where each army has its own planet, with `debug` on and tests that only log. A script put 12 orbital lasers and 30 Avengers over the enemy's planet at 200 s:
+  - in the games where they hover, `BaseStatus` of the main base is Active. `UnitCountAroundBase` finds no enemy structure within 300 of the base, and always some within 620, on planets of radius 400 to 520.
+    Only a base at the centre is that far from everything.
+  - `CanAttackWithPoolUnits` never passes there, and the count of units in the pool jumps up and down by half, because the group forms and disbands at every check.
+  - with two land fabbers put there 15 s earlier the test passes for moments, and the Commander died in 5 of 12 games, against 1 of 12.
+- In whole games the same happens over third planets: 39 lasers stood idle over one of them, with its base at the centre.
+- What it means for an author: until the mistake is fixed in the game, have something land before the strike group, or send the group to a planet where the AI already has a base on the ground.
+
+### G50. The planet that asks for orbital units first keeps them
+- Docs: the order of the planets in `TransferOrbitalToPlanet` is described (the enemy Commander's planet comes second). Nothing says what happens to the group after the trip.
+- Seen on 2026-12-25, build 124757, in six whole games to 1,700 s. Lasers left for a third planet as soon as it asked, before the enemy Commander's planet did, and stayed there for the rest of the game: no
+  build on that planet had a reason to send them on.
+- What works: a second `TransferOrbitalToPlanet` build for planets with neither Commander on them. Nearly all lasers then came to the enemy Commander's planet, which asked in 95 to 100% of the checks.

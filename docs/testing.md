@@ -832,10 +832,10 @@ What was tried on the seven maps, on 2026-12-25:
 | A quiet home: while the enemy lives elsewhere, no more land army than holds the planet, and more fabbers, extractors, and ferries | `quiet=0.15 rest_army=15 rest_fac=5 rest_mex=0.6 quiet_fab=36 quiet_mine=14 far_mine=16 quiet_adv=20 ferry=4` | income at 950 s 752 metal a second, against 402 for m2c and 650 for Q-Uber |
 | The same with an orbital factory, lasers, and Avengers | `yard=1 yard_max=6 lasers=40 laser_go=10 escort=3` | about half of the games won, up from 0-14. Most wins come from the larger economy, not from the lasers |
 
-**Why the lasers fail.** In recordings 20 to 40 orbital lasers hover for 5 to 10 minutes over the enemy's planet, 200 to 1,300 from the Commander, and enemy fighters shoot them. A test
+**Why the lasers fail, first look.** In recordings 20 to 40 orbital lasers hover for 5 to 10 minutes over the enemy's planet, 200 to 1,300 from the Commander, and enemy fighters shoot them. A test
 bench found the cause: a copy of the runner in which a script puts chosen units on the map. Twelve lasers and 40 Avengers over the enemy's planet killed the Commander in none
-of about 24 games, and with two land fabbers of Harrow's on the ground near them in 10 of 12 games. Orbital groups attack only from a planet where the AI has a live
-base ([gap G44](documentation-gaps.md)). Harrow's own strike force, sent from home against four Umbrellas and 20 fighters, killed the Commander in 2 of 12 games within ten minutes.
+of about 24 games, and with two land fabbers of Harrow's on the ground near them in 10 of 12 games. The cause is further down: the AI puts its base there
+at the planet's centre ([gap G49](documentation-gaps.md)). Harrow's own strike force, sent from home against four Umbrellas and 20 fighters, killed the Commander in 2 of 12 games within ten minutes.
 
 **A nuclear strike needs no base there.** One missile takes 10,890 of a Commander's 12,500 health, so two at once kill it, and in 50 games on these maps Q-Uber almost never had an
 anti-nuke. On the bench two launchers put at Harrow's home at 290 s killed the Commander by 900 s in 6 of 12 games, and in 10 of the 12 the first strike took 31 to 45 structures. Both missiles must be
@@ -853,13 +853,42 @@ Dox they killed it in none of 6 each, with a fabber in each load in 2 of 6 (Spar
 six cannons with fabbers, and six cannons with `quiet_adv=12` won 2 each: 6 of 21. The first cannon stands at 690 to 990 s.
 
 **A teleporter on the enemy's planet and 60 Sparks at home at 400 s aren't enough either:** 2 kills of 18 by 800 s, at 440 and 513 s, and none of 6 with three scouts that show where the Commander is. In
-some games the far teleporter is lost before the army comes, in some the army goes to a third planet, and in the rest 40 or more arrive and die. Whole games have neither at 400 s, so this wasn't built.
+some games the far teleporter is lost before the army comes, in some the army goes to a third planet, and in the rest 40 or more arrive and die. Whole games have neither at 400 s. With 200 land units
+at home at 700 s and a teleporter 400 from the enemy Commander, no game of 6 was won by 1,000 s, and with ten lasers, 20 Avengers, and that teleporter one of 6. So this wasn't built.
 
 **How Harrow dies there.** Eight recorded games of `d2` (the quiet home with cannons, more Umbrellas round the Commander, and an anti-nuke). In all three losses looked at, an orbital
 fabber of Q-Uber's raised a teleporter on Harrow's home planet, 450 to 850 from the Commander, and 75 to 750 land units came through it. Q-Uber tries this all the time: 32 such teleporters in seven games,
 the first at 280 to 630 s. Most fall before anything comes. Harrow has 60 to 100 land units at home and starts for the teleporter within 15 s of seeing it, but they need two minutes to cross the planet
 ([gap G48](documentation-gaps.md)). Its Avengers kill an orbital fabber within 30 to 60 s, and the teleporter takes 22 s to build. Harrow's own wins in these games came from orbital lasers, once
 an orbital fabber of its own stood on the enemy's planet.
+
+**More Umbrellas against such landings** (`umb_net=16 umb_gap=200 sky_free=4`, series e1, seven games each, one of them stopped early): 2 wins of 7, and the same version without them 2 of 7.
+
+**Why the lasers fail, second look.** With `probe=1` and `debug` on, the AI's own tests show where its main base is. In the games where 12 lasers hover without attacking, the main base on the enemy's
+planet is Active, no enemy structure stands within 300 of it, and some always stand within 620: it is at the planet's centre. The AI puts it there by mistake when a unit appears
+where every spot is under threat, `CanAttackWithPoolUnits` then never passes, and the group forms and disbands at each check. A base that is on the surface but close to the enemy ends the same
+way on some maps. What was put on the ground 15 s before the lasers, for 12 lasers and 30 Avengers over the enemy's planet:
+
+| At | What came first | Commanders killed, of 6 |
+|---|---|---|
+| 200 s | nothing | 0, 1 |
+| 200 s | two land fabbers | 3, 2 |
+| 200 s | nothing, with Avengers in the laser group | 1 |
+| 200 s | two land fabbers, with Avengers in the laser group | 2 |
+| 200 s | nothing, with the task `Nuke`, `Scout`, `OrbitalRecon`, `Patrol`, or `GiveUp` in place of `OrbitalLaserAttack` | 0, 0, 0, 1, 0 |
+| 700 s | nothing | 0 |
+| 700 s | three fabbers | 1 |
+| 700 s | a teleporter | 0 |
+| 700 s | three solar arrays | 0 |
+| 700 s | a teleporter and fabbers | 1 |
+| 700 s, far side of the planet | nothing, three fabbers, a teleporter with fabbers, a teleporter with two orbital fabbers | 0, 0, 0, 2 |
+
+So a base helps at 200 s and hardly at 700, when Q-Uber has fighters and Umbrellas.
+
+**Most lasers never get to the enemy's Commander.** In six whole games with these probes to 1,700 s (two wins and four draws) they answer the request of a third planet first and stay there: on
+Piratical 39 of them stood idle over a planet with its base at the centre. The option `onward` sends lasers on from such a planet once `onward` of them are in the pool. With `onward=1` nearly all
+of them reach the enemy's Commander, and it changes nothing: no win in six games (three losses), against none in six without (two losses). 8 to 24 lasers stay over that planet for minutes and
+are shot down. In one game on Zaphod Harrow had twice Q-Uber's extractors, lost 84 thousand metal of lasers, and didn't finish. `onward` is off.
 
 Other things seen in recordings of m2c on systems with several planets:
 

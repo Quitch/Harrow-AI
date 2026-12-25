@@ -58,6 +58,8 @@ class Platoons:
         one.update({name: squad for option, name, squad in options if p[option]})
         orbit = {"HarrowBeams": {"units": [row(self.beams, 1, 20)]},
                  "HarrowConvoy": {"units": [row(self.beams, p["laser_go"], 20), row(self.orbital_fighters, 0, 60)]}} if p["yard"] else {}
+        if p["onward"]:
+            orbit["HarrowOnward"] = {"units": [row(self.beams, p["onward"], 40), row(self.orbital_fighters, 0, 60)]}
         if p["nuke"]:
             orbit["HarrowStrike"] = {"units": [row(SILOS, p["nuke_need"], p["nuke_need"])]}
         return {
@@ -111,6 +113,9 @@ class Platoons:
                 [enemy_commander("<="), yes("OtherPlanetNeedsOrbitalUnitAssistance"), pool(self.beams, ">=", p["laser_go"])]]),
             form("Beams", "HarrowBeams", 340, "OrbitalLaserAttack", [
                 [pool(self.beams, ">=", 1), NO_COMMANDER], [pool(self.beams, ">=", 1), ENEMY_HERE, enemy_ratio(">=", p["laser_home"])]])] if p["yard"] else []
+        if p["onward"]:   # a third planet asks first, and the lasers would stay there. The enemy Commander's planet ranks above it once a base of ours stands there
+            beams.append(form("Onward", "HarrowOnward", 350, "TransferOrbitalToPlanet", [
+                [pool(self.beams, ">=", p["onward"]), NO_COMMANDER, enemy_commander("<="), yes("OtherPlanetNeedsOrbitalUnitAssistance")]]))
         # the attack test passes for a few seconds a minute, even with the enemy's fighters over the planet all the time, and the group waits in the pool
         target = yes("EnemyOrbitalPresenceOnPlanet") if p["sky_free"] else no("CanAttackWithPoolUnits", string0=ORBIT)
         return beams + [form("Sky", "HarrowSky", 230, "OrbitalFighterAttack", [[pool(self.orbital_fighters, ">=", max(4, p["sky_free"])), target]])]
@@ -165,13 +170,15 @@ class Platoons:
             return []
         steps = (
             ("X", EXTRACTORS, (1, 4, 8, 12, 16, 24, 32)), ("F", FABBERS, (1, 2, 4, 8)), ("W", WORKS, (1, 2, 4, 8, 16)), ("N", self.army, (1, 10, 40, 100)),
-            ("T", GATES, (1,)), ("P", PADS, (1,)), ("L", "Orbital & LaserPlatform & Mobile", (1, 4, 8)), ("S", "Orbital & Fighter & Mobile", (1, 10, 30)), ("C", "Commander", (1,)))
+            ("T", GATES, (1,)), ("P", PADS, (1,)), ("L", "Orbital & LaserPlatform & Mobile", (1, 4, 8, 16, 24)), ("S", "Orbital & Fighter & Mobile", (1, 10, 30)), ("C", "Commander", (1,)))
         found = [("%s%d" % (tag, n), count(types, ">=", n - 0.01, False)) for tag, types, numbers in steps for n in numbers]
         # a probe identical to a real test logs nothing, so each has a value that no real one has
         tests = {"E1": "EnemySurfacePresenceOnPlanet", "A1": "EnemyOrbitalPresenceOnPlanet", "B1": "PresenceOnOtherPlanet", "H1": "PlanetWithoutPresence",
                  "Q1": "PlanetWithoutFabberWithTeleporter", "R1": "OtherPlanetCanReceiveLandUnitAssistance", "D1": "ThisPlanetNeedsLandUnitAssistance",
                  "V1": "WantCommanderOffPlanet", "J1": "OtherPlanetNeedsOrbitalUnitAssistance", "K1": "ThisPlanetNeedsOrbitalUnitAssistance"}
         found += [(tag, yes(name, value0=9001)) for tag, name in tests.items()]
+        # a base at the planet's centre, where the engine puts one by mistake, has no enemy structure within 300 and all of them within 620
+        found += [("O%d" % (reach // 100), check("UnitCountAroundBase", string0="Enemy", unit_type_string0="Structure", compare0=">=", value0=reach, value1=3)) for reach in (300, 620)]
         found += [("G1", count_all(GATES, ">=", 0.98)), ("U1", dict(enemy_commander(), value1=9001)), ("I1", enemy_ratio("<", 0.151))]
         if self.p["probe"] > 1:   # what is stored, and what comes in for each unit spent
             stores = (("M", "MetalStorageFrac"), ("E", "EnergyStorageFrac"))

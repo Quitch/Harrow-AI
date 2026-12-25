@@ -1,7 +1,7 @@
 """What the Commander and the fabbers build"""
 from conditions import (
     ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, ANCHORS, BEAMS, BOT_WORKS, CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_BODY,
-    FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, HEAVY_WORKS, HERE, HOME_ARMY, JIGS, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
+    FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, GUN_TOWERS, HEAVY_WORKS, HERE, HOME_ARMY, JIGS, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
     NO_LAND, NO_METAL_SPOT, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS,
     SHIPS, SILOS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, check, count, count_all, enemy_ratio, energy_banked, energy_below, entry,
     metal_banked, no, place, pool, quiet, raiders_near, ratio, rules, sailing, seen, value, yes)
@@ -161,9 +161,10 @@ class Fabbers:
                       helpers=(0, p["dc_hi"]), sort="FromBuilder", placement=free)] if p["deep_com"] else []
         # AreaBuild holds a fabber for a round of many spots, and only a tank fabber can start the heavy works
         crews = (("Mine", ["HwBotFab", "HwAirFab", "HwShipFab"], True), ("Mine Tank", ["HwTankFab"], False)) if p["mine_tank"] else (("Mine", BASIC, True),)
+        stay = [count(EXTRACTORS, "<", p["quiet_com_hi"])] if p["quiet_com_hi"] else []   # then it goes home, where its towers are
         if p["quiet_com"]:   # it stands still at a quiet home, with the strongest build arm that needs no factory
             rich.append(entry("Deep Mine Commander Quiet", "AdvancedMetalExtractor", 873, COMMANDER, [
-                self.calm_home + [ADVANCED_SPOT, count(EXTRACTORS, ">=", p["quiet_com"]), metal_banked(0.3)]], sort="FromBuilder", placement=free))
+                self.calm_home + [ADVANCED_SPOT, count(EXTRACTORS, ">=", p["quiet_com"]), metal_banked(0.3)] + stay], sort="FromBuilder", placement=free))
         more = []   # an entry's number holds for every planet together
         if p["quiet_mine"]:
             more.append(entry("Mine Quiet", "BasicMetalExtractor", 859, BASIC, [self.calm_home + [METAL_SPOT]], n=p["quiet_mine"], sort=p["mine_sort"],
@@ -461,6 +462,10 @@ class Fabbers:
             out.append(entry("Umbrella Net", "HwUmbrella", p["umb_net_pri"], ANY, [
                 self.calm_home + [HERE, count(EXTRACTORS, ">=", p["umb_net_mex"]), count(UMBRELLAS, "<", p["umb_net"]), place("HwUmbrella")]], n=p["umb_net_n"],
                              helpers=(1, 3), sort="FromBuilder", placement=rules("FromBaseCenter", near=(EXTRACTORS, 50), apart=(UMBRELLAS, p["umb_gap"]))))
+        if p["fort"]:   # the enemy's army comes to a quiet home by teleporter, and only the Commander's death loses the game
+            out.append(entry("Fort", "HwGunTower", p["fort_pri"], BASIC, [
+                self.calm_home + [HERE, count(EXTRACTORS, ">=", p["fort_mex"]), count(GUN_TOWERS, "<", p["fort"]), place("HwGunTower")]], n=2, helpers=(1, 3),
+                             placement=rules(near=("Commander", 60), apart=(GUN_TOWERS, 12))))
         if p["umb"]:
             out.append(entry("Umbrella Field", "HwUmbrella", 846, ANY, [
                 [*sign, ratio(UMBRELLAS, WORKS, "<", p["umb"]), count(UMBRELLAS, "<", p["umb_max"]), place("HwUmbrella")]
