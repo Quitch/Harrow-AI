@@ -957,7 +957,7 @@ Short games on the seven maps from both seats (14 each, to 560 s; the first two 
 
 `mine_up=60` puts the extractor builds above factories, Umbrellas, and launch pads, and below the power emergencies.
 
-**Whole games with this economy** (series t4: t3's settings with `yard_mex=40 rich_mex=40 umb_mex=16 mine_up=60`, seven maps, both seats, to 3,600 s): 5-7. Two of the 14 games are void, because one side's
+**Whole games with this economy** (series t4: t3's settings with `yard_mex=40 rich_mex=40 umb_mex=16 mine_up=60`, seven maps, both seats, to 3,600 s): 4-8. Two of the 14 games are void, because one side's
 Commander never got an order. Harrow has the larger economy at 600 s in nearly all of them, and still loses. On Gaf it lost at 1,872 s with 201 extractors, 2,900 land units, and 40 lasers against 21 extractors and 440 land units. Four
 recorded games of the same version show why: its lasers get to the enemy's planet in groups of 9 to 23, hover there 900 to 1,200 from the Commander for as long as the game goes on, and are shot down. The land army stays at home.
 
