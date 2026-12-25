@@ -14,8 +14,8 @@ LAND_UNITS = "Mobile & Land & Offense"
 FIGHTERS = "Fighter & Air & Mobile"
 
 
-def make(name, key, priority, builders, groups, n=-1, shared=None):
-    return entry(name, key, priority, builders, groups, n=n, shared=shared, sort=None)
+def make(name, key, priority, builders, groups, n=-1, shared=None, helpers=(0, 0)):
+    return entry(name, key, priority, builders, groups, n=n, shared=shared, sort=None, helpers=helpers)
 
 
 class Factories:
@@ -187,7 +187,7 @@ class Factories:
             stock = [quiet(p) + [count(ORBITAL_FIGHTERS, "<", p["fleet"])]] if p["fleet"] else []
             out += [
                 make("Yard Hands", "HwOrbFab", 514, PAD, [quiet(p) + [count(EXTRACTORS, ">=", p["yard_mex"]), count(ORBITAL_FABBERS, "<", p["yard_fab"])]], n=1),
-                make("Beam", "HwBeam", 500, YARD, [[count_all(BEAMS, "<", p["lasers"], True), *saving(p)]]),
+                make("Beam", "HwBeam", 500, YARD, [[count_all(BEAMS, "<", p["lasers"], True), *saving(p)]], helpers=(0, p["beam_help"])),
                 make("Avenger Convoy", "HwAvenger", 445, PAD, [convoy] + stock), make("Avenger Yard", "HwAvenger", 510, YARD, [convoy])]
         if p["sky"]:
             known = yes("EnemyOrbitalPresenceOnPlanet")
@@ -204,15 +204,15 @@ class Factories:
         if not self.p["won_cannon"] and not self.p["quiet_cannon"]:
             return []
         # the first unit of each load: a fabber on the enemy's planet raises a teleporter, and lets the groups in orbit attack there
-        hands = [make("Volley Hands", "HwBotFab", 540, CANNON, [[yes("FactorySlotsEmpty", string0="harrow-cannon")]])] if self.p["volley_fab"] else []
+        hands = [make("Volley Hands", "HwBotFab", 540, CANNON, [[yes("FactorySlotsEmpty", string0="harrow-cannon")]], helpers=(self.p["volley_min"], self.p["volley_help"]))] if self.p["volley_fab"] else []
         if self.p["volley"] != "slam":
-            return hands + [make("Volley", {"spark": "HwSpark", "dox": "HwDox"}[self.p["volley"]], 520, CANNON, [saving(self.p) or [always()]])]
+            return hands + [make("Volley", {"spark": "HwSpark", "dox": "HwDox"}[self.p["volley"]], 520, CANNON, [saving(self.p) or [always()]], helpers=(self.p["volley_min"], self.p["volley_help"]))]
         return hands + [make("Volley Slammer", "HwSlammer", 520, CANNON, [[always()]]), make("Volley Inferno", "HwInferno", 500, CANNON, [[always()]])]
 
     def missiles(self):
         """Every kind of launcher needs a string of its own, or a full one of another kind answers for one that has room"""
         p = self.p
-        out = [make("Shield Rocket", "HwShieldRocket", 500, ["HwShield"], [[yes("FactoryHasOpenSlot", string0="harrow-shield")]])] if p["anti"] else []
+        out = [make("Shield Rocket", "HwShieldRocket", 500, ["HwShield"], [[yes("FactoryHasOpenSlot", string0="harrow-shield")]], helpers=(0, p["rocket_help"]))] if p["anti"] else []
         if p["nuke"]:   # a group fires the first missile it has, so its launchers start theirs together
-            out.append(make("Rocket", "HwRocket", 500, ["HwSilo"], [[count(SILOS, ">=", p["nuke_need"], False), yes("FactoryHasOpenSlot", string0="harrow-silo")]]))
+            out.append(make("Rocket", "HwRocket", 500, ["HwSilo"], [[count(SILOS, ">=", p["nuke_need"], False), yes("FactoryHasOpenSlot", string0="harrow-silo")]], helpers=(0, p["rocket_help"])))
         return out

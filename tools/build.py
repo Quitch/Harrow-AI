@@ -49,7 +49,7 @@ PARAMS = {
     "yard": 0, "yard_mex": 12, "yard_fab": 2, "lasers": 8, "laser_go": 4, "laser_home": 0.0, "escort": 2.0,
     "yard_max": 0, "yard_bank": 0.25, "fleet": 0, "pads": 0, "onward": 0,
     # unit cannons at a quiet home, and what they fire: slam, spark, or dox
-    "quiet_cannon": 0, "cannon_all": 30, "cannon_pri": 906, "volley": "slam", "volley_n": 1, "volley_fab": 0,
+    "quiet_cannon": 0, "cannon_all": 30, "cannon_pri": 906, "volley": "slam", "volley_n": 1, "volley_fab": 0, "volley_help": 0, "volley_min": 0, "beam_help": 0, "rocket_help": 0,
     # planet engines, from so many extractors on: halley_crew advanced fabbers build them where neither Commander is.
     # halley_home: at home too, once two gates stand, and the Commander leaves through one when they are done.
     # halley_basic: so many basic fabbers there, which build more for their metal than advanced ones.
