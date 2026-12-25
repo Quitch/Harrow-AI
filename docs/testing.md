@@ -1043,6 +1043,19 @@ How the loser's Commander died, from the unit counts every 30 s:
 
 So well over half of Harrow's losses come while its economy is whole, and often larger than Q-Uber's. From 1,200 s on Harrow also leaves 25 to 34% of its metal unspent (77 to 83% spent before, 75% from 1,200 to 1,500 s, 66% after). Q-Uber spends 67 and 62%.
 
+**What twelve cannons do from 1,000 s on.** A bench game on each of Zaphod, Gaf, Monday Night, Pax, Piratical, and Demon's Den: a script puts 12 cannons and eight advanced power plants at Harrow's home at 1,000 s, and the game goes on to 1,700 s.
+
+| Load, and cannons that fire together | Q-Uber's Commander dead by 1,700 s | Q-Uber's extractors at 1,000 and 1,690 s (means of the games that lasted) |
+|---|---|---|
+| Sparks, each cannon alone | 1 of 6 | 62 and 57 |
+| Slammers, each alone | 1 of 6 | 90 and 146 |
+| Sparks, six together | 2 of 6 | 77 and 163 |
+| Slammers, six together | 0 of 6 | 85 and 131 |
+
+Few loads reach the Commander, which fits the rule that a cannon doesn't aim within 200 of a known Umbrella: Q-Uber has 2 to 19 of them. But single loads of Sparks, 1,300 to 1,750 of them a game, stop Q-Uber's growth, and Harrow then
+has 94 to 208 extractors at the end of the five games that lasted. A load of Sparks costs 1,680 metal and takes a cannon's own build arm 37 s, a load of Slammers 8,000 and 178 s. So the next version keeps the Sparks, fired alone, and has more
+cannons sooner.
+
 **Annihilator ends by itself at 2,531 s.** All five games there that lasted so long ended at that second with both Commanders dead, and that happened on no other map. Its two planets probably collide. It is only a development map.
 
 Other things seen in recordings of m2c on systems with several planets:
