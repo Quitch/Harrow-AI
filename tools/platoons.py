@@ -1,6 +1,6 @@
 """Which groups the units form, and what each group does"""
 from conditions import (
-    CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, GATES, NO_ENEMY_HERE, PADS, SILOS, WORKS, check, count, count_all, enemy_commander, enemy_ratio, no, pool, ratio, seen, value, yes)
+    CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, GATES, MANY_PLANETS, NO_ENEMY_HERE, PADS, SILOS, WORKS, check, count, count_all, enemy_commander, enemy_ratio, no, pool, ratio, seen, value, yes)
 
 SURFACE, SKY, ORBIT = "WL_AnySurface", "WL_Air", "WL_Orbital"
 NO_COMMANDER = count("Commander", "<", 1)
@@ -99,6 +99,8 @@ class Platoons:
             form("Kites Support", "HarrowKites", 261, "FighterAttack", [[pool(self.fighters, ">=", 4), support]]),
             form("Watch", "HarrowWatch", 262, "Patrol", [[pool(self.fighters, ">=", 2)]], n=2),
             form("Rain", "HarrowRain", 250, "BomberAttack", [[pool(self.bombers, ">=", self.p["rain"]), bomb]]),
+            *([form("Rain Guard", "HarrowRain", 252, "BomberAttack", [
+                [MANY_PLANETS, enemy_commander("<="), pool(self.bombers, ">=", self.p["rain_home"]), bomb]])] if self.p["quiet_bombs"] else []),
             form("Hail", "HarrowHail", 251, "BomberAttack", [[pool(self.gunships, ">=", 5), bomb]]),
         ]
 

@@ -1,7 +1,7 @@
 """What the factories build"""
 from conditions import (
     AIR_FABBERS, BEAMS, DEEP_EXTRACTORS, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, HEAVY_WORKS, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS,
-    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, RAIDERS_AIR, ROOM_LEFT, SEA, SEA_FABBERS, SILOS, UNREACHED_SPOT, WARSHIPS, always, awake, count, count_all, enemy_ratio, entry, quiet, ratio, sailing, seen, yes)
+    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, RAIDERS_AIR, ROOM_LEFT, SEA, SEA_FABBERS, SILOS, UNREACHED_SPOT, WARSHIPS, always, awake, count, count_all, enemy_commander, enemy_ratio, entry, quiet, ratio, sailing, seen, yes)
 
 BOT, TANK, AIR, SHIP = ["BasicBotFactory"], ["BasicVehicleFactory"], ["BasicAirFactory"], ["BasicNavalFactory"]
 TANK_2, AIR_2, SHIP_2 = ["HwVehicleWorks2"], ["HwAirWorks2"], ["HwNavalWorks2"]
@@ -125,7 +125,16 @@ class Factories:
                 [seen(RAIDERS_AIR), count(FIGHTERS, "<", 8)], [count(FIGHTERS, "<", 2)],
                 [seen(RAIDERS_AIR), ratio(FIGHTERS, "Bomber & Air & Mobile", "<", 1.0)]]),
             make("Bumblebee", "HwBumblebee", 400, AIR, bombs),
+            *self.guard_bombers(),
         ]
+
+    def guard_bombers(self):
+        """The enemy's orbital fabber raises a teleporter on the far side of a quiet home. Bombers get there in time, the army needs two minutes."""
+        p = self.p
+        if not p["quiet_bombs"]:
+            return []
+        return [make("Bumblebee Guard", "HwBumblebee", 415, AIR, [
+            [MANY_PLANETS, enemy_commander("<="), count(EXTRACTORS, ">=", p["quiet_mex"]), count("Bomber & Air & Mobile", "<", p["quiet_bombs"])]])]
 
     def sea_units(self):
         p = self.p

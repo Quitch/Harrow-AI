@@ -893,6 +893,38 @@ Piratical 39 of them stood idle over a third planet. The option `onward` sends l
 of them reach the enemy's Commander, and it changes nothing: no win in six games (three losses), against none in six without (two losses). 8 to 24 lasers stay over that planet for minutes and
 are shot down. In one game on Zaphod Harrow had twice Q-Uber's extractors, lost 84 thousand metal of lasers, and didn't finish. `onward` is off.
 
+**Screen s8** (112 games to 1,500 s on the seven maps, each a mix of eight changes to the quiet home): one map counts as one block, and a game still open at 1,560 s counts half. The base has no orbital factory and no
+cannons.
+
+| Change | Settings | Score | Income against Q-Uber's | Wins with, without |
+|---|---|---|---|---|
+| Unit cannons | `quiet_cannon=6 volley=spark cannon_all=12` | +0.11 ±0.05 | +14% ±19 | 5, 0 |
+| The first advanced factory after 12 extractors, not 20 | `quiet_adv=12` | +0.05 ±0.05 | +23% ±19 | 4, 1 |
+| Avengers go when any enemy orbital unit is known | `sky_free=4` | 0.00 ±0.05 | -28% ±19 | 2, 3 |
+| Smaller groups cross | `cross_keep=0.4 cross_go=12 cross_home=30` | -0.02 ±0.05 | +1% ±19 | 3, 2 |
+| An Umbrella net | `umb_net=16 umb_com=6 umb_gap=200` | -0.04 ±0.05 | -29% ±19 | 1, 4 |
+| A larger army at the quiet home | `rest_army=40 rest_mex=1.2` | -0.05 ±0.05 | -14% ±19 | 2, 3 |
+| An orbital factory | `yard=1` | -0.05 ±0.05 | -26% ±19 | 1, 4 |
+| More fabbers on extractors | `quiet_mine=24 far_mine=28` | -0.07 ±0.05 | -41% ±19 | 2, 3 |
+
+Of the 112 games Harrow lost 35 and won 5 within 1,500 s. In all losses that were looked at Q-Uber has two to a hundred times Harrow's land army when the Commander dies, and at least one teleporter. Annihilator is the
+worst map (10 of 16 lost).
+
+**Bombers against a teleporter on the home planet.** On the bench, an enemy teleporter was put on Harrow's home planet at 800 s, 750 from its Commander, with 100 extra tanks at Q-Uber's home. Six maps each:
+
+| Harrow also gets, 15 s earlier | Seconds until the teleporter fell (six maps) | Lost by 1,200 s |
+|---|---|---|
+| nothing | 10, 93, 112, 245, 328, 358 | 1 |
+| 12 bombers (too few to start: the attack asked for 20) | 10, 63, 84, 107, 108, 235 | 0 |
+| 24 bombers | 10, 11, 24, 34, 102, and one game not finished | 0 |
+| 3 orbital lasers | 53, 63, 104, 110, 147, over 398 | 0 |
+
+Harrow builds no bombers at a quiet home. The options `quiet_bombs=14` and `rain_home=6` keep 14 there, and they attack from six on. With them, and nothing extra, the teleporter fell after 11, 22, 32, 53, 137,
+and 474 s (one loss by 1,300 s).
+
+**The same is why Harrow's own teleporters fail.** One put on Q-Uber's planet at 900 s, 800 from its Commander, with 200 more tanks at Harrow's home, fell within 21 s in four of six games, and
+after 43 and 176 s in the others. In the samples Q-Uber has 12 bombers at 600 s and 32 at 1,080 (means of 74 games). Two or four Anchors over the teleporter live for 200 s and more, but the teleporter still falls after 52 s (median of 12).
+
 Other things seen in recordings of m2c on systems with several planets:
 
 - **Armies go to and fro.** Up to 40 to 45% of the units that cross a teleporter cross again, where two planets both ask for an army.

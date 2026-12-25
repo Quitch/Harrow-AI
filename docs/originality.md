@@ -108,6 +108,7 @@ still chosen here, and kept or dropped on its own result. Settings that were dro
 | Harrow's Commander has nothing to build in 80 to 94% of its checks from 300 to 600 s (Harrow's own debug log) | `quiet_com`: it builds advanced extractors at a quiet home | in test |
 | No game: from the documentation of the `UnitCannon` task and the unit specs | `quiet_cannon`, `volley`: cannons that fire Sparks, the best of three loads on the bench | 6-15 in whole games, off |
 | In recorded games (2026-12-25) an orbital fabber of Q-Uber's raises a teleporter on Harrow's home planet, 32 times in seven games, and its army comes through | `umb_net`: an Umbrella near extractors wherever none is within its 200 range, and `sky_free`: Avengers go when any enemy orbital unit is known here | 2 of 7, as without them: off |
+| Q-Uber keeps 12 to 32 bombers at home, and Harrow's teleporters on its planet fall within about 20 s (unit counts and bench games, 2026-12-25) | `quiet_bombs`, `rain_home`: 14 bombers at a quiet home, that attack from six on. The numbers are from the unit specs (a teleporter has 7,000 health, a bomber drops 75 a bomb) | in test |
 | No game: from the debug log of Harrow's own lasers | `onward`: lasers that wait over a third planet go on to the enemy's Commander | no win of 6, off |
 
 The opponents' extractor, factory and fabber counts were also used as yardsticks for the economy.
