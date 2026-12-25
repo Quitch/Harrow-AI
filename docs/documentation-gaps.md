@@ -385,3 +385,19 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
   about 440 s to 1,300 s. In the same games no request for land units was open on the planet with the enemy Commander. Whether the first causes the second isn't shown.
 - Not a recommendation yet. Series orb4 sent three satellites only from the planet with Harrow's Commander, and won 13% ±8 fewer games with that than without. With
   a planet asking all the time, the army left home in small groups.
+
+### G42. `HaveSeenEnemyUnits` stays false for an enemy that arrives from space
+- Docs: the note on the test says that it misses a unit first spotted in space on its way to the planet. It doesn't say what that costs an AI: where the enemy lives on another
+  planet, that is every orbital unit.
+- Seen on 2026-12-25, build 124757, Harrow v Q-Uber. All of Harrow's Umbrella entries asked for `HaveSeenEnemyUnits` of `Orbital & Mobile & Offense`. On seven maps where
+  each army starts on its own planet, Harrow built no Umbrella in any of 14 games, with up to 185 Avengers and 46 orbital lasers on the enemy's side at the end. On maps where both
+  start on one planet it built them in all 47 games, because it sees the enemy's units leave. With `EnemyOrbitalPresenceOnPlanet` as a second condition group, it built them
+  on the seven maps too, from about 300 s.
+- What it means for an author: use the permanent test only for what is built on the same planet. For an answer to an enemy from orbit, add `EnemyOrbitalPresenceOnPlanet`.
+
+### G43. Orbital units reach the enemy's planet by request, and a trip of an orbital fabber opens it
+- Docs: the request for orbital units is described, and so is the base that an orbital fabber's trip founds. Nothing puts the two together.
+- Seen on 2026-12-25, build 124757, Harrow v Idle on Zaphod System, with `debug` on, where each army has its own planet. `OtherPlanetNeedsOrbitalUnitAssistance` was false at
+  home until Harrow had a unit on its way to another planet. Two orbital lasers then left by `TransferOrbitalToPlanet`, attacked by `OrbitalLaserAttack` 30 seconds later, and the
+  enemy Commander was dead at 643 s.
+- What it means for an author: a strike group needs no more than an orbital fabber sent ahead with `OrbitalFabberMoveToPlanet`.

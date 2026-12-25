@@ -21,6 +21,7 @@ UMBRELLAS = "Structure & OrbitalDefense"
 FLAK = "Structure & AirDefense"
 RADARS = "Structure & Radar"
 PADS = "Orbital & Factory & Basic & Structure"
+YARDS = "Orbital & Factory & Advanced & Structure"
 JIGS = "Orbital & Structure & MetalProduction"
 ANCHORS = "Orbital & Structure & Defense - MetalProduction - Factory"
 
@@ -34,6 +35,7 @@ FERRIES = "Orbital & Transport & Mobile"
 HOME_ARMY = "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout"
 RAIDERS_AIR = "Air & Mobile & Offense - Scout"
 ORBITAL_FLEET = "Orbital & Mobile & Offense"
+ORBITAL_FIGHTERS = "Orbital & Fighter & Mobile"
 BEAMS = "Orbital & LaserPlatform & Mobile"
 SHIPS = "Naval & Mobile"
 WARSHIPS = "Naval & Mobile & Offense"
@@ -92,6 +94,11 @@ def enemy_ratio(op, number, enemy="AntiSurface", own="AntiSurface"):
     return check("PlanetHighestEnemyArmyThreatRatio", string0=enemy, string1=own, compare0=op, value0=number)
 
 
+def enemy_commander(op=">"):
+    """Whether an enemy Commander is remembered on this planet. With "<=", none is."""
+    return check("PlanetThreat", string0="Commander", compare0=op, value0=0)
+
+
 def sailing(share, ratio_from):
     """Condition groups, any of which allows another ship: there are few, they are a small share of the land army, the enemy has a navy, or there is no
     room for land works. On a lake that reaches no enemy, ships leave for a target near its shore, never get in range, and pile up."""
@@ -130,6 +137,16 @@ FREE_BODY = yes("SafePlanetOrGasGiantWithoutPresence")   # an orbital fabber hol
 GAS_GIANT, SOLID = yes("PlanetIsGasGiant"), no("PlanetIsGasGiant")
 MANY_PLANETS = value("PlanetCount", ">=", 2)
 ONE_PLANET = value("PlanetCount", "<", 2)
+
+
+def quiet(p):
+    """Several planets, no enemy Commander known on this one, and next to no enemy army: the enemy lives elsewhere"""
+    return [MANY_PLANETS, enemy_commander("<="), enemy_ratio("<", p["quiet"]), count(HOME_ARMY, ">=", p["quiet_army"], False), count(EXTRACTORS, ">=", p["quiet_mex"])]
+
+
+def awake(p):
+    """The opposite of quiet, as tests of which any one is enough"""
+    return [ONE_PLANET, enemy_commander(), enemy_ratio(">=", p["quiet"])]
 
 
 def rules(placement="FromMainBaseCenter", buffer=1, near=None, apart=None, threat=True):

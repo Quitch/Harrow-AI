@@ -3,8 +3,8 @@ from conditions import (
     ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, ANCHORS, BEAMS, BOT_WORKS, CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_BODY,
     FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, HEAVY_WORKS, HERE, HOME_ARMY, JIGS, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
     NO_LAND, NO_METAL_SPOT, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS,
-    SHIPS, SILOS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, count, count_all, enemy_ratio, energy_banked, energy_below, entry,
-    metal_banked, no, place, pool, raiders_near, ratio, rules, sailing, seen, value, yes)
+    SHIPS, SILOS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, count, count_all, enemy_ratio, energy_banked, energy_below, entry,
+    metal_banked, no, place, pool, quiet, raiders_near, ratio, rules, sailing, seen, value, yes)
 
 COMMANDER, BASIC, ADVANCED = ["HwCommander"], ["HwFabs"], ["HwFabs2"]
 ANY = COMMANDER + BASIC + ADVANCED
@@ -24,6 +24,7 @@ class Fabbers:
         self.hot = ratio(WORKS, EXTRACTORS, "<", p["fac_hot"])
         self.bank = [metal_banked(p["bank"]), energy_banked(0.2)]
         # the land here is ours, and the enemy lives on another planet
+        self.calm_home = quiet(p) if p["quiet"] else None
         self.ruling = [MANY_PLANETS, enemy_ratio("<", p["won"]), count(HOME_ARMY, ">=", p["won_army"], False)]
 
     def entries(self):
@@ -53,9 +54,16 @@ class Fabbers:
         return entry(name, key, priority, ANY, [g + [place(key)] for g in groups], n=n, helpers=(0, 3), shared=shared,
                      placement=rules(buffer=buffer, near=near))
 
+    def few(self, groups):
+        """A quiet home needs no more land works than hold it"""
+        p = self.p
+        if not p["rest_fac"]:
+            return groups
+        return [g + [reason] for g in groups for reason in (*awake(p), count(WORKS, "<", p["rest_fac"]))]
+
     def land_pair(self, name, priority, groups, **more):
         """A tank and a bot entry. groups(mix) gives the condition groups, and mix picks the kind that is short of its share."""
-        return [self.factory(kind, name.format(kind.capitalize()), priority, groups(ratio(BOT_WORKS, TANK_WORKS, op, self.p["heavy"])), **more)
+        return [self.factory(kind, name.format(kind.capitalize()), priority, self.few(groups(ratio(BOT_WORKS, TANK_WORKS, op, self.p["heavy"]))), **more)
                 for kind, op in (("tank", ">"), ("bot", "<="))]
 
     def advanced(self, key, name, priority, groups, n=1, shared="hw-works2"):
@@ -66,6 +74,8 @@ class Fabbers:
         if p["adv_all"]:   # one planet of several seldom has that many
             ready.append([MANY_PLANETS, count_all(EXTRACTORS, ">=", p["adv_all"]), count(EXTRACTORS, ">=", 12)])
         ready += [[count(WORKS, ">=", p["age"])]] if p["age"] else []
+        if p["quiet_adv"]:
+            ready.append(self.calm_home + [count(EXTRACTORS, ">=", p["quiet_adv"])])
         if p["poor"]:   # a planet with few metal spots never has that many extractors: this builder finds no free spot
             ready += [[NO_METAL_SPOT, count(EXTRACTORS, ">=", p["poor"]), count(WORKS, ">=", p["poor_fac"])], self.ruling]
         return entry(name, key, priority, MASTERS[key], [g + r + [place(key)] for g in groups for r in ready], n=n, helpers=(p["adv_lo"], 8), shared=shared,
@@ -151,7 +161,14 @@ class Fabbers:
                       helpers=(0, p["dc_hi"]), sort="FromBuilder", placement=free)] if p["deep_com"] else []
         # AreaBuild holds a fabber for a round of many spots, and only a tank fabber can start the heavy works
         crews = (("Mine", ["HwBotFab", "HwAirFab", "HwShipFab"], True), ("Mine Tank", ["HwTankFab"], False)) if p["mine_tank"] else (("Mine", BASIC, True),)
-        return rich + [
+        more = []   # an entry's number holds for every planet together
+        if p["quiet_mine"]:
+            more.append(entry("Mine Quiet", "BasicMetalExtractor", 859, BASIC, [self.calm_home + [METAL_SPOT]], n=p["quiet_mine"], sort=p["mine_sort"],
+                              placement=free, task="AreaBuild" if p["mine_area"] else None))
+        if p["far_mine"]:
+            more.append(entry("Mine Far", "BasicMetalExtractor", 861, BASIC, [[count("Commander", "<", 1), METAL_SPOT] + calm], n=p["far_mine"], sort=p["mine_sort"],
+                              placement=free, task="AreaBuild" if p["mine_area"] else None))
+        return rich + more + [
             *[entry(name, "BasicMetalExtractor", 860, crew, [[METAL_SPOT] + calm], n=p["mine_n"], shared="hw-mine", sort=p["mine_sort"], placement=free,
                     task="AreaBuild" if p["mine_area"] and many else None) for name, crew, many in crews],
             entry("Mine Commander", "BasicMetalExtractor", 850, COMMANDER, [[METAL_SPOT, count(EXTRACTORS, "<", p["com_mine"])]], sort="FromBuilder",
@@ -187,8 +204,8 @@ class Fabbers:
             self.factory(second, "Second Works", 825, [[count(WORKS_OF[second], "<", 1), LAND, count(EXTRACTORS, ">=", 6)]], shared="hw-works"),
             *self.land_pair("{} Works", 868, lambda mix: [[self.room, self.cap, LAND, mix]], shared="hw-works"),
             *self.land_pair("{} Works Bank", 869, lambda mix: [self.bank + [self.cap, LAND, mix, self.hot]], n=p["bank_n"], shared="hw-works-bank"),
-            self.factory("air", "Air Works More", 815, [
-                [self.room, self.cap, LAND, ratio(AIR_WORKS, WORKS, "<", p["air_more"])], [self.room, self.cap, NO_LAND] + few_air], shared="hw-works"),
+            self.factory("air", "Air Works More", 815, (self.few if p["rest_air"] else list)([
+                [self.room, self.cap, LAND, ratio(AIR_WORKS, WORKS, "<", p["air_more"])], [self.room, self.cap, NO_LAND] + few_air]), shared="hw-works"),
             self.factory("sea", "Sea Works", 818, [
                 [SEA, NO_LAND, count(SEA_WORKS, "<", 4), self.room, count(AIR_WORKS, ">=", 1)], [SEA, seen(SHIPS), count(SEA_WORKS, "<", 2)]],
                          shared="hw-works"),
@@ -294,7 +311,7 @@ class Fabbers:
                   placement=rules(buffer=4)),
             entry("Step Through", None, 995, ON_FOOT, [
                 [yes("PlanetWithoutFabberWithTeleporter"), count(GATES, ">=", 1, False), count(FABBERS, ">=", 4)]], n=2, task="TeleportFabberToPlanet"),
-            *self.gates(), *self.ferries(), *self.flight(), *self.gas(), *self.raid(),
+            *self.gates(), *self.ferries(), *self.flight(), *self.gas(), *self.raid(), *self.yard(),
         ]
 
     def flight(self):
@@ -333,7 +350,8 @@ class Fabbers:
         return guard + [
             entry("Jig", "HwJig", 940, crew, [[GAS_GIANT, count(JIGS, "<", p["gas"]), place("HwJig")]], placement=rules(buffer=2)),
             self.orbit_gate(),
-            entry("Orbit Trip", None, 900, crew, [[SOLID, FREE_BODY]], task="OrbitalFabberMoveToSafePlanet"),
+            entry("Orbit Trip", None, 900, crew, [[SOLID, FREE_BODY] + may for may in (
+                [[count(ORBITAL_FABBERS, ">=", 2)], [enemy_ratio(">=", p["quiet"])]] if p["yard"] else [[]])], task="OrbitalFabberMoveToSafePlanet"),
         ]
 
     def raid(self):
@@ -346,6 +364,26 @@ class Fabbers:
             entry("Raid Gate Home", "HwGate", p["gate_pri"], ANY, [[FREE_PLANET, count(PADS, ">=", 1, False), count(GATES, "<", 1), *ready, place("HwGate")]],
                   helpers=(0, 4), placement=rules(buffer=4)),
             entry("Raid", None, 905, ["HwOrbFabs"], [[SOLID, FREE_PLANET, count(GATES, ">=", 1, False)]], n=p["raid"], task="OrbitalFabberMoveToPlanet"),
+        ]
+
+    def yard(self):
+        """An orbital factory at a quiet home, and an orbital fabber that goes ahead of its lasers: units fly only to a planet that asks for them, and only
+        a planet with a base of ours asks. The trip founds one before the fabber is there."""
+        p = self.p
+        if not p["yard"]:
+            return []
+        crew = ["HwOrbFabs"]
+        yards = [self.calm_home + [count(YARDS, "<", p["yard"]), count(EXTRACTORS, ">=", p["yard_mex"]), place("HwOrbitYard")]]
+        if p["yard_max"]:   # each takes 60 metal and 2000 energy a second
+            yards.append(self.calm_home + [count(YARDS, ">=", 1, False), count(YARDS, "<", p["yard_max"]), metal_banked(p["yard_bank"]), energy_banked(0.3),
+                                           place("HwOrbitYard")])
+        more = [entry("Pad Second", "OrbitalLauncher", 903, ANY, [
+            self.calm_home + [count(PADS, ">=", 1, False), count(PADS, "<", p["pads"]), metal_banked(p["yard_bank"]), place("OrbitalLauncher")]],
+                      helpers=(0, 4), placement=rules(buffer=4))] if p["pads"] else []
+        return more + [
+            entry("Orbit Yard", "HwOrbitYard", 1000, crew, yards, helpers=(1, 4), placement=rules(buffer=4, threat=False)),
+            entry("Vanguard Trip", None, 1003, crew, [[SOLID, FREE_PLANET, count(BEAMS, ">=", p["laser_go"], False)]], task="OrbitalFabberMoveToPlanet"),
+            entry("Orbit Assist", None, 5, crew, [[count(YARDS, ">=", 1)]], n=-1, task="BuilderAssist"),
         ]
 
     @staticmethod
@@ -391,16 +429,28 @@ class Fabbers:
 
     # --- defence and sight
 
+    def from_orbit(self, types):
+        """The test for a unit once seen leaves out units that come from space, so where the enemy lives on another planet it never passes. The other test
+        reads what is remembered now."""
+        p = self.p
+        signs = [[seen(types)]]
+        if p["umb_sky"]:
+            signs.append([yes("EnemyOrbitalPresenceOnPlanet")])
+        if p["umb_pre"]:   # before the first of them comes
+            signs.append([MANY_PLANETS, HERE, count(EXTRACTORS, ">=", p["umb_pre"]), count(UMBRELLAS, "<", 2)])
+        return signs
+
     def shields(self):
         p = self.p
         out = []
         if p["umb_com"]:   # an orbital laser takes 50 s to kill a Commander, and two Umbrellas take 8 s to kill the laser
             out.append(entry("Umbrella Guard", "HwUmbrella", 902, ANY, [
-                [HERE, seen(BEAMS), count(UMBRELLAS, "<", p["umb_com"]), place("HwUmbrella")]], n=2, helpers=(1, 3), shared="hw-umb",
+                [HERE, *sign, count(UMBRELLAS, "<", p["umb_com"]), place("HwUmbrella")] for sign in self.from_orbit(BEAMS)], n=2, helpers=(1, 3), shared="hw-umb",
                              placement=rules(near=("Commander", 60), apart=(UMBRELLAS, 15))))
         if p["umb"]:
             out.append(entry("Umbrella Field", "HwUmbrella", 846, ANY, [
-                [seen(ORBITAL_FLEET), ratio(UMBRELLAS, WORKS, "<", p["umb"]), count(UMBRELLAS, "<", p["umb_max"]), place("HwUmbrella")]], n=2,
+                [*sign, ratio(UMBRELLAS, WORKS, "<", p["umb"]), count(UMBRELLAS, "<", p["umb_max"]), place("HwUmbrella")]
+                for sign in self.from_orbit(ORBITAL_FLEET)], n=2,
                              helpers=(0, 2), shared="hw-umb", placement=rules(near=(WORKS + " | Commander", 70), apart=(UMBRELLAS, 45))))
         if p["anti"]:
             few = [count(SHIELDS, "<", p["anti"]), place("HwShield")]
@@ -424,7 +474,8 @@ class Fabbers:
             entry("Gun Field", "HwSmallTower", p["tow_pri"], BASIC, [
                 [count(EXTRACTORS, ">=", 6), ratio("Structure & SurfaceDefense", EXTRACTORS, "<", p["tower"]), place("HwSmallTower")]], sort="FromBuilder",
                   placement=rules("FromBasePerimeter", near=(EXTRACTORS, 40), apart=("Structure & SurfaceDefense", p["tower_gap"]))),
-            entry("Umbrella", "HwUmbrella", 790, ANY, [[seen(ORBITAL_FLEET), count(UMBRELLAS, "<", 4), place("HwUmbrella")]], helpers=(0, 2),
+            entry("Umbrella", "HwUmbrella", 790, ANY, [
+                [*sign, count(UMBRELLAS, "<", 4), place("HwUmbrella")] for sign in self.from_orbit(ORBITAL_FLEET)], helpers=(0, 2),
                   placement=rules(apart=(UMBRELLAS, 60))),
         ]
 
