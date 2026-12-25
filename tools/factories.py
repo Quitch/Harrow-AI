@@ -1,7 +1,7 @@
 """What the factories build"""
 from conditions import (
     AIR_FABBERS, BEAMS, DEEP_EXTRACTORS, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, HEAVY_WORKS, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS,
-    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, RAIDERS_AIR, ROOM_LEFT, SEA, SEA_FABBERS, SILOS, UNREACHED_SPOT, WARSHIPS, always, awake, count, count_all, enemy_commander, enemy_ratio, entry, quiet, ratio, sailing, seen, yes)
+    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, RAIDERS_AIR, ROOM_LEFT, SEA, SEA_FABBERS, SILOS, UNREACHED_SPOT, WARSHIPS, always, awake, count, count_all, enemy_commander, enemy_ratio, entry, quiet, ratio, sailing, seen, spare, yes)
 
 BOT, TANK, AIR, SHIP = ["BasicBotFactory"], ["BasicVehicleFactory"], ["BasicAirFactory"], ["BasicNavalFactory"]
 TANK_2, AIR_2, SHIP_2 = ["HwVehicleWorks2"], ["HwAirWorks2"], ["HwNavalWorks2"]
@@ -91,7 +91,10 @@ class Factories:
         reasons = [*awake(p), count(HOME_ARMY, "<", p["rest_army"], False), yes("OtherPlanetCanReceiveLandUnitAssistance")]
         if p["rest_mex"]:   # the enemy's army comes through a gate or by unit cannon in the end, so the guard grows with what it guards
             reasons.append(ratio(HOME_ARMY, EXTRACTORS, "<", p["rest_mex"]))
-        return [g + [reason] for g in groups for reason in reasons]
+        if p["rest_bank"]:   # in a long game the caps would leave more than half of the metal unused
+            groups = [g + [count(HOME_ARMY, "<", p["rest_top"], False)] for g in groups]   # thousands wait there and only slow the game
+        reasons = [[test] for test in reasons] + ([spare(p)] if p["rest_bank"] else [])
+        return [g + reason for g in groups for reason in reasons]
 
     def land_units(self):
         p = self.p
@@ -180,7 +183,8 @@ class Factories:
                 make("Avenger Convoy", "HwAvenger", 445, PAD, [convoy] + stock), make("Avenger Yard", "HwAvenger", 510, YARD, [convoy])]
         if p["sky"]:
             out.append(make("Avenger", "HwAvenger", 450, PAD, [
-                [yes("EnemyOrbitalPresenceOnPlanet"), count("Orbital & Fighter & Mobile", "<", p["sky"])]]))
+                [yes("EnemyOrbitalPresenceOnPlanet"), count("Orbital & Fighter & Mobile", "<", p["sky"])]] + (
+                    [[MANY_PLANETS, *spare(p), count(ORBITAL_FIGHTERS, "<", p["sky_rich"])]] if p["sky_rich"] else [])))
         if p["recon"]:
             out.append(make("Arkyd", "HwArkyd", 470, PAD, [[MANY_PLANETS, count_all("Orbital & Recon & Mobile", "<", p["recon"], True)]], n=1))
         return out

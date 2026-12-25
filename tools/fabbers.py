@@ -4,7 +4,7 @@ from conditions import (
     FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, GUN_TOWERS, HEAVY_WORKS, HERE, HOME_ARMY, JIGS, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
     NO_LAND, NO_METAL_SPOT, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS,
     SHIPS, SILOS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, check, count, count_all, enemy_ratio, energy_banked, energy_below, entry,
-    metal_banked, no, place, pool, quiet, raiders_near, ratio, rules, sailing, seen, value, yes)
+    metal_banked, no, place, pool, quiet, raiders_near, ratio, rules, sailing, seen, spare, value, yes)
 
 COMMANDER, BASIC, ADVANCED = ["HwCommander"], ["HwFabs"], ["HwFabs2"]
 ANY = COMMANDER + BASIC + ADVANCED
@@ -59,7 +59,8 @@ class Fabbers:
         p = self.p
         if not p["rest_fac"]:
             return groups
-        return [g + [reason] for g in groups for reason in (*awake(p), count(WORKS, "<", p["rest_fac"]))]
+        reasons = [[test] for test in (*awake(p), count(WORKS, "<", p["rest_fac"]))] + ([spare(p)] if p["rest_bank"] else [])
+        return [g + reason for g in groups for reason in reasons]
 
     def land_pair(self, name, priority, groups, **more):
         """A tank and a bot entry. groups(mix) gives the condition groups, and mix picks the kind that is short of its share."""
@@ -167,13 +168,13 @@ class Fabbers:
                 self.calm_home + [ADVANCED_SPOT, count(EXTRACTORS, ">=", p["quiet_com"]), metal_banked(0.3)] + stay], sort="FromBuilder", placement=free))
         more = []   # an entry's number holds for every planet together
         if p["quiet_mine"]:
-            more.append(entry("Mine Quiet", "BasicMetalExtractor", 859, BASIC, [self.calm_home + [METAL_SPOT]], n=p["quiet_mine"], sort=p["mine_sort"],
+            more.append(entry("Mine Quiet", "BasicMetalExtractor", 859 + p["mine_up"], BASIC, [self.calm_home + [METAL_SPOT]], n=p["quiet_mine"], sort=p["mine_sort"],
                               placement=free, task="AreaBuild" if p["mine_area"] else None))
         if p["far_mine"]:
-            more.append(entry("Mine Far", "BasicMetalExtractor", 861, BASIC, [[count("Commander", "<", 1), METAL_SPOT] + calm], n=p["far_mine"], sort=p["mine_sort"],
+            more.append(entry("Mine Far", "BasicMetalExtractor", 861 + p["mine_up"], BASIC, [[count("Commander", "<", 1), METAL_SPOT] + calm], n=p["far_mine"], sort=p["mine_sort"],
                               placement=free, task="AreaBuild" if p["mine_area"] else None))
         return rich + more + [
-            *[entry(name, "BasicMetalExtractor", 860, crew, [[METAL_SPOT] + calm], n=p["mine_n"], shared="hw-mine", sort=p["mine_sort"], placement=free,
+            *[entry(name, "BasicMetalExtractor", 860 + p["mine_up"], crew, [[METAL_SPOT] + calm], n=p["mine_n"], shared="hw-mine", sort=p["mine_sort"], placement=free,
                     task="AreaBuild" if p["mine_area"] and many else None) for name, crew, many in crews],
             entry("Mine Commander", "BasicMetalExtractor", 850, COMMANDER, [[METAL_SPOT, count(EXTRACTORS, "<", p["com_mine"])]], sort="FromBuilder",
                   placement=free),
@@ -289,7 +290,8 @@ class Fabbers:
             self.ruling + [RICH, count(CANNONS, "<", p["won_cannon"]), place("HwCannon")]], helpers=(1, 6), placement=rules(buffer=4))] if p["won_cannon"] else []
         if p["quiet_cannon"]:
             out.append(entry("Cannon Quiet", "HwCannon", p["cannon_pri"], ADVANCED, [
-                self.calm_home + [RICH, count_all(EXTRACTORS, ">=", p["cannon_all"]), count(CANNONS, "<", p["quiet_cannon"]), place("HwCannon")]],
+                self.calm_home + [RICH, count_all(EXTRACTORS, ">=", p["cannon_all"]), count(CANNONS, "<", p["quiet_cannon"]), place("HwCannon")]] + (
+                    [self.calm_home + [RICH, *spare(p), count(CANNONS, "<", p["cannon_rich"]), place("HwCannon")]] if p["cannon_rich"] else []),
                              helpers=(2, 6), placement=rules(buffer=4)))
         return out
 
@@ -442,7 +444,7 @@ class Fabbers:
         p = self.p
         signs = [[seen(types)]]
         if p["umb_sky"]:
-            signs.append([yes("EnemyOrbitalPresenceOnPlanet")])
+            signs.append([yes("EnemyOrbitalPresenceOnPlanet")] + ([count(EXTRACTORS, ">=", p["umb_mex"])] if p["umb_mex"] else []))
         if p["umb_pre"]:   # before the first of them comes
             signs.append([MANY_PLANETS, HERE, count(EXTRACTORS, ">=", p["umb_pre"]), count(UMBRELLAS, "<", 2)])
         return signs
@@ -458,6 +460,10 @@ class Fabbers:
             out.append(entry("Umbrella Wall", "HwUmbrella", 903, ANY, [
                 [HERE, MANY_PLANETS, *sign, count(UMBRELLAS, "<", p["umb_wall"]), ratio(UMBRELLAS, EXTRACTORS, "<", p["umb_wall_r"]), place("HwUmbrella")]
                 for sign in self.from_orbit(BEAMS)], n=2, helpers=(1, 3), shared="hw-umb", placement=rules(near=("Commander", 90), apart=(UMBRELLAS, 14))))
+        if p["umb_rich"]:   # a long game brings 20 lasers and a dozen Omegas, and the metal to stop them lies unused
+            out.append(entry("Umbrella Rich", "HwUmbrella", 904, ANY, [
+                [HERE, MANY_PLANETS, *spare(p), count(UMBRELLAS, "<", p["umb_rich"]), place("HwUmbrella")]], n=3, helpers=(1, 3),
+                             shared="hw-umb-rich", placement=rules(near=("Commander", 90), apart=(UMBRELLAS, 14))))
         if p["umb_net"]:   # an orbital fabber raises a teleporter in 22 s, and an Umbrella kills one in a second or two from 200 away
             out.append(entry("Umbrella Net", "HwUmbrella", p["umb_net_pri"], ANY, [
                 self.calm_home + [HERE, count(EXTRACTORS, ">=", p["umb_net_mex"]), count(UMBRELLAS, "<", p["umb_net"]), place("HwUmbrella")]], n=p["umb_net_n"],
@@ -514,7 +520,7 @@ class Fabbers:
 
     def lend_a_hand(self):
         p = self.p
-        out = [entry("Lend a Hand", None, 5, ANY, [[energy_banked(p["lend"])]], n=-1, task="BuilderAssist")]
+        out = [entry("Lend a Hand", None, 5, ANY, [[energy_banked(p["lend"])]], n=p["lend_n"] or -1, task="BuilderAssist")]   # it holds a fabber until the building stands
         if p["lend_com"]:   # the Commander draws less energy for its metal than a fabber
             out.append(entry("Lend a Hand Commander", None, 6, COMMANDER, [[energy_banked(p["lend_com"])]], n=-1, task="BuilderAssist"))
         return out

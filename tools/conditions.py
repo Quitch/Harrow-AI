@@ -150,6 +150,11 @@ def awake(p):
     return [ONE_PLANET, enemy_commander(), enemy_ratio(">=", p["quiet"])]
 
 
+def spare(p):
+    """Metal that the caps of a quiet home leave unused. With few extractors a full store only means that the fabbers are busy, and the metal is theirs."""
+    return [metal_banked(p["rest_bank"])] + ([count_all(EXTRACTORS, ">=", p["rich_mex"])] if p["rich_mex"] else [])
+
+
 def rules(placement="FromMainBaseCenter", buffer=1, near=None, apart=None, threat=True):
     """Placement rules. near: (types, range) that must be there. apart: (types, range) that must not."""
     out = {"placement_type": placement, "buffer": buffer}

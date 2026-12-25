@@ -465,3 +465,11 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 - Seen on 2026-12-25, build 124757, in six whole games to 1,700 s. Lasers left for a third planet as soon as it asked, before the enemy Commander's planet did, and stayed there for the rest of the game: no
   build on that planet had a reason to send them on.
 - What works: a second `TransferOrbitalToPlanet` build for planets with neither Commander on them. Nearly all lasers then came to the enemy Commander's planet, which asked in 95 to 100% of the checks.
+
+### G51. One metal spot that nobody takes stops all new bases
+- Docs: the note on `UnableToExpand` says when the AI wants a new base for metal: when no usable base has half of its metal spots free. Nothing says what this means for the order of a fabber list.
+- Seen on 2026-12-25, build 124757, Harrow v Q-Uber, four games on Gaf and Zaphod with `debug` on and tests that only log. For one to three minutes between 200 and 450 s one base of 15 to 19 (in one game two to five of 16) had an open spot, `CanFindMetalSpotToBuildBasic`
+  passed for it at every check, no fabber built there, and the AI founded no base. The builds for factories, power, and Umbrellas stood above the extractors in the list and had all the fabbers.
+- What works: the extractor build above everything but power emergencies. Few fabbers are drawn away, because only one or two spots are open at any time. Harrow then had 38.7 extractors at 510 s instead of 28.0 (14 games each),
+  and the longest pause between new bases fell from 142 to 72 s.
+- What it means for an author: the AI opens metal one small base at a time, so extractor builds belong near the top of the list.

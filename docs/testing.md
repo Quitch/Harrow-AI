@@ -923,7 +923,39 @@ Harrow builds no bombers at a quiet home. The options `quiet_bombs=14` and `rain
 and 474 s (one loss by 1,300 s).
 
 **The same is why Harrow's own teleporters fail.** One put on Q-Uber's planet at 900 s, 800 from its Commander, with 200 more tanks at Harrow's home, fell within 21 s in four of six games, and
-after 43 and 176 s in the others. In the samples Q-Uber has 12 bombers at 600 s and 32 at 1,080 (means of 74 games). Two or four Anchors over the teleporter live for 200 s and more, but the teleporter still falls after 52 s (median of 12).
+after 43 and 176 s in the others. In the samples Q-Uber has 12 bombers at 600 s and 32 at 1,080 (means of 74 games). Two or four Anchors over the teleporter live for 200 s and more, but the teleporter still falls after 42 s (median of 12).
+
+**Whole games with these options** (to 3,600 s with the counted draw rule, seven maps, both seats, all stopped early because the logs showed a fault in the base that they share):
+
+| Series | Settings on top of the quiet home | Won-lost |
+|---|---|---|
+| t1 | `quiet_adv=12 quiet_bombs=14`, without cannons, with cannons, with cannons and `yard=1 yard_mex=40` | 0-4, 1-2, 2-1 |
+| t2 | with `rest_bank=0.4` as well: cannons, cannons and yard, and those with `quiet_fab=22` | 0-3, 3-3, 1-4 |
+| t3 | with `rest_bank=0.4 umb_rich=16 sky_rich=120 cannon_rich=12` as well, yard at 40 extractors, the same with a raid once 150 land units stand at home, yard at 25 | 4-5, 4-5, 2-7 |
+
+- **t1: metal unused.** From about 1,080 s on Harrow spent 27 to 60% of the metal that it made, and Q-Uber 65 to 80%: the caps of the quiet home stopped factories and units while the store was full. `rest_bank` lifts them.
+- **t2: too few defences.** Harrow died with 700 to 3,300 idle land units at home, four Umbrellas, and up to 48 Avengers against 2 to 24 lasers and up to 16 Omegas. The `_rich` options build more of them from banked metal.
+- **t3: too early.** On Monday Night Harrow built 17 Umbrellas with nine extractors, since a store of 1,500 metal is soon 40% full. `rich_mex` lets banked metal go to them only from so many extractors on.
+
+**The pause at 16 extractors, and its cause.** In all 11 debug games on five maps Harrow founds no new base on its home planet for 105 to 191 s, somewhere between 137 and 467 s, and builds next to no extractor in that time. Q-Uber
+has no such pause. Tests that only log, for each check of a fabber and each base, showed why, in four games on Gaf and Zaphod: in the pause one of 15 to 19 bases has an open metal spot (two to five of 16 in one game), and the fabbers can
+reach it. But they are at work on power, factories, the first advanced factory, and Umbrellas, whose builds stood above the extractors. As long as a base has half of its spots free the
+AI founds no other, so one spot that nobody takes stops the growth of the whole planet ([gap G51](documentation-gaps.md)). In the eight recordings of `d2` Harrow's fabbers spend 9 to 13% of their time on extractors from 240 to 420 s, and 17
+to 32% on power. Q-Uber's spend 13 to 31% on extractors.
+
+Short games on the seven maps from both seats (14 each, to 560 s; the first two rows are 6 games on three maps, to 520 s). Extractors, means:
+
+| Version | at 330 s | at 450 s | at 510 s | Q-Uber at 510 s | Longest pause |
+|---|---|---|---|---|---|
+| the base of t3 | 13.8 | 16.7 | 21.5 | 26.3 | 116 s |
+| the same with `mine_area=0`, `quiet_mine=0 far_mine=0`, `ferry=0`, `lend_n=1` | 13.3 to 14.5 | 16.7 to 17.5 | 19.8 to 22.8 | 23 to 28.3 | 126 to 159 s |
+| `rich_mex=40` | 16.4 | 21.2 | 25.6 | 29.3 | 148 s |
+| `rich_mex=40 umb_mex=16` | 16.1 | 21.9 | 28.0 | 28.1 | 142 s |
+| **`rich_mex=40 umb_mex=16 mine_up=60`** | 18.8 | 31.5 | **38.7** | 26.4 | 72 s |
+| the same with `quiet_adv=20` | 19.1 | 32.1 | 37.4 | 27.1 | 66 s |
+| m2c | 17.5 | 25.8 | 30.4 | 27.8 | 118 s |
+
+`mine_up=60` puts the extractor builds above factories, Umbrellas, and launch pads, and below the power emergencies.
 
 Other things seen in recordings of m2c on systems with several planets:
 
