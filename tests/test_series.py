@@ -246,13 +246,22 @@ class TenMinutes(unittest.TestCase):
         write_result("exp-fit/void", "void")
         os.makedirs(os.path.join(games.WORK, "games", "exp-fit", "not-played"), exist_ok=True)
         with tempfile.TemporaryDirectory() as place, mock.patch.object(early, "FILE", os.path.join(place, "early.json")):
+            with open(early.FILE, "w", encoding="utf8") as f:
+                json.dump({"orbital": [7]}, f)
             self.assertIn("ground: 8 games, right order 1.00", quiet(early.main, ["exp-fit"]))
             with open(early.FILE, encoding="utf8") as f:
-                weights = json.load(f)["ground"]
+                fits = json.load(f)
+            self.assertEqual(fits["orbital"], [7], "a type of map that the series doesn't have keeps its fit")
+            weights = fits["ground"]
             ahead = early.state([self.sample({MINE: 9}, {MINE: 2})], 0, self.known)
             self.assertGreater(early.chance(weights, ahead), 0.7)
             self.assertGreater(fact.early_chance([self.sample({MINE: 9}, {MINE: 2})], 0, 0.5, self.known, weights), 0.7)
         self.assertEqual(fact.early_chance([], 0, 1, self.known, weights), 1)
+
+    def test_two_harrow_versions_are_no_series_to_fit(self):
+        write_result("exp-own/one", "v/x", other="v/y")
+        with self.assertRaisesRegex(SystemExit, "against an opponent"):
+            quiet(early.main, ["exp-own"])
 
     def test_nothing_to_fit(self):
         write_result("exp-nofit/one", "v/x")

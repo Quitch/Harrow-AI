@@ -144,6 +144,15 @@ class Factions(unittest.TestCase):
             self.assertTrue(own)
             self.assertNotIn("Custom58", json.dumps(own))
 
+    def test_every_faction_can_reach_another_planet(self):
+        """A pad entry for a transport or an orbital fabber that can pass, and the entry that boards it"""
+        for tag in ("Lg", "Bg", "Ex"):
+            with self.subTest(tag):
+                boats = named(self.factories)["%s Ferry Boat" % tag]
+                self.assertEqual(boats["builders"], ["Hw%sOrbitalLauncher" % tag])
+                self.assertIn(boats["to_build"], self.units)
+                self.assertEqual(named(self.fabbers)["%s Ferry" % tag]["task_type"], "TransportToPlanet")
+
     def test_missing_roles_leave_entries_out(self):
         self.assertNotIn("HwGrenadier", races.RACES["legion"]["units"])
         self.assertNotIn("Lg Grenadier", named(self.factories))

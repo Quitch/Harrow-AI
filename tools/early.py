@@ -106,6 +106,8 @@ def played(series, known):
             game = json.load(f)[0]
         if game["result"] == "void":
             continue
+        if game["a"].startswith("v/") == game["b"].startswith("v/"):
+            sys.exit("%s: a fit needs games of a Harrow version against an opponent" % series)
         seat = 0 if game["a"].startswith("v/") else 1
         with open(os.path.join(path, game["gid"], "samples.json"), encoding="utf8") as f:
             found = state(json.load(f), seat, known)
@@ -128,6 +130,9 @@ def main(argv=None):
     if not games:
         sys.exit("no game there lasted ten minutes")
     out = {}
+    if os.path.exists(FILE):   # maps of a type that these series don't have keep their fit
+        with open(FILE, encoding="utf8") as f:
+            out = json.load(f)
     for name, found in sorted(games.items()):
         blind = []
         for place in sorted({g[0] for g in found}):   # each map judged by a fit that didn't see it
