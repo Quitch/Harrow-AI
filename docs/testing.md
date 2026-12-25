@@ -834,8 +834,7 @@ What was tried on the seven maps, on 2026-12-25:
 
 **Why the lasers fail, first look.** In recordings 20 to 40 orbital lasers hover for 5 to 10 minutes over the enemy's planet, 200 to 1,300 from the Commander, and enemy fighters shoot them. A test
 bench found the cause: a copy of the runner in which a script puts chosen units on the map. Twelve lasers and 40 Avengers over the enemy's planet killed the Commander in none
-of about 24 games, and with two land fabbers of Harrow's on the ground near them in 10 of 12 games. The cause is further down: the AI puts its base there
-at the planet's centre ([gap G49](documentation-gaps.md)). Harrow's own strike force, sent from home against four Umbrellas and 20 fighters, killed the Commander in 2 of 12 games within ten minutes.
+of about 24 games, and with two land fabbers of Harrow's on the ground near them in 10 of 12 games. Why isn't known ([gap G44](documentation-gaps.md)). Harrow's own strike force, sent from home against four Umbrellas and 20 fighters, killed the Commander in 2 of 12 games within ten minutes.
 
 **A nuclear strike needs no base there.** One missile takes 10,890 of a Commander's 12,500 health, so two at once kill it, and in 50 games on these maps Q-Uber almost never had an
 anti-nuke. On the bench two launchers put at Harrow's home at 290 s killed the Commander by 900 s in 6 of 12 games, and in 10 of the 12 the first strike took 31 to 45 structures. Both missiles must be
@@ -864,29 +863,33 @@ an orbital fabber of its own stood on the enemy's planet.
 
 **More Umbrellas against such landings** (`umb_net=16 umb_gap=200 sky_free=4`, series e1, seven games each, one of them stopped early): 2 wins of 7, and the same version without them 2 of 7.
 
-**Why the lasers fail, second look.** With `probe=1` and `debug` on, the AI's own tests show where its main base is. In the games where 12 lasers hover without attacking, the main base on the enemy's
-planet is Active, no enemy structure stands within 300 of it, and some always stand within 620: it is at the planet's centre. The AI puts it there by mistake when a unit appears
-where every spot is under threat, `CanAttackWithPoolUnits` then never passes, and the group forms and disbands at each check. A base that is on the surface but close to the enemy ends the same
-way on some maps. What was put on the ground 15 s before the lasers, for 12 lasers and 30 Avengers over the enemy's planet:
+**Why the lasers fail, second look.** With `probe=1` and `debug` on, the AI's own tests show what it sees over the enemy's planet. In the games where 12 lasers hover, their main base there is Active,
+their group forms and disbands at each check, and `CanAttackWithPoolUnits` never passes. In most games with a kill it passed for a moment. The cause isn't known. One idea was wrong: that the
+AI had put its base at the planet's centre, as it does by mistake where every spot is under threat. From the centre every structure is one radius away, so counts within growing ranges would all jump at the radius. In 12
+games on six maps they rise step by step from 200 to 550, on planets with a radius of 250 to 510: the base stands on the ground.
 
-| At | What came first | Commanders killed, of 6 |
+What a script put on the ground 13 to 15 s before the lasers, for 12 lasers and 30 Avengers over the enemy's planet:
+
+| At | What came first | Commanders killed |
 |---|---|---|
-| 200 s | nothing | 0, 1 |
-| 200 s | two land fabbers | 3, 2 |
-| 200 s | nothing, with Avengers in the laser group | 1 |
-| 200 s | two land fabbers, with Avengers in the laser group | 2 |
-| 200 s | nothing, with the task `Nuke`, `Scout`, `OrbitalRecon`, `Patrol`, or `GiveUp` in place of `OrbitalLaserAttack` | 0, 0, 0, 1, 0 |
-| 700 s | nothing | 0 |
-| 700 s | three fabbers | 1 |
-| 700 s | a teleporter | 0 |
-| 700 s | three solar arrays | 0 |
-| 700 s | a teleporter and fabbers | 1 |
-| 700 s, far side of the planet | nothing, three fabbers, a teleporter with fabbers, a teleporter with two orbital fabbers | 0, 0, 0, 2 |
+| 200 s | nothing | 3 of 30 |
+| 200 s | two land fabbers | 9 of 24 |
+| 200 s | nothing, with Avengers in the laser group | 1 of 6 |
+| 200 s | two land fabbers, with Avengers in the laser group | 2 of 6 |
+| 200 s | nothing, with the task `Nuke`, `Scout`, `OrbitalRecon`, `Patrol`, or `GiveUp` in place of `OrbitalLaserAttack` | 0, 0, 0, 1, and 0 of 6 |
+| 700 s | nothing | 0 of 6, twice |
+| 700 s | three fabbers | 1 of 6, twice |
+| 700 s | a teleporter | 0 of 6, twice |
+| 700 s | three solar arrays | 1 of 6, then 0 of 6 |
+| 700 s | a bot factory | 1 of 6 |
+| 700 s | two power plants | 0 of 6 |
+| 700 s | a teleporter and fabbers | 1 of 6 |
+| 700 s, far side of the planet | nothing, three fabbers, a teleporter with fabbers, a teleporter with two orbital fabbers | 0, 0, 0, and 2 of 6 |
 
-So a base helps at 200 s and hardly at 700, when Q-Uber has fighters and Umbrellas.
+So fabbers on the ground help at 200 s and hardly at 700, when Q-Uber has fighters and Umbrellas. In the first runs of 700 s the script put them down after the lasers, in the second before.
 
 **Most lasers never get to the enemy's Commander.** In six whole games with these probes to 1,700 s (two wins and four draws) they answer the request of a third planet first and stay there: on
-Piratical 39 of them stood idle over a planet with its base at the centre. The option `onward` sends lasers on from such a planet once `onward` of them are in the pool. With `onward=1` nearly all
+Piratical 39 of them stood idle over a third planet. The option `onward` sends lasers on from such a planet once `onward` of them are in the pool. With `onward=1` nearly all
 of them reach the enemy's Commander, and it changes nothing: no win in six games (three losses), against none in six without (two losses). 8 to 24 lasers stay over that planet for minutes and
 are shot down. In one game on Zaphod Harrow had twice Q-Uber's extractors, lost 84 thousand metal of lasers, and didn't finish. `onward` is off.
 

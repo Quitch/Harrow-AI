@@ -177,7 +177,7 @@ class Platoons:
                  "Q1": "PlanetWithoutFabberWithTeleporter", "R1": "OtherPlanetCanReceiveLandUnitAssistance", "D1": "ThisPlanetNeedsLandUnitAssistance",
                  "V1": "WantCommanderOffPlanet", "J1": "OtherPlanetNeedsOrbitalUnitAssistance", "K1": "ThisPlanetNeedsOrbitalUnitAssistance"}
         found += [(tag, yes(name, value0=9001)) for tag, name in tests.items()]
-        # a base at the planet's centre, where the engine puts one by mistake, has no enemy structure within 300 and all of them within 620
+        # enemy structures near the main base
         found += [("O%d" % (reach // 100), check("UnitCountAroundBase", string0="Enemy", unit_type_string0="Structure", compare0=">=", value0=reach, value1=3)) for reach in (300, 620)]
         found += [("G1", count_all(GATES, ">=", 0.98)), ("U1", dict(enemy_commander(), value1=9001)), ("I1", enemy_ratio("<", 0.151))]
         if self.p["probe"] > 1:   # what is stored, and what comes in for each unit spent

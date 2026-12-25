@@ -417,7 +417,7 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 - In whole games the same shows as 20 to 40 lasers that hover for 5 to 10 minutes, 200 to 1,300 from the enemy Commander, while enemy fighters shoot them.
 - Open question for the developers: what an orbital attack task needs before it picks a target, and why its group disbands.
 
-- Later on 2026-12-25 G49 corrected this: in most of these games a base was there, and Active. It was at the planet's centre.
+- Corrected by G49 later the same day: in these games the base there is Active, and the fabbers help less than the first runs showed.
 
 ### G45. No test sees a finished missile
 - Docs: with enough missiles ready the AI fires them all at once, and with fewer it can fire one at a base. So an author wants the group to form when two are ready. The
@@ -449,16 +449,16 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 - What it means for an author: an enemy teleporter on the far side of the home planet, 700 to 950 away, has two minutes before the army is there. Of 32 enemy teleporters on the planet of
   Harrow's Commander, one was reached by eight of its land units within a minute. It stood 275 from the Commander.
 
-### G49. Orbital units that arrive first put the base at the planet's centre, and then don't attack
-- Docs: the row "First base" says that a new unit on a planet with no AI base, where every spot is under more enemy than allied threat, puts the base at the planet's centre, and that the AI plays badly there from
-  then on. G44 went into the docs as "orbital groups need a live base there".
+### G49. What keeps an orbital group from attacking: the base is Active and on the ground
+- Docs, from G44: "The group needs an active base of the AI's on that planet" is marked as inferred, with low confidence.
 - Seen on 2026-12-25, build 124757, Harrow v Q-Uber on six systems where each army has its own planet, with `debug` on and tests that only log. A script put 12 orbital lasers and 30 Avengers over the enemy's planet at 200 s:
-  - in the games where they hover, `BaseStatus` of the main base is Active. `UnitCountAroundBase` finds no enemy structure within 300 of the base, and always some within 620, on planets of radius 400 to 520.
-    Only a base at the centre is that far from everything.
-  - `CanAttackWithPoolUnits` never passes there, and the count of units in the pool jumps up and down by half, because the group forms and disbands at every check.
-  - with two land fabbers put there 15 s earlier the test passes for moments, and the Commander died in 5 of 12 games, against 1 of 12.
-- In whole games the same happens over third planets: 39 lasers stood idle over one of them, with its base at the centre.
-- What it means for an author: until the mistake is fixed in the game, have something land before the strike group, or send the group to a planet where the AI already has a base on the ground.
+  - in the games where they hover, the main base there is Active, so the inferred reason is wrong.
+  - `CanAttackWithPoolUnits` with `WL_AnySurface` never passes there. The count of units in the pool jumps up and down by half, because the group forms and disbands at every check. In most games with a kill the test
+    passed for a moment.
+  - the base isn't at the planet's centre, where the AI puts one by mistake when every spot is under threat. `UnitCountAroundBase` at ten ranges found enemy structures from 200 to 550 away, in steps, on planets
+    with a radius of 250 to 510. From the centre they would all be one radius away.
+  - two land fabbers put there 13 to 15 s earlier help, but less than G44 says: the Commander died in 9 of 24 games, against 3 of 30 without. In the first runs, with 40 Avengers, it was 10 of 12 against none of about 24.
+- Open question for the developers: as in G44, what the search for a target needs.
 
 ### G50. The planet that asks for orbital units first keeps them
 - Docs: the order of the planets in `TransferOrbitalToPlanet` is described (the enemy Commander's planet comes second). Nothing says what happens to the group after the trip.
