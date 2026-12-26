@@ -180,6 +180,12 @@
     "HwAnchor": {
       "spec_id": "/pa/units/orbital/defense_satellite/defense_satellite.json"
     },
+    "HwOrbitYard": {
+      "spec_id": "/pa/units/orbital/orbital_factory/orbital_factory.json"
+    },
+    "HwBeam": {
+      "spec_id": "/pa/units/orbital/orbital_laser/orbital_laser.json"
+    },
     "HwRocket": {
       "spec_id": "/pa/units/land/nuke_launcher/nuke_launcher_ammo.json"
     },

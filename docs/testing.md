@@ -68,7 +68,10 @@ at speeds 3, 10 and 20. That is one game on one map, so treat it as provisional.
 | 1 | `absurd-1` | Absurd | 24-10 over 34 games (70.6%). Land 19-1, Hybrid 3-5, Orbital 2-4. It met the rule of the time at the exact minimum. **It doesn't meet the present rule** |
 | 2 | `m2c` | Q-Uber (Queller-AI `5f4c3607`) | 38-22 over 60 games (63%). Land 18-2, Hybrid 14-6, Orbital 6-14. **Failed**, 2026-12-25: 70% overall and 60% on Orbital were needed |
 
-Harrow was 11-6 from the first seat and 13-4 from the second. What this series showed map by map isn't used for tuning.
+| 3 | `m2d` | Q-Uber (Queller-AI `5f4c3607`) | 42-17-1 over 60 games (71%). Land 17-3, Hybrid 13-7, Orbital 12-7-1. **Beaten**, 2026-12-26 |
+| 4 | `m2d` | Absurd | 50-9-1 over 60 games (84%). Land 20-0, Hybrid 18-2, Orbital 12-7-1. **Beaten**, 2026-12-26 |
+
+In series 1 Harrow was 11-6 from the first seat and 13-4 from the second. What a counted series shows map by map isn't used for tuning.
 
 Client check for series 1 (not counted): The Marne won twice, Riddler and Aquilaris lost. The headless games on Riddler and Aquilaris were 4-0, so
 these losses add to the doubt about Harrow on Hybrid and Orbital maps.
@@ -78,6 +81,19 @@ The version is the tree with the SHA-256 `dcc05daf1a97321c4a4f559c3e9413d3299980
 
 **Series 2.** Orbital maps lost it: 30%, against 66% on the development maps. The [baseline on separate starts](#separate-starting-planets) shows why. SHA-256 of `m2c`
 `b1122c5e6e229dc446a57a5fcf8a708e3d1a3ed54e4971ae059cfdf3a8b5fa7d`, taken in the same way.
+
+**Series 3 and 4.** Both were played with the same frozen version, in one night, and none of the 120 games was void.
+
+- **Q-Uber is beaten by a narrow margin.** 42 points of 60 were needed and `m2d` has 42.5. Orbital has 12.5, where 12 were needed. An AI that is really at 71% would fail such a series more than a third of the time.
+- **More games say the same.** On development maps the settings of `m2d` have 62 points in 78 games against Q-Uber (79%): 22-2 on Land, 17-7 on Hybrid, 14-1-1 on Orbital maps with a shared home
+  planet, and 7-4-3 on those with separate ones.
+- **The maps weren't new.** Series 1 used 17 of them, and series 2 all 30. Nothing was tuned on what they showed map by map. But the total of series 2 (Orbital 30%) is
+  why the work since then went into systems with separate home planets.
+- **Orbital stays the weak type** against both opponents, with the same 12-7-1.
+
+SHA-256 of `m2d` `21c57339815686fd78153be0032870bffe85528aed67fb05ae8010658dfda7fb`.
+
+The check in the real client comes next.
 
 ## Milestone results
 
@@ -1187,7 +1203,7 @@ Other things seen in recordings of m2c on systems with several planets:
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.
 The scripts that read the game logs for this page are at that commit too. Commit `9f0d5cb` has every option of the series after m1, with m1 as the defaults.
-Since then, `build.py` holds only the options in use, and its defaults are version m2b.
+The tag `m2d` has every option of the series after m2b, with m2c as the defaults. Since then, `build.py` holds only the options in use, and its defaults are version m2d.
 
 - **p4 a, the best so far against Q-Platinum:** `deep_rule=4 vfab=2 grid=2 umb=0.8 anti=1 sky=24 sink=2 late_cap=45 late=4 away=1 cross2=2 swim=2 sea_n=2 wet=1`
 - **p4 b:** p4 a and `pad_mex=16 pad_fac=5 cannon=1 recon=2 sea2=1 sea_fab=4`

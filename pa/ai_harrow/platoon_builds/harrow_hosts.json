@@ -230,6 +230,40 @@
       ]
     },
     {
+      "name": "Harrow Rain Guard",
+      "to_build": "HarrowRain",
+      "instance_count": -1,
+      "priority": 252,
+      "task_type": "BomberAttack",
+      "build_conditions": [
+        [
+          {
+            "test_type": "PlanetCount",
+            "compare0": ">=",
+            "value0": 2
+          },
+          {
+            "test_type": "PlanetThreat",
+            "string0": "Commander",
+            "compare0": "<=",
+            "value0": 0
+          },
+          {
+            "test_type": "UnitPoolCount",
+            "unit_type_string0": "Bomber & Air & Mobile & Custom58",
+            "compare0": ">=",
+            "value0": 6,
+            "boolean": false
+          },
+          {
+            "test_type": "CanAttackWithPoolUnitsBomber",
+            "string0": "WL_AnySurface",
+            "string1": "WL_Air"
+          }
+        ]
+      ]
+    },
+    {
       "name": "Harrow Hail",
       "to_build": "HarrowHail",
       "instance_count": -1,
@@ -271,6 +305,79 @@
             "test_type": "CanAttackWithPoolUnits",
             "boolean": true,
             "string0": "WL_AnySurface"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Harrow Convoy",
+      "to_build": "HarrowConvoy",
+      "instance_count": -1,
+      "priority": 345,
+      "task_type": "TransferOrbitalToPlanet",
+      "build_conditions": [
+        [
+          {
+            "test_type": "PlanetThreat",
+            "string0": "Commander",
+            "compare0": "<=",
+            "value0": 0
+          },
+          {
+            "test_type": "OtherPlanetNeedsOrbitalUnitAssistance",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitPoolCount",
+            "unit_type_string0": "Orbital & LaserPlatform & Mobile & Custom58",
+            "compare0": ">=",
+            "value0": 10,
+            "boolean": false
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Harrow Beams",
+      "to_build": "HarrowBeams",
+      "instance_count": -1,
+      "priority": 340,
+      "task_type": "OrbitalLaserAttack",
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitPoolCount",
+            "unit_type_string0": "Orbital & LaserPlatform & Mobile & Custom58",
+            "compare0": ">=",
+            "value0": 1,
+            "boolean": false
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Commander",
+            "compare0": "<",
+            "value0": 1,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "UnitPoolCount",
+            "unit_type_string0": "Orbital & LaserPlatform & Mobile & Custom58",
+            "compare0": ">=",
+            "value0": 1,
+            "boolean": false
+          },
+          {
+            "test_type": "EnemySurfacePresenceOnPlanet",
+            "boolean": true
+          },
+          {
+            "test_type": "PlanetHighestEnemyArmyThreatRatio",
+            "string0": "AntiSurface",
+            "string1": "AntiSurface",
+            "compare0": ">=",
+            "value0": 1.0
           }
         ]
       ]

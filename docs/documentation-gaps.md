@@ -469,9 +469,9 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 
 ### G50. The planet that asks for orbital units first keeps them
 - Docs: the order of the planets in `TransferOrbitalToPlanet` is described (the enemy Commander's planet comes second). Nothing says what happens to the group after the trip.
-- Seen on 2026-12-25, build 124757, in six whole games to 1,700 s. Lasers left for a third planet as soon as it asked, before the enemy Commander's planet did, and stayed there for the rest of the game: no
-  build on that planet had a reason to send them on.
-- What works: a second `TransferOrbitalToPlanet` build for planets with neither Commander on them. Nearly all lasers then came to the enemy Commander's planet, which asked in 95 to 100% of the checks.
+- Seen on 2026-12-25, build 124757, in six whole games to 1,700 s. Lasers left for a third planet as soon as it asked, before the enemy Commander's planet did, and stayed there for the rest of the game: the
+  build that sends them asked for ten in the pool, and the attack build took them one by one.
+- What works: a second `TransferOrbitalToPlanet` build for planets with neither Commander on them, for a single laser and above the attack build. Nearly all lasers then came to the enemy Commander's planet, which asked in 95 to 100% of the checks.
 
 ### G51. One metal spot that nobody takes stops all new bases
 - Docs: the note on `UnableToExpand` says when the AI wants a new base for metal: when no usable base has half of its metal spots free. Nothing says what this means for the order of a fabber list.
@@ -483,7 +483,9 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 
 ### G52. The planet launch, seen in two games
 - Docs: `ai-engine.md`, "Planet engines and the planet weapon", reports from the engine's source that the AI launches a planet by itself, skips a planet with its own Commander on it, and picks the target with the most enemy value. Nothing there was tested.
-- Seen on 2026-12-25, build 124757, Harrow v Q-Uber, one game each, to be repeated on more maps before it goes to the Queller docs. Two finished Halleys on Zaphod's moon (required thrust 2) at 302 s: the enemy's Commander was dead at 318 to 328 s. Two on Harrow's own home planet on Pax at 700 s: with a build
+- Tested on 2026-12-26 with the base game's Absurd on both sides and no mod. A script put the finished engines down at 300 or 400 s. With engines on a third planet, and two scouts beside the enemy Commander, that Commander died in 17 of 20 games on
+  five systems, up to 394 s later. Without the scouts it was 1 of 5: the AI has to know the target. With the engines on the AI's own home planet it won 3 of 3, after its own Commander had left.
+- Seen before that, on 2026-12-25, build 124757, Harrow v Q-Uber, one game each. Two finished Halleys on Zaphod's moon (required thrust 2) at 302 s: the enemy's Commander was dead at 318 to 328 s. Two on Harrow's own home planet on Pax at 700 s: with a build
   for the Commander that asks `HaveThrustToMovePlanet` and `WantCommanderOffPlanetByTeleporter` and has the task `TeleportFabberToPlanet`, the enemy's Commander was dead at 730 s and Harrow's lived. So its Commander left before the launch, by a way that wasn't read.
 - What it means for an author: where the enemy lives on another planet this can win at once, for 40,000 metal a Halley. The AI's own home planet can be the one that flies.
 - Also useful: no test on one planet says what stands on another, except counts over all planets. A cheap building that only one kind of planet gets, such as a wall, can carry such a message.

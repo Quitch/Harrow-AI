@@ -1,5 +1,31 @@
 {
   "platoon_templates": {
+    "HarrowBeams": {
+      "units": [
+        {
+          "unit_types": "Orbital & LaserPlatform & Mobile & Custom58",
+          "min_count": 1,
+          "max_count": 20,
+          "squad": "General"
+        }
+      ]
+    },
+    "HarrowConvoy": {
+      "units": [
+        {
+          "unit_types": "Orbital & LaserPlatform & Mobile & Custom58",
+          "min_count": 10,
+          "max_count": 20,
+          "squad": "General"
+        },
+        {
+          "unit_types": "Orbital & Fighter & Mobile & Custom58",
+          "min_count": 0,
+          "max_count": 60,
+          "squad": "General"
+        }
+      ]
+    },
     "HarrowBand": {
       "units": [
         {
