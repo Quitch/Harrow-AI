@@ -1693,7 +1693,7 @@ So some Umbrellas are worth their price, and the orbital fabber isn't. The two v
 has 18 or 19 extractors against 27 or 28, although it has more fabbers, and about 2,400 metal in Umbrellas, a third of what its army is worth.
 
 On EVAK-TWO, Q-Uber settles the free third planet with an orbital fabber. Harrow founded a base there, but nothing was built: probably its transport stood still above water, as in the game's reports #1493 and #1775. `orb_lead=1` sends an orbital
-fabber first, and didn't help there either (no win in eight games).
+fabber first, and didn't help there either (no win in four games).
 
 **Legion's opening is weaker than the base game's.** Harrow's lead over Q-Uber at 600 s on these eight maps, as means:
 
