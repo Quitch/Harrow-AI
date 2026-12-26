@@ -1,6 +1,6 @@
 """Which groups the units form, and what each group does"""
 from conditions import (
-    CANNONS, ENEMY_HERE, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, GATES, HEAVY_WORKS, MANY_PLANETS, NO_ENEMY_HERE, PADS, SILOS, WORKS, check, count, count_all, enemy_commander, enemy_ratio, no, pool, ratio, seen, value, yes)
+    CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, GATES, MANY_PLANETS, NO_ENEMY_HERE, PADS, WORKS, check, count, count_all, enemy_commander, enemy_ratio, no, pool, ratio, value, yes)
 
 SURFACE, SKY, ORBIT = "WL_AnySurface", "WL_Air", "WL_Orbital"
 NO_COMMANDER = count("Commander", "<", 1)
@@ -56,14 +56,8 @@ class Platoons:
             "HarrowSky": row(self.orbital_fighters, 3, 40)}
         options = (("won_cannon" if p["won_cannon"] else "quiet_cannon", "HarrowVolley", row(CANNONS, 1, 1)), ("recon", "HarrowArkyd", row(self.eyes, 1, 1)))
         one.update({name: squad for option, name, squad in options if p[option]})
-        if p["volley_n"] > 1:
-            one["HarrowBarrage"] = row(CANNONS, p["volley_n"], p["volley_n"])
         orbit = {"HarrowBeams": {"units": [row(self.beams, 1, 20)]},
                  "HarrowConvoy": {"units": [row(self.beams, p["laser_go"], 20), row(self.orbital_fighters, 0, 60)]}} if p["yard"] else {}
-        if p["onward"]:
-            orbit["HarrowOnward"] = {"units": [row(self.beams, p["onward"], 40), row(self.orbital_fighters, 0, 60)]}
-        if p["nuke"]:
-            orbit["HarrowStrike"] = {"units": [row(SILOS, p["nuke_need"], p["nuke_need"])]}
         return {
             **orbit, "HarrowBand": self.host(30), "HarrowHost": self.host(70), "HarrowHorde": self.host(160),
             "HarrowCrossing": {"units": [row(self.crossers, self.p["cross_min"], 60), row(self.flak, 0, 6, "Escort")]},
@@ -73,7 +67,7 @@ class Platoons:
 
     def entries(self):
         """Order matters only between entries of the same priority"""
-        parts = (self.land, self.scouting, self.air, self.sea, self.orbit, self.sieges, self.strike, self.recon, self.away, self.crossings, self.probes)
+        parts = (self.land, self.scouting, self.air, self.sea, self.orbit, self.sieges, self.recon, self.away, self.crossings, self.probes)
         return [e for part in parts for e in part()]
 
     def land(self):
@@ -82,11 +76,10 @@ class Platoons:
         def attack(name, priority, fewest, *more):
             return form(name, "Harrow" + name, priority, "LandAttack", [
                 [ENEMY_HERE, pool(self.army, ">=", fewest), *more, self.can_attack]], layers=[SURFACE])
-        few = [count(self.army, "<", p["mass"], False)] if p["mass"] else []   # a big army that leaves in small groups arrives as a trickle
         return [
             attack("Horde", 300, p["att_big"]),
-            attack("Host", 290, p["att_mid"], enemy_ratio("<", p["beh_host"]), *few),
-            attack("Band", 280, p["att_min"], enemy_ratio("<", p["beh_band"]), *few),
+            attack("Host", 290, p["att_mid"], enemy_ratio("<", p["beh_host"])),
+            attack("Band", 280, p["att_min"], enemy_ratio("<", p["beh_band"])),
         ]
 
     def scouting(self):
@@ -117,27 +110,12 @@ class Platoons:
                 [enemy_commander("<="), yes("OtherPlanetNeedsOrbitalUnitAssistance"), pool(self.beams, ">=", p["laser_go"])]]),
             form("Beams", "HarrowBeams", 340, "OrbitalLaserAttack", [
                 [pool(self.beams, ">=", 1), NO_COMMANDER], [pool(self.beams, ">=", 1), ENEMY_HERE, enemy_ratio(">=", p["laser_home"])]])] if p["yard"] else []
-        if p["onward"]:   # a third planet asks first, and the lasers would stay there. The enemy Commander's planet ranks above it once a base of ours stands there
-            beams.append(form("Onward", "HarrowOnward", 350, "TransferOrbitalToPlanet", [
-                [pool(self.beams, ">=", p["onward"]), NO_COMMANDER, enemy_commander("<="), yes("OtherPlanetNeedsOrbitalUnitAssistance")]]))
         # the attack test passes for a few seconds a minute, even with the enemy's fighters over the planet all the time, and the group waits in the pool
-        target = yes("EnemyOrbitalPresenceOnPlanet") if p["sky_free"] else no("CanAttackWithPoolUnits", string0=ORBIT)
-        return beams + [form("Sky", "HarrowSky", 230, "OrbitalFighterAttack", [[pool(self.orbital_fighters, ">=", max(4, p["sky_free"])), target]])]
+        return beams + [form("Sky", "HarrowSky", 230, "OrbitalFighterAttack", [[pool(self.orbital_fighters, ">=", 4), no("CanAttackWithPoolUnits", string0=ORBIT)]])]
 
     def sieges(self):
         p = self.p
-        if not (p["won_cannon"] or p["quiet_cannon"]):
-            return []
-        if p["volley_n"] == 1:
-            return [form("Volley", "HarrowVolley", 320, "UnitCannon", [[pool(CANNONS, ">=", 1)]])]
-        # one load dies among a few defenders. The cannons of a group fire at the same moment.
-        return [form("Barrage", "HarrowBarrage", 321, "UnitCannon", [[pool(CANNONS, ">=", p["volley_n"])]]),
-                form("Volley", "HarrowVolley", 320, "UnitCannon", [[pool(CANNONS, ">=", 1), count(CANNONS, "<", p["volley_n"], False)]])]
-
-    def strike(self):
-        """No test sees a finished missile. See missiles() for how a group's launchers get ready together."""
-        p = self.p
-        return [form("Strike", "HarrowStrike", 400, "Nuke", [[pool(SILOS, ">=", p["nuke_need"])]])] if p["nuke"] else []
+        return [form("Volley", "HarrowVolley", 320, "UnitCannon", [[pool(CANNONS, ">=", 1)]])] if p["won_cannon"] or p["quiet_cannon"] else []
 
     def recon(self):
         if not self.p["recon"]:
@@ -161,18 +139,15 @@ class Platoons:
         p = self.p
         gate = count(GATES, ">=", 1, False)
         asked = yes(ASKED)
-        # two planets that both ask send their armies to and fro
-        calm = [no("ThisPlanetNeedsLandUnitAssistance")] if p["cross_calm"] else []
         out = []
         if p["cross_go"]:   # small groups leave the pool as soon as they stand in it, so a test for a larger pool never passes
             # the army keeps leaving until these fail, so they decide what stays at home
             stays = [count(self.army, ">=", p["cross_go"], False)] + ([ratio(self.army, EXTRACTORS, ">=", p["cross_keep"])] if p["cross_keep"] else [])
-            burst = [pool(self.army, ">=", p["cross_pool"])] if p["cross_pool"] else []
-            out.append(form("Crossing Now", "HarrowCrossing", 330, "TeleportLandToPlanet", [[asked, gate, enemy_ratio("<", p["cross_r"])] + stays + calm + burst],
+            out.append(form("Crossing Now", "HarrowCrossing", 330, "TeleportLandToPlanet", [[asked, gate, enemy_ratio("<", p["cross_r"])] + stays],
                             n=p["cross_n"]))
         out.append(form("Crossing", "HarrowCrossing", 310, "TeleportLandToPlanet", [
-            [asked, gate, NO_ENEMY_HERE, pool(self.army, ">=", p["cross_pool"] or p["cross"])],
-            [asked, gate, pool(self.army, ">=", p["cross_pool"] or 2 * p["cross"]), count(self.army, ">=", p["cross_home"], False)] + calm], n=p["cross_n"]))
+            [asked, gate, NO_ENEMY_HERE, pool(self.army, ">=", p["cross"])],
+            [asked, gate, pool(self.army, ">=", 2 * p["cross"]), count(self.army, ">=", p["cross_home"], False)]], n=p["cross_n"]))
         return out
 
     def probes(self):
@@ -182,8 +157,6 @@ class Platoons:
         steps = (
             ("X", EXTRACTORS, (1, 4, 8, 12, 16, 24, 32)), ("F", FABBERS, (1, 2, 4, 8)), ("W", WORKS, (1, 2, 4, 8, 16)), ("N", self.army, (1, 10, 40, 100)),
             ("T", GATES, (1,)), ("P", PADS, (1,)), ("L", "Orbital & LaserPlatform & Mobile", (1, 4, 8, 16, 24)), ("S", "Orbital & Fighter & Mobile", (1, 10, 30)), ("C", "Commander", (1,)))
-        if self.p["halley"]:
-            steps += (("En", ENGINES, (1, 2, 3)), ("Hw", HEAVY_WORKS, (1, 2)), ("Hf", FABBERS_2, (1, 2, 4, 8, 12)))
         found = [("%s%d" % (tag, n), count(types, ">=", n - 0.01, False)) for tag, types, numbers in steps for n in numbers]
         # a probe identical to a real test logs nothing, so each has a value that no real one has
         tests = {"E1": "EnemySurfacePresenceOnPlanet", "A1": "EnemyOrbitalPresenceOnPlanet", "B1": "PresenceOnOtherPlanet", "H1": "PlanetWithoutPresence",

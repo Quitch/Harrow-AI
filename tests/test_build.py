@@ -8,11 +8,10 @@ import races
 from conditions import count, entry, ratio, rules
 
 ALL = "legion+bugs+exiles"
-EVERY_OPTION = {"crowd": "2", "gate_any": "2", "probe": "2", "calm": "250", "com_near": "45", "lend_com": "0.1", "deep_com": "12",
-                "age": "12", "mine_tank": "1"}
+EVERY_OPTION = {"crowd": "2", "gate_any": "2", "probe": "2", "calm": "250", "com_near": "45", "lend_com": "0.1", "orb_lead": "2"}
 NOTHING = dict.fromkeys(("fab_free", "vfab", "late", "fall", "sink", "shore", "won_cannon", "swim", "gate_any", "gate_first", "gate_mex", "crowd", "umb",
                          "anti", "sky", "recon", "grid", "adv_mex", "blue", "lake", "stand", "ferry", "pad_soon", "cross_go", "cross_keep", "hold2",
-                         "mine_area", "fac_alone"), "0")
+                         "mine_area", "fac_alone", "quiet"), "0")
 
 
 def make(**given):
@@ -71,8 +70,8 @@ class Whole(unittest.TestCase):
 class Options(unittest.TestCase):
     def test_options_add_their_entries(self):
         added = {"blue": "Opening Works Sea 2", "ferry": "Ferry", "gate_first": "Gate First", "com_near": "Power Ahead Beside",
-                 "lend_com": "Lend a Hand Commander",
-                 "deep_com": "Deep Mine Commander", "mine_tank": "Mine Tank"}
+                 "lend_com": "Lend a Hand Commander", "quiet_com": "Deep Mine Commander Quiet", "quiet_cannon": "Cannon Quiet", "anti_wide": "Shield Quiet Wide",
+                 "yard": "Orbit Yard"}
         for option, name in added.items():
             with self.subTest(option):
                 without, given = (named(make(**{option: number})[1]) for number in ("0", "2"))
@@ -85,13 +84,13 @@ class Options(unittest.TestCase):
             self.assertLess(names.index("Harrow Power %s Beside" % kind), names.index("Harrow Power " + kind))
 
     def test_one_planet_has_its_own_factory_limit(self):
-        shared, own = (named(make(fac_alone=share)[1])["Tank Works"]["build_conditions"] for share in ("0", "0.45"))
+        shared, own = (named(make(fac_alone=share, quiet="0")[1])["Tank Works"]["build_conditions"] for share in ("0", "0.45"))
         self.assertEqual((len(shared), len(own)), (1, 2))
         self.assertEqual([t["value0"] for t in own[1] if t["test_type"] == "PlanetCount"], [2])
 
     def test_limits_that_count_only_on_one_planet(self):
         for setting, name in (("adv_one", "Heavy Works"), ("late_one", "Late Tank Works")):
-            groups = named(make(**{setting: "17"})[1])[name]["build_conditions"]
+            groups = named(make(**{setting: "17", "quiet": "0"})[1])[name]["build_conditions"]
             limited = [any(t.get("value0") == 17 for t in g) for g in groups]
             alone = [any(t["test_type"] == "PlanetCount" and t["compare0"] == "<" for t in g) for g in groups]
             self.assertEqual((limited, alone), ([True, False], [True, False]), name)
@@ -120,14 +119,23 @@ class Options(unittest.TestCase):
     def test_squads(self):
         self.assertEqual([make(stand=stand)[4]["HarrowBand"]["units"][0]["squad"] for stand in ("0", "1")], ["General", "Close"])
 
-    def test_age_is_another_way_to_the_advanced_factory(self):
-        groups = [len(named(make(age=age, adv_one="0")[1])["Heavy Works"]["build_conditions"]) for age in ("0", "16")]
-        self.assertEqual(groups, [1, 2])
+    def test_no_quiet_home_takes_everything_that_needs_one_away(self):
+        parts = make(quiet="0")
+        names = set(named(parts[1])) | set(named(parts[2])) | set(named(parts[3]))
+        self.assertEqual([name for name in names if "Quiet" in name or "Yard" in name or "Rich" in name], [])
+        self.assertIn("Cannon Quiet", named(make()[1]))
+
+    def test_an_orbital_fabber_goes_ahead(self):
+        """1: before the first transport. 2: after it. Either way transports don't wait for it for ever."""
+        for lead, groups in (("0", 2), ("1", 4), ("2", 6)):
+            factories = named(make(orb_lead=lead)[2])
+            self.assertEqual("Lead Hands" in factories, lead != "0")
+            self.assertEqual(len(factories["Ferry Boat"]["build_conditions"]), groups)
 
     def test_mine_tasks(self):
-        entries = named(make(deep_com="12")[1])
+        entries = named(make()[1])
         self.assertEqual([entries[name]["task_type"] for name in ("Mine", "Deep Mine")], ["AreaBuild", "AreaBuild"])
-        for name in ("Mine Commander", "Deep Mine Commander"):   # a Commander can't carry out AreaBuild
+        for name in ("Mine Commander", "Deep Mine Commander Quiet"):   # a Commander can't carry out AreaBuild
             self.assertNotIn("task_type", entries[name])
 
     def test_probes_never_form_and_never_match_a_real_test(self):

@@ -10,7 +10,7 @@ FOLDERS = {
         "HwDox": "assault_bot", "HwSpark": "bot_tesla", "HwGrenadier": "bot_grenadier", "HwStinger": "bot_aa", "HwAnt": "tank_light_laser",
         "HwInferno": "tank_armor", "HwSpinner": "aa_missile_vehicle", "HwStryker": "attack_vehicle", "HwSkitter": "land_scout", "HwLeveler": "tank_laser_adv",
         "HwVanguard": "tank_heavy_armor", "HwStorm": "tank_flak", "HwSlammer": "assault_bot_adv", "HwGate": "teleporter",
-        "HwSilo": "nuke_launcher", "HwCannon": "unit_cannon", "HwShield": "anti_nuke_launcher", "HwWall": "land_barrier"},
+        "HwSilo": "nuke_launcher", "HwCannon": "unit_cannon", "HwShield": "anti_nuke_launcher"},
     "air": {
         "BasicAirFactory": "air_factory", "HwAirWorks2": "air_factory_adv", "HwAirFab": "fabrication_aircraft", "HwAirFab2": "fabrication_aircraft_adv",
         "HwFirefly": "air_scout", "HwHummingbird": "fighter", "HwBumblebee": "bomber", "HwPhoenix": "fighter_adv", "HwKestrel": "gunship"},
@@ -20,17 +20,16 @@ FOLDERS = {
     "orbital": {
         "OrbitalLauncher": "orbital_launcher", "HwUmbrella": "ion_defense", "HwArkyd": "radar_satellite", "HwFerry": "orbital_lander",
         "HwAvenger": "orbital_fighter", "HwOrbFab": "orbital_fabrication_bot", "HwJig": "mining_platform", "HwAnchor": "defense_satellite",
-        "HwOrbitYard": "orbital_factory", "HwBeam": "orbital_laser", "HwEngine": "delta_v_engine"},
+        "HwOrbitYard": "orbital_factory", "HwBeam": "orbital_laser"},
 }
 MISSILES = {"HwRocket": "nuke_launcher/nuke_launcher_ammo", "HwShieldRocket": "anti_nuke_launcher/anti_nuke_launcher_ammo"}
 
 
-def unit_map(factions=False, orbital_factory=False, engines=False):
+def unit_map(factions=False, orbital_factory=False):
     """factions: the tree also serves other factions, so the Commander set must name the base game's own"""
     units = {key: {"spec_id": "/pa/units/%s/%s/%s.json" % (folder, unit, unit)} for folder, names in FOLDERS.items() for key, unit in names.items()}
     units.update({key: {"spec_id": "/pa/units/land/%s.json" % path} for key, path in MISSILES.items()})
-    unused = (() if orbital_factory else ("HwOrbitYard", "HwBeam")) + (() if engines else ("HwEngine", "HwWall"))
-    for key in unused:
+    for key in () if orbital_factory else ("HwOrbitYard", "HwBeam"):
         del units[key]
     units["HwCommander"] = {"unit_types": "Commander & Custom58" if factions else "Commander"}
     units["HwFabs"] = {"unit_types": "Fabber & Basic & Mobile & Custom58 - Orbital"}
