@@ -323,8 +323,8 @@ class Factions(unittest.TestCase):
         self.assertNotIn("Bg Tank Hands Master", named(self.factories))
 
     def test_every_faction_can_reach_other_planets(self):
-        """Exiles build the base game's orbital units, so the base game's own entries serve them"""
-        fabbers, factories = named(self.fabbers), named(self.factories)
+        """Exiles build the base game's orbital units, so the base game's own entries serve them. Legion's own settings leave the orbital factory out."""
+        fabbers, factories = map(named, make(races=ALL, **{"legion.quiet": "0.15"})[1:3])
         self.assertTrue({"Lg Orbital Hands", "Bg Orbital Hands", "Ex Orbital Hands", "Lg Beam"} <= set(factories))
         self.assertTrue({"Lg Orbit Gate", "Bg Orbit Gate", "Lg Orbit Yard"} <= set(fabbers))
         # this one counts the home army, so it needs the Exiles' marker
@@ -352,6 +352,15 @@ class Factions(unittest.TestCase):
     def test_a_faction_can_have_its_own_setting(self):
         _, factions = build.settle({"races": ALL, "bugs.first": "air"})
         self.assertEqual(factions, {"legion": {}, "bugs": {"first": "air"}, "exiles": {}})
+
+    def test_a_faction_without_a_quiet_home(self):
+        """The platoons stay as they are, and another faction keeps its quiet home"""
+        both = {"legion.quiet": "0", "bugs.quiet": "0.15"}
+        with_it, without = (make(races="legion+bugs", **{**both, "legion.quiet": value}) for value in ("0.15", "0"))
+        self.assertEqual(with_it[3:], without[3:])
+        self.assertIn("Lg Mine Quiet", named(with_it[1]))
+        self.assertNotIn("Lg Mine Quiet", named(without[1]))
+        self.assertIn("Bg Mine Quiet", named(without[1]))
 
 
 class Command(unittest.TestCase):

@@ -1666,6 +1666,24 @@ So for five minutes the energy is gone half of the time, while metal runs over. 
 The rule for power, 0.55 plants for each extractor, was tuned with the base game. The Bugs' costs are like the base game's, and they are the faction that does best. On four Orbital maps Legion's energy is gone nearly all of the time from 240 to 420 s
 too, but its metal is short as well, and with `pw_mex=0.7` it gains nothing. Series fe14 tests more power for the Exiles.
 
+**Series fe14** (the Exiles; the eight Hybrid maps, 252 games up to 780 s): the change in the chance to win that the state at 770 s gives, and the power plants that the change really added. One standard error of the chance is 3.7%.
+
+| Change | Settings | Chance | Power plants at 180, 300, 420, 600 s (mean 5.3, 7.9, 10.5, 14.3) |
+|---|---|---|---|
+| Two air fabbers, not three | `air_fab=2` | +4.8% | 0, -0.1, -0.2, -0.1 |
+| Fewer naval factories | `sea_max=3 sea_share=0.3` | +2.8% | -0.2, +0.2, -0.4, +0.5 |
+| Four power plants in the opening | `open_pw=4` | +0.7% | -0.2, -0.1, 0, -0.1 |
+| More builders on power in an emergency | `pw_em_n=4 bal_n=5` | -0.9% | -0.2, +0.8, +1.3, +0.6 |
+| Fewer land fabbers | `fab_early=4 fab_free=4` | -1.2% | -0.2, -0.3, -0.4, -0.4 |
+| More power allowed for each extractor | `pw_cap=1.4 bal_cap=1.5` | -2.6% | +0.8, +0.1, -0.7, +1.3 |
+| The air factory at seven extractors | `air_mex=7` | -3.9% | 0, -0.1, -0.3, -0.2 |
+| Different values in tests that Harrow's builds don't use | `edem=0.95 edrain=0.95` | -4.7% | +0.1, -0.1, -0.4, -0.3 |
+| More power ahead of need | `pw_mex=0.8` | -5.9% | +0.3, +0.6, 0, +0.3 |
+| Power at a smaller metal store | `bal_m=0.1 bal_e=0.7` | -6.0% | +0.4, 0, +0.1, 0 |
+
+The settings in the last row but two change nothing in Harrow, so -4.7% is what chance alone can give, and no result here is clearly larger. The series doesn't answer its question either: the four power settings added less than one plant to about ten, alone or together.
+So something else than these limits holds the power plants back. Harrow's Exiles have about as many as Q-Uber's (14.3 against 15.4 at 600 s), and still run out.
+
 ### Legion on Orbital maps
 
 l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3
@@ -1757,6 +1775,18 @@ The base game's opening was tuned in many series, and Legion's never was. Series
 | **Two scouts in the air** | `eyes=2` | **-8.4%** |
 
 No single change makes up the gap. Series fl6 plays whole games with the first two together, without towers, with fewer factories, and without the rules for a quiet home.
+
+**Series fl6** (fl4's base; the same maps, whole games): **55%** over 61 counted games. Three were stopped for memory.
+
+| Change | Settings | Score | Chance at ten minutes |
+|---|---|---|---|
+| Five air fabbers and more power | `air_fab=5`, `pw_mex=0.7` | +12% ±9 | +9.7% ±4.9 |
+| No rules for a quiet home | `quiet=0` | +13% ±9 | -0.5% ±5.1 |
+| No early towers | `tower=0` | -6% ±9 | -5.6% ±5.0 |
+| Fewer factories | `fac_per_mex=0.24`, `fac_alone=0.36` | -7% ±9 | -3.1% ±5.1 |
+
+The first change has two results behind it, fl5's and this one, and Legion takes it. `quiet=0` has only this one, a weak one, though fl3's change in the other direction (`quiet=0.3`, among others) gave -4%. Legion takes it for now. The two don't have to add up: the version with none of the four changes
+has 4.5 of 7, and the one with just these two has 5.5 of 8.
 
 **The other factions' ships on the bench**, on the same six places, 6,000 metal a side, against a fleet like Q-Uber's:
 

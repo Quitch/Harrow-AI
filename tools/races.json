@@ -6,7 +6,13 @@
       "inferno": 0,
       "heavy": 0.15,
       "frig": 0.1,
-      "adv_all": 28
+      "adv_all": 28,
+      "umb_com": 2,
+      "umb": 0.1,
+      "sky": 24,
+      "air_fab": 5,
+      "pw_mex": 0.7,
+      "quiet": 0
     },
     "extractors": {
       "BasicMetalExtractor": "LegionEcoBasicMetalExtractor",

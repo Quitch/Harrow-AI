@@ -66,12 +66,19 @@ NEEDED = {
 FOR_THE_TREE = {"name", "path", "races", "dbg", "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay", "spots"}
 
 
-def lists(params):
-    """The unit map, the fabber, factory, and platoon entries, and the platoon templates, for one set of parameters"""
+def drop_unused(params):
+    """Turns off what an option that is off needs"""
     for option, others in NEEDED.items():
         if not params[option]:
             params = {**params, **dict.fromkeys(others, 0)}
-    groups = Platoons(params)
+    return params
+
+
+def lists(params, quiet=0):
+    """The unit map, the fabber, factory, and platoon entries, and the platoon templates, for one set of parameters. quiet: the setting that the
+    platoons get where the parameters have it off, for a faction without a quiet home in a tree whose platoons know one"""
+    groups = Platoons(drop_unused({**params, "quiet": params["quiet"] or quiet}))
+    params = drop_unused(params)
     return unit_map(bool(params["races"]), bool(params["yard"])), Fabbers(params).entries(), Factories(params).entries(), groups.entries(), groups.templates()
 
 
@@ -150,7 +157,7 @@ def tree(params, factions):
         own = {**params, **RACES[race]["params"], **factions[race]}
         if HEAVY_LAND[own["works2"]][0] not in RACES[race]["units"]:
             sys.exit("the %s have no factory for works2=%s" % (race, own["works2"]))
-        parts = lists(own)
+        parts = lists(own, params["quiet"])
         if parts[3:] != (platoons, templates):
             sys.exit("a setting for %s changes the platoons, and all factions share those" % race)
         if not (own["eyes"] and RACES[race]["units"].get("HwFirefly") or own["eyes_land"]):
