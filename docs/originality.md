@@ -65,6 +65,7 @@ personalities. It reported no opponent's values.
 | m2b | 2026-12-25 | No evidence of copying. None of the 179 condition groups with two or more tests matches one of theirs, and no template or whole placement rule does. The median likeness of an entry to the nearest opponent's is 0.21 again (0.23 for the new entries), where the base game and Queller score 0.46 against each other. None of the 35 new numeric tests equals one of theirs. "Deep Mine" and "Crossing" came no closer to the entries that were read |
 | m2d | 2026-12-26 | No evidence of copying. None of the 344 condition groups with two or more tests matches one of theirs, and none is near one. No template or whole placement rule matches. The median likeness is 0.20 (also for the 34 new entries), against 0.46 between the base game and Queller. 3 of the 58 new numeric tests equal one of theirs: two only ask whether something exists, the third is `yard_bank`. "Deep Mine", "Crossing", and "Crossing Now" are the same as in m2b |
 | b3 (Bugs) and l3 (Legion) | 2026-12-26 | No evidence of copying, also against the factions' own AI files. 107 of the 111 new entries of b3, and 111 of the 123 of l3, are m2d's with the faction's names and units. No name is shared, but for the extractor names that each faction's Commander asks for. No condition group with two or more tests matches (283 and 298 of them), and no template or whole placement rule. The median likeness is 0.20. 7% and 6% of the comparable numbers equal one of theirs, which is chance, and was 6% for m2d. The personality is m2d's |
+| l5 (Legion) | 2026-12-26 | No evidence of copying. Against l3, 27 of Legion's entries changed, 16 went, and none is new; the platoons are the same. None of the 32 new condition groups equals or is near one of theirs. This audit also matched tests by the units that they count, which is wider than the text, and found one equal group, "Kites Support", and three near ones: "Horde", and the second group of "Power Emergency" for the base game and Legion. All four are in m2d or l3 already. No template or whole placement rule matches. The median likeness is 0.23, against 0.45 between the base game and Queller, and 8% of the comparable numbers equal one of theirs (8% for m2d by the same count, 51% between the base game and Queller). The personality is m2d's |
 
 The audit named two personality numbers that equal an opponent's and that these pages don't explain: `factory_alone_on_planet_mod` 0.5 and
 `max_basic_fabbers` 20. They were typed in on 2026-12-23, before any opponent's value was seen. They back `Need*Factory`, `Need*Fabber`, and
@@ -86,6 +87,15 @@ The audit of b3 and l3 left two notes:
 
 - **The scouts' entries** ("Eye Land" and "Eye Air") have one test each, and that test, the task, and the priority equal an opponent's. No other entry takes scouts, so the priority does nothing. The next version of the whole tree gets other numbers.
 - **"Eye Wing"**, the fighters that scout for the Bugs, comes from Harrow's own debug games: the Bugs have no scout that swims or flies, and an army that has seen nothing doesn't attack.
+
+The audit of l5 asked for the origin of these numbers, which equal an opponent's. None is new in l5:
+
+- **`rain` 20, `air_more` 0.33, the pool of 4 aircraft in "Kites Support", and the 2 in "High Works" and "Deep Hands"** are in the first commit (2026-12-23, 21:55 UTC), before the larger reads listed above. They were typed in without a test or a note. Other values were tested later:
+  `rain` 10 and 8 and `air_more` 0.2 were no better, and the Exiles now have `air_more` 0.6.
+- **The 2 in "Orbit Trip"** came on 2026-12-25, also without a note.
+- **`umb_com` 2** has its row below: it comes from the Umbrellas that Q-Uber was seen to build.
+
+One number has no setting of its own: on a system of many planets, the first advanced factory needs `adv_all` extractors in all and half as many on its own planet (14 with Legion's 28). The half is in `tools/fabbers.py`.
 
 ## What watching the opponents led to
 

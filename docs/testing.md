@@ -26,16 +26,25 @@ series 1 did. The new rule was set before any counted game against Q-Uber.
 
 ## After every faction has passed
 
-Once a release has every faction in it, each faction is improved further with A/B series against Q-Uber. The goals rise by five points with each release round of a faction, on every map type and overall:
+Once a release has every faction in it, each faction is improved further with A/B series against Q-Uber. An improvement release of a faction needs all of these:
 
-| Round of a faction | Overall | Each map type |
+| Opponent | Games | What the new version needs |
 |---|---|---|
-| Its first release | 70% | 60% |
-| 2 | 75% | 65% |
-| 3 | 80% | 70% |
-| and so on | +5% | +5% |
+| Q-Uber | 240 for the new version, 240 for the previous release | At least 8 points more than the previous release, no map type clearly worse (more than two standard errors), and still 70% overall and 60% on every map type |
+| Absurd | 60 | 70% overall and 60% on every map type |
+| The previous Harrow release | 120 | 45% or more. Below that the release waits until the cause is known |
 
-Set on 2026-12-26. A series of 60 games has a standard error of six points, more than one step, so what the later rounds need from a counted series is still open.
+- **The series.** 80 games of each map type against Q-Uber, and 40 against the previous release, on the `accept` maps from both seats, with the version frozen first. The games that chose a change never count. The previous release's 240 games are used
+  again as long as the game's build and Q-Uber haven't changed.
+- **Why 8 points.** The difference between two versions near 70% has a standard error of about 4 points over 240 games each. A version that is no better passes about one time in 35, one that is really 8 points better passes half the time, and one that is
+  12 points better about five times in six. So small gains are collected into one release.
+- **Why Harrow against Harrow is a check, not a goal.** Harrow is tuned against Q-Uber only, so a gain can be a trick that works on Q-Uber and nothing else. A version that beats Q-Uber more often and loses to the version before it would show that.
+  As a goal it would reward playing against Harrow's own habits. An equally good version falls below 45% about one time in seven, so a low result is a reason to look, not a failure.
+- **What a round works on.** The weakest pair of faction and map type first.
+- **When Q-Uber stops telling versions apart,** at about 85%, the previous release and the cross-faction pairings decide instead. How is set when a faction gets there.
+
+**Changed 2026-12-26.** For a few hours the rule was that the goals rise by five points with each release round, from 70% and 60% to 75% and 65%, and so on. A counted series of 60 games has a standard error of six points, more than one step, so it
+couldn't tell the rounds apart.
 
 **Cross-faction play** (set on 2026-12-26). From the round after a faction's first release on, its release cycle includes games against the other factions, and the changes that they call for:
 
