@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Unreleased
+
+- The lobby's "Random" AI no longer picks Harrow while a random AI has a Commander of a faction that Harrow can't play
+
 ## v1.0.0-m2d - 2026-12-26
 
 - First release: an original AI for TITANS skirmishes. Pick Harrow in the AI list
