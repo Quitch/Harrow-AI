@@ -29,7 +29,7 @@ The rules and every result are in [testing](https://github.com/Quitch/Harrow-AI/
 
 ## How it differs from Queller
 
-**Queller was developed by a person.** Quitch has worked on it since 2014: watching games, seeing what went wrong, and changing it. Since August 2026 an AI has helped with fixes.
+**Queller was developed by a person.** Quitch has worked on it since 2014: watching games, seeing what went wrong, and changing it. Since August 2026 an AI has helped, with fixes and with the build orders for Bugs and Exiles armies.
 
 **Harrow was developed by an AI, through experiments.** Quitch set the goal and the rules, and Claude did the rest. It started from written documentation of the game's AI engine, not from watching how people play, and tested its ideas in matches:
 
