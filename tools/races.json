@@ -89,6 +89,7 @@
     "mark": "Custom2",
     "tag": "Bg",
     "params": {
+      "vfab": 0,
       "quiet_com": 0,
       "yard_fab": 0,
       "pads": 0
@@ -181,15 +182,16 @@
     "mark": "Custom6",
     "tag": "Ex",
     "params": {
-      "quiet_com": 0
+      "quiet_com": 0,
+      "hold2": 0,
+      "van": 0.1
     },
+    "fights": "Tank & AirDefense & Advanced & Land & Mobile & Custom6",
     "extractors": {
-      "BasicMetalExtractor": "ExilesBasicMetalExtractor",
-      "AdvancedMetalExtractor": "ExilesAdvancedMetalExtractor"
+      "BasicMetalExtractor": "ExilesBasicMetalExtractor"
     },
     "units": {
       "BasicMetalExtractor": "/pa/units/land/t_metal_extractor_0/t_metal_extractor_0.json",
-      "AdvancedMetalExtractor": "/pa/units/land/t_metal_extractor_2/t_metal_extractor_2.json",
       "BasicVehicleFactory": "/pa/units/land/t_tank_fac/t_tank_fac.json",
       "HwVehicleWorks2": "/pa/units/land/t_tank_fac_adv/t_tank_fac_adv.json",
       "HwPower": "/pa/units/land/pylon/pylon.json",
@@ -229,7 +231,7 @@
       "HwAnt": "/pa/units/land/lightning/lightning.json",
       "HwInferno": "/pa/units/land/tank_wheel/tank_wheel.json",
       "HwSpinner": "/pa/units/land/t_tank_flak/t_tank_flak.json",
-      "HwLeveler": "/pa/units/land/hail/hail.json",
+      "HwLeveler": "/pa/units/land/tank_gattling/tank_gattling.json",
       "HwVanguard": "/pa/units/land/tank_heavy_adv/tank_heavy_adv.json",
       "HwSkitter": {
         "unit": "/pa/units/land/lice/lice.json",
@@ -251,6 +253,25 @@
       "HwBeam": "=",
       "HwOrbFabs": "="
     },
-    "more": []
+    "more": [
+      {
+        "name": "Roamer",
+        "unit": "/pa/units/land/roamer/roamer.json",
+        "works": "BasicVehicleFactory",
+        "priority": 402,
+        "types": "Tank & Hover & Basic & Mobile & Offense",
+        "others": "Tank & Basic & Mobile & Offense & Land",
+        "below": 0
+      },
+      {
+        "name": "Stalker",
+        "unit": "/pa/units/land/stalker/stalker.json",
+        "works": "HwVehicleWorks2",
+        "priority": 402,
+        "types": "Tank & Hover & Advanced & Mobile & Offense",
+        "others": "Tank & Advanced & Mobile & Offense & Land",
+        "below": 0
+      }
+    ]
   }
 }

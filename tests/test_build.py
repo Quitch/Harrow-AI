@@ -15,11 +15,7 @@ NOTHING = dict.fromkeys(("fab_free", "vfab", "late", "fall", "sink", "shore", "w
 
 
 def make(**given):
-    params, factions = build.settle(given)
-    parts = build.lists(params)
-    for race in params["races"].split("+") if params["races"] else ():
-        races.add(race, build.lists({**params, **races.RACES[race]["params"], **factions.get(race, {})}), *parts[:3])
-    return parts
+    return build.tree(*build.settle(given))
 
 
 def named(entries):
@@ -191,6 +187,28 @@ class Factions(unittest.TestCase):
     def test_missing_roles_leave_entries_out(self):
         self.assertNotIn("HwGrenadier", races.RACES["legion"]["units"])
         self.assertNotIn("Lg Grenadier", named(self.factories))
+
+    def test_shares_of_units_that_only_a_faction_has(self):
+        """0 leaves one out, and a name that isn't in the list stops the build"""
+        self.assertNotIn("Ex Roamer", named(self.factories))
+        factories = named(make(races=ALL, **{"exiles.more": "Roamer:0.3", "bugs.more": "Belcher:0.5/Bombardier:0"})[2])
+        self.assertEqual([factories[name]["build_conditions"][0][0]["value0"] for name in ("Ex Roamer", "Bg Belcher")], [0.3, 0.5])
+        self.assertNotIn("Bg Bombardier", factories)
+        self.assertIn("Lg Mortar", factories)
+        with self.assertRaises(SystemExit):
+            make(races="bugs", more="Roamer:0.3")
+
+    def test_a_setting_that_the_base_games_entry_would_ignore(self):
+        """Exiles borrow the base game's orbital fabber, so its entries can't follow a setting for the Exiles alone"""
+        for given in ({"exiles.yard_fab": "1"}, {"exiles.gas": "0"}):
+            with self.subTest(given), self.assertRaisesRegex(SystemExit, "Orbit Trip"):
+                make(races=ALL, **given)
+        make(races=ALL, yard_fab="1")
+
+    def test_the_bugs_ground_fabber_is_a_bot(self):
+        """An entry that counts tank fabbers would never stop building it"""
+        self.assertIn("Tank Hands Master", named(self.factories))
+        self.assertNotIn("Bg Tank Hands Master", named(self.factories))
 
     def test_every_faction_can_reach_other_planets(self):
         """Exiles build the base game's orbital units, so the base game's own entries serve them"""

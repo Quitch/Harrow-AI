@@ -1205,6 +1205,54 @@ Other things seen in recordings of m2c on systems with several planets:
   waited on a third planet because the teleporter at home stayed linked to another planet. A second teleporter at home (`gate_two`) didn't clear the queues.
 - **Teleporters lose power.** In some intervals of two minutes the energy store is empty 40 to 77% of the time, and a teleporter needs full power.
 
+## Legion, Bugs, and Exiles
+
+From 2026-12-26 on, on build 124758. Both sides play the same faction. The Bugs' research isn't enforced by the engine, only by the player's build bar. Harrow keeps to the players' rules and
+builds no unit that needs research which it hasn't done.
+
+**First games.** Version f1 is m2d with the three factions added (`races=legion+bugs+exiles`). Against Absurd it won five of five on Haze and Lost Temple that were read. Against Q-Uber on eight
+Land and Hybrid maps (Canyon, Riptide, Haze, Bayrange, Tropics, Skaro, Line, and Meso), from both seats:
+
+| Faction | Won-lost | Score |
+|---|---|---|
+| Legion | 10-6 (Land 7 of 8, Hybrid 3 of 8) | 62% |
+| Bugs | 3-13 | 19% |
+| Exiles | 1-15 | 6% |
+
+What the samples of those 48 games show:
+
+- **The Bugs drown in fabbers.** They have 18 at 600 s, and Q-Uber 7, and by 300 s they spent 3.3 thousand metal on them against 0.8. The entry that keeps two tank fabbers counts tanks, and the Bugs' only land
+  fabber is a bot, so the entry never stopped. It is off for them now (`vfab=0`).
+- **Harrow builds more extractors than Q-Uber and loses far more.** Lost by 600 s: Legion 8.2 against 3.3, the Exiles 10.3 against 4.0, the Bugs 13.4 against 1.4. Base-game units lose as many (8 to 10), but then
+  Q-Uber loses 5 to 7. In about a thousand older games, none of 32 settings changed it by more than 1.6.
+- **An Exiles' extractor grows.** It gives 5 metal a second, after 122 s 7, and after another 152 s 9. An extractor that is lost early therefore costs more, and their advanced extractor, at 1,300 metal for
+  10 a second, is hardly worth its price. In the samples each step looks like a lost unit and a new one.
+
+**Series fe1** (Exiles, 96 games to 1,500 s on Canyon, Haze, Tropics, Line, Castle, and Hyde): 17 won, 18%, although the state at ten minutes gives them 61% by the measure made from base-game matches. So they
+lose the later game.
+
+| Change | Settings | Score | Standing metal against Q-Uber's |
+|---|---|---|---|
+| More Hellnews | `inferno=0.5` | -6% ±7 | -0.03 ±0.10 |
+| Some Roamers | `more=Roamer:0.3` | -2% ±7 | -0.10 ±0.10 |
+| Fewer Tins, so more Cubs | `spark=0.2` | -2% ±7 | +0.03 ±0.10 |
+| More Hunters | `gren=0.4` | -6% ±7 | -0.05 ±0.10 |
+| Equal numbers of bot and tank factories | `heavy=1.0` | -15% ±7 | -0.27 ±0.10 |
+
+**A bench for units.** Two groups that cost the same are dropped 130 apart on open ground, on flat Land maps, and Harrow leads both, with no income. Each pair fights four times, from both seats at the same place. The
+number is the share of its metal that a unit's group keeps, less the share that the other keeps, as the mean over its opponents. It says nothing about towers, terrain, or a mixed army, so a change still needs
+a series.
+
+| Faction | Basic units, 3,000 metal a side | Advanced units against basic ones, 6,000 metal a side |
+|---|---|---|
+| Base game | Ant +0.49, Spark +0.46, Dox +0.27, Drifter +0.04, Grenadier -0.50, Inferno -0.75 | not tested |
+| Legion | `l_tank_shank` +0.46, `l_assault_bot` +0.34, `l_sniper_bot` +0.13, `l_hover_tank` -0.17, `l_mortar_tank` -0.36, `l_shotgun_tank` -0.40 | `l_riot_bot` +0.64, `l_tank_laser_adv` +0.20, `l_tank_swarm` +0.01, `l_bot_artillery_adv` -0.45, `l_bot_artillery` -0.63, `l_tank_heavy_armor` -0.76 |
+| Bugs | `bug_belcher` +0.48, `bug_needler` +0.46, `bug_grunt` -0.02, `bug_ripper` -0.45, `bug_gren` -0.47 | `bug_crusher` +0.59 (needs research), `bug_scorcher` +0.50, `bug_manticore` -0.19, `bug_sniper` -0.26, `bug_boomer_big` -0.42, `bug_hydra` -0.49 |
+| Exiles | `tin` +0.45, `can` +0.29, `lightning` +0.16, `hunter` +0.04, `roamer` -0.36, `tank_wheel` -0.57 | `stalker` +0.83, `tank_gattling` +0.79, `tank_heavy_adv` +0.15, `tripod` -0.04, `luddite` -0.07, `hail` -0.56, `torch` -0.84 |
+
+Two mistakes in the Exiles' table came out of it. Their main advanced tank was the Hail, and advanced tanks waited for five advanced extractors. Now it is the Gattling, nothing waits, and they build no
+advanced extractors. A Gattling's type says anti-air, so the attack groups have a line of their own for it.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.

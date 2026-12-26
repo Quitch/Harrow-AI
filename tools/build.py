@@ -32,8 +32,8 @@ PARAMS = {
     # towers, radar, and scouts
     "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "umb": 0.25, "umb_max": 4, "umb_com": 4, "umb_sky": 1, "anti": 1, "anti_mex": 20, "anti_all": 45, "anti_n": 2, "anti_wide": 1, "anti_pri": 904, "radar_mex": 14,
     "eyes": 1, "eyes_land": 0, "recon": 1,
-    # the mix of units
-    "inferno": 0.2, "spark": 0.6, "gren": 0.15, "van": 0.3, "frig": 0.4, "subs": 0.3, "aa_ratio": 4.0, "aa_panic": 10.0,
+    # the mix of units. more: shares for the units that only a faction has, for example "Belcher:0.4/Roamer:0.2"
+    "more": "", "inferno": 0.2, "spark": 0.6, "gren": 0.15, "van": 0.3, "frig": 0.4, "subs": 0.3, "aa_ratio": 4.0, "aa_panic": 10.0,
     # attacks
     "att_min": 3, "att_mid": 28, "att_big": 55, "beh_band": 1.2, "beh_host": 2.0, "close": "Close", "stand": 1, "flak_in": "Escort",
     "rain": 20, "fleet_min": 2, "fleet_pool": 3, "lake": 0.1, "lake_r": 0.3,
@@ -129,14 +129,26 @@ def write_json(path, content):
         f.write(json.dumps(content, indent=2) + "\n")
 
 
-def main(out, given):
-    params, factions = settle(given)
+def shares(text):
+    """{"Belcher": 0.4} from "Belcher:0.4": a unit in a faction's "more" list, and the share of the others that it is built up to"""
+    return {name: float(share) for name, share in (part.split(":") for part in text.split("/") if part)}
+
+
+def tree(params, factions):
+    """What lists() gives, with the factions' entries in it"""
     units, fabbers, factories, platoons, templates = lists(params)
     for race in params["races"].split("+") if params["races"] else ():
-        parts = lists({**params, **RACES[race]["params"], **factions.get(race, {})})
+        own = {**params, **RACES[race]["params"], **factions.get(race, {})}
+        parts = lists(own)
         if parts[3:] != (platoons, templates):
             sys.exit("a setting for %s changes the platoons, and all factions share those" % race)
-        add(race, parts, units, fabbers, factories)
+        add(race, parts, units, fabbers, factories, shares(own["more"]))
+    return units, fabbers, factories, platoons, templates
+
+
+def main(out, given):
+    params, factions = settle(given)
+    units, fabbers, factories, platoons, templates = tree(params, factions)
     if params["dbg"]:
         mark_debug(fabbers + factories + platoons, params["dbg"])
     shutil.rmtree(os.path.join(out, "pa"), ignore_errors=True)

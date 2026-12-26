@@ -182,6 +182,9 @@ class Series:
     def folder(self, number):
         return "exp-%s/%s-0-%d" % (self.args.tag, code(self.jobs[number][0]), number)
 
+    def entrant(self, levels):
+        return self.version(levels) + self.args.race
+
     def make_versions(self):
         for levels in self.versions:
             folder = os.path.join(WORK, self.version(levels))
@@ -191,7 +194,7 @@ class Series:
 
     def play(self, number):
         levels, name, seat = self.jobs[number]
-        play_one(self.version(levels), self.args.opp, name, seat, self.folder(number), self.args.port + 4 * number, self.args.draw, 2400, self.args.adj)
+        play_one(self.entrant(levels), self.args.opp + self.args.race, name, seat, self.folder(number), self.args.port + 4 * number, self.args.draw, 2400, self.args.adj)
 
     def read(self, folder):
         """A game from its folder's name and its result, so --show doesn't need the opponent and maps that the series was played with"""
@@ -201,8 +204,8 @@ class Series:
         levels = tuple(map(int, folder.rsplit("/", 1)[1].split("-")[0].removeprefix("x")))
         if len(levels) != len(self.factors):
             sys.exit("%s has %d factors, not %d" % (folder, len(levels), len(self.factors)))
-        score = points(game, self.version(levels))
-        seat = 0 if game["a"] == self.version(levels) else 1
+        score = points(game, self.entrant(levels))
+        seat = 0 if game["a"] == self.entrant(levels) else 1
         with open(os.path.join(WORK, "games", folder, game["gid"], "samples.json"), encoding="utf8") as f:
             samples = json.load(f)
         weights = self.weights.get(early.group(game["map"], self.types))
@@ -232,6 +235,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("factors", nargs="+", help="name:setting=value,...")
     ap.add_argument("--opp", default="qPlatinum")
+    ap.add_argument("--race", default="", help="@legion, @bugs, or @exiles: both sides play it, and --base needs races=")
     ap.add_argument("--maps", default="wet", help="a pool from pools.json, or names with | between them")
     ap.add_argument("--tag", required=True)
     ap.add_argument("--base", default="", help="settings that every version has")

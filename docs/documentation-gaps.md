@@ -9,7 +9,8 @@ Now in the Queller AI documentation (2026-12-24): G1 ([#446](https://github.com/
 G24, G27 and G32 ([#447](https://github.com/Quitch/Queller-AI/pull/447)); G2 ([#448](https://github.com/Quitch/Queller-AI/pull/448)); G28,
 G29, G30 and G31 ([#449](https://github.com/Quitch/Queller-AI/pull/449)), and G4, the rest of G21, G25 and G26
 ([#452](https://github.com/Quitch/Queller-AI/pull/452)), from the developers' answers of 2026-12-24. G7, G8, G13, G15, G17, G22, G23, G33, G34
-and G35 are in [#455](https://github.com/Quitch/Queller-AI/pull/455). G36 to G48, and one line on G34, are in [#457](https://github.com/Quitch/Queller-AI/pull/457) (2026-12-25).
+and G35 are in [#455](https://github.com/Quitch/Queller-AI/pull/455). G36 to G48, and one line on G34, are in [#457](https://github.com/Quitch/Queller-AI/pull/457) (2026-12-25), and G50, G51, G52, and G54
+in [#460](https://github.com/Quitch/Queller-AI/pull/460) (2026-12-26).
 Not asked yet: G18.
 
 ## Confirmed
@@ -483,7 +484,7 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 
 ### G52. The planet launch, seen in two games
 - Docs: `ai-engine.md`, "Planet engines and the planet weapon", reports from the engine's source that the AI launches a planet by itself, skips a planet with its own Commander on it, and picks the target with the most enemy value. Nothing there was tested.
-- Tested on 2026-12-26 with the base game's Absurd on both sides and no mod. A script put the finished engines down at 300 or 400 s. With engines on a third planet, and two scouts beside the enemy Commander, that Commander died in 17 of 20 games on
+- Tested on 2026-12-26, build 124758, with the base game's Absurd on both sides and no mod. A script put the finished engines down at 300 or 400 s. With engines on a third planet, and two scouts beside the enemy Commander, that Commander died in 17 of 20 games on
   five systems, up to 394 s later. Without the scouts it was 1 of 5: the AI has to know the target. With the engines on the AI's own home planet it won 3 of 3, after its own Commander had left.
 - Seen before that, on 2026-12-25, build 124757, Harrow v Q-Uber, one game each. Two finished Halleys on Zaphod's moon (required thrust 2) at 302 s: the enemy's Commander was dead at 318 to 328 s. Two on Harrow's own home planet on Pax at 700 s: with a build
   for the Commander that asks `HaveThrustToMovePlanet` and `WantCommanderOffPlanetByTeleporter` and has the task `TeleportFabberToPlanet`, the enemy's Commander was dead at 730 s and Harrow's lived. So its Commander left before the launch, by a way that wasn't read.
@@ -492,16 +493,17 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 
 ### G53. An army that never grows on Piratical System
 - Docs: `ai-engine.md` describes how the AI picks its main base and founds new ones. Nothing describes an army that stops founding bases while its home planet is free and nobody attacks it.
-- Seen on 2026-12-26, build 124757, in 3 of 574 headless games on separate starts. All three were on Piratical System, two with Harrow's files and one with Q-Uber's, so Harrow's files alone aren't the cause. The army had 3 to 5 extractors, two factories, and five fabbers from 120 s to the end of the game at 960 s.
+- Seen on 2026-12-26, builds 124757 and 124758, in 3 of 574 headless games on separate starts. All three were on Piratical System, two with Harrow's files and one with Q-Uber's, so Harrow's files alone aren't the cause. The army had 3 to 5 extractors, two factories, and five fabbers from 120 s to the end of the game at 960 s.
 - The log of one of them has many bases founded on the home planet in the first two minutes, and then bases on other planets that each become the main base. The line "Reactivating main base. Nowhere else to run" isn't a sign of it: every game has it, up to 39 times.
 - Not known: which rule stops it, and whether other maps can have it.
 
 ### G54. Transports that hover loaded for the rest of the game
 - Docs: `TransportToPlanet` and `TransportToSafePlanet` are listed. Nothing says where the transport goes down, which planet it picks, or that it can fail to unload.
-- Seen on 2026-12-26 in 132 recorded games, Harrow and other AIs v Queller AI or the base game's Absurd, build 124757. Some transports reach another planet, stop about 25 to 35 above the ground, and stay there with the fabber aboard until the game ends or they are shot: 9 of 9 on the
+- Seen on 2026-12-26 in 132 recorded games, Harrow and other AIs v Queller AI or the base game's Absurd, builds 124757 and 124758. Some transports reach another planet, stop about 25 to 35 above the ground, and stay there with the fabber aboard until the game ends or they are shot: 9 of 9 on the
   moon of Demon's Den System (waterline 60, lava), 8 of 14 on the second planet of Experiencia (34), 4 of 13 on that of EVAK-TWO (31), and 5 of 5 on Piratical System (58 to 60, one game). On planets without water nearly all unload within 30 s.
 - Both sides' transports go to the same few places, in different games, and a place that fails once fails every time. The places repeat between maps too, as directions from the planet's centre. So the engine probably picks from a fixed set of points and doesn't ask whether a land unit can stand there.
 - What it costs: a loaded transport counts as presence, so `PlanetWithoutPresence` and `SafePlanetWithoutPresence` stop passing for that planet, and no task that looks for a planet without presence picks it again. The planet stays empty. It also holds its instance of the build entry.
 - The planet that is picked first is the same in nearly every game on a map, but it is neither the nearest nor always the first in the list.
-- Still to check: that the places are over water or lava (a screenshot), and the same with the base game's AI on both sides. Then it is a report for the developers.
+- Tested on 2026-12-26, build 124758, with the base game's Absurd on both sides and no server mod, in eight recorded games to 1,500 s. Six of 31 loaded transports never unloaded, in 3 of the 8 games. The six places are 19 to 29 above the height at which ships
+  float on that planet, or on a planet with lava. A screenshot wasn't possible. Written up as a report for the developers.
 - What it means for an author: an orbital fabber counts as no presence, so one that leaves before the first transport reaches the planet all the same, and raises a teleporter on ground that the placement test has accepted. `orb_lead` does that, not tested yet.

@@ -4,10 +4,11 @@ into them. A builder carries its faction's type marker, so an army only ever mat
 races.json holds the factions. In "units", a path is the faction's unit in that role, and "=" keeps the base game's unit (some faction factories build
 those). A key that is missing has no counterpart, so its entries are left out. {"unit", "works"} is a unit that another factory makes than in the base game.
 "without" takes units out of a set of builders.
-"more" holds units with no counterpart: they are built while "types" are below that share of "others". Which unit takes which role follows from the units'
+"more" holds units with no counterpart: they are built while "types" are below that share of "others", and 0 leaves one out. Which unit takes which role follows from the units'
 own costs, health, damage, and types."""
 import json
 import os
+import sys
 
 from conditions import ratio
 
@@ -42,22 +43,25 @@ class Faction:
         return self.table["extractors"].get(key) or "Hw" + self.tag + key.replace("Hw", "", 1)
 
     def builders(self, item):
-        """This faction's builders for an entry, or none when the entry has no counterpart or the base game's own covers it"""
+        """This faction's builders for an entry, or none when it has no counterpart, and whether the base game's own entry covers it"""
         key = item.get("to_build")
         if key and key not in self.names:
-            return []
+            return [], False
         role = self.roles.get(key)
         who = [self.names[b] for b in ([role["works"]] if isinstance(role, dict) else item["builders"]) if b in self.names]
         borrowed = key and self.names[key] == key
         if key and not borrowed:   # a borrowed builder can't make the faction's own
             who = [b for b in who if self.names.get(b) != b]
         counts_own_units = self.OWN in json.dumps(item["build_conditions"])
-        covered = all(b in self.base for b in who) and (not key or borrowed) and not counts_own_units
-        return [] if covered else who
+        covered = bool(who) and all(b in self.base for b in who) and (not key or borrowed) and not counts_own_units
+        return who, covered
+
+    def covered(self, entries):
+        return {item["name"]: item for item in entries if self.builders(item)[1]}
 
     def entry(self, item):
-        who = self.builders(item)
-        if not who:
+        who, covered = self.builders(item)
+        if not who or covered:
             return None
         own = json.loads(json.dumps(item).replace(self.OWN, self.mark))
         own.update(name=own["name"].replace("Harrow", "Harrow " + self.tag, 1), builders=who)
@@ -68,19 +72,30 @@ class Faction:
                 test["string0"] = self.names.get(test["string0"], test["string0"])
         return own
 
-    def more(self, units):
-        """The units that have no counterpart in the base game"""
+    def more(self, units, shares):
+        """The units that have no counterpart in the base game. shares: {name: "below"} where it isn't the table's"""
+        unknown = set(shares) - {unit["name"] for unit in self.table["more"]}
+        if unknown:
+            sys.exit("no unit %s in the more list of %s" % (", ".join(sorted(unknown)), self.race))
         for unit in self.table["more"]:
+            below = shares.get(unit["name"], unit["below"])
+            if not below:
+                continue
             key = "Hw" + self.tag + unit["name"]
             units[key] = {"spec_id": unit["unit"]}
             yield {"name": "Harrow %s %s" % (self.tag, unit["name"]), "instance_count": -1, "priority": unit["priority"], "to_build": key,
-                   "builders": [self.names[unit["works"]]], "build_conditions": [[ratio(unit["types"], unit["others"], "<", unit["below"])]]}
+                   "builders": [self.names[unit["works"]]], "build_conditions": [[ratio(unit["types"], unit["others"], "<", below)]]}
 
 
-def add(race, parts, units, fabbers, factories):
-    """Adds a faction to the lists. parts: what lists() gives for the faction's parameters"""
+def add(race, parts, units, fabbers, factories, shares):
+    """Adds a faction to the lists. parts: what lists() gives for the faction's parameters. shares: for its units with no counterpart"""
     own_units, own_fabbers, own_factories = parts[:3]
     faction = Faction(race, own_units, units)
+    for own, base in (own_fabbers, fabbers), (own_factories, factories):
+        mine, theirs = faction.covered(own), faction.covered(base)
+        changed = sorted(name for name in {*mine, *theirs} if mine.get(name) != theirs.get(name))
+        if changed:
+            sys.exit("a setting for %s changes what it shares with the base game: %s" % (race, ", ".join(changed)))
     fabbers.extend(filter(None, map(faction.entry, own_fabbers)))
     factories.extend(filter(None, map(faction.entry, own_factories)))
-    factories.extend(faction.more(units))
+    factories.extend(faction.more(units, shares))
