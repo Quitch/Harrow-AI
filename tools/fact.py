@@ -191,6 +191,35 @@ class Series:
     def entrant(self, levels):
         return self.version(levels) + self.args.race
 
+    def settings(self):
+        """What the games depend on, so a series only goes on with what it began with"""
+        a = self.args
+        return {"factors": a.factors, "base": a.base, "opp": a.opp, "race": a.race, "maps": a.maps, "draw": a.draw, "adj": a.adj, "both": a.both, "full": a.full}
+
+    def begin(self):
+        """Refuses a tag that has games, unless --resume goes on with the same settings"""
+        folder = os.path.join(WORK, "games", "exp-" + self.args.tag)
+        path = os.path.join(folder, "series.json")
+        if os.path.exists(folder):
+            if not self.args.resume:
+                sys.exit("a series with the tag %s has games already: use another tag, --resume, or --show" % self.args.tag)
+            before = None
+            if os.path.exists(path):
+                with open(path, encoding="utf8") as f:
+                    before = json.load(f)
+            if before != self.settings():
+                sys.exit("the series %s began with other settings, or has no record of them" % self.args.tag)
+            return
+        self.make_versions()
+        os.makedirs(folder)
+        with open(path, "w", encoding="utf8", newline="\n") as f:
+            json.dump(self.settings(), f, indent=2)
+
+    def open_jobs(self):
+        """The games without a result. A void one is played again."""
+        found = {number: result(self.folder(number)) for number in range(len(self.jobs))}
+        return [number for number, game in found.items() if not game or game["result"] == "void"]
+
     def make_versions(self):
         for levels in self.versions:
             folder = os.path.join(WORK, self.version(levels))
@@ -253,15 +282,14 @@ def main(argv=None):
     ap.add_argument("--lead-at", type=lambda text: tuple(map(int, text.split(","))), default=LEAD_AT, help="the seconds that the lead is the average of")
     ap.add_argument("--both", action="store_true", help="every version plays every map from both seats")
     ap.add_argument("--full", action="store_true", help="every combination of the factors")
+    ap.add_argument("--resume", action="store_true", help="play what a stopped series has left, with the same settings and versions")
     ap.add_argument("--show", action="store_true", help="only print the results so far")
     args = ap.parse_args(argv)
     refuse_times(args.lead_at, float(args.draw))
     series = Series(args)
     if not series.args.show:
-        if os.path.exists(os.path.join(WORK, "games", "exp-" + series.args.tag)):
-            sys.exit("a series with the tag %s has games already: use another tag, or --show" % series.args.tag)
-        series.make_versions()
-        in_lanes(series.play, range(len(series.jobs)), series.args.jobs)
+        series.begin()
+        in_lanes(series.play, series.open_jobs(), series.args.jobs)
     series.show()
 
 
