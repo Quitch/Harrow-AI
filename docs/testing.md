@@ -1323,6 +1323,18 @@ Cubs, Bolts, and Hellnews), three or more of 18, and none of 22.
 An early advanced factory costs more than it brings, whatever it builds. On Land both sides trade evenly until 780 s, and Q-Uber's advanced army decides the game after that. On Hybrid maps Harrow falls behind before 540 s (44 thousand metal
 spent against 52). At 600 s it has 2.2 thousand metal in Hardtacks, which shoot mostly at aircraft, against 0.4, and three land fabbers against seven.
 
+**Series fe5** (Exiles with Meerkats, more aircraft, more fabbers, and `att_min=10`; the same six maps): 22.5 of 96 games, 23% (Land 41%, Hybrid 6%).
+
+| Change | Settings | Score | On Land | On Hybrid |
+|---|---|---|---|---|
+| Still more fabbers | `fab_early=9 fab_free=9 fab_max=14` | +1% ±6 | -6% ±11 | +8% ±6 |
+| Fewer sea factories and Hardtacks | `sea_max=2 sea_share=0.25 frig=0.1` | +7% ±6 | +19% ±11 | -4% ±6 |
+| One air fabber | `air_fab=1 dive=2` | -11% ±6 | -23% ±11 | 0% ±6 |
+| The advanced bot factory from 24 extractors on | `works2=bot hands2=1 guns2=4 adv_mex=24 adv_one=26` | +9% ±6 | +19% ±11 | 0% ±6 |
+| Attack groups of 20 | `att_min=20` | -1% ±6 | -2% ±11 | 0% ±6 |
+
+The advanced bot factory pays from 24 extractors on, and not at 16. On Hybrid maps none of the changes of fe3, fe4, and fe5 gets Harrow anywhere.
+
 **Series fb1, and why the Bugs lost.** Five changes to the Bugs on the same six maps, stopped after 61 of 96 games with 13.5 won (22%). Q-Uber had twice their extractors at 780 s (28 against 15), although Harrow's
 army was larger and killed twice what it lost. A game recorded in the client showed all 419 of its units at home at 749 s while groups of two to five enemy units took the extractors.
 
