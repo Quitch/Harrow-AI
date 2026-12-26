@@ -128,6 +128,7 @@ With a faction, both sides play it:
 | Version | Faction | Opponent | Type | Won-lost-drawn | Score | Milestone |
 |---|---|---|---|---|---|---|
 | b2 | Bugs | Q-Uber | Land | 39-9 | 81% | Yes, 2026-12-26 |
+| b3 | Bugs | Q-Uber | Land | 38-10 | 79% | Held |
 | b3 | Bugs | Q-Uber | Hybrid | 37-11 | 77% | Yes, 2026-12-26 |
 | l3 | Legion | Q-Uber | Land | 42-6 | 88% | Yes, 2026-12-26 |
 | l3 | Legion | Q-Uber | Hybrid | 34-14 | 71% | Yes, 2026-12-26 |
@@ -1480,7 +1481,7 @@ Islands, where it had lost all four milestone games, and 3 of 16 on Riptide.
 Fewer fabbers and larger fleets are the wrong way. Nothing is adopted, and `eye_wing=2` is the default for every version that has a faction in it.
 
 **The Bugs' Hybrid milestone** (`b3`, which is `b2` with `eye_wing=2`; 48 games against Q-Uber on the development maps, to 60 minutes): 37 won, 11 lost, **77%, a milestone**. All four games on Fractured Islands are won now. Riptide and
-Pacific are still 1 of 4 each, and Clutch II is 2 of 4.
+Pacific are still 1 of 4 each, and Clutch II is 2 of 4. On Land, b3 holds what b2 reached: 38 of 48, 79%, with both games lost only on Demi-Mirum.
 
 **Legion's milestones on Land and Hybrid maps** (`l3`: fl1's base with `heavy=0.15 frig=0.1`; 48 games of each type against Q-Uber on the development maps, to 60 minutes): **Land 42 of 48, 88%, and Hybrid 34 of 48, 71%.** Both games on Hyde are
 lost, and Skaro is 1 of 4. The other Hybrid maps are 2 to 4 of 4.
