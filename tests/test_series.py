@@ -5,6 +5,8 @@ import io
 import itertools
 import json
 import os
+import shutil
+import subprocess
 import tempfile
 import unittest
 from unittest import mock
@@ -18,6 +20,24 @@ import package
 import stats
 from .fake_game import UNITS
 
+# a lobby with one random AI for each Commander. It prints whether the pick is offered Harrow, and whether the list of names is put back
+LOBBY = """
+var has = function (list) { return function (x) { return list.indexOf(x) >= 0; }; };
+var _ = { intersection: function (a, b) { return a.filter(has(b)); }, forEach: function (a, f) { a.forEach(f); }, some: function (a, f) { return a.some(f); },
+  without: function (a, x) { return a.filter(function (y) { return y !== x; }); }, filter: function (a, f) { return a.filter(f); }, map: function (a, f) { return a.map(f); },
+  flatten: function (a) { return [].concat.apply([], a); }, has: function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); } };
+var specs = { base: { unit_types: ["UNITTYPE_Custom58"] }, own: { base_spec: "base", unit_types: ["UNITTYPE_Custom58"] }, foreign: { base_spec: "base", unit_types: ["UNITTYPE_Custom1"] },
+  child: { base_spec: "foreign" } };
+var ko = { computed: function (f) { f(); } }, $ = { getJSON: function (url) { return { then: function (f) { f(specs[url.replace("spec:/", "")]); } }; } };
+var ai = {}, names = function () { return Object.keys(ai); }, aiPersonalities = function () { return ai; };
+aiPersonalities.valueHasMutated = function () {};
+var model = { aiPersonalities: aiPersonalities, aiPersonalityNames: names, assignRandomAI: function () { console.log(has(model.aiPersonalityNames())("Harrow")); } };
+var slot = function (c) { return { ai: function () { return true; }, aiPersonality: function () { return "Random"; }, commander: function () { return c; } }; };
+model.armies = function () { return %s.map(function (c) { return { slots: function () { return [slot(c)]; } }; }); };
+%s
+model.assignRandomAI();
+console.log(model.aiPersonalityNames === names);
+"""
 TANK, MINE = UNITS + "land/tank/tank.json", UNITS + "land/mine/mine.json"
 
 
@@ -334,10 +354,21 @@ class Records(unittest.TestCase):
             os.makedirs(os.path.join(out, "pa", "ai_harrow", "stale"))
             with open(os.path.join(tree, "personality.json"), "w", encoding="utf8") as f:
                 json.dump({"name": "Harrow"}, f)
-            with open(os.path.join(tree, "pa", "ai_harrow", "ai_config.json"), "w", encoding="utf8") as f:
-                f.write("{}")
+            os.makedirs(os.path.join(tree, "pa", "ai_harrow", "unit_maps"))
+            with open(os.path.join(tree, "pa", "ai_harrow", "unit_maps", "x.json"), "w", encoding="utf8") as f:
+                f.write('{"unit_map": {"A": {"unit_types": "Tank & Custom58"}, "B": {"unit_types": "Bot & Custom1"}}}')
             quiet(package.main, tree, out)
-            self.assertEqual(os.listdir(os.path.join(out, "pa", "ai_harrow")), ["ai_config.json"])
+            self.assertEqual(os.listdir(os.path.join(out, "pa", "ai_harrow")), ["unit_maps"])
             self.assertTrue(os.path.exists(os.path.join(out, "modinfo.json")))
             with open(os.path.join(out, "ui", "mods", "com.pa.quitch.harrow", "new_game.js"), encoding="utf8") as f:
-                self.assertIn('"name": "Harrow"', f.read())
+                script = f.read()
+            self.assertIn('"name": "Harrow"', script)
+            self.assertIn('known = ["UNITTYPE_Custom1", "UNITTYPE_Custom58"]', script)
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_random_never_gives_harrow_a_commander_it_cannot_play(self):
+        for commanders, offered in (("base own", True), ("base foreign", False), ("base child", False), ("base", True)):
+            with self.subTest(commanders):
+                run = subprocess.run(["node", "-e", LOBBY % (json.dumps(commanders.split()), package.script({"name": "Harrow"}, ["UNITTYPE_Custom58"]))],
+                                     capture_output=True, encoding="utf8", check=True)
+                self.assertEqual(run.stdout.split(), ["true" if offered else "false", "true"], run.stderr)

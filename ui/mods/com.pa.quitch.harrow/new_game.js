@@ -32,4 +32,46 @@
   } catch (e) {
     console.error("Harrow AI: could not add the personality", e);
   }
+
+  // "Random" takes any AI for any Commander, and Harrow builds nothing with one whose units it doesn't know.
+  // So it leaves Harrow out while a random AI has such a Commander.
+  try {
+    var known = ["UNITTYPE_Custom58"];
+    var foreign = {};
+    var look = function (commander, path) {
+      $.getJSON("spec:/" + path).then(function (spec) {
+        if (spec.unit_types) foreign[commander] = !_.intersection(spec.unit_types, known).length;
+        else if (spec.base_spec) look(commander, spec.base_spec);
+      });
+    };
+    var aiSlots = function () {
+      return _.filter(_.flatten(_.map(model.armies(), function (army) { return army.slots(); })), function (slot) {
+        return slot.ai() === true;
+      });
+    };
+    ko.computed(function () {
+      _.forEach(aiSlots(), function (slot) {
+        var commander = slot.commander();
+        if (!commander || _.has(foreign, commander)) return;
+        foreign[commander] = false;
+        look(commander, commander);
+      });
+    });
+
+    var pick = model.assignRandomAI;
+    model.assignRandomAI = function () {
+      var names = model.aiPersonalityNames;
+      var unfit = _.some(aiSlots(), function (slot) {
+        return /Random/.test(slot.aiPersonality()) && foreign[slot.commander()];
+      });
+      if (unfit) model.aiPersonalityNames = function () { return _.without(names(), harrow.name); };
+      try {
+        return pick.apply(model, arguments);
+      } finally {
+        model.aiPersonalityNames = names;
+      }
+    };
+  } catch (e) {
+    console.error("Harrow AI: could not guard the random AI", e);
+  }
 })();
