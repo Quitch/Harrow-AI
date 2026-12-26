@@ -1645,6 +1645,20 @@ against 9.7 at 1,200 s. Its losses come at 1,250 to 3,200 s.
 Three debug games (EVAK, Hemlock, and Experiencia) show why. No fabber looks at the advanced factory before 660, 720, and 840 s, because where there are other planets, a free metal spot comes first (`mine_up` puts it at 920, and the factory is at 865). And the
 28 extractors have to stand on one planet. Two options deal with that: `adv_up` raises the factory above the mines, and `adv_all` counts the extractors of all planets. Series fl2 tests them.
 
+**Series fl2** (`races=legion`; Basilica, Duelist System, EVAK, EVAK-TWO, Experiencia, Hemlock, Roc, and Scarred Sands; 64 games up to 2,100 s, an undecided game as half a point): **68%**, with 34 wins, 11 losses, and 19 undecided. It can't be
+compared with l3's 38%, because l3's games ran for 3,600 s and most of its undecided games at 2,100 s were lost later.
+
+| Change | Settings | Score |
+|---|---|---|
+| **The first advanced factory at 28 extractors on all planets** | `adv_all=28` | +14% ±8 |
+| That factory above the mines | `adv_up=65` | -8% ±8 |
+| At least five helpers on it | `adv_lo=5` | -8% ±8 |
+| The Commander helps it | `com_adv=905` | -5% ±8 |
+
+With `adv_all=28`, 84% of the games get an advanced factory instead of 56%, and 75% get five advanced extractors instead of 34%. The median time of the first one stays at about 950 s. Legion has `adv_all=28` now.
+
+In about 11 of the 19 undecided games, Harrow is far ahead and doesn't finish: on Basilica, for example, its army is worth 779,000 metal against 105,000, with 184 extractors against 23. On Scarred Sands it won none of eight games (three losses, five undecided).
+
 **The other factions' ships on the bench**, on the same six places, 6,000 metal a side, against a fleet like Q-Uber's:
 
 | Legion, against 50% destroyers, 35% submarines, and 15% frigates | Result |

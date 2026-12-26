@@ -5,7 +5,8 @@
     "params": {
       "inferno": 0,
       "heavy": 0.15,
-      "frig": 0.1
+      "frig": 0.1,
+      "adv_all": 28
     },
     "extractors": {
       "BasicMetalExtractor": "LegionEcoBasicMetalExtractor",
