@@ -487,3 +487,9 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
   for the Commander that asks `HaveThrustToMovePlanet` and `WantCommanderOffPlanetByTeleporter` and has the task `TeleportFabberToPlanet`, the enemy's Commander was dead at 730 s and Harrow's lived. So its Commander left before the launch, by a way that wasn't read.
 - What it means for an author: where the enemy lives on another planet this can win at once, for 40,000 metal a Halley. The AI's own home planet can be the one that flies.
 - Also useful: no test on one planet says what stands on another, except counts over all planets. A cheap building that only one kind of planet gets, such as a wall, can carry such a message.
+
+### G53. An army that never grows on Piratical System
+- Docs: `ai-engine.md` describes how the AI picks its main base and founds new ones. Nothing describes an army that stops founding bases while its home planet is free and nobody attacks it.
+- Seen on 2026-12-26, build 124757, in 3 of 574 headless games on separate starts. All three were on Piratical System, two with Harrow's files and one with Q-Uber's, so Harrow's files alone aren't the cause. The army had 3 to 5 extractors, two factories, and five fabbers from 120 s to the end of the game at 960 s.
+- The log of one of them has many bases founded on the home planet in the first two minutes, and then bases on other planets that each become the main base. The line "Reactivating main base. Nowhere else to run" isn't a sign of it: every game has it, up to 39 times.
+- Not known: which rule stops it, and whether other maps can have it.

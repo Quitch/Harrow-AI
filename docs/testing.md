@@ -1130,8 +1130,31 @@ u1 alone had 7-4-3. The state at 960 s still decides: over the 42 games of serie
 | Harrow's land army | 60 | 41 |
 | Transports built and still flying | 2.7 | 3.6 |
 
-So the fight for the planets in between looks more important than the home economy. Harrow's launch pad stands at 217 s and its first teleporter at 366 (medians), Q-Uber's at 160 and 279. The next screen (s11) tests eight changes to that,
-with 224 short games scored by the state at 960 s.
+So the fight for the planets in between looks more important than the home economy. Harrow's launch pad stands at 217 s and its first teleporter at 366 (medians), Q-Uber's at 160 and 279.
+
+**Screen s11: eight changes to the first 16 minutes** (on u1, the seven maps, both seats, 16 combinations, 224 games to 1,000 s, 2026-12-26). Each game is scored by the chance to win that its state at 960 s gives, fitted on the
+42 whole games of series u and v1. The mean is 58%, and the error of each effect is ±4.3 points.
+
+| Change | Settings | Points |
+|---|---|---|
+| Boat | `ferry=2` | +1.1 |
+| Go | `cross_home=20 cross_keep=0.5` | 0.0 |
+| Deep | `deep_first=16 quiet_hands2=8` | -0.3 |
+| Early | `pad_soon=3 pad_pri=930` | -1.6 |
+| Bomb | `quiet_bombs=28` | -1.9 |
+| Army | `rest_army=40 rest_fac=10` | -2.1 |
+| Sky | `sky_mex=40 sky_lo=12` | -2.4 |
+| Help | `gate_help=8` | -3.8 |
+
+None of them matters, so all stay off. Deep brings 18% ±6 more metal a second and 5% fewer extractors, and neither the score nor the whole games of v1 gain by it. Sky, the best of the 14-game series d3, is a loser here.
+The score can't see what a change does after 960 s.
+
+What does differ is the start. Harrow's extractors over Q-Uber's at 960 s are 0.76 on Zaphod from the second seat, 0.80 on Piratical from the first, and 1.5 to 1.7 on Monday Night and Pax. Two games of the same version on the same start still differ by
+1.2 to 2.1 times. The 24 worst games show two patterns: Harrow stays on its full home planet (37 to 38 extractors on Zaphod, about 32 on Piratical) while Q-Uber grows on the planets in between, or Harrow loses 28 to 50 extractors at once.
+
+**An army can stay at 3 to 5 extractors for the whole game.** That happened in 3 of 574 games on separate starts, all on Piratical, twice to Harrow and once to Q-Uber. The cause isn't known (gap G53).
+
+**The version for the next counted series is u1 itself,** under the name m2d.
 
 **u1 on the other map types** (v Q-Uber, to 3,600 s, 2026-12-26):
 
