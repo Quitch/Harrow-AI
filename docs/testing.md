@@ -1154,7 +1154,17 @@ What does differ is the start. Harrow's extractors over Q-Uber's at 960 s are 0.
 
 **An army can stay at 3 to 5 extractors for the whole game.** That happened in 3 of 574 games on separate starts, all on Piratical, twice to Harrow and once to Q-Uber. The cause isn't known (gap G53).
 
-**The version for the next counted series is u1 itself,** under the name m2d.
+**The version for the next counted series is u1 itself,** under the name m2d. SHA-256 `21c57339815686fd78153be0032870bffe85528aed67fb05ae8010658dfda7fb`, taken over the generated folder like the earlier ones. Its settings are in
+[Settings of the recent versions](#settings-of-the-recent-versions).
+
+**m2d v Absurd** on development maps, before the counted series (40 games to 3,600 s, 2026-12-26):
+
+| Maps | Games | Won-lost-drawn | Score |
+|---|---|---|---|
+| Orbital, separate starts (six maps, both seats) | 12 | 8-3-1 | 71% |
+| Orbital, both armies on one planet (`space`, one seat) | 8 | 8-0 | 100% |
+| Hybrid (`hybrid12`, one seat) | 12 | 10-2 | 83% |
+| Land (eight maps, one seat) | 8 | 8-0 | 100% |
 
 **u1 on the other map types** (v Q-Uber, to 3,600 s, 2026-12-26):
 
@@ -1254,3 +1264,4 @@ Since then, `build.py` holds only the options in use, and its defaults are versi
   beh_host=2 stand=1 fab_early=4 fab_free=4 fab_max=8 air_fab=3 dive=5 eyes=1 eyes_land=0 lake=0.1 blue=3 blue_fab=2 sea_fab=3 step2=0 umb=0.25 umb_max=4
   ferry=2 pad_soon=6 pad_sf=2 gate_mex=8 gate_any=1 cross_go=20 cross_min=3 fac_per_mex=0.3 fac_hot=0.6 orb_fab=0 settle_n=0 gate_first=1 cross_keep=1.5`
 - **m2b:** m2a and `first=tank deep_com=0 lend=0.5 late_m=0.4 late_mex=8 fac_alone=0.45`
+- **m2d:** the defaults at the tag `m2d`, which are m2c's, and `umb_sky=1 umb_com=4 quiet=0.15 quiet_army=6 quiet_mex=6 rest_army=15 rest_mex=0.6 rest_fac=5 quiet_fab=36 quiet_hands=4 quiet_mine=14 far_mine=16 ferry=4 yard_max=6 yard_bank=0.2 yard_fab=3 lasers=40 escort=3 pads=3 laser_go=10 laser_home=1.0 rest_air=1 quiet_com=10 anti_all=45 quiet_adv=12 quiet_bombs=14 volley=spark cannon_all=12 rest_bank=0.4 umb_rich=16 sky_rich=120 yard=1 yard_mex=40 rich_mex=40 umb_mex=16 mine_up=60 quiet_com_hi=30 anti_n=2 anti_wide=1 quiet_cannon=12 cannon_rich=40 cannon_crews=3 gate_any=2 ferry_tank=1 ferry_safe=80`
