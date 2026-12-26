@@ -159,7 +159,7 @@ class Factories:
 
     # --- orbit, and what launchers hold
 
-    def orbital(self):
+    def ferries(self):
         p = self.p
         out = []
         if p["ferry"]:
@@ -172,6 +172,11 @@ class Factories:
                 before = [count_all(FERRIES, ">=", 1)] if p["orb_lead"] == 2 else []
                 out.append(make("Lead Hands", "HwOrbFab", 511, PAD, [[SAFE_PLANET, count_all(ORBITAL_FABBERS, "<", 1, True)] + before], n=1))
             out.append(make("Ferry Boat", "HwFerry", 510, PAD, [trip + boat for trip in trips for boat in boats], n=1))
+        return out
+
+    def orbital(self):
+        p = self.p
+        out = self.ferries()
         if p["gas"]:
             out.append(make("Orbital Hands", "HwOrbFab", 512, PAD, [
                 [FREE_BODY, count_all(ORBITAL_FABBERS, "<", 1, True), NO_FREE_PLANET]], n=1))

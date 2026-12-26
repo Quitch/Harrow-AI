@@ -47,7 +47,8 @@ def summary(kind, played, counted=False):
     share = sum(got) / len(got)
     verdict = ""
     if len(got) == (COUNTED if counted else FULL):
-        verdict = "below 60%" if share < PASS else "60% or more" if counted else "MILESTONE"
+        reached = "60% or more" if counted else "MILESTONE"
+        verdict = reached if share >= PASS else "below 60%"
     lines = ["%-8s %.1f of %d = %.0f%%  W%d L%d D%d  %s" % (kind, sum(got), len(got), 100 * share, got.count(1), got.count(0), got.count(0.5), verdict)]
     by_map = {name: [p for job, p in played.items() if job[1] == name] for name in pool(kind, counted)[0]}
     lines.append("    " + "  ".join("%s %g/%d" % (name, sum(p), len(p)) for name, p in by_map.items()))
