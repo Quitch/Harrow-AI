@@ -166,9 +166,9 @@ class Fabbers:
         if p["mine_safe"]:   # on a round of AreaBuild a fabber walks straight to each spot. The default task takes a safe way to one spot.
             rounds = [("", [count(EXTRACTORS, "<", p["mine_safe"])], "AreaBuild"), ("One", [count(EXTRACTORS, ">=", p["mine_safe"])], None)]
         return rich + more + [
-            *[entry(" ".join(filter(None, ("Mine", up, way))), "BasicMetalExtractor", 860 + rise, BASIC, [[METAL_SPOT] + calm + where + when], n=p["mine_n"],
+            *[entry(" ".join(filter(None, ("Mine", up, way))), "BasicMetalExtractor", p["mine_pri"] + rise, BASIC, [[METAL_SPOT] + calm + where + when], n=p["mine_n"],
                     shared="hw-mine", sort=p["mine_sort"], placement=free, task=task) for up, rise, where in ranks for way, when, task in rounds],
-            entry("Mine Commander", "BasicMetalExtractor", 850, COMMANDER, [[METAL_SPOT, count(EXTRACTORS, "<", p["com_mine"])]], sort="FromBuilder",
+            entry("Mine Commander", "BasicMetalExtractor", p["com_pri"], COMMANDER, [[METAL_SPOT, count(EXTRACTORS, "<", p["com_mine"])]], sort="FromBuilder",
                   placement=free),
             entry("Mine Veteran", "BasicMetalExtractor", 700, ADVANCED, [[METAL_SPOT]], shared="hw-mine", sort="FromBuilder", placement=free),
         ] + ([entry("Deep Mine", "AdvancedMetalExtractor", 900, ADVANCED, [[ADVANCED_SPOT, count(HEAVY_WORKS, ">=", 1)]], n=p["deep_n"],

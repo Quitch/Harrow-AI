@@ -24,6 +24,19 @@ The terms:
 **Changed 2026-12-23.** The first rule was 70% over 34 games, with nothing about map types. A version could pass it on Land games alone, and
 series 1 did. The new rule was set before any counted game against Q-Uber.
 
+## After every faction has passed
+
+Once a release has every faction in it, each faction is improved further with A/B series against Q-Uber. The goals rise by five points with each release round of a faction, on every map type and overall:
+
+| Round of a faction | Overall | Each map type |
+|---|---|---|
+| Its first release | 70% | 60% |
+| 2 | 75% | 65% |
+| 3 | 80% | 70% |
+| and so on | +5% | +5% |
+
+Set on 2026-12-26. A series of 60 games has a standard error of six points, more than one step, so what the later rounds need from a counted series is still open.
+
 ## Milestones
 
 A pull request into `develop` is raised each time Harrow first does one of these against Absurd, Q-Gold, Q-Platinum, or Q-Uber:
