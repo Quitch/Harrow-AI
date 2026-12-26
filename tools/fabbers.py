@@ -74,6 +74,8 @@ class Fabbers:
         ready = [[count(EXTRACTORS, ">=", p["adv_mex"])]] if p["adv_mex"] else [[]]
         if p["adv_one"]:
             ready = [[ONE_PLANET, count(EXTRACTORS, ">=", p["adv_one"])], [MANY_PLANETS] + ready[0]]
+        if p["adv_all"]:   # the extractors of every planet together: a small planet may never have enough of its own
+            ready.append([MANY_PLANETS, count(EXTRACTORS, ">=", p["adv_all"] // 2), count_all(EXTRACTORS, ">=", p["adv_all"])])
         if p["quiet_adv"]:
             ready.append(self.calm_home + [count(EXTRACTORS, ">=", p["quiet_adv"])])
         return entry(name, key, priority, MASTERS[key], [g + r + [place(key)] for g in groups for r in ready], n=n, helpers=(p["adv_lo"], 8), shared=shared,
@@ -247,13 +249,14 @@ class Fabbers:
         key, basic, heavy = HEAVY_LAND[p["works2"]]
         started = count(heavy, ">=", 1, False)
         crew = [count(FABBERS_2, ">=", 2)] if p["hands2"] else []
+        up = p["adv_up"]   # where there are other planets, mine_up sends fabbers to every free spot before they look at this
         works = [
-            self.advanced(key, "Heavy Works", 865, [[RICH, LAND, count(heavy, "<", 1), count(basic, ">=", 1)]]),
+            self.advanced(key, "Heavy Works", 865 + up, [[RICH, LAND, count(heavy, "<", 1), count(basic, ">=", 1)]]),
             self.advanced(key, "Heavy Works More", 835, [[RICH, LAND, count(heavy, "<", p["adv_fac"]), started, *crew, metal_banked(p["adv_metal"])]]),
-            self.advanced("HwAirWorks2", "High Works", 864, [
+            self.advanced("HwAirWorks2", "High Works", 864 + up, [
                 [RICH, NO_LAND, count(AIR_WORKS_2, "<", 2), count(AIR_WORKS, ">=", 2)],
                 [RICH, count(LAND_WORKS, "<", p["fall"]), count(HEAVY_WORKS, "<", 1), count(AIR_WORKS, ">=", 2)]]),
-            self.advanced("HwNavalWorks2", "Deep Works", 866, [
+            self.advanced("HwNavalWorks2", "Deep Works", 866 + up, [
                 [RICH, NO_LAND, SEA, count(SEA_WORKS_2, "<", 1), count(SEA_WORKS, ">=", 1)],
                 [RICH, SEA, seen(SHIPS), self.sea_need(), count(SEA_WORKS_2, "<", 2), count(SEA_WORKS, ">=", 1)]]),
         ]

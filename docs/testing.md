@@ -1577,6 +1577,51 @@ can't call it off, it needs no known enemy, and it looks at metal spots first.
 One game for each number. The first army of 10 to 24 units waits at home for that long. Harrow's Exiles have their first air factory at 159 s and the first scout at 186 (medians of 45 games of fe8), because the factory waits for
 four extractors and comes after power.
 
+**Armed scouts don't help.** Four short games with `prowl=4` beside four without it looked good: 39 fabbers lost against 64, though 89 extractors against 59. The full series showed the opposite.
+
+**Series fe11** (the Exiles' settings after fe10; Canyon, Castle, Haze, Bayrange, Skaro, Meso, Shard, and Outreach; 128 games up to 960 s, an undecided game as half a point): **53%: Land 61%, Hybrid 48%**. Lead is the logarithm of the ratio of extractors
+and armies at 780 and 930 s.
+
+| Change | Settings | Score, ±4% | Lead, ±0.12 |
+|---|---|---|---|
+| **Four pairs of armed scouts** | `prowl=4` | **-9%** | **-0.30** |
+| **Four hover tanks that raid alone** | `rovers=4` | **+7%** | +0.11 |
+| Four fabbers first, not six | `fab_early=4 fab_free=4` | +2% | -0.05 |
+| Three fighters before more air fabbers | `wing=3` | +1% | +0.06 |
+| No radar but the first | `radar_mex=99` | -1% | +0.12 |
+| Two air fabbers, not three | `air_fab=2 dive=2` | -1% | -0.01 |
+| More air factories | `air_more=1.0` | -2% | -0.05 |
+| Fewer Tins | `exiles.spark=0.2` | -4% | -0.04 |
+
+**Where the lead goes** (the 64 games of fe11 without `prowl`): Harrow has the larger army, 12.8 thousand against 10.2 at 540 s and 24 against 18 at 780, and as many extractors at 540 s. From 780 to 930 s Q-Uber makes 45 thousand and Harrow 28. Q-Uber
+has 3.6 advanced extractors at 780 s and 6.3 at 930, and Harrow at most 0.5. On Hybrid maps Harrow has lost 27 extractors by 930 s, 11 of them new, and Q-Uber 14. It has lost 18 fabbers, and Q-Uber 8.
+
+**The advanced factory takes too long to build.** Medians in seconds:
+
+| | 18 extractors | Factory | Advanced fabber | Advanced extractor |
+|---|---|---|---|---|
+| Harrow's Exiles, `adv_mex=24` (fe10) | about 400 | 886 | | 1,021 |
+| Harrow's Exiles, `adv_mex=18` (fe10) | about 400 | 600 to 645 | | 751 to 840 |
+| Q-Uber's Exiles (fe10) | 423 | about 500 | about 540 | 600 to 630 |
+
+In six debug games with `adv_mex=18` the build starts at 360 to 420 s and takes 120 to 200 s, or never ends. The Exiles' advanced factory costs 3,600 metal, and their fabbers build at 6 and 10 a second, so one alone needs six to ten minutes. The other cause
+is the engine's base threat response: while an enemy is remembered near a base, it takes every unit in the pool, so Harrow's larger army stays at home while small groups of Q-Uber's raid. Series fe12 tests answers to both: more helpers (`adv_lo=5`), and small
+attack groups that form as soon as two units are free (`raid`), or attacks from one unit on (`att_min=1`).
+
+### Legion on Orbital maps
+
+l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3
+against 9.7 at 1,200 s. Its losses come at 1,250 to 3,200 s.
+
+| Median time of | Harrow's Legion | Q-Uber's Legion |
+|---|---|---|
+| 28 extractors on all planets | 630 | 676 |
+| the first advanced factory | 1,050, in 61% of the games | 721, in 85% |
+| the first advanced extractor | 991, in 71% | 631, in 95% |
+
+Three debug games (EVAK, Hemlock, and Experiencia) show why. No fabber looks at the advanced factory before 660, 720, and 840 s, because where there are other planets, a free metal spot comes first (`mine_up` puts it at 920, and the factory is at 865). And the
+28 extractors have to stand on one planet. Two options deal with that: `adv_up` raises the factory above the mines, and `adv_all` counts the extractors of all planets. Series fl2 tests them.
+
 **The other factions' ships on the bench**, on the same six places, 6,000 metal a side, against a fleet like Q-Uber's:
 
 | Legion, against 50% destroyers, 35% submarines, and 15% frigates | Result |

@@ -91,6 +91,14 @@ class Options(unittest.TestCase):
             alone = [any(t["test_type"] == "PlanetCount" and t["compare0"] == "<" for t in g) for g in groups]
             self.assertEqual((limited, alone), ([True, False], [True, False]), name)
 
+    def test_the_first_advanced_factory_before_more_mines(self):
+        plain, soon = (named(make(**more)[1]) for more in ({}, {"adv_up": "65", "adv_all": "30"}))
+        mine = plain["Mine Up"]["priority"]
+        self.assertTrue(plain["Heavy Works"]["priority"] < mine < soon["Heavy Works"]["priority"])
+        extra = [g for g in soon["Heavy Works"]["build_conditions"] if g not in plain["Heavy Works"]["build_conditions"]]
+        self.assertEqual(len(extra), 1)
+        self.assertEqual([t["value0"] for t in extra[0] if t["test_type"] in ("UnitCount", "UnitCountOnPlanet") and t["value0"] > 1], [15, 30])
+
     def test_gas_brings_its_crew_and_its_works(self):
         for on in (False, True):
             _, fabbers, factories, *_ = make(gas="8" if on else "0")
