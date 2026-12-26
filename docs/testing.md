@@ -37,6 +37,14 @@ Once a release has every faction in it, each faction is improved further with A/
 
 Set on 2026-12-26. A series of 60 games has a standard error of six points, more than one step, so what the later rounds need from a counted series is still open.
 
+**Cross-faction play** (set on 2026-12-26). From the round after a faction's first release on, its release cycle includes games against the other factions, and the changes that they call for:
+
+1. A survey: all 12 pairings of two different factions, Harrow against Q-Uber.
+2. The yardstick for a pairing is what Q-Uber gets with the same faction against the same opponent, because the factions aren't equally strong.
+3. For each pairing where Harrow falls short, the cause is looked for in the games and in the unit specs: anything that one faction has and the other has no answer to by default. One example is the Exiles' Gremlin (`stalker.json`),
+   which only units with mine vision see. The base game has some, such as the Skitter, and Harrow builds none of them. The search isn't limited to that kind of case.
+4. An answer that is only for one enemy faction can wait until a unit of that faction has been seen (`HaveSeenEnemyUnits` with the faction's marker type).
+
 ## Milestones
 
 A pull request into `develop` is raised each time Harrow first does one of these against Absurd, Q-Gold, Q-Platinum, or Q-Uber:
