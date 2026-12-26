@@ -1307,8 +1307,8 @@ the basic army. So the bench got two armies like the ones that Harrow meets, for
 
 The Gattling was the wrong choice, although it had won on the bench against basic units. The Luddite comes from the advanced bot factory, which Harrow never built. `works2=bot` makes that factory the advanced one.
 
-In four games recorded in the client, one or two Cubs, a Hellnew, or a few bombers kill most of the extractors that Harrow loses, in the middle of the map, and with none of its army within 150. Until 700 s it loses about twice as many as
-Q-Uber.
+In four games recorded in the client, Harrow lost 62 extractors between 200 and 700 s, and Q-Uber 30. None of Harrow's army stood within 150 of 47 of them. In the last record before the loss, one or two enemy units were within 130 of 22 (mostly
+Cubs, Bolts, and Hellnews), three or more of 18, and none of 22.
 
 **Series fb1, and why the Bugs lost.** Five changes to the Bugs on the same six maps, stopped after 61 of 96 games with 13.5 won (22%). Q-Uber had twice their extractors at 780 s (28 against 15), although Harrow's
 army was larger and killed twice what it lost. A game recorded in the client showed all 419 of its units at home at 749 s while groups of two to five enemy units took the extractors.
