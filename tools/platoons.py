@@ -63,12 +63,14 @@ class Platoons:
         one.update({name: squad for option, name, squad in options if p[option]})
         if p["eye_wing"]:
             one["HarrowEyeWing"] = row(self.fighters, 1, 1)
+        if p["picket"]:
+            one["HarrowPicket"] = row(self.army + " - Artillery - SelfDestruct", p["picket_n"], p["picket_n"])
         if p["rovers"]:
             one["HarrowRovers"] = row(self.rovers, p["rover_n"], p["rover_n"] + 2)
         orbit = {"HarrowBeams": {"units": [row(self.beams, 1, 20)]},
                  "HarrowConvoy": {"units": [row(self.beams, p["laser_go"], 20), row(self.orbital_fighters, 0, 60)]}} if p["yard"] else {}
         return {
-            **orbit, "HarrowBand": self.host(30), "HarrowHost": self.host(70), "HarrowHorde": self.host(160),
+            **orbit, "HarrowBand": self.host(p["band_max"]), "HarrowHost": self.host(70), "HarrowHorde": self.host(160),
             "HarrowCrossing": {"units": [row(self.crossers, self.p["cross_min"], 60), row(self.flak, 0, 6, "Escort")]},
             **{name: {"units": [squad]} for name, squad in one.items()}}
 
@@ -88,7 +90,9 @@ class Platoons:
         # a hover tank crosses water, and the rest of the army can't follow it, so it raids alone
         rovers = [form("Rovers", "HarrowRovers", 310, "LandAttack", [
             [ENEMY_HERE, pool(self.rovers, ">=", p["rover_n"]), self.can_attack]], layers=[SURFACE])] if p["rovers"] else []
-        return rovers + [
+        # raiders of one to four units kill the fabbers that work alone
+        pickets = [form("Picket", "HarrowPicket", 320, "Patrol", [[pool(self.army, ">=", p["picket_n"]), count(EXTRACTORS, ">=", 6)]], n=p["picket"])] if p["picket"] else []
+        return pickets + rovers + [
             attack("Horde", 300, p["att_big"]),
             attack("Host", 290, p["att_mid"], enemy_ratio("<", p["beh_host"])),
             attack("Band", 280, p["att_min"], enemy_ratio("<", p["beh_band"])),

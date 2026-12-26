@@ -2,7 +2,11 @@
   "legion": {
     "mark": "Custom1",
     "tag": "Lg",
-    "params": {},
+    "params": {
+      "inferno": 0,
+      "heavy": 0.15,
+      "frig": 0.1
+    },
     "extractors": {
       "BasicMetalExtractor": "LegionEcoBasicMetalExtractor",
       "AdvancedMetalExtractor": "LegionEcoAdvancedMetalExtractor"
@@ -82,7 +86,7 @@
         "priority": 402,
         "types": "Tank & Sub & Basic & Mobile",
         "others": "Tank & Basic & Mobile & Offense & Land",
-        "below": 0.4
+        "below": 0
       }
     ]
   },

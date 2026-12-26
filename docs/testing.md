@@ -1440,7 +1440,46 @@ A bench at sea needs a check of its places first: a fleet against itself. On Ska
 | Bugs, Riptide and Fractured Islands | 0 | 0 | 6.1 | 0.2 | 3.8 | 0.4 |
 | Exiles, Hybrid (fe5) | 7.4 | 0.8 | 1.8 | 0.2 | 1.4 | 0.1 |
 
-The documentation gives a possible reason: a fabber on `AreaBuild` walks straight to each spot of its round, and with the default task it takes a safe way. `mine_safe=10` changes from one to the other at ten extractors. Series fe7 and fb4 try it.
+The documentation gives a possible reason: a fabber on `AreaBuild` walks straight to each spot of its round, and with the default task it takes a safe way. `mine_safe=10` changes from one to the other at ten extractors. **It isn't the
+reason.** In fe7 the losses by 540 s were the same with it and without it (land fabbers 9.5 and 10.6, air fabbers 4.8 and 4.5), and in fb4 too.
+
+**Series fe7** (Exiles with the new fleet, `att_min` back at its default, and the advanced bot factory from 24 extractors on; Bayrange, Skaro, Meso, Shard, Kelvin, and Riptide, all Hybrid), stopped at 55 of 96 games to ask better questions: 4 won, 7%.
+
+| Change | Settings | Score | Standing metal against Q-Uber's | Chance at ten minutes |
+|---|---|---|---|---|
+| Default task for extractors from ten on | `mine_safe=10` | +11% ±7 | -0.08 ±0.11 | 0% ±7 |
+| Some Scillas | `subs=0.1` | +4% ±7 | +0.05 ±0.10 | +2% ±7 |
+| Hover tanks that raid alone | `rovers=8` | 0% ±7 | -0.23 ±0.10 | -13% ±7 |
+| Larger fleets | `fleet_min=6 fleet_pool=8` | +4% ±6 | -0.06 ±0.10 | -3% ±7 |
+| Towers beside extractors | `tower=0.25 tower_gap=50` | +4% ±7 | +0.02 ±0.10 | +5% ±7 |
+
+Until 300 s both sides spend the same metal on Skaro, Bayrange, and Meso (16.7 thousand), but not on the same things. Harrow has twice as much in fabbers (2.4 against 1.1) and more than four times as much in towers (0.9 against 0.2), and less in the
+army (3.3 against 3.9) and in aircraft (0.5 against 1.8). At 540 s it has spent 44.3 thousand against 51.9.
+
+**Where the lost fabbers and extractors stand.** Two games on Skaro and Bayrange were recorded in the client with a step of six seconds, to 800 s. On Bayrange, 14 of the 15 fabbers and 29 of the 32 extractors that Harrow lost had fewer than three
+units of its own army within 150. The enemies in range were single Skiffs, Roamers, and Scillas, and small groups of Bolts. On Skaro it was 6 of 10 and 16 of 18, and there fighters and bombers killed the fabbers. Harrow's army was small
+until 420 s (15 units against 32 on Bayrange), and after that large, and standing at home: 50 of 70 units within 140 of its first factory, in one to three groups. Q-Uber's was in 10 to 16 small groups all over the map. Series fe8 tries small
+groups and patrols.
+
+**The other factions' ships on the bench**, on the same six places, 6,000 metal a side, against a fleet like Q-Uber's:
+
+| Legion, against 50% destroyers, 35% submarines, and 15% frigates | Result |
+|---|---|
+| Destroyers | +0.37 |
+| Submarines | +0.12 |
+| A third of each: Harrow's | -0.15 |
+| Frigates | -0.95 |
+
+| Base game and Bugs, against 40% frigates, 35% submarines, and 25% destroyers | Result |
+|---|---|
+| Submarines | +0.45 |
+| Frigates | +0.37 |
+| Destroyers and submarines | +0.31 |
+| Frigates and submarines | +0.25 |
+| Destroyers | -0.33 |
+| `sea_scout` | -0.58 |
+
+So Legion gets fewer frigates (`frig=0.1`). The base game's shares stay as they are, because its version is the one that beat Q-Uber.
 
 ## Settings of the recent versions
 

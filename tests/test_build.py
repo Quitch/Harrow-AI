@@ -154,6 +154,12 @@ class Options(unittest.TestCase):
         self.assertEqual(fabbers["Mine"]["shared_instance_count"], fabbers["Mine One"]["shared_instance_count"])
         self.assertNotIn("Mine One", named(make()[1]))
 
+    def test_small_groups(self):
+        platoons, templates = make(picket="4", band_max="8")[3:]
+        self.assertEqual((named(platoons)["Picket"]["instance_count"], named(platoons)["Picket"]["task_type"]), (4, "Patrol"))
+        self.assertEqual(templates["HarrowBand"]["units"][0]["max_count"], 8)
+        self.assertNotIn("HarrowPicket", make()[4])
+
     def test_fighters_scout_where_nothing_else_can(self):
         platoons, templates = make(races="bugs", eye_wing="2")[3:]
         self.assertGreater(named(platoons)["Eye Wing"]["priority"], named(platoons)["Watch"]["priority"])
@@ -222,7 +228,7 @@ class Factions(unittest.TestCase):
     def test_shares_of_units_that_only_a_faction_has(self):
         """0 leaves one out, and a name that isn't in the list stops the build"""
         self.assertNotIn("Ex Stalker", named(self.factories))
-        factories = named(make(races=ALL, **{"exiles.more": "Stalker:0.3", "bugs.more": "Belcher:0.5/Bombardier:0"})[2])
+        factories = named(make(races=ALL, **{"exiles.more": "Stalker:0.3", "bugs.more": "Belcher:0.5/Bombardier:0", "legion.more": "Mortar:0.4"})[2])
         self.assertEqual([factories[name]["build_conditions"][0][0]["value0"] for name in ("Ex Stalker", "Bg Belcher")], [0.3, 0.5])
         self.assertNotIn("Bg Bombardier", factories)
         self.assertIn("Lg Mortar", factories)
