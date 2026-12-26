@@ -475,4 +475,7 @@ class Fabbers:
         out = [entry("Lend a Hand", None, 5, ANY, [[energy_banked(p["lend"])]], n=-1, task="BuilderAssist")]   # it holds a fabber until the building stands
         if p["lend_com"]:   # the Commander draws less energy for its metal than a fabber
             out.append(entry("Lend a Hand Commander", None, 6, COMMANDER, [[energy_banked(p["lend_com"])]], n=-1, task="BuilderAssist"))
+        if p["com_adv"]:   # its build arm is worth two to five fabbers, and it can't raise an advanced factory itself
+            out.append(entry("Lend a Hand Heavy Works", None, p["com_adv"], COMMANDER, [
+                [count(HEAVY_WORKS, "<", 1, False), count(HEAVY_WORKS, ">=", 1), count(WORKS, ">=", 3)]], n=-1, task="BuilderAssist"))
         return out

@@ -1596,6 +1596,17 @@ and armies at 780 and 930 s.
 **Where the lead goes** (the 64 games of fe11 without `prowl`): Harrow has the larger army, 12.8 thousand against 10.2 at 540 s and 24 against 18 at 780, and as many extractors at 540 s. From 780 to 930 s Q-Uber makes 45 thousand and Harrow 28. Q-Uber
 has 3.6 advanced extractors at 780 s and 6.3 at 930, and Harrow at most 0.5. On Hybrid maps Harrow has lost 27 extractors by 930 s, 11 of them new, and Q-Uber 14. It has lost 18 fabbers, and Q-Uber 8.
 
+Both sides turn all that they earn into units, so income decides. Metal a second, from the extractors that stand (all of fe11):
+
+| | 300 s | 450 s | 600 s | 750 s | 930 s |
+|---|---|---|---|---|---|
+| Hybrid: Harrow | 75 | 125 | 156 | 170 | 176 |
+| Hybrid: Q-Uber | 76 | 132 | 173 | 210 | 261 |
+| Land: Harrow | 72 | 123 | 176 | 209 | 227 |
+| Land: Q-Uber | 71 | 119 | 171 | 217 | 271 |
+
+On Hybrid maps Harrow stays at 20 extractors from 600 s on, and Q-Uber goes on to 25 and adds six advanced ones, which bring 61 of the 85 that it is ahead.
+
 **The advanced factory takes too long to build.** Medians in seconds:
 
 | | 18 extractors | Factory | Advanced fabber | Advanced extractor |

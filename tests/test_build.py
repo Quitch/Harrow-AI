@@ -66,7 +66,7 @@ class Whole(unittest.TestCase):
 class Options(unittest.TestCase):
     def test_options_add_their_entries(self):
         added = {"blue": "Opening Works Sea 2", "ferry": "Ferry", "gate_first": "Gate First", "com_near": "Power Ahead Beside",
-                 "lend_com": "Lend a Hand Commander", "quiet_com": "Deep Mine Commander Quiet", "quiet_cannon": "Cannon Quiet", "anti_wide": "Shield Quiet Wide",
+                 "lend_com": "Lend a Hand Commander", "com_adv": "Lend a Hand Heavy Works", "quiet_com": "Deep Mine Commander Quiet", "quiet_cannon": "Cannon Quiet", "anti_wide": "Shield Quiet Wide",
                  "yard": "Orbit Yard"}
         for option, name in added.items():
             with self.subTest(option):
