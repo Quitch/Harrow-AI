@@ -267,6 +267,15 @@
         "below": 0
       },
       {
+        "name": "Meerkat",
+        "unit": "/pa/units/land/meerkat/meerkat.json",
+        "works": "BasicVehicleFactory",
+        "priority": 465,
+        "types": "Tank & Recon & Basic & Mobile",
+        "others": "(Tank | Bot) & Mobile & Offense & Land",
+        "below": 0
+      },
+      {
         "name": "Stalker",
         "unit": "/pa/units/land/stalker/stalker.json",
         "works": "HwVehicleWorks2",

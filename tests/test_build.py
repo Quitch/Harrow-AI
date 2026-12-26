@@ -210,6 +210,13 @@ class Factions(unittest.TestCase):
         self.assertIn("ExilesAdvancedMetalExtractor", units)   # without it they build no extractors at all
         self.assertNotIn("ExilesAdvancedMetalExtractor", {item.get("to_build") for item in fabbers})
 
+    def test_advanced_tanks_before_advanced_fabbers(self):
+        def tests(name, **changes):
+            return str(named(make(races="exiles", **changes)[2])[name]["build_conditions"])
+        guns = "Tank & Advanced & Mobile & Offense & Land"
+        self.assertNotIn(guns, tests("Ex Heavy Hands"))
+        self.assertEqual(tests("Ex Heavy Hands", guns2="4").count(guns), 2)
+
     def test_the_bugs_ground_fabber_is_a_bot(self):
         """An entry that counts tank fabbers would never stop building it"""
         self.assertIn("Tank Hands Master", named(self.factories))

@@ -1249,10 +1249,36 @@ a series.
 | Base game | Ant +0.49, Spark +0.46, Dox +0.27, Drifter +0.04, Grenadier -0.50, Inferno -0.75 | not tested |
 | Legion | `l_tank_shank` +0.46, `l_assault_bot` +0.34, `l_sniper_bot` +0.13, `l_hover_tank` -0.17, `l_mortar_tank` -0.36, `l_shotgun_tank` -0.40 | `l_riot_bot` +0.64, `l_tank_laser_adv` +0.20, `l_tank_swarm` +0.01, `l_bot_artillery_adv` -0.45, `l_bot_artillery` -0.63, `l_tank_heavy_armor` -0.76 |
 | Bugs | `bug_belcher` +0.48, `bug_needler` +0.46, `bug_grunt` -0.02, `bug_ripper` -0.45, `bug_gren` -0.47 | `bug_crusher` +0.59 (needs research), `bug_scorcher` +0.50, `bug_manticore` -0.19, `bug_sniper` -0.26, `bug_boomer_big` -0.42, `bug_hydra` -0.49 |
-| Exiles | `tin` +0.45, `can` +0.29, `lightning` +0.16, `hunter` +0.04, `roamer` -0.36, `tank_wheel` -0.57 | `stalker` +0.83, `tank_gattling` +0.79, `tank_heavy_adv` +0.15, `tripod` -0.04, `luddite` -0.07, `hail` -0.56, `torch` -0.84 |
+| Exiles | `tin` +0.45, `can` +0.29, `lightning` +0.16, `hunter` +0.04, `roamer` -0.36, `tank_wheel` -0.57 | `stalker` +0.83, `tank_gattling` +0.79, `tank_heavy_adv` +0.15, `tripod` -0.04, `luddite` -0.07, `hail` -0.56, `torch` -0.84, all without a detector: see below |
 
 Two mistakes in the Exiles' table came out of it. Their main advanced tank was the Hail, and advanced tanks waited for five advanced extractors. Now it is the Gattling, nothing waits, and they build no
 advanced extractors. A Gattling's type says anti-air, so the attack groups have a line of their own for it.
+
+**Series fe2 and fe2b** (Exiles, Canyon, Hyde, Castle, Bayrange, Skaro, and Meso, to 1,500 s). fe2 was a mistake of mine and counts for nothing: without the name `AdvancedMetalExtractor` in its unit map an
+army builds no extractors at all, and 17 games were lost before I saw it. `lint.py` checks both names now. fe2b won 10 of 96 (Land 20%, Hybrid 1%), and no change helped:
+
+| Change | Settings | Score | Standing metal against Q-Uber's |
+|---|---|---|---|
+| Advanced factories early | `adv_mex=14 adv_one=16` | -2% ±5 | -0.12 ±0.08 |
+| Half of the advanced tanks are Stalkers | `more=Stalker:0.5` | -4% ±5 | about 0 |
+| No Hellnews | `inferno=0` | +2% ±5 | +0.14 ±0.08 |
+| Fewer bot factories | `heavy=0.15` | 0% ±5 | +0.07 ±0.08 |
+| More factories and power | `fac_per_mex=0.4 pw_mex=0.7` | -4% ±5 | about 0 |
+
+On Land, Harrow's army is ahead until 600 s (14.4 thousand metal standing against 9.5) and the games are lost after that. The reason is in the unit specs: **the Stalker and the mines that the Hail lays can only be
+seen by a unit with mine vision**, and Harrow's Exiles had none. The Meerkat (100 metal) has it, within 150. On the bench:
+
+| Stalkers against | with half of the metal | with a quarter |
+|---|---|---|
+| Bolts | +0.53 | +0.46 |
+| Bolts, and 5% of the metal in Meerkats | -0.99 | -1.00 |
+| Tins, and 10% in Meerkats | -0.95 | -0.98 |
+| Cubs, and 10% in Meerkats | -0.06 | -0.18 |
+
+So the advanced units were on the bench again, with 6% of the metal in Meerkats on both sides (8,000 metal a side, against Bolts, Tins, Cubs, and Gattlings): `tank_gattling` +0.51, `luddite` +0.36, `tank_heavy_adv`
++0.19, `stalker` -0.63, `hail` -0.98. The Stalker is only good against an army without eyes.
+
+On Hybrid maps the economy loses the games: 16 extractors against 24 at 600 s, and 29 thousand metal of army built against 36.
 
 ## Settings of the recent versions
 

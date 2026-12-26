@@ -2,7 +2,7 @@
 Every factor is on in half the versions, so every game counts for every factor. One or two factors get every combination. With three to five it plays the half
 design 2^(k-1), where the last factor's level is the product of the others: with five, no effect is mixed with another effect of one or two factors. With
 six to eight it plays 16 versions, and with nine to 16 it plays 32. In both, no factor's effect is mixed with a pair's, but pairs are mixed with each other.
-Seats alternate by version and map. Three measures: the score, the lead: ln(my standing metal / theirs) averaged over 11 and 13 minutes, held within +-1.5,
+Seats alternate by version and map. Three measures: the score, the lead: ln(my standing metal / theirs) averaged over 11 and 13 minutes (--lead-at), held within +-1.5,
 and at that limit once a game is over, and the chance of a win that the state at ten minutes gives (early.py). For the chance alone, --draw 640 is enough."""
 import argparse
 import itertools
@@ -22,7 +22,7 @@ from stats import table, worth
 
 LATER = ((0, 1, 2), (1, 2, 3), (0, 2, 3), (0, 1, 3))   # factors five to eight are products of three of the first four
 SEAT_BY = {1: 0, 2: 2, 3: 3, 4: 2, 5: 3}   # for each number of factors: a version's seat follows its first so many levels, and never one factor alone
-LEAD_AT, LEAD_MOST, START_WORTH = (660, 780), 1.5, 500
+LEAD_AT, LEAD_MOST, START_WORTH = (660, 780), 1.5, 500   # --lead-at gives other times: a change that shows later needs them
 
 
 class Game(NamedTuple):
@@ -77,12 +77,12 @@ def schedule(versions, maps, both):
     return jobs
 
 
-def lead(samples, seat, score, units):
+def lead(samples, seat, score, units, times=LEAD_AT):
     """How far ahead the version was, from the samples of a game. None when the series stopped its games before that."""
     found = []
-    if 0 < score < 1 and all(s["t"] < LEAD_AT[0] - 15 for s in samples):
+    if 0 < score < 1 and all(s["t"] < times[0] - 15 for s in samples):
         return None
-    for time in LEAD_AT:
+    for time in times:
         near = [s for s in samples if abs(s["t"] - time) < 16]
         if near:
             mine, theirs = (START_WORTH + worth(near[-1]["units"][i], units) for i in (seat, 1 - seat))
@@ -209,7 +209,7 @@ class Series:
         with open(os.path.join(WORK, "games", folder, game["gid"], "samples.json"), encoding="utf8") as f:
             samples = json.load(f)
         weights = self.weights.get(early.group(game["map"], self.types))
-        return Game(levels, game["map"], score, lead(samples, seat, score, self.units), seat,
+        return Game(levels, game["map"], score, lead(samples, seat, score, self.units, self.args.lead_at), seat,
                     early_chance(samples, seat, score, self.units, weights) if weights else None)
 
     def show(self):
@@ -244,6 +244,7 @@ def main(argv=None):
     ap.add_argument("--port", type=int, default=23100)
     ap.add_argument("--adj", type=float, default=0, help="end a game when one side is worth this many times the other for two minutes, after 10 minutes. "
                     "With 2, on maps with one planet, that side won 339 of 340 games that weren't drawn. On Orbital maps it won only 171 of 186.")
+    ap.add_argument("--lead-at", type=lambda text: tuple(map(int, text.split(","))), default=LEAD_AT, help="the seconds that the lead is the average of")
     ap.add_argument("--both", action="store_true", help="every version plays every map from both seats")
     ap.add_argument("--full", action="store_true", help="every combination of the factors")
     ap.add_argument("--show", action="store_true", help="only print the results so far")

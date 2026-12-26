@@ -74,9 +74,10 @@ class Factories:
 
     def heavy_hands(self):
         hands = self.p["hands2"]
+        guns = [count(TANKS_2, ">=", self.p["guns2"])] if self.p["guns2"] else []   # advanced tanks before advanced fabbers
         return [
             make("Heavy Hands", "HwTankFab2", 500, TANK_2, [
-                [count(FABBERS_2, "<", hands)], [count(FABBERS_2, "<", 2 * hands), ratio(FABBERS_2, HEAVY_WORKS, "<", 1.5)]], n=1),
+                [count(FABBERS_2, "<", hands)] + guns, [count(FABBERS_2, "<", 2 * hands), ratio(FABBERS_2, HEAVY_WORKS, "<", 1.5)] + guns], n=1),
             make("High Hands", "HwAirFab2", 500, AIR_2, [[count(FABBERS_2, "<", 2)]], n=1),
             make("Deep Hands", "HwShipFab2", 500, SHIP_2, [[count(FABBERS_2, "<", 2)]], n=1),
         ]
