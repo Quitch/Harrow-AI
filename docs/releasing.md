@@ -28,7 +28,7 @@ level needs a line there.
 2. In `tools/`, run `python release.py prep`. It stops if the mod in the repository isn't the generated version with that name in `work/v/`, or if the
    version is tagged already. It writes the version, the date, and the installed game's build into `modinfo.json`, so run it on the build that the version was tested on.
 3. Get that into `develop` with a pull request.
-4. Run `python release.py main`. It makes the commit on the local `main`, checks the zip, and puts the zip and the release notes in `work/release/`. It pushes nothing.
+4. Run `python release.py main`. It makes the commit on the local `main`, checks that the zip holds the named version, and puts the zip and the release notes in `work/release/`. It pushes nothing.
 5. Try the zip in the game: unpack it into `server_mods/com.pa.quitch.harrow/`, and play a game against Harrow.
 6. Run the first command that the tool printed. It pushes `main`, and that's the step that ships.
 7. Look at `main` on GitHub, because it's the last chance: `modinfo.json`, the changelog, and what a downloaded zip of the branch holds.

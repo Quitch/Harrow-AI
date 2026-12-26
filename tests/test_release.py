@@ -125,6 +125,10 @@ class Release(unittest.TestCase):
         self.commit(**{"notes.txt": "for me"})
         with self.assertRaisesRegex(SystemExit, "the difference is .*notes.txt"):
             release.main(repo=self.repo, work=self.work)
+        self.git("rm", "--quiet", "notes.txt")
+        self.commit(**{DATA: '{"share": 0.2}'})
+        with self.assertRaisesRegex(SystemExit, "pa/ isn't what package.py makes of m1"):   # merged after prep
+            release.main(repo=self.repo, work=self.work)
         self.git("commit", "--quiet", "--allow-empty", "-m", "not pushed")
         with self.assertRaisesRegex(SystemExit, "origin/develop differ"):
             release.main(repo=self.repo, work=self.work)
