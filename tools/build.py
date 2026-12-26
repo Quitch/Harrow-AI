@@ -54,16 +54,19 @@ PARAMS = {
     # the personality
     "mdrain": 0.6, "edrain": 0.75, "mdem": 0.6, "edem": 0.75, "micro": 2, "neural": 1.0, "adv_mod": 0.8, "adv_alone": 0.6, "unable": 0, "exp_delay": 0,
 }
-# what needs a quiet home, and is off without one
-QUIET_HOME = ("rest_army", "rest_fac", "rest_air", "rest_mex", "rest_bank", "quiet_adv", "quiet_fab", "quiet_bombs", "quiet_com", "quiet_mine", "quiet_cannon", "yard", "pads",
-              "anti_all", "umb_rich", "sky_rich")
+# an option, and those that are off without it. The order matters: quiet turns rest_bank off, and that turns off what spends the banked metal
+NEEDED = {
+    "quiet": ("rest_army", "rest_fac", "rest_air", "rest_mex", "rest_bank", "quiet_adv", "quiet_fab", "quiet_bombs", "quiet_com", "quiet_mine", "quiet_cannon", "yard", "pads",
+              "anti_all"),
+    "rest_bank": ("umb_rich", "sky_rich", "cannon_rich", "cannon_crews")}
 FOR_THE_TREE = {"name", "path", "races", "dbg", "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay"}
 
 
 def lists(params):
     """The unit map, the fabber, factory, and platoon entries, and the platoon templates, for one set of parameters"""
-    if not params["quiet"]:
-        params = {**params, **dict.fromkeys(QUIET_HOME, 0)}
+    for option, others in NEEDED.items():
+        if not params[option]:
+            params = {**params, **dict.fromkeys(others, 0)}
     groups = Platoons(params)
     return unit_map(bool(params["races"]), bool(params["yard"])), Fabbers(params).entries(), Factories(params).entries(), groups.entries(), groups.templates()
 

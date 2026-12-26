@@ -3,6 +3,7 @@ into them. A builder carries its faction's type marker, so an army only ever mat
 
 races.json holds the factions. In "units", a path is the faction's unit in that role, and "=" keeps the base game's unit (some faction factories build
 those). A key that is missing has no counterpart, so its entries are left out. {"unit", "works"} is a unit that another factory makes than in the base game.
+"without" takes units out of a set of builders.
 "more" holds units with no counterpart: they are built while "types" are below that share of "others". Which unit takes which role follows from the units'
 own costs, health, damage, and types."""
 import json
@@ -30,7 +31,7 @@ class Faction:
             self.names[key] = key
         elif "unit_types" in unit:
             self.names[key] = self.own_key(key)
-            units[self.names[key]] = {"unit_types": unit["unit_types"].replace("Custom58", self.mark)}
+            units[self.names[key]] = {"unit_types": unit["unit_types"].replace("Custom58", self.mark) + self.table.get("without", {}).get(key, "")}
         elif role:
             self.names[key] = self.own_key(key)
             units[self.names[key]] = {"spec_id": role["unit"] if isinstance(role, dict) else role}

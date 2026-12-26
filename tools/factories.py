@@ -200,4 +200,4 @@ class Factories:
 
     def missiles(self):
         """Every kind of launcher needs a string of its own, or a full one of another kind answers for one that has room"""
-        return [make("Shield Rocket", "HwShieldRocket", 500, ["HwShield"], [[yes("FactoryHasOpenSlot", string0="harrow-shield")]])] if self.p["anti"] else []
+        return [make("Shield Rocket", "HwShieldRocket", 500, ["HwShield"], [[yes("FactoryHasOpenSlot", string0="harrow-shield")]])] if self.p["anti"] or self.p["anti_all"] else []

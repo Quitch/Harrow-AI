@@ -66,7 +66,16 @@
       "HwNarwhal": "/pa/units/sea/l_frigate/l_frigate.json",
       "HwOrca": "/pa/units/sea/l_destroyer/l_destroyer.json",
       "HwBarracuda": "/pa/units/sea/l_attack_sub/l_attack_sub.json",
-      "HwLeviathan": "/pa/units/sea/l_battleship/l_battleship.json"
+      "HwLeviathan": "/pa/units/sea/l_battleship/l_battleship.json",
+      "HwOrbFab": "/pa/units/orbital/l_orbital_fabrication_bot/l_orbital_fabrication_bot.json",
+      "HwJig": "/pa/units/orbital/l_mining_platform/l_mining_platform.json",
+      "HwAnchor": "/pa/units/orbital/l_defense_satellite/l_defense_satellite.json",
+      "HwOrbitYard": "/pa/units/orbital/l_orbital_factory/l_orbital_factory.json",
+      "HwBeam": "/pa/units/orbital/l_orbital_laser/l_orbital_laser.json",
+      "HwStorm": {
+        "unit": "/pa/units/land/l_bot_aa_adv/l_bot_aa_adv.json",
+        "works": "HwBotWorks2"
+      }
     },
     "more": [
       {
@@ -83,7 +92,13 @@
   "bugs": {
     "mark": "Custom2",
     "tag": "Bg",
-    "params": {},
+    "params": {
+      "quiet_com": 0
+    },
+    "without": {
+      "HwFabs2": " - Amphibious",
+      "HwLandFabs2": " - Amphibious"
+    },
     "extractors": {
       "BasicMetalExtractor": "BugBasicMetalExtractor",
       "AdvancedMetalExtractor": "BugAdvancedMetalExtractor"
@@ -137,7 +152,13 @@
       "HwNarwhal": "=",
       "HwOrca": "=",
       "HwBarracuda": "=",
-      "HwLeviathan": "="
+      "HwLeviathan": "=",
+      "HwOrbFab": "/pa/units/orbital/bug_orbital_fabricator/bug_orbital_fabricator.json",
+      "HwJig": "/pa/units/structure/bug_jig/bug_jig.json",
+      "HwAnchor": "/pa/units/structure/bug_anchor/bug_anchor.json",
+      "HwOrbitYard": "/pa/units/structure/bug_gas_hive/bug_gas_hive.json",
+      "HwBeam": "/pa/units/orbital/bug_orbital_laser/bug_orbital_laser.json",
+      "HwStorm": "/pa/units/land/bug_aa_big/bug_aa_big.json"
     },
     "more": [
       {
@@ -163,7 +184,9 @@
   "exiles": {
     "mark": "Custom6",
     "tag": "Ex",
-    "params": {},
+    "params": {
+      "quiet_com": 0
+    },
     "extractors": {
       "BasicMetalExtractor": "ExilesBasicMetalExtractor",
       "AdvancedMetalExtractor": "ExilesAdvancedMetalExtractor"
@@ -224,7 +247,17 @@
       "HwNarwhal": "/pa/units/sea/hardtack/hardtack.json",
       "HwOrca": "/pa/units/sea/a_croc/a_croc.json",
       "HwBarracuda": "/pa/units/sea/scilla/scilla.json",
-      "HwLeviathan": "/pa/units/sea/t_battleship/t_battleship.json"
+      "HwLeviathan": "/pa/units/sea/t_battleship/t_battleship.json",
+      "HwOrbFab": "=",
+      "HwJig": "=",
+      "HwAnchor": "=",
+      "HwOrbitYard": "=",
+      "HwBeam": "=",
+      "HwStorm": {
+        "unit": "/pa/units/land/t_bot_aa/t_bot_aa.json",
+        "works": "HwBotWorks2"
+      },
+      "HwOrbFabs": "="
     },
     "more": []
   }

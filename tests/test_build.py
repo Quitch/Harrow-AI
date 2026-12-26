@@ -125,6 +125,20 @@ class Options(unittest.TestCase):
         self.assertEqual([name for name in names if "Quiet" in name or "Yard" in name or "Rich" in name], [])
         self.assertIn("Cannon Quiet", named(make()[1]))
 
+    def test_without_the_bank_rule_nothing_spends_banked_metal(self):
+        """At rest_bank=0 the test for banked metal would pass with an empty store"""
+        parts = make(rest_bank="0")
+        self.assertEqual([name for name in (*named(parts[1]), *named(parts[2])) if "Rich" in name or "Crews" in name], [])
+        stored = [test["value0"] for item in parts[1] + parts[2] for group in item["build_conditions"] for test in group if test["test_type"] == "MetalStorageFrac"]
+        self.assertNotIn(0, stored)
+
+    def test_a_launcher_never_stands_without_its_missile(self):
+        for off in ({"anti": "0"}, {"anti_all": "0"}, {"quiet": "0"}):
+            parts = make(**off)
+            self.assertTrue([name for name in named(parts[1]) if name.startswith("Shield")])
+            self.assertIn("Shield Rocket", named(parts[2]))
+        self.assertNotIn("Shield Rocket", named(make(anti="0", anti_all="0")[2]))
+
     def test_an_orbital_fabber_goes_ahead(self):
         """1: before the first transport. 2: after it. Either way transports don't wait for it for ever."""
         for lead, groups in (("0", 2), ("1", 4), ("2", 6)):
@@ -177,6 +191,17 @@ class Factions(unittest.TestCase):
     def test_missing_roles_leave_entries_out(self):
         self.assertNotIn("HwGrenadier", races.RACES["legion"]["units"])
         self.assertNotIn("Lg Grenadier", named(self.factories))
+
+    def test_every_faction_can_reach_other_planets(self):
+        """Exiles build the base game's orbital units, so the base game's own entries serve them"""
+        fabbers, factories = named(self.fabbers), named(self.factories)
+        for tag in ("Lg", "Bg"):
+            for name in ("Orbital Hands", "Yard Hands", "Beam"):
+                self.assertIn("%s %s" % (tag, name), factories)
+            self.assertIn(tag + " Orbit Gate", fabbers)
+        self.assertIn("Ex Orbital Hands", factories)
+        self.assertEqual([name for name in fabbers if name.startswith("Ex Orbit")], [])
+        self.assertIn(" - Amphibious", self.units["HwBgFabs2"]["unit_types"])   # the Bugs' orbital fabber on the ground is Advanced, and builds other things
 
     def test_a_unit_from_another_factory(self):
         moved = races.RACES["bugs"]["units"]["HwSkitter"]
