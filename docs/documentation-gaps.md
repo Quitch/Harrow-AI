@@ -520,3 +520,10 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 - Seen on 2026-12-26, build 124758, on Castle, with Harrow's Bugs against Q-Uber's: without scouts the test passed in about 3% of the checks, `EnemySurfacePresenceOnPlanet` in nearly all, and up to 419 units stood at home while the army lost its extractors. With two Runners, and nothing else
   changed, the test passed in nearly all. `neural_data_mod` at 1.5, 2, and 3 made no difference.
 - What it means for an author: a faction that has no air scout needs a land scout. When an army stays at home, look at its scouts first.
+
+### G57. One hovering ship keeps a whole fleet at home
+- Docs: the notes on `CanAttackWithPoolUnits` and `NavalAttack` say how a place is chosen. Nothing says that a unit in the group can make the test fail everywhere.
+- Tested on 2026-12-26, build 124758, on Skaro and Bayrange, with Harrow's Exiles against Q-Uber's. The naval template takes `Naval & Offense & Mobile`. With Skiffs (`t_hover_skiff`, types `Naval` and `Hover`) in the pool the test failed at every check in six
+  games of 700 s. Without them, and with Crocs and Mortars only, it passed at nearly every check in four. With Hardtacks (`WaterHover`) it failed for up to 48 s at a time. The numbers are in [testing.md](testing.md).
+- Not known: why. The Skiff's way over land and the ships' way over water may have no common start.
+- What it means for an author: leave `Hover` out of a naval template (`Naval & Offense - Hover`), and give hovering ships a group of their own.

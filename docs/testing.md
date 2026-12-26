@@ -1244,6 +1244,10 @@ lose the later game.
 number is the share of its metal that a unit's group keeps, less the share that the other keeps, as the mean over its opponents. It says nothing about towers, terrain, or a mixed army, so a change still needs
 a series.
 
+**A mistake in it, found on 2026-12-26:** the two seats changed the armies, but the first group always stood on the same side of the spot, so a better side counted for it in every fight. `drops()` changes the side
+with the seat now. Every row of a table had the same bias, against the same opponents. The mixes that the Exiles' and Legion's settings come from were repeated with the fix, and their order is the same. The table
+of single units below was not repeated.
+
 | Faction | Basic units, 3,000 metal a side | Advanced units against basic ones, 6,000 metal a side |
 |---|---|---|
 | Base game | Ant +0.49, Spark +0.46, Dox +0.27, Drifter +0.04, Grenadier -0.50, Inferno -0.75 | not tested |
@@ -1291,19 +1295,20 @@ On Hybrid maps the economy loses the games: 16 extractors against 24 at 600 s, a
 | More aircraft | `air_more=0.6` | +6% ±7 | +4% ±11 | +8% ±7 |
 
 Q-Uber's army changes from basic units to Stalkers, Hails, and Luddites from 600 s on. Harrow's stays basic: at 1,020 s almost half of its 36 thousand metal is Bolts. "Advanced factories early" bought about five Gattlings with half of
-the basic army. So the bench got two armies like the ones that Harrow meets, for ten and for seventeen minutes, and ten mixes of Harrow's own against them, with 10,000 metal a side and 5 to 8% of it in Meerkats:
+the basic army. So the bench got two armies like the ones that Harrow meets, for ten and for seventeen minutes, and ten mixes of Harrow's own against them, with 10,000 metal a side and 5 to 8% of it in Meerkats.
+In brackets, the result with the fair sides, eight fights for each number:
 
 | Mix | against the army at ten minutes | at seventeen |
 |---|---|---|
-| what Harrow builds now | -0.36 | +0.45 |
-| Bolts | -0.34 | +0.56 |
+| what Harrow builds now | -0.36 (-0.30) | +0.45 (+0.48) |
+| Bolts | -0.34 (-0.30) | +0.56 (+0.52) |
 | Tins | -0.47 | -0.26 |
 | Cubs | -0.29 | -0.33 |
-| Bolts and Gattlings | -0.42 | +0.55 |
-| **Bolts and Luddites** | **+0.23** | **+0.65** |
+| Bolts and Gattlings | -0.42 (-0.23) | +0.55 (+0.57) |
+| **Bolts and Luddites** | **+0.23 (+0.15)** | **+0.65 (+0.64)** |
 | Bolts, with 35% Luddites | +0.05 | +0.60 |
 | Bolts, with 20% Luddites | -0.17 | +0.53 |
-| Luddites only | +0.07 | +0.78 |
+| **Luddites only** | **+0.07 (+0.30)** | **+0.78 (+0.85)** |
 
 The Gattling was the wrong choice, although it had won on the bench against basic units. The Luddite comes from the advanced bot factory, which Harrow never built. `works2=bot` makes that factory the advanced one.
 
@@ -1359,19 +1364,83 @@ So two scouts were worth about 60 percentage points. More Belchers stay, as the 
 
 **The Bugs on Orbital maps:** eight maps, both seats, to 60 minutes: won 8, lost 3, drawn 2 (69%). Three more games ran out of memory and count for nothing. The two draws, on EVAK-TWO, needed 3 to 4 GB each.
 
-**Legion's mix on the bench**, against armies like the ones that Harrow meets at 10 and at 16 minutes, 10,000 metal a side:
+**Legion's mix on the bench**, against armies like the ones that Harrow meets at 10 and at 16 minutes, 10,000 metal a side. In brackets, the result with the fair sides, eight fights for each number:
 
 | Mix | at ten minutes | at sixteen |
 |---|---|---|
-| what Harrow builds now (Shanks, `l_mortar_tank`, `l_shotgun_tank`, `l_assault_bot`) | -0.25 | -0.71 |
-| Shanks | +0.27 | +0.05 |
-| Shanks and `l_assault_bot` (30%) | +0.04 | +0.02 |
+| what Harrow builds now (Shanks, `l_mortar_tank`, `l_shotgun_tank`, `l_assault_bot`) | -0.25 (-0.15) | -0.71 (-0.71) |
+| Shanks | +0.27 (+0.37) | +0.05 (+0.13) |
+| Shanks and `l_assault_bot` (30%) | +0.04 (+0.18) | +0.02 (-0.11) |
 | Shanks and `l_mortar_tank` | -0.06 | -0.70 |
 | Shanks and `l_shotgun_tank` | -0.09 | -0.52 |
 | Shanks and `l_tank_laser_adv` | +0.33 | +0.11 |
-| **Shanks and Riot Bots** | **+0.44** | **+0.56** |
+| **Shanks and Riot Bots** | **+0.44 (+0.59)** | **+0.56 (+0.49)** |
 
 So the mortar and shotgun tanks go (`more=Mortar:0 inferno=0`), and series fl1 starts from there.
+
+**Series fl1** (Legion without those two, Canyon, Hyde, Castle, Bayrange, Skaro, and Meso): 67 of 95 games, **71%** (Land 84%, Hybrid 56%).
+
+| Change | Settings | Score | On Land | On Hybrid |
+|---|---|---|---|---|
+| The advanced bot factory, for Riot Bots | `works2=bot hands2=1 guns2=4 hold2=0 adv_mex=22 adv_one=24` | -5% ±8 | +6% ±9 | -16% ±12 |
+| Fewer bot factories | `heavy=0.15` | +7% ±8 | +6% ±9 | +8% ±13 |
+| More aircraft | `air_more=0.6` | -1% ±8 | +10% ±9 | -12% ±13 |
+| More fabbers | `fab_early=6 fab_free=6 fab_max=10` | -10% ±7 | -2% ±9 | -18% ±12 |
+| Larger attack groups | `att_min=10` | -1% ±8 | -10% ±9 | +8% ±13 |
+
+None of them is clear of chance. `heavy=0.15` is the only one that points the same way on both kinds of map and at ten minutes.
+
+**The Bugs' first milestone games** (`b2`: two Runners, more Belchers, no Bombardiers; the development maps, from both seats, to 60 minutes): 39 of 48 on Land, **81%, a milestone**. On Hybrid 28 of 48, 58%: 0 of 4 on Riptide and 0 of 4
+on Fractured Islands, and 28 of 40 on the other ten.
+
+**Why the Bugs lost on the islands: they were blind there too.** The two Runners come from a land factory, and those bases have no room for one. In a game recorded on Fractured Islands, Harrow had 75 warships at 741 s, all within 400 of
+its first factory, and Q-Uber had 38, of which 12 were further out. `CanAttackWithPoolUnits` failed most of its checks from 120 s on. With `eye_wing=2`, two fighters scout where there is no scout. In two games each on the two maps, stopped at
+700 s:
+
+| | Extractors at 300, 480, and 690 s | Q-Uber's |
+|---|---|---|
+| no scouts (Fractured Islands only) | 11.5, 11, 11.5 | 13, 19.5, 30 |
+| `eye_wing=2` | 11.2, 15.5, 19.5 | 11.2, 13, 11 |
+
+**The Exiles' ships that can't attack together.** In debug games on Skaro and Bayrange, to 700 s, the same test for the fleet, once it had three ships:
+
+| Ships | For how long the fleet's attack test failed |
+|---|---|
+| Crocs and Mortars | not at all in three of four games, and 6 s in the fourth |
+| the same, and 10% Scillas | not at all in four games |
+| the same, and 10% Hardtacks | not at all in one game, and 6, 29, and 48 s in three |
+| Crocs, 40% Hardtacks, 30% Scillas: Harrow's until now | 72 and 8 s in two games |
+| any mix with a Skiff | **always, in all six games** |
+
+The Skiff hovers, and the Hardtack has a type for hovering on water. The fleets of the base game, Legion, and the Bugs never failed a check on these two maps, two games each. So the Skiff is out, although it was the best ship on the
+bench. There, on six places in open water where equal fleets fight evenly,
+6,000 metal a side against a fleet like Q-Uber's (45% Crocs, 28% Scillas, 14% Roamers, 7% Hardtacks, and 6% Mortars), 12 fights each:
+
+| Ships | Result |
+|---|---|
+| Hardtacks | -0.94 |
+| Scillas | -0.78 |
+| Crocs and Hardtacks | -0.35 |
+| the same fleet as the enemy | -0.05 |
+| Crocs | +0.21 |
+| Mortars | +0.32 |
+| Skiffs | +0.40 |
+| **Crocs and Mortars** | **+0.40** |
+| Crocs, Skiffs, and Mortars | +0.44 |
+
+A bench at sea needs a check of its places first: a fleet against itself. On Skaro, and on 11 of 21 places tried on five maps, one side's ships all died within ten seconds or the two never met.
+
+**Harrow loses many more fabbers than Q-Uber with every faction.** By 540 s, the mean for each game:
+
+| Games | Land fabbers lost | Q-Uber's | Air fabbers lost | Q-Uber's | Ship fabbers lost | Q-Uber's |
+|---|---|---|---|---|---|---|
+| Base game, Land (m2c1) | 3.1 | 2.5 | 2.2 | 0.7 | 0 | 0 |
+| Base game, Hybrid (m2c1) | 1.8 | 1.5 | 1.6 | 0.6 | 0.9 | 0.7 |
+| Legion, Hybrid (fl1) | 3.9 | 0.9 | 0.5 | 0.2 | 0.3 | 0 |
+| Bugs, Riptide and Fractured Islands | 0 | 0 | 6.1 | 0.2 | 3.8 | 0.4 |
+| Exiles, Hybrid (fe5) | 7.4 | 0.8 | 1.8 | 0.2 | 1.4 | 0.1 |
+
+The documentation gives a possible reason: a fabber on `AreaBuild` walks straight to each spot of its round, and with the default task it takes a safe way. `mine_safe=10` changes from one to the other at ten extractors. Series fe7 and fb4 try it.
 
 ## Settings of the recent versions
 
