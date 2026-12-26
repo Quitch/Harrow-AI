@@ -113,7 +113,7 @@ def main(trailers=(), repo=REPO, work=WORK):
         f.write(notes)
     git("update-ref", "refs/heads/main", commit, repo=repo)
     print("main is now %s. When the zip works in the game:\n  git push origin main" % commit[:7])
-    print('  gh release create v%s "%s" -R Quitch/Harrow-AI --target main --title v%s --notes-file "%s" --discussion-category Announcements' % (version, zipped, version, notes_file))
+    print('  gh release create v%s "%s" -R Quitch/Harrow-AI --target %s --title v%s --notes-file "%s" --discussion-category Announcements' % (version, zipped, commit, version, notes_file))
     return commit, zipped
 
 

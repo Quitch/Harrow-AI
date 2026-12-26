@@ -93,7 +93,7 @@ class Release(unittest.TestCase):
         self.assertEqual(self.git("diff", "--name-only", "develop", "main").split(), ["modinfo.json", "pa/ai/x.json"])
         self.assertEqual((self.git("rev-parse", "main"), self.git("status", "--short")), (commit, ""))
         self.assertIn("Co-Authored-By: A", self.git("log", "-1", "--format=%B", "main"))
-        self.assertIn("gh release create v1.0.0-7", said)
+        self.assertRegex(said, "gh release create v1.0.0-7 .* --target %s " % commit)   # a branch name would tag whatever is on GitHub
         with open(os.path.join(self.work, "release", "notes-v1.0.0-7.md"), encoding="utf8") as f:
             self.assertEqual(f.read(), "- First\n")
 
