@@ -1538,6 +1538,29 @@ whole games. So the Exiles lose after ten minutes, and that fits the account abo
 
 In four trial games with `deep_n=5`, the first advanced extractor stood at 1,321 s with the advanced factory from 26 extractors on and four Luddites before the first advanced fabber, and at 720 and 840 s with 18 extractors and the fabber first.
 
+**Series fe10** (e7 without Hellnews and early towers, and with `deep_n=5`; Canyon, Hyde, Castle, Bayrange, Skaro, and Meso; 96 whole games): 36 points, **38%: Land 28 of 48, 58%, and Hybrid 8 of 48, 17%**. e7 had 28% in fe8 (38% and 9%).
+
+| Change | Settings | Score | On Land | On Hybrid |
+|---|---|---|---|---|
+| Advanced factories sooner | `adv_mex=18 adv_one=18` | **-19% ±9** | -21% ±13 | -17% ±11 |
+| The first advanced fabber before four Luddites | `exiles.guns2=0` | 0% ±9 | +8% ±13 | -8% ±11 |
+| Three advanced fabbers, not one | `exiles.hands2=3` | -4% ±9 | 0% ±13 | -8% ±11 |
+| Attack groups of at most six | `band_max=6` | -4% ±9 | -8% ±13 | 0% ±11 |
+| Two scouts in the air | `eyes=2` | +6% ±9 | +12% ±13 | 0% ±11 |
+
+The base is adopted, and `eyes=2` with it, because every measure of fe9 and fe10 has it above zero. The advanced factories stay at 24 extractors.
+
+**What Harrow loses on the Hybrid maps** (means of the 48 games of fe10):
+
+| | At 300 s: made | fabbers | lost | At 540 s: made | fabbers | lost | extractors | At 780 s: made | fabbers | lost |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Harrow | 18 | 10.7 | 1.3 | 50 | 10.1 | 8.5 | 18.3 | 89 | 9.4 | 16.2 |
+| Q-Uber | 18 | 5.8 | 0 | 56 | 9.3 | 0.8 | 22.6 | 113 | 11.0 | 3.5 |
+
+("Made" is in thousands of metal, as finished units.) Up to 540 s Harrow wins the fights: it loses 10 thousand of army, and Q-Uber 15.2. But its fabbers die ten times as often, of every kind, while Q-Uber's work unharmed, and from 540 to 780 s Q-Uber makes 57
+thousand to Harrow's 39. Harrow raids nobody: its army marches in one to three groups. The next series tries armed scouts (`prowl`): pairs of light bots with the task `Scout`. Such a group never goes back to the pool, so the threat response at home
+can't call it off, it needs no known enemy, and it looks at metal spots first.
+
 **No attack before the first enemy is known.** All attack entries ask for `EnemySurfacePresenceOnPlanet`. In debug games of e7 against Q-Uber, until 330 or 420 s, it was false until these times:
 
 | Scouts | Skaro | Bayrange | Canyon | Meso |

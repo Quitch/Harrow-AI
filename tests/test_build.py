@@ -160,6 +160,13 @@ class Options(unittest.TestCase):
         self.assertEqual(templates["HarrowBand"]["units"][0]["max_count"], 8)
         self.assertNotIn("HarrowPicket", make()[4])
 
+    def test_armed_scouts(self):
+        platoons, templates = make(prowl="4", prowl_n="2")[3:]
+        prowl, squad = named(platoons)["Prowl"], templates["HarrowProwl"]["units"][0]
+        self.assertEqual((prowl["instance_count"], prowl["task_type"], squad["min_count"], squad["max_count"]), (4, "Scout", 2, 2))
+        self.assertGreater(prowl["priority"], named(platoons)["Horde"]["priority"])
+        self.assertNotIn("HarrowProwl", make()[4])
+
     def test_fighters_scout_where_nothing_else_can(self):
         platoons, templates = make(races="bugs", eye_wing="2")[3:]
         self.assertGreater(named(platoons)["Eye Wing"]["priority"], named(platoons)["Watch"]["priority"])
@@ -249,17 +256,17 @@ class Factions(unittest.TestCase):
                 make(races=ALL, **given)
         make(races=ALL, yard_fab="1")
 
-    def test_the_exiles_name_their_advanced_extractor_but_build_none(self):
+    def test_the_exiles_name_their_advanced_extractor(self):
         units, fabbers = make(races=ALL)[:2]
         self.assertIn("ExilesAdvancedMetalExtractor", units)   # without it they build no extractors at all
-        self.assertNotIn("ExilesAdvancedMetalExtractor", {item.get("to_build") for item in fabbers})
+        self.assertIn("ExilesAdvancedMetalExtractor", {item.get("to_build") for item in fabbers})
 
     def test_advanced_tanks_before_advanced_fabbers(self):
         def tests(name, **changes):
-            return str(named(make(races="exiles", **changes)[2])[name]["build_conditions"])
+            return str(named(make(races="bugs", **changes)[2])[name]["build_conditions"])
         guns = "Tank & Advanced & Mobile & Offense & Land"
-        self.assertNotIn(guns, tests("Ex Heavy Hands"))
-        self.assertEqual(tests("Ex Heavy Hands", guns2="4").count(guns), 2)
+        self.assertNotIn(guns, tests("Bg Heavy Hands"))
+        self.assertEqual(tests("Bg Heavy Hands", guns2="4").count(guns), 2)
 
     def test_advanced_bots_in_place_of_tanks(self):
         fabbers, factories = (named(part) for part in make(races="exiles", **{"exiles.works2": "bot"})[1:3])

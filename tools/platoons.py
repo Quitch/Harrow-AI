@@ -32,6 +32,7 @@ class Platoons:
         # tanks that a faction fights with, although their type says anti-air
         self.fights = [RACES[race]["fights"] for race in params["races"].split("+") if race and "fights" in RACES[race]]
         self.flak = "Land & AirDefense" + mine
+        self.prowlers = "Bot & Basic & Land & Offense" + mine + " - Heavy - Artillery - AirDefense - SelfDestruct - Scout - Construction"
         self.scouts = {"Land": "Scout & Land" + mine, "Air": "Scout & Air" + mine}
         self.fighters = "Fighter & Air" + mine
         self.bombers = "Bomber & Air" + mine
@@ -65,6 +66,8 @@ class Platoons:
             one["HarrowEyeWing"] = row(self.fighters, 1, 1)
         if p["picket"]:
             one["HarrowPicket"] = row(self.army + " - Artillery - SelfDestruct", p["picket_n"], p["picket_n"])
+        if p["prowl"]:
+            one["HarrowProwl"] = row(self.prowlers, p["prowl_n"], p["prowl_n"])
         if p["rovers"]:
             one["HarrowRovers"] = row(self.rovers, p["rover_n"], p["rover_n"] + 2)
         orbit = {"HarrowBeams": {"units": [row(self.beams, 1, 20)]},
@@ -92,7 +95,9 @@ class Platoons:
             [ENEMY_HERE, pool(self.rovers, ">=", p["rover_n"]), self.can_attack]], layers=[SURFACE])] if p["rovers"] else []
         # raiders of one to four units kill the fabbers that work alone
         pickets = [form("Picket", "HarrowPicket", 320, "Patrol", [[pool(self.army, ">=", p["picket_n"]), count(EXTRACTORS, ">=", 6)]], n=p["picket"])] if p["picket"] else []
-        return pickets + rovers + [
+        # a scout group never goes back to the pool, so a threat at home can't call it off. It goes from metal spot to metal spot, where the enemy's fabbers are
+        prowlers = [form("Prowl", "HarrowProwl", 325, "Scout", [[pool(self.prowlers, ">=", p["prowl_n"])]], n=p["prowl"])] if p["prowl"] else []
+        return prowlers + pickets + rovers + [
             attack("Horde", 300, p["att_big"]),
             attack("Host", 290, p["att_mid"], enemy_ratio("<", p["beh_host"])),
             attack("Band", 280, p["att_min"], enemy_ratio("<", p["beh_band"])),

@@ -189,9 +189,22 @@
     "tag": "Ex",
     "params": {
       "quiet_com": 0,
-      "deep_n": 0,
       "hold2": 0,
-      "van": 0.1
+      "van": 0.1,
+      "fab_early": 6,
+      "fab_free": 6,
+      "fab_max": 10,
+      "air_more": 0.6,
+      "eyes": 2,
+      "inferno": 0,
+      "tower": 0,
+      "frig": 0,
+      "subs": 0,
+      "works2": "bot",
+      "hands2": 1,
+      "guns2": 4,
+      "adv_mex": 24,
+      "adv_one": 26
     },
     "fights": "Tank & AirDefense & Advanced & Land & Mobile & Custom6",
     "masters": {
@@ -277,7 +290,7 @@
         "priority": 465,
         "types": "Tank & Recon & Basic & Mobile",
         "others": "(Tank | Bot) & Mobile & Offense & Land",
-        "below": 0
+        "below": 0.08
       },
       {
         "name": "Stalker",
@@ -296,7 +309,7 @@
         "types": "Naval & Artillery & Basic & Mobile",
         "others": "Naval & Mobile & Offense",
         "like": "Orca",
-        "below": 0
+        "below": 0.4
       }
     ]
   }
