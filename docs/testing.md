@@ -1345,6 +1345,22 @@ advanced factories early -4% ±9. Series fb2 repeats them.
 
 So two scouts were worth about 60 percentage points. More Belchers stay, as the bench and the series agree on them. Nothing else changes.
 
+**The Bugs on Orbital maps:** eight maps, both seats, to 60 minutes: won 8, lost 3, drawn 2 (69%). Three more games ran out of memory and count for nothing. The two draws, on EVAK-TWO, needed 3 to 4 GB each.
+
+**Legion's mix on the bench**, against armies like the ones that Harrow meets at 10 and at 16 minutes, 10,000 metal a side:
+
+| Mix | at ten minutes | at sixteen |
+|---|---|---|
+| what Harrow builds now (Shanks, `l_mortar_tank`, `l_shotgun_tank`, `l_assault_bot`) | -0.25 | -0.71 |
+| Shanks | +0.27 | +0.05 |
+| Shanks and `l_assault_bot` (30%) | +0.04 | +0.02 |
+| Shanks and `l_mortar_tank` | -0.06 | -0.70 |
+| Shanks and `l_shotgun_tank` | -0.09 | -0.52 |
+| Shanks and `l_tank_laser_adv` | +0.33 | +0.11 |
+| **Shanks and Riot Bots** | **+0.44** | **+0.56** |
+
+So the mortar and shotgun tanks go (`more=Mortar:0 inferno=0`), and series fl1 starts from there.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.
