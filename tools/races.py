@@ -18,6 +18,8 @@ with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "races.json")
 class Faction:
     """Copies the base game's entries for one faction, with the faction's own keys"""
 
+    OWN = "Custom58"   # the base game's marker
+
     def __init__(self, race, own_units, units):
         self.race, self.table, self.base = race, RACES[race], own_units
         self.mark, self.tag, self.roles = self.table["mark"], self.table["tag"], self.table["units"]
@@ -31,7 +33,7 @@ class Faction:
             self.names[key] = key
         elif "unit_types" in unit:
             self.names[key] = self.own_key(key)
-            units[self.names[key]] = {"unit_types": unit["unit_types"].replace("Custom58", self.mark) + self.table.get("without", {}).get(key, "")}
+            units[self.names[key]] = {"unit_types": unit["unit_types"].replace(self.OWN, self.mark) + self.table.get("without", {}).get(key, "")}
         elif role:
             self.names[key] = self.own_key(key)
             units[self.names[key]] = {"spec_id": role["unit"] if isinstance(role, dict) else role}
@@ -49,14 +51,15 @@ class Faction:
         borrowed = key and self.names[key] == key
         if key and not borrowed:   # a borrowed builder can't make the faction's own
             who = [b for b in who if self.names.get(b) != b]
-        covered = all(b in self.base for b in who) and (not key or borrowed)
+        counts_own_units = self.OWN in json.dumps(item["build_conditions"])
+        covered = all(b in self.base for b in who) and (not key or borrowed) and not counts_own_units
         return [] if covered else who
 
     def entry(self, item):
         who = self.builders(item)
         if not who:
             return None
-        own = json.loads(json.dumps(item).replace("Custom58", self.mark))
+        own = json.loads(json.dumps(item).replace(self.OWN, self.mark))
         own.update(name=own["name"].replace("Harrow", "Harrow " + self.tag, 1), builders=who)
         if "to_build" in own:
             own["to_build"] = self.names[own["to_build"]]

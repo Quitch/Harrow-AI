@@ -141,6 +141,7 @@ class Lint:
         for folder in ("fabber_builds", "factory_builds", "platoon_builds"):
             for item in self.tree.entries(folder):
                 self.entry(folder, item)
+        self.idle_factories()
         for name, template in self.tree.templates.items():
             for squad in template["units"]:
                 self.squad(name, squad)
@@ -195,6 +196,12 @@ class Lint:
             if "Commander" not in self.tree.specs[unit] or "imperial_delta" in unit:
                 self.report(where, unit.split("/")[-1], "cannot build", key)
         self.need(any(text and unit not in refused for unit, text in buildable.items()), where, "no builder can build", key)
+
+    def idle_factories(self):
+        """An entry of a factory that no fabber entry builds never runs"""
+        built = {unit for item in self.tree.entries("fabber_builds") for unit in self.tree.members(item.get("to_build"))}
+        for item in self.tree.entries("factory_builds"):
+            self.need(any(unit in built for key in item["builders"] for unit in self.tree.members(key)), "factory_builds: %s:" % item["name"], "nothing builds its factory")
 
     def placement(self, where, placed):
         self.need(placed.get("placement_type", "FromBaseCenter") in self.words.placements, where, "placement_type")

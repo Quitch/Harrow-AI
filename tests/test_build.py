@@ -195,12 +195,15 @@ class Factions(unittest.TestCase):
     def test_every_faction_can_reach_other_planets(self):
         """Exiles build the base game's orbital units, so the base game's own entries serve them"""
         fabbers, factories = named(self.fabbers), named(self.factories)
-        for tag in ("Lg", "Bg"):
-            for name in ("Orbital Hands", "Yard Hands", "Beam"):
-                self.assertIn("%s %s" % (tag, name), factories)
-            self.assertIn(tag + " Orbit Gate", fabbers)
-        self.assertIn("Ex Orbital Hands", factories)
-        self.assertEqual([name for name in fabbers if name.startswith("Ex Orbit")], [])
+        self.assertTrue({"Lg Orbital Hands", "Bg Orbital Hands", "Ex Orbital Hands", "Lg Beam"} <= set(factories))
+        self.assertTrue({"Lg Orbit Gate", "Bg Orbit Gate", "Lg Orbit Yard"} <= set(fabbers))
+        # this one counts the home army, so it needs the Exiles' marker
+        self.assertEqual([name for name in fabbers if name.startswith("Ex Orbit")], ["Ex Orbit Yard"])
+        yard = fabbers["Ex Orbit Yard"]
+        self.assertEqual((yard["builders"], yard["to_build"]), (["HwOrbFabs"], "HwOrbitYard"))
+        self.assertNotIn("Custom58", str(yard["build_conditions"]))
+        # the Bugs' orbital factory stands on gas giants only
+        self.assertEqual([name for name in (*fabbers, *factories) if name.startswith("Bg") and ("Yard" in name or "Beam" in name or "Pad Second" in name)], [])
         self.assertIn(" - Amphibious", self.units["HwBgFabs2"]["unit_types"])   # the Bugs' orbital fabber on the ground is Advanced, and builds other things
 
     def test_a_unit_from_another_factory(self):

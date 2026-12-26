@@ -178,8 +178,9 @@ class Factories:
         if p["yard"]:
             fighters = count(ORBITAL_FIGHTERS, "<", 60)
             convoy = [count(BEAMS, ">=", 1), ratio(ORBITAL_FIGHTERS, BEAMS, "<", p["escort"]), fighters]
+            if p["yard_fab"]:
+                out.append(make("Yard Hands", "HwOrbFab", 514, PAD, [quiet(p) + [count(EXTRACTORS, ">=", p["yard_mex"]), count(ORBITAL_FABBERS, "<", p["yard_fab"])]], n=1))
             out += [
-                make("Yard Hands", "HwOrbFab", 514, PAD, [quiet(p) + [count(EXTRACTORS, ">=", p["yard_mex"]), count(ORBITAL_FABBERS, "<", p["yard_fab"])]], n=1),
                 make("Beam", "HwBeam", 500, YARD, [[count_all(BEAMS, "<", p["lasers"], True)]]),
                 make("Avenger Convoy", "HwAvenger", 445, PAD, [convoy]), make("Avenger Yard", "HwAvenger", 510, YARD, [convoy])]
         if p["sky"]:
