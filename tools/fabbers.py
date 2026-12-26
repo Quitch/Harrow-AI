@@ -274,6 +274,10 @@ class Fabbers:
                 [RICH, NO_LAND, SEA, count(SEA_WORKS_2, "<", 1), count(SEA_WORKS, ">=", 1)],
                 [RICH, SEA, seen(SHIPS), self.sea_need(), count(SEA_WORKS_2, "<", 2), count(SEA_WORKS, ">=", 1)]]),
         ]
+        if p["quiet_heavy"]:   # above the extractors: the advanced ones wait for this factory
+            works.append(entry("Heavy Works Quiet", "HwVehicleWorks2", p["quiet_heavy_pri"], MASTERS["HwVehicleWorks2"], [
+                self.calm_home + [LAND, count(TANK_WORKS_2, "<", 1), count(TANK_WORKS, ">=", 1), count(EXTRACTORS, ">=", p["quiet_heavy"]), place("HwVehicleWorks2")]],
+                               helpers=(2, 8), shared="hw-works2", placement=rules(buffer=5)))
         if p["sink"]:   # a flood of metal buys heavier works
             works.append(self.advanced("HwVehicleWorks2", "Sink Heavy Works", 903, [
                 [RICH, LAND, metal_banked(p["sink_m"]), energy_banked(0.3), started, count(TANK_WORKS_2, "<", p["sink_adv"])]], n=p["sink"],
@@ -432,13 +436,13 @@ class Fabbers:
         if p["pad_back"]:   # once every planet is held, only the enemy in orbit brings a lost pad back: no other works makes orbital fighters
             groups.append([MANY_PLANETS, yes("EnemyOrbitalPresenceOnPlanet"), HERE, count(PADS, "<", 1), count(WORKS, ">=", p["pad_sf"]),
                            place("OrbitalLauncher")])
-        return entry("Pad", "OrbitalLauncher", 871, ANY, groups, helpers=(0, 4), placement=rules(buffer=4))
+        return entry("Pad", "OrbitalLauncher", p["pad_pri"], ANY, groups, helpers=(0, 4), placement=rules(buffer=4))
 
     def gates(self):
         p = self.p
         out = []
         if p["gate_first"]:   # the army can't follow before there is one, and the enemy finds a new base within minutes
-            out.append(entry("Gate First", "HwGate", 1006, ANY, [[count("Commander", "<", 1), count(GATES, "<", 1), place("HwGate")]], helpers=(0, 3),
+            out.append(entry("Gate First", "HwGate", 1006, ANY, [[count("Commander", "<", 1), count(GATES, "<", 1), place("HwGate")]], helpers=(0, p["gate_help"] - 1),
                              placement=rules(buffer=4)))
         if p["gate_two"]:   # a gate links to one other at a time, so the armies of two planets can't both come here through one
             out.append(entry("Gate Second", "HwGate", 868, ANY, [
@@ -448,7 +452,7 @@ class Fabbers:
             groups = [[count_all(GATES, ">=", 1), count(GATES, "<", 1), place("HwGate")]]
             if p["gate_any"] > 1:
                 groups.append([FREE_PLANET, count(PADS, ">=", 1, False), count(GATES, "<", 1), place("HwGate")])
-            out.append(entry("Gate Home", "HwGate", p["gate_pri"], ANY, groups, helpers=(0, 4), placement=rules(buffer=4)))
+            out.append(entry("Gate Home", "HwGate", p["gate_pri"], ANY, groups, helpers=(0, p["gate_help"]), placement=rules(buffer=4)))
         return out
 
     # --- defence and sight

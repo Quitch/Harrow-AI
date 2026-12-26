@@ -1098,6 +1098,49 @@ Harrow leads until about 700 s and then loses the lead to advanced extractors. M
 From 600 to 900 s Harrow puts 5% of its metal into advanced extractors, 9% into cannons, 6% into lasers, and 8% into Avengers. An advanced extractor costs 1,600 metal and brings 14 a second, so it pays for itself in 115 s.
 `deep_first`, `quiet_hands2`, and `guns_deep` put it first.
 
+**Advanced extractors first** (series d1: u1 and three changes, the seven maps, both seats, 14 games each to 980 s, 2026-12-26). Means at 960 s:
+
+| Change to u1 | Extractors | Advanced ones | Metal a second | Q-Uber's metal in the same games |
+|---|---|---|---|---|
+| none | 62 | 7.5 | 560 | 672 |
+| `deep_first=16` | 76 | 15.9 | 772 | 619 |
+| **`deep_first=16 quiet_hands2=8`** | 88 | 16.9 | **874** | 586 |
+| the same with `guns_deep=12` | 79 | 16.4 | 801 | 586 |
+
+Holding cannons and lasers back until 12 advanced extractors stand adds nothing, so `guns_deep` stays off.
+
+Six more versions to 1,100 s (series d2 and d3, 11 to 14 games each) change little beyond that: a higher limit (`deep_first=40`), more advanced fabbers (`quiet_hands2=12`), or the first advanced factory from 8 extractors on. Asking for that
+factory above the extractors (`quiet_heavy=12` or `8`) brings it only 30 to 60 s sooner and costs 15 to 20 basic extractors at 960 s. Fewer Avengers early (`sky_mex=40 sky_lo=12`) looked best, with 83 extractors against 55.
+
+**The better economy didn't win whole games** (series v1, the seven maps, both seats, to 3,600 s, stopped after 20 of 28 games):
+
+| Version | Won-lost-drawn |
+|---|---|
+| u1 with `deep_first=16 quiet_hands2=8` | 3-7 |
+| the same with a scout in each cannon load (`volley_eye=1`) | 4-5-1 |
+
+u1 alone had 7-4-3. The state at 960 s still decides: over the 42 games of series u and v1 with a winner, the ratio of the two sides' extractors and of their metal at 960 s picks the winner in 90%. But the mean of
+14 games moves by a third from series to series, so 14 short games can't tell such versions apart. What goes with winning, within the same map, is seen at 600 s already:
+
+| At 600 s, means | Won | Lost |
+|---|---|---|
+| Q-Uber's extractors | 32.6 | 41.0 |
+| Harrow's teleporters | 2.1 | 1.4 |
+| Harrow's basic land factories | 8.9 | 5.8 |
+| Harrow's land army | 60 | 41 |
+| Transports built and still flying | 2.7 | 3.6 |
+
+So the fight for the planets in between looks more important than the home economy. Harrow's launch pad stands at 217 s and its first teleporter at 366 (medians), Q-Uber's at 160 and 279. The next screen (s11) tests eight changes to that,
+with 224 short games scored by the state at 960 s.
+
+**u1 on the other map types** (v Q-Uber, to 3,600 s, 2026-12-26):
+
+| Maps | Games | Won-lost-drawn | Score |
+|---|---|---|---|
+| Orbital, both armies on one planet (`space`, both seats) | 16 | 14-1-1 | 91% |
+| Hybrid (`hybrid12`, both seats) | 24 | 17-7 | 71% |
+| Land (`land24`, one seat) | 24 | 22-2 | 92% |
+
 **Annihilator ends by itself at 2,531 s.** All six games there that lasted so long ended at that second with both Commanders dead, and that happened on no other map. Its two planets probably collide. It is only a development map.
 
 Other things seen in recordings of m2c on systems with several planets:

@@ -30,6 +30,7 @@ PARAMS = {
     # advanced factories and extractors
     "adv_mex": 28, "adv_one": 40, "adv_all": 0, "age": 0, "adv_lo": 2, "adv_fac": 4, "adv_metal": 0.25, "hands2": 4, "sink": 2, "sink_m": 0.65, "sink_adv": 10, "hold2": 5, "deep_n": 5, "deep_hi": 2,
     "deep_first": 0, "deep_first_n": 8, "deep_first_hi": 4, "guns_deep": 0, "quiet_hands2": 0, "quiet_hands2_n": 2,
+    "quiet_heavy": 0, "quiet_heavy_pri": 925,
     "poor": 0, "poor_fac": 6, "deep_com": 0, "dc_fac": 10, "dc_m": 0.0, "dc_hi": 3,
     # towers, radar, and scouts
     "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "umb": 0.25, "umb_max": 4, "umb_com": 0, "umb_sky": 0, "umb_pre": 0, "umb_wall": 0, "umb_wall_r": 0.4, "umb_net": 0, "umb_net_mex": 10, "umb_gap": 220, "umb_net_n": 2, "umb_net_pri": 903, "fort": 0, "fort_mex": 25, "fort_pri": 904, "anti": 1, "anti_mex": 20, "anti_all": 0, "anti_n": 1, "anti_wide": 0, "anti_pri": 904, "radar_mex": 14,
@@ -42,8 +43,8 @@ PARAMS = {
     # crossing to other planets
     "away_n": 12, "cross": 8, "cross_home": 60, "cross_go": 20, "cross_keep": 1.5, "cross_r": 1.0, "cross_min": 3, "cross_calm": 0, "cross_n": -1, "cross_pool": 0,
     # other planets and orbit
-    "ferry": 2, "ferry_safe": 0, "ferry_tank": 0, "ferry_fab": 3, "ferry_2": 0, "pad_soon": 6, "pad_sf": 2, "pad_mex": 20, "pad_fac": 4, "pad_back": 1, "crowd": 1, "crowd_fac": 3,
-    "raid": 0, "raid_mex": 16, "raid_army": 0, "gas": 8, "gas_any": 0, "gas_mex": 24, "gas_fac": 8, "gas_guard": 0.0, "gate_any": 1, "gate_mex": 8, "gate_first": 1, "gate_pri": 985, "gate_two": 0, "sky": 48, "sky_free": 0,
+    "ferry": 2, "ferry_safe": 0, "ferry_tank": 0, "ferry_fab": 3, "ferry_2": 0, "pad_soon": 6, "pad_pri": 871, "pad_sf": 2, "pad_mex": 20, "pad_fac": 4, "pad_back": 1, "crowd": 1, "crowd_fac": 3,
+    "raid": 0, "raid_mex": 16, "raid_army": 0, "gas": 8, "gas_any": 0, "gas_mex": 24, "gas_fac": 8, "gas_guard": 0.0, "gate_any": 1, "gate_mex": 8, "gate_first": 1, "gate_pri": 985, "gate_two": 0, "gate_help": 4, "sky": 48, "sky_free": 0,
     # a quiet home, where the enemy lives on another planet: what the army leaves goes into orbit. Off while quiet is 0
     "quiet": 0.0, "quiet_army": 8, "quiet_mex": 8, "rest_army": 0, "rest_fac": 0, "rest_air": 0, "quiet_adv": 0, "quiet_fab": 0,
     "rest_mex": 0.0, "rest_bank": 0.0, "lend_n": 0, "mine_up": 0, "rest_top": 800, "umb_rich": 0, "sky_rich": 0, "cannon_rich": 0, "cannon_crews": 0, "rich_mex": 0, "umb_mex": 0, "pads_mex": 0, "quiet_fab_r": 0.8, "sky_mex": 0, "sky_lo": 4, "quiet_bombs": 0, "rain_home": 6, "quiet_hands": 1, "quiet_com": 0, "quiet_com_hi": 0, "quiet_mine": 0, "far_mine": 0,
