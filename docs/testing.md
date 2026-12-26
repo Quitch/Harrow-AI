@@ -1474,6 +1474,31 @@ units of its own army within 150. The enemies in range were single Skiffs, Roame
 until 420 s (15 units against 32 on Bayrange), and after that large, and standing at home: 50 of 70 units within 140 of its first factory, in one to three groups. Q-Uber's was in 10 to 16 small groups all over the map. Series fe8 tries small
 groups and patrols.
 
+**Series fe8** (the Exiles' version e7; Canyon, Hyde, Castle, Bayrange, Skaro, and Meso), stopped after 71 of 96 games because nothing helped: 20 won, 28% (Land 38%, Hybrid 9%).
+
+| Change | Settings | Score | On Land | On Hybrid |
+|---|---|---|---|---|
+| Attack groups of at most six | `band_max=6` | 0% ±10 | +8% ±13 | -19% ±9 |
+| Five patrols of three | `picket=5 picket_n=3` | -23% ±9 | -25% ±13 | -17% ±11 |
+| Four early fabbers, not six | `fab_early=4 fab_free=4` | -8% ±10 | -21% ±13 | +17% ±12 |
+| Advanced factories sooner | `adv_mex=18 adv_one=20` | -8% ±10 | -12% ±13 | 0% ±12 |
+| Bombers leave in groups of eight | `rain=8` | -17% ±10 | -25% ±13 | 0% ±12 |
+
+So neither small groups nor patrols are the answer to the raiders. A patrol takes units from the army and doesn't meet them.
+
+**No attack before the first enemy is known.** All attack entries ask for `EnemySurfacePresenceOnPlanet`. In debug games of e7 against Q-Uber, until 330 or 420 s, it was false until these times:
+
+| Scouts | Skaro | Bayrange | Canyon | Meso |
+|---|---|---|---|---|
+| one in the air (e7), the first test | 245 | 125 | 180 | not played |
+| the same again | 123 | 120 | 157 | 211 |
+| the same, and scouts don't look at metal spots first (`spots=0`) | 240 | 181 | 189 | 272 |
+| two in the air (`eyes=2`) | 125 | 99 | 151 | 300 |
+| one on land and one in the air (`exiles.eyes_land=1`) | 121 | 30 | 154 | 92 |
+
+One game for each number. The first army of 10 to 24 units waits at home for that long. Harrow's Exiles have their first air factory at 159 s and the first scout at 186 (medians of 45 games of fe8), because the factory waits for
+four extractors and comes after power.
+
 **The other factions' ships on the bench**, on the same six places, 6,000 metal a side, against a fleet like Q-Uber's:
 
 | Legion, against 50% destroyers, 35% submarines, and 15% frigates | Result |

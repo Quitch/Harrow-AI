@@ -192,7 +192,7 @@ class Fabbers:
         second = {"bot": "tank", "tank": "bot", "air": "tank"}[p["first"]]
         few_air = [ratio(AIR_WORKS, SEA_WORKS, "<", 1.0 / p["blue"])] if p["blue"] else []
         return [
-            self.factory("air", "Air Works", 830, [[count(AIR_WORKS, "<", 1), count(WORKS, ">=", 1), count(EXTRACTORS, ">=", 4)]], shared="hw-works"),
+            self.factory("air", "Air Works", 830, [[count(AIR_WORKS, "<", 1), count(WORKS, ">=", 1), count(EXTRACTORS, ">=", p["air_mex"])]], shared="hw-works"),
             self.factory(second, "Second Works", 825, [[count(WORKS_OF[second], "<", 1), LAND, count(EXTRACTORS, ">=", 6)]], shared="hw-works"),
             *self.land_pair("{} Works", 868, lambda mix: [[self.room, self.cap, LAND, mix]], shared="hw-works"),
             *self.land_pair("{} Works Bank", 869, lambda mix: [self.bank + [self.cap, LAND, mix, self.hot]], n=p["bank_n"], shared="hw-works-bank"),

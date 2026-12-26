@@ -166,6 +166,11 @@ class Options(unittest.TestCase):
         self.assertEqual(named(platoons)["Eye Wing"]["instance_count"], 2)
         self.assertIn("HarrowEyeWing", templates)
 
+    def test_a_few_guns_before_the_fourth_fabber(self):
+        early = named(make(guns_1st="4")[2])["Tank Hands Early"]["build_conditions"]
+        self.assertEqual(early[0][0]["value0"], 3)
+        self.assertTrue(all(any(test.get("value0") == 4 and test["compare0"] == ">=" for test in group) for group in early[1:]))
+
     def test_fighters_before_more_air_fabbers_on_islands(self):
         factories = named(make(sky_sea="6")[2])
         self.assertGreater(factories["Hummingbird Sea"]["priority"], factories["Air Hands"]["priority"])
