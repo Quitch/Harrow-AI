@@ -145,6 +145,7 @@ the series after m2b at the tag `m2d`.
 | Q-Uber's Exiles have Roamers, and its fleet Crocs, Mortars, and Scillas (unit counts, 2026-12-26). What each ship is worth is from the bench, and what a fleet can't have in it is from Harrow's own debug log | `rovers`: hover tanks that raid alone. Mortars beside Crocs, and no Hardtacks or Scillas. The shares were chosen here | `rovers` off, the fleet in e7 |
 | Harrow loses two to nine times as many fabbers as Q-Uber with the factions (unit counts and recordings, 2026-12-26), and Q-Uber's army is in 10 to 16 groups where Harrow's is in one to three | `mine_safe`, `picket`, `band_max`: the safe route, patrols, and small attack groups. The numbers were chosen here | `mine_safe` and `picket` off, `band_max` in test |
 | No game of the opponent's: in Harrow's own debug log no attack passes before the first enemy is known, at 120 to 300 s. Q-Uber has five land units at about 100 s and Harrow at 155 (medians of unit counts, 2026-12-26) | `eyes_land`: a land scout from the first factory. `air_mex`, `guns_1st`, `wing`: the air factory, the first tanks, and the first fighters sooner. The numbers were chosen here, and a screen decides | in test |
+| Q-Uber's Exiles have 7 advanced extractors at 960 s, and Harrow's none (unit counts of fe8, 2026-12-26). What one costs and gives is from the unit specs | `deep_n` for the Exiles: five at a time, as for the base game since m2a | in test |
 
 The opponents' extractor, factory and fabber counts were also used as yardsticks for the economy.
 

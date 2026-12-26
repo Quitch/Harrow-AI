@@ -1226,8 +1226,9 @@ What the samples of those 48 games show:
   fabber is a bot, so the entry never stopped. It is off for them now (`vfab=0`).
 - **Harrow builds more extractors than Q-Uber and loses far more.** Lost by 600 s: Legion 8.2 against 3.3, the Exiles 10.3 against 4.0, the Bugs 13.4 against 1.4. Base-game units lose as many (8 to 10), but then
   Q-Uber loses 5 to 7. In 1,083 older games (series p9g, p10g, q2, and q3), none of 32 changes moved it by more than 1.3.
-- **An Exiles' extractor grows.** It gives 5 metal a second, after 122 s 7, and after another 152 s 9. An extractor that is lost early therefore costs more, and their advanced extractor, at 1,300 metal for
-  10 a second, is hardly worth its price. In the samples each step looks like a lost unit and a new one.
+- **An Exiles' extractor grows.** It gives 5 metal a second, after 122 s 7, and after another 152 s 9. An extractor that is lost early therefore costs more. In the samples each step looks like a lost unit and a new one.
+  (This used to say that their advanced extractor, at 1,300 metal for 10 a second, is hardly worth its price. That was wrong: it stands on the same spot as the basic one, which keeps working, so it pays for itself in 130 s, and
+  the base game's in 114.)
 
 **Series fe1** (Exiles, 96 games to 1,500 s on Canyon, Haze, Tropics, Line, Castle, and Hyde): 17 won, 18%, although the state at ten minutes gives them 61% by the measure made from base-game matches. So they
 lose the later game.
@@ -1488,6 +1489,42 @@ groups and patrols.
 | Bombers leave in groups of eight | `rain=8` | -17% ±10 | -25% ±13 | 0% ±12 |
 
 So neither small groups nor patrols are the answer to the raiders. A patrol takes units from the army and doesn't meet them.
+
+**Where the Exiles' metal goes** (thousands, as finished units up to that time, means of the games of fe8, both sides). On Hybrid maps, 23 games:
+
+| | At 300 s: all | army | fabbers | towers | At 540 s: all | army | At 720 s: all | army |
+|---|---|---|---|---|---|---|---|---|
+| Harrow | 18.5 | 5.0 | 2.4 | 0.8 | 52.4 | 23.5 | 82.0 | 43.7 |
+| Q-Uber | 18.2 | 7.1 | 1.1 | 0.2 | 57.1 | 29.3 | 99.0 | 55.7 |
+
+Harrow puts metal into fabbers with every faction, and with the base game and the Bugs it has the larger economy at 540 s for it (48.9 against 44.4, and 46.2 against 42.1). With the Exiles it doesn't. Without the steps of growth, it has lost about
+7.7 extractors by then, and Q-Uber 1.7, and an Exiles' extractor that survives is worth twice a new one. In the fights both sides lose the same.
+
+On Land, 48 games, the armies are equal to 960 s and lose the same (50 against 48 at 960 s). Q-Uber wins with its economy: at 960 s it has put 10.1 thousand into 7.1 advanced extractors, and at 1,200 s 17.2 thousand, and has made 242 thousand of
+metal into units against 184. **Harrow's Exiles never build one**, because their table had `deep_n=0`, from the mistake about its price.
+
+**Series fe9** (the Exiles' version e7 with twelve changes to the opening; six Land and eight Hybrid maps, 448 games to 640 s): the change in the standing metal against Q-Uber's, and in the chance to win that the state at ten minutes gives.
+One standard error is 0.03 and 2.6%.
+
+| Change | Settings | Standing metal | Chance | On Land | On Hybrid |
+|---|---|---|---|---|---|
+| **No Hellnews** | `inferno=0` | **+0.09** | **+7.8%** | +10.3% | +5.8% |
+| **No early towers** | `tower=0` | +0.04 | **+5.8%** | +9.6% | +2.9% |
+| Attack groups of at most six | `band_max=6` | +0.04 | +3.0% | +5.4% | +1.2% |
+| Fewer Tins | `exiles.spark=0.2` | +0.01 | +3.0% | +5.8% | +0.9% |
+| Two scouts in the air | `eyes=2` | +0.01 | +2.9% | +0.7% | +4.6% |
+| A land scout first | `exiles.eyes_land=1` | +0.01 | +1.2% | -1.3% | +3.0% |
+| The air factory at two extractors | `air_mex=2` | +0.01 | +0.5% | +2.3% | -0.9% |
+| Three fighters before more air fabbers | `wing=3` | +0.02 | +0.5% | -3.6% | +3.5% |
+| Fewer bot factories | `heavy=0.15` | 0.00 | -0.3% | +0.3% | -0.7% |
+| Fewer sea factories | `sea_max=2 sea_share=0.25` | +0.01 | -1.0% | -3.9% | +1.2% |
+| More factories | `fac_per_mex=0.4` | +0.01 | -1.9% | -1.7% | -2.0% |
+| Four tanks before fabbers | `guns_1st=4` | -0.03 | -2.4% | -4.6% | -0.8% |
+
+The first two are adopted. Knowing the enemy sooner doesn't help, and neither does an army before fabbers. The chance is measured on base-game matches, and is far too high here: 68% on Land and 47% on Hybrid maps, where e7 won 38% and 9% of its
+whole games. So the Exiles lose after ten minutes, and that fits the account above: Q-Uber has advanced extractors from then on.
+
+In four trial games with `deep_n=5`, the first advanced extractor stood at 1,321 s with the advanced factory from 26 extractors on and four Luddites before the first advanced fabber, and at 720 and 840 s with 18 extractors and the fabber first.
 
 **No attack before the first enemy is known.** All attack entries ask for `EnemySurfacePresenceOnPlanet`. In debug games of e7 against Q-Uber, until 330 or 420 s, it was false until these times:
 
