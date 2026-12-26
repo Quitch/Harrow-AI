@@ -10,6 +10,7 @@ TANKS = "Tank & Mobile & Offense & Land - AirDefense - Scout"
 TANKS_2 = "Tank & Advanced & Mobile & Offense & Land"
 BOTS_2 = "Bot & Advanced & Mobile & Offense & Land"
 BOTS = "Bot & Mobile & Offense & Land - AirDefense"
+ROVERS = "Tank & Hover & Basic & Mobile & Offense & Land"
 FLAK_UNITS = "Mobile & Land & AirDefense"
 LAND_UNITS = "Mobile & Land & Offense"
 FIGHTERS = "Fighter & Air & Mobile"
@@ -108,6 +109,7 @@ class Factories:
             return make(name, key, priority, builders, self.busy([tests or [always()]]))
         return [
             make("Skitter", "HwSkitter", 460, TANK, [[count("Scout & Land & Mobile", "<", p["eyes_land"])]], n=1),
+            *([make("Stryker", "HwStryker", 455, TANK, [[SEA, count(ROVERS, "<", p["rovers"])]], n=2)] if p["rovers"] else []),
             make("Spinner Sky", "HwSpinner", 435, TANK, [
                 [flown, ratio(FLAK_UNITS, LAND_UNITS, "<", 0.25)], [swarmed, ratio(FLAK_UNITS, LAND_UNITS, "<", 0.5)]], n=3, shared="hw-aa"),
             make("Stinger Sky", "HwStinger", 435, BOT, [[swarmed, ratio(FLAK_UNITS, LAND_UNITS, "<", 0.3)]], n=2, shared="hw-aa"),
@@ -126,6 +128,8 @@ class Factories:
         return [
             make("Firefly", "HwFirefly", 510, AIR, [[count("Scout & Air & Mobile", "<", p["eyes"])]], n=1),
             make("Hummingbird Sky", "HwHummingbird", 505, AIR, [[enemy_ratio(">", p["aa_ratio"], "Air", "AntiAir")]]),
+            *([make("Hummingbird Sea", "HwHummingbird", 503, AIR, [
+                [NO_LAND, count(FIGHTERS, "<", p["sky_sea"]), count(AIR_FABBERS, ">=", 2)]])] if p["sky_sea"] else []),   # only aircraft and ships expand there
             make("Hummingbird", "HwHummingbird", 420, AIR, [
                 [seen(RAIDERS_AIR), count(FIGHTERS, "<", 8)], [count(FIGHTERS, "<", 2)],
                 [seen(RAIDERS_AIR), ratio(FIGHTERS, "Bomber & Air & Mobile", "<", 1.0)]]),

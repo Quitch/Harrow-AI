@@ -19,7 +19,7 @@ PARAMS = {
     "name": "Harrow", "path": "/pa/ai_harrow", "races": "", "dbg": "", "probe": 0,
     # the opening and basic fabbers
     "first": "tank", "open_mex": 3, "open_pw": 3, "fab_early": 4, "fab_free": 4, "fab_max": 8, "air_fab": 3, "wet_fab": 7, "sea_fab": 3, "dive": 5,
-    "vfab": 2, "vfab_mex": 6, "mine_n": 10, "com_mine": 20, "mine_sort": "FromBuilder", "mine_area": 1, "calm": 250, "calm_n": 1,
+    "vfab": 2, "vfab_mex": 6, "mine_n": 10, "com_mine": 20, "mine_sort": "FromBuilder", "mine_area": 1, "mine_safe": 0, "calm": 250, "calm_n": 1,
     # basic factories: how many for each extractor, and what banked metal adds
     "fac_per_mex": 0.3, "fac_alone": 0.45, "fac_hot": 0.6, "fac_max": 26, "bank": 0.3, "bank_n": 1, "heavy": 0.35, "air_more": 0.33, "fall": 2, "sea_buf": 5,
     "late": 4, "late_mex": 8, "late_m": 0.4, "late_cap": 45, "late_one": 16,
@@ -31,9 +31,12 @@ PARAMS = {
     "adv_mex": 28, "adv_one": 40, "adv_lo": 2, "adv_fac": 4, "adv_metal": 0.25, "works2": "tank", "hands2": 4, "guns2": 0, "sink": 2, "sink_m": 0.65, "sink_adv": 10, "hold2": 5, "deep_n": 5, "deep_hi": 2,
     # towers, radar, and scouts
     "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "umb": 0.25, "umb_max": 4, "umb_com": 4, "umb_sky": 1, "anti": 1, "anti_mex": 20, "anti_all": 45, "anti_n": 2, "anti_wide": 1, "anti_pri": 904, "radar_mex": 14,
-    "eyes": 1, "eyes_land": 0, "recon": 1,
-    # the mix of units. more: shares for the units that only a faction has, for example "Belcher:0.4/Roamer:0.2"
+    "eyes": 1, "eyes_land": 0, "eye_wing": 0, "recon": 1,   # eye_wing: fighters that scout where there is no scout
+    # hover tanks: how many to keep where there is water, and how many go raiding together
+    "rovers": 0, "rover_n": 1,
+    # the mix of units. more: shares for the units that only a faction has, for example "Belcher:0.4/Stalker:0.2"
     "more": "", "inferno": 0.2, "spark": 0.6, "gren": 0.15, "van": 0.3, "frig": 0.4, "subs": 0.3, "aa_ratio": 4.0, "aa_panic": 10.0,
+    "sky_sea": 0,   # fighters to have before more air fabbers, where only aircraft and ships can expand
     # attacks
     "att_min": 3, "att_mid": 28, "att_big": 55, "beh_band": 1.2, "beh_host": 2.0, "close": "Close", "stand": 1, "flak_in": "Escort",
     "rain": 20, "fleet_min": 2, "fleet_pool": 3, "lake": 0.1, "lake_r": 0.3,

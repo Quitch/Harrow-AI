@@ -28,6 +28,7 @@ class Platoons:
         self.heavy = "(Tank | Bot) & Land & Offense & Heavy" + mine
         self.guns = "(Tank | Bot) & Land & Offense & Artillery" + mine
         self.boom = "Bot & SelfDestruct" + mine
+        self.rovers = "Tank & Hover & Basic & Land & Offense" + mine
         # tanks that a faction fights with, although their type says anti-air
         self.fights = [RACES[race]["fights"] for race in params["races"].split("+") if race and "fights" in RACES[race]]
         self.flak = "Land & AirDefense" + mine
@@ -60,6 +61,10 @@ class Platoons:
             "HarrowSky": row(self.orbital_fighters, 3, 40)}
         options = (("won_cannon" if p["won_cannon"] else "quiet_cannon", "HarrowVolley", row(CANNONS, 1, 1)), ("recon", "HarrowArkyd", row(self.eyes, 1, 1)))
         one.update({name: squad for option, name, squad in options if p[option]})
+        if p["eye_wing"]:
+            one["HarrowEyeWing"] = row(self.fighters, 1, 1)
+        if p["rovers"]:
+            one["HarrowRovers"] = row(self.rovers, p["rover_n"], p["rover_n"] + 2)
         orbit = {"HarrowBeams": {"units": [row(self.beams, 1, 20)]},
                  "HarrowConvoy": {"units": [row(self.beams, p["laser_go"], 20), row(self.orbital_fighters, 0, 60)]}} if p["yard"] else {}
         return {
@@ -80,14 +85,19 @@ class Platoons:
         def attack(name, priority, fewest, *more):
             return form(name, "Harrow" + name, priority, "LandAttack", [
                 [ENEMY_HERE, pool(self.army, ">=", fewest), *more, self.can_attack]], layers=[SURFACE])
-        return [
+        # a hover tank crosses water, and the rest of the army can't follow it, so it raids alone
+        rovers = [form("Rovers", "HarrowRovers", 310, "LandAttack", [
+            [ENEMY_HERE, pool(self.rovers, ">=", p["rover_n"]), self.can_attack]], layers=[SURFACE])] if p["rovers"] else []
+        return rovers + [
             attack("Horde", 300, p["att_big"]),
             attack("Host", 290, p["att_mid"], enemy_ratio("<", p["beh_host"])),
             attack("Band", 280, p["att_min"], enemy_ratio("<", p["beh_band"])),
         ]
 
     def scouting(self):
-        return [form("Eye " + k, "HarrowEye" + k, 200, "Scout", [[pool(types, ">=", 1)]]) for k, types in self.scouts.items()]
+        # the Bugs have no scout that swims or flies, and an army that has seen nothing doesn't attack
+        wing = [form("Eye Wing", "HarrowEyeWing", 270, "Scout", [[pool(self.fighters, ">=", 1), count("Scout & Mobile", "<", 1)]], n=self.p["eye_wing"])] if self.p["eye_wing"] else []
+        return wing + [form("Eye " + k, "HarrowEye" + k, 200, "Scout", [[pool(types, ">=", 1)]]) for k, types in self.scouts.items()]
 
     def air(self):
         support = check("CanProvideAirSupportWithPoolUnits", string0="fighter_attack", string1=SKY, string2=SKY, unit_type_string0="Mobile | Structure")

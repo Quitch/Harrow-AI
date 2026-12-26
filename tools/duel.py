@@ -1,6 +1,6 @@
 """python duel.py --race bugs --metal 3000 bug_grunt bug_belcher ... [--against bug_scorcher ...]: a bench for units.
 Two groups that cost the same are dropped close to each other on open ground, and the same version of Harrow leads both, with no income. Every unit meets every other one, or
-only those of --against, each time from both seats at the same place. Prints the share of its metal that the row's group keeps, less the share that the
+only those of --against, each time from both seats at the same place (--at gives other places, for ships). Prints the share of its metal that the row's group keeps, less the share that the
 column's group keeps. A mix is one entry: tin:0.5+can:0.5. Towers, terrain, and mixed armies aren't tested, so a change still needs a series."""
 import argparse
 import itertools
@@ -55,6 +55,12 @@ def block(units, spot, gap, side):
     return [(path, beside(spot, side * (gap / 2 + SPACE * (i // WIDE)), SPACE * (i % WIDE - (WIDE - 1) / 2))) for i, path in enumerate(paths)]
 
 
+def drops(row, column, seat, spot, gap):
+    """The two groups in the order of the armies, and what to drop. The seat changes the army and the side of the spot, so that neither helps one group."""
+    sides = [column, row] if seat else [row, column]
+    return sides, [(army, path, at) for army, units in enumerate(sides) for path, at in block(units, spot, gap, 1 - 2 * army)]
+
+
 def left(standing, units, table_of):
     """The share of a group's metal that still stands"""
     return sum(table_of[path][METAL] * min(many, standing.get(path, 0)) for path, many in units.items()) / sum(table_of[path][METAL] * many for path, many in units.items())
@@ -68,6 +74,16 @@ def judge(samples, sides, table_of):
     first = next(i for i, share in enumerate(shares) if min(share) >= 0.5)
     end = next((share for share in shares[first:] if min(share) <= 0.1), shares[-1])
     return end[0] - end[1]
+
+
+def ground(places, place, systems):
+    """The map and the point for a place's number: one of the given places, or a metal spot on a flat map"""
+    if places:
+        name, _, point = places[place % len(places)].partition(":")
+        return name, [float(x) for x in point.split(",")]
+    name = FLAT[place % len(FLAT)]
+    spots = open_places(systems[name]["planets"][0])
+    return name, spots[7 * place % len(spots)]
 
 
 def fights(rows, columns, repeat):
@@ -93,6 +109,7 @@ def options(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("units", nargs="+")
     ap.add_argument("--against", nargs="+", default=[])
+    ap.add_argument("--at", nargs="+", default=[], help="places to fight at, for example Skaro:659,196,35, in place of open ground on flat maps")
     ap.add_argument("--race", default="", help="legion, bugs, or exiles")
     ap.add_argument("--lead", required=True, help="the version that leads both sides, for example v/mine")
     ap.add_argument("--metal", type=float, default=3000)
@@ -121,13 +138,9 @@ def main(argv=None):
 
     def work(job):
         number, (row, column, place, seat) = job
-        name = FLAT[place % len(FLAT)]
-        planet = game.systems[name]["planets"][0]
-        spots = open_places(planet)
-        spot = spots[7 * place % len(spots)]
-        sides = [armies[row], armies[column]][::-1 if seat else 1]
-        drops = {"at": DROP_AT, "units": [(army, path, at) for army, units in enumerate(sides) for path, at in block(units, spot, args.gap, 1 - 2 * (army ^ seat))]}
-        done = play.play((number, "%03d" % number, (who, who), name), folder, entrants, game, drops)
+        name, spot = ground(args.at, place, game.systems)
+        sides, dropped = drops(armies[row], armies[column], seat, spot, args.gap)
+        done = play.play((number, "%03d" % number, (who, who), name), folder, entrants, game, {"at": DROP_AT, "units": dropped})
         score = judge(read_json(os.path.join(folder, done["gid"], "samples.json")), sides, known)
         if score is None:
             print("%s v %s on %s: not all of them got to the ground" % (row, column, name), flush=True)

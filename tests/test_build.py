@@ -148,6 +148,29 @@ class Options(unittest.TestCase):
         for name in ("Mine Commander", "Deep Mine Commander Quiet"):   # a Commander can't carry out AreaBuild
             self.assertNotIn("task_type", entries[name])
 
+    def test_safe_trips_to_metal_after_the_first_extractors(self):
+        fabbers = named(make(mine_safe="10")[1])
+        self.assertEqual([(fabbers[name].get("task_type"), fabbers[name]["build_conditions"][0][-1]["compare0"]) for name in ("Mine", "Mine One")], [("AreaBuild", "<"), (None, ">=")])
+        self.assertEqual(fabbers["Mine"]["shared_instance_count"], fabbers["Mine One"]["shared_instance_count"])
+        self.assertNotIn("Mine One", named(make()[1]))
+
+    def test_fighters_scout_where_nothing_else_can(self):
+        platoons, templates = make(races="bugs", eye_wing="2")[3:]
+        self.assertGreater(named(platoons)["Eye Wing"]["priority"], named(platoons)["Watch"]["priority"])
+        self.assertEqual(named(platoons)["Eye Wing"]["instance_count"], 2)
+        self.assertIn("HarrowEyeWing", templates)
+
+    def test_fighters_before_more_air_fabbers_on_islands(self):
+        factories = named(make(sky_sea="6")[2])
+        self.assertGreater(factories["Hummingbird Sea"]["priority"], factories["Air Hands"]["priority"])
+        self.assertNotIn("Hummingbird Sea", named(make()[2]))
+
+    def test_extra_ships_keep_to_the_rule_for_warships(self):
+        """An extra unit with "like" takes the conditions of that entry too, with the faction's mark"""
+        factories = named(make(races=ALL, **{"exiles.more": "MortarBoat:0.3"})[2])
+        mortar, croc = factories["Ex MortarBoat"]["build_conditions"], factories["Ex Orca"]["build_conditions"]
+        self.assertEqual([group[1:] for group in mortar], croc)
+
     def test_probes_never_form_and_never_match_a_real_test(self):
         plain, probed = make()[3], make(probe="1")[3]
         probes = probed[len(plain):]
@@ -188,15 +211,23 @@ class Factions(unittest.TestCase):
         self.assertNotIn("HwGrenadier", races.RACES["legion"]["units"])
         self.assertNotIn("Lg Grenadier", named(self.factories))
 
+    def test_hover_tanks_raid_alone(self):
+        _, _, factories, platoons, templates = make(races=ALL, rovers="6")
+        self.assertTrue({"Ex Stryker", "Lg Stryker", "Stryker"} <= set(named(factories)))
+        self.assertNotIn("Bg Stryker", named(factories))   # the Bugs have none, and theirs swim
+        self.assertGreater(named(platoons)["Rovers"]["priority"], named(platoons)["Horde"]["priority"])
+        self.assertEqual(templates["HarrowRovers"]["units"][0]["min_count"], 1)
+        self.assertNotIn("HarrowRovers", make(races=ALL)[4])
+
     def test_shares_of_units_that_only_a_faction_has(self):
         """0 leaves one out, and a name that isn't in the list stops the build"""
-        self.assertNotIn("Ex Roamer", named(self.factories))
-        factories = named(make(races=ALL, **{"exiles.more": "Roamer:0.3", "bugs.more": "Belcher:0.5/Bombardier:0"})[2])
-        self.assertEqual([factories[name]["build_conditions"][0][0]["value0"] for name in ("Ex Roamer", "Bg Belcher")], [0.3, 0.5])
+        self.assertNotIn("Ex Stalker", named(self.factories))
+        factories = named(make(races=ALL, **{"exiles.more": "Stalker:0.3", "bugs.more": "Belcher:0.5/Bombardier:0"})[2])
+        self.assertEqual([factories[name]["build_conditions"][0][0]["value0"] for name in ("Ex Stalker", "Bg Belcher")], [0.3, 0.5])
         self.assertNotIn("Bg Bombardier", factories)
         self.assertIn("Lg Mortar", factories)
         with self.assertRaises(SystemExit):
-            make(races="bugs", more="Roamer:0.3")
+            make(races="bugs", more="Stalker:0.3")
 
     def test_a_setting_that_the_base_games_entry_would_ignore(self):
         """Exiles borrow the base game's orbital fabber, so its entries can't follow a setting for the Exiles alone"""

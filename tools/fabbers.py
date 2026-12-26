@@ -160,9 +160,12 @@ class Fabbers:
             more.append(entry("Mine Far", "BasicMetalExtractor", 861 + p["mine_up"], BASIC, [[count("Commander", "<", 1), METAL_SPOT] + calm], n=p["far_mine"], sort=p["mine_sort"],
                               placement=free, task="AreaBuild" if p["mine_area"] else None))
         ranks = (("", 0, []),) + ((("Up", p["mine_up"], [MANY_PLANETS]),) if p["mine_up"] else ())   # one planet has fewer spots, and an army on it from the start
+        rounds = [("", [], "AreaBuild" if p["mine_area"] else None)]
+        if p["mine_safe"]:   # on a round of AreaBuild a fabber walks straight to each spot. The default task takes a safe way to one spot.
+            rounds = [("", [count(EXTRACTORS, "<", p["mine_safe"])], "AreaBuild"), ("One", [count(EXTRACTORS, ">=", p["mine_safe"])], None)]
         return rich + more + [
-            *[entry(" ".join(filter(None, ("Mine", up))), "BasicMetalExtractor", 860 + rise, BASIC, [[METAL_SPOT] + calm + where], n=p["mine_n"], shared="hw-mine",
-                    sort=p["mine_sort"], placement=free, task="AreaBuild" if p["mine_area"] else None) for up, rise, where in ranks],
+            *[entry(" ".join(filter(None, ("Mine", up, way))), "BasicMetalExtractor", 860 + rise, BASIC, [[METAL_SPOT] + calm + where + when], n=p["mine_n"],
+                    shared="hw-mine", sort=p["mine_sort"], placement=free, task=task) for up, rise, where in ranks for way, when, task in rounds],
             entry("Mine Commander", "BasicMetalExtractor", 850, COMMANDER, [[METAL_SPOT, count(EXTRACTORS, "<", p["com_mine"])]], sort="FromBuilder",
                   placement=free),
             entry("Mine Veteran", "BasicMetalExtractor", 700, ADVANCED, [[METAL_SPOT]], shared="hw-mine", sort="FromBuilder", placement=free),

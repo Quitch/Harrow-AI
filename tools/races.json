@@ -54,6 +54,7 @@
         "unit": "/pa/units/land/l_bot_aa/l_bot_aa.json",
         "works": "BasicBotFactory"
       },
+      "HwStryker": "/pa/units/land/l_hover_tank/l_hover_tank.json",
       "HwSkitter": {
         "unit": "/pa/units/land/l_scout_bot/l_scout_bot.json",
         "works": "BasicBotFactory"
@@ -243,6 +244,7 @@
       "HwLeveler": "/pa/units/land/tank_gattling/tank_gattling.json",
       "HwVanguard": "/pa/units/land/tank_heavy_adv/tank_heavy_adv.json",
       "HwSlammer": "/pa/units/land/luddite/luddite.json",
+      "HwStryker": "/pa/units/land/roamer/roamer.json",
       "HwSkitter": {
         "unit": "/pa/units/land/lice/lice.json",
         "works": "BasicBotFactory"
@@ -265,15 +267,6 @@
     },
     "more": [
       {
-        "name": "Roamer",
-        "unit": "/pa/units/land/roamer/roamer.json",
-        "works": "BasicVehicleFactory",
-        "priority": 402,
-        "types": "Tank & Hover & Basic & Mobile & Offense",
-        "others": "Tank & Basic & Mobile & Offense & Land",
-        "below": 0
-      },
-      {
         "name": "Meerkat",
         "unit": "/pa/units/land/meerkat/meerkat.json",
         "works": "BasicVehicleFactory",
@@ -289,6 +282,16 @@
         "priority": 402,
         "types": "Tank & Hover & Advanced & Mobile & Offense",
         "others": "Tank & Advanced & Mobile & Offense & Land",
+        "below": 0
+      },
+      {
+        "name": "MortarBoat",
+        "unit": "/pa/units/sea/a_mortar/a_mortar.json",
+        "works": "BasicNavalFactory",
+        "priority": 397,
+        "types": "Naval & Artillery & Basic & Mobile",
+        "others": "Naval & Mobile & Offense",
+        "like": "Orca",
         "below": 0
       }
     ]

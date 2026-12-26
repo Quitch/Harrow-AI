@@ -4,8 +4,8 @@ into them. A builder carries its faction's type marker, so an army only ever mat
 races.json holds the factions. In "units", a path is the faction's unit in that role, and "=" keeps the base game's unit (some faction factories build
 those). A key that is missing has no counterpart, so its entries are left out. {"unit", "works"} is a unit that another factory makes than in the base game.
 "without" takes units out of a set of builders, and "masters" adds builders for one building.
-"more" holds units with no counterpart: they are built while "types" are below that share of "others", and 0 leaves one out. Which unit takes which role follows from the units'
-own costs, health, damage, and types."""
+"more" holds units with no counterpart: they are built while "types" are below that share of "others", and 0 leaves one out. "like" names an entry of the base game
+whose conditions such a unit takes too. Which unit takes which role follows from the units' own costs, health, damage, and types."""
 import json
 import os
 import sys
@@ -72,7 +72,7 @@ class Faction:
                 test["string0"] = self.names.get(test["string0"], test["string0"])
         return own
 
-    def more(self, units, shares):
+    def more(self, units, factories, shares):
         """The units that have no counterpart in the base game. shares: {name: "below"} where it isn't the table's"""
         unknown = set(shares) - {unit["name"] for unit in self.table["more"]}
         if unknown:
@@ -83,8 +83,12 @@ class Faction:
                 continue
             key = "Hw" + self.tag + unit["name"]
             units[key] = {"spec_id": unit["unit"]}
+            share = ratio(unit["types"], unit["others"], "<", below)
+            like = [item for item in factories if item["name"] == "Harrow " + unit["like"]] if "like" in unit else []
+            if "like" in unit and not like:
+                sys.exit("%s of %s takes its conditions from %s, and there is no such entry" % (unit["name"], self.race, unit["like"]))
             yield {"name": "Harrow %s %s" % (self.tag, unit["name"]), "instance_count": -1, "priority": unit["priority"], "to_build": key,
-                   "builders": [self.names[unit["works"]]], "build_conditions": [[ratio(unit["types"], unit["others"], "<", below)]]}
+                   "builders": [self.names[unit["works"]]], "build_conditions": [[share] + group for item in like for group in self.entry(item)["build_conditions"]] or [[share]]}
 
 
 def add(race, parts, units, fabbers, factories, shares):
@@ -98,4 +102,4 @@ def add(race, parts, units, fabbers, factories, shares):
             sys.exit("a setting for %s changes what it shares with the base game: %s" % (race, ", ".join(changed)))
     fabbers.extend(filter(None, map(faction.entry, own_fabbers)))
     factories.extend(filter(None, map(faction.entry, own_factories)))
-    factories.extend(faction.more(units, shares))
+    factories.extend(faction.more(units, own_factories, shares))

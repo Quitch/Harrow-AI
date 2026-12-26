@@ -34,6 +34,16 @@ class Places(unittest.TestCase):
         for _, point in duel.block({CHEAP: 40}, self.spot, 100, 1):
             self.assertAlmostEqual(math.hypot(*point), 500)
 
+    def test_each_group_stands_on_both_sides(self):
+        """One side of the place can be better than the other"""
+        for seat in (0, 1):
+            sides, dropped = duel.drops({CHEAP: 1}, {DEAR: 1}, seat, self.spot, 100)
+            self.assertEqual(sides, [{DEAR: 1}, {CHEAP: 1}] if seat else [{CHEAP: 1}, {DEAR: 1}])
+            self.assertEqual([(army, path) for army, path, _ in dropped], [(seat, CHEAP), (1 - seat, DEAR)][::-1 if seat else 1])
+        places = [{path: at for _, path, at in duel.drops({CHEAP: 1}, {DEAR: 1}, seat, self.spot, 100)[1]} for seat in (0, 1)]
+        self.assertNotEqual(places[0][CHEAP], places[1][CHEAP])
+        self.assertEqual(places[0][CHEAP], places[1][DEAR])
+
     def test_away_from_the_starts(self):
         planet = {"landing_zones": {"list": [[0, 0, 500]]}, "metal_spots": [[0, 10, 499.9], [500, 0, 0]]}
         self.assertEqual(duel.open_places(planet), [[500, 0, 0]])
