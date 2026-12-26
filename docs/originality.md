@@ -23,15 +23,18 @@ Harrow must not copy AI files or values from the base game or from Queller AI.
 | 2026-12-23 | the base game's `factory_builds/factory_land_builds.json`, `platoon_templates/platoon_templates.json`, `platoon_builds/platoon_misc_builds.json` and `fabber_builds/fabber_misc_builds.json` | the docs show no factory entry and no whole template file | key names and value types, through `skeleton.js`: a factory entry has no `task_type`, and templates sit under a top-level `platoon_templates` |
 | 2026-12-24, 07:25 | every build list in `pa/ai` and `pa_ex1/ai` | the Queller AI documentation didn't list the keys of an entry | the number of entries that use each key. No values were printed |
 
-### Two reads that broke rule 2
+### Reads that broke rule 2
 
-Both were for bug reports, not for Harrow, but they showed values. The maintainer asked about the second on the same day, and a search of the whole session for
-such reads then found the first.
+None was for Harrow, but they showed values. The maintainer asked about the 10:16 one on the same day, and a search of the whole session for such reads then found
+the one at 09:08. On 2026-12-26 the agent that audited m2d searched the session's log again, and found four more. The first list had missed them. Times are UTC.
 
 | When | File | Why | Values seen |
 |---|---|---|---|
-| 2026-12-24, 09:08 | Q-Uber's `platoon_builds/transfer.json` | to file [Queller-AI #450](https://github.com/Quitch/Queller-AI/issues/450) | the conditions, priority, and smallest army of the entry that sends an army through a teleporter |
-| 2026-12-24, 10:16 | the base game's `fabber_builds` and those of Queller's Casual, Bronze, and Silver tiers, the advanced extractor entries only | to see whether a PA bug affects them | the base game's six entries in full, and the priority and instance count of Queller's |
+| 2026-12-23, 16:27 and 21:52 | the start of the opponents' personalities that `tools/setup.py` writes | checks of the file | the first fields of the base game's Easy |
+| 2026-12-24, 07:43 | the personality scripts of the base game and Queller AI | not recorded | **the fields of one Q-Uber personality in full,** and part of a second one |
+| 2026-12-24, 09:07 | the entry that sends an army through a teleporter, in all six of Queller's tiers | for the issue in the next row | its name, task, and the names of some of its conditions |
+| 2026-12-24, 09:08 | Q-Uber's `platoon_builds/transfer.json` | to file [Queller-AI #450](https://github.com/Quitch/Queller-AI/issues/450) | the conditions, priority, and smallest army of the entry that sends an army through a teleporter. That is one of the file's three entries, and nothing of the other two |
+| 2026-12-24, 10:16 | the base game's `fabber_builds` and those of Queller's Casual, Bronze, and Silver tiers, the advanced extractor entries only | to see whether a PA bug affects them | the base game's seven entries in full, and the name, task, priority, and instance count of Queller's. Also how many such entries the base game and Queller's shipped Uber and Bronze tiers have, by task and builder |
 | 2026-12-24, 12:12 | the first 600 characters of the opponents' personalities that `tools/setup.py` writes | by mistake, in a check of whether the file was there | the base game's Easy: its five `percent_*` values, which the documentation gives as the engine's defaults, and one efficiency check |
 
 Harrow's own entries for the first two jobs ("Crossing" in `tools/platoons.py` and "Deep Mine" in `tools/fabbers.py`) had the same conditions and values in
@@ -43,6 +46,10 @@ commit `0687483`, before both reads. The `AreaBuild` task in "Deep Mine" was an 
 - **"Crossing", in m2a:** groups from three units instead of six (`cross_min`), and a second entry, "Crossing Now", that sends the army while enough of it stays at
   home (`cross_go`). Series sh1 kept both: without them the lead fell by 0.15 ±0.09. In series orb2 they made no difference to the score (1% ±12). What stays at
   home grew to 1.5 units for each extractor (`cross_keep`) with series orb4 (+10% ±8).
+
+**Harrow's personality** has only values that it had in the generator's call of 2026-12-23, 08:15 UTC, before any of these reads. `neural_data_mod` was 1.5 for a time, and the series that brought back 1.0 started on 2026-12-24 at 06:18, before the read of 07:43.
+
+"Convoy" in `tools/platoons.py` came after the read of `transfer.json`, but its forerunner in commit `77c0e7e` came before it, and is more like the entry that was read than "Convoy" is.
 
 The documentation itself prints some values: the worked examples in `architecture.md` sections 7 and 8, the example entries in `ai-engine.md`
 sections 5 and 7, the `neural_data_mod` table, and Queller's `adv_eco_mod_alone` of 0. None is reused unless the engine forces it.
@@ -56,13 +63,23 @@ personalities. It reported no opponent's values.
 |---|---|---|
 | m1 | 2026-12-24 | No evidence of copying. None of the 103 condition groups with two or more tests matches one of theirs, and no template or placement rule does. The median likeness of an entry to the nearest opponent's is 0.21, where the base game and Queller score about 0.4 against each other. The nearest match is the air scout's entry: one test, a priority, and an instance count |
 | m2b | 2026-12-25 | No evidence of copying. None of the 179 condition groups with two or more tests matches one of theirs, and no template or whole placement rule does. The median likeness of an entry to the nearest opponent's is 0.21 again (0.23 for the new entries), where the base game and Queller score 0.46 against each other. None of the 35 new numeric tests equals one of theirs. "Deep Mine" and "Crossing" came no closer to the entries that were read |
+| m2d | 2026-12-26 | No evidence of copying. None of the 344 condition groups with two or more tests matches one of theirs, and none is near one. No template or whole placement rule matches. The median likeness is 0.20 (also for the 34 new entries), against 0.46 between the base game and Queller. 3 of the 58 new numeric tests equal one of theirs: two only ask whether something exists, the third is `yard_bank`. "Deep Mine", "Crossing", and "Crossing Now" are the same as in m2b |
 
 The audit named two personality numbers that equal an opponent's and that these pages don't explain: `factory_alone_on_planet_mod` 0.5 and
 `max_basic_fabbers` 20. They were typed in on 2026-12-23, before any opponent's value was seen. They back `Need*Factory`, `Need*Fabber`, and
 `MetMin*FabberCount` conditions, and Harrow uses none of those, so they should do nothing. The audit of m2b named the same two and five more: `percent_bot`
 and `percent_air`, which are the engine's documented defaults, `min_advanced_fabbers`, `fabber_to_factory_ratio_basic`, and `fabber_alone_on_planet_mod`. m2b
-still has all of them, because it plays with the personality that its games were scored with. m2c leaves out every personality field that no condition of
-Harrow's reads.
+still has all of them, because it plays with the personality that its games were scored with. m2c leaves out those seven. It
+and m2d keep the four drain and demand checks (`metal_drain_check` and its three neighbours), which no condition of Harrow's reads either.
+
+The audit of m2d asked for the origin of these:
+
+- **"Shield Quiet" and "Shield Quiet Wide"**, the anti-nukes of a quiet home. The place within 200 of the Commander (`anti_wide`) and the test for a nuke threat in the whole system each equal one of an opponent's. Both were written here. 200 leaves
+  100 to spare inside the missile's range of 300. The system test is from the documentation of `SystemThreat`: an enemy launcher on another planet isn't seen from this one.
+- **Numbers of the quiet home chosen here,** with no record of their own until now: `quiet_army` 6 and `quiet_mex` 6 (a home with an army and an economy, however small), `quiet_hands` 4 (fabbers at a time), `anti_all` 45 (extractors in all, about when a nuke can come), `yard_fab` 3, and
+  `yard_bank` 0.2, which was 0.25 at first. None was tested alone. `yard_bank` equals an opponent's number.
+- **Seven personality fields equal an opponent's,** each at the documented setting that leaves the AI without a handicap: `micro_type` 2 (full micro), `go_for_the_kill`, `priority_scout_metal_spots`, and `enable_commander_danger_responses` on, and
+  `factory_build_delay_min`, `unable_to_expand_delay`, and `per_expansion_delay` at 0. The documentation says that Absurd has no delay and a `micro_type` of 2.
 
 ## What watching the opponents led to
 
