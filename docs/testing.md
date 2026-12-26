@@ -1310,6 +1310,19 @@ The Gattling was the wrong choice, although it had won on the bench against basi
 In four games recorded in the client, Harrow lost 62 extractors between 200 and 700 s, and Q-Uber 30. None of Harrow's army stood within 150 of 47 of them. In the last record before the loss, one or two enemy units were within 130 of 22 (mostly
 Cubs, Bolts, and Hellnews), three or more of 18, and none of 22.
 
+**Series fe4** (Exiles with Meerkats, the same six maps): 19.5 of 95 games, 21% (Land 35%, Hybrid 5%).
+
+| Change | Settings | Score | On Land | On Hybrid |
+|---|---|---|---|---|
+| The advanced bot factory early, for Luddites | `works2=bot hands2=1 guns2=4 adv_mex=16 adv_one=18` | -9% ±6 | -8% ±11 | -10% ±5 |
+| Towers beside extractors | `tower=0.3 tower_gap=50` | -1% ±6 | 0% ±11 | -3% ±5 |
+| Larger attack groups | `att_min=10` | +3% ±6 | +12% ±11 | -6% ±5 |
+| More aircraft | `air_more=0.6` | +9% ±6 | +17% ±11 | +2% ±5 |
+| More fabbers | `fab_early=6 fab_free=6 fab_max=10` | +10% ±6 | +8% ±11 | +11% ±5 |
+
+An early advanced factory costs more than it brings, whatever it builds. On Land both sides trade evenly until 780 s, and Q-Uber's advanced army decides the game after that. On Hybrid maps Harrow falls behind before 540 s (44 thousand metal
+spent against 52). At 600 s it has 2.2 thousand metal in Hardtacks, which shoot mostly at aircraft, against 0.4, and three land fabbers against seven.
+
 **Series fb1, and why the Bugs lost.** Five changes to the Bugs on the same six maps, stopped after 61 of 96 games with 13.5 won (22%). Q-Uber had twice their extractors at 780 s (28 against 15), although Harrow's
 army was larger and killed twice what it lost. A game recorded in the client showed all 419 of its units at home at 749 s while groups of two to five enemy units took the extractors.
 
