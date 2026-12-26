@@ -1668,13 +1668,41 @@ In about 11 of the 19 undecided games, Harrow is far ahead and doesn't finish: o
 | Crossing to another planet earlier | `cross=5`, `cross_min=2`, `cross_go=10` | -6% ±12 |
 | Finishing earlier | `won=0.6`, `won_army=25`, `quiet=0.3` | -4% ±12 |
 
-The first one is well short of certain: up to 600 s it hardly changes what Harrow spends (43.0 land units against 38.5). Series fl4 has it in its base, and tries more of the same.
+At 1,200 s Harrow's Legion had 8.6 Umbrellas and 27 Avengers, 18 thousand metal, where its land army was worth 34, and Q-Uber's had 1.6 and 5. The first change halves that.
 
-**How Legion loses there.** Every loss is a lost land war on the planet where Harrow started: in the last minutes the army is five to ten times smaller. Orbital lasers and nuclear missiles come after that. At 300 s both sides are equal. At 600 s Harrow
+**Series fl4** (fl3's base and that change; the same maps and limits): **51%** over 56 counted games. Eight were stopped for memory.
+
+| Change | Settings | Score |
+|---|---|---|
+| An orbital fabber settles other planets first | `orb_lead=1` | -18% ±9 |
+| No Umbrella away from the Commander before 32 extractors | `umb_mex=32` | -15% ±9 |
+| Ten Avengers at most | `sky=10` | +4% ±10 |
+| More factories | `fac_per_mex=0.36`, `fac_alone=0.55` | -2% ±9 |
+
+So some Umbrellas are worth their price, and the orbital fabber isn't. The two versions without the first two changes have 9.5 of 14.
+
+| Map, fl3 and fl4 together | Harrow's points |
+|---|---|
+| Roc | 12.5 of 16 |
+| EVAK, Duelist System, Hemlock | 9 of 15, 7 of 11, 9.5 of 16 |
+| Basilica | 8.5 of 16: 2.5 of 8 from one start, and 6 of 8 from the other |
+| Experiencia, Scarred Sands | 5 of 12, 3.5 of 10 |
+| EVAK-TWO | 2.5 of 16 |
+
+**How Legion loses there.** Every loss is a lost land war on the planet where Harrow started: in the last minutes the army is five to ten times smaller. Orbital lasers and nuclear missiles come after that. At 300 s both sides are equal. At 600 s, in the games that it loses, Harrow
 has 18 or 19 extractors against 27 or 28, although it has more fabbers, and about 2,400 metal in Umbrellas, a third of what its army is worth.
 
 On EVAK-TWO, Q-Uber settles the free third planet with an orbital fabber. Harrow founded a base there, but nothing was built: probably its transport stood still above water, as in the game's reports #1493 and #1775. `orb_lead=1` sends an orbital
-fabber first.
+fabber first, and didn't help there either (no win in eight games).
+
+**Legion's opening is weaker than the base game's.** Harrow's lead over Q-Uber at 600 s on these eight maps, as means:
+
+| | Extractors | Land army, thousands of metal | Fabbers |
+|---|---|---|---|
+| Base game (m2b, 48 games) | 28.8 against 23.6 | 11.8 against 7.1 | 16.7 against 11.4 |
+| Legion (fl3 and fl4, 112 games) | 24.5 against 25.0 | 8.5 against 6.5 | 15.3 against 10.9 |
+
+The base game's opening was tuned in many series, and Legion's never was. Series fl5 does that: twelve changes in 256 games to 640 s.
 
 **The other factions' ships on the bench**, on the same six places, 6,000 metal a side, against a fleet like Q-Uber's:
 
