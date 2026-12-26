@@ -1697,6 +1697,20 @@ too, but its metal is short as well, and with `pw_mex=0.7` it gains nothing. Ser
 The settings in the last row but two change nothing in Harrow, so -4.7% is what chance alone can give, and no result here is clearly larger. The series doesn't answer its question either: the four power settings added less than one plant to about ten, alone or together.
 So something else than these limits holds the power plants back. Harrow's Exiles have about as many as Q-Uber's (14.3 against 15.4 at 600 s), and still run out.
 
+**The air fabbers come late.** Means for the base game's Harrow (m2b, 20 games) and the Exiles' (fe14, 158 games) on Bayrange, Skaro, Meso, Shard, and Outreach, where the Exiles do worst:
+
+| | 120 s | 180 s | 240 s | 300 s | 420 s |
+|---|---|---|---|---|---|
+| Air fabbers, base game | 0.4 | 1.6 | 2.9 | 3.2 | 3.1 |
+| Air fabbers, Exiles | 0.1 | 0.4 | 0.9 | 1.5 | 2.1 |
+| Land fabbers lost, base game | 0 | 0.1 | 0.5 | 0.5 | 1.1 |
+| Land fabbers lost, Exiles | 0 | 0 | 0.6 | 1.7 | 4.0 |
+
+At 150 s, 85% of the base game's games have an air factory, and 42% of the Exiles' (fe13). The first air factory has priority 830, and the land factories have 868. With the Exiles' slower fabbers and factories the second land factory takes the turn. Their air fabber
+is the fastest fabber of all factions (speed 50, against 30 for the base game's), and their land fabbers walk at 10 and 18. fe9's `air_mex=2` changed only when the air factory may stand, not its priority, so it couldn't help. Series fe15 raises the priority (`air_pri=872`).
+
+The ten-minute predictor holds for the Exiles too: fitted on base-game matches, it puts a won and a lost Hybrid game of theirs in the right order in 95% of the pairs (302 games of fe7, fe8, and fe10 to fe13). Only its mean is too high, 32% where 24% was won.
+
 ### Legion on Orbital maps
 
 l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3
