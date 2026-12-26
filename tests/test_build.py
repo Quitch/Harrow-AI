@@ -165,6 +165,13 @@ class Options(unittest.TestCase):
         self.assertGreater(prowl["priority"], named(platoons)["Horde"]["priority"])
         self.assertNotIn("HarrowProwl", make()[4])
 
+    def test_raiders_leave_as_they_come(self):
+        platoons, templates = make(raid="6", raid_n="2")[3:]
+        raid, squad = named(platoons)["Raid"], templates["HarrowRaid"]["units"][0]
+        self.assertEqual((raid["instance_count"], raid["task_type"], squad["min_count"], squad["max_count"]), (6, "LandAttack", 1, 2))
+        self.assertGreater(raid["priority"], named(platoons)["Horde"]["priority"])
+        self.assertNotIn("HarrowRaid", make()[4])
+
     def test_fighters_scout_where_nothing_else_can(self):
         platoons, templates = make(races="bugs", eye_wing="2")[3:]
         self.assertGreater(named(platoons)["Eye Wing"]["priority"], named(platoons)["Watch"]["priority"])

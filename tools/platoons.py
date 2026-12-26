@@ -64,6 +64,8 @@ class Platoons:
         one.update({name: squad for option, name, squad in options if p[option]})
         if p["eye_wing"]:
             one["HarrowEyeWing"] = row(self.fighters, 1, 1)
+        if p["raid"]:
+            one["HarrowRaid"] = row(self.army + " - Heavy - Artillery - SelfDestruct", 1, p["raid_n"])
         if p["prowl"]:
             one["HarrowProwl"] = row(self.prowlers, p["prowl_n"], p["prowl_n"])
         if p["rovers"]:
@@ -93,7 +95,9 @@ class Platoons:
             [ENEMY_HERE, pool(self.rovers, ">=", p["rover_n"]), self.can_attack]], layers=[SURFACE])] if p["rovers"] else []
         # a scout group never goes back to the pool, so a threat at home can't call it off. It goes from metal spot to metal spot, where the enemy's fabbers are
         prowlers = [form("Prowl", "HarrowProwl", 325, "Scout", [[pool(self.prowlers, ">=", p["prowl_n"])]], n=p["prowl"])] if p["prowl"] else []
-        return prowlers + rovers + [
+        # one or two units find what a whole army is too slow for, and a threat at home empties the pool before three have come together
+        raiders = [form("Raid", "HarrowRaid", 312, "LandAttack", [[ENEMY_HERE, pool(self.army, ">=", 1), self.can_attack]], n=p["raid"], layers=[SURFACE])] if p["raid"] else []
+        return prowlers + raiders + rovers + [
             attack("Horde", 300, p["att_big"]),
             attack("Host", 290, p["att_mid"], enemy_ratio("<", p["beh_host"])),
             attack("Band", 280, p["att_min"], enemy_ratio("<", p["beh_band"])),
