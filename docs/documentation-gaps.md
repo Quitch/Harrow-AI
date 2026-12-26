@@ -9,7 +9,8 @@ Now in the Queller AI documentation (2026-12-24): G1 ([#446](https://github.com/
 G24, G27 and G32 ([#447](https://github.com/Quitch/Queller-AI/pull/447)); G2 ([#448](https://github.com/Quitch/Queller-AI/pull/448)); G28,
 G29, G30 and G31 ([#449](https://github.com/Quitch/Queller-AI/pull/449)), and G4, the rest of G21, G25 and G26
 ([#452](https://github.com/Quitch/Queller-AI/pull/452)), from the developers' answers of 2026-12-24. G7, G8, G13, G15, G17, G22, G23, G33, G34
-and G35 are in [#455](https://github.com/Quitch/Queller-AI/pull/455). G36 to G48, and one line on G34, are in [#457](https://github.com/Quitch/Queller-AI/pull/457) (2026-12-25).
+and G35 are in [#455](https://github.com/Quitch/Queller-AI/pull/455). G36 to G48, and one line on G34, are in [#457](https://github.com/Quitch/Queller-AI/pull/457) (2026-12-25), and G50, G51, G52, and G54
+in [#460](https://github.com/Quitch/Queller-AI/pull/460) (2026-12-26).
 Not asked yet: G18.
 
 ## Confirmed
@@ -483,7 +484,7 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 
 ### G52. The planet launch, seen in two games
 - Docs: `ai-engine.md`, "Planet engines and the planet weapon", reports from the engine's source that the AI launches a planet by itself, skips a planet with its own Commander on it, and picks the target with the most enemy value. Nothing there was tested.
-- Tested on 2026-12-26 with the base game's Absurd on both sides and no mod. A script put the finished engines down at 300 or 400 s. With engines on a third planet, and two scouts beside the enemy Commander, that Commander died in 17 of 20 games on
+- Tested on 2026-12-26, build 124758, with the base game's Absurd on both sides and no mod. A script put the finished engines down at 300 or 400 s. With engines on a third planet, and two scouts beside the enemy Commander, that Commander died in 17 of 20 games on
   five systems, up to 394 s later. Without the scouts it was 1 of 5: the AI has to know the target. With the engines on the AI's own home planet it won 3 of 3, after its own Commander had left.
 - Seen before that, on 2026-12-25, build 124757, Harrow v Q-Uber, one game each. Two finished Halleys on Zaphod's moon (required thrust 2) at 302 s: the enemy's Commander was dead at 318 to 328 s. Two on Harrow's own home planet on Pax at 700 s: with a build
   for the Commander that asks `HaveThrustToMovePlanet` and `WantCommanderOffPlanetByTeleporter` and has the task `TeleportFabberToPlanet`, the enemy's Commander was dead at 730 s and Harrow's lived. So its Commander left before the launch, by a way that wasn't read.
@@ -492,16 +493,37 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 
 ### G53. An army that never grows on Piratical System
 - Docs: `ai-engine.md` describes how the AI picks its main base and founds new ones. Nothing describes an army that stops founding bases while its home planet is free and nobody attacks it.
-- Seen on 2026-12-26, build 124757, in 3 of 574 headless games on separate starts. All three were on Piratical System, two with Harrow's files and one with Q-Uber's, so Harrow's files alone aren't the cause. The army had 3 to 5 extractors, two factories, and five fabbers from 120 s to the end of the game at 960 s.
+- Seen on 2026-12-26, builds 124757 and 124758, in 3 of 574 headless games on separate starts. All three were on Piratical System, two with Harrow's files and one with Q-Uber's, so Harrow's files alone aren't the cause. The army had 3 to 5 extractors, two factories, and five fabbers from 120 s to the end of the game at 960 s.
 - The log of one of them has many bases founded on the home planet in the first two minutes, and then bases on other planets that each become the main base. The line "Reactivating main base. Nowhere else to run" isn't a sign of it: every game has it, up to 39 times.
 - Not known: which rule stops it, and whether other maps can have it.
 
 ### G54. Transports that hover loaded for the rest of the game
 - Docs: `TransportToPlanet` and `TransportToSafePlanet` are listed. Nothing says where the transport goes down, which planet it picks, or that it can fail to unload.
-- Seen on 2026-12-26 in 132 recorded games, Harrow and other AIs v Queller AI or the base game's Absurd, build 124757. Some transports reach another planet, stop about 25 to 35 above the ground, and stay there with the fabber aboard until the game ends or they are shot: 9 of 9 on the
+- Seen on 2026-12-26 in 132 recorded games, Harrow and other AIs v Queller AI or the base game's Absurd, builds 124757 and 124758. Some transports reach another planet, stop about 25 to 35 above the ground, and stay there with the fabber aboard until the game ends or they are shot: 9 of 9 on the
   moon of Demon's Den System (waterline 60, lava), 8 of 14 on the second planet of Experiencia (34), 4 of 13 on that of EVAK-TWO (31), and 5 of 5 on Piratical System (58 to 60, one game). On planets without water nearly all unload within 30 s.
 - Both sides' transports go to the same few places, in different games, and a place that fails once fails every time. The places repeat between maps too, as directions from the planet's centre. So the engine probably picks from a fixed set of points and doesn't ask whether a land unit can stand there.
 - What it costs: a loaded transport counts as presence, so `PlanetWithoutPresence` and `SafePlanetWithoutPresence` stop passing for that planet, and no task that looks for a planet without presence picks it again. The planet stays empty. It also holds its instance of the build entry.
 - The planet that is picked first is the same in nearly every game on a map, but it is neither the nearest nor always the first in the list.
-- Still to check: that the places are over water or lava (a screenshot), and the same with the base game's AI on both sides. Then it is a report for the developers.
+- Tested on 2026-12-26, build 124758, with the base game's Absurd on both sides and no server mod, in eight recorded games to 1,500 s. Six of 31 loaded transports never unloaded, in 3 of the 8 games. The six places are 19 to 29 above the height at which ships
+  float on that planet, or on a planet with lava. A screenshot wasn't possible. Written up as a report for the developers.
 - What it means for an author: an orbital fabber counts as no presence, so one that leaves before the first transport reaches the planet all the same, and raises a teleporter on ground that the placement test has accepted. `orb_lead` does that, not tested yet.
+
+### G55. A tank that only mine vision sees
+- Docs: `factions.md`, "What the minesweepers look for", says that an army that has seen the Exiles suspects mines, and gives the dead Tin as the reason. Nothing says that the Exiles' Stalker, an advanced tank for 1,000 metal, is hidden the same way: its spec puts it on the mine layer.
+  The mines that the Hail lays (300 damage each) are too.
+- Tested on 2026-12-26, build 124758, on a bench where Harrow leads both groups: Stalkers beat Bolts worth four times their metal, and lose to them completely when 5% of the Bolts' metal is in Meerkats. The numbers are in [testing.md](testing.md).
+- Which units see it, from the unit specs: the Meerkat (150), the Hyena (80), and the Seizmic (150) for the Exiles, the Skitter (200), the Stitch (100), and the Mender (100) for the base game, the Investigator (150) and the Skitter's Legion twin for Legion, and the Runner (160) for the Bugs.
+- What it means for an author: against the Exiles, scouts belong in the army for the whole game, and not only while mines are suspected. For the Exiles themselves, the Stalker is worth its metal only against an army without them.
+
+### G56. An army without scouts never attacks
+- Docs: the note on `CanAttackWithPoolUnitsLand` says that only places with enemies on the layer are considered. It doesn't say that they must be known, or what an army looks like that knows of none.
+- Seen on 2026-12-26, build 124758, on Castle, with Harrow's Bugs against Q-Uber's: without scouts the test passed in about 3% of the checks, `EnemySurfacePresenceOnPlanet` in nearly all, and up to 419 units stood at home while the army lost its extractors. With two Runners, and nothing else
+  changed, the test passed in nearly all. `neural_data_mod` at 1.5, 2, and 3 made no difference.
+- What it means for an author: a faction that has no air scout needs a land scout. When an army stays at home, look at its scouts first.
+
+### G57. One hovering ship keeps a whole fleet at home
+- Docs: the notes on `CanAttackWithPoolUnits` and `NavalAttack` say how a place is chosen. Nothing says that a unit in the group can make the test fail everywhere.
+- Tested on 2026-12-26, build 124758, on Skaro and Bayrange, with Harrow's Exiles against Q-Uber's. The naval template takes `Naval & Offense & Mobile`. With Skiffs (`t_hover_skiff`, types `Naval` and `Hover`) in the pool the test failed at every check in six
+  games of 700 s. Without them, and with Crocs and Mortars only, it passed at nearly every check in four. With Hardtacks (`WaterHover`) it failed for up to 48 s at a time. The numbers are in [testing.md](testing.md).
+- Not known: why. The Skiff's way over land and the ships' way over water may have no common start.
+- What it means for an author: leave `Hover` out of a naval template (`Naval & Offense - Hover`), and give hovering ships a group of their own.

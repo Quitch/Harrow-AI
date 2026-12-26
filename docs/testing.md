@@ -123,6 +123,16 @@ personality and AI folder of both armies were read from every running game.
 | m2c | Q-Uber | Hybrid | 35-13 | 73% | Held |
 | m2c | Q-Uber | Orbital | 31-16 of 47 | 66% | Held. One game reached the runner's limit and wasn't played again |
 
+With a faction, both sides play it:
+
+| Version | Faction | Opponent | Type | Won-lost-drawn | Score | Milestone |
+|---|---|---|---|---|---|---|
+| b2 | Bugs | Q-Uber | Land | 39-9 | 81% | Yes, 2026-12-26 |
+| b3 | Bugs | Q-Uber | Land | 38-10 | 79% | Held |
+| b3 | Bugs | Q-Uber | Hybrid | 37-11 | 77% | Yes, 2026-12-26 |
+| l3 | Legion | Q-Uber | Land | 42-6 | 88% | Yes, 2026-12-26 |
+| l3 | Legion | Q-Uber | Hybrid | 34-14 | 71% | Yes, 2026-12-26 |
+
 - **m2b** is m2a with the four changes that screen s2 found, and a factory limit of its own for systems with one planet. It holds all six milestones, so it is the
   version in `develop`. Against Q-Uber it scored 68% over the 144 games. SHA-256 `9897da8beb21e04d05c75e3b0a69d65231e4a882189c5dacf477105feb1b4207`.
 - **Its weakest maps against Q-Uber:** both games lost on Maginot, Devil's Causeway, and Blitz (Land), one of four won on Gargantuan (Hybrid), and one of six on EVAK
@@ -1204,6 +1214,388 @@ Other things seen in recordings of m2c on systems with several planets:
 - **An army can wait behind another planet's link.** Teleporters link one to one, and the AI sends an army to the one nearest the target planet's main base. In one game 866 units
   waited on a third planet because the teleporter at home stayed linked to another planet. A second teleporter at home (`gate_two`) didn't clear the queues.
 - **Teleporters lose power.** In some intervals of two minutes the energy store is empty 40 to 77% of the time, and a teleporter needs full power.
+
+## Legion, Bugs, and Exiles
+
+From 2026-12-26 on, on build 124758. Both sides play the same faction. The Bugs' research isn't enforced by the engine, only by the player's build bar. Harrow keeps to the players' rules and
+builds no unit that needs research which it hasn't done.
+
+**First games.** Version f1 is m2d with the three factions added (`races=legion+bugs+exiles`). Against Absurd, on Haze and Lost Temple from one seat, it won
+five of six: the Bugs lost on Lost Temple. Against Q-Uber on eight
+Land and Hybrid maps (Canyon, Riptide, Haze, Bayrange, Tropics, Skaro, Line, and Meso), from both seats:
+
+| Faction | Won-lost | Score |
+|---|---|---|
+| Legion | 10-6 (Land 7 of 8, Hybrid 3 of 8) | 62% |
+| Bugs | 3-13 | 19% |
+| Exiles | 1-15 | 6% |
+
+What the samples of those 48 games show:
+
+- **The Bugs drown in fabbers.** They have 18 at 600 s, and Q-Uber 7, and by 300 s they spent 3.3 thousand metal on them against 0.8. The entry that keeps two tank fabbers counts tanks, and the Bugs' only land
+  fabber is a bot, so the entry never stopped. It is off for them now (`vfab=0`).
+- **Harrow builds more extractors than Q-Uber and loses far more.** Lost by 600 s: Legion 8.2 against 3.3, the Exiles 10.3 against 4.0, the Bugs 13.4 against 1.4. Base-game units lose as many (8 to 10), but then
+  Q-Uber loses 5 to 7. In 1,083 older games (series p9g, p10g, q2, and q3), none of 32 changes moved it by more than 1.3.
+- **An Exiles' extractor grows.** It gives 5 metal a second, after 122 s 7, and after another 152 s 9. An extractor that is lost early therefore costs more. In the samples each step looks like a lost unit and a new one.
+  (This used to say that their advanced extractor, at 1,300 metal for 10 a second, is hardly worth its price. That was wrong: it stands on the same spot as the basic one, which keeps working, so it pays for itself in 130 s, and
+  the base game's in 114.)
+
+**Series fe1** (Exiles, 96 games to 1,500 s on Canyon, Haze, Tropics, Line, Castle, and Hyde): 17 won, 18%, although the state at ten minutes gives them 61% by the measure made from base-game matches. So they
+lose the later game.
+
+| Change | Settings | Score | Standing metal against Q-Uber's |
+|---|---|---|---|
+| More Hellnews | `inferno=0.5` | -6% ±7 | -0.03 ±0.10 |
+| Some Roamers | `more=Roamer:0.3` | -2% ±7 | -0.10 ±0.10 |
+| Fewer Tins, so more Cubs | `spark=0.2` | -2% ±7 | +0.03 ±0.10 |
+| More Hunters | `gren=0.4` | -6% ±7 | -0.05 ±0.10 |
+| Equal numbers of bot and tank factories | `heavy=1.0` | -15% ±7 | -0.27 ±0.10 |
+
+**A bench for units** (`tools/duel.py`). Two groups that cost the same are dropped 130 apart on open ground, on flat Land maps, and Harrow leads both, with no income. Each pair fights four times, from both seats at the same place. The
+number is the share of its metal that a unit's group keeps, less the share that the other keeps, as the mean over its opponents. It says nothing about towers, terrain, or a mixed army, so a change still needs
+a series.
+
+**A mistake in it, found on 2026-12-26:** the two seats changed the armies, but the first group always stood on the same side of the spot, so a better side counted for it in every fight. `drops()` changes the side
+with the seat now. Every row of a table had the same bias, against the same opponents. The mixes that the Exiles' and Legion's settings come from were repeated with the fix, and their order is the same. The table
+of single units below was not repeated.
+
+| Faction | Basic units, 3,000 metal a side | Advanced units against basic ones, 6,000 metal a side |
+|---|---|---|
+| Base game | Ant +0.49, Spark +0.46, Dox +0.27, Drifter +0.04, Grenadier -0.50, Inferno -0.75 | not tested |
+| Legion | `l_tank_shank` +0.46, `l_assault_bot` +0.34, `l_sniper_bot` +0.13, `l_hover_tank` -0.17, `l_mortar_tank` -0.36, `l_shotgun_tank` -0.40 | `l_riot_bot` +0.64, `l_tank_laser_adv` +0.20, `l_tank_swarm` +0.01, `l_bot_artillery_adv` -0.45, `l_bot_artillery` -0.63, `l_tank_heavy_armor` -0.76 |
+| Bugs | `bug_belcher` +0.48, `bug_needler` +0.46, `bug_grunt` -0.02, `bug_ripper` -0.45, `bug_gren` -0.47 | `bug_crusher` +0.59 (needs research), `bug_scorcher` +0.50, `bug_manticore` -0.19, `bug_sniper` -0.26, `bug_boomer_big` -0.42, `bug_hydra` -0.49 |
+| Exiles | `tin` +0.45, `can` +0.29, `lightning` +0.16, `hunter` +0.04, `roamer` -0.36, `tank_wheel` -0.57 | `stalker` +0.83, `tank_gattling` +0.79, `tank_heavy_adv` +0.15, `tripod` -0.04, `luddite` -0.07, `hail` -0.56, `torch` -0.84, all without a detector: see below |
+
+Two mistakes in the Exiles' table came out of it. Their main advanced tank was the Hail, and advanced tanks waited for five advanced extractors. Now it is the Gattling, nothing waits, and they build no
+advanced extractors. A Gattling's type says anti-air, so the attack groups have a line of their own for it.
+
+**Series fe2 and fe2b** (Exiles, Canyon, Hyde, Castle, Bayrange, Skaro, and Meso, to 1,500 s). fe2 was a mistake of mine and counts for nothing: without the name `AdvancedMetalExtractor` in its unit map an
+army builds no extractors at all, and 17 games were lost before I saw it. `lint.py` checks both names now. fe2b won 10 of 96 (Land 20%, Hybrid 1%), and no change helped:
+
+| Change | Settings | Score | Standing metal against Q-Uber's |
+|---|---|---|---|
+| Advanced factories early | `adv_mex=14 adv_one=16` | -2% ±5 | -0.12 ±0.08 |
+| Half of the advanced tanks are Stalkers | `more=Stalker:0.5` | -4% ±5 | about 0 |
+| No Hellnews | `inferno=0` | +2% ±5 | +0.14 ±0.08 |
+| Fewer bot factories | `heavy=0.15` | 0% ±5 | +0.07 ±0.08 |
+| More factories and power | `fac_per_mex=0.4 pw_mex=0.7` | -4% ±5 | about 0 |
+
+On Land, Harrow's army is ahead until 600 s (14.4 thousand metal standing against 9.5) and the games are lost after that. The reason is in the unit specs: **the Stalker and the mines that the Hail lays can only be
+seen by a unit with mine vision**, and Harrow's Exiles had none. The Meerkat (100 metal) has it, within 150. On the bench:
+
+| Stalkers against | with half of the metal | with a quarter |
+|---|---|---|
+| Bolts | +0.53 | +0.46 |
+| Bolts, and 5% of the metal in Meerkats | -0.99 | -1.00 |
+| Tins, and 10% in Meerkats | -0.95 | -0.98 |
+| Cubs, and 10% in Meerkats | -0.06 | -0.18 |
+
+So the advanced units were on the bench again, with 6% of the metal in Meerkats on both sides (8,000 metal a side, against Bolts, Tins, Cubs, and Gattlings): `tank_gattling` +0.51, `luddite` +0.36, `tank_heavy_adv`
++0.19, `stalker` -0.63, `hail` -0.98. The Stalker is only good against an army without eyes.
+
+On Hybrid maps the economy loses the games: 16 extractors against 24 at 600 s, and 29 thousand metal of army built against 36.
+
+**Series fe3** (Exiles, the same six maps): 13.5 of 92 games, 15% (Land 23%, Hybrid 6%).
+
+| Change | Settings | Score | On Land | On Hybrid |
+|---|---|---|---|---|
+| Meerkats in the army | `more=Meerkat:0.08` | +8% ±7 | +21% ±11 | -7% ±6 |
+| Advanced factories early | `adv_mex=12 adv_one=14 guns2=4 hands2=1` | -10% ±7 | -17% ±11 | -3% ±7 |
+| No Hellnews | `inferno=0` | -2% ±7 | -12% ±11 | +10% ±6 |
+| Fewer Hardtacks and Scillas, so more Crocs | `frig=0.15 subs=0.15` | +5% ±7 | +8% ±11 | +1% ±7 |
+| More aircraft | `air_more=0.6` | +6% ±7 | +4% ±11 | +8% ±7 |
+
+Q-Uber's army changes from basic units to Stalkers, Hails, and Luddites from 600 s on. Harrow's stays basic: at 1,020 s almost half of its 36 thousand metal is Bolts. "Advanced factories early" bought about five Gattlings with half of
+the basic army. So the bench got two armies like the ones that Harrow meets, for ten and for seventeen minutes, and ten mixes of Harrow's own against them, with 10,000 metal a side and 5 to 8% of it in Meerkats.
+In brackets, the result with the fair sides, eight fights for each number:
+
+| Mix | against the army at ten minutes | at seventeen |
+|---|---|---|
+| what Harrow builds now | -0.36 (-0.30) | +0.45 (+0.48) |
+| Bolts | -0.34 (-0.30) | +0.56 (+0.52) |
+| Tins | -0.47 | -0.26 |
+| Cubs | -0.29 | -0.33 |
+| Bolts and Gattlings | -0.42 (-0.23) | +0.55 (+0.57) |
+| **Bolts and Luddites** | **+0.23 (+0.15)** | **+0.65 (+0.64)** |
+| Bolts, with 35% Luddites | +0.05 | +0.60 |
+| Bolts, with 20% Luddites | -0.17 | +0.53 |
+| **Luddites only** | **+0.07 (+0.30)** | **+0.78 (+0.85)** |
+
+The Gattling was the wrong choice, although it had won on the bench against basic units. The Luddite comes from the advanced bot factory, which Harrow never built. `works2=bot` makes that factory the advanced one.
+
+In four games recorded in the client, Harrow lost 62 extractors between 200 and 700 s, and Q-Uber 30. None of Harrow's army stood within 150 of 47 of them. In the last record before the loss, one or two enemy units were within 130 of 22 (mostly
+Cubs, Bolts, and Hellnews), three or more of 18, and none of 22.
+
+**Series fe4** (Exiles with Meerkats, the same six maps): 19.5 of 95 games, 21% (Land 35%, Hybrid 5%).
+
+| Change | Settings | Score | On Land | On Hybrid |
+|---|---|---|---|---|
+| The advanced bot factory early, for Luddites | `works2=bot hands2=1 guns2=4 adv_mex=16 adv_one=18` | -9% ±6 | -8% ±11 | -10% ±5 |
+| Towers beside extractors | `tower=0.3 tower_gap=50` | -1% ±6 | 0% ±11 | -3% ±5 |
+| Larger attack groups | `att_min=10` | +3% ±6 | +12% ±11 | -6% ±5 |
+| More aircraft | `air_more=0.6` | +9% ±6 | +17% ±11 | +2% ±5 |
+| More fabbers | `fab_early=6 fab_free=6 fab_max=10` | +10% ±6 | +8% ±11 | +11% ±5 |
+
+An early advanced factory costs more than it brings, whatever it builds. On Land both sides trade evenly until 780 s, and Q-Uber's advanced army decides the game after that. On Hybrid maps Harrow falls behind before 540 s (44 thousand metal
+spent against 52). At 600 s it has 2.2 thousand metal in Hardtacks, which shoot mostly at aircraft, against 0.4, and three land fabbers against seven.
+
+**Series fe5** (Exiles with Meerkats, more aircraft, more fabbers, and `att_min=10`; the same six maps): 22.5 of 96 games, 23% (Land 41%, Hybrid 6%).
+
+| Change | Settings | Score | On Land | On Hybrid |
+|---|---|---|---|---|
+| Still more fabbers | `fab_early=9 fab_free=9 fab_max=14` | +1% ±6 | -6% ±11 | +8% ±6 |
+| Fewer sea factories and Hardtacks | `sea_max=2 sea_share=0.25 frig=0.1` | +7% ±6 | +19% ±11 | -4% ±6 |
+| One air fabber | `air_fab=1 dive=2` | -11% ±6 | -23% ±11 | 0% ±6 |
+| The advanced bot factory from 24 extractors on | `works2=bot hands2=1 guns2=4 adv_mex=24 adv_one=26` | +9% ±6 | +19% ±11 | 0% ±6 |
+| Attack groups of 20 | `att_min=20` | -1% ±6 | -2% ±11 | 0% ±6 |
+
+The advanced bot factory pays from 24 extractors on, and not at 16. On Hybrid maps none of the changes of fe3, fe4, and fe5 gets Harrow anywhere.
+
+**Series fb1, and why the Bugs lost.** Five changes to the Bugs on the same six maps, stopped after 61 of 96 games with 13.5 won (22%). Q-Uber had twice their extractors at 780 s (28 against 15), although Harrow's
+army was larger and killed twice what it lost. A game recorded in the client showed all 419 of its units at home at 749 s while groups of two to five enemy units took the extractors.
+
+The log of the attack entries gave the reason: `CanAttackWithPoolUnitsLand` passed in about 3% of the checks, against nearly all of them for the base game, Legion, and the Exiles on the same map. A higher `neural_data_mod`
+(1.5, 2, and 3) didn't change that. **The army had no scouts.** The Bugs' air scout can't be built, so my table had no unit for the role, and the entry for land scouts was off for every
+faction. An army that has seen nothing has nowhere to attack. With two Runners (`eyes_land=2`) the test passes on nearly every check, and `build.py` stops for a faction without scouts now.
+
+So fb1's results are for a blind army, and count for little: more Belchers (`more=Belcher:0.6/Bombardier:0`) +12% ±9, more factories (`fac_per_mex=0.4`) +17% ±9, less power +9% ±9, more bot factories (`heavy=0.7`) -13% ±9,
+advanced factories early -4% ±9. Series fb2 repeats them.
+
+**Series fb2** (Bugs with two Runners, the same six maps, stopped after 36 of 96 games because the answer was clear): 30 won, **83%**. Land 14.5 of 20, Hybrid 15.5 of 16.
+
+| Change | Settings | Score | On Land |
+|---|---|---|---|
+| More Belchers, no Bombardiers | `more=Belcher:0.6/Bombardier:0` | +11% ±10 | +26% ±16 |
+| More factories | `fac_per_mex=0.4` | -6% ±11 | -16% ±19 |
+| Less power | `pw_mex=0.4 pw_cap=0.65` | -11% ±10 | -25% ±18 |
+| Fewer bot factories | `heavy=0.15` | 0% ±11 | +5% ±19 |
+| Advanced factories early | `adv_mex=16 adv_one=18 guns2=4 hands2=1 hold2=0` | -17% ±10 | -25% ±18 |
+
+So two scouts were worth about 60 percentage points. More Belchers stay, as the bench and the series agree on them. Nothing else changes.
+
+**The Bugs on Orbital maps:** eight maps, both seats, to 60 minutes: won 8, lost 3, drawn 2 (69%). Three more games ran out of memory and count for nothing. The two draws, on EVAK-TWO, needed 3 to 4 GB each.
+
+**Legion's mix on the bench**, against armies like the ones that Harrow meets at 10 and at 16 minutes, 10,000 metal a side. In brackets, the result with the fair sides, eight fights for each number:
+
+| Mix | at ten minutes | at sixteen |
+|---|---|---|
+| what Harrow builds now (Shanks, `l_mortar_tank`, `l_shotgun_tank`, `l_assault_bot`) | -0.25 (-0.15) | -0.71 (-0.71) |
+| Shanks | +0.27 (+0.37) | +0.05 (+0.13) |
+| Shanks and `l_assault_bot` (30%) | +0.04 (+0.18) | +0.02 (-0.11) |
+| Shanks and `l_mortar_tank` | -0.06 | -0.70 |
+| Shanks and `l_shotgun_tank` | -0.09 | -0.52 |
+| Shanks and `l_tank_laser_adv` | +0.33 | +0.11 |
+| **Shanks and Riot Bots** | **+0.44 (+0.59)** | **+0.56 (+0.49)** |
+
+So the mortar and shotgun tanks go (`more=Mortar:0 inferno=0`), and series fl1 starts from there.
+
+**Series fl1** (Legion without those two, Canyon, Hyde, Castle, Bayrange, Skaro, and Meso): 67 of 95 games, **71%** (Land 84%, Hybrid 56%).
+
+| Change | Settings | Score | On Land | On Hybrid |
+|---|---|---|---|---|
+| The advanced bot factory, for Riot Bots | `works2=bot hands2=1 guns2=4 hold2=0 adv_mex=22 adv_one=24` | -5% ±8 | +6% ±9 | -16% ±12 |
+| Fewer bot factories | `heavy=0.15` | +7% ±8 | +6% ±9 | +8% ±13 |
+| More aircraft | `air_more=0.6` | -1% ±8 | +10% ±9 | -12% ±13 |
+| More fabbers | `fab_early=6 fab_free=6 fab_max=10` | -10% ±7 | -2% ±9 | -18% ±12 |
+| Larger attack groups | `att_min=10` | -1% ±8 | -10% ±9 | +8% ±13 |
+
+None of them is clear of chance. `heavy=0.15` is the only one that points the same way on both kinds of map and at ten minutes.
+
+**The Bugs' first milestone games** (`b2`: two Runners, more Belchers, no Bombardiers; the development maps, from both seats, to 60 minutes): 39 of 48 on Land, **81%, a milestone**. On Hybrid 28 of 48, 58%: 0 of 4 on Riptide and 0 of 4
+on Fractured Islands, and 28 of 40 on the other ten.
+
+**Why the Bugs lost on the islands: they were blind there too.** The two Runners come from a land factory, and those bases have no room for one. In a game recorded on Fractured Islands, Harrow had 75 warships at 741 s, all within 400 of
+its first factory, and Q-Uber had 38, of which 12 were further out. `CanAttackWithPoolUnits` failed most of its checks from 120 s on. With `eye_wing=2`, two fighters scout where there is no scout. In two games each on the two maps, stopped at
+700 s:
+
+| | Extractors at 300, 480, and 690 s | Q-Uber's |
+|---|---|---|
+| no scouts (Fractured Islands only) | 11.5, 11, 11.5 | 13, 19.5, 30 |
+| `eye_wing=2` | 11.2, 15.5, 19.5 | 11.2, 13, 11 |
+
+**The Exiles' ships that can't attack together.** In debug games on Skaro and Bayrange, to 700 s, the same test for the fleet, once it had three ships:
+
+| Ships | For how long the fleet's attack test failed |
+|---|---|
+| Crocs and Mortars | not at all in three of four games, and 6 s in the fourth |
+| the same, and 10% Scillas | not at all in four games |
+| the same, and 10% Hardtacks | not at all in one game, and 6, 29, and 48 s in three |
+| Crocs, 40% Hardtacks, 30% Scillas: Harrow's until now | 72 and 8 s in two games |
+| any mix with a Skiff | **always, in all six games** |
+
+The Skiff hovers, and the Hardtack has a type for hovering on water. The fleets of the base game, Legion, and the Bugs never failed a check on these two maps, two games each. So the Skiff is out, although it was the best ship on the
+bench. There, on six places in open water where equal fleets fight evenly,
+6,000 metal a side against a fleet like Q-Uber's (45% Crocs, 28% Scillas, 14% Roamers, 7% Hardtacks, and 6% Mortars), 12 fights each:
+
+| Ships | Result |
+|---|---|
+| Hardtacks | -0.94 |
+| Scillas | -0.78 |
+| Crocs and Hardtacks | -0.35 |
+| the same fleet as the enemy | -0.05 |
+| Crocs | +0.21 |
+| Mortars | +0.32 |
+| Skiffs | +0.40 |
+| **Crocs and Mortars** | **+0.40** |
+| Crocs, Skiffs, and Mortars | +0.44 |
+
+A bench at sea needs a check of its places first: a fleet against itself. On Skaro, and on 11 of 21 places tried on five maps, one side's ships all died within ten seconds or the two never met.
+
+**Harrow loses many more fabbers than Q-Uber with every faction.** By 540 s, the mean for each game:
+
+| Games | Land fabbers lost | Q-Uber's | Air fabbers lost | Q-Uber's | Ship fabbers lost | Q-Uber's |
+|---|---|---|---|---|---|---|
+| Base game, Land (m2c1) | 3.1 | 2.5 | 2.2 | 0.7 | 0 | 0 |
+| Base game, Hybrid (m2c1) | 1.8 | 1.5 | 1.6 | 0.6 | 0.9 | 0.7 |
+| Legion, Hybrid (fl1) | 3.9 | 0.9 | 0.5 | 0.2 | 0.3 | 0 |
+| Bugs, Riptide and Fractured Islands | 0 | 0 | 6.1 | 0.2 | 3.8 | 0.4 |
+| Exiles, Hybrid (fe5) | 7.4 | 0.8 | 1.8 | 0.2 | 1.4 | 0.1 |
+
+The documentation gives a possible reason: a fabber on `AreaBuild` walks straight to each spot of its round, and with the default task it takes a safe way. `mine_safe=10` changes from one to the other at ten extractors. **It isn't the
+reason.** In fe7 the losses by 540 s were the same with it and without it (land fabbers 9.5 and 10.6, air fabbers 4.8 and 4.5), and in fb4 too.
+
+**Series fe7** (Exiles with the new fleet, `att_min` back at its default, and the advanced bot factory from 24 extractors on; Bayrange, Skaro, Meso, Shard, Kelvin, and Riptide, all Hybrid), stopped at 55 of 96 games to ask better questions: 4 won, 7%.
+
+| Change | Settings | Score | Standing metal against Q-Uber's | Chance at ten minutes |
+|---|---|---|---|---|
+| Default task for extractors from ten on | `mine_safe=10` | +11% ±7 | -0.08 ±0.11 | 0% ±7 |
+| Some Scillas | `subs=0.1` | +4% ±7 | +0.05 ±0.10 | +2% ±7 |
+| Hover tanks that raid alone | `rovers=8` | 0% ±7 | -0.23 ±0.10 | -13% ±7 |
+| Larger fleets | `fleet_min=6 fleet_pool=8` | +4% ±6 | -0.06 ±0.10 | -3% ±7 |
+| Towers beside extractors | `tower=0.25 tower_gap=50` | +4% ±7 | +0.02 ±0.10 | +5% ±7 |
+
+Until 300 s both sides spend the same metal on Skaro, Bayrange, and Meso (16.7 thousand), but not on the same things. Harrow has twice as much in fabbers (2.4 against 1.1) and more than four times as much in towers (0.9 against 0.2), and less in the
+army (3.3 against 3.9) and in aircraft (0.5 against 1.8). At 540 s it has spent 44.3 thousand against 51.9.
+
+**Series fb4** (Bugs with `eye_wing=2`; planned for Riptide, Fractured Islands, Pacific, Outreach, Meso, and Clutch II, and stopped after 43 of 96 games, all on the first three): 16 won, 37%. With `eye_wing=2` Harrow won 9 of 16 on Fractured
+Islands, where it had lost all four milestone games, and 3 of 16 on Riptide.
+
+| Change | Settings | Score | Standing metal against Q-Uber's | Chance at ten minutes |
+|---|---|---|---|---|
+| Default task for extractors from ten on | `mine_safe=10` | +9% ±14 | +0.28 ±0.26 | +4% ±11 |
+| Fighters before more air fabbers | `sky_sea=6` | +11% ±14 | +0.24 ±0.25 | -3% ±11 |
+| Larger fleets | `fleet_min=6 fleet_pool=8` | -17% ±14 | -0.50 ±0.24 | -22% ±10 |
+| Ships up to 30% of the land army, not 10% | `lake=0.3` | +2% ±14 | +0.07 ±0.25 | +4% ±11 |
+| Fewer fabbers | `wet_fab=3 air_fab=2` | -14% ±14 | -0.10 ±0.26 | -18% ±10 |
+
+Fewer fabbers and larger fleets are the wrong way. Nothing is adopted, and `eye_wing=2` is the default for every version that has a faction in it.
+
+**The Bugs' Hybrid milestone** (`b3`, which is `b2` with `eye_wing=2`; 48 games against Q-Uber on the development maps, to 60 minutes): 37 won, 11 lost, **77%, a milestone**. All four games on Fractured Islands are won now. Riptide and
+Pacific are still 1 of 4 each, and Clutch II is 2 of 4. On Land, b3 holds what b2 reached: 38 of 48, 79%, and no map lost from both seats.
+
+**Legion's milestones on Land and Hybrid maps** (`l3`: fl1's base with `heavy=0.15 frig=0.1`; 48 games of each type against Q-Uber on the development maps, to 60 minutes): **Land 42 of 48, 88%, and Hybrid 34 of 48, 71%.** Both games on Hyde are
+lost, and Skaro is 1 of 4. The other Hybrid maps are 2 to 4 of 4.
+
+**Where the lost fabbers and extractors stand.** Two games on Skaro and Bayrange were recorded in the client with a step of six seconds, to 800 s. On Bayrange, 14 of the 15 fabbers and 29 of the 32 extractors that Harrow lost had fewer than three
+units of its own army within 150. The enemies in range were single Skiffs, Roamers, and Scillas, and small groups of Bolts. On Skaro it was 6 of 10 and 16 of 18, and there fighters and bombers killed the fabbers. Harrow's army was small
+until 420 s (15 units against 32 on Bayrange), and after that large, and standing at home: 50 of 70 units within 140 of its first factory, in one to three groups. Q-Uber's was in 10 to 16 small groups all over the map. Series fe8 tries small
+groups and patrols.
+
+**Series fe8** (the Exiles' version e7; Canyon, Hyde, Castle, Bayrange, Skaro, and Meso), stopped after 71 of 96 games because nothing helped: 20 won, 28% (Land 38%, Hybrid 9%).
+
+| Change | Settings | Score | On Land | On Hybrid |
+|---|---|---|---|---|
+| Attack groups of at most six | `band_max=6` | 0% ±10 | +8% ±13 | -19% ±9 |
+| Five patrols of three | `picket=5 picket_n=3` | -23% ±9 | -25% ±13 | -17% ±11 |
+| Four early fabbers, not six | `fab_early=4 fab_free=4` | -8% ±10 | -21% ±13 | +17% ±12 |
+| Advanced factories sooner | `adv_mex=18 adv_one=20` | -8% ±10 | -12% ±13 | 0% ±12 |
+| Bombers leave in groups of eight | `rain=8` | -17% ±10 | -25% ±13 | 0% ±12 |
+
+So neither small groups nor patrols are the answer to the raiders. A patrol takes units from the army and doesn't meet them.
+
+**Where the Exiles' metal goes** (thousands, as finished units up to that time, means of the games of fe8, both sides). On Hybrid maps, 23 games:
+
+| | At 300 s: all | army | fabbers | towers | At 540 s: all | army | At 720 s: all | army |
+|---|---|---|---|---|---|---|---|---|
+| Harrow | 18.5 | 5.0 | 2.4 | 0.8 | 52.4 | 23.5 | 82.0 | 43.7 |
+| Q-Uber | 18.2 | 7.1 | 1.1 | 0.2 | 57.1 | 29.3 | 99.0 | 55.7 |
+
+Harrow puts metal into fabbers with every faction, and with the base game and the Bugs it has the larger economy at 540 s for it (48.9 against 44.4, and 46.2 against 42.1). With the Exiles it doesn't. Without the steps of growth, it has lost about
+7.7 extractors by then, and Q-Uber 1.7, and an Exiles' extractor that survives is worth twice a new one. In the fights both sides lose the same.
+
+On Land, 48 games, the armies are equal to 960 s and lose the same (50 against 48 at 960 s). Q-Uber wins with its economy: at 960 s it has put 10.1 thousand into 7.1 advanced extractors, and at 1,200 s 17.2 thousand, and has made 242 thousand of
+metal into units against 184. **Harrow's Exiles never build one**, because their table had `deep_n=0`, from the mistake about its price.
+
+**Series fe9** (the Exiles' version e7 with twelve changes to the opening; six Land and eight Hybrid maps, 448 games to 640 s): the change in the standing metal against Q-Uber's, and in the chance to win that the state at ten minutes gives.
+One standard error is 0.03 and 2.6%.
+
+| Change | Settings | Standing metal | Chance | On Land | On Hybrid |
+|---|---|---|---|---|---|
+| **No Hellnews** | `inferno=0` | **+0.09** | **+7.8%** | +10.3% | +5.8% |
+| **No early towers** | `tower=0` | +0.04 | **+5.8%** | +9.6% | +2.9% |
+| Attack groups of at most six | `band_max=6` | +0.04 | +3.0% | +5.4% | +1.2% |
+| Fewer Tins | `exiles.spark=0.2` | +0.01 | +3.0% | +5.8% | +0.9% |
+| Two scouts in the air | `eyes=2` | +0.01 | +2.9% | +0.7% | +4.6% |
+| A land scout first | `exiles.eyes_land=1` | +0.01 | +1.2% | -1.3% | +3.0% |
+| The air factory at two extractors | `air_mex=2` | +0.01 | +0.5% | +2.3% | -0.9% |
+| Three fighters before more air fabbers | `wing=3` | +0.02 | +0.5% | -3.6% | +3.5% |
+| Fewer bot factories | `heavy=0.15` | 0.00 | -0.3% | +0.3% | -0.7% |
+| Fewer sea factories | `sea_max=2 sea_share=0.25` | +0.01 | -1.0% | -3.9% | +1.2% |
+| More factories | `fac_per_mex=0.4` | +0.01 | -1.9% | -1.7% | -2.0% |
+| Four tanks before fabbers | `guns_1st=4` | -0.03 | -2.4% | -4.6% | -0.8% |
+
+`guns_1st` held the fourth fabber back only until the sixth extractor. It and `picket` of fe8 are out of the generator now, and in the history at 214311f.
+
+The first two are adopted. Knowing the enemy sooner doesn't help, and neither does an army before fabbers. The chance is measured on base-game matches, and is far too high here: 68% on Land and 47% on Hybrid maps, where e7 won 38% and 9% of its
+whole games. So the Exiles lose after ten minutes, and that fits the account above: Q-Uber has advanced extractors from then on.
+
+In four trial games with `deep_n=5`, the first advanced extractor stood at 1,321 s with the advanced factory from 26 extractors on and four Luddites before the first advanced fabber, and at 720 and 840 s with 18 extractors and the fabber first.
+
+**Series fe10** (e7 without Hellnews and early towers, and with `deep_n=5`; Canyon, Hyde, Castle, Bayrange, Skaro, and Meso; 96 whole games): 36 points, **38%: Land 28 of 48, 58%, and Hybrid 8 of 48, 17%**. e7 had 28% in fe8 (38% and 9%).
+
+| Change | Settings | Score | On Land | On Hybrid |
+|---|---|---|---|---|
+| Advanced factories sooner | `adv_mex=18 adv_one=18` | **-19% ±9** | -21% ±13 | -17% ±11 |
+| The first advanced fabber before four Luddites | `exiles.guns2=0` | 0% ±9 | +8% ±13 | -8% ±11 |
+| Three advanced fabbers, not one | `exiles.hands2=3` | -4% ±9 | 0% ±13 | -8% ±11 |
+| Attack groups of at most six | `band_max=6` | -4% ±9 | -8% ±13 | 0% ±11 |
+| Two scouts in the air | `eyes=2` | +6% ±9 | +12% ±13 | 0% ±11 |
+
+The base is adopted, and `eyes=2` with it, because every measure of fe9 and fe10 has it above zero. The advanced factories stay at 24 extractors.
+
+**What Harrow loses on the Hybrid maps** (means of the 48 games of fe10):
+
+| | At 300 s: made | fabbers | lost | At 540 s: made | fabbers | lost | extractors | At 780 s: made | fabbers | lost |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Harrow | 18 | 10.7 | 1.3 | 50 | 10.1 | 8.5 | 18.3 | 89 | 9.4 | 16.2 |
+| Q-Uber | 18 | 5.8 | 0 | 56 | 9.3 | 0.8 | 22.6 | 113 | 11.0 | 3.5 |
+
+("Made" is in thousands of metal, as finished units.) Up to 540 s Harrow wins the fights: it loses 10 thousand of army, and Q-Uber 15.2. But its fabbers die ten times as often, of every kind, while Q-Uber's work unharmed, and from 540 to 780 s Q-Uber makes 57
+thousand to Harrow's 39. Harrow raids nobody: its army marches in one to three groups. The next series tries armed scouts (`prowl`): pairs of light bots with the task `Scout`. Such a group never goes back to the pool, so the threat response at home
+can't call it off, it needs no known enemy, and it looks at metal spots first.
+
+**No attack before the first enemy is known.** All attack entries ask for `EnemySurfacePresenceOnPlanet`. In debug games of e7 against Q-Uber, until 330 or 420 s, it was false until these times:
+
+| Scouts | Skaro | Bayrange | Canyon | Meso |
+|---|---|---|---|---|
+| one in the air (e7), the first test | 245 | 125 | 180 | not played |
+| the same again | 123 | 120 | 157 | 211 |
+| the same, and scouts don't look at metal spots first (`spots=0`) | 240 | 181 | 189 | 272 |
+| two in the air (`eyes=2`) | 125 | 99 | 151 | 300 |
+| one on land and one in the air (`exiles.eyes_land=1`) | 121 | 30 | 154 | 92 |
+
+One game for each number. The first army of 10 to 24 units waits at home for that long. Harrow's Exiles have their first air factory at 159 s and the first scout at 186 (medians of 45 games of fe8), because the factory waits for
+four extractors and comes after power.
+
+**The other factions' ships on the bench**, on the same six places, 6,000 metal a side, against a fleet like Q-Uber's:
+
+| Legion, against 50% destroyers, 35% submarines, and 15% frigates | Result |
+|---|---|
+| Destroyers | +0.37 |
+| Submarines | +0.12 |
+| A third of each: Harrow's | -0.15 |
+| Frigates | -0.95 |
+
+| Base game and Bugs, against 40% frigates, 35% submarines, and 25% destroyers | Result |
+|---|---|
+| Submarines | +0.45 |
+| Frigates | +0.37 |
+| Destroyers and submarines | +0.31 |
+| Frigates and submarines | +0.25 |
+| Destroyers | -0.33 |
+| `sea_scout` | -0.58 |
+
+So Legion gets fewer frigates (`frig=0.1`). The base game's shares stay as they are, because its version is the one that beat Q-Uber.
 
 ## Settings of the recent versions
 

@@ -7,6 +7,7 @@ import unittest
 import zipfile
 from unittest import mock
 
+import duel
 import games
 import play
 import stats
@@ -24,7 +25,7 @@ class Logs(unittest.TestCase):
         for lost, result in (((True, False), "B"), ((False, True), "A"), ((True, True), "draw"), ((False, False), "draw")):
             with self.subTest(result):
                 out, samples = play.read_log(ended(*lost))
-                self.assertEqual((out["result"], out["t"], out["stats"], len(samples)), (result, 700, {"n": 1}, 1))
+                self.assertEqual((out["result"], out["t"], out["stats"], len(samples), out["both_dead"]), (result, 700, {"n": 1}, 1, all(lost)))
 
     def test_a_match_that_never_ended(self):
         self.assertEqual(play.read_log(LOG)[0]["result"], "void")
@@ -101,6 +102,36 @@ class Matches(unittest.TestCase):
         with mock.patch.dict(os.environ, {"HARROW_CORES": "0-7"}), mock.patch.object(play, "run_server") as run, self.assertRaises(ValueError):
             play.main(["--a", "v/mine", "--b", "Easy", "--maps", "Field", "--out", "never"])
         run.assert_not_called()
+
+    def bench(self, *args, unended=0):
+        """duel.py with a server that lets half of the tanks win, and leaves the first few fights without an end"""
+        tank, fights = UNITS + "land/tank/tank.json", []
+
+        def fake(line, log, *_):
+            with open(os.path.join(line[line.index("--download-dir") + 1].rstrip("\\"), "match.json"), encoding="utf8") as f:
+                drops = json.load(f)["match"]["drops"]
+            groups = [[path for army, path, _ in drops["units"] if army == side] for side in (0, 1)]
+            fights.append(groups)
+            samples = [{"t": t, "units": [{path: left(path, len(group)) for path in group} for group in groups]} for t, left in (
+                (20, lambda path, many: many), (40, lambda path, many: many // 2 if path == tank else 0))]
+            with open(log, "w", encoding="utf8") as f:
+                f.write("\n".join(["AIM sample " + json.dumps(sample) for sample in samples] + (ended(False, False)[-1:] if len(fights) > unended else [])))
+            return 0
+        said = io.StringIO()
+        with mock.patch.object(play, "run_server", side_effect=fake), contextlib.redirect_stdout(said):
+            duel.main(["tank", "--against", "fabber", "--lead", "v/mine", "--metal", "1200", "--at", "Field:300,400,0", "--jobs", "1", "--out", "bench", *args])
+        return said.getvalue(), fights
+
+    def test_a_fight_on_the_bench(self):
+        text, fights = self.bench("--repeat", "1")
+        self.assertEqual([sorted(map(len, groups)) for groups in fights], [[8, 12], [8, 12]])
+        self.assertNotEqual(*fights)   # both seats
+        self.assertIn("+0.50", text)
+
+    def test_a_fight_that_never_ended_does_not_count(self):
+        text, _ = self.bench("--repeat", "1", unended=2)
+        self.assertEqual(text.count("the fight never ended"), 2)
+        self.assertNotIn("+0.50", text)
 
     def test_faction_mods_are_mounted_first(self):
         entrants = play.Entrants(("qHard@legion",))

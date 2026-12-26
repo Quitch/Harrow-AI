@@ -195,8 +195,20 @@ class Factorials(unittest.TestCase):
         self.assertEqual(fact.lead([], 0, 1, units), 1.5)
         self.assertEqual(fact.lead([], 0, 0, units), -1.5)
         self.assertIsNone(fact.lead([{"t": 640, "units": [{}, {}]}], 0, 0.5, units), "a series of short games")
+        self.assertIsNone(fact.lead(samples, 0, 0.5, units), "undecided, and stopped before the second time")
+        self.assertIsNone(fact.lead(samples, 0, 0.5, units, (900, 660)), "in any order")
+        self.assertAlmostEqual(fact.lead(samples, 0, 0.5, units, both_dead=True), fact.math.log(4) / 2)
+        samples.append({"t": 780, "units": [{}, {}]})
         self.assertAlmostEqual(fact.lead(samples, 0, 0.5, units), fact.math.log(4) / 2)
         self.assertAlmostEqual(fact.lead(samples, 1, 0.5, units), -fact.math.log(4) / 2)
+        self.assertEqual(fact.lead(samples, 0, 1, units, (1500,)), 1.5, "later times, when the game is over")
+
+    def test_times_on_both_sides_of_the_draw(self):
+        for times in ((900, 1200), (960, 961)):
+            with self.subTest(times), self.assertRaisesRegex(SystemExit, "after --draw 960"):
+                fact.refuse_times(times, 960)
+        for times in ((780, 960), (1000, 1200)):
+            fact.refuse_times(times, 960)
 
     def test_a_series_finds_the_factor_that_wins(self):
         quiet(stats.main)

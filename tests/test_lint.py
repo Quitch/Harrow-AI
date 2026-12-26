@@ -69,6 +69,7 @@ class Verdicts(unittest.TestCase):
         cases = {
             "nothing builds its factory": lambda t: t["fabber_builds/hands"]["build_list"].pop(),
             "engine key missing": lambda t: units(t).pop("ControlModule"),
+            "unit map exiles needs both extractors": lambda t: units(t).update(ExilesBasicMetalExtractor=units(t)["BasicMetalExtractor"]),
             "no such unit": lambda t: units(t)["Tank"].update(spec_id="/pa/units/none.json"),
             "unknown types": lambda t: units(t)["Hands"].update(unit_types="Fabbers"),
             "matches no unit": lambda t: units(t)["Hands"].update(unit_types="Fabber & Tank"),

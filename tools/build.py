@@ -9,7 +9,7 @@ import re
 import shutil
 import sys
 
-from fabbers import Fabbers
+from fabbers import HEAVY_LAND, Fabbers
 from factories import Factories
 from platoons import Platoons
 from races import RACES, add
@@ -19,23 +19,26 @@ PARAMS = {
     "name": "Harrow", "path": "/pa/ai_harrow", "races": "", "dbg": "", "probe": 0,
     # the opening and basic fabbers
     "first": "tank", "open_mex": 3, "open_pw": 3, "fab_early": 4, "fab_free": 4, "fab_max": 8, "air_fab": 3, "wet_fab": 7, "sea_fab": 3, "dive": 5,
-    "vfab": 2, "vfab_mex": 6, "mine_n": 10, "com_mine": 20, "mine_sort": "FromBuilder", "mine_area": 1, "calm": 250, "calm_n": 1,
+    "vfab": 2, "vfab_mex": 6, "mine_n": 10, "com_mine": 20, "mine_sort": "FromBuilder", "mine_area": 1, "mine_safe": 0, "calm": 250, "calm_n": 1,
     # basic factories: how many for each extractor, and what banked metal adds
-    "fac_per_mex": 0.3, "fac_alone": 0.45, "fac_hot": 0.6, "fac_max": 26, "bank": 0.3, "bank_n": 1, "heavy": 0.35, "air_more": 0.33, "fall": 2, "sea_buf": 5,
+    "air_mex": 4, "fac_per_mex": 0.3, "fac_alone": 0.45, "fac_hot": 0.6, "fac_max": 26, "bank": 0.3, "bank_n": 1, "heavy": 0.35, "air_more": 0.33, "fall": 2, "sea_buf": 5,
     "late": 4, "late_mex": 8, "late_m": 0.4, "late_cap": 45, "late_one": 16,
     "sea_r": 1.0, "sea_max": 5, "sea_share": 0.45, "sea_n": 2, "shore": 6, "shore_fac": 2, "swim": 2, "swim_r": 0.6, "swim_army": 30, "blue": 3, "blue_fab": 2,
     # power
     "pw_pri": 862, "pw_mex": 0.55, "pw_cap": 0.9, "pw_em_eff": 0.9, "pw_em_st": 0.35, "pw_em_n": 2, "com_near": 45,
     "bal_m": 0.25, "bal_e": 0.5, "bal_cap": 1.0, "bal_n": 3, "lend": 0.5, "lend_com": 0.1, "grid": 2, "grid_e": 0.5,
     # advanced factories and extractors
-    "adv_mex": 28, "adv_one": 40, "adv_lo": 2, "adv_fac": 4, "adv_metal": 0.25, "hands2": 4, "sink": 2, "sink_m": 0.65, "sink_adv": 10, "hold2": 5, "deep_n": 5, "deep_hi": 2,
+    "adv_mex": 28, "adv_one": 40, "adv_lo": 2, "adv_fac": 4, "adv_metal": 0.25, "works2": "tank", "hands2": 4, "guns2": 0, "sink": 2, "sink_m": 0.65, "sink_adv": 10, "hold2": 5, "deep_n": 5, "deep_hi": 2,
     # towers, radar, and scouts
     "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "umb": 0.25, "umb_max": 4, "umb_com": 4, "umb_sky": 1, "anti": 1, "anti_mex": 20, "anti_all": 45, "anti_n": 2, "anti_wide": 1, "anti_pri": 904, "radar_mex": 14,
-    "eyes": 1, "eyes_land": 0, "recon": 1,
-    # the mix of units
-    "inferno": 0.2, "spark": 0.6, "gren": 0.15, "van": 0.3, "frig": 0.4, "subs": 0.3, "aa_ratio": 4.0, "aa_panic": 10.0,
+    "eyes": 1, "eyes_land": 0, "eye_wing": 2, "recon": 1,   # eye_wing: fighters that scout where there is no scout
+    # hover tanks: how many to keep where there is water, and how many go raiding together
+    "rovers": 0, "rover_n": 1,
+    # the mix of units. more: shares for the units that only a faction has, for example "Belcher:0.4/Stalker:0.2"
+    "more": "", "inferno": 0.2, "spark": 0.6, "gren": 0.15, "van": 0.3, "frig": 0.4, "subs": 0.3, "aa_ratio": 4.0, "aa_panic": 10.0,
+    "sky_sea": 0, "wing": 0,   # fighters to have before more air fabbers: where only aircraft and ships can expand, and anywhere
     # attacks
-    "att_min": 3, "att_mid": 28, "att_big": 55, "beh_band": 1.2, "beh_host": 2.0, "close": "Close", "stand": 1, "flak_in": "Escort",
+    "band_max": 30, "prowl": 0, "prowl_n": 2, "att_min": 3, "att_mid": 28, "att_big": 55, "beh_band": 1.2, "beh_host": 2.0, "close": "Close", "stand": 1, "flak_in": "Escort",
     "rain": 20, "fleet_min": 2, "fleet_pool": 3, "lake": 0.1, "lake_r": 0.3,
     # crossing to other planets
     "away_n": 12, "cross": 8, "cross_home": 60, "cross_go": 20, "cross_keep": 1.5, "cross_r": 1.0, "cross_min": 3, "cross_n": -1,
@@ -52,14 +55,15 @@ PARAMS = {
     # ending a won game
     "com_away": 1.2, "won": 0.35, "won_army": 40, "won_cannon": 2,
     # the personality
-    "mdrain": 0.6, "edrain": 0.75, "mdem": 0.6, "edem": 0.75, "micro": 2, "neural": 1.0, "adv_mod": 0.8, "adv_alone": 0.6, "unable": 0, "exp_delay": 0,
+    "mdrain": 0.6, "edrain": 0.75, "mdem": 0.6, "edem": 0.75, "micro": 2, "neural": 1.0, "adv_mod": 0.8, "adv_alone": 0.6, "unable": 0, "exp_delay": 0, "spots": 1,
 }
 # an option, and those that are off without it. The order matters: quiet turns rest_bank off, and that turns off what spends the banked metal
 NEEDED = {
+    "races": ("eye_wing",),   # only the Bugs can have a base without scouts
     "quiet": ("rest_army", "rest_fac", "rest_air", "rest_mex", "rest_bank", "quiet_adv", "quiet_fab", "quiet_bombs", "quiet_com", "quiet_mine", "quiet_cannon", "yard", "pads",
               "anti_all"),
     "rest_bank": ("umb_rich", "sky_rich", "cannon_rich", "cannon_crews")}
-FOR_THE_TREE = {"name", "path", "races", "dbg", "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay"}
+FOR_THE_TREE = {"name", "path", "races", "dbg", "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay", "spots"}
 
 
 def lists(params):
@@ -87,9 +91,10 @@ def refuse_mistakes(given):
 
 
 def settle(given):
-    """Splits text arguments into the base game's parameters and each faction's own, as numbers where the default is one"""
+    """Splits text arguments into the base game's parameters and each faction's own, as numbers where the default is one. A faction takes the settings
+    without a name too, before those of its table"""
     refuse_mistakes(given)
-    params, factions = dict(PARAMS), {}
+    everyone, factions = {}, {}
     for name, text in given.items():
         race, _, key = name.rpartition(".")
         kind = type(PARAMS[key])
@@ -99,8 +104,9 @@ def settle(given):
         if race:
             factions.setdefault(race, {})[key] = found
         else:
-            params[key] = found
-    return params, factions
+            everyone[key] = found
+    each = {key: value for key, value in everyone.items() if key not in FOR_THE_TREE}
+    return {**PARAMS, **everyone}, {race: {**each, **factions.get(race, {})} for race in everyone.get("races", "").split("+") if race}
 
 
 def personality(p):
@@ -108,7 +114,7 @@ def personality(p):
     return {
         "name": p["name"], "display_name": p["name"], "ai_path": p["path"], "metal_drain_check": p["mdrain"], "energy_drain_check": p["edrain"],
         "metal_demand_check": p["mdem"], "energy_demand_check": p["edem"], "micro_type": p["micro"], "go_for_the_kill": True,
-        "priority_scout_metal_spots": True, "enable_commander_danger_responses": True, "neural_data_mod": p["neural"], "adv_eco_mod": p["adv_mod"],
+        "priority_scout_metal_spots": bool(p["spots"]), "enable_commander_danger_responses": True, "neural_data_mod": p["neural"], "adv_eco_mod": p["adv_mod"],
         "adv_eco_mod_alone": p["adv_alone"], "factory_build_delay_min": 0, "factory_build_delay_max": 0, "unable_to_expand_delay": p["unable"],
         "per_expansion_delay": p["exp_delay"], "starting_location_evaluation_radius": 350, "personality_tags": ["Harrow"]}
 
@@ -129,14 +135,30 @@ def write_json(path, content):
         f.write(json.dumps(content, indent=2) + "\n")
 
 
-def main(out, given):
-    params, factions = settle(given)
+def shares(text):
+    """{"Belcher": 0.4} from "Belcher:0.4": a unit in a faction's "more" list, and the share of the others that it is built up to"""
+    return {name: float(share) for name, share in (part.split(":") for part in text.split("/") if part)}
+
+
+def tree(params, factions):
+    """What lists() gives, with the factions' entries in it"""
     units, fabbers, factories, platoons, templates = lists(params)
     for race in params["races"].split("+") if params["races"] else ():
-        parts = lists({**params, **RACES[race]["params"], **factions.get(race, {})})
+        own = {**params, **RACES[race]["params"], **factions[race]}
+        if HEAVY_LAND[own["works2"]][0] not in RACES[race]["units"]:
+            sys.exit("the %s have no factory for works2=%s" % (race, own["works2"]))
+        parts = lists(own)
         if parts[3:] != (platoons, templates):
             sys.exit("a setting for %s changes the platoons, and all factions share those" % race)
-        add(race, parts, units, fabbers, factories)
+        if not (own["eyes"] and RACES[race]["units"].get("HwFirefly") or own["eyes_land"]):
+            sys.exit("the %s would have no scouts, and an army that knows of no target never attacks" % race)
+        add(race, parts, units, fabbers, factories, shares(own["more"]))
+    return units, fabbers, factories, platoons, templates
+
+
+def main(out, given):
+    params, factions = settle(given)
+    units, fabbers, factories, platoons, templates = tree(params, factions)
     if params["dbg"]:
         mark_debug(fabbers + factories + platoons, params["dbg"])
     shutil.rmtree(os.path.join(out, "pa"), ignore_errors=True)
