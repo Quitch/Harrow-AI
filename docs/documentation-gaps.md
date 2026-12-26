@@ -493,3 +493,13 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 - Seen on 2026-12-26, build 124757, in 3 of 574 headless games on separate starts. All three were on Piratical System, two with Harrow's files and one with Q-Uber's, so Harrow's files alone aren't the cause. The army had 3 to 5 extractors, two factories, and five fabbers from 120 s to the end of the game at 960 s.
 - The log of one of them has many bases founded on the home planet in the first two minutes, and then bases on other planets that each become the main base. The line "Reactivating main base. Nowhere else to run" isn't a sign of it: every game has it, up to 39 times.
 - Not known: which rule stops it, and whether other maps can have it.
+
+### G54. Transports that hover loaded for the rest of the game
+- Docs: `TransportToPlanet` and `TransportToSafePlanet` are listed. Nothing says where the transport goes down, which planet it picks, or that it can fail to unload.
+- Seen on 2026-12-26 in 132 recorded games, Harrow and other AIs v Queller AI or the base game's Absurd, build 124757. Some transports reach another planet, stop about 25 to 35 above the ground, and stay there with the fabber aboard until the game ends or they are shot: 9 of 9 on the
+  moon of Demon's Den System (waterline 60, lava), 8 of 14 on the second planet of Experiencia (34), 4 of 13 on that of EVAK-TWO (31), and 5 of 5 on Piratical System (58 to 60, one game). On planets without water nearly all unload within 30 s.
+- Both sides' transports go to the same few places, in different games, and a place that fails once fails every time. The places repeat between maps too, as directions from the planet's centre. So the engine probably picks from a fixed set of points and doesn't ask whether a land unit can stand there.
+- What it costs: a loaded transport counts as presence, so `PlanetWithoutPresence` and `SafePlanetWithoutPresence` stop passing for that planet, and no task that looks for a planet without presence picks it again. The planet stays empty. It also holds its instance of the build entry.
+- The planet that is picked first is the same in nearly every game on a map, but it is neither the nearest nor always the first in the list.
+- Still to check: that the places are over water or lava (a screenshot), and the same with the base game's AI on both sides. Then it is a report for the developers.
+- What it means for an author: an orbital fabber counts as no presence, so one that leaves before the first transport reaches the planet all the same, and raises a teleporter on ground that the placement test has accepted. `orb_lead` does that, not tested yet.
