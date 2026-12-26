@@ -1631,6 +1631,41 @@ attack groups that form as soon as two units are free (`raid`), or attacks from 
 
 `rovers=4` gains seven points here and seven in fe11, 7 ±3 together, so the Exiles have it now. Nothing else is adopted. The Hybrid maps need more than any of these brings.
 
+**Series fe13** (`races=exiles` with `rovers=4`; Bayrange, Skaro, Meso, Shard, Outreach, Pacific, Riptide, and Fractured Islands; up to 1,500 s, an undecided game as half a point): **31%** over 52 counted games. Twelve were stopped for memory.
+
+| Change | Settings | Score |
+|---|---|---|
+| **An advanced factory at 14 extractors, with the Commander's help** | `adv_mex=14 adv_one=14 com_adv=905 adv_lo=4` | **-23% ±8** |
+| Attacks from one unit on | `att_min=1` | -1% ±9 |
+| Three advanced fabbers before Luddites | `guns2=0 hands2=3` | +1% ±9 |
+| **Fewer factories** | `fac_per_mex=0.2 fac_alone=0.3 fac_hot=0.4` | **-21% ±9** |
+
+The versions without the first and the last have 7 of 15. Fractured Islands and Riptide are won (3.5 of 5 and 6 of 8), and the land-and-water maps are lost: Bayrange 0 of 3, Shard 0 of 6, Outreach 1 of 8, Skaro 1 of 6, and Meso 1.5 of 8. An early advanced
+factory has now cost the Exiles points in three series.
+
+**Where the Exiles fall behind there** (13 games of the better versions on those five maps, thousands of metal, Harrow against Q-Uber): made by 420 s 32.3 against 33.3, by 600 s 59.5 against 67.0, and by 900 s 111.4 against 143.1. Both lose the same. From 420
+to 660 s Harrow turns 85% of what its extractors give into units, and Q-Uber 88 to 97%. On Land Harrow reaches 90 to 96%.
+
+**The reason is power.** Debug entries (`probe=2`) log how full Harrow's own stores are. Share of the checks, five Hybrid maps:
+
+| Seconds | 180 | 240 | 300 | 360 | 420 | 480 | 540 | 600 |
+|---|---|---|---|---|---|---|---|---|
+| Energy store above 2% | 49 | 44 | 56 | 66 | 55 | 42 | 73 | 96 |
+| Metal store above 50% | 7 | 12 | 33 | 67 | 62 | 75 | 50 | 12 |
+| Metal store above 95% | 0 | 1 | 26 | 50 | 57 | 29 | 11 | 8 |
+
+So for five minutes the energy is gone half of the time, while metal runs over. The unit specs say why. Energy for each metal that a builder spends:
+
+| | Tank and bot factory | Tank fabber | Bot fabber | Air fabber | Extractor's metal a second |
+|---|---|---|---|---|---|
+| Base game | 25 | 64 | 75 | 89 | 7 |
+| Bugs | 25 and 37 | 67 | | 89 | 7 |
+| Legion | 45 | 65 | 72 | 80 | 7 |
+| Exiles | 45 | 60 | 83 | 89 | 5, then 7 and 9 |
+
+The rule for power, 0.55 plants for each extractor, was tuned with the base game. The Bugs' costs are like the base game's, and they are the faction that does best. On four Orbital maps Legion's energy is gone nearly all of the time from 240 to 420 s
+too, but its metal is short as well, and with `pw_mex=0.7` it gains nothing. Series fe14 tests more power for the Exiles.
+
 ### Legion on Orbital maps
 
 l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3
