@@ -1280,6 +1280,16 @@ So the advanced units were on the bench again, with 6% of the metal in Meerkats 
 
 On Hybrid maps the economy loses the games: 16 extractors against 24 at 600 s, and 29 thousand metal of army built against 36.
 
+**Series fb1, and why the Bugs lost.** Five changes to the Bugs on the same six maps, stopped after 61 of 96 games with 13.5 won (22%). Q-Uber had twice their extractors at 780 s (28 against 15), although Harrow's
+army was larger and killed twice what it lost. A game recorded in the client showed all 419 of its units at home at 749 s while groups of two to five enemy units took the extractors.
+
+The log of the attack entries gave the reason: `CanAttackWithPoolUnitsLand` passed in about 3% of the checks, against nearly all of them for the base game, Legion, and the Exiles on the same map. A higher `neural_data_mod`
+(1.5, 2, and 3) didn't change that. **The army had no scouts.** The Bugs' air scout can't be built, so my table had no unit for the role, and the entry for land scouts was off for every
+faction. An army that has seen nothing has nowhere to attack. With two Runners (`eyes_land=2`) the test passes on nearly every check, and `build.py` stops for a faction without scouts now.
+
+So fb1's results are for a blind army, and count for little: more Belchers (`more=Belcher:0.6/Bombardier:0`) +12% ±9, more factories (`fac_per_mex=0.4`) +17% ±9, less power +9% ±9, more bot factories (`heavy=0.7`) -13% ±9,
+advanced factories early -4% ±9. Series fb2 repeats them.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.

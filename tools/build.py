@@ -142,6 +142,8 @@ def tree(params, factions):
         parts = lists(own)
         if parts[3:] != (platoons, templates):
             sys.exit("a setting for %s changes the platoons, and all factions share those" % race)
+        if not (own["eyes"] and RACES[race]["units"].get("HwFirefly") or own["eyes_land"]):
+            sys.exit("the %s would have no scouts, and an army that knows of no target never attacks" % race)
         add(race, parts, units, fabbers, factories, shares(own["more"]))
     return units, fabbers, factories, platoons, templates
 

@@ -91,6 +91,7 @@
     "params": {
       "vfab": 0,
       "quiet_com": 0,
+      "eyes_land": 2,
       "yard_fab": 0,
       "pads": 0
     },

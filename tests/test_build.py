@@ -217,6 +217,12 @@ class Factions(unittest.TestCase):
         self.assertNotIn(guns, tests("Ex Heavy Hands"))
         self.assertEqual(tests("Ex Heavy Hands", guns2="4").count(guns), 2)
 
+    def test_every_faction_has_scouts(self):
+        """The Bugs' air scout can't be built, so they need land scouts"""
+        self.assertEqual(named(self.factories)["Bg Skitter"]["build_conditions"][0][0]["value0"], 2)
+        with self.assertRaisesRegex(SystemExit, "no scouts"):
+            make(races=ALL, **{"bugs.eyes_land": "0"})
+
     def test_the_bugs_ground_fabber_is_a_bot(self):
         """An entry that counts tank fabbers would never stop building it"""
         self.assertIn("Tank Hands Master", named(self.factories))
