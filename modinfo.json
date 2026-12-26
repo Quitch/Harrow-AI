@@ -4,7 +4,7 @@
   "display_name": "Harrow AI",
   "description": "An original skirmish AI for TITANS, built to beat Absurd. It expands quickly, stays with basic factories for a long time, and attacks with massed tanks and bots. In systems with several planets it settles the others early. Plays MLA armies only so far. Pick Harrow in the AI list.",
   "author": "Quitch",
-  "version": "1.0.0-124758",
+  "version": "1.0.0-m2d",
   "build": "124758",
   "date": "2026-12-26",
   "signature": " ",
