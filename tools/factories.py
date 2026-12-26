@@ -1,6 +1,6 @@
 """What the factories build"""
 from conditions import (
-    AIR_FABBERS, BEAMS, DEEP_EXTRACTORS, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, HEAVY_WORKS, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS,
+    AIR_FABBERS, BEAMS, DEEP_EXTRACTORS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, HEAVY_WORKS, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS,
     NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, UNREACHED_SPOT, WARSHIPS, always, awake, count, count_all, enemy_commander, enemy_ratio, entry, quiet, ratio, sailing, seen, spare, yes)
 
 BOT, TANK, AIR, SHIP = ["BasicBotFactory"], ["BasicVehicleFactory"], ["BasicAirFactory"], ["BasicNavalFactory"]
@@ -130,6 +130,7 @@ class Factories:
             make("Hummingbird Sky", "HwHummingbird", 505, AIR, [[enemy_ratio(">", p["aa_ratio"], "Air", "AntiAir")]]),
             *([make("Hummingbird Sea", "HwHummingbird", 503, AIR, [
                 [NO_LAND, count(FIGHTERS, "<", p["sky_sea"]), count(AIR_FABBERS, ">=", 2)]])] if p["sky_sea"] else []),   # only aircraft and ships expand there
+            *([make("Hummingbird Early", "HwHummingbird", 502, AIR, [[ENEMY_HERE, count(FIGHTERS, "<", p["wing"]), count(AIR_FABBERS, ">=", 1)]])] if p["wing"] else []),
             make("Hummingbird", "HwHummingbird", 420, AIR, [
                 [seen(RAIDERS_AIR), count(FIGHTERS, "<", 8)], [count(FIGHTERS, "<", 2)],
                 [seen(RAIDERS_AIR), ratio(FIGHTERS, "Bomber & Air & Mobile", "<", 1.0)]]),

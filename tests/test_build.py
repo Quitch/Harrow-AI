@@ -170,6 +170,8 @@ class Options(unittest.TestCase):
         factories = named(make(sky_sea="6")[2])
         self.assertGreater(factories["Hummingbird Sea"]["priority"], factories["Air Hands"]["priority"])
         self.assertNotIn("Hummingbird Sea", named(make()[2]))
+        self.assertGreater(named(make(wing="3")[2])["Hummingbird Early"]["priority"], factories["Air Hands"]["priority"])
+        self.assertNotIn("Hummingbird Early", factories)
 
     def test_extra_ships_keep_to_the_rule_for_warships(self):
         """An extra unit with "like" takes the conditions of that entry too, with the faction's mark"""

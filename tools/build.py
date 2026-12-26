@@ -31,12 +31,12 @@ PARAMS = {
     "adv_mex": 28, "adv_one": 40, "adv_lo": 2, "adv_fac": 4, "adv_metal": 0.25, "works2": "tank", "hands2": 4, "guns2": 0, "sink": 2, "sink_m": 0.65, "sink_adv": 10, "hold2": 5, "deep_n": 5, "deep_hi": 2,
     # towers, radar, and scouts
     "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "umb": 0.25, "umb_max": 4, "umb_com": 4, "umb_sky": 1, "anti": 1, "anti_mex": 20, "anti_all": 45, "anti_n": 2, "anti_wide": 1, "anti_pri": 904, "radar_mex": 14,
-    "eyes": 1, "eyes_land": 0, "eye_wing": 0, "recon": 1,   # eye_wing: fighters that scout where there is no scout
+    "eyes": 1, "eyes_land": 0, "eye_wing": 2, "recon": 1,   # eye_wing: fighters that scout where there is no scout
     # hover tanks: how many to keep where there is water, and how many go raiding together
     "rovers": 0, "rover_n": 1,
     # the mix of units. more: shares for the units that only a faction has, for example "Belcher:0.4/Stalker:0.2"
     "more": "", "inferno": 0.2, "spark": 0.6, "gren": 0.15, "van": 0.3, "frig": 0.4, "subs": 0.3, "aa_ratio": 4.0, "aa_panic": 10.0,
-    "sky_sea": 0,   # fighters to have before more air fabbers, where only aircraft and ships can expand
+    "sky_sea": 0, "wing": 0,   # fighters to have before more air fabbers: where only aircraft and ships can expand, and anywhere
     # attacks
     "band_max": 30, "picket": 0, "picket_n": 3, "att_min": 3, "att_mid": 28, "att_big": 55, "beh_band": 1.2, "beh_host": 2.0, "close": "Close", "stand": 1, "flak_in": "Escort",
     "rain": 20, "fleet_min": 2, "fleet_pool": 3, "lake": 0.1, "lake_r": 0.3,
@@ -59,6 +59,7 @@ PARAMS = {
 }
 # an option, and those that are off without it. The order matters: quiet turns rest_bank off, and that turns off what spends the banked metal
 NEEDED = {
+    "races": ("eye_wing",),   # only the Bugs can have a base without scouts
     "quiet": ("rest_army", "rest_fac", "rest_air", "rest_mex", "rest_bank", "quiet_adv", "quiet_fab", "quiet_bombs", "quiet_com", "quiet_mine", "quiet_cannon", "yard", "pads",
               "anti_all"),
     "rest_bank": ("umb_rich", "sky_rich", "cannon_rich", "cannon_crews")}

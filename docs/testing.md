@@ -1456,6 +1456,19 @@ reason.** In fe7 the losses by 540 s were the same with it and without it (land 
 Until 300 s both sides spend the same metal on Skaro, Bayrange, and Meso (16.7 thousand), but not on the same things. Harrow has twice as much in fabbers (2.4 against 1.1) and more than four times as much in towers (0.9 against 0.2), and less in the
 army (3.3 against 3.9) and in aircraft (0.5 against 1.8). At 540 s it has spent 44.3 thousand against 51.9.
 
+**Series fb4** (Bugs with `eye_wing=2`; planned for Riptide, Fractured Islands, Pacific, Outreach, Meso, and Clutch II, and stopped after 43 of 96 games, all on the first three): 16 won, 37%. With `eye_wing=2` Harrow won 9 of 16 on Fractured
+Islands, where it had lost all four milestone games, and 3 of 16 on Riptide.
+
+| Change | Settings | Score | Standing metal against Q-Uber's | Chance at ten minutes |
+|---|---|---|---|---|
+| Default task for extractors from ten on | `mine_safe=10` | +9% ±14 | +0.28 ±0.26 | +4% ±11 |
+| Fighters before more air fabbers | `sky_sea=6` | +11% ±14 | +0.24 ±0.25 | -3% ±11 |
+| Larger fleets | `fleet_min=6 fleet_pool=8` | -17% ±14 | -0.50 ±0.24 | -22% ±10 |
+| Ships up to 30% of the land army, not 10% | `lake=0.3` | +2% ±14 | +0.07 ±0.25 | +4% ±11 |
+| Fewer fabbers | `wet_fab=3 air_fab=2` | -14% ±14 | -0.10 ±0.26 | -18% ±10 |
+
+Fewer fabbers and larger fleets are the wrong way. Nothing is adopted, and `eye_wing=2` is the default for every version that has a faction in it.
+
 **Where the lost fabbers and extractors stand.** Two games on Skaro and Bayrange were recorded in the client with a step of six seconds, to 800 s. On Bayrange, 14 of the 15 fabbers and 29 of the 32 extractors that Harrow lost had fewer than three
 units of its own army within 150. The enemies in range were single Skiffs, Roamers, and Scillas, and small groups of Bolts. On Skaro it was 6 of 10 and 16 of 18, and there fighters and bombers killed the fabbers. Harrow's army was small
 until 420 s (15 units against 32 on Bayrange), and after that large, and standing at home: 50 of 70 units within 140 of its first factory, in one to three groups. Q-Uber's was in 10 to 16 small groups all over the map. Series fe8 tries small
