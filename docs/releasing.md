@@ -1,0 +1,35 @@
+# Releasing
+
+There is a release each time Harrow beats both Absurd and Q-Uber with another faction, by the rule in [testing](testing.md).
+
+## Versions
+
+`<major>.<minor>.<patch>-<build>`, for example `1.0.0-124758`. The last part is the build of Planetary Annihilation that the release was tested on, whichever Steam branch it came from.
+A faction that Harrow learns to play raises the minor version.
+
+## The two branches
+
+Work happens on `develop`. `main` is what players get: Community Mods reads `modinfo.json` on it, and makes the zip from it. `main` has `develop`'s files with these differences, and no others:
+
+| On `main` | Why |
+|---|---|
+| `modinfo.json` has the identifier `com.pa.quitch.harrow` and the name `Harrow AI` | `develop` has `-dev` and `DEV`, so that a working copy can stand beside the released mod |
+| Every JSON file in `pa/` is minified | Smaller files for players. On `develop` a change to the data can be read |
+
+`tools/release.py` makes every commit on `main`. Don't merge or commit there by hand, because the next release would drop it.
+
+A zip made from `main` holds the mod, `README.md`, `CHANGELOG.md`, and `LICENSE`. `.gitattributes` leaves out everything else, and the tool refuses a zip that holds anything more. A new file at the top
+level needs a line there.
+
+## Making a release
+
+1. In `CHANGELOG.md`, put a heading `## v<version> - <date>` over what changed for players.
+2. In `tools/`, run `python release.py prep`. It stops if the version doesn't end in the installed game's build or is tagged already, and writes the version, build, and date into `modinfo.json`.
+3. Get that into `develop` with a pull request.
+4. Run `python release.py main`. It makes the commit on the local `main`, checks the zip, and puts the zip and the release notes in `work/release/`. It pushes nothing.
+5. Try the zip in the game: unpack it into `server_mods/com.pa.quitch.harrow/`, and play a game against Harrow.
+6. Run the first command that the tool printed. It pushes `main`, and that's the step that ships.
+7. Look at `main` on GitHub, because it's the last chance: `modinfo.json`, the changelog, and what a downloaded zip of the branch holds.
+8. Run the second command. It makes the GitHub release, with the zip in it, on the commit that the tool made. It fails if that commit isn't on GitHub.
+
+The repository has immutable releases: the name of a released tag can't be used again, not even after the release is deleted. Fix a bad release with a new version.

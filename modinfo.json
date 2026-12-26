@@ -2,12 +2,13 @@
   "context": "server",
   "identifier": "com.pa.quitch.harrow-dev",
   "display_name": "Harrow AI DEV",
-  "description": "An original skirmish AI for TITANS. It expands quickly, stays with basic factories for a long time, and attacks with massed tanks and bots. In systems with several planets it settles the others early. Pick Harrow in the AI list.",
+  "description": "An original skirmish AI for TITANS, built to beat Absurd. It expands quickly, stays with basic factories for a long time, and attacks with massed tanks and bots. In systems with several planets it settles the others early. Plays MLA armies only so far. Pick Harrow in the AI list.",
   "author": "Quitch",
-  "version": "0.1.0",
-  "build": "124757",
-  "date": "2026-12-24",
+  "version": "1.0.0-124758",
+  "build": "124758",
+  "date": "2026-12-26",
   "signature": " ",
+  "forum": "https://github.com/Quitch/Harrow-AI/discussions",
   "category": [
     "ai",
     "titans",
@@ -18,5 +19,6 @@
       "coui://ui/mods/com.pa.quitch.harrow/new_game.js"
     ]
   },
-  "titansOnly": true
+  "titansOnly": true,
+  "github": "https://github.com/Quitch/Harrow-AI"
 }

@@ -55,7 +55,7 @@ PARAMS = {
     # ending a won game
     "com_away": 1.2, "won": 0.35, "won_army": 40, "won_cannon": 2,
     # the personality
-    "mdrain": 0.6, "edrain": 0.75, "mdem": 0.6, "edem": 0.75, "micro": 2, "neural": 1.0, "adv_mod": 0.8, "adv_alone": 0.6, "unable": 0, "exp_delay": 0,
+    "mdrain": 0.6, "edrain": 0.75, "mdem": 0.6, "edem": 0.75, "micro": 2, "neural": 1.0, "adv_mod": 0.8, "adv_alone": 0.6, "unable": 0, "exp_delay": 0, "spots": 1,
 }
 # an option, and those that are off without it. The order matters: quiet turns rest_bank off, and that turns off what spends the banked metal
 NEEDED = {
@@ -63,7 +63,7 @@ NEEDED = {
     "quiet": ("rest_army", "rest_fac", "rest_air", "rest_mex", "rest_bank", "quiet_adv", "quiet_fab", "quiet_bombs", "quiet_com", "quiet_mine", "quiet_cannon", "yard", "pads",
               "anti_all"),
     "rest_bank": ("umb_rich", "sky_rich", "cannon_rich", "cannon_crews")}
-FOR_THE_TREE = {"name", "path", "races", "dbg", "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay"}
+FOR_THE_TREE = {"name", "path", "races", "dbg", "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay", "spots"}
 
 
 def lists(params):
@@ -112,7 +112,7 @@ def personality(p):
     return {
         "name": p["name"], "display_name": p["name"], "ai_path": p["path"], "metal_drain_check": p["mdrain"], "energy_drain_check": p["edrain"],
         "metal_demand_check": p["mdem"], "energy_demand_check": p["edem"], "micro_type": p["micro"], "go_for_the_kill": True,
-        "priority_scout_metal_spots": True, "enable_commander_danger_responses": True, "neural_data_mod": p["neural"], "adv_eco_mod": p["adv_mod"],
+        "priority_scout_metal_spots": bool(p["spots"]), "enable_commander_danger_responses": True, "neural_data_mod": p["neural"], "adv_eco_mod": p["adv_mod"],
         "adv_eco_mod_alone": p["adv_alone"], "factory_build_delay_min": 0, "factory_build_delay_max": 0, "unable_to_expand_delay": p["unable"],
         "per_expansion_delay": p["exp_delay"], "starting_location_evaluation_radius": 350, "personality_tags": ["Harrow"]}
 
