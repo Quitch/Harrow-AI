@@ -9,9 +9,10 @@ import sys
 import tempfile
 import zipfile
 
+import package
 from paths import PA, REPO, WORK
 
-HEADING = re.compile(r"## v((\d+\.\d+\.\d+)-(\d+)) - (\d{4}-\d{2}-\d{2})")
+HEADING = re.compile(r"## v(\d+\.\d+\.\d+-(\w+)) - (\d{4}-\d{2}-\d{2})")
 MODINFO = "modinfo.json"
 FOR_PLAYERS = {"LICENSE", "README.md", "CHANGELOG.md", MODINFO, "pa", "ui"}
 
@@ -24,14 +25,14 @@ def git(*args, repo=REPO, **env):
 
 
 def newest(changelog):
-    """Version, build, date, and notes of the first entry"""
+    """Version, the name of the generated version that it holds, date, and notes of the first entry"""
     parts = re.split(r"^(?=## )", changelog.replace("\r\n", "\n"), flags=re.M)
     entry = parts[1] if len(parts) > 1 else ""
     heading, _, notes = entry.partition("\n")
     found = HEADING.fullmatch(heading.strip())
     if not found:
-        sys.exit("CHANGELOG.md must start with an entry like ## v1.0.0-124758 - 2026-12-26, and has %r" % heading)
-    return found[1], found[3], found[4], notes.strip() + "\n"
+        sys.exit("CHANGELOG.md must start with an entry like ## v1.0.0-m2d - 2026-12-26, and has %r" % heading)
+    return found[1], found[2], found[3], notes.strip() + "\n"
 
 
 def refuse_a_used_tag(version, repo):
@@ -40,13 +41,34 @@ def refuse_a_used_tag(version, repo):
         sys.exit("v%s is tagged already" % version)
 
 
-def prep(repo=REPO, install=PA):
+def texts(folder):
+    """Every file under a folder, without a difference in line ends"""
+    out = {}
+    for place, _, names in os.walk(folder):
+        for name in names:
+            with open(os.path.join(place, name), encoding="utf8") as f:
+                out[os.path.relpath(os.path.join(place, name), folder)] = f.read()
+    return out
+
+
+def refuse_another_version(name, repo, work):
+    """The mod in the repo must be the generated version that the changelog names"""
+    tree = os.path.join(work, "v", name)
+    if not os.path.exists(os.path.join(tree, "personality.json")):
+        sys.exit("no generated version in " + tree)
+    with tempfile.TemporaryDirectory() as folder:
+        package.main(tree, folder)
+        for part in ("pa", "ui"):
+            if texts(os.path.join(folder, part)) != texts(os.path.join(repo, part)):
+                sys.exit("%s/ isn't what package.py makes of %s" % (part, name))
+
+
+def prep(repo=REPO, install=PA, work=WORK):
     with open(os.path.join(repo, "CHANGELOG.md"), encoding="utf8") as f:
-        version, build, date, _ = newest(f.read())
+        version, name, date, _ = newest(f.read())
     with open(os.path.join(install, "build.txt"), encoding="utf8") as f:
-        installed = f.read().strip()
-    if build != installed:
-        sys.exit("the changelog's version ends in build %s, and the installed game is build %s" % (build, installed))
+        build = f.read().strip()
+    refuse_another_version(name, repo, work)
     refuse_a_used_tag(version, repo)
     path = os.path.join(repo, MODINFO)
     with open(path, encoding="utf8") as f:
@@ -85,8 +107,8 @@ def player_tree(info, repo):
 
 
 def archive(commit, path, repo):
-    """The zip, checked: the same rules of .gitattributes apply to the one that Community Mods makes"""
-    git("archive", "--format=zip", "--output", path, commit, repo=repo)
+    """The zip, checked: the same rules of .gitattributes apply to the one that Community Mods makes, and it has Linux line ends"""
+    git("-c", "core.autocrlf=false", "-c", "core.eol=lf", "archive", "--format=zip", "--output", path, commit, repo=repo)
     with zipfile.ZipFile(path) as z:
         names = {name.split("/")[0] for name in z.namelist()}
     if names != FOR_PLAYERS:
@@ -97,9 +119,9 @@ def main(trailers=(), repo=REPO, work=WORK):
     git("fetch", "--quiet", "origin", repo=repo)
     if git("rev-parse", "develop", repo=repo) != git("rev-parse", "origin/develop", repo=repo):
         sys.exit("develop and origin/develop differ")
-    version, build, date, notes = newest(git("show", "develop:CHANGELOG.md", repo=repo))
+    version, _, date, notes = newest(git("show", "develop:CHANGELOG.md", repo=repo))
     info = json.loads(git("show", "develop:modinfo.json", repo=repo))
-    if (info["version"], info["build"], info["date"]) != (version, build, date):
+    if (info["version"], info["date"]) != (version, date):
         sys.exit("develop's modinfo.json and CHANGELOG.md differ: run prep first")
     refuse_a_used_tag(version, repo)
     released = git("branch", "--remotes", "--list", "origin/main", repo=repo)
