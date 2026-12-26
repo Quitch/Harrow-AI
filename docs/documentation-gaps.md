@@ -9,7 +9,8 @@ Now in the Queller AI documentation (2026-12-24): G1 ([#446](https://github.com/
 G24, G27 and G32 ([#447](https://github.com/Quitch/Queller-AI/pull/447)); G2 ([#448](https://github.com/Quitch/Queller-AI/pull/448)); G28,
 G29, G30 and G31 ([#449](https://github.com/Quitch/Queller-AI/pull/449)), and G4, the rest of G21, G25 and G26
 ([#452](https://github.com/Quitch/Queller-AI/pull/452)), from the developers' answers of 2026-12-24. G7, G8, G13, G15, G17, G22, G23, G33, G34
-and G35 are in [#455](https://github.com/Quitch/Queller-AI/pull/455). Not asked yet: G18.
+and G35 are in [#455](https://github.com/Quitch/Queller-AI/pull/455). G36 to G48, and one line on G34, are in [#457](https://github.com/Quitch/Queller-AI/pull/457) (2026-12-25).
+Not asked yet: G18.
 
 ## Confirmed
 
@@ -341,7 +342,7 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
   that start point in two runs of six. An opening that waited for it built an air factory first.
 - Probable cause, not tested: the test starts from the base's rally spot, and that spot moves while the first base is set up.
 - What it means for an author: don't put it on the first naval factory. `CanDeployLandFromBase` false, and `CanFindPlaceToBuild` for the naval factory, are enough.
-  With those, six of six games opened with a naval factory.
+  With those, on three copies of the entry with different clearances (G37), six of six games opened with a naval factory.
 
 ### G37. `buffer` counts when a base is checked for room, and not in the direction one expects
 - Docs: "a base with no free spot for the unit's footprint is skipped, before the item's conditions are read". They don't say whether the entry's `buffer` is part
@@ -385,3 +386,122 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
   about 440 s to 1,300 s. In the same games no request for land units was open on the planet with the enemy Commander. Whether the first causes the second isn't shown.
 - Not a recommendation yet. Series orb4 sent three satellites only from the planet with Harrow's Commander, and won 13% ±8 fewer games with that than without. With
   a planet asking all the time, the army left home in small groups.
+
+### G42. `HaveSeenEnemyUnits` stays false for an enemy that arrives from space
+- Docs: the note on the test says that it misses a unit first spotted in space on its way to the planet. It doesn't say what that costs an AI: where the enemy lives on another
+  planet, that is every orbital unit.
+- Seen on 2026-12-25, build 124757, Harrow v Q-Uber. All of Harrow's Umbrella entries asked for `HaveSeenEnemyUnits` of `Orbital & Mobile & Offense`. On seven maps where
+  each army starts on its own planet, Harrow built no Umbrella in any of 14 games, with up to 185 Avengers and 46 orbital lasers on the enemy's side at the end. On maps where both
+  start on one planet it built them in all 47 games, because it sees the enemy's units leave. With `EnemyOrbitalPresenceOnPlanet` as a second condition group, it built them
+  on the seven maps too, from about 300 s.
+- What it means for an author: use the permanent test only for what is built on the same planet. For an answer to an enemy from orbit, add `EnemyOrbitalPresenceOnPlanet`.
+
+### G43. Orbital units reach the enemy's planet by request, and a trip of an orbital fabber opens it
+- Docs: the request for orbital units is described, and so is the base that an orbital fabber's trip founds. Nothing puts the two together.
+- Seen on 2026-12-25, build 124757, Harrow v Idle on Zaphod System, with `debug` on, where each army has its own planet. `OtherPlanetNeedsOrbitalUnitAssistance` was false at
+  home until Harrow had a unit on its way to another planet. Two orbital lasers then left by `TransferOrbitalToPlanet`, attacked by `OrbitalLaserAttack` 30 seconds later, and the
+  enemy Commander was dead at 643 s.
+- What it means for an author: an orbital fabber sent ahead with `OrbitalFabberMoveToPlanet` is enough to get a strike group there. Against an enemy that shoots, it isn't enough to
+  make the group attack: see G44.
+
+### G44. Orbital groups on the enemy's planet don't attack without a live base there
+- Docs: `OrbitalLaserAttack` and `OrbitalFighterAttack` are described by what they do, not by what they need. The note on `PlanetWithoutPresence` lists when the AI
+  switches off its bases on a planet. Nothing connects the two.
+- Seen on 2026-12-25, build 124757, Harrow v Q-Uber on six systems where each army has its own planet. A script put 12 orbital lasers and 40 Avengers over the enemy's
+  planet at 200 s:
+  - with nothing else there, the lasers killed the enemy Commander in none of about 24 games. The group formed and disbanded again and again, `CanAttackWithPoolUnits`
+    stayed false, and the units drifted. The enemy Commander, its surface units, and its orbital units were all known.
+  - with two land fabbers of Harrow's on the ground near the lasers, the Commander died within 40 to 150 s in 10 of 12 games, also with three Umbrellas beside it.
+  - with one orbital factory, an anchor, or an orbital fabber: 0 to 3 of 6 each. With the tasks `BomberAttack`, `LandAttack`, `NavalAttack`, `Artillery`, or `ThreatResponse` in place of
+    `OrbitalLaserAttack`: 0 or 1 of 6.
+- In whole games the same shows as 20 to 40 lasers that hover for 5 to 10 minutes, 200 to 1,300 from the enemy Commander, while enemy fighters shoot them.
+- Open question for the developers: what an orbital attack task needs before it picks a target, and why its group disbands.
+
+- Corrected by G49 later the same day: in these games the base there is Active, and the fabbers help less than the first runs showed.
+- **Answered by the developers on 2026-12-25:** see G49.
+
+### G45. No test sees a finished missile
+- Docs: with enough missiles ready the AI fires them all at once, and with fewer it can fire one at a base. So an author wants the group to form when two are ready. The
+  two slot tests are for factory builds, and nothing says whether a unit count sees a missile.
+- Seen on 2026-12-25, build 124757. A finished missile in its launcher isn't counted: `UnitCountOnPlanet` with `Mobile & Orbital & Interplanetary - Custom58`, the missile's own types,
+  stayed below 1 in 12 games with two full launchers. The server's list of the army's units doesn't have it either.
+- What worked: the missile build also asks for two finished launchers (`UnitCountOnPlanet`, `Structure & Nuke`, `>=` 2). Both missiles then start and finish together, and the group
+  fires both. Two launchers put at Harrow's home at 290 s killed Q-Uber's Commander by 900 s in 6 of 12 games. In 10 of the 12 the first strike took 31 to 45 of its structures.
+- **Answered by the developers on 2026-12-25:** no platoon condition tells a loaded launcher from an empty one, and two nuke groups on one planet merge. They also named what a launcher needs to get help with its missile:
+  `max_num_assisters` in the factory build, and a `BuilderAssist` item that passes. In the docs with [Queller-AI PR 459](https://github.com/Quitch/Queller-AI/pull/459).
+
+### G46. Teleporters link one to one, so one planet's army can wait behind another's
+- Docs: "The AI links to the teleporter closest to the main base on the target planet", and a platoon at a teleporter waits for the link with no time limit. Nothing says that a
+  teleporter holds one link at a time, or what that does with three planets.
+- Seen on 2026-12-24 and 2026-12-25, build 124757, in recorded games of Harrow v Q-Uber on Basilica and EVAK. In one of them 866 land units stood on a third planet for minutes, because the
+  teleporter at home stayed linked to another planet. A second teleporter at home didn't help: both armies still went for the one nearest the main base.
+- What it means for an author: on a system of three or more planets, don't let two planets send an army to the same place at the same time.
+
+### G47. Unit cannons in whole games
+- Docs: the `UnitCannon` task is described from the code: it fires only when full, and where no known Umbrella or Stingray is near. "Not run" is the marker.
+- Tested on 2026-12-25, build 124757, Harrow v Q-Uber on six systems where each army has its own planet. A script put three cannons and 20 Jigs at Harrow's home at 290 s, and Harrow's
+  entry put one cannon in each platoon. All three loads fired and landed: loads of 16 Sparks killed the enemy Commander by 900 s in 3 of 6 games, and Slammers or Dox in none of 6 each. With no
+  cannon it died in one of 6.
+- In 21 whole games with three or six such cannons Harrow won 6: the raids don't replace an army.
+- What it means for an author: one cannon in a platoon never waits for another. `FactorySlotsEmpty` passes for the first unit of each load only.
+
+### G48. An army takes two minutes to cross a planet
+- Docs: the base threat response and the attack tasks say when an army goes, not how long it takes.
+- Measured on 2026-12-25, build 124757, in seven recorded games of Harrow v Q-Uber on planets of radius 400 to 520, with a reading every 10 to 27 s. Land units that moved
+  covered 6.5 to 8 a second at the median, on both sides, though their specs say 10 for tanks and 14 to 20 for bots: a platoon travels as one group, and the way is longer than the straight line.
+- What it means for an author: an enemy teleporter on the far side of the home planet, 700 to 950 away, has two minutes before the army is there. Of 32 enemy teleporters on the planet of
+  Harrow's Commander, one was reached by eight of its land units within a minute. It stood 275 from the Commander.
+
+### G49. What keeps an orbital group from attacking: the base is Active and on the ground
+- Docs, from G44: "The group needs an active base of the AI's on that planet" is marked as inferred, with low confidence.
+- Seen on 2026-12-25, build 124757, Harrow v Q-Uber on six systems where each army has its own planet, with `debug` on and tests that only log. A script put 12 orbital lasers and 30 Avengers over the enemy's planet at 200 s:
+  - in the 28 logs of games where they hover, `BaseThreatened`, which is true for every status but Active, was true in 268 of 50,476 checks. So the main base there is Active, and the inferred reason is wrong.
+  - `CanAttackWithPoolUnits` with `WL_AnySurface` hardly ever passes there. The count of units in the pool jumps up and down by half, because the group forms and disbands at every check. The test passed for a
+    moment in all eight logged games with a kill, and in eight of the other 28.
+  - the base isn't at the planet's centre, where the AI puts one by mistake when every spot is under threat. `UnitCountAroundBase` at ten ranges found enemy structures from 200 to 550 away, in steps, on planets
+    with a radius of 250 to 510. From the centre they would all be one radius away.
+  - two land fabbers put there 13 to 15 s earlier help, but less than G44 says: the Commander died in 9 of 24 games, against 3 of 30 without. In the first runs, with 40 Avengers, it was 10 of 12 against none of about 24.
+- Open question for the developers: as in G44, what the search for a target needs.
+- **Answered by the developers on 2026-12-25:** on a planet with ground, the search starts from the base's land rally point, for orbital units too. That point needs something of the AI's own with economic value
+  near it: fabbers, factories, extractors, power plants, scouts, or radar, not lasers, Avengers, or Anchors. Without it the search finds nothing and the group disbands (PA bug 1623).
+- Tested the same night, with a test AI v Absurd that had one group, `OrbitalLaserAttack`, and nothing else on other planets, six systems each: six Omegas killed the Commander in 1 of 6 games with nothing on the ground and in 5 of 6
+  with three fabbers and three power plants there, and 12 orbital lasers in 0 of 6 and 5 of 6. In the docs with [Queller-AI PR 459](https://github.com/Quitch/Queller-AI/pull/459).
+
+### G50. The planet that asks for orbital units first keeps them
+- Docs: the order of the planets in `TransferOrbitalToPlanet` is described (the enemy Commander's planet comes second). Nothing says what happens to the group after the trip.
+- Seen on 2026-12-25, build 124757, in six whole games to 1,700 s. Lasers left for a third planet as soon as it asked, before the enemy Commander's planet did, and stayed there for the rest of the game: the
+  build that sends them asked for ten in the pool, and the attack build took them one by one.
+- What works: a second `TransferOrbitalToPlanet` build for planets with neither Commander on them, for a single laser and above the attack build. Nearly all lasers then came to the enemy Commander's planet, which asked in 95 to 100% of the checks.
+
+### G51. One metal spot that nobody takes stops all new bases
+- Docs: the note on `UnableToExpand` says when the AI wants a new base for metal: when no usable base has half of its metal spots free. Nothing says what this means for the order of a fabber list.
+- Seen on 2026-12-25, build 124757, Harrow v Q-Uber, four games on Gaf and Zaphod with `debug` on and tests that only log. For one to three minutes between 200 and 450 s one base of 15 to 19 (in one game two to five of 16) had an open spot, `CanFindMetalSpotToBuildBasic`
+  passed for it at every check, no fabber built there, and the AI founded no base. The builds for factories, power, and Umbrellas stood above the extractors in the list and had all the fabbers.
+- What works: the extractor build above everything but power emergencies. Few fabbers are drawn away, because only one or two spots are open at any time. Harrow then had 38.7 extractors at 510 s instead of 28.0 (14 games each),
+  and the longest pause between new bases fell from 142 to 72 s.
+- What it means for an author: the AI opens metal one small base at a time, so extractor builds belong near the top of the list.
+
+### G52. The planet launch, seen in two games
+- Docs: `ai-engine.md`, "Planet engines and the planet weapon", reports from the engine's source that the AI launches a planet by itself, skips a planet with its own Commander on it, and picks the target with the most enemy value. Nothing there was tested.
+- Tested on 2026-12-26 with the base game's Absurd on both sides and no mod. A script put the finished engines down at 300 or 400 s. With engines on a third planet, and two scouts beside the enemy Commander, that Commander died in 17 of 20 games on
+  five systems, up to 394 s later. Without the scouts it was 1 of 5: the AI has to know the target. With the engines on the AI's own home planet it won 3 of 3, after its own Commander had left.
+- Seen before that, on 2026-12-25, build 124757, Harrow v Q-Uber, one game each. Two finished Halleys on Zaphod's moon (required thrust 2) at 302 s: the enemy's Commander was dead at 318 to 328 s. Two on Harrow's own home planet on Pax at 700 s: with a build
+  for the Commander that asks `HaveThrustToMovePlanet` and `WantCommanderOffPlanetByTeleporter` and has the task `TeleportFabberToPlanet`, the enemy's Commander was dead at 730 s and Harrow's lived. So its Commander left before the launch, by a way that wasn't read.
+- What it means for an author: where the enemy lives on another planet this can win at once, for 40,000 metal a Halley. The AI's own home planet can be the one that flies.
+- Also useful: no test on one planet says what stands on another, except counts over all planets. A cheap building that only one kind of planet gets, such as a wall, can carry such a message.
+
+### G53. An army that never grows on Piratical System
+- Docs: `ai-engine.md` describes how the AI picks its main base and founds new ones. Nothing describes an army that stops founding bases while its home planet is free and nobody attacks it.
+- Seen on 2026-12-26, build 124757, in 3 of 574 headless games on separate starts. All three were on Piratical System, two with Harrow's files and one with Q-Uber's, so Harrow's files alone aren't the cause. The army had 3 to 5 extractors, two factories, and five fabbers from 120 s to the end of the game at 960 s.
+- The log of one of them has many bases founded on the home planet in the first two minutes, and then bases on other planets that each become the main base. The line "Reactivating main base. Nowhere else to run" isn't a sign of it: every game has it, up to 39 times.
+- Not known: which rule stops it, and whether other maps can have it.
+
+### G54. Transports that hover loaded for the rest of the game
+- Docs: `TransportToPlanet` and `TransportToSafePlanet` are listed. Nothing says where the transport goes down, which planet it picks, or that it can fail to unload.
+- Seen on 2026-12-26 in 132 recorded games, Harrow and other AIs v Queller AI or the base game's Absurd, build 124757. Some transports reach another planet, stop about 25 to 35 above the ground, and stay there with the fabber aboard until the game ends or they are shot: 9 of 9 on the
+  moon of Demon's Den System (waterline 60, lava), 8 of 14 on the second planet of Experiencia (34), 4 of 13 on that of EVAK-TWO (31), and 5 of 5 on Piratical System (58 to 60, one game). On planets without water nearly all unload within 30 s.
+- Both sides' transports go to the same few places, in different games, and a place that fails once fails every time. The places repeat between maps too, as directions from the planet's centre. So the engine probably picks from a fixed set of points and doesn't ask whether a land unit can stand there.
+- What it costs: a loaded transport counts as presence, so `PlanetWithoutPresence` and `SafePlanetWithoutPresence` stop passing for that planet, and no task that looks for a planet without presence picks it again. The planet stays empty. It also holds its instance of the build entry.
+- The planet that is picked first is the same in nearly every game on a map, but it is neither the nearest nor always the first in the list.
+- Still to check: that the places are over water or lava (a screenshot), and the same with the base game's AI on both sides. Then it is a report for the developers.
+- What it means for an author: an orbital fabber counts as no presence, so one that leaves before the first transport reaches the planet all the same, and raises a teleporter on ground that the placement test has accepted. `orb_lead` does that, not tested yet.

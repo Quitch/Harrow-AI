@@ -15,8 +15,9 @@ The terms:
 - 20 Land, 20 Hybrid and 20 Orbital games: 10 maps of each type, each played from both seats.
 - A game still running at 60 minutes of game time is a draw and counts half.
 - The series is played once. If it fails, the result is reported, and a new series needs a changed version.
+- A game that reaches the runner's limit of real time has no result, and is played again.
 - The version is frozen and tagged before the first game. Development games never count.
-- Games are played by `tools/play.py`, without a client, at 20 times normal speed. Three games in the real client follow, one for each map type.
+- Games are played by `tools/milestone.py --counted`, without a client, at 20 times normal speed. Three games in the real client follow, one for each map type.
   They check that the mod loads from the lobby and plays the same way, and they aren't counted.
 - The opponents that decide it are Absurd and Queller AI's Q-Uber. Q-Gold and Q-Platinum are steps on the way.
 
@@ -48,6 +49,9 @@ would still reach 60% about one time in ten.
 - `tools/pools.json` holds the pools. `dev` (Land 8, Hybrid 6, Orbital 6) is for development. `accept` (10 of each) is for counted series and is
   never tuned on. The series before 2026-12-24 used `ladder4`, whose 17 maps are all in `accept`.
   `land_reserve` holds 24 Land maps that nothing uses yet, for a second counted series.
+- **Added 2026-12-25:** `space2`, eight Orbital maps that come with the game and aren't on the ladder's list: Annihilator System, Styx, Zaphod System, Gaf System,
+  Monday Night System, Pax, Piratical System, and Demon's Den System. They were picked by their structure only (several bodies, and more than one with starting areas), because the
+  ladder has no Orbital maps left. They are for development, and never for a milestone or a counted series.
 
 ## The runner
 
@@ -62,14 +66,40 @@ at speeds 3, 10 and 20. That is one game on one map, so treat it as provisional.
 | # | Tag | Opponent | Result |
 |---|---|---|---|
 | 1 | `absurd-1` | Absurd | 24-10 over 34 games (70.6%). Land 19-1, Hybrid 3-5, Orbital 2-4. It met the rule of the time at the exact minimum. **It doesn't meet the present rule** |
+| 2 | `m2c` | Q-Uber (Queller-AI `5f4c3607`) | 38-22 over 60 games (63%). Land 18-2, Hybrid 14-6, Orbital 6-14. **Failed**, 2026-12-25: 70% overall and 60% on Orbital were needed |
 
-Harrow was 11-6 from the first seat and 13-4 from the second. What this series showed map by map isn't used for tuning.
+| 3 | `m2d` | Q-Uber (Queller-AI `5f4c3607`) | 42-17-1 over 60 games (71%). Land 17-3, Hybrid 13-7, Orbital 12-7-1. **Beaten**, 2026-12-26 |
+| 4 | `m2d` | Absurd | 50-9-1 over 60 games (84%). Land 20-0, Hybrid 18-2, Orbital 12-7-1. **Beaten**, 2026-12-26 |
+
+In series 1 Harrow was 11-6 from the first seat and 13-4 from the second. What a counted series shows map by map isn't used for tuning.
 
 Client check for series 1 (not counted): The Marne won twice, Riddler and Aquilaris lost. The headless games on Riddler and Aquilaris were 4-0, so
 these losses add to the doubt about Harrow on Hybrid and Orbital maps.
 
 The version is the tree with the SHA-256 `dcc05daf1a97321c4a4f559c3e9413d32999808f3313b287bb917daf7601c2f9`, taken over the generated folder
 (`personality.json` and `pa/`) with `find . -type f | LC_ALL=C sort | xargs -d '\n' sha256sum | sha256sum`.
+
+**Series 2.** Orbital maps lost it: 30%, against 66% on the development maps. The [baseline on separate starts](#separate-starting-planets) shows why. SHA-256 of `m2c`
+`b1122c5e6e229dc446a57a5fcf8a708e3d1a3ed54e4971ae059cfdf3a8b5fa7d`, taken in the same way.
+
+**Series 3 and 4.** Both were played with the same frozen version, in one night, and none of the 120 games was void.
+
+- **Q-Uber is beaten by a narrow margin.** 42 points of 60 were needed and `m2d` has 42.5. Orbital has 12.5, where 12 were needed. An AI that is really at 71% would fail such a series more than a third of the time.
+- **More games say the same.** On development maps the settings of `m2d` have 62 points in 78 games against Q-Uber (79%): 22-2 on Land, 17-7 on Hybrid, 14-1-1 on Orbital maps with a shared home
+  planet, and 7-4-3 on those with separate ones.
+- **The maps weren't new.** Series 1 used 17 of them, and series 2 all 30. Nothing was tuned on what they showed map by map. But the total of series 2 (Orbital 30%) is
+  why the work since then went into systems with separate home planets.
+- **Orbital stays the weak type** against both opponents, with the same 12-7-1.
+
+SHA-256 of `m2d` `21c57339815686fd78153be0032870bffe85528aed67fb05ae8010658dfda7fb`.
+
+**In the real client** (2026-12-26, not counted), `m2d` played three maps against each opponent, one of each type, from both seats. It won all twelve. The
+personality and AI folder of both armies were read from every running game.
+
+| Opponent | Maps (Land, Hybrid, Orbital) | Won | Length of the games |
+|---|---|---|---|
+| Absurd | Bulkhead, Aquilaris, Snowball | 6 of 6 | 935–1,250 s |
+| Q-Uber | Echo, Nogolia, Snowball | 6 of 6 | 763–1,180 s |
 
 ## Milestone results
 
@@ -89,6 +119,9 @@ The version is the tree with the SHA-256 `dcc05daf1a97321c4a4f559c3e9413d3299980
 | m2b | Q-Uber | Land | 36-12 | 75% | Yes, 2026-12-25 |
 | m2b | Q-Uber | Hybrid | 30-18 | 62% | Yes, 2026-12-25 |
 | m2b | Q-Uber | Orbital | 31-15-2 | 67% | Yes, 2026-12-25 |
+| m2c | Q-Uber | Land | 40-8 | 83% | Held |
+| m2c | Q-Uber | Hybrid | 35-13 | 73% | Held |
+| m2c | Q-Uber | Orbital | 31-16 of 47 | 66% | Held. One game reached the runner's limit and wasn't played again |
 
 - **m2b** is m2a with the four changes that screen s2 found, and a factory limit of its own for systems with one planet. It holds all six milestones, so it is the
   version in `develop`. Against Q-Uber it scored 68% over the 144 games. SHA-256 `9897da8beb21e04d05c75e3b0a69d65231e4a882189c5dacf477105feb1b4207`.
@@ -662,11 +695,521 @@ Five options deal with that: `age`, `mine_tank`, `adv_lo`, `deep_com` from the t
 then, with the income of both sides added, puts a won and a lost game in the right order 98% of the time on Land and Hybrid maps, and 94% on Orbital maps (games that were
 still on, 91 and 171).
 
+The long losses on Land and Hybrid maps look alike. Both sides are level at 10 minutes. From 10 to 15 minutes Q-Uber then puts 12 thousand metal in extractors, and
+Harrow 3 thousand. Neither side wastes metal (92 to 95% of it is spent), and both lose about as much. Harrow's income stays at 170 to 215 metal a second from 11
+minutes on, while Q-Uber's reaches 240 to 270 at 18.
+
+### Screen s6: 16 changes to the middle game
+
+768 games on the 24 development maps, stopped at 25 minutes, with m2b as the base (without entries that can never pass). A game that had ended counts as won or lost, and one
+that was still on with the chance that its state gives. One standard error is 3.2 points for all maps, and 5.3 to 5.8 for one type.
+
+| Change | All | Hybrid | Land | Orbital | Settings |
+|---|---|---|---|---|---|
+| Extra factories on banked metal stop at 16 factories, not 45 | +4.0 | +7.8 | +7.9 | -3.8 | `late_cap=16` |
+| Ships only up to 4% of the land army on lakes | +3.5 | +5.4 | +6.0 | -1.0 | `lake=0.04` |
+| The Commander builds near itself, and always has something to do | +3.2 | **+10.2** | +0.1 | -0.8 | `com_near=45 com_mine=20 lend_com=0.1` |
+| Bombers attack in groups of 10, not 20 | +1.0 | -1.5 | -0.7 | +5.2 | `rain=10` |
+| Attack with 5 units, not 3 | +0.9 | -0.6 | -1.3 | +4.8 | `att_min=5` |
+| Up to 14 fabbers | +0.5 | -0.3 | +5.8 | -4.0 | `fab_max=14` |
+| Fabbers stay away from raiders | -0.5 | -5.3 | +4.3 | -0.5 | `calm=250` |
+| Half as many advanced fabbers | -0.8 | +0.3 | +1.1 | -3.6 | `hands2=2` |
+| More towers | -1.7 | -5.1 | +2.0 | -2.1 | `tower=0.12` |
+| An advanced factory from the 12th factory on, whatever the extractors | -2.9 | -4.4 | -1.0 | -3.4 | `age=12` |
+| The middle attack group forms at 16 units, not 28 | -3.0 | -9.8 | +10.0 | -9.1 | `att_mid=16` |
+| The Commander builds advanced extractors from the 12th factory on | -3.6 | -7.5 | -1.3 | -1.8 | `deep_com=12` |
+| At least five helpers on an advanced factory | -4.8 | -7.4 | -2.9 | -4.2 | `adv_lo=5` |
+| Fewer fabbers on extractors at a time | -5.3 | -4.9 | -7.0 | -4.0 | `mine_n=6` |
+| A tank fabber stays free of `AreaBuild` | **-6.7** | -4.4 | -2.5 | -13.3 | `mine_tank=1` |
+| Advanced factories from 16 extractors, not 28 | **-19.6** | -18.9 | -22.5 | -17.3 | `adv_mex=16` |
+
+- **An earlier advanced economy loses.** All five options for it lost, and the one that brings it soonest lost most. Q-Uber's advanced extractors in long games are
+  a result of its lead, or Harrow can't afford them while it still attacks.
+- **Three changes go into the next version for one-planet maps:** `late_cap`, `lake`, and the Commander's three.
+- `mine_n=6` gained 1.7 points in s3 and lost 5.3 here, and `att_mid` helps on Land maps as much as it hurts on the others. So a result below about 6 points
+  needs a second look.
+
+Screen s5 was the same list and isn't counted: it ran with the runner's `--adj 1`, which ends a game at about 11 minutes in favour of the side that is ahead.
+
+### Slow openings on some starts
+
+By map and seat, the metal that Harrow has spent at 240 s, over what Q-Uber has, runs from 0.74 to 1.48 in s6. Where it is below 0.95, Harrow wins little: none of 16 games
+on Meso from the first seat, and 7.5 of 32 on Bayrange.
+
+- **Meso, first seat:** the first site with room for a tank factory is 128 units away, so the factory stands at about 64 s, and Q-Uber's, 50 units away, at 37 s. Entries that
+  ask for a site near the Commander must have a higher priority than the plain one: with the same priority the AI picks one at random. That raised 0.74 to 0.86 to 0.91.
+- **Bayrange:** a tank factory has no room at the start and a bot factory has, but Harrow asked for an air factory next. With the bot factory as the second choice, two openings
+  stood at 0.94 and 1.08, against 0.91 and 0.94 before.
+- **Elsewhere a nearer site changes nothing:** one opening from each seat of the 16 Land and Hybrid maps came out at -0.02 on average.
+
+The options are `open_near` and `open_alt`, and screen s7 plays them in full games.
+
+### On water maps, land units have nothing to shoot at
+
+On Riptide, from the second seat, Harrow won 2 of 16 games of s6. At 900 s it held 12 thousand metal of land units there and 3 of ships, and Q-Uber no land units and 21 of
+ships. Two options deal with that: `dry` stops land production past a guard while the enemy's navy is the stronger one and it has almost no land army, and
+`sea_max` with `sea_share` allows more naval factories.
+
+### Long Orbital games: the Commander dies at home while Harrow holds other planets
+
+m2b won 31 of its 48 Orbital games against Q-Uber, the last of them at 1538 s. Of the 15 that it lost, 10 ended with 13 or more of its factories standing, and in 6 its
+land army was the larger one, for example 389 thousand metal against 62 on Basilica. Seven ended without a launch pad.
+
+Four games on EVAK and EVAK-TWO were recorded in the client, with every unit's planet (`state-orblong`), and four more were logged with probes:
+
+- **The home planet falls on the ground.** In both recorded losses, on EVAK, Q-Uber's land army there grew to 30 to 41 thousand metal, against less than 3 of Harrow's, and stood
+  round Harrow's Commander when it died. In one of them Harrow had 29 extractors and 16 factories on a second planet that the enemy had almost left.
+- **Q-Uber's Commander changes planets.** It moved in all four games, and was on all three planets in two of them. Harrow's never left home: no entry moved it.
+- **A lost pad doesn't come back.** Its entry asks for a planet without Harrow's presence, and once every planet is held there is none. Then there are no more Avengers.
+- **The last planet stays closed.** On EVAK, Harrow's fabber lands there after Q-Uber has settled, and dies or builds nothing. Without a teleporter there no army can follow.
+
+Four options deal with that, all off by default: `com_away` moves the Commander through a teleporter while `WantCommanderOffPlanetByTeleporter` is true and the enemy's army is
+that many times Harrow's, `pad_back`, `umb_com`, and `ferry_2`, which sends an advanced fabber across. In eight debug games with `com_away=1.2 pad_back=1 umb_com=6`, four of
+them with `ferry_2=1`, Harrow won 6 and drew 2 at 40 minutes, on EVAK, EVAK-TWO, and Basilica, where m2b won 9 of 18.
+
+### Series o7: eight changes to long Orbital games
+
+128 whole games on the eight Orbital development maps against Q-Uber, one seat for each version and map. All 16 versions together won 67%. One standard error is 7.3 points,
+so only the largest effects say much.
+
+| Change | Score | Settings |
+|---|---|---|
+| Up to 48 Avengers, not 24 | +9.7 | `sky=48` |
+| The Commander leaves a home that is being lost | +5.9 | `com_away=1.2` |
+| Land units stay home below 0.75 for each extractor, not 1.5 | +3.5 | `cross_keep=0.75` |
+| A lost launch pad comes back | +2.8 | `pad_back=1` |
+| Up to six Umbrellas near the Commander | +0.3 | `umb_com=6` |
+| Attack with 5 units, not 3 | -0.3 | `att_min=5` |
+| An advanced fabber crosses too | **-9.7** | `ferry_2=1` |
+| Four transports, not two | **-12.2** | `ferry=4` |
+
+- **EVAK is the weak map:** 2 of 16. The others run from 10 of 16 to 15 of 16.
+- **There a land army doesn't decide the game.** Of 17 games on EVAK and EVAK-TWO in which Harrow had at least 2.5 times the enemy's land army at 20 minutes, it lost 13.
+  In one it had 232 thousand metal of land units against 53 at 30 minutes, and lost 3 minutes later.
+- **Harrow never has an advanced factory on EVAK.** The entry asks for 28 extractors on one planet, and the planets there have 32, 40, and 27 metal spots, with an enemy on
+  them too. So it gets no unit cannon and no advanced tanks, while Q-Uber has 4 to 14 advanced factories. The option `poor` opens the advanced factories where a
+  builder finds no free metal spot, and on a planet that is won.
+
+### Screen s7: 16 changes on Land and Hybrid maps
+
+512 games on the 16 Land and Hybrid development maps, stopped at 25 minutes, with m2b as the base. Harrow stood at 75% over all versions: 66% on Hybrid maps and 84% on Land.
+One standard error is 3.5 points for all maps, 5.5 for Hybrid, and 4.3 for Land. Six changes are second looks at s6.
+
+| Change | All | Hybrid | Land | In s6, Hybrid and Land | Settings |
+|---|---|---|---|---|---|
+| Fabbers stay away from raiders | +6.8 | **+10.5** | +3.1 | -5.3, +4.3 | `calm=250` |
+| Advanced factories from 40 extractors, not 28 | +5.1 | +7.0 | +3.2 | | `adv_mex=40` |
+| The middle attack group forms at 16 units, not 28 | +3.7 | +4.0 | +3.5 | -9.8, +10.0 | `att_mid=16` |
+| Extra factories on banked metal stop at 16 factories, not 45 | +2.7 | -0.5 | +5.9 | +7.8, +7.9 | `late_cap=16` |
+| Nothing: a mistake kept `dry` off | +2.1 | +6.4 | -2.2 | | `dry=0.35` |
+| Fewer advanced fabbers on extractors at a time | +1.4 | +0.4 | +2.4 | | `deep_n=3` |
+| The Commander builds near itself, and always has something to do | +0.7 | -1.4 | +2.8 | +10.2, +0.1 | `com_near=45 com_mine=20 lend_com=0.1` |
+| The middle group attacks an enemy up to 1.2 times as strong, not 2 times | +0.5 | -2.0 | +3.0 | | `beh_host=1.2` |
+| Fewer air factories | -0.4 | +0.4 | -1.2 | | `air_more=0.2` |
+| At most 18 factories from income, not 26 | -0.6 | -0.4 | -0.8 | | `fac_max=18` |
+| Up to 14 fabbers | -1.2 | +4.2 | -6.6 | -0.3, +5.8 | `fab_max=14` |
+| Up to nine naval factories | -2.2 | -0.4 | -4.1 | | `sea_max=9 sea_share=0.7` |
+| Ships only up to 4% of the land army on lakes | -3.3 | -4.9 | -1.8 | +5.4, +6.0 | `lake=0.04` |
+| More fabbers on extractors at a time | -7.0 | -5.7 | -8.2 | | `mine_n=14` |
+| More Infernos | -7.5 | -4.2 | -10.8 | | `inferno=0.35` |
+| The first factory near the Commander, bots where tanks have no room | **-10.8** | -8.4 | -13.3 | | `open_near=90 open_alt=1` |
+
+- **The nearer first factory loses,** on 12 of the 16 maps. It brings the factory forward on Meso, and Meso itself lost 19 points (±23). The cause isn't known.
+- **Each step away from advanced factories has helped again:** 14, 20, 28, and now 40 extractors.
+- **`dry` did nothing here.** `build.py` cut its 0.35 to 0, because its default was a whole number, so both halves of the games are the same version. The figures in that
+  row are chance, and a measure of it: among them is +44 on Bayrange, with an error of ±13. So an effect on one map says little, however large. `build.py` now
+  refuses such a setting. No earlier series had one.
+- `mine_n` is best at 10: 6 lost 5.3 points in s6, and 14 loses 7.0.
+
+**The next version, m2c,** takes what helped in one screen and didn't hurt in the other: `calm`, the Commander's three, and from o7 `sky`, `com_away`, and `pad_back`. The
+limits of 16 factories and 40 extractors count only where there is no other planet (`late_one`, `adv_one`), because on Orbital maps they lost or weren't tested.
+
+### Gas giants
+
+Of the ladder's Orbital maps five have a gas giant, and three of those are in the `accept` pool. The development pool `space` has none, and m2b has no entry for one. m2b
+won 8 of 8 on Ribbon and Superbowl, where the enemy shares the only other planet: those games ended after 13 to 20 minutes, before a gas giant pays. The option `gas` sends an
+orbital fabber there to build Jigs. In four test games the first stood at about 9 to 10 minutes.
+
+### Separate starting planets
+
+m2c against Q-Uber on `space2` and on the two gas giant maps Ribbon and Superbowl, from both seats, 20 games. The logs give the planet on which each army starts:
+
+| Start | Maps | Won-lost |
+|---|---|---|
+| Both on one planet | Styx, Ribbon, Superbowl | 6-0 |
+| Each on its own planet | Annihilator, Zaphod, Gaf, Monday Night, Pax, Piratical, Demon's Den | **0-14** |
+
+- **Harrow arms for a battle that doesn't happen.** At 480 to 720 s it has 14 to 50 thousand metal of land army and Q-Uber has 1 to 10. That army can't leave: the enemy's planet
+  has no teleporter that it can use. Harrow gets to 40 to 60 extractors and almost no advanced ones, because it asks for 28 on one planet first.
+- **Q-Uber wins from orbit.** Its first advanced factory stands at about 500 s and its orbital factory at about 700. Orbital lasers follow from 690 to 840 s with 20 to 50 Avengers, and
+  4 to 20 lasers kill the Commander at 1068 to 2345 s.
+- **The development pool hid this.** In almost all games on `space` both armies start on one planet.
+
+What was tried on the seven maps, on 2026-12-25:
+
+| Change | Settings | Result |
+|---|---|---|
+| A raid: an orbital fabber raises a teleporter on the enemy's planet | `raid=3 raid_army=20 raid_mex=10` | 1-9, and 0-2 with `cross_calm=1`, then stopped. The teleporter stands at 640 to 1400 s, and hardly any army comes through |
+| Umbrellas that see an enemy who comes from space | `umb_sky=1 umb_com=4` | needed (m2c built none in 14 games), not enough: about 1-8 with two settings, then stopped |
+| A quiet home: while the enemy lives elsewhere, no more land army than holds the planet, and more fabbers, extractors, and ferries | `quiet=0.15 rest_army=15 rest_fac=5 rest_mex=0.6 quiet_fab=36 quiet_mine=14 far_mine=16 quiet_adv=20 ferry=4` | income at 950 s 752 metal a second, against 402 for m2c and 650 for Q-Uber |
+| The same with an orbital factory, lasers, and Avengers | `yard=1 yard_max=6 lasers=40 laser_go=10 escort=3` | about half of the games won, up from 0-14. Most wins come from the larger economy, not from the lasers |
+
+**Why the lasers fail, first look.** In recordings 20 to 40 orbital lasers hover for 5 to 10 minutes over the enemy's planet, 200 to 1,300 from the Commander, and enemy fighters shoot them. A test
+bench found the cause: a copy of the runner in which a script puts chosen units on the map. Twelve lasers and 40 Avengers over the enemy's planet killed the Commander in none
+of about 24 games, and with two land fabbers of Harrow's on the ground near them in 10 of 12 games. Why isn't known ([gap G44](documentation-gaps.md)). Harrow's own strike force, sent from home against four Umbrellas and 20 fighters, killed the Commander in 2 of 12 games within ten minutes.
+
+**A nuclear strike needs no base there.** One missile takes 10,890 of a Commander's 12,500 health, so two at once kill it, and in 50 games on these maps Q-Uber almost never had an
+anti-nuke. On the bench two launchers put at Harrow's home at 290 s killed the Commander by 900 s in 6 of 12 games, and in 10 of the 12 the first strike took 31 to 45 structures. Both missiles must be
+ready at the same moment, or the first goes alone ([gap G45](documentation-gaps.md)).
+
+**In whole games the launchers lose** (`nuke=2` or `nuke=4 nuke_mex=30`, seven games each, and `nuke=4` without the orbital factory): 3-18, where the same version without them had won
+6 of 15. The first launcher stands at 755 to 1230 s, so the first strike comes after 1,100 s, and by then Q-Uber has an anti-nuke in 18 of 21 games. The metal for them is missing elsewhere.
+
+**Where the growth stops.** From 300 to 600 s the store of 1,500 metal is over 30% full in most checks while 60 to 70% of the fabbers and the Commander have nothing to build, and from 700 s on
+metal is short. Harrow's third advanced extractor stands at 901 s (median of 33 games), Q-Uber's at 661. With the Commander on advanced extractors at a quiet home (`quiet_com=10`)
+income at 960 s was 710 and 653, against 561 and 613 without (seven games each, to 1,000 s).
+
+**Unit cannons raid well and don't decide games.** On the bench, three cannons at Harrow's home at 290 s that fire 16 Sparks a load killed the Commander by 900 s in 3 of 6 games. With Slammers or
+Dox they killed it in none of 6 each, with a fabber in each load in 2 of 6 (Sparks) and 1 of 6 (Slammers), and without cannons it died in 1 of 6. In whole games (series c1, seven each) three cannons,
+six cannons with fabbers, and six cannons with `quiet_adv=12` won 2 each: 6 of 21. The first cannon stands at 690 to 990 s.
+
+**A teleporter on the enemy's planet and 60 Sparks at home at 400 s aren't enough either:** 2 kills of 18 by 800 s, at 440 and 513 s, and none of 6 with three scouts that show where the Commander is. In
+some games the far teleporter is lost before the army comes, in some the army goes to a third planet, and in the rest 40 or more arrive and die. Whole games have neither at 400 s. With 200 land units
+at home at 700 s and a teleporter 400 from the enemy Commander, no game of 6 was won by 1,000 s, and with ten lasers, 20 Avengers, and that teleporter one of 6. So this wasn't built.
+
+**How Harrow dies there.** Eight recorded games of `d2` (the quiet home with cannons, more Umbrellas round the Commander, and an anti-nuke). In all three losses looked at, an orbital
+fabber of Q-Uber's raised a teleporter on Harrow's home planet, 450 to 850 from the Commander, and 75 to 750 land units came through it. Q-Uber tries this all the time: 32 such teleporters in seven games,
+the first at 280 to 630 s. Most fall before anything comes. Harrow has 60 to 100 land units at home and starts for the teleporter within 15 s of seeing it, but they need two minutes to cross the planet
+([gap G48](documentation-gaps.md)). Its Avengers kill an orbital fabber within 30 to 60 s, and the teleporter takes 22 s to build. Harrow's own wins in these games came from orbital lasers, once
+an orbital fabber of its own stood on the enemy's planet.
+
+**More Umbrellas against such landings** (`umb_net=16 umb_gap=200 sky_free=4`, series e1, seven games each, one of them stopped early): 2 wins of 7, and the same version without them 2 of 7.
+
+**Why the lasers fail, second look.** With `probe=1` and `debug` on, the AI's own tests show what it sees over the enemy's planet. In the games where 12 lasers hover, their main base there is Active,
+their group forms and disbands at each check, and `CanAttackWithPoolUnits` hardly ever passes: for a moment in all eight logged games with a kill, and in eight of the other 28. The cause isn't known. One idea was wrong: that the
+AI had put its base at the planet's centre, as it does by mistake where every spot is under threat. From the centre every structure is one radius away, so counts within growing ranges would all jump at the radius. In 12
+games on six maps they rise step by step from 200 to 550, on planets with a radius of 250 to 510: the base stands on the ground.
+
+What a script put on the ground 13 to 15 s before the lasers, for 12 lasers and 30 Avengers over the enemy's planet:
+
+| At | What came first | Commanders killed |
+|---|---|---|
+| 200 s | nothing | 3 of 30 |
+| 200 s | two land fabbers | 9 of 24 |
+| 200 s | nothing, with Avengers in the laser group | 1 of 6 |
+| 200 s | two land fabbers, with Avengers in the laser group | 2 of 6 |
+| 200 s | nothing, with the task `Nuke`, `Scout`, `OrbitalRecon`, `Patrol`, or `GiveUp` in place of `OrbitalLaserAttack` | 0, 0, 0, 1, and 0 of 6 |
+| 700 s | nothing | 0 of 6, twice |
+| 700 s | three fabbers | 1 of 6, twice |
+| 700 s | a teleporter | 0 of 6, twice |
+| 700 s | three solar arrays | 1 of 6, then 0 of 6 |
+| 700 s | a bot factory | 1 of 6 |
+| 700 s | two power plants | 0 of 6 |
+| 700 s | a teleporter and fabbers | 1 of 6 |
+| 700 s, far side of the planet | nothing, three fabbers, a teleporter with fabbers, a teleporter with two orbital fabbers | 0, 0, 0, and 2 of 6 |
+
+So fabbers on the ground help at 200 s and hardly at 700, when Q-Uber has fighters and Umbrellas. In the first runs of 700 s the script put them down after the lasers, in the second before.
+
+**Most lasers never get to the enemy's Commander.** In six whole games with these probes to 1,700 s (two wins and four draws) they answer the request of a third planet first and stay there: on
+Piratical 39 of them stood idle over a third planet. The option `onward` sends lasers on from such a planet once `onward` of them are in the pool. With `onward=1` nearly all
+of them reach the enemy's Commander, and it changes nothing: no win in six games (three losses), against none in six without (two losses). 8 to 24 lasers stay over that planet for minutes and
+are shot down. In one game on Zaphod Harrow had twice Q-Uber's extractors, lost 84 thousand metal of lasers, and didn't finish. `onward` is off.
+
+**Screen s8** (112 games to 1,500 s on the seven maps, each a mix of eight changes to the quiet home): one map counts as one block, and a game still open at 1,560 s counts half. The base has no orbital factory and no
+cannons.
+
+| Change | Settings | Score | Income against Q-Uber's | Wins with, without |
+|---|---|---|---|---|
+| Unit cannons | `quiet_cannon=6 volley=spark cannon_all=12` | +0.11 ±0.05 | +14% ±19 | 5, 0 |
+| The first advanced factory after 12 extractors, not 20 | `quiet_adv=12` | +0.05 ±0.05 | +23% ±19 | 4, 1 |
+| Avengers go when any enemy orbital unit is known | `sky_free=4` | 0.00 ±0.05 | -28% ±19 | 2, 3 |
+| Smaller groups cross | `cross_keep=0.4 cross_go=12 cross_home=30` | -0.02 ±0.05 | +1% ±19 | 3, 2 |
+| An Umbrella net | `umb_net=16 umb_com=6 umb_gap=200` | -0.04 ±0.05 | -29% ±19 | 1, 4 |
+| A larger army at the quiet home | `rest_army=40 rest_mex=1.2` | -0.05 ±0.05 | -14% ±19 | 2, 3 |
+| An orbital factory | `yard=1` | -0.05 ±0.05 | -26% ±19 | 1, 4 |
+| More fabbers on extractors | `quiet_mine=24 far_mine=28` | -0.07 ±0.05 | -41% ±19 | 2, 3 |
+
+Of the 112 games Harrow lost 35 and won 5 within 1,500 s. In all losses that were looked at Q-Uber has two to a hundred times Harrow's land army when the Commander dies, and at least one teleporter. Annihilator is the
+worst map (10 of 16 lost).
+
+**Bombers against a teleporter on the home planet.** On the bench, an enemy teleporter was put on Harrow's home planet at 800 s, 750 from its Commander, with 100 extra tanks at Q-Uber's home. Six maps each:
+
+| Harrow also gets, 15 s earlier | Seconds until the teleporter fell (six maps) | Lost by 1,200 s |
+|---|---|---|
+| nothing | 10, 93, 112, 245, 328, 358 | 1 |
+| 12 bombers (too few to start: the attack asked for 20) | 10, 63, 84, 107, 108, 235 | 0 |
+| 24 bombers | 10, 11, 24, 34, 102, and one game not finished | 0 |
+| 3 orbital lasers | 53, 63, 104, 110, 147, over 398 | 0 |
+
+Harrow builds no bombers at a quiet home. The options `quiet_bombs=14` and `rain_home=6` keep 14 there, and they attack from six on. With them, and nothing extra, the teleporter fell after 11, 22, 32, 53, 137,
+and 474 s (one loss by 1,300 s).
+
+**The same is why Harrow's own teleporters fail.** One put on Q-Uber's planet at 900 s, 800 from its Commander, with 200 more tanks at Harrow's home, fell within 21 s in four of six games, and
+after 43 and 176 s in the others. In the samples Q-Uber has 12 bombers at 600 s and 32 at 1,080 (means of 74 games). Two or four Anchors over the teleporter live for 200 s and more, but the teleporter still falls after 42 s (median of 12).
+
+**Whole games with these options** (to 3,600 s with the counted draw rule, seven maps, both seats, all stopped early because the logs showed a fault in the base that they share):
+
+| Series | Settings on top of the quiet home | Won-lost |
+|---|---|---|
+| t1 | `quiet_adv=12 quiet_bombs=14`, without cannons, with cannons, with cannons and `yard=1 yard_mex=40` | 0-4, 1-2, 2-1 |
+| t2 | with `rest_bank=0.4` as well: cannons, cannons and yard, and those with `quiet_fab=22` | 0-3, 3-3, 1-4 |
+| t3 | with `rest_bank=0.4 umb_rich=16 sky_rich=120 cannon_rich=12` as well, yard at 40 extractors, the same with a raid once 150 land units stand at home, yard at 25 | 4-5, 4-5, 2-7 |
+
+- **t1: metal unused.** From about 1,080 s on Harrow spent 27 to 60% of the metal that it made, and Q-Uber 65 to 80%: the caps of the quiet home stopped factories and units while the store was full. `rest_bank` lifts them.
+- **t2: too few defences.** Harrow died with 700 to 3,300 idle land units at home, four Umbrellas, and up to 48 Avengers against 2 to 24 lasers and up to 16 Omegas. The `_rich` options build more of them from banked metal.
+- **t3: too early.** On Monday Night Harrow built 17 Umbrellas with nine extractors, since a store of 1,500 metal is soon 40% full. `rich_mex` lets banked metal go to them only from so many extractors on.
+
+**The pause at 16 extractors, and its cause.** In all 11 debug games on five maps Harrow founds no new base on its home planet for 105 to 191 s, somewhere between 137 and 467 s, and builds next to no extractor in that time. Q-Uber
+has no such pause. Tests that only log, for each check of a fabber and each base, showed why, in four games on Gaf and Zaphod: in the pause one of 15 to 19 bases has an open metal spot (two to five of 16 in one game), and the fabbers can
+reach it. But they are at work on power, factories, the first advanced factory, and Umbrellas, whose builds stood above the extractors. As long as a base has half of its spots free the
+AI founds no other, so one spot that nobody takes stops the growth of the whole planet ([gap G51](documentation-gaps.md)). In the eight recordings of `d2` Harrow's fabbers spend 9 to 13% of their time on extractors from 240 to 420 s, and 17
+to 32% on power. Q-Uber's spend 13 to 31% on extractors.
+
+Short games on the seven maps from both seats (14 each, to 560 s; the first two rows are 6 games on three maps, to 520 s). Extractors, means:
+
+| Version | at 330 s | at 450 s | at 510 s | Q-Uber at 510 s | Longest pause |
+|---|---|---|---|---|---|
+| the base of t3 | 13.8 | 16.7 | 21.5 | 26.3 | 116 s |
+| the same with `mine_area=0`, `quiet_mine=0 far_mine=0`, `ferry=0`, `lend_n=1` | 13.3 to 14.5 | 16.7 to 17.5 | 19.8 to 22.8 | 23 to 28.3 | 126 to 159 s |
+| `rich_mex=40` | 16.4 | 21.2 | 25.6 | 29.3 | 148 s |
+| `rich_mex=40 umb_mex=16` | 16.1 | 21.9 | 28.0 | 28.1 | 142 s |
+| **`rich_mex=40 umb_mex=16 mine_up=60`** | 18.8 | 31.5 | **38.7** | 26.4 | 72 s |
+| the same with `quiet_adv=20` | 19.1 | 32.1 | 37.4 | 27.1 | 66 s |
+| m2c | 17.5 | 25.8 | 30.4 | 27.8 | 118 s |
+
+`mine_up=60` puts the extractor builds above factories, Umbrellas, and launch pads, and below the power emergencies.
+
+**Whole games with this economy** (series t4: t3's settings with `yard_mex=40 rich_mex=40 umb_mex=16 mine_up=60`, seven maps, both seats, to 3,600 s): 4-8. Two of the 14 games are void, because one side's
+Commander never got an order. Harrow has the larger economy at 600 s in nearly all of them, and still loses. On Gaf it lost at 1,872 s with 201 extractors, 2,900 land units, and 40 lasers against 21 extractors and 440 land units. Two
+recorded games of the same version show what its lasers do. On Monday Night and Demon's Den they get to the enemy's planet in groups of 5 to 23 and the enemy's Commander lives on. The one on Demon's Den was read more closely: they hover
+885 to 1,211 from the Commander from 1,047 s to the end of the reading at 1,529 s, and are shot down. The land army stays at home.
+
+Three changes that were meant to make the early economy cheaper were to be tested in a series to 930 s: extra launch pads only from 40 extractors on (`pads_mex=40`), fewer fabbers for each extractor (`quiet_fab_r`), and few Avengers
+at first (`sky_mex`, `sky_lo`). The series was stopped during the first of them, so none of them is measured. All are off.
+
+On Land and Hybrid maps `mine_up=60` doesn't help: m2c with it won 13 of 16 and 12 of 16 against Q-Uber, and m2c without it 15 of 16 on Land.
+
+**Planet engines end these games.** The Queller docs report from the engine's source that the AI flies a planet by itself once it holds the thrust. Two bench games on 2026-12-25, one of each kind, agree: a script gave Harrow two Halleys
+on Zaphod's moon at 302 s, and Q-Uber's Commander was dead at 328 s. On Pax two Halleys on Harrow's own home planet at 700 s did the same by 730 s, and Harrow's own Commander lived, so it must have
+left first. How it left wasn't read. A Halley costs 40,000 metal, and a planet needs one to five of them (`required_thrust_to_move`). Q-Uber built none in 50 games on these maps.
+
+So Harrow has options for them, off by default:
+
+- `halley=N`: from N extractors on every planet together, on a planet that can be moved and has neither Commander, an advanced factory, a crew of `halley_crew` advanced fabbers, `halley_basic` basic ones, and the engines. One
+  planet at a time. A wall, built only at a quiet home, tells the other planets that the enemy lives elsewhere: no test sees that from there.
+- `halley_home=N`: the same at home, from N extractors there on, if Harrow also holds another planet. The Commander leaves when the engines are done.
+- `halley_works=N`: the advanced factory at such a home from N extractors on. `halley_save=1`: no lasers, cannons, or land units for other planets while an engine is under way.
+
+First whole games: Medea won at 1,279 s and EVAK-TWO at 1,513 s, each at once after the last engine. On Pax the second engine wasn't done when Harrow lost at 1,361 s.
+
+**Engines on eight maps** (series h6-a: t4's settings with `halley=30 halley_home=20 halley_save=1 halley_works=14 halley_basic=12 halley_crew=3`; Pax, Medea, EVAK-TWO, Styx, Marshall's Artifice, Zaphod, Monday Night,
+and Piratical, both seats, to 3,600 s): 6-9, one game not finished. The control without engines was stopped after nine games, 5-3 and one not finished, because the PC ran out of memory.
+
+- **Engines on a third planet win.** Three of these games, and three of the five before them, were won 13 to 160 s after the last engine stood. In all six it stood on an asteroid, a moon, or a third planet.
+- **A planet that hits the wrong target costs the game.** On Medea and Monday Night Harrow launched its own home while nothing of its own had seen the enemy Commander for minutes. The planet flew into the enemy's economy, the
+  Commander was elsewhere, and Harrow lost both games later. No game was won with engines at home, so the next tests leave `halley_home` out. `halley_see=1`, not tested, holds the engines at home back until the enemy Commander's
+  planet is known.
+- **Q-Uber builds engines too,** in four of these games, first at 1,800 to 2,671 s.
+
+**Harrow's Commander dies alone.** Seven recorded losses on separate starts (four of t4's version, three of `d2`) were read for their last minute:
+
+| What was near the Commander | Losses |
+|---|---|
+| An army that came through a teleporter | 3 |
+| 15 to 22 Slammers from unit cannons, and nothing of Harrow's | 2 |
+| Nothing, as with nuclear missiles | 2 |
+
+No Commander died to orbital lasers. In the two games with Slammers it stood 700 to 750 from its start, where it was building an advanced extractor, with no Umbrella within 200. The [Queller docs](https://github.com/Quitch/Queller-AI/blob/develop/docs/ai-engine.md#unitcannon)
+say that a unit cannon doesn't aim at a place within 200 of a known Umbrella. So `quiet_com_hi=30` keeps the Commander from extractors once there are 30 on its planet. In four recorded games with it (Gaf and Zaphod, both
+seats) the Commander stayed within 260 of its start until its home was hit, and Harrow won two, lost one, and drew one at 2,700 s.
+
+**Often no anti-nuke stands near it.** In the lost one of those games, and in 9 of 23 earlier games in which Q-Uber had two launchers, Harrow had no anti-nuke for minutes or at all. A debug log on Piratical shows why: the test for
+a place fails, because the entry wants one within 90 of the Commander and the home is full. An anti-nuke reaches 300. `anti_wide=1` takes a place within 200 too, and `anti_n=2` builds a second one.
+
+**Most of Harrow's transports are lost.** In seven games with a debug log Harrow founded a base 30 to 130 times on planets that Q-Uber held, its home included, and gave a planet up 1 to 22 times. Each time a transport and a
+fabber, 350 to 400 metal, are gone. Options: `ferry_safe=N` (only planets that pass the safe-planet test until Harrow has N extractors) and `ferry_tank=1` (tank fabbers, which raise a teleporter in 91 s, not in 143).
+
+**How soon the other planets are settled.** Short games on the seven maps from both seats, to 615 s, with the version that later became the base of screen s10. Its first extractor away from home stands at 451 s and its first teleporter there at 504 s
+(medians of 14 games), and it has 46.9 extractors at 600 s against 34.7. With `gas_any=1`, which also lets a lone orbital fabber settle planets, it has 44.9 against 39.0 (12 games), so that stays off. Three more variants were planned and not
+played, because the series slowed the screen beside it.
+
+**Unit cannons decide most of the recorded wins.** In four of six recorded wins on these maps Sparks from Harrow's cannons stand within 150 of Q-Uber's Commander when it dies, and in two nothing does. Harrow has 4 to 19 cannons late in a
+game, and one costs only 5,600 metal in TITANS. By the unit specs 16 Slammers do 5,760 damage a second, 16 Sparks 1,280, and a Commander has 12,500 health.
+
+On the bench a script put six cannons at Harrow's home at 700 s, on Annihilator, Zaphod, Gaf, Monday Night, Pax, and Demon's Den, and the game went on to 1,300 s. Q-Uber's Commander died in 4 of 6 games with Slammers and 1 of 6 with
+Sparks when each cannon fires alone, and in 1 of 6 and 2 of 6 when three fire together (`volley_n=3`). At 290 s Sparks had been the better load.
+
+**Screen s10: eight changes in whole games** (16 versions, the seven maps with separate starts, one seat each, 112 games to 3,000 s, 2026-12-25). The base is t4's version with `quiet_com_hi=30 anti_n=2 anti_wide=1`. All versions together
+scored 37%, and the base itself won 1 of 7.
+
+| Change | Settings | Win chance |
+|---|---|---|
+| The home teleporter as soon as the launch pad stands | `gate_any=2` | +13% ±9 |
+| More unit cannons | `quiet_cannon=12 cannon_rich=40` | +10% ±9 |
+| Slammers in the cannons, not Sparks | `volley=slam` | +8% ±9 |
+| Transports only to safe planets below 80 extractors | `ferry_safe=80` | +6% ±9 |
+| Tank fabbers in the transports | `ferry_tank=1` | +5% ±9 |
+| Engines on a third planet | `halley=30 halley_save=1 halley_basic=12 halley_crew=3` | -6% ±9 |
+| Fewer Avengers and Umbrellas | `sky_rich=0 umb_rich=6` | -10% ±9 |
+| 12 orbital lasers, not 40 | `lasers=12` | -19% ±9 |
+
+The version with the first, second, third, and fifth change won 5 of 7, the most of the 16.
+
+How the loser's Commander died, from the unit counts every 30 s:
+
+| | Harrow's 64 losses | Q-Uber's 35 losses |
+|---|---|---|
+| Overrun: fewer than 60% of its most extractors left | 26 | 10 |
+| A strike: 20 or more structures lost in the last minute | 12 | 0 |
+| Alone: neither, and the economy stands | 26 | 25 |
+
+So well over half of Harrow's losses come while its economy is whole, and often larger than Q-Uber's. From 1,200 s on Harrow also leaves 25 to 34% of its metal unspent (77 to 83% spent before, 75% from 1,200 to 1,500 s, 66% after). Q-Uber spends 67 and 62%.
+
+**What twelve cannons do from 1,000 s on.** A bench game on each of Zaphod, Gaf, Monday Night, Pax, Piratical, and Demon's Den: a script puts 12 cannons and eight advanced power plants at Harrow's home at 1,000 s, and the game goes on to 1,700 s.
+
+| Load, and cannons that fire together | Q-Uber's Commander dead by 1,700 s | Q-Uber's extractors at 1,000 and 1,690 s (means of the games that lasted) |
+|---|---|---|
+| Sparks, each cannon alone | 1 of 6 | 62 and 57 |
+| Slammers, each alone | 1 of 6 | 90 and 146 |
+| Sparks, six together | 2 of 6 | 77 and 163 |
+| Slammers, six together | 0 of 6 | 85 and 131 |
+
+Few loads reach the Commander, which fits the rule that a cannon doesn't aim within 200 of a known Umbrella: Q-Uber has 2 to 19 of them. But single loads of Sparks, 1,300 to 1,750 of them a game, stop Q-Uber's growth, and Harrow then
+has 94 to 208 extractors at the end of the five games that lasted. A load of Sparks costs 1,680 metal and takes a cannon's own build arm 37 s, a load of Slammers 8,000 and 178 s. So the next version keeps the Sparks, fired alone, and has more
+cannons sooner.
+
+**Series u: more cannons in whole games.** The seven maps with separate starts, both seats, to 3,600 s, 2026-12-25. Both versions are s10's base with `gate_any=2 ferry_tank=1 ferry_safe=80`:
+
+| Version | Settings | Won-lost-drawn | Score |
+|---|---|---|---|
+| u1 | `quiet_cannon=12 cannon_rich=40 cannon_crews=3` | 7-4-3 | 61% |
+| u2 | `quiet_cannon=24 cannon_rich=60 cannon_crews=5` | 7-5-2 | 57% |
+
+Together that is 59% over 28 games, against 37% for the versions of s10. Harrow has 10 to 103 cannons at the end of most games. The worst map is Demon's Den (1 of 4), then Pax (1 win and a draw of 4). In two of the five draws Harrow ends far ahead (230 extractors
+against 20 on Pax, 301 against 80 on Monday Night) and can't finish.
+
+**What orbital lasers need on the ground.** 12 lasers and 40 Avengers put over Q-Uber's home at 200 s, on six maps, with one thing of Harrow's on the ground beside them. Q-Uber's Commander died in:
+
+| Nothing | Two fabbers | Two scouts | Two power plants | Two Dox |
+|---|---|---|---|---|
+| 1 of 6 | 4 of 6 | 4 of 6 | 3 of 6 | 1 of 6 |
+
+That fits the developers' answer that a group in orbit needs something with economic value on the ground there ([gap G49](documentation-gaps.md)).
+
+**Fabbers that help a cannon** (`volley_help=6 volley_min=2`, the bench with twelve cannons at 1,000 s): 0.156 Sparks a second for each cannon against 0.154 without, six games each. No gain, so it stays off. A cannon's own build arm could load
+0.43 a second, so something else holds them up.
+
+**The lead at 16 minutes decides.** In the 23 games of series u with a winner, by who had more extractors:
+
+| At | Harrow ahead: won | Harrow behind: won |
+|---|---|---|
+| 480 s | 12 of 18 | 2 of 5 |
+| 720 s | 11 of 15 | 3 of 8 |
+| 960 s | **12 of 13** | **2 of 10** |
+| 1,200 s | 13 of 16 | 1 of 7 |
+
+Harrow leads until about 700 s and then loses the lead to advanced extractors. Means of the 28 games:
+
+| At | Harrow: extractors, advanced ones, advanced fabbers, metal a second | Q-Uber |
+|---|---|---|
+| 600 s | 43, 2.0, 0.9, 346 | 34, 2.6, 1.7, 295 |
+| 720 s | 53, 3.0, 2.7, 436 | 44, 6.4, 2.5, 420 |
+| 900 s | 69, 5.7, 5.0, 584 | 56, 12.6, 4.4, 589 |
+| 1,080 s | 80, 14.2, 6.4, 778 | 61, 19.1, 5.9, 714 |
+
+From 600 to 900 s Harrow puts 5% of its metal into advanced extractors, 9% into cannons, 6% into lasers, and 8% into Avengers. An advanced extractor costs 1,600 metal and brings 14 a second, so it pays for itself in 115 s.
+`deep_first`, `quiet_hands2`, and `guns_deep` put it first.
+
+**Advanced extractors first** (series d1: u1 and three changes, the seven maps, both seats, 14 games each to 980 s, 2026-12-26). Means at 960 s:
+
+| Change to u1 | Extractors | Advanced ones | Metal a second | Q-Uber's metal in the same games |
+|---|---|---|---|---|
+| none | 62 | 7.5 | 560 | 672 |
+| `deep_first=16` | 76 | 15.9 | 772 | 619 |
+| **`deep_first=16 quiet_hands2=8`** | 88 | 16.9 | **874** | 586 |
+| the same with `guns_deep=12` | 79 | 16.4 | 801 | 586 |
+
+Holding cannons and lasers back until 12 advanced extractors stand adds nothing, so `guns_deep` stays off.
+
+Six more versions to 1,100 s (series d2 and d3, 11 to 14 games each) change little beyond that: a higher limit (`deep_first=40`), more advanced fabbers (`quiet_hands2=12`), or the first advanced factory from 8 extractors on. Asking for that
+factory above the extractors (`quiet_heavy=12` or `8`) brings it only 30 to 60 s sooner and costs 15 to 20 basic extractors at 960 s. Fewer Avengers early (`sky_mex=40 sky_lo=12`) looked best, with 83 extractors against 55.
+
+**The better economy didn't win whole games** (series v1, the seven maps, both seats, to 3,600 s, stopped after 20 of 28 games):
+
+| Version | Won-lost-drawn |
+|---|---|
+| u1 with `deep_first=16 quiet_hands2=8` | 3-7 |
+| the same with a scout in each cannon load (`volley_eye=1`) | 4-5-1 |
+
+u1 alone had 7-4-3. The state at 960 s still decides: over the 42 games of series u and v1 with a winner, the ratio of the two sides' extractors and of their metal at 960 s picks the winner in 90%. But the mean of
+14 games moves by a third from series to series, so 14 short games can't tell such versions apart. What goes with winning, within the same map, is seen at 600 s already:
+
+| At 600 s, means | Won | Lost |
+|---|---|---|
+| Q-Uber's extractors | 32.6 | 41.0 |
+| Harrow's teleporters | 2.1 | 1.4 |
+| Harrow's basic land factories | 8.9 | 5.8 |
+| Harrow's land army | 60 | 41 |
+| Transports built and still flying | 2.7 | 3.6 |
+
+So the fight for the planets in between looks more important than the home economy. Harrow's launch pad stands at 217 s and its first teleporter at 366 (medians), Q-Uber's at 160 and 279.
+
+**Screen s11: eight changes to the first 16 minutes** (on u1, the seven maps, both seats, 16 combinations, 224 games to 1,000 s, 2026-12-26). Each game is scored by the chance to win that its state at 960 s gives, fitted on the
+42 whole games of series u and v1. The mean is 58%, and the error of each effect is ±4.3 points.
+
+| Change | Settings | Points |
+|---|---|---|
+| Boat | `ferry=2` | +1.1 |
+| Go | `cross_home=20 cross_keep=0.5` | 0.0 |
+| Deep | `deep_first=16 quiet_hands2=8` | -0.3 |
+| Early | `pad_soon=3 pad_pri=930` | -1.6 |
+| Bomb | `quiet_bombs=28` | -1.9 |
+| Army | `rest_army=40 rest_fac=10` | -2.1 |
+| Sky | `sky_mex=40 sky_lo=12` | -2.4 |
+| Help | `gate_help=8` | -3.8 |
+
+None of them matters, so all stay off. Deep brings 18% ±6 more metal a second and 5% fewer extractors, and neither the score nor the whole games of v1 gain by it. Sky, the best of the 14-game series d3, is a loser here.
+The score can't see what a change does after 960 s.
+
+What does differ is the start. Harrow's extractors over Q-Uber's at 960 s are 0.76 on Zaphod from the second seat, 0.80 on Piratical from the first, and 1.5 to 1.7 on Monday Night and Pax. Two games of the same version on the same start still differ by
+1.2 to 2.1 times. The 24 worst games show two patterns: Harrow stays on its full home planet (37 to 38 extractors on Zaphod, about 32 on Piratical) while Q-Uber grows on the planets in between, or Harrow loses 28 to 50 extractors at once.
+
+**An army can stay at 3 to 5 extractors for the whole game.** That happened in 3 of 574 games on separate starts, all on Piratical, twice to Harrow and once to Q-Uber. The cause isn't known (gap G53).
+
+**The version for the next counted series is u1 itself,** under the name m2d. SHA-256 `21c57339815686fd78153be0032870bffe85528aed67fb05ae8010658dfda7fb`, taken over the generated folder like the earlier ones. Its settings are in
+[Settings of the recent versions](#settings-of-the-recent-versions).
+
+**m2d v Absurd** on development maps, before the counted series (40 games to 3,600 s, 2026-12-26):
+
+| Maps | Games | Won-lost-drawn | Score |
+|---|---|---|---|
+| Orbital, separate starts (six maps, both seats) | 12 | 8-3-1 | 71% |
+| Orbital, both armies on one planet (`space`, one seat) | 8 | 8-0 | 100% |
+| Hybrid (`hybrid12`, one seat) | 12 | 10-2 | 83% |
+| Land (eight maps, one seat) | 8 | 8-0 | 100% |
+
+**u1 on the other map types** (v Q-Uber, to 3,600 s, 2026-12-26):
+
+| Maps | Games | Won-lost-drawn | Score |
+|---|---|---|---|
+| Orbital, both armies on one planet (`space`, both seats) | 16 | 14-1-1 | 91% |
+| Hybrid (`hybrid12`, both seats) | 24 | 17-7 | 71% |
+| Land (`land24`, one seat) | 24 | 22-2 | 92% |
+
+**Annihilator ends by itself at 2,531 s.** All six games there that lasted so long ended at that second with both Commanders dead, and that happened on no other map. Its two planets probably collide. It is only a development map.
+
+Other things seen in recordings of m2c on systems with several planets:
+
+- **Armies go to and fro.** Up to 40 to 45% of the units that cross a teleporter cross again, where two planets both ask for an army.
+- **An army can wait behind another planet's link.** Teleporters link one to one, and the AI sends an army to the one nearest the target planet's main base. In one game 866 units
+  waited on a third planet because the teleporter at home stayed linked to another planet. A second teleporter at home (`gate_two`) didn't clear the queues.
+- **Teleporters lose power.** In some intervals of two minutes the energy store is empty 40 to 77% of the time, and a teleporter needs full power.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.
 The scripts that read the game logs for this page are at that commit too. Commit `9f0d5cb` has every option of the series after m1, with m1 as the defaults.
-Since then, `build.py` holds only the options in use, and its defaults are version m2b.
+The tag `m2d` has every option of the series after m2b, with m2c as the defaults. Since then, `build.py` holds only the options in use, and its defaults are version m2d.
 
 - **p4 a, the best so far against Q-Platinum:** `deep_rule=4 vfab=2 grid=2 umb=0.8 anti=1 sky=24 sink=2 late_cap=45 late=4 away=1 cross2=2 swim=2 sea_n=2 wet=1`
 - **p4 b:** p4 a and `pad_mex=16 pad_fac=5 cannon=1 recon=2 sea2=1 sea_fab=4`
@@ -743,3 +1286,4 @@ Since then, `build.py` holds only the options in use, and its defaults are versi
   beh_host=2 stand=1 fab_early=4 fab_free=4 fab_max=8 air_fab=3 dive=5 eyes=1 eyes_land=0 lake=0.1 blue=3 blue_fab=2 sea_fab=3 step2=0 umb=0.25 umb_max=4
   ferry=2 pad_soon=6 pad_sf=2 gate_mex=8 gate_any=1 cross_go=20 cross_min=3 fac_per_mex=0.3 fac_hot=0.6 orb_fab=0 settle_n=0 gate_first=1 cross_keep=1.5`
 - **m2b:** m2a and `first=tank deep_com=0 lend=0.5 late_m=0.4 late_mex=8 fac_alone=0.45`
+- **m2d:** the defaults at the tag `m2d`, which are m2c's, and `umb_sky=1 umb_com=4 quiet=0.15 quiet_army=6 quiet_mex=6 rest_army=15 rest_mex=0.6 rest_fac=5 quiet_fab=36 quiet_hands=4 quiet_mine=14 far_mine=16 ferry=4 yard_max=6 yard_bank=0.2 yard_fab=3 lasers=40 escort=3 pads=3 laser_go=10 laser_home=1.0 rest_air=1 quiet_com=10 anti_all=45 quiet_adv=12 quiet_bombs=14 volley=spark cannon_all=12 rest_bank=0.4 umb_rich=16 sky_rich=120 yard=1 yard_mex=40 rich_mex=40 umb_mex=16 mine_up=60 quiet_com_hi=30 anti_n=2 anti_wide=1 quiet_cannon=12 cannon_rich=40 cannon_crews=3 gate_any=2 ferry_tank=1 ferry_safe=80`

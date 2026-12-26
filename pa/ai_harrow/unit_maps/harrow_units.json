@@ -162,9 +162,6 @@
     "HwUmbrella": {
       "spec_id": "/pa/units/orbital/ion_defense/ion_defense.json"
     },
-    "HwOrbitalFab": {
-      "spec_id": "/pa/units/orbital/orbital_fabrication_bot/orbital_fabrication_bot.json"
-    },
     "HwArkyd": {
       "spec_id": "/pa/units/orbital/radar_satellite/radar_satellite.json"
     },
@@ -173,6 +170,15 @@
     },
     "HwAvenger": {
       "spec_id": "/pa/units/orbital/orbital_fighter/orbital_fighter.json"
+    },
+    "HwOrbFab": {
+      "spec_id": "/pa/units/orbital/orbital_fabrication_bot/orbital_fabrication_bot.json"
+    },
+    "HwJig": {
+      "spec_id": "/pa/units/orbital/mining_platform/mining_platform.json"
+    },
+    "HwAnchor": {
+      "spec_id": "/pa/units/orbital/defense_satellite/defense_satellite.json"
     },
     "HwOrbitYard": {
       "spec_id": "/pa/units/orbital/orbital_factory/orbital_factory.json"
@@ -194,6 +200,12 @@
     },
     "HwLandFabs": {
       "unit_types": "Fabber & Basic & Mobile & Land & Custom58 - Orbital"
+    },
+    "HwLandFabs2": {
+      "unit_types": "Fabber & Advanced & Mobile & Land & Custom58 - Orbital - SupportCommander"
+    },
+    "HwOrbFabs": {
+      "unit_types": "Orbital & Fabber & Mobile & Custom58"
     },
     "HwFabs2": {
       "unit_types": "Fabber & Advanced & Mobile & Custom58 - Orbital - SupportCommander"

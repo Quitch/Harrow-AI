@@ -23,15 +23,18 @@ Harrow must not copy AI files or values from the base game or from Queller AI.
 | 2026-12-23 | the base game's `factory_builds/factory_land_builds.json`, `platoon_templates/platoon_templates.json`, `platoon_builds/platoon_misc_builds.json` and `fabber_builds/fabber_misc_builds.json` | the docs show no factory entry and no whole template file | key names and value types, through `skeleton.js`: a factory entry has no `task_type`, and templates sit under a top-level `platoon_templates` |
 | 2026-12-24, 07:25 | every build list in `pa/ai` and `pa_ex1/ai` | the Queller AI documentation didn't list the keys of an entry | the number of entries that use each key. No values were printed |
 
-### Two reads that broke rule 2
+### Reads that broke rule 2
 
-Both were for bug reports, not for Harrow, but they showed values. The maintainer asked about the second on the same day, and a search of the whole session for
-such reads then found the first.
+None was for Harrow, but they showed values. The maintainer asked about the 10:16 one on the same day, and a search of the whole session for such reads then found
+the one at 09:08. On 2026-12-26 the agent that audited m2d searched the session's log again, and found four more. The first list had missed them. Times are UTC.
 
 | When | File | Why | Values seen |
 |---|---|---|---|
-| 2026-12-24, 09:08 | Q-Uber's `platoon_builds/transfer.json` | to file [Queller-AI #450](https://github.com/Quitch/Queller-AI/issues/450) | the conditions, priority, and smallest army of the entry that sends an army through a teleporter |
-| 2026-12-24, 10:16 | the base game's `fabber_builds` and those of Queller's Casual, Bronze, and Silver tiers, the advanced extractor entries only | to see whether a PA bug affects them | the base game's six entries in full, and the priority and instance count of Queller's |
+| 2026-12-23, 16:27 and 21:52 | the start of the opponents' personalities that `tools/setup.py` writes | checks of the file | the first fields of the base game's Easy |
+| 2026-12-24, 07:43 | the personality scripts of the base game and Queller AI | not recorded | **the fields of one Q-Uber personality in full,** and part of a second one |
+| 2026-12-24, 09:07 | the entry that sends an army through a teleporter, in all six of Queller's tiers | for the issue in the next row | its name, task, and the names of some of its conditions |
+| 2026-12-24, 09:08 | Q-Uber's `platoon_builds/transfer.json` | to file [Queller-AI #450](https://github.com/Quitch/Queller-AI/issues/450) | the conditions, priority, and smallest army of the entry that sends an army through a teleporter. That is one of the file's three entries, and nothing of the other two |
+| 2026-12-24, 10:16 | the base game's `fabber_builds` and those of Queller's Casual, Bronze, and Silver tiers, the advanced extractor entries only | to see whether a PA bug affects them | the base game's seven entries in full, and the name, task, priority, and instance count of Queller's. Also how many such entries the base game and Queller's shipped Uber and Bronze tiers have, by task and builder |
 | 2026-12-24, 12:12 | the first 600 characters of the opponents' personalities that `tools/setup.py` writes | by mistake, in a check of whether the file was there | the base game's Easy: its five `percent_*` values, which the documentation gives as the engine's defaults, and one efficiency check |
 
 Harrow's own entries for the first two jobs ("Crossing" in `tools/platoons.py` and "Deep Mine" in `tools/fabbers.py`) had the same conditions and values in
@@ -43,6 +46,10 @@ commit `0687483`, before both reads. The `AreaBuild` task in "Deep Mine" was an 
 - **"Crossing", in m2a:** groups from three units instead of six (`cross_min`), and a second entry, "Crossing Now", that sends the army while enough of it stays at
   home (`cross_go`). Series sh1 kept both: without them the lead fell by 0.15 ±0.09. In series orb2 they made no difference to the score (1% ±12). What stays at
   home grew to 1.5 units for each extractor (`cross_keep`) with series orb4 (+10% ±8).
+
+**Harrow's personality** has only values that it had in the generator's call of 2026-12-23, 08:15 UTC, before any of these reads. `neural_data_mod` was 1.5 for a time, and the series that brought back 1.0 started on 2026-12-24 at 06:18, before the read of 07:43.
+
+"Convoy" in `tools/platoons.py` came after the read of `transfer.json`, but its forerunner in commit `77c0e7e` came before it, and is more like the entry that was read than "Convoy" is.
 
 The documentation itself prints some values: the worked examples in `architecture.md` sections 7 and 8, the example entries in `ai-engine.md`
 sections 5 and 7, the `neural_data_mod` table, and Queller's `adv_eco_mod_alone` of 0. None is reused unless the engine forces it.
@@ -56,18 +63,29 @@ personalities. It reported no opponent's values.
 |---|---|---|
 | m1 | 2026-12-24 | No evidence of copying. None of the 103 condition groups with two or more tests matches one of theirs, and no template or placement rule does. The median likeness of an entry to the nearest opponent's is 0.21, where the base game and Queller score about 0.4 against each other. The nearest match is the air scout's entry: one test, a priority, and an instance count |
 | m2b | 2026-12-25 | No evidence of copying. None of the 179 condition groups with two or more tests matches one of theirs, and no template or whole placement rule does. The median likeness of an entry to the nearest opponent's is 0.21 again (0.23 for the new entries), where the base game and Queller score 0.46 against each other. None of the 35 new numeric tests equals one of theirs. "Deep Mine" and "Crossing" came no closer to the entries that were read |
+| m2d | 2026-12-26 | No evidence of copying. None of the 344 condition groups with two or more tests matches one of theirs, and none is near one. No template or whole placement rule matches. The median likeness is 0.20 (also for the 34 new entries), against 0.46 between the base game and Queller. 3 of the 58 new numeric tests equal one of theirs: two only ask whether something exists, the third is `yard_bank`. "Deep Mine", "Crossing", and "Crossing Now" are the same as in m2b |
 
 The audit named two personality numbers that equal an opponent's and that these pages don't explain: `factory_alone_on_planet_mod` 0.5 and
 `max_basic_fabbers` 20. They were typed in on 2026-12-23, before any opponent's value was seen. They back `Need*Factory`, `Need*Fabber`, and
 `MetMin*FabberCount` conditions, and Harrow uses none of those, so they should do nothing. The audit of m2b named the same two and five more: `percent_bot`
 and `percent_air`, which are the engine's documented defaults, `min_advanced_fabbers`, `fabber_to_factory_ratio_basic`, and `fabber_alone_on_planet_mod`. m2b
-still has all of them, because it plays with the personality that its games were scored with. The next version leaves out every personality field that no
-condition of Harrow's reads.
+still has all of them, because it plays with the personality that its games were scored with. m2c leaves out those seven. It
+and m2d keep the four drain and demand checks (`metal_drain_check` and its three neighbours), which no condition of Harrow's reads either.
+
+The audit of m2d asked for the origin of these:
+
+- **"Shield Quiet" and "Shield Quiet Wide"**, the anti-nukes of a quiet home. The place within 200 of the Commander (`anti_wide`) and the test for a nuke threat in the whole system each equal one of an opponent's. Both were written here. 200 leaves
+  100 to spare inside the missile's range of 300. The system test is from the documentation of `SystemThreat`: an enemy launcher on another planet isn't seen from this one.
+- **Numbers of the quiet home chosen here,** with no record of their own until now: `quiet_army` 6 and `quiet_mex` 6 (a home with an army and an economy, however small), `quiet_hands` 4 (fabbers at a time), `anti_all` 45 (extractors in all, about when a nuke can come), `yard_fab` 3, and
+  `yard_bank` 0.2, which was 0.25 at first. None was tested alone. `yard_bank` equals an opponent's number.
+- **Seven personality fields equal an opponent's,** each at the documented setting that leaves the AI without a handicap: `micro_type` 2 (full micro), `go_for_the_kill`, `priority_scout_metal_spots`, and `enable_commander_danger_responses` on, and
+  `factory_build_delay_min`, `unable_to_expand_delay`, and `per_expansion_delay` at 0. The documentation says that Absurd has no delay and a `micro_type` of 2.
 
 ## What watching the opponents led to
 
 No value was copied, but test games show what an opponent builds, and that shaped some experiments. Each number in an experiment was
-still chosen here, and kept or dropped on its own result. Settings that were dropped are in the generator at commit `6cfe7f9`.
+still chosen here, and kept or dropped on its own result. Settings that were dropped are in the generator at commit `6cfe7f9`, and those of
+the series after m2b at the tag `m2d`.
 
 | Seen in games | Settings it led to (`tools/build.py`) | Outcome |
 |---|---|---|
@@ -76,8 +94,8 @@ still chosen here, and kept or dropped on its own result. Settings that were dro
 | Q-Uber gets most fabbers from vehicle factories | `bfab` | worse, dropped |
 | Q-Uber's first advanced factory stands two minutes sooner | `adv_mod`, `adv_mex`, `adv_lo` | the opposite helps: Harrow wins more when it waits for 28 extractors |
 | Q-Platinum has a launch pad by about 480 s on maps with several planets, and Harrow by 960 s | `pad_mex`, `pad_fac`, `recon`, `cannon`, `crowd` | cost more than it returned in the first series; `crowd`, on Harrow's own condition, adopted |
-| Q-Platinum turns to ships when it has lost the land, and wins from the water | `swim`, `sea2`, `sea_n` | testing |
-| Q-Platinum kills Harrow's Commander from orbit and with nukes | `umb`, `anti`, `sky` | testing |
+| Q-Platinum turns to ships when it has lost the land, and wins from the water | `swim`, `sea2`, `sea_n` | `swim` and `sea_n` adopted, `sea2` off |
+| Q-Platinum kills Harrow's Commander from orbit and with nukes | `umb`, `anti`, `sky` | adopted, at values that later series set |
 | On island maps Q-Platinum has two or three fighting ships by 150 s, and Harrow only ship fabbers | `sea_open`, `shore`, `wet_fab`, `dive` | no clear effect together; `shore` with fewer towers is better, adopted |
 | Q-Platinum loses 4 to 7 fabbers in 15 minutes, and Harrow 14 to 19 | `mine_sort`, `mine_n`, `land_fab` | worse, dropped |
 | Q-Platinum's Commander builds advanced extractors within five minutes | `dc_fac`, `deep_com`, `dc_m` | worse on Orbital maps, dropped |
@@ -94,7 +112,31 @@ still chosen here, and kept or dropped on its own result. Settings that were dro
 | Q-Uber's first orbital laser comes at about 940 s, and lasers then kill Harrow's extractors and its Commander | `umb_com`: Umbrellas round the Commander once a laser is seen. `yard` again, with `beam_go`: Harrow's own lasers fly to the planet with the enemy Commander | no gain (-1% ±9 and -6% ±9), off |
 | Q-Uber leaves the home planet to Harrow and grows on the others, while Harrow's land army there keeps growing with nothing to fight | `rest`: land production stops while home is won and no planet asks for units | no clear gain (+6% ±9), off |
 | At 240 s Q-Uber has 5.4 fabbers, and Harrow 9 on as many power plants. Q-Uber builds almost no radar, and Harrow four by 540 s. Its Commander spends 36 to 44% of its time from 120 to 660 s on power plants, where Harrow's builds Umbrellas and advanced extractors | `com_pow`, `pw_work`, `pw_cap`, `umb_late`, `radar_mex`, `deep_com`, lower `fab_early` and `air_fab`, at values chosen here | screen s2: only `deep_com=0` helped (+6.4 points, `docs/testing.md`), the others are off |
-| Q-Uber's Commander is building in 74 to 81% of the samples from 120 to 480 s, and Harrow's in 49 to 55%, because it walks and stands still. In one recording Q-Uber's built an advanced extractor at 143 s | `com_near`, `com_mine`, `lend_com`: sites near the Commander, and something to do when the caps are reached. The advanced extractor was not followed up: Harrow's own test of `deep_com` had already lost | under test |
-| Q-Uber has 5 to 11 advanced extractors by 16 minutes and grows to 45 to 65 extractors, where Harrow stays near 20 with none | `age`, `mine_tank`, `adv_lo`, `fab_max`, and `deep_com` from the tenth factory on, all on Harrow's own conditions | under test |
+| Q-Uber's Commander is building in 74 to 81% of the samples from 120 to 480 s, and Harrow's in 49 to 55%, because it walks and stands still. In one recording Q-Uber's built an advanced extractor at 143 s | `com_near`, `com_mine`, `lend_com`: sites near the Commander, and something to do when the caps are reached. The advanced extractor was not followed up: Harrow's own test of `deep_com` had already lost | adopted: +5.2 and +0.7 points on Land and Hybrid maps (screens s6 and s7) |
+| Q-Uber has 5 to 11 advanced extractors by 16 minutes and grows to 45 to 65 extractors, where Harrow stays near 20 with none | `age`, `mine_tank`, `adv_lo`, `fab_max`, and `deep_com` from the tenth factory on, all on Harrow's own conditions | all lost in screen s6, or had no effect: off. In s7 advanced factories came later still, from 40 extractors (+5.1) |
+| In long Orbital games Q-Uber's Commander changes planets, and Harrow's dies on the home planet while Harrow holds others | `com_away` again, now only when the enemy's army here is stronger, and with bases on other planets to go to | adopted: +5.9 ±7.3 in series o7 |
+| In one start on Meso, Q-Uber's first factory stands at 37 s, 50 units from its Commander, and Harrow's at 64 s, 128 units away | `open_near`: the first factory goes near the Commander if there is room | lost 10.8 points in screen s7: off |
+| On Riptide, Q-Uber has no land army at 15 minutes and seven times Harrow's ships | `dry`, `sea_max`, `sea_share`, at values chosen here | `sea_max` and `sea_share` lost in screen s7: off. `dry` was meant to be in it, but a mistake kept it off, so it isn't tested yet |
+| Q-Uber goes to the gas giant on Ribbon and Superbowl and builds a Jig there at 13 to 16 minutes (seen in the unit counts of the samples, 2026-12-25) | `gas`, `gas_mex`, `gas_fac`: an orbital fabber goes there and builds Jigs. The Jig's cost and income are from its unit spec, and the conditions from the documentation | in m2c, late in a game |
+| In a recorded game on Basilica (2026-12-25), Q-Uber had lost Harrow's home planet. An orbital fabber of its raised a teleporter there at about 2,080 s, and about 100 of its units came through every 40 s. The land fabbers that Harrow lands by transport on a planet Q-Uber holds die within a minute or two | `raid`: once a planet is not held, orbital fabbers go there and raise the teleporter. The numbers are from the unit specs: 1,000 metal, 45 a second for an orbital fabber and 11 for a vehicle fabber | lost with a small army (1-9) on separate starts, off |
+| Where each army starts on its own planet, Q-Uber wins from orbit, and Harrow built no Umbrella in 14 games (seen in the unit counts, 2026-12-25) | `umb_sky`, `umb_com`: a second test, from the documentation, that passes for units from space. `umb_wall`: more Umbrellas round the Commander. The numbers are from the damage and range in the unit specs | first two in m2d, `umb_wall` dropped |
+| In the same games Harrow arms for a land battle that doesn't come, while Q-Uber has two to four times its advanced extractors at 13 minutes | `quiet`, `rest_*`, `quiet_fab`, `quiet_mine`, `far_mine`, `quiet_adv`: while the enemy lives elsewhere, less army and more economy. The numbers were chosen on income at 16 minutes in Harrow's own series | in m2d |
+| Q-Uber sends 4 to 20 orbital lasers with Avengers | `yard`, `lasers`, `laser_go`, `escort`, `laser_home`: numbers from the unit specs (500 damage a second against 12,500 health) and from a test bench | in m2d: with 12 lasers in place of 40, screen s10 lost 19 points |
+| No game: from the nuke's damage table and the documentation of the `Nuke` task | `nuke`, `nuke_need`: launchers that fire together | works on the bench, lost 3-18 in whole games, off |
+| Harrow's Commander has nothing to build in 80 to 94% of its checks from 300 to 600 s (Harrow's own debug log) | `quiet_com`: it builds advanced extractors at a quiet home | in m2d |
+| No game: from the documentation of the `UnitCannon` task and the unit specs | `quiet_cannon`, `volley`: cannons that fire Sparks, the best of three loads on the bench | 6-15 in whole games, then best of eight changes in screen s8: in m2d, with more cannons after s10 |
+| In recorded games (2026-12-25) an orbital fabber of Q-Uber's raises a teleporter on Harrow's home planet, 32 times in seven games, and its army comes through | `umb_net`: an Umbrella near extractors wherever none is within its 200 range, and `sky_free`: Avengers go when any enemy orbital unit is known here | 2 of 7, as without them: off |
+| Q-Uber keeps 12 to 32 bombers at home, and Harrow's teleporters on its planet fall within about 20 s (unit counts and bench games, 2026-12-25) | `quiet_bombs`, `rain_home`: 14 bombers at a quiet home, that attack from six on. The numbers are from the unit specs (a teleporter has 7,000 health, a bomber drops 75 a bomb) | in m2d |
+| No game: from the debug log of Harrow's own lasers | `onward`: lasers that wait over a third planet go on to the enemy's Commander | no win of 6, off |
+| Harrow spends 27 to 60% of its metal from 18 minutes on, and Q-Uber 65 to 80% (unit counts in the samples of Harrow's own series, 2026-12-25). Harrow's Commander dies to 2 to 24 lasers and up to 16 Omegas with four Umbrellas near it | `rest_bank`, `rest_top`, `umb_rich`, `sky_rich`, `cannon_rich`, `rich_mex`: banked metal lifts the caps of the quiet home. The numbers were chosen here | in m2d |
+| Harrow's extractors stop at about 16 from 200 to 450 s, and Q-Uber's don't (unit counts, 2026-12-25). The cause came from Harrow's own debug log and the documentation's rule for new bases | `mine_up`: extractors above factories in the fabber list. `umb_mex`: the first Umbrellas wait for 16 extractors | +38% extractors at 510 s: in m2d |
+| No game: from the Queller docs' section on planet engines and the Halley's unit spec, after Harrow's lasers failed. Q-Platinum's Halley on Roc had been seen in the series of 2026-12-24 | `halley`, `halley_home`, and the options beside them. The numbers were chosen here | wins with an engine on a third planet, but -6 ±9 points in screen s10: off |
+| In the last minute of seven recorded losses (2026-12-25), 15 and 22 Slammers from unit cannons kill Harrow's Commander twice, where it builds an advanced extractor 700 from its start without an Umbrella, a tower, or an army near it. An army through a teleporter kills it three times, and in two nothing is near it, as with nukes. Orbital lasers never do | `quiet_com_hi`: from so many extractors on, the Commander builds none, and stays by its works. The number was chosen here. `volley=slam`, the older option, goes into a new test | `quiet_com_hi` in m2d. `volley=slam` won 8 ±9 points in s10, but its load costs five times as much and it did worse on the bench: off |
+| No game of the opponent's: in Harrow's own debug log, 83 transports of one game land fabbers on two planets that the enemy holds, and nothing is built there | `ferry_safe`: transports go only where the documentation's safe-planet test allows it, until Harrow is large. `halley_see`: no engine at home while the enemy Commander's planet isn't known | `ferry_safe` in m2d, `halley_see` off with the engines |
+| No game of the opponent's: in Harrow's own debug log the place test for an anti-nuke fails near the Commander, because the home is full | `anti_wide`: a place within 200, where the missile's range of 300 (unit spec) still covers it. `anti_n`: two of them, a number chosen here | in m2d |
+| No game: from the fabbers' build rates in the unit specs, and Harrow's own times | `ferry_tank`: tank fabbers in the transports. `gate_any=2`: the home teleporter as soon as the launch pad stands | in m2d |
+| Q-Uber builds about ten advanced extractors from 600 to 900 s and Harrow about four, and whoever has more extractors at 960 s nearly always wins (unit counts of series u, 2026-12-26). Harrow's advanced fabbers spend a third of their time on cannons, power, and anti-nukes (recordings of Harrow) | `deep_first`, `quiet_hands2`, `guns_deep`: advanced extractors before anything else but power, more advanced fabbers, and cannons and lasers after them. The reason is from the unit specs: one costs 1,600 metal and brings 14 a second, so it pays for itself in two minutes. The numbers were chosen here | more metal but no more wins (series v1, screen s11): off |
+| No game: from the developers' answer of 2026-12-25 on what orbital attacks need on the ground | `volley_eye`, `volley_fab`: the first unit of each cannon load is a scout or a fabber. `volley_help`, `beam_help`, `rocket_help`: fabbers help cannons, orbital factories, and launchers | `volley_help` loads no faster on the bench, and `volley_eye` had 4-5-1 with the larger economy: off. The rest was never tested, and is off |
+| Harrow's launch pad stands at 217 s and its first teleporter at 366, Q-Uber's at 160 and 279 (medians of unit counts, series u and v1, 2026-12-26). Winners have more teleporters at 600 s | `pad_soon`, `pad_pri`: the launch pad earlier and higher in the list. `gate_help`: more fabbers may help a teleporter. `quiet_heavy`: the first advanced factory from a set number of extractors on. The numbers were chosen here | no gain in screen s11 or series d3, off |
 
 The opponents' extractor, factory and fabber counts were also used as yardsticks for the economy.

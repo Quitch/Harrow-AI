@@ -1,7 +1,6 @@
 """Which groups the units form, and what each group does"""
 from conditions import (
-    CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, GATES, NO_ENEMY_HERE, ORBITAL_FABBERS, PADS, WORKS, check, count, count_all, enemy_ratio, in_transit, no,
-    pool, ratio, seen, value, yes)
+    CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, GATES, MANY_PLANETS, NO_ENEMY_HERE, PADS, WORKS, check, count, count_all, enemy_commander, enemy_ratio, no, pool, ratio, value, yes)
 
 SURFACE, SKY, ORBIT = "WL_AnySurface", "WL_Air", "WL_Orbital"
 NO_COMMANDER = count("Commander", "<", 1)
@@ -36,6 +35,7 @@ class Platoons:
         self.ships = "Naval & Offense" + mine
         self.orbital_fighters = "Orbital & Fighter" + mine
         self.eyes = "Orbital & Recon" + mine
+        self.beams = "Orbital & LaserPlatform" + mine
         self.can_attack = check("CanAttackWithPoolUnitsLand", string0=SURFACE, string1=SURFACE)
 
     # --- templates
@@ -54,10 +54,12 @@ class Platoons:
             "HarrowKites": row(self.fighters, 4, 60), "HarrowWatch": row(self.fighters, 2, 4), "HarrowRain": row(self.bombers, 6, 60),
             "HarrowHail": row(self.gunships, 4, 60), "HarrowFleet": row(self.ships, p["fleet_min"], 60),
             "HarrowSky": row(self.orbital_fighters, 3, 40)}
-        options = (("won_cannon", "HarrowVolley", row(CANNONS, 1, 1)), ("recon", "HarrowArkyd", row(self.eyes, 1, 1)))
+        options = (("won_cannon" if p["won_cannon"] else "quiet_cannon", "HarrowVolley", row(CANNONS, 1, 1)), ("recon", "HarrowArkyd", row(self.eyes, 1, 1)))
         one.update({name: squad for option, name, squad in options if p[option]})
+        orbit = {"HarrowBeams": {"units": [row(self.beams, 1, 20)]},
+                 "HarrowConvoy": {"units": [row(self.beams, p["laser_go"], 20), row(self.orbital_fighters, 0, 60)]}} if p["yard"] else {}
         return {
-            "HarrowBand": self.host(30), "HarrowHost": self.host(70), "HarrowHorde": self.host(160),
+            **orbit, "HarrowBand": self.host(30), "HarrowHost": self.host(70), "HarrowHorde": self.host(160),
             "HarrowCrossing": {"units": [row(self.crossers, self.p["cross_min"], 60), row(self.flak, 0, 6, "Escort")]},
             **{name: {"units": [squad]} for name, squad in one.items()}}
 
@@ -92,6 +94,8 @@ class Platoons:
             form("Kites Support", "HarrowKites", 261, "FighterAttack", [[pool(self.fighters, ">=", 4), support]]),
             form("Watch", "HarrowWatch", 262, "Patrol", [[pool(self.fighters, ">=", 2)]], n=2),
             form("Rain", "HarrowRain", 250, "BomberAttack", [[pool(self.bombers, ">=", self.p["rain"]), bomb]]),
+            *([form("Rain Guard", "HarrowRain", 252, "BomberAttack", [
+                [MANY_PLANETS, enemy_commander("<="), pool(self.bombers, ">=", self.p["rain_home"]), bomb]])] if self.p["quiet_bombs"] else []),
             form("Hail", "HarrowHail", 251, "BomberAttack", [[pool(self.gunships, ">=", 5), bomb]]),
         ]
 
@@ -100,11 +104,18 @@ class Platoons:
             [pool(self.ships, ">=", self.p["fleet_pool"]), yes("CanAttackWithPoolUnits", string0=SURFACE)]])]
 
     def orbit(self):
-        return [form("Sky", "HarrowSky", 230, "OrbitalFighterAttack", [
-            [pool(self.orbital_fighters, ">=", 4), no("CanAttackWithPoolUnits", string0=ORBIT)]])]
+        p = self.p
+        beams = [
+            form("Convoy", "HarrowConvoy", 345, "TransferOrbitalToPlanet", [
+                [enemy_commander("<="), yes("OtherPlanetNeedsOrbitalUnitAssistance"), pool(self.beams, ">=", p["laser_go"])]]),
+            form("Beams", "HarrowBeams", 340, "OrbitalLaserAttack", [
+                [pool(self.beams, ">=", 1), NO_COMMANDER], [pool(self.beams, ">=", 1), ENEMY_HERE, enemy_ratio(">=", p["laser_home"])]])] if p["yard"] else []
+        # the attack test passes for a few seconds a minute, even with the enemy's fighters over the planet all the time, and the group waits in the pool
+        return beams + [form("Sky", "HarrowSky", 230, "OrbitalFighterAttack", [[pool(self.orbital_fighters, ">=", 4), no("CanAttackWithPoolUnits", string0=ORBIT)]])]
 
     def sieges(self):
-        return [form("Volley", "HarrowVolley", 320, "UnitCannon", [[pool(CANNONS, ">=", 1)]])] if self.p["won_cannon"] else []
+        p = self.p
+        return [form("Volley", "HarrowVolley", 320, "UnitCannon", [[pool(CANNONS, ">=", 1)]])] if p["won_cannon"] or p["quiet_cannon"] else []
 
     def recon(self):
         if not self.p["recon"]:
@@ -132,10 +143,11 @@ class Platoons:
         if p["cross_go"]:   # small groups leave the pool as soon as they stand in it, so a test for a larger pool never passes
             # the army keeps leaving until these fail, so they decide what stays at home
             stays = [count(self.army, ">=", p["cross_go"], False)] + ([ratio(self.army, EXTRACTORS, ">=", p["cross_keep"])] if p["cross_keep"] else [])
-            out.append(form("Crossing Now", "HarrowCrossing", 330, "TeleportLandToPlanet", [[asked, gate, enemy_ratio("<", p["cross_r"])] + stays]))
+            out.append(form("Crossing Now", "HarrowCrossing", 330, "TeleportLandToPlanet", [[asked, gate, enemy_ratio("<", p["cross_r"])] + stays],
+                            n=p["cross_n"]))
         out.append(form("Crossing", "HarrowCrossing", 310, "TeleportLandToPlanet", [
             [asked, gate, NO_ENEMY_HERE, pool(self.army, ">=", p["cross"])],
-            [asked, gate, pool(self.army, ">=", 2 * p["cross"]), count(self.army, ">=", p["cross_home"], False)]]))
+            [asked, gate, pool(self.army, ">=", 2 * p["cross"]), count(self.army, ">=", p["cross_home"], False)]], n=p["cross_n"]))
         return out
 
     def probes(self):
@@ -144,14 +156,16 @@ class Platoons:
             return []
         steps = (
             ("X", EXTRACTORS, (1, 4, 8, 12, 16, 24, 32)), ("F", FABBERS, (1, 2, 4, 8)), ("W", WORKS, (1, 2, 4, 8, 16)), ("N", self.army, (1, 10, 40, 100)),
-            ("T", GATES, (1,)), ("O", ORBITAL_FABBERS, (1,)), ("P", PADS, (1,)), ("S", "Orbital & Fighter & Mobile", (1, 10, 30)), ("C", "Commander", (1,)))
+            ("T", GATES, (1,)), ("P", PADS, (1,)), ("L", "Orbital & LaserPlatform & Mobile", (1, 4, 8, 16, 24)), ("S", "Orbital & Fighter & Mobile", (1, 10, 30)), ("C", "Commander", (1,)))
         found = [("%s%d" % (tag, n), count(types, ">=", n - 0.01, False)) for tag, types, numbers in steps for n in numbers]
         # a probe identical to a real test logs nothing, so each has a value that no real one has
         tests = {"E1": "EnemySurfacePresenceOnPlanet", "A1": "EnemyOrbitalPresenceOnPlanet", "B1": "PresenceOnOtherPlanet", "H1": "PlanetWithoutPresence",
                  "Q1": "PlanetWithoutFabberWithTeleporter", "R1": "OtherPlanetCanReceiveLandUnitAssistance", "D1": "ThisPlanetNeedsLandUnitAssistance",
-                 "V1": "WantCommanderOffPlanet"}
+                 "V1": "WantCommanderOffPlanet", "J1": "OtherPlanetNeedsOrbitalUnitAssistance", "K1": "ThisPlanetNeedsOrbitalUnitAssistance", "Mv1": "PlanetCanBeUsedAsKineticWeapon"}
         found += [(tag, yes(name, value0=9001)) for tag, name in tests.items()]
-        found += [("G1", count_all(GATES, ">=", 0.98)), ("I1", in_transit(ORBITAL_FABBERS, ">=", 0.98))]
+        # enemy structures near the main base
+        found += [("O%d" % (reach // 100), check("UnitCountAroundBase", string0="Enemy", unit_type_string0="Structure", compare0=">=", value0=reach, value1=3)) for reach in (300, 620)]
+        found += [("G1", count_all(GATES, ">=", 0.98)), ("U1", dict(enemy_commander(), value1=9001)), ("I1", enemy_ratio("<", 0.151))]
         if self.p["probe"] > 1:   # what is stored, and what comes in for each unit spent
             stores = (("M", "MetalStorageFrac"), ("E", "EnergyStorageFrac"))
             found += [("%s%02d" % (tag, share), value(name, ">", share / 100 + 0.001)) for tag, name in stores for share in (2, 15, 30, 50, 75, 95)]

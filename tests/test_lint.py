@@ -22,7 +22,8 @@ GOOD = {
         "name": "Works", "to_build": "Works", "builders": ["Boss", "Hands"], "priority": 9, "instance_count": 1,
         "placement_rules": {"placement_type": "FromBaseCenter", "unit_count_rules": [{"unit_type_string": "Factory | Fabber", "range": 60}],
                             "threat": {"influence_type": "AntiSurface"}},
-        "build_conditions": [[{"test_type": "CanFindPlaceToBuild", "string0": "Works"}, {"test_type": "CanDeployLandFromBase", "boolean": True}]]}]},
+        "build_conditions": [[{"test_type": "CanFindPlaceToBuild", "string0": "Works"}, {"test_type": "CanDeployLandFromBase", "boolean": True}]]},
+        {"name": "Silo", "to_build": "Silo", "builders": ["Hands"], "priority": 9, "instance_count": 1, "build_conditions": [[]]}]},
     "factory_builds/works": {"build_list": [
         {"name": "Tank", "to_build": "Tank", "builders": ["Works"], "priority": 5, "instance_count": -1, "build_conditions": [[]]},
         {"name": "Missile", "to_build": "Missile", "builders": ["Silo"], "priority": 5, "instance_count": -1, "build_conditions": [[]]}]},
@@ -66,6 +67,7 @@ class Verdicts(unittest.TestCase):
         units = lambda t: t["unit_maps/units"]["unit_map"]
         squad = lambda t: t["platoon_templates/hosts"]["platoon_templates"]["Host"]["units"][0]
         cases = {
+            "nothing builds its factory": lambda t: t["fabber_builds/hands"]["build_list"].pop(),
             "engine key missing": lambda t: units(t).pop("ControlModule"),
             "no such unit": lambda t: units(t)["Tank"].update(spec_id="/pa/units/none.json"),
             "unknown types": lambda t: units(t)["Hands"].update(unit_types="Fabbers"),

@@ -1,8 +1,8 @@
 # Harrow AI
 
-An original skirmish AI for Planetary Annihilation: TITANS. **Work in progress: not released, and not yet at its goal.**
+An original skirmish AI for Planetary Annihilation: TITANS. **Work in progress: not released yet.**
 
-The goal is an AI that beats the game's own Absurd difficulty, and then Queller AI's Q-Uber, on every type of map. It was designed
+The goal is an AI that beats the game's own Absurd difficulty, and then Queller AI's Q-Uber, on every type of map. With the base game's units it does both. It was designed
 from the [Queller AI documentation](https://github.com/Quitch/Queller-AI/tree/develop/docs), the game's unit specs and its own test games.
 It doesn't copy AI files or values from the base game or from Queller. The project is also a test of that documentation: what was
 missing or unclear is listed in [documentation gaps](docs/documentation-gaps.md).
@@ -10,22 +10,22 @@ missing or unclear is listed in [documentation gaps](docs/documentation-gaps.md)
 ## How it plays
 
 It expands quickly, stays with basic factories for a long time, and attacks with massed tanks and bots. In systems with several planets
-it raises a launch pad early, sends a fabber to another planet by transport, and then sends the army through teleporters.
+it raises a launch pad early, sends a fabber to another planet by transport, and then sends the army through teleporters. When the enemy lives
+on another planet, it keeps a smaller army at home and builds up its economy, and later sends Sparks over with unit cannons and orbital lasers with Avengers.
 
 ## Where it stands
 
-Results of version m2b, which is in this branch's `pa/`. Each number is over 48 games on the development maps of that type, from both seats, and
-a draw counts half:
+Results of version m2d, which is in this branch's `pa/`, on 30 ladder maps that it wasn't tuned on. Each type is 10 maps from both seats, and a draw counts half:
 
-| Opponent | Land | Hybrid (land and sea) | Orbital (more than one planet) |
-|---|---|---|---|
-| Absurd | **100%** | **95%** | **73%** |
-| Q-Uber | **75%** | **62%** | **67%** |
+| Opponent | Land | Hybrid (land and sea) | Orbital (more than one planet) | All 60 games |
+|---|---|---|---|---|
+| Absurd | **100%** | **90%** | **62%** | **84%** |
+| Q-Uber | **85%** | **65%** | **62%** | **71%** |
 
-60% is the mark for one map type. An opponent counts as beaten when Harrow also scores 70% overall on maps that it was never tuned on, and no version
-has done that yet. The rules and every result are in [testing](docs/testing.md).
+An opponent counts as beaten from 70% overall and 60% on each map type, so both are, Q-Uber by half a game. The rules and every result are in
+[testing](docs/testing.md).
 
-The plan: beat Absurd and Q-Uber on every map type with the base game's units, then add Legion, Bugs and Exiles, each by the same path.
+Next: Legion, Bugs and Exiles, each by the same path.
 
 ## What is here
 
@@ -54,7 +54,7 @@ A match takes a few minutes for each game, and a series can run for hours. Other
 
 | Script | What it does |
 |---|---|
-| `milestone.py` | One version against one opponent on the development maps, 48 games for each map type |
+| `milestone.py` | One version against one opponent on the development maps, 48 games for each map type, or the 60 counted games that decide a level |
 | `fact.py` | A factorial: up to 32 versions, with each of up to 16 changes on in half of them |
 | `early.py` | Fits the chance of a win on the state at ten minutes, so that `fact.py` can judge short games |
 | `collect.py` | Writes `docs/results.csv` from the results of the series that you name |

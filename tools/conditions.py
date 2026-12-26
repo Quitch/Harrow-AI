@@ -21,17 +21,21 @@ UMBRELLAS = "Structure & OrbitalDefense"
 FLAK = "Structure & AirDefense"
 RADARS = "Structure & Radar"
 PADS = "Orbital & Factory & Basic & Structure"
+YARDS = "Orbital & Factory & Advanced & Structure"
+JIGS = "Orbital & Structure & MetalProduction"
 
 FABBERS = "Fabber & Basic & Mobile - Orbital"
 FABBERS_2 = "Fabber & Advanced & Mobile - Orbital"
 AIR_FABBERS = "Fabber & Basic & Mobile & Air"
 SEA_FABBERS = "Fabber & Naval & Mobile"
-ORBITAL_FABBERS = "Orbital & Fabber & Mobile"
+ORBITAL_FABBERS = "Fabber & Orbital & Mobile"
 FERRIES = "Orbital & Transport & Mobile"
 
 HOME_ARMY = "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout"
 RAIDERS_AIR = "Air & Mobile & Offense - Scout"
 ORBITAL_FLEET = "Orbital & Mobile & Offense"
+ORBITAL_FIGHTERS = "Orbital & Fighter & Mobile"
+BEAMS = "Orbital & LaserPlatform & Mobile"
 SHIPS = "Naval & Mobile"
 WARSHIPS = "Naval & Mobile & Offense"
 
@@ -62,10 +66,6 @@ def count_all(types, op, number, unfinished=False):
     return check("UnitCount", unit_type_string0=types, compare0=op, value0=number, boolean=unfinished)
 
 
-def in_transit(types, op, number):
-    return check("UnitCountInCelestialTransit", unit_type_string0=types, compare0=op, value0=number)
-
-
 def pool(types, op, number):
     """Units that no platoon has"""
     return check("UnitPoolCount", unit_type_string0=types, compare0=op, value0=number, boolean=False)
@@ -91,6 +91,11 @@ def place(key):
 def enemy_ratio(op, number, enemy="AntiSurface", own="AntiSurface"):
     """The strongest enemy army's threat on this planet, over ours"""
     return check("PlanetHighestEnemyArmyThreatRatio", string0=enemy, string1=own, compare0=op, value0=number)
+
+
+def enemy_commander(op=">"):
+    """Whether an enemy Commander is remembered on this planet. With "<=", none is."""
+    return check("PlanetThreat", string0="Commander", compare0=op, value0=0)
 
 
 def sailing(share, ratio_from):
@@ -124,10 +129,29 @@ METAL_SPOT, NO_METAL_SPOT = yes("CanFindMetalSpotToBuildBasic"), no("CanFindMeta
 ADVANCED_SPOT = yes("CanFindMetalSpotToBuildAdvanced")
 UNREACHED_SPOT = yes("BaseHasEmptyMetalSpotForBasic")
 FULL_PLANET, ROOM_LEFT = yes("UnableToExpand"), no("UnableToExpand")
+HERE = count("Commander", ">=", 1)
 ENEMY_HERE, NO_ENEMY_HERE = yes("EnemySurfacePresenceOnPlanet"), no("EnemySurfacePresenceOnPlanet")
-FREE_PLANET = yes("PlanetWithoutPresence")
+FREE_PLANET, NO_FREE_PLANET = yes("PlanetWithoutPresence"), no("PlanetWithoutPresence")
+SAFE_PLANET = yes("SafePlanetWithoutPresence")   # not one where an army was seen and that we have not looked at for minutes
+FREE_BODY = yes("SafePlanetOrGasGiantWithoutPresence")   # an orbital fabber holds a planet for this one
+GAS_GIANT, SOLID = yes("PlanetIsGasGiant"), no("PlanetIsGasGiant")
 MANY_PLANETS = value("PlanetCount", ">=", 2)
 ONE_PLANET = value("PlanetCount", "<", 2)
+
+
+def quiet(p):
+    """Several planets, no enemy Commander known on this one, and next to no enemy army: the enemy lives elsewhere"""
+    return [MANY_PLANETS, enemy_commander("<="), enemy_ratio("<", p["quiet"]), count(HOME_ARMY, ">=", p["quiet_army"], False), count(EXTRACTORS, ">=", p["quiet_mex"])]
+
+
+def awake(p):
+    """The opposite of quiet, as tests of which any one is enough"""
+    return [ONE_PLANET, enemy_commander(), enemy_ratio(">=", p["quiet"])]
+
+
+def spare(p):
+    """Metal that the caps of a quiet home leave unused. With few extractors a full store only means that the fabbers are busy, and the metal is theirs."""
+    return [metal_banked(p["rest_bank"])] + ([count_all(EXTRACTORS, ">=", p["rich_mex"])] if p["rich_mex"] else [])
 
 
 def rules(placement="FromMainBaseCenter", buffer=1, near=None, apart=None, threat=True):

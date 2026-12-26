@@ -1,5 +1,5 @@
 """Harrow generator. python build.py <out folder> [parameter=value ...]   writes personality.json and pa/ai_harrow/**
-Every number here is Harrow's own: chosen from unit specs and tuned in the rig's games. The defaults are version m2b.
+Every number here is Harrow's own: chosen from unit specs and tuned in the rig's games. The defaults are version m2d.
 A parameter can start with a faction's name (bugs.first=tank), when races=legion+bugs+exiles or some of them. Such a parameter reaches the faction's
 fabbers and factories only: the platoons are the same for every faction."""
 import copy
@@ -19,19 +19,18 @@ PARAMS = {
     "name": "Harrow", "path": "/pa/ai_harrow", "races": "", "dbg": "", "probe": 0,
     # the opening and basic fabbers
     "first": "tank", "open_mex": 3, "open_pw": 3, "fab_early": 4, "fab_free": 4, "fab_max": 8, "air_fab": 3, "wet_fab": 7, "sea_fab": 3, "dive": 5,
-    "vfab": 2, "vfab_mex": 6, "mine_n": 10, "com_mine": 8, "mine_sort": "FromBuilder", "mine_buf": 0, "mine_area": 1, "mine_tank": 0, "calm": 0, "calm_n": 1,
+    "vfab": 2, "vfab_mex": 6, "mine_n": 10, "com_mine": 20, "mine_sort": "FromBuilder", "mine_area": 1, "calm": 250, "calm_n": 1,
     # basic factories: how many for each extractor, and what banked metal adds
     "fac_per_mex": 0.3, "fac_alone": 0.45, "fac_hot": 0.6, "fac_max": 26, "bank": 0.3, "bank_n": 1, "heavy": 0.35, "air_more": 0.33, "fall": 2, "sea_buf": 5,
-    "late": 4, "late_mex": 8, "late_m": 0.4, "late_cap": 45,
-    "sea_r": 1.0, "sea_max": 5, "sea_n": 2, "shore": 6, "shore_fac": 2, "swim": 2, "swim_r": 0.6, "swim_army": 30, "blue": 3, "blue_fab": 2,
+    "late": 4, "late_mex": 8, "late_m": 0.4, "late_cap": 45, "late_one": 16,
+    "sea_r": 1.0, "sea_max": 5, "sea_share": 0.45, "sea_n": 2, "shore": 6, "shore_fac": 2, "swim": 2, "swim_r": 0.6, "swim_army": 30, "blue": 3, "blue_fab": 2,
     # power
-    "pw_pri": 862, "pw_mex": 0.55, "pw_cap": 0.9, "pw_em_eff": 0.9, "pw_em_st": 0.35, "pw_em_n": 2, "com_near": 0,
-    "bal_m": 0.25, "bal_e": 0.5, "bal_cap": 1.0, "bal_n": 3, "lend": 0.5, "lend_com": 0.0, "grid": 2, "grid_e": 0.5,
+    "pw_pri": 862, "pw_mex": 0.55, "pw_cap": 0.9, "pw_em_eff": 0.9, "pw_em_st": 0.35, "pw_em_n": 2, "com_near": 45,
+    "bal_m": 0.25, "bal_e": 0.5, "bal_cap": 1.0, "bal_n": 3, "lend": 0.5, "lend_com": 0.1, "grid": 2, "grid_e": 0.5,
     # advanced factories and extractors
-    "adv_mex": 28, "age": 0, "adv_lo": 2, "adv_fac": 4, "adv_metal": 0.25, "hands2": 4, "sink": 2, "sink_m": 0.65, "sink_adv": 10, "hold2": 5, "deep_n": 5, "deep_hi": 2,
-    "deep_com": 0, "dc_fac": 10, "dc_m": 0.0, "dc_hi": 3,
+    "adv_mex": 28, "adv_one": 40, "adv_lo": 2, "adv_fac": 4, "adv_metal": 0.25, "hands2": 4, "sink": 2, "sink_m": 0.65, "sink_adv": 10, "hold2": 5, "deep_n": 5, "deep_hi": 2,
     # towers, radar, and scouts
-    "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "umb": 0.25, "umb_max": 4, "anti": 1, "anti_mex": 20, "radar_mex": 14,
+    "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "umb": 0.25, "umb_max": 4, "umb_com": 4, "umb_sky": 1, "anti": 1, "anti_mex": 20, "anti_all": 45, "anti_n": 2, "anti_wide": 1, "anti_pri": 904, "radar_mex": 14,
     "eyes": 1, "eyes_land": 0, "recon": 1,
     # the mix of units
     "inferno": 0.2, "spark": 0.6, "gren": 0.15, "van": 0.3, "frig": 0.4, "subs": 0.3, "aa_ratio": 4.0, "aa_panic": 10.0,
@@ -39,22 +38,37 @@ PARAMS = {
     "att_min": 3, "att_mid": 28, "att_big": 55, "beh_band": 1.2, "beh_host": 2.0, "close": "Close", "stand": 1, "flak_in": "Escort",
     "rain": 20, "fleet_min": 2, "fleet_pool": 3, "lake": 0.1, "lake_r": 0.3,
     # crossing to other planets
-    "away_n": 12, "cross": 8, "cross_home": 60, "cross_go": 20, "cross_keep": 1.5, "cross_r": 1.0, "cross_min": 3,
+    "away_n": 12, "cross": 8, "cross_home": 60, "cross_go": 20, "cross_keep": 1.5, "cross_r": 1.0, "cross_min": 3, "cross_n": -1,
     # other planets and orbit
-    "ferry": 2, "ferry_fab": 3, "pad_soon": 6, "pad_sf": 2, "pad_mex": 20, "pad_fac": 4, "crowd": 1, "crowd_fac": 3,
-    "settle_n": 0, "orb_fab": 0, "gate_any": 1, "gate_mex": 8, "gate_first": 1, "gate_pri": 985, "sky": 24,
+    "ferry": 4, "ferry_safe": 80, "ferry_tank": 1, "ferry_fab": 3, "pad_soon": 6, "pad_pri": 871, "pad_sf": 2, "pad_mex": 20, "pad_fac": 4, "pad_back": 1, "crowd": 1, "crowd_fac": 3,
+    "gas": 8, "gas_mex": 24, "gas_fac": 8, "gate_any": 2, "gate_mex": 8, "gate_first": 1, "gate_pri": 985, "gate_help": 4, "orb_lead": 0, "orb_free": 40, "sky": 48,
+    # a quiet home, where the enemy lives on another planet: what the army leaves goes into orbit. Off while quiet is 0
+    "quiet": 0.15, "quiet_army": 6, "quiet_mex": 6, "rest_army": 15, "rest_fac": 5, "rest_air": 1, "quiet_adv": 12, "quiet_fab": 36,
+    "rest_mex": 0.6, "rest_bank": 0.4, "mine_up": 60, "rest_top": 800, "umb_rich": 16, "sky_rich": 120, "cannon_rich": 40, "cannon_crews": 3, "rich_mex": 40, "umb_mex": 16, "quiet_fab_r": 0.8, "quiet_bombs": 14, "rain_home": 6, "quiet_hands": 4, "quiet_com": 10, "quiet_com_hi": 30, "quiet_mine": 14, "far_mine": 16,
+    "yard": 1, "yard_mex": 40, "yard_fab": 3, "lasers": 40, "laser_go": 10, "laser_home": 1.0, "escort": 3.0,
+    "yard_max": 6, "yard_bank": 0.2, "pads": 3,
+    # unit cannons at a quiet home, and what they fire: slam, spark, or dox
+    "quiet_cannon": 12, "cannon_all": 12, "cannon_pri": 906, "volley": "spark",
     # ending a won game
-    "won": 0.35, "won_army": 40, "won_cannon": 2,
+    "com_away": 1.2, "won": 0.35, "won_army": 40, "won_cannon": 2,
     # the personality
     "mdrain": 0.6, "edrain": 0.75, "mdem": 0.6, "edem": 0.75, "micro": 2, "neural": 1.0, "adv_mod": 0.8, "adv_alone": 0.6, "unable": 0, "exp_delay": 0,
 }
+# an option, and those that are off without it. The order matters: quiet turns rest_bank off, and that turns off what spends the banked metal
+NEEDED = {
+    "quiet": ("rest_army", "rest_fac", "rest_air", "rest_mex", "rest_bank", "quiet_adv", "quiet_fab", "quiet_bombs", "quiet_com", "quiet_mine", "quiet_cannon", "yard", "pads",
+              "anti_all"),
+    "rest_bank": ("umb_rich", "sky_rich", "cannon_rich", "cannon_crews")}
 FOR_THE_TREE = {"name", "path", "races", "dbg", "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay"}
 
 
 def lists(params):
     """The unit map, the fabber, factory, and platoon entries, and the platoon templates, for one set of parameters"""
+    for option, others in NEEDED.items():
+        if not params[option]:
+            params = {**params, **dict.fromkeys(others, 0)}
     groups = Platoons(params)
-    return unit_map(bool(params["races"])), Fabbers(params).entries(), Factories(params).entries(), groups.entries(), groups.templates()
+    return unit_map(bool(params["races"]), bool(params["yard"])), Fabbers(params).entries(), Factories(params).entries(), groups.entries(), groups.templates()
 
 
 def refuse_mistakes(given):
@@ -80,6 +94,8 @@ def settle(given):
         race, _, key = name.rpartition(".")
         kind = type(PARAMS[key])
         found = kind(float(text)) if kind in (int, float) else text
+        if kind is int and found != float(text):
+            sys.exit("%s takes whole numbers, and got %s" % (name, text))
         if race:
             factions.setdefault(race, {})[key] = found
         else:
@@ -88,16 +104,13 @@ def settle(given):
 
 
 def personality(p):
+    """Without the fields that only the Need* and MetMin* tests read (percent_*, the fabber and factory ratios): Harrow has none of those tests"""
     return {
-        "name": p["name"], "display_name": p["name"], "ai_path": p["path"], "percent_vehicle": 0.55, "percent_bot": 0.25, "percent_air": 0.2,
-        "percent_naval": 0.0, "percent_orbital": 0.1, "percent_land": 0.8, "metal_drain_check": p["mdrain"], "energy_drain_check": p["edrain"],
+        "name": p["name"], "display_name": p["name"], "ai_path": p["path"], "metal_drain_check": p["mdrain"], "energy_drain_check": p["edrain"],
         "metal_demand_check": p["mdem"], "energy_demand_check": p["edem"], "micro_type": p["micro"], "go_for_the_kill": True,
         "priority_scout_metal_spots": True, "enable_commander_danger_responses": True, "neural_data_mod": p["neural"], "adv_eco_mod": p["adv_mod"],
         "adv_eco_mod_alone": p["adv_alone"], "factory_build_delay_min": 0, "factory_build_delay_max": 0, "unable_to_expand_delay": p["unable"],
-        "per_expansion_delay": p["exp_delay"], "fabber_to_factory_ratio_basic": 2.0, "fabber_to_factory_ratio_advanced": 1.5,
-        "fabber_alone_on_planet_mod": 1.5, "factory_alone_on_planet_mod": 0.5, "basic_to_advanced_factory_ratio": 1.0, "min_basic_fabbers": 6,
-        "max_basic_fabbers": 20, "min_advanced_fabbers": 2, "max_advanced_fabbers": 6, "starting_location_evaluation_radius": 350,
-        "personality_tags": ["Harrow"]}
+        "per_expansion_delay": p["exp_delay"], "starting_location_evaluation_radius": 350, "personality_tags": ["Harrow"]}
 
 
 def mark_debug(entries, pattern):
