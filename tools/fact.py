@@ -78,7 +78,7 @@ def schedule(versions, maps, both):
 
 
 def refuse_times(times, draw):
-    """An undecided game has no sample after the draw, and lead() would take that as even. With no time before the draw it gives no lead at all, which is right."""
+    """lead() leaves out undecided games that ended before the last time. With another time before the draw, the average would be over the decided games alone."""
     if min(times) <= draw < max(times):
         sys.exit("--lead-at has a time after --draw %g, and one before it" % draw)
 
@@ -86,7 +86,7 @@ def refuse_times(times, draw):
 def lead(samples, seat, score, units, times=LEAD_AT):
     """How far ahead the version was, from the samples of a game. None when the series stopped its games before that."""
     found = []
-    if 0 < score < 1 and all(s["t"] < times[0] - 15 for s in samples):
+    if 0 < score < 1 and all(s["t"] < times[-1] - 15 for s in samples):
         return None
     for time in times:
         near = [s for s in samples if abs(s["t"] - time) < 16]

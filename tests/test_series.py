@@ -195,6 +195,8 @@ class Factorials(unittest.TestCase):
         self.assertEqual(fact.lead([], 0, 1, units), 1.5)
         self.assertEqual(fact.lead([], 0, 0, units), -1.5)
         self.assertIsNone(fact.lead([{"t": 640, "units": [{}, {}]}], 0, 0.5, units), "a series of short games")
+        self.assertIsNone(fact.lead(samples, 0, 0.5, units), "undecided, and stopped before the second time")
+        samples.append({"t": 780, "units": [{}, {}]})
         self.assertAlmostEqual(fact.lead(samples, 0, 0.5, units), fact.math.log(4) / 2)
         self.assertAlmostEqual(fact.lead(samples, 1, 0.5, units), -fact.math.log(4) / 2)
         self.assertEqual(fact.lead(samples, 0, 1, units, (1500,)), 1.5, "later times, when the game is over")
