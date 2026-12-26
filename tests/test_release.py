@@ -8,9 +8,11 @@ import tempfile
 import unittest
 import zipfile
 
+import package
 import release
 
-ENTRY = "# CHANGELOG\n\n## v1.0.0-7 - 2026-12-26\n\n- First\n\n## v0.9.0-6 - 2026-12-01\n\n- Older\n"
+ENTRY = "# CHANGELOG\n\n## v1.0.0-m1 - 2026-12-26\n\n- First\n\n## v0.9.0-m0 - 2026-12-01\n\n- Older\n"
+DATA, SCRIPT = "pa/ai_harrow/x.json", "ui/mods/com.pa.quitch.harrow/new_game.js"
 INFO = {"identifier": "com.pa.x-dev", "display_name": "X DEV", "version": "0.1.0", "build": "1", "date": "2026-01-01"}
 
 
@@ -28,12 +30,15 @@ class Release(unittest.TestCase):
         origin = os.path.join(folder.name, "origin.git")
         subprocess.run(["git", "init", "--quiet", "--bare", "-b", "develop", origin], check=True)
         subprocess.run(["git", "init", "--quiet", "-b", "develop", self.repo], check=True)
-        for key, value in (("user.name", "Test"), ("user.email", "test@example.com"), ("commit.gpgsign", "false"), ("core.autocrlf", "false")):
+        for key, value in (("user.name", "Test"), ("user.email", "test@example.com"), ("commit.gpgsign", "false"), ("core.autocrlf", "true")):
             self.git("config", key, value)
         self.git("remote", "add", "origin", origin)
         text(os.path.join(self.install, "build.txt"), "7\n")
-        self.files = {"CHANGELOG.md": ENTRY, "modinfo.json": json.dumps(INFO), "LICENSE": "MIT", "README.md": "Hello", "ui/new_game.js": "", "tools/x.py": "",
-                      "pa/ai/x.json": '{\n  "share": 0.10,\n  "name": "é"\n}\n', ".gitattributes": "tools/ export-ignore\n.gitattributes export-ignore\n"}
+        data = '{\n  "share": 0.10,\n  "name": "é"\n}\n'
+        text(os.path.join(self.work, "v", "m1", DATA), data)
+        text(os.path.join(self.work, "v", "m1", "personality.json"), "{}")
+        self.files = {"CHANGELOG.md": ENTRY, "modinfo.json": json.dumps(INFO), "LICENSE": "MIT", "README.md": "Hello\n", "tools/x.py": "", DATA: data, SCRIPT: package.SCRIPT % "{}",
+                      ".gitattributes": "* text=auto\ntools/ export-ignore\n.gitattributes export-ignore\n"}
         self.commit()
 
     def git(self, *args):
@@ -54,7 +59,7 @@ class Release(unittest.TestCase):
     def prepared(self):
         """develop as it is once the pull request with prep's changes is merged"""
         text(os.path.join(self.repo, "CHANGELOG.md"), self.files["CHANGELOG.md"])
-        self.run_quiet(release.prep, install=self.install)
+        self.run_quiet(release.prep, install=self.install, work=self.work)
         with open(os.path.join(self.repo, "modinfo.json"), encoding="utf8") as f:
             self.files["modinfo.json"] = f.read()
         self.commit()
@@ -62,22 +67,27 @@ class Release(unittest.TestCase):
     def test_prep_writes_the_first_entry_into_modinfo(self):
         self.prepared()
         info = json.loads(self.files["modinfo.json"])
-        self.assertEqual((info["version"], info["build"], info["date"], info["identifier"]), ("1.0.0-7", "7", "2026-12-26", "com.pa.x-dev"))
+        self.assertEqual((info["version"], info["build"], info["date"], info["identifier"]), ("1.0.0-m1", "7", "2026-12-26", "com.pa.x-dev"))
 
-    def test_prep_wants_the_installed_build(self):
-        text(os.path.join(self.install, "build.txt"), "8")
-        with self.assertRaisesRegex(SystemExit, "installed game is build 8"):
-            release.prep(self.repo, self.install)
+    def test_prep_wants_the_version_that_the_changelog_names(self):
+        for path, content, said in ((DATA, "{}", "pa/ isn't what package.py makes of m1"), (SCRIPT, "", "ui/ isn't")):
+            with self.subTest(path), self.assertRaisesRegex(SystemExit, said):
+                self.commit(**{path: content})
+                self.run_quiet(release.prep, install=self.install, work=self.work)
+            self.commit()
+        text(os.path.join(self.repo, "CHANGELOG.md"), ENTRY.replace("-m1", "-m9"))
+        with self.assertRaisesRegex(SystemExit, "no generated version in .*m9"):
+            self.run_quiet(release.prep, install=self.install, work=self.work)
 
-    def test_a_heading_without_a_build_stops(self):
-        for changelog in ("# CHANGELOG\n", ENTRY.replace("1.0.0-7", "1.0.0"), "## Unreleased\n\n" + ENTRY):
+    def test_a_heading_without_a_name_stops(self):
+        for changelog in ("# CHANGELOG\n", ENTRY.replace("1.0.0-m1", "1.0.0"), "## Unreleased\n\n" + ENTRY):
             with self.subTest(changelog), self.assertRaisesRegex(SystemExit, "must start with an entry"):
                 release.newest(changelog)
 
     def test_a_tag_is_used_once(self):
         self.prepared()
-        self.git("tag", "v1.0.0-7")
-        for function in (lambda: release.prep(self.repo, self.install), lambda: release.main(repo=self.repo, work=self.work)):
+        self.git("tag", "v1.0.0-m1")
+        for function in (lambda: self.run_quiet(release.prep, install=self.install, work=self.work), lambda: release.main(repo=self.repo, work=self.work)):
             with self.assertRaisesRegex(SystemExit, "tagged already"):
                 function()
 
@@ -86,23 +96,24 @@ class Release(unittest.TestCase):
         (commit, zipped), said = self.run_quiet(release.main, ["Co-Authored-By: A"], work=self.work)
         with zipfile.ZipFile(zipped) as z:
             self.assertEqual({name for name in z.namelist() if not name.endswith("/")},
-                             {"CHANGELOG.md", "modinfo.json", "LICENSE", "README.md", "ui/new_game.js", "pa/ai/x.json"})
-            self.assertEqual(z.read("pa/ai/x.json").decode("utf8"), '{"share":0.1,"name":"é"}')
+                             {"CHANGELOG.md", "modinfo.json", "LICENSE", "README.md", SCRIPT, DATA})
+            self.assertEqual(z.read(DATA).decode("utf8"), '{"share":0.1,"name":"é"}')
+            self.assertNotIn(b"\r", z.read("README.md") + z.read("modinfo.json"))
             info = json.loads(z.read("modinfo.json"))
-        self.assertEqual((info["identifier"], info["display_name"], info["version"]), ("com.pa.x", "X", "1.0.0-7"))
-        self.assertEqual(self.git("diff", "--name-only", "develop", "main").split(), ["modinfo.json", "pa/ai/x.json"])
+        self.assertEqual((info["identifier"], info["display_name"], info["version"]), ("com.pa.x", "X", "1.0.0-m1"))
+        self.assertEqual(self.git("diff", "--name-only", "develop", "main").split(), ["modinfo.json", DATA])
         self.assertEqual((self.git("rev-parse", "main"), self.git("status", "--short")), (commit, ""))
         self.assertIn("Co-Authored-By: A", self.git("log", "-1", "--format=%B", "main"))
-        self.assertRegex(said, "gh release create v1.0.0-7 .* --target %s " % commit)   # a branch name would tag whatever is on GitHub
-        with open(os.path.join(self.work, "release", "notes-v1.0.0-7.md"), encoding="utf8") as f:
+        self.assertRegex(said, "gh release create v1.0.0-m1 .* --target %s " % commit)   # a branch name would tag whatever is on GitHub
+        with open(os.path.join(self.work, "release", "notes-v1.0.0-m1.md"), encoding="utf8") as f:
             self.assertEqual(f.read(), "- First\n")
 
     def test_the_next_release_follows_the_last_one(self):
         self.prepared()
         first = self.run_quiet(release.main, work=self.work)[0][0]
         self.git("push", "--quiet", "origin", "main")
-        self.git("tag", "v1.0.0-7", "main")
-        self.files["CHANGELOG.md"] = ENTRY.replace("1.0.0-7", "1.1.0-7")
+        self.git("tag", "v1.0.0-m1", "main")
+        self.files["CHANGELOG.md"] = ENTRY.replace("1.0.0-m1", "1.1.0-m1")
         self.prepared()
         second = self.run_quiet(release.main, work=self.work)[0][0]
         self.assertEqual(self.git("rev-parse", second + "^1", second + "^2").split(), [first, self.git("rev-parse", "develop")])
@@ -113,6 +124,10 @@ class Release(unittest.TestCase):
         self.prepared()
         self.commit(**{"notes.txt": "for me"})
         with self.assertRaisesRegex(SystemExit, "the difference is .*notes.txt"):
+            release.main(repo=self.repo, work=self.work)
+        self.git("rm", "--quiet", "notes.txt")
+        self.commit(**{DATA: '{"share": 0.2}'})
+        with self.assertRaisesRegex(SystemExit, "pa/ isn't what package.py makes of m1"):   # merged after prep
             release.main(repo=self.repo, work=self.work)
         self.git("commit", "--quiet", "--allow-empty", "-m", "not pushed")
         with self.assertRaisesRegex(SystemExit, "origin/develop differ"):

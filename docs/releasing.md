@@ -4,7 +4,8 @@ There is a release each time Harrow beats both Absurd and Q-Uber with another fa
 
 ## Versions
 
-`<major>.<minor>.<patch>-<build>`, for example `1.0.0-124758`. The last part is the build of Planetary Annihilation that the release was tested on, whichever Steam branch it came from.
+`<major>.<minor>.<patch>-<name>`, for example `1.0.0-m2d`. The last part is the name that the version has in [testing](testing.md), so its results can be found there. The build of Planetary Annihilation that it was tested
+on is in `modinfo.json`.
 A faction that Harrow learns to play raises the minor version.
 
 ## The two branches
@@ -24,9 +25,10 @@ level needs a line there.
 ## Making a release
 
 1. In `CHANGELOG.md`, put a heading `## v<version> - <date>` over what changed for players.
-2. In `tools/`, run `python release.py prep`. It stops if the version doesn't end in the installed game's build or is tagged already, and writes the version, build, and date into `modinfo.json`.
+2. In `tools/`, run `python release.py prep`. It stops if the mod in the repository isn't the generated version with that name in `work/v/`, or if the
+   version is tagged already. It writes the version, the date, and the installed game's build into `modinfo.json`, so run it on the build that the version was tested on.
 3. Get that into `develop` with a pull request.
-4. Run `python release.py main`. It makes the commit on the local `main`, checks the zip, and puts the zip and the release notes in `work/release/`. It pushes nothing.
+4. Run `python release.py main`. It makes the commit on the local `main`, checks that the zip holds the named version, and puts the zip and the release notes in `work/release/`. It pushes nothing.
 5. Try the zip in the game: unpack it into `server_mods/com.pa.quitch.harrow/`, and play a game against Harrow.
 6. Run the first command that the tool printed. It pushes `main`, and that's the step that ships.
 7. Look at `main` on GitHub, because it's the last chance: `modinfo.json`, the changelog, and what a downloaded zip of the branch holds.
