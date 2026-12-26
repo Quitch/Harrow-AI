@@ -155,10 +155,8 @@ class Options(unittest.TestCase):
         self.assertNotIn("Mine One", named(make()[1]))
 
     def test_small_groups(self):
-        platoons, templates = make(picket="4", band_max="8")[3:]
-        self.assertEqual((named(platoons)["Picket"]["instance_count"], named(platoons)["Picket"]["task_type"]), (4, "Patrol"))
-        self.assertEqual(templates["HarrowBand"]["units"][0]["max_count"], 8)
-        self.assertNotIn("HarrowPicket", make()[4])
+        templates = make(band_max="8")[4]
+        self.assertEqual([templates[name]["units"][0]["max_count"] for name in ("HarrowBand", "HarrowHost")], [8, 70])
 
     def test_armed_scouts(self):
         platoons, templates = make(prowl="4", prowl_n="2")[3:]
@@ -172,11 +170,6 @@ class Options(unittest.TestCase):
         self.assertGreater(named(platoons)["Eye Wing"]["priority"], named(platoons)["Watch"]["priority"])
         self.assertEqual(named(platoons)["Eye Wing"]["instance_count"], 2)
         self.assertIn("HarrowEyeWing", templates)
-
-    def test_a_few_guns_before_the_fourth_fabber(self):
-        early = named(make(guns_1st="4")[2])["Tank Hands Early"]["build_conditions"]
-        self.assertEqual(early[0][0]["value0"], 3)
-        self.assertTrue(all(any(test.get("value0") == 4 and test["compare0"] == ">=" for test in group) for group in early[1:]))
 
     def test_fighters_before_more_air_fabbers_on_islands(self):
         factories = named(make(sky_sea="6")[2])
@@ -226,6 +219,20 @@ class Factions(unittest.TestCase):
                 self.assertEqual(boats["builders"], ["Hw%sOrbitalLauncher" % tag])
                 self.assertIn(boats["to_build"], self.units)
                 self.assertEqual(named(self.fabbers)["%s Ferry" % tag]["task_type"], "TransportToPlanet")
+
+    def test_a_given_setting_comes_before_the_table(self):
+        def most(name, **given):
+            return [test["value0"] for test in named(make(races=ALL, **given)[2])[name]["build_conditions"][0] if test.get("compare0") == "<"][0]
+        table = races.RACES["exiles"]["params"]["fab_max"]
+        self.assertNotEqual(table, build.PARAMS["fab_max"])
+        self.assertEqual([most("%s Hands" % tag) for tag in ("Bot", "Ex Bot")], [build.PARAMS["fab_max"], table])
+        self.assertEqual([most("%s Hands" % tag, fab_max="7") for tag in ("Bot", "Ex Bot")], [7, 7])
+        self.assertEqual([most("%s Hands" % tag, fab_max="7", **{"exiles.fab_max": "9"}) for tag in ("Bot", "Lg Bot", "Ex Bot")], [7, 7, 9])
+
+    def test_a_faction_without_the_chosen_factory(self):
+        for given in ({"works2": "bot"}, {"bugs.works2": "bot"}):
+            with self.subTest(given), self.assertRaisesRegex(SystemExit, "the bugs have no factory for works2=bot"):
+                make(races=ALL, **given)
 
     def test_missing_roles_leave_entries_out(self):
         self.assertNotIn("HwGrenadier", races.RACES["legion"]["units"])
@@ -323,7 +330,7 @@ class Factions(unittest.TestCase):
 
     def test_a_faction_can_have_its_own_setting(self):
         _, factions = build.settle({"races": ALL, "bugs.first": "air"})
-        self.assertEqual(factions, {"bugs": {"first": "air"}})
+        self.assertEqual(factions, {"legion": {}, "bugs": {"first": "air"}, "exiles": {}})
 
 
 class Command(unittest.TestCase):

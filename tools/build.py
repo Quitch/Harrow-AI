@@ -9,7 +9,7 @@ import re
 import shutil
 import sys
 
-from fabbers import Fabbers
+from fabbers import HEAVY_LAND, Fabbers
 from factories import Factories
 from platoons import Platoons
 from races import RACES, add
@@ -18,7 +18,7 @@ from unit_names import unit_map
 PARAMS = {
     "name": "Harrow", "path": "/pa/ai_harrow", "races": "", "dbg": "", "probe": 0,
     # the opening and basic fabbers
-    "first": "tank", "open_mex": 3, "open_pw": 3, "fab_early": 4, "fab_free": 4, "fab_max": 8, "guns_1st": 0, "air_fab": 3, "wet_fab": 7, "sea_fab": 3, "dive": 5,
+    "first": "tank", "open_mex": 3, "open_pw": 3, "fab_early": 4, "fab_free": 4, "fab_max": 8, "air_fab": 3, "wet_fab": 7, "sea_fab": 3, "dive": 5,
     "vfab": 2, "vfab_mex": 6, "mine_n": 10, "com_mine": 20, "mine_sort": "FromBuilder", "mine_area": 1, "mine_safe": 0, "calm": 250, "calm_n": 1,
     # basic factories: how many for each extractor, and what banked metal adds
     "air_mex": 4, "fac_per_mex": 0.3, "fac_alone": 0.45, "fac_hot": 0.6, "fac_max": 26, "bank": 0.3, "bank_n": 1, "heavy": 0.35, "air_more": 0.33, "fall": 2, "sea_buf": 5,
@@ -38,7 +38,7 @@ PARAMS = {
     "more": "", "inferno": 0.2, "spark": 0.6, "gren": 0.15, "van": 0.3, "frig": 0.4, "subs": 0.3, "aa_ratio": 4.0, "aa_panic": 10.0,
     "sky_sea": 0, "wing": 0,   # fighters to have before more air fabbers: where only aircraft and ships can expand, and anywhere
     # attacks
-    "band_max": 30, "picket": 0, "picket_n": 3, "prowl": 0, "prowl_n": 2, "att_min": 3, "att_mid": 28, "att_big": 55, "beh_band": 1.2, "beh_host": 2.0, "close": "Close", "stand": 1, "flak_in": "Escort",
+    "band_max": 30, "prowl": 0, "prowl_n": 2, "att_min": 3, "att_mid": 28, "att_big": 55, "beh_band": 1.2, "beh_host": 2.0, "close": "Close", "stand": 1, "flak_in": "Escort",
     "rain": 20, "fleet_min": 2, "fleet_pool": 3, "lake": 0.1, "lake_r": 0.3,
     # crossing to other planets
     "away_n": 12, "cross": 8, "cross_home": 60, "cross_go": 20, "cross_keep": 1.5, "cross_r": 1.0, "cross_min": 3, "cross_n": -1,
@@ -91,9 +91,10 @@ def refuse_mistakes(given):
 
 
 def settle(given):
-    """Splits text arguments into the base game's parameters and each faction's own, as numbers where the default is one"""
+    """Splits text arguments into the base game's parameters and each faction's own, as numbers where the default is one. A faction takes the settings
+    without a name too, before those of its table"""
     refuse_mistakes(given)
-    params, factions = dict(PARAMS), {}
+    everyone, factions = {}, {}
     for name, text in given.items():
         race, _, key = name.rpartition(".")
         kind = type(PARAMS[key])
@@ -103,8 +104,9 @@ def settle(given):
         if race:
             factions.setdefault(race, {})[key] = found
         else:
-            params[key] = found
-    return params, factions
+            everyone[key] = found
+    each = {key: value for key, value in everyone.items() if key not in FOR_THE_TREE}
+    return {**PARAMS, **everyone}, {race: {**each, **factions.get(race, {})} for race in everyone.get("races", "").split("+") if race}
 
 
 def personality(p):
@@ -142,7 +144,9 @@ def tree(params, factions):
     """What lists() gives, with the factions' entries in it"""
     units, fabbers, factories, platoons, templates = lists(params)
     for race in params["races"].split("+") if params["races"] else ():
-        own = {**params, **RACES[race]["params"], **factions.get(race, {})}
+        own = {**params, **RACES[race]["params"], **factions[race]}
+        if HEAVY_LAND[own["works2"]][0] not in RACES[race]["units"]:
+            sys.exit("the %s have no factory for works2=%s" % (race, own["works2"]))
         parts = lists(own)
         if parts[3:] != (platoons, templates):
             sys.exit("a setting for %s changes the platoons, and all factions share those" % race)

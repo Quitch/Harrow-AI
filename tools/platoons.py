@@ -64,8 +64,6 @@ class Platoons:
         one.update({name: squad for option, name, squad in options if p[option]})
         if p["eye_wing"]:
             one["HarrowEyeWing"] = row(self.fighters, 1, 1)
-        if p["picket"]:
-            one["HarrowPicket"] = row(self.army + " - Artillery - SelfDestruct", p["picket_n"], p["picket_n"])
         if p["prowl"]:
             one["HarrowProwl"] = row(self.prowlers, p["prowl_n"], p["prowl_n"])
         if p["rovers"]:
@@ -93,11 +91,9 @@ class Platoons:
         # a hover tank crosses water, and the rest of the army can't follow it, so it raids alone
         rovers = [form("Rovers", "HarrowRovers", 310, "LandAttack", [
             [ENEMY_HERE, pool(self.rovers, ">=", p["rover_n"]), self.can_attack]], layers=[SURFACE])] if p["rovers"] else []
-        # raiders of one to four units kill the fabbers that work alone
-        pickets = [form("Picket", "HarrowPicket", 320, "Patrol", [[pool(self.army, ">=", p["picket_n"]), count(EXTRACTORS, ">=", 6)]], n=p["picket"])] if p["picket"] else []
         # a scout group never goes back to the pool, so a threat at home can't call it off. It goes from metal spot to metal spot, where the enemy's fabbers are
         prowlers = [form("Prowl", "HarrowProwl", 325, "Scout", [[pool(self.prowlers, ">=", p["prowl_n"])]], n=p["prowl"])] if p["prowl"] else []
-        return prowlers + pickets + rovers + [
+        return prowlers + rovers + [
             attack("Horde", 300, p["att_big"]),
             attack("Host", 290, p["att_mid"], enemy_ratio("<", p["beh_host"])),
             attack("Band", 280, p["att_min"], enemy_ratio("<", p["beh_band"])),

@@ -77,6 +77,12 @@ def schedule(versions, maps, both):
     return jobs
 
 
+def refuse_times(times, draw):
+    """An undecided game has no sample after the draw, and lead() would take that as even. With no time before the draw it gives no lead at all, which is right."""
+    if min(times) <= draw < max(times):
+        sys.exit("--lead-at has a time after --draw %g, and one before it" % draw)
+
+
 def lead(samples, seat, score, units, times=LEAD_AT):
     """How far ahead the version was, from the samples of a game. None when the series stopped its games before that."""
     found = []
@@ -248,7 +254,9 @@ def main(argv=None):
     ap.add_argument("--both", action="store_true", help="every version plays every map from both seats")
     ap.add_argument("--full", action="store_true", help="every combination of the factors")
     ap.add_argument("--show", action="store_true", help="only print the results so far")
-    series = Series(ap.parse_args(argv))
+    args = ap.parse_args(argv)
+    refuse_times(args.lead_at, float(args.draw))
+    series = Series(args)
     if not series.args.show:
         if os.path.exists(os.path.join(WORK, "games", "exp-" + series.args.tag)):
             sys.exit("a series with the tag %s has games already: use another tag, or --show" % series.args.tag)

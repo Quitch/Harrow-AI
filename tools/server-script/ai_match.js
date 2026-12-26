@@ -78,10 +78,12 @@ function watch(m) {
                 say('stats', sim.armies[0].stats);
             }
         }
-        if (described && m.drops && !dropped && t >= m.drops.at) { dropped = true; drop(m.drops.units); }
+        var dropping = described && m.drops && !dropped && t >= m.drops.at;
+        if (dropping) { dropped = true; drop(m.drops.units); }
         if (described) track();
+        var beaten = dropped && t > m.drops.at + 20 && _.some(alive, function (a) { return _.size(a) < 2; });   // only its Commander is left
         var dead = _.map(_.range(sim.armies.length), function (i) { return !!sim.armies[i].defeated; });
-        if (t >= nextSample) {
+        if (dropping || beaten || t >= nextSample) {   // duel.py reads what landed, and what is left, from the samples
             nextSample = Math.floor(t / m.sample + 1) * m.sample;
             say('sample', { t: Math.round(t), units: counts(), lost: lost, stats: _.map(_.range(sim.armies.length), function (i) { return sim.armies[i].stats; }) });
         }
@@ -100,7 +102,6 @@ function watch(m) {
                 return;
             }
         }
-        var beaten = dropped && t > m.drops.at + 20 && _.some(alive, function (a) { return _.size(a) < 2; });   // only its Commander is left
         if (beaten || _.some(dead) || t >= m.draw) {
             over = true;
             say('result', { t: Math.round(t), defeated: dead, units: counts() });

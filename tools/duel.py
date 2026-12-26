@@ -142,8 +142,8 @@ def main(argv=None):
         sides, dropped = drops(armies[row], armies[column], seat, spot, args.gap)
         done = play.play((number, "%03d" % number, (who, who), name), folder, entrants, game, {"at": DROP_AT, "units": dropped})
         score = judge(read_json(os.path.join(folder, done["gid"], "samples.json")), sides, known)
-        if score is None:
-            print("%s v %s on %s: not all of them got to the ground" % (row, column, name), flush=True)
+        if done["result"] == "void" or score is None:
+            print("%s v %s on %s: %s" % (row, column, name, "the fight never ended" if done["result"] == "void" else "not all of them got to the ground"), flush=True)
         else:
             found.setdefault((row, column), []).append(-score if seat else score)
     in_lanes(work, list(enumerate(fights(args.units, args.against, args.repeat), 1)), args.jobs)

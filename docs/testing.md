@@ -1533,6 +1533,8 @@ One standard error is 0.03 and 2.6%.
 | More factories | `fac_per_mex=0.4` | +0.01 | -1.9% | -1.7% | -2.0% |
 | Four tanks before fabbers | `guns_1st=4` | -0.03 | -2.4% | -4.6% | -0.8% |
 
+`guns_1st` held the fourth fabber back only until the sixth extractor. It and `picket` of fe8 are out of the generator now, and in the history at 214311f.
+
 The first two are adopted. Knowing the enemy sooner doesn't help, and neither does an army before fabbers. The chance is measured on base-game matches, and is far too high here: 68% on Land and 47% on Hybrid maps, where e7 won 38% and 9% of its
 whole games. So the Exiles lose after ten minutes, and that fits the account above: Q-Uber has advanced extractors from then on.
 

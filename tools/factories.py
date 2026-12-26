@@ -40,9 +40,6 @@ class Factories:
             if p["fab_free"]:   # past the first few, more fabbers only while there is somewhere to expand to
                 early = [[count(FABBERS, "<", p["fab_free"])], early[0] + [ROOM_LEFT]]
                 steady.append(ROOM_LEFT)
-            if p["guns_1st"]:   # the first raiders come when the fourth fabber would
-                guards = count(LAND_UNITS, ">=", p["guns_1st"])
-                early = [[count(FABBERS, "<", 3)]] + [group + [guards] for group in early]
             out += [make(kind + " Hands Early", key, 500, builders, early), make(kind + " Hands", key, 440, builders, [steady], n=1)]
             if p["quiet_fab"]:   # no raider kills them there, so more of them pay
                 out.append(make(kind + " Hands Quiet", key, 441, builders, [
