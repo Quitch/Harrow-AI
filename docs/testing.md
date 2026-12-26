@@ -1737,7 +1737,26 @@ fabber first, and didn't help there either (no win in four games).
 | Base game (m2b, 48 games) | 28.8 against 23.6 | 11.8 against 7.1 | 16.7 against 11.4 |
 | Legion (fl3 and fl4, 112 games) | 24.5 against 25.0 | 8.5 against 6.5 | 15.3 against 10.9 |
 
-The base game's opening was tuned in many series, and Legion's never was. Series fl5 does that: twelve changes in 256 games to 640 s.
+The base game's opening was tuned in many series, and Legion's never was. Series fl5 looks for something better.
+
+**Series fl5** (Legion with fl4's base; the same eight maps, 256 games up to 640 s): the change in the chance to win that the state at ten minutes gives. One standard error is 3.3%.
+
+| Change | Settings | Chance |
+|---|---|---|
+| Five air fabbers, not three | `air_fab=5` | +5.5% |
+| More power | `pw_mex=0.7` | +3.7% |
+| No early towers | `tower=0` | +3.3% |
+| Attack groups of at most six | `band_max=6` | +1.5% |
+| Four power plants in the opening | `open_pw=4` | +0.3% |
+| A bot factory first | `first=bot` | +0.2% |
+| The air factory at two extractors | `air_mex=2` | -0.4% |
+| More land fabbers | `fab_early=6 fab_free=6 fab_max=10` | -1.4% |
+| More tank factories | `heavy=0.35` | -3.4% |
+| No tank fabbers from the first factory | `vfab=0` | -4.3% |
+| **More factories** | `fac_per_mex=0.4` | **-7.2%** |
+| **Two scouts in the air** | `eyes=2` | **-8.4%** |
+
+No single change makes up the gap. Series fl6 plays whole games with the first two together, without towers, with fewer factories, and without the rules for a quiet home.
 
 **The other factions' ships on the bench**, on the same six places, 6,000 metal a side, against a fleet like Q-Uber's:
 
