@@ -1659,6 +1659,23 @@ With `adv_all=28`, 84% of the games get an advanced factory instead of 56%, and 
 
 In about 11 of the 19 undecided games, Harrow is far ahead and doesn't finish: on Basilica, for example, its army is worth 779,000 metal against 105,000, with 184 extractors against 23. On Scarred Sands it won none of eight games (three losses, five undecided).
 
+**Series fl3** (`races=legion` with `adv_all=28`, called l4a; the same eight maps up to 2,700 s, an undecided game as half a point): **52%** over 56 counted games. Another eight were stopped because the computer ran out of memory, and weren't played again.
+
+| Change | Settings | Score |
+|---|---|---|
+| **Fewer Umbrellas and Avengers** | `umb_com=2`, `umb=0.1`, `sky=24` | +17% ±12 |
+| Raids | `raid=6` | -1% ±12 |
+| Crossing to another planet earlier | `cross=5`, `cross_min=2`, `cross_go=10` | -6% ±12 |
+| Finishing earlier | `won=0.6`, `won_army=25`, `quiet=0.3` | -4% ±12 |
+
+The first one is well short of certain: up to 600 s it hardly changes what Harrow spends (43.0 land units against 38.5). Series fl4 has it in its base, and tries more of the same.
+
+**How Legion loses there.** Every loss is a lost land war on the planet where Harrow started: in the last minutes the army is five to ten times smaller. Orbital lasers and nuclear missiles come after that. At 300 s both sides are equal. At 600 s Harrow
+has 18 or 19 extractors against 27 or 28, although it has more fabbers, and about 2,400 metal in Umbrellas, a third of what its army is worth.
+
+On EVAK-TWO, Q-Uber settles the free third planet with an orbital fabber. Harrow founded a base there, but nothing was built: probably its transport stood still above water, as in the game's reports #1493 and #1775. `orb_lead=1` sends an orbital
+fabber first.
+
 **The other factions' ships on the bench**, on the same six places, 6,000 metal a side, against a fleet like Q-Uber's:
 
 | Legion, against 50% destroyers, 35% submarines, and 15% frigates | Result |
