@@ -64,6 +64,7 @@ personalities. It reported no opponent's values.
 | m1 | 2026-12-24 | No evidence of copying. None of the 103 condition groups with two or more tests matches one of theirs, and no template or placement rule does. The median likeness of an entry to the nearest opponent's is 0.21, where the base game and Queller score about 0.4 against each other. The nearest match is the air scout's entry: one test, a priority, and an instance count |
 | m2b | 2026-12-25 | No evidence of copying. None of the 179 condition groups with two or more tests matches one of theirs, and no template or whole placement rule does. The median likeness of an entry to the nearest opponent's is 0.21 again (0.23 for the new entries), where the base game and Queller score 0.46 against each other. None of the 35 new numeric tests equals one of theirs. "Deep Mine" and "Crossing" came no closer to the entries that were read |
 | m2d | 2026-12-26 | No evidence of copying. None of the 344 condition groups with two or more tests matches one of theirs, and none is near one. No template or whole placement rule matches. The median likeness is 0.20 (also for the 34 new entries), against 0.46 between the base game and Queller. 3 of the 58 new numeric tests equal one of theirs: two only ask whether something exists, the third is `yard_bank`. "Deep Mine", "Crossing", and "Crossing Now" are the same as in m2b |
+| b3 (Bugs) and l3 (Legion) | 2026-12-26 | No evidence of copying, also against the factions' own AI files. 107 of the 111 new entries of b3, and 111 of the 123 of l3, are m2d's with the faction's names and units. No name is shared, but for the extractor names that each faction's Commander asks for. No condition group with two or more tests matches (283 and 298 of them), and no template or whole placement rule. The median likeness is 0.20. 7% and 6% of the comparable numbers equal one of theirs, which is chance, and was 6% for m2d. The personality is m2d's |
 
 The audit named two personality numbers that equal an opponent's and that these pages don't explain: `factory_alone_on_planet_mod` 0.5 and
 `max_basic_fabbers` 20. They were typed in on 2026-12-23, before any opponent's value was seen. They back `Need*Factory`, `Need*Fabber`, and
@@ -80,6 +81,11 @@ The audit of m2d asked for the origin of these:
   `yard_bank` 0.2, which was 0.25 at first. None was tested alone. `yard_bank` equals an opponent's number.
 - **Seven personality fields equal an opponent's,** each at the documented setting that leaves the AI without a handicap: `micro_type` 2 (full micro), `go_for_the_kill`, `priority_scout_metal_spots`, and `enable_commander_danger_responses` on, and
   `factory_build_delay_min`, `unable_to_expand_delay`, and `per_expansion_delay` at 0. The documentation says that Absurd has no delay and a `micro_type` of 2.
+
+The audit of b3 and l3 left two notes:
+
+- **The scouts' entries** ("Eye Land" and "Eye Air") have one test each, and that test, the task, and the priority equal an opponent's. No other entry takes scouts, so the priority does nothing. The next version of the whole tree gets other numbers.
+- **"Eye Wing"**, the fighters that scout for the Bugs, comes from Harrow's own debug games: the Bugs have no scout that swims or flies, and an army that has seen nothing doesn't attack.
 
 ## What watching the opponents led to
 
