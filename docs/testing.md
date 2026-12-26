@@ -1619,6 +1619,18 @@ In six debug games with `adv_mex=18` the build starts at 360 to 420 s and takes 
 is the engine's base threat response: while an enemy is remembered near a base, it takes every unit in the pool, so Harrow's larger army stays at home while small groups of Q-Uber's raid. Series fe12 tests answers to both: more helpers (`adv_lo=5`), and small
 attack groups that form as soon as two units are free (`raid`), or attacks from one unit on (`att_min=1`).
 
+**Series fe12** (`races=exiles`; Canyon, Hyde, Castle, Bayrange, Skaro, and Meso; 94 games up to 1,500 s, an undecided game as half a point): **38%: Land 64%, Hybrid 11%**. Two more games were stopped for memory.
+
+| Change | Settings | Score | On Land | On Hybrid |
+|---|---|---|---|---|
+| Groups of two that attack at once | `raid=6` | +4% ±6 | +10% ±10 | -3% ±7 |
+| Attacks from one unit on | `att_min=1` | +5% ±6 | -6% ±10 | +17% ±7 |
+| At least five helpers on an advanced factory | `adv_lo=5` | -1% ±6 | -10% ±10 | +10% ±8 |
+| Advanced factories sooner | `adv_mex=18 adv_one=18` | +1% ±6 | +6% ±10 | -5% ±8 |
+| **Four hover tanks that raid alone** | `rovers=4` | +7% ±6 | +10% ±10 | +4% ±8 |
+
+`rovers=4` gains seven points here and seven in fe11, 7 ±3 together, so the Exiles have it now. Nothing else is adopted. The Hybrid maps need more than any of these brings.
+
 ### Legion on Orbital maps
 
 l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3

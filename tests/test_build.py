@@ -57,6 +57,12 @@ class Whole(unittest.TestCase):
         self.check_tree(make(races=ALL))
         self.check_tree(make(races=ALL, **EVERY_OPTION))
 
+    def test_a_group_of_one_faction_takes_only_its_units(self):
+        rovers = make(races=ALL)[4]["HarrowRovers"]["units"][0]["unit_types"]
+        self.assertTrue(rovers.endswith("& (Custom6)"), rovers)
+        self.assertNotIn("HarrowRovers", make(races="legion")[4])
+        self.assertNotIn("Custom6", make(races=ALL, rovers="4")[4]["HarrowRovers"]["units"][0]["unit_types"])
+
     def test_only_used_templates(self):
         for given in ({}, EVERY_OPTION, NOTHING):
             parts = make(**given)
@@ -259,7 +265,7 @@ class Factions(unittest.TestCase):
         self.assertNotIn("Bg Stryker", named(factories))   # the Bugs have none, and theirs swim
         self.assertGreater(named(platoons)["Rovers"]["priority"], named(platoons)["Horde"]["priority"])
         self.assertEqual(templates["HarrowRovers"]["units"][0]["min_count"], 1)
-        self.assertNotIn("HarrowRovers", make(races=ALL)[4])
+        self.assertNotIn("HarrowRovers", make(races="legion+bugs")[4])
 
     def test_shares_of_units_that_only_a_faction_has(self):
         """0 leaves one out, and a name that isn't in the list stops the build"""

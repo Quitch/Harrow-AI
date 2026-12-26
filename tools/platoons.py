@@ -28,7 +28,7 @@ class Platoons:
         self.heavy = "(Tank | Bot) & Land & Offense & Heavy" + mine
         self.guns = "(Tank | Bot) & Land & Offense & Artillery" + mine
         self.boom = "Bot & SelfDestruct" + mine
-        self.rovers = "Tank & Hover & Basic & Land & Offense" + mine
+        self.rovers = "Tank & Hover & Basic & Land & Offense" + mine + (" & (%s)" % params["rovers_of"] if params["rovers_of"] else "")
         # tanks that a faction fights with, although their type says anti-air
         self.fights = [RACES[race]["fights"] for race in params["races"].split("+") if race and "fights" in RACES[race]]
         self.flak = "Land & AirDefense" + mine
@@ -68,7 +68,7 @@ class Platoons:
             one["HarrowRaid"] = row(self.army + " - Heavy - Artillery - SelfDestruct", 1, p["raid_n"])
         if p["prowl"]:
             one["HarrowProwl"] = row(self.prowlers, p["prowl_n"], p["prowl_n"])
-        if p["rovers"]:
+        if p["rovers"] or p["rovers_of"]:
             one["HarrowRovers"] = row(self.rovers, p["rover_n"], p["rover_n"] + 2)
         orbit = {"HarrowBeams": {"units": [row(self.beams, 1, 20)]},
                  "HarrowConvoy": {"units": [row(self.beams, p["laser_go"], 20), row(self.orbital_fighters, 0, 60)]}} if p["yard"] else {}
@@ -92,7 +92,7 @@ class Platoons:
                 [ENEMY_HERE, pool(self.army, ">=", fewest), *more, self.can_attack]], layers=[SURFACE])
         # a hover tank crosses water, and the rest of the army can't follow it, so it raids alone
         rovers = [form("Rovers", "HarrowRovers", 310, "LandAttack", [
-            [ENEMY_HERE, pool(self.rovers, ">=", p["rover_n"]), self.can_attack]], layers=[SURFACE])] if p["rovers"] else []
+            [ENEMY_HERE, pool(self.rovers, ">=", p["rover_n"]), self.can_attack]], layers=[SURFACE])] if p["rovers"] or p["rovers_of"] else []
         # a scout group never goes back to the pool, so a threat at home can't call it off. It goes from metal spot to metal spot, where the enemy's fabbers are
         prowlers = [form("Prowl", "HarrowProwl", 325, "Scout", [[pool(self.prowlers, ">=", p["prowl_n"])]], n=p["prowl"])] if p["prowl"] else []
         # one or two units find what a whole army is too slow for, and a threat at home empties the pool before three have come together

@@ -33,7 +33,7 @@ PARAMS = {
     "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "umb": 0.25, "umb_max": 4, "umb_com": 4, "umb_sky": 1, "anti": 1, "anti_mex": 20, "anti_all": 45, "anti_n": 2, "anti_wide": 1, "anti_pri": 904, "radar_mex": 14,
     "eyes": 1, "eyes_land": 0, "eye_wing": 2, "recon": 1,   # eye_wing: fighters that scout where there is no scout
     # hover tanks: how many to keep where there is water, and how many go raiding together
-    "rovers": 0, "rover_n": 1,
+    "rovers": 0, "rover_n": 1, "rovers_of": "",
     # the mix of units. more: shares for the units that only a faction has, for example "Belcher:0.4/Stalker:0.2"
     "more": "", "inferno": 0.2, "spark": 0.6, "gren": 0.15, "van": 0.3, "frig": 0.4, "subs": 0.3, "aa_ratio": 4.0, "aa_panic": 10.0,
     "sky_sea": 0, "wing": 0,   # fighters to have before more air fabbers: where only aircraft and ships can expand, and anywhere
@@ -142,8 +142,11 @@ def shares(text):
 
 def tree(params, factions):
     """What lists() gives, with the factions' entries in it"""
+    races = params["races"].split("+") if params["races"] else ()
+    if not params["rovers"]:   # the platoons are shared, so a group that only some factions have is limited to their units
+        params = {**params, "rovers_of": " | ".join(RACES[race]["mark"] for race in races if {**RACES[race]["params"], **factions[race]}.get("rovers"))}
     units, fabbers, factories, platoons, templates = lists(params)
-    for race in params["races"].split("+") if params["races"] else ():
+    for race in races:
         own = {**params, **RACES[race]["params"], **factions[race]}
         if HEAVY_LAND[own["works2"]][0] not in RACES[race]["units"]:
             sys.exit("the %s have no factory for works2=%s" % (race, own["works2"]))
