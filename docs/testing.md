@@ -93,7 +93,13 @@ The version is the tree with the SHA-256 `dcc05daf1a97321c4a4f559c3e9413d3299980
 
 SHA-256 of `m2d` `21c57339815686fd78153be0032870bffe85528aed67fb05ae8010658dfda7fb`.
 
-The check in the real client comes next.
+**In the real client** (2026-12-26, not counted), `m2d` played three maps against each opponent, one of each type, from both seats. It won all twelve. The
+personality and AI folder of both armies were read from every running game.
+
+| Opponent | Maps (Land, Hybrid, Orbital) | Won | Length of the games |
+|---|---|---|---|
+| Absurd | Bulkhead, Aquilaris, Snowball | 6 of 6 | 935–1,250 s |
+| Q-Uber | Echo, Nogolia, Snowball | 6 of 6 | 763–1,180 s |
 
 ## Milestone results
 
