@@ -12,7 +12,8 @@ import zipfile
 from paths import PA, REPO, WORK
 
 HEADING = re.compile(r"## v((\d+\.\d+\.\d+)-(\d+)) - (\d{4}-\d{2}-\d{2})")
-FOR_PLAYERS = {"LICENSE", "README.md", "CHANGELOG.md", "modinfo.json", "pa", "ui"}
+MODINFO = "modinfo.json"
+FOR_PLAYERS = {"LICENSE", "README.md", "CHANGELOG.md", MODINFO, "pa", "ui"}
 
 
 def git(*args, repo=REPO, **env):
@@ -47,7 +48,7 @@ def prep(repo=REPO, install=PA):
     if build != installed:
         sys.exit("the changelog's version ends in build %s, and the installed game is build %s" % (build, installed))
     refuse_a_used_tag(version, repo)
-    path = os.path.join(repo, "modinfo.json")
+    path = os.path.join(repo, MODINFO)
     with open(path, encoding="utf8") as f:
         info = json.load(f)
     info.update(version=version, build=build, date=date)
@@ -71,7 +72,7 @@ def player_tree(info, repo):
     """develop's tree with another modinfo.json and the mod's data minified. It has an index of its own, so that the working copy stays as it is"""
     data = [name for name in git("ls-tree", "-r", "--name-only", "develop", "pa", repo=repo).splitlines() if name.endswith(".json")]
     texts = {name: json.dumps(json.loads(git("show", "develop:" + name, repo=repo)), separators=(",", ":"), ensure_ascii=False) for name in data}
-    texts["modinfo.json"] = as_text(info)
+    texts[MODINFO] = as_text(info)
     with tempfile.TemporaryDirectory() as folder:
         path, index = os.path.join(folder, "text"), os.path.join(folder, "index")
         git("read-tree", "develop", repo=repo, GIT_INDEX_FILE=index)
