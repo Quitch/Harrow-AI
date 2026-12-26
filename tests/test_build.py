@@ -204,6 +204,9 @@ class Factions(unittest.TestCase):
         self.assertNotIn("Custom58", str(yard["build_conditions"]))
         # the Bugs' orbital factory stands on gas giants only
         self.assertEqual([name for name in (*fabbers, *factories) if name.startswith("Bg") and ("Yard" in name or "Beam" in name or "Pad Second" in name)], [])
+        # so they have one orbital fabber, and its trip mustn't wait for a second
+        self.assertNotIn("UnitCountOnPlanet", str(fabbers["Bg Orbit Trip"]["build_conditions"]))
+        self.assertIn("UnitCountOnPlanet", str(fabbers["Lg Orbit Trip"]["build_conditions"]))
         self.assertIn(" - Amphibious", self.units["HwBgFabs2"]["unit_types"])   # the Bugs' orbital fabber on the ground is Advanced, and builds other things
 
     def test_a_unit_from_another_factory(self):
