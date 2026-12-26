@@ -1,6 +1,6 @@
 """What the Commander and the fabbers build"""
 from conditions import (
-    ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BEAMS, BOT_WORKS, CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_BODY,
+    ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BEAMS, BOT_WORKS, BOT_WORKS_2, CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_BODY,
     FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, HEAVY_WORKS, HERE, HOME_ARMY, JIGS, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
     NO_LAND, NO_METAL_SPOT, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SAFE_PLANET, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS,
     SHIPS, SILOS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, check, count, count_all, enemy_ratio, energy_banked, energy_below, entry, metal_banked, place, pool, quiet, raiders_near, ratio, rules, sailing, seen, spare, value, yes)
@@ -11,7 +11,10 @@ ON_FOOT = ["HwLandFabs"]   # aircraft and ships can't use a teleporter
 FACTORY = {"bot": "BasicBotFactory", "tank": "BasicVehicleFactory", "air": "BasicAirFactory", "sea": "BasicNavalFactory"}
 WORKS_OF = {"bot": BOT_WORKS, "tank": TANK_WORKS, "air": AIR_WORKS}
 # only a basic fabber of the right kind can raise an advanced factory, or an advanced one of its own kind
-MASTERS = {"HwVehicleWorks2": ["HwTankFab", "HwTankFab2"], "HwAirWorks2": ["HwAirFab", "HwAirFab2"], "HwNavalWorks2": ["HwShipFab"]}
+MASTERS = {"HwVehicleWorks2": ["HwTankFab", "HwTankFab2"], "HwBotWorks2": ["HwBotFab", "HwBotFab2"], "HwAirWorks2": ["HwAirFab", "HwAirFab2"], "HwNavalWorks2": ["HwShipFab"]}
+
+
+HEAVY_LAND = {"tank": ("HwVehicleWorks2", TANK_WORKS, TANK_WORKS_2), "bot": ("HwBotWorks2", BOT_WORKS, BOT_WORKS_2)}
 
 
 class Fabbers:
@@ -238,11 +241,12 @@ class Fabbers:
 
     def heavy_works(self):
         p = self.p
-        started = count(TANK_WORKS_2, ">=", 1, False)
+        key, basic, heavy = HEAVY_LAND[p["works2"]]
+        started = count(heavy, ">=", 1, False)
+        crew = [count(FABBERS_2, ">=", 2)] if p["hands2"] else []
         works = [
-            self.advanced("HwVehicleWorks2", "Heavy Works", 865, [[RICH, LAND, count(TANK_WORKS_2, "<", 1), count(TANK_WORKS, ">=", 1)]]),
-            self.advanced("HwVehicleWorks2", "Heavy Works More", 835, [
-                [RICH, LAND, count(TANK_WORKS_2, "<", p["adv_fac"]), started, count(FABBERS_2, ">=", 2), metal_banked(p["adv_metal"])]]),
+            self.advanced(key, "Heavy Works", 865, [[RICH, LAND, count(heavy, "<", 1), count(basic, ">=", 1)]]),
+            self.advanced(key, "Heavy Works More", 835, [[RICH, LAND, count(heavy, "<", p["adv_fac"]), started, *crew, metal_banked(p["adv_metal"])]]),
             self.advanced("HwAirWorks2", "High Works", 864, [
                 [RICH, NO_LAND, count(AIR_WORKS_2, "<", 2), count(AIR_WORKS, ">=", 2)],
                 [RICH, count(LAND_WORKS, "<", p["fall"]), count(HEAVY_WORKS, "<", 1), count(AIR_WORKS, ">=", 2)]]),
@@ -251,8 +255,8 @@ class Fabbers:
                 [RICH, SEA, seen(SHIPS), self.sea_need(), count(SEA_WORKS_2, "<", 2), count(SEA_WORKS, ">=", 1)]]),
         ]
         if p["sink"]:   # a flood of metal buys heavier works
-            works.append(self.advanced("HwVehicleWorks2", "Sink Heavy Works", 903, [
-                [RICH, LAND, metal_banked(p["sink_m"]), energy_banked(0.3), started, count(TANK_WORKS_2, "<", p["sink_adv"])]], n=p["sink"],
+            works.append(self.advanced(key, "Sink Heavy Works", 903, [
+                [RICH, LAND, metal_banked(p["sink_m"]), energy_banked(0.3), started, count(heavy, "<", p["sink_adv"])]], n=p["sink"],
                                        shared="hw-sink"))
         return works
 

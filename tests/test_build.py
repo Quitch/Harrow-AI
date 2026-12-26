@@ -217,6 +217,21 @@ class Factions(unittest.TestCase):
         self.assertNotIn(guns, tests("Ex Heavy Hands"))
         self.assertEqual(tests("Ex Heavy Hands", guns2="4").count(guns), 2)
 
+    def test_advanced_bots_in_place_of_tanks(self):
+        fabbers, factories = (named(part) for part in make(races="exiles", **{"exiles.works2": "bot"})[1:3])
+        works = fabbers["Ex Heavy Works"]
+        self.assertEqual((works["to_build"], set(works["builders"])), ("HwExBotWorks2", {"HwExBotFab", "HwExBotFab2", "HwExTankFab"}))
+        self.assertIn("Factory & Advanced & Bot", str(works["build_conditions"]))
+        self.assertEqual((factories["Ex Slammer"]["builders"], factories["Ex Heavy Hands"]["to_build"]), (["HwExBotWorks2"], "HwExBotFab2"))
+        self.assertNotIn("Ex Leveler", factories)
+        self.assertEqual(fabbers["Heavy Works"]["to_build"], "HwVehicleWorks2")   # the base game's own keep the tanks
+        self.assertIn("Ex Bot Hands Master", factories)
+
+    def test_more_advanced_works_without_advanced_fabbers(self):
+        fabbers = "Fabber & Advanced & Mobile"
+        self.assertIn(fabbers, str(named(make()[1])["Heavy Works More"]["build_conditions"]))
+        self.assertNotIn(fabbers, str(named(make(hands2="0")[1])["Heavy Works More"]["build_conditions"]))
+
     def test_every_faction_has_scouts(self):
         """The Bugs' air scout can't be built, so they need land scouts"""
         self.assertEqual(named(self.factories)["Bg Skitter"]["build_conditions"][0][0]["value0"], 2)

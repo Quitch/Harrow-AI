@@ -1280,6 +1280,36 @@ So the advanced units were on the bench again, with 6% of the metal in Meerkats 
 
 On Hybrid maps the economy loses the games: 16 extractors against 24 at 600 s, and 29 thousand metal of army built against 36.
 
+**Series fe3** (Exiles, the same six maps): 13.5 of 92 games, 15% (Land 23%, Hybrid 6%).
+
+| Change | Settings | Score | On Land | On Hybrid |
+|---|---|---|---|---|
+| Meerkats in the army | `more=Meerkat:0.08` | +8% ±7 | +21% ±11 | -7% ±6 |
+| Advanced factories early | `adv_mex=12 adv_one=14 guns2=4 hands2=1` | -10% ±7 | -17% ±11 | -3% ±7 |
+| No Hellnews | `inferno=0` | -2% ±7 | -12% ±11 | +10% ±6 |
+| Fewer Hardtacks and Scillas, so more Crocs | `frig=0.15 subs=0.15` | +5% ±7 | +8% ±11 | +1% ±7 |
+| More aircraft | `air_more=0.6` | +6% ±7 | +4% ±11 | +8% ±7 |
+
+Q-Uber's army changes from basic units to Stalkers, Hails, and Luddites from 600 s on. Harrow's stays basic: at 1,020 s almost half of its 36 thousand metal is Bolts. "Advanced factories early" bought about five Gattlings with half of
+the basic army. So the bench got two armies like the ones that Harrow meets, for ten and for seventeen minutes, and ten mixes of Harrow's own against them, with 10,000 metal a side and 5 to 8% of it in Meerkats:
+
+| Mix | against the army at ten minutes | at seventeen |
+|---|---|---|
+| what Harrow builds now | -0.36 | +0.45 |
+| Bolts | -0.34 | +0.56 |
+| Tins | -0.47 | -0.26 |
+| Cubs | -0.29 | -0.33 |
+| Bolts and Gattlings | -0.42 | +0.55 |
+| **Bolts and Luddites** | **+0.23** | **+0.65** |
+| Bolts, with 35% Luddites | +0.05 | +0.60 |
+| Bolts, with 20% Luddites | -0.17 | +0.53 |
+| Luddites only | +0.07 | +0.78 |
+
+The Gattling was the wrong choice, although it had won on the bench against basic units. The Luddite comes from the advanced bot factory, which Harrow never built. `works2=bot` makes that factory the advanced one.
+
+In four games recorded in the client, one or two Cubs, a Hellnew, or a few bombers kill most of the extractors that Harrow loses, in the middle of the map, and with none of its army within 150. Until 700 s it loses about twice as many as
+Q-Uber.
+
 **Series fb1, and why the Bugs lost.** Five changes to the Bugs on the same six maps, stopped after 61 of 96 games with 13.5 won (22%). Q-Uber had twice their extractors at 780 s (28 against 15), although Harrow's
 army was larger and killed twice what it lost. A game recorded in the client showed all 419 of its units at home at 749 s while groups of two to five enemy units took the extractors.
 

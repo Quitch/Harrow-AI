@@ -3,7 +3,7 @@ into them. A builder carries its faction's type marker, so an army only ever mat
 
 races.json holds the factions. In "units", a path is the faction's unit in that role, and "=" keeps the base game's unit (some faction factories build
 those). A key that is missing has no counterpart, so its entries are left out. {"unit", "works"} is a unit that another factory makes than in the base game.
-"without" takes units out of a set of builders.
+"without" takes units out of a set of builders, and "masters" adds builders for one building.
 "more" holds units with no counterpart: they are built while "types" are below that share of "others", and 0 leaves one out. Which unit takes which role follows from the units'
 own costs, health, damage, and types."""
 import json
@@ -48,7 +48,7 @@ class Faction:
         if key and key not in self.names:
             return [], False
         role = self.roles.get(key)
-        who = [self.names[b] for b in ([role["works"]] if isinstance(role, dict) else item["builders"]) if b in self.names]
+        who = [self.names[b] for b in ([role["works"]] if isinstance(role, dict) else item["builders"] + self.table.get("masters", {}).get(key, [])) if b in self.names]
         borrowed = key and self.names[key] == key
         if key and not borrowed:   # a borrowed builder can't make the faction's own
             who = [b for b in who if self.names.get(b) != b]

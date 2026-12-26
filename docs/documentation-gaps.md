@@ -507,3 +507,16 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 - Tested on 2026-12-26, build 124758, with the base game's Absurd on both sides and no server mod, in eight recorded games to 1,500 s. Six of 31 loaded transports never unloaded, in 3 of the 8 games. The six places are 19 to 29 above the height at which ships
   float on that planet, or on a planet with lava. A screenshot wasn't possible. Written up as a report for the developers.
 - What it means for an author: an orbital fabber counts as no presence, so one that leaves before the first transport reaches the planet all the same, and raises a teleporter on ground that the placement test has accepted. `orb_lead` does that, not tested yet.
+
+### G55. A tank that only mine vision sees
+- Docs: `factions.md`, "What the minesweepers look for", says that an army that has seen the Exiles suspects mines, and gives the dead Tin as the reason. Nothing says that the Exiles' Stalker, an advanced tank for 1,000 metal, is hidden the same way: its spec puts it on the mine layer.
+  The mines that the Hail lays (300 damage each) are too.
+- Tested on 2026-12-26, build 124758, on a bench where Harrow leads both groups: Stalkers beat Bolts worth four times their metal, and lose to them completely when 5% of the Bolts' metal is in Meerkats. The numbers are in [testing.md](testing.md).
+- Which units see it, from the unit specs: the Meerkat (150), the Hyena (80), and the Seizmic (150) for the Exiles, the Skitter (200), the Stitch (100), and the Mender (100) for the base game, the Investigator (150) and the Skitter's Legion twin for Legion, and the Runner (160) for the Bugs.
+- What it means for an author: against the Exiles, scouts belong in the army for the whole game, and not only while mines are suspected. For the Exiles themselves, the Stalker is worth its metal only against an army without them.
+
+### G56. An army without scouts never attacks
+- Docs: the note on `CanAttackWithPoolUnitsLand` says that only places with enemies on the layer are considered. It doesn't say that they must be known, or what an army looks like that knows of none.
+- Seen on 2026-12-26, build 124758, on Castle, with Harrow's Bugs against Q-Uber's: without scouts the test passed in about 3% of the checks, `EnemySurfacePresenceOnPlanet` in nearly all, and up to 419 units stood at home while the army lost its extractors. With two Runners, and nothing else
+  changed, the test passed in nearly all. `neural_data_mod` at 1.5, 2, and 3 made no difference.
+- What it means for an author: a faction that has no air scout needs a land scout. When an army stays at home, look at its scouts first.

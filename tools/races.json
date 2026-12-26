@@ -189,6 +189,11 @@
       "van": 0.1
     },
     "fights": "Tank & AirDefense & Advanced & Land & Mobile & Custom6",
+    "masters": {
+      "HwBotWorks2": [
+        "HwTankFab"
+      ]
+    },
     "extractors": {
       "BasicMetalExtractor": "ExilesBasicMetalExtractor",
       "AdvancedMetalExtractor": "ExilesAdvancedMetalExtractor"
@@ -237,6 +242,7 @@
       "HwSpinner": "/pa/units/land/t_tank_flak/t_tank_flak.json",
       "HwLeveler": "/pa/units/land/tank_gattling/tank_gattling.json",
       "HwVanguard": "/pa/units/land/tank_heavy_adv/tank_heavy_adv.json",
+      "HwSlammer": "/pa/units/land/luddite/luddite.json",
       "HwSkitter": {
         "unit": "/pa/units/land/lice/lice.json",
         "works": "BasicBotFactory"

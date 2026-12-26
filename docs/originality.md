@@ -143,3 +143,5 @@ the series after m2b at the tag `m2d`.
 | Q-Uber's Exiles have Meerkats in 96 of 96 games and Stalkers in 75, from about 630 s on, and Harrow's Exiles lose the games between 780 and 960 s (unit counts of series fe2b, 2026-12-26). That the Stalker is hidden, and what sees it, is from the unit specs, and what Meerkats are worth is from the bench | a share of Meerkats in the Exiles' army, and the first advanced factory early, with Gattlings before fabbers (`guns2`). The numbers were chosen here: the bench's best group had 5% of its metal in Meerkats | in test |
 
 The opponents' extractor, factory and fabber counts were also used as yardsticks for the economy.
+
+On 2026-12-26 a search in a server log of a client game printed the start of Queller's personality: five of its `percent_*` numbers. Harrow's personality has none of those fields and none of the tests that read them, and none was added.
