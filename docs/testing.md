@@ -1473,6 +1473,9 @@ Fewer fabbers and larger fleets are the wrong way. Nothing is adopted, and `eye_
 **The Bugs' Hybrid milestone** (`b3`, which is `b2` with `eye_wing=2`; 48 games against Q-Uber on the development maps, to 60 minutes): 37 won, 11 lost, **77%, a milestone**. All four games on Fractured Islands are won now. Riptide and
 Pacific are still 1 of 4 each, and Clutch II is 2 of 4.
 
+**Legion's milestones on Land and Hybrid maps** (`l3`: fl1's base with `heavy=0.15 frig=0.1`; 48 games of each type against Q-Uber on the development maps, to 60 minutes): **Land 42 of 48, 88%, and Hybrid 34 of 48, 71%.** Both games on Hyde are
+lost, and Skaro is 1 of 4. The other Hybrid maps are 2 to 4 of 4.
+
 **Where the lost fabbers and extractors stand.** Two games on Skaro and Bayrange were recorded in the client with a step of six seconds, to 800 s. On Bayrange, 14 of the 15 fabbers and 29 of the 32 extractors that Harrow lost had fewer than three
 units of its own army within 150. The enemies in range were single Skiffs, Roamers, and Scillas, and small groups of Bolts. On Skaro it was 6 of 10 and 16 of 18, and there fighters and bombers killed the fabbers. Harrow's army was small
 until 420 s (15 units against 32 on Bayrange), and after that large, and standing at home: 50 of 70 units within 140 of its first factory, in one to three groups. Q-Uber's was in 10 to 16 small groups all over the map. Series fe8 tries small
