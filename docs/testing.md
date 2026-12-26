@@ -123,6 +123,15 @@ personality and AI folder of both armies were read from every running game.
 | m2c | Q-Uber | Hybrid | 35-13 | 73% | Held |
 | m2c | Q-Uber | Orbital | 31-16 of 47 | 66% | Held. One game reached the runner's limit and wasn't played again |
 
+With a faction, both sides play it:
+
+| Version | Faction | Opponent | Type | Won-lost-drawn | Score | Milestone |
+|---|---|---|---|---|---|---|
+| b2 | Bugs | Q-Uber | Land | 39-9 | 81% | Yes, 2026-12-26 |
+| b3 | Bugs | Q-Uber | Hybrid | 37-11 | 77% | Yes, 2026-12-26 |
+| l3 | Legion | Q-Uber | Land | 42-6 | 88% | Yes, 2026-12-26 |
+| l3 | Legion | Q-Uber | Hybrid | 34-14 | 71% | Yes, 2026-12-26 |
+
 - **m2b** is m2a with the four changes that screen s2 found, and a factory limit of its own for systems with one planet. It holds all six milestones, so it is the
   version in `develop`. Against Q-Uber it scored 68% over the 144 games. SHA-256 `9897da8beb21e04d05c75e3b0a69d65231e4a882189c5dacf477105feb1b4207`.
 - **Its weakest maps against Q-Uber:** both games lost on Maginot, Devil's Causeway, and Blitz (Land), one of four won on Gargantuan (Hybrid), and one of six on EVAK
