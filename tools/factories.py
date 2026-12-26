@@ -176,7 +176,14 @@ class Factories:
         if p["ferry"]:
             alone = [count_all(ORBITAL_FABBERS, "<", 1, True)] if p["raid"] else []
             trips = [[FREE_PLANET, count_all(EXTRACTORS, ">=", p["ferry_safe"])], [SAFE_PLANET]] if p["ferry_safe"] else [[FREE_PLANET]]
-            out.append(make("Ferry Boat", "HwFerry", 510, PAD, [trip + [count_all(FERRIES, "<", p["ferry"], True)] + alone for trip in trips], n=1))
+            boats = [[count_all(FERRIES, "<", p["ferry"], True)] + alone]
+            if p["orb_lead"]:   # a transport over water never unloads, and holds the planet for good. An orbital fabber that is there first raises the gate all the same
+                boats = [boats[0] + [count_all(ORBITAL_FABBERS, ">=", 1)], boats[0] + [count_all(EXTRACTORS, ">=", p["orb_free"])]]
+                if p["orb_lead"] == 2:
+                    boats.append([count_all(FERRIES, "<", 1, True)])
+                before = [count_all(FERRIES, ">=", 1)] if p["orb_lead"] == 2 else []
+                out.append(make("Lead Hands", "HwOrbFab", 511, PAD, [[SAFE_PLANET, count_all(ORBITAL_FABBERS, "<", 1, True)] + before], n=1))
+            out.append(make("Ferry Boat", "HwFerry", 510, PAD, [trip + boat for trip in trips for boat in boats], n=1))
         if p["gas"]:
             out.append(make("Orbital Hands", "HwOrbFab", 512, PAD, [
                 [FREE_BODY, count_all(ORBITAL_FABBERS, "<", 1, True)] + ([] if p["gas_any"] else [NO_FREE_PLANET])], n=1))

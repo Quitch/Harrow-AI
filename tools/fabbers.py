@@ -376,6 +376,7 @@ class Fabbers:
             self.orbit_gate(),
             entry("Orbit Trip", None, 900, crew, [[SOLID, FREE_BODY] + may for may in (
                 [[count(ORBITAL_FABBERS, ">=", 2)], [enemy_ratio(">=", p["quiet"])]] + ([[count(EXTRACTORS, "<", p["yard_mex"])]] if p["gas_any"] else [])
+                + ([[SAFE_PLANET, count("Commander", ">=", 1)], [SAFE_PLANET, count(GATES, ">=", 1, False)]] if p["orb_lead"] else [])
                 if p["yard"] else [[]])], task="OrbitalFabberMoveToSafePlanet"),
         ]
 
