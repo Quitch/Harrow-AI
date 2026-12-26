@@ -162,6 +162,7 @@ With a faction, both sides play it:
 | b3 | Bugs | Q-Uber | Hybrid | 37-11 | 77% | Yes, 2026-12-26 |
 | l3 | Legion | Q-Uber | Land | 42-6 | 88% | Yes, 2026-12-26 |
 | l3 | Legion | Q-Uber | Hybrid | 34-14 | 71% | Yes, 2026-12-26 |
+| l5 | Legion | Q-Uber | Orbital | 28-16-4 | 62% | Yes, 2026-12-26 |
 
 - **m2b** is m2a with the four changes that screen s2 found, and a factory limit of its own for systems with one planet. It holds all six milestones, so it is the
   version in `develop`. Against Q-Uber it scored 68% over the 144 games. SHA-256 `9897da8beb21e04d05c75e3b0a69d65231e4a882189c5dacf477105feb1b4207`.
