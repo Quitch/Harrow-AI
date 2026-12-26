@@ -209,6 +209,19 @@ class Factorials(unittest.TestCase):
             text = quiet(fact.main, ["Only:late=1", "--opp", "Easy", "--maps", "Canyon", "--tag", "deep/voids"])
         self.assertIn("all: 0.0 of 0", text)
 
+    def test_an_opponent_can_have_its_own_faction(self):
+        quiet(stats.main)
+        for tag, opp, race, mine, enemy in (("ca", "Easy", "@legion", "@legion", "Easy@legion"), ("cb", "Easy@exiles", "@legion", "@legion", "Easy@exiles"),
+                                            ("cc", "Easy@exiles", "", "", "Easy@exiles")):
+            sides = set()
+
+            def fake(me, other, name, seat, folder, *_):
+                sides.add((me[len("v/ca-x0"):], other))
+                write_result(folder, other, me, other, seat, name)
+            with self.subTest(tag), mock.patch.object(fact, "play_one", side_effect=fake), mock.patch.object(fact.build, "main"), mock.patch.object(fact, "lint", return_value=0):
+                quiet(fact.main, ["Only:late=1", "--opp", opp, "--race", race, "--maps", "Canyon", "--tag", tag])
+                self.assertEqual(sides, {(mine, enemy)})
+
     def test_a_stopped_series_goes_on(self):
         quiet(stats.main)
         outcomes, asked = ["void", "v/r-x0"], []

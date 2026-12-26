@@ -191,6 +191,9 @@ class Series:
     def entrant(self, levels):
         return self.version(levels) + self.args.race
 
+    def enemy(self):
+        return self.args.opp if "@" in self.args.opp else self.args.opp + self.args.race
+
     def settings(self):
         """What the games depend on, so a series only goes on with what it began with"""
         a = self.args
@@ -229,7 +232,7 @@ class Series:
 
     def play(self, number):
         levels, name, seat = self.jobs[number]
-        play_one(self.entrant(levels), self.args.opp + self.args.race, name, seat, self.folder(number), self.args.port + 4 * number, self.args.draw, 2400, self.args.adj)
+        play_one(self.entrant(levels), self.enemy(), name, seat, self.folder(number), self.args.port + 4 * number, self.args.draw, 2400, self.args.adj)
 
     def read(self, folder):
         """A game from its folder's name and its result, so --show doesn't need the opponent and maps that the series was played with"""
@@ -270,7 +273,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("factors", nargs="+", help="name:setting=value,...")
     ap.add_argument("--opp", default="qPlatinum")
-    ap.add_argument("--race", default="", help="@legion, @bugs, or @exiles: both sides play it, and --base needs races=")
+    ap.add_argument("--race", default="", help="@legion, @bugs, or @exiles: both sides play it, unless --opp has its own (qUber@exiles). --base needs races=")
     ap.add_argument("--maps", default="wet", help="a pool from pools.json, or names with | between them")
     ap.add_argument("--tag", required=True)
     ap.add_argument("--base", default="", help="settings that every version has")
