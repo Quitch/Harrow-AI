@@ -83,10 +83,10 @@ def refuse_times(times, draw):
         sys.exit("--lead-at has a time after --draw %g, and one before it" % draw)
 
 
-def lead(samples, seat, score, units, times=LEAD_AT):
-    """How far ahead the version was, from the samples of a game. None when the series stopped its games before that."""
+def lead(samples, seat, score, units, times=LEAD_AT, both_dead=False):
+    """How far ahead the version was, from the samples of a game. None when the series stopped an undecided game before the last time."""
     found = []
-    if 0 < score < 1 and all(s["t"] < times[-1] - 15 for s in samples):
+    if 0 < score < 1 and not both_dead and all(s["t"] < max(times) - 15 for s in samples):
         return None
     for time in times:
         near = [s for s in samples if abs(s["t"] - time) < 16]
@@ -215,7 +215,7 @@ class Series:
         with open(os.path.join(WORK, "games", folder, game["gid"], "samples.json"), encoding="utf8") as f:
             samples = json.load(f)
         weights = self.weights.get(early.group(game["map"], self.types))
-        return Game(levels, game["map"], score, lead(samples, seat, score, self.units, self.args.lead_at), seat,
+        return Game(levels, game["map"], score, lead(samples, seat, score, self.units, self.args.lead_at, game.get("both_dead", False)), seat,
                     early_chance(samples, seat, score, self.units, weights) if weights else None)
 
     def show(self):

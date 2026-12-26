@@ -24,7 +24,7 @@ class Logs(unittest.TestCase):
         for lost, result in (((True, False), "B"), ((False, True), "A"), ((True, True), "draw"), ((False, False), "draw")):
             with self.subTest(result):
                 out, samples = play.read_log(ended(*lost))
-                self.assertEqual((out["result"], out["t"], out["stats"], len(samples)), (result, 700, {"n": 1}, 1))
+                self.assertEqual((out["result"], out["t"], out["stats"], len(samples), out["both_dead"]), (result, 700, {"n": 1}, 1, all(lost)))
 
     def test_a_match_that_never_ended(self):
         self.assertEqual(play.read_log(LOG)[0]["result"], "void")

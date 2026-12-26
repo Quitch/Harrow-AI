@@ -151,6 +151,7 @@ def read_log(lines):
         elif kind == "result":
             out["t"] = content["t"]
             out["result"] = outcome(*content["defeated"])
+            out["both_dead"] = all(content["defeated"])   # the other draws ran out of time
     return out, samples
 
 
