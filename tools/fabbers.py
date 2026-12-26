@@ -163,9 +163,8 @@ class Fabbers:
             entry("Mine Commander", "BasicMetalExtractor", 850, COMMANDER, [[METAL_SPOT, count(EXTRACTORS, "<", p["com_mine"])]], sort="FromBuilder",
                   placement=free),
             entry("Mine Veteran", "BasicMetalExtractor", 700, ADVANCED, [[METAL_SPOT]], shared="hw-mine", sort="FromBuilder", placement=free),
-            entry("Deep Mine", "AdvancedMetalExtractor", 900, ADVANCED, [[ADVANCED_SPOT, count(HEAVY_WORKS, ">=", 1)]], n=p["deep_n"],
-                  helpers=(0, p["deep_hi"]), sort="FromBuilder", placement=free, task="AreaBuild"),
-        ]
+        ] + ([entry("Deep Mine", "AdvancedMetalExtractor", 900, ADVANCED, [[ADVANCED_SPOT, count(HEAVY_WORKS, ">=", 1)]], n=p["deep_n"],
+                    helpers=(0, p["deep_hi"]), sort="FromBuilder", placement=free, task="AreaBuild")] if p["deep_n"] else [])
 
     def grid(self):
         """Power that follows storage: an advanced extractor pays as much as two basic ones, so the extractor count says too little"""

@@ -1210,7 +1210,8 @@ Other things seen in recordings of m2c on systems with several planets:
 From 2026-12-26 on, on build 124758. Both sides play the same faction. The Bugs' research isn't enforced by the engine, only by the player's build bar. Harrow keeps to the players' rules and
 builds no unit that needs research which it hasn't done.
 
-**First games.** Version f1 is m2d with the three factions added (`races=legion+bugs+exiles`). Against Absurd it won five of five on Haze and Lost Temple that were read. Against Q-Uber on eight
+**First games.** Version f1 is m2d with the three factions added (`races=legion+bugs+exiles`). Against Absurd, on Haze and Lost Temple from one seat, it won
+five of six: the Bugs lost on Lost Temple. Against Q-Uber on eight
 Land and Hybrid maps (Canyon, Riptide, Haze, Bayrange, Tropics, Skaro, Line, and Meso), from both seats:
 
 | Faction | Won-lost | Score |
@@ -1224,7 +1225,7 @@ What the samples of those 48 games show:
 - **The Bugs drown in fabbers.** They have 18 at 600 s, and Q-Uber 7, and by 300 s they spent 3.3 thousand metal on them against 0.8. The entry that keeps two tank fabbers counts tanks, and the Bugs' only land
   fabber is a bot, so the entry never stopped. It is off for them now (`vfab=0`).
 - **Harrow builds more extractors than Q-Uber and loses far more.** Lost by 600 s: Legion 8.2 against 3.3, the Exiles 10.3 against 4.0, the Bugs 13.4 against 1.4. Base-game units lose as many (8 to 10), but then
-  Q-Uber loses 5 to 7. In about a thousand older games, none of 32 settings changed it by more than 1.6.
+  Q-Uber loses 5 to 7. In 1,083 older games (series p9g, p10g, q2, and q3), none of 32 changes moved it by more than 1.3.
 - **An Exiles' extractor grows.** It gives 5 metal a second, after 122 s 7, and after another 152 s 9. An extractor that is lost early therefore costs more, and their advanced extractor, at 1,300 metal for
   10 a second, is hardly worth its price. In the samples each step looks like a lost unit and a new one.
 
@@ -1239,7 +1240,7 @@ lose the later game.
 | More Hunters | `gren=0.4` | -6% ±7 | -0.05 ±0.10 |
 | Equal numbers of bot and tank factories | `heavy=1.0` | -15% ±7 | -0.27 ±0.10 |
 
-**A bench for units.** Two groups that cost the same are dropped 130 apart on open ground, on flat Land maps, and Harrow leads both, with no income. Each pair fights four times, from both seats at the same place. The
+**A bench for units** (`tools/duel.py`). Two groups that cost the same are dropped 130 apart on open ground, on flat Land maps, and Harrow leads both, with no income. Each pair fights four times, from both seats at the same place. The
 number is the share of its metal that a unit's group keeps, less the share that the other keeps, as the mean over its opponents. It says nothing about towers, terrain, or a mixed army, so a change still needs
 a series.
 

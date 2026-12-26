@@ -205,6 +205,11 @@ class Factions(unittest.TestCase):
                 make(races=ALL, **given)
         make(races=ALL, yard_fab="1")
 
+    def test_the_exiles_name_their_advanced_extractor_but_build_none(self):
+        units, fabbers = make(races=ALL)[:2]
+        self.assertIn("ExilesAdvancedMetalExtractor", units)   # without it they build no extractors at all
+        self.assertNotIn("ExilesAdvancedMetalExtractor", {item.get("to_build") for item in fabbers})
+
     def test_the_bugs_ground_fabber_is_a_bot(self):
         """An entry that counts tank fabbers would never stop building it"""
         self.assertIn("Tank Hands Master", named(self.factories))

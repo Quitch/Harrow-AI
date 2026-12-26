@@ -183,15 +183,18 @@
     "tag": "Ex",
     "params": {
       "quiet_com": 0,
+      "deep_n": 0,
       "hold2": 0,
       "van": 0.1
     },
     "fights": "Tank & AirDefense & Advanced & Land & Mobile & Custom6",
     "extractors": {
-      "BasicMetalExtractor": "ExilesBasicMetalExtractor"
+      "BasicMetalExtractor": "ExilesBasicMetalExtractor",
+      "AdvancedMetalExtractor": "ExilesAdvancedMetalExtractor"
     },
     "units": {
       "BasicMetalExtractor": "/pa/units/land/t_metal_extractor_0/t_metal_extractor_0.json",
+      "AdvancedMetalExtractor": "/pa/units/land/t_metal_extractor_2/t_metal_extractor_2.json",
       "BasicVehicleFactory": "/pa/units/land/t_tank_fac/t_tank_fac.json",
       "HwVehicleWorks2": "/pa/units/land/t_tank_fac_adv/t_tank_fac_adv.json",
       "HwPower": "/pa/units/land/pylon/pylon.json",

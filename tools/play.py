@@ -94,12 +94,12 @@ def army(name, seat, personality, econ):
             "landing_policy": "no_restriction"}
 
 
-def match_config(armies, system, args):
-    """What ai_match.js reads: the lobby's game description, the armies, and how to run the match"""
+def match_config(armies, system, args, drops=None):
+    """What ai_match.js reads: the lobby's game description, the armies, and how to run the match. drops: units that appear during it, for duel.py"""
     lobby = {"armies": [{"slots": ["player"], "alliance_group": 0, "spec_tag": ""}] * 2, "system": system, "enable_lan": False, "spectators": 0,
              "password": "", "friends": [], "blocked": [], "public": False, "players": 2, "vs_ai": False, "game_options": LOBBY}
     return {"game": lobby, "armies": armies, "players": {}, "ranked": False,
-            "match": {"adj": args.adj, "costs": args.costs, "speed": args.speed, "sample": args.sample, "draw": args.draw, "describe": args.describe,
+            "match": {"adj": args.adj, "costs": args.costs, "speed": args.speed, "sample": args.sample, "draw": args.draw, "describe": args.describe, "drops": drops,
                       "starts": [not slot["personality"].get("idle") for army in armies for slot in army["slots"]]}}
 
 
@@ -154,7 +154,12 @@ def read_log(lines):
     return out, samples
 
 
-def play(game, folder, entrants, args):
+def cores():
+    """A mask of the processors that the servers may use"""
+    return int(os.environ.get("HARROW_CORES", "0xFFFF"), 0)
+
+
+def play(game, folder, entrants, args, drops=None):
     """One game. game: number, name, both sides, and map"""
     number, gid, pair, map_name = game
     folder = os.path.join(folder, gid)
@@ -163,7 +168,7 @@ def play(game, folder, entrants, args):
     os.makedirs(downloads)
     armies = [army(name, seat, entrants.personality(name), args.econ) for seat, name in enumerate(pair)]
     with open(os.path.join(downloads, "match.json"), "w", encoding="utf8") as f:
-        json.dump(match_config(armies, args.systems[map_name], args), f)
+        json.dump(match_config(armies, args.systems[map_name], args, drops), f)
     line = command(folder, downloads, entrants.mounts(pair, downloads), args.port + number, args)
     log = os.path.join(folder, "stdout.txt")
     started = time.time()
@@ -217,7 +222,7 @@ def options(argv):
 def main(argv=None):
     args = options(argv)
     maps = pools().get(args.maps) or [name.strip() for name in args.maps.split("|")]
-    args.cores = int(os.environ.get("HARROW_CORES", "0xFFFF"), 0)
+    args.cores = cores()
     args.costs = {path: unit[2] for path, unit in table().items() if "Commander" not in unit[13]}
     args.systems = {system["name"]: system for system in read_json(SYSTEMS)}
     unknown = [name for name in maps if name not in args.systems]

@@ -56,6 +56,7 @@ A match takes a few minutes for each game, and a series can run for hours. Other
 |---|---|
 | `milestone.py` | One version against one opponent on the development maps, 48 games for each map type, or the 60 counted games that decide a level |
 | `fact.py` | A factorial: up to 32 versions, with each of up to 16 changes on in half of them |
+| `duel.py` | A bench for units: groups that cost the same meet on open ground, and Harrow leads both |
 | `early.py` | Fits the chance of a win on the state at ten minutes, so that `fact.py` can judge short games |
 | `collect.py` | Writes `docs/results.csv` from the results of the series that you name |
 
