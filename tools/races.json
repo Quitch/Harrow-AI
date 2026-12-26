@@ -166,7 +166,7 @@
         "priority": 402,
         "types": "Tank & Amphibious & Basic & Mobile",
         "others": "(Bot | Tank) & Basic & Mobile & Offense & Land",
-        "below": 0.25
+        "below": 0.6
       },
       {
         "name": "Bombardier",
@@ -175,7 +175,7 @@
         "priority": 402,
         "types": "Tank & Artillery & Basic & Mobile",
         "others": "Tank & Basic & Mobile & Offense & Land",
-        "below": 0.3
+        "below": 0
       }
     ]
   },

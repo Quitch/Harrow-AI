@@ -267,7 +267,7 @@ class Factions(unittest.TestCase):
     def test_extra_units(self):
         for unit in races.RACES["bugs"]["more"]:
             self.assertEqual(self.units["HwBg" + unit["name"]]["spec_id"], unit["unit"])
-            self.assertIn("Bg " + unit["name"], named(self.factories))
+            self.assertEqual("Bg " + unit["name"] in named(self.factories), unit["below"] > 0)
 
     def test_a_faction_can_have_its_own_setting(self):
         _, factions = build.settle({"races": ALL, "bugs.first": "air"})

@@ -1320,6 +1320,18 @@ faction. An army that has seen nothing has nowhere to attack. With two Runners (
 So fb1's results are for a blind army, and count for little: more Belchers (`more=Belcher:0.6/Bombardier:0`) +12% ±9, more factories (`fac_per_mex=0.4`) +17% ±9, less power +9% ±9, more bot factories (`heavy=0.7`) -13% ±9,
 advanced factories early -4% ±9. Series fb2 repeats them.
 
+**Series fb2** (Bugs with two Runners, the same six maps, stopped after 36 of 96 games because the answer was clear): 30 won, **83%**. Land 14.5 of 20, Hybrid 15.5 of 16.
+
+| Change | Settings | Score | On Land |
+|---|---|---|---|
+| More Belchers, no Bombardiers | `more=Belcher:0.6/Bombardier:0` | +11% ±10 | +26% ±16 |
+| More factories | `fac_per_mex=0.4` | -6% ±11 | -16% ±19 |
+| Less power | `pw_mex=0.4 pw_cap=0.65` | -11% ±10 | -25% ±18 |
+| Fewer bot factories | `heavy=0.15` | 0% ±11 | +5% ±19 |
+| Advanced factories early | `adv_mex=16 adv_one=18 guns2=4 hands2=1 hold2=0` | -17% ±10 | -25% ±18 |
+
+So two scouts were worth about 60 percentage points. More Belchers stay, as the bench and the series agree on them. Nothing else changes.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.
