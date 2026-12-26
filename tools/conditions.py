@@ -164,6 +164,11 @@ def saving(p):
     return [count_all(ENGINES, "<", 1, True)] if p["halley_save"] else []
 
 
+def grown_up(p):
+    """Tests that hold lasers and cannons back until advanced extractors can pay for them"""
+    return [count_all(DEEP_EXTRACTORS, ">=", p["guns_deep"])] if p["guns_deep"] else []
+
+
 def spare(p):
     """Metal that the caps of a quiet home leave unused. With few extractors a full store only means that the fabbers are busy, and the metal is theirs."""
     return [metal_banked(p["rest_bank"])] + ([count_all(EXTRACTORS, ">=", p["rich_mex"])] if p["rich_mex"] else [])

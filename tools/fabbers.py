@@ -1,9 +1,9 @@
 """What the Commander and the fabbers build"""
 from conditions import (
-    ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, ANCHORS, BEAMS, BOT_WORKS, CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_BODY,
+    ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, ANCHORS, BEAMS, BOT_WORKS, CANNONS, DEEP_EXTRACTORS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_BODY,
     FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, GUN_TOWERS, HEAVY_WORKS, HERE, HOME_ARMY, JIGS, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
     NO_LAND, NO_METAL_SPOT, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SAFE_PLANET, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS,
-    SHIPS, SILOS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WALLS, WORKS, YARDS, awake, check, count, count_all, enemy_ratio, energy_banked, energy_below, enemy_commander, entry,
+    SHIPS, SILOS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WALLS, WORKS, YARDS, awake, check, count, count_all, enemy_ratio, energy_banked, energy_below, enemy_commander, entry, grown_up,
     launch_site, metal_banked, no, place, pool, quiet, raiders_near, ratio, rules, sailing, saving, seen, spare, value, yes)
 
 COMMANDER, BASIC, ADVANCED = ["HwCommander"], ["HwFabs"], ["HwFabs2"]
@@ -173,6 +173,9 @@ class Fabbers:
         if p["far_mine"]:
             more.append(entry("Mine Far", "BasicMetalExtractor", 861 + p["mine_up"], BASIC, [[count("Commander", "<", 1), METAL_SPOT] + calm], n=p["far_mine"], sort=p["mine_sort"],
                               placement=free, task="AreaBuild" if p["mine_area"] else None))
+        if p["deep_first"]:   # each pays for itself in two minutes, sooner than anything else that an advanced fabber can build
+            more.append(entry("Deep Mine First", "AdvancedMetalExtractor", 944, ADVANCED, [[MANY_PLANETS, ADVANCED_SPOT, count_all(DEEP_EXTRACTORS, "<", p["deep_first"])]],
+                              n=p["deep_first_n"], helpers=(0, p["deep_first_hi"]), sort="FromBuilder", placement=free, task="AreaBuild"))
         ranks = (("", 0, []),) + ((("Up", p["mine_up"], [MANY_PLANETS]),) if p["mine_up"] else ())   # one planet has fewer spots, and an army on it from the start
         return rich + more + [
             *[entry(" ".join(filter(None, (name, up))), "BasicMetalExtractor", 860 + rise, crew, [[METAL_SPOT] + calm + where], n=p["mine_n"], shared="hw-mine",
@@ -293,7 +296,7 @@ class Fabbers:
         if p["quiet_cannon"]:
             banked = self.calm_home + [RICH, *spare(p), count(CANNONS, "<", p["cannon_rich"]), place("HwCannon")]
             out.append(entry("Cannon Quiet", "HwCannon", p["cannon_pri"], ADVANCED, [
-                self.calm_home + [RICH, count_all(EXTRACTORS, ">=", p["cannon_all"]), count(CANNONS, "<", p["quiet_cannon"]), *saving(p), place("HwCannon")]] + (
+                self.calm_home + [RICH, count_all(EXTRACTORS, ">=", p["cannon_all"]), count(CANNONS, "<", p["quiet_cannon"]), *saving(p), *grown_up(p), place("HwCannon")]] + (
                     [banked] if p["cannon_rich"] else []), helpers=(2, 6), placement=rules(buffer=4)))
             if p["cannon_crews"]:   # more at once from banked metal
                 out.append(entry("Cannon Crews", "HwCannon", p["cannon_pri"], ADVANCED, [banked], n=p["cannon_crews"], helpers=(1, 6), placement=rules(buffer=4)))

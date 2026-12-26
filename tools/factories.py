@@ -1,7 +1,7 @@
 """What the factories build"""
 from conditions import (
     AIR_FABBERS, BEAMS, DEEP_EXTRACTORS, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, HEAVY_WORKS, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS,
-    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, SILOS, UNREACHED_SPOT, WARSHIPS, always, awake, count, count_all, enemy_commander, enemy_ratio, entry, launch_site, quiet, ratio, sailing, saving, seen, spare, yes)
+    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, SILOS, UNREACHED_SPOT, WARSHIPS, always, awake, count, count_all, enemy_commander, enemy_ratio, grown_up, entry, launch_site, quiet, ratio, sailing, saving, seen, spare, yes)
 
 BOT, TANK, AIR, SHIP = ["BasicBotFactory"], ["BasicVehicleFactory"], ["BasicAirFactory"], ["BasicNavalFactory"]
 TANK_2, AIR_2, SHIP_2 = ["HwVehicleWorks2"], ["HwAirWorks2"], ["HwNavalWorks2"]
@@ -81,6 +81,8 @@ class Factories:
         return [
             make("Heavy Hands", "HwTankFab2", 500, TANK_2, [
                 [count(FABBERS_2, "<", hands)], [count(FABBERS_2, "<", 2 * hands), ratio(FABBERS_2, HEAVY_WORKS, "<", 1.5)]], n=1),
+            *([make("Heavy Hands Quiet", "HwTankFab2", 501, TANK_2, [quiet(self.p) + [count(FABBERS_2, "<", self.p["quiet_hands2"])]],
+                    n=self.p["quiet_hands2_n"])] if self.p["quiet_hands2"] else []),
             make("High Hands", "HwAirFab2", 500, AIR_2, [[count(FABBERS_2, "<", 2)]], n=1),
             make("Deep Hands", "HwShipFab2", 500, SHIP_2, [[count(FABBERS_2, "<", 2)]], n=1),
             *([make("Engine Crew " + kind, key, 530, works, [site + [count(FABBERS_2, "<", self.p["halley_crew"])] for site in launch_site()])
@@ -187,7 +189,7 @@ class Factories:
             stock = [quiet(p) + [count(ORBITAL_FIGHTERS, "<", p["fleet"])]] if p["fleet"] else []
             out += [
                 make("Yard Hands", "HwOrbFab", 514, PAD, [quiet(p) + [count(EXTRACTORS, ">=", p["yard_mex"]), count(ORBITAL_FABBERS, "<", p["yard_fab"])]], n=1),
-                make("Beam", "HwBeam", 500, YARD, [[count_all(BEAMS, "<", p["lasers"], True), *saving(p)]], helpers=(0, p["beam_help"])),
+                make("Beam", "HwBeam", 500, YARD, [[count_all(BEAMS, "<", p["lasers"], True), *saving(p), *grown_up(p)]], helpers=(0, p["beam_help"])),
                 make("Avenger Convoy", "HwAvenger", 445, PAD, [convoy] + stock), make("Avenger Yard", "HwAvenger", 510, YARD, [convoy])]
         if p["sky"]:
             known = yes("EnemyOrbitalPresenceOnPlanet")

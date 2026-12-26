@@ -1066,6 +1066,38 @@ cannons sooner.
 Together that is 59% over 28 games, against 37% for the versions of s10. Harrow has 10 to 103 cannons at the end of most games. The worst map is Demon's Den (1 of 4), then Pax (1 win and a draw of 4). In two of the five draws Harrow ends far ahead (230 extractors
 against 20 on Pax, 301 against 80 on Monday Night) and can't finish.
 
+**What orbital lasers need on the ground.** 12 lasers and 40 Avengers put over Q-Uber's home at 200 s, on six maps, with one thing of Harrow's on the ground beside them. Q-Uber's Commander died in:
+
+| Nothing | Two fabbers | Two scouts | Two power plants | Two Dox |
+|---|---|---|---|---|
+| 1 of 6 | 4 of 6 | 4 of 6 | 3 of 6 | 1 of 6 |
+
+That fits the developers' answer that a group in orbit needs something with economic value on the ground there ([gap G49](documentation-gaps.md)).
+
+**Fabbers that help a cannon** (`volley_help=6 volley_min=2`, the bench with twelve cannons at 1,000 s): 0.156 Sparks a second for each cannon against 0.154 without, six games each. No gain, so it stays off. A cannon's own build arm could load
+0.43 a second, so something else holds them up.
+
+**The lead at 16 minutes decides.** In the 23 games of series u with a winner, by who had more extractors:
+
+| At | Harrow ahead: won | Harrow behind: won |
+|---|---|---|
+| 480 s | 12 of 18 | 2 of 5 |
+| 720 s | 11 of 15 | 3 of 8 |
+| 960 s | **12 of 13** | **2 of 10** |
+| 1,200 s | 13 of 16 | 1 of 7 |
+
+Harrow leads until about 700 s and then loses the lead to advanced extractors. Means of the 28 games:
+
+| At | Harrow: extractors, advanced ones, advanced fabbers, metal a second | Q-Uber |
+|---|---|---|
+| 600 s | 43, 2.0, 0.9, 346 | 34, 2.6, 1.7, 295 |
+| 720 s | 53, 3.0, 2.7, 436 | 44, 6.4, 2.5, 420 |
+| 900 s | 69, 5.7, 5.0, 584 | 56, 12.6, 4.4, 589 |
+| 1,080 s | 80, 14.2, 6.4, 778 | 61, 19.1, 5.9, 714 |
+
+From 600 to 900 s Harrow puts 5% of its metal into advanced extractors, 9% into cannons, 6% into lasers, and 8% into Avengers. An advanced extractor costs 1,600 metal and brings 14 a second, so it pays for itself in 115 s.
+`deep_first`, `quiet_hands2`, and `guns_deep` put it first.
+
 **Annihilator ends by itself at 2,531 s.** All six games there that lasted so long ended at that second with both Commanders dead, and that happened on no other map. Its two planets probably collide. It is only a development map.
 
 Other things seen in recordings of m2c on systems with several planets:

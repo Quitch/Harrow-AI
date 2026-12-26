@@ -418,6 +418,7 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 - Open question for the developers: what an orbital attack task needs before it picks a target, and why its group disbands.
 
 - Corrected by G49 later the same day: in these games the base there is Active, and the fabbers help less than the first runs showed.
+- **Answered by the developers on 2026-12-25:** see G49.
 
 ### G45. No test sees a finished missile
 - Docs: with enough missiles ready the AI fires them all at once, and with fewer it can fire one at a base. So an author wants the group to form when two are ready. The
@@ -426,6 +427,8 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
   stayed below 1 in 12 games with two full launchers. The server's list of the army's units doesn't have it either.
 - What worked: the missile build also asks for two finished launchers (`UnitCountOnPlanet`, `Structure & Nuke`, `>=` 2). Both missiles then start and finish together, and the group
   fires both. Two launchers put at Harrow's home at 290 s killed Q-Uber's Commander by 900 s in 6 of 12 games. In 10 of the 12 the first strike took 31 to 45 of its structures.
+- **Answered by the developers on 2026-12-25:** no platoon condition tells a loaded launcher from an empty one, and two nuke groups on one planet merge. They also named what a launcher needs to get help with its missile:
+  `max_num_assisters` in the factory build, and a `BuilderAssist` item that passes. In the docs with [Queller-AI PR 459](https://github.com/Quitch/Queller-AI/pull/459).
 
 ### G46. Teleporters link one to one, so one planet's army can wait behind another's
 - Docs: "The AI links to the teleporter closest to the main base on the target planet", and a platoon at a teleporter waits for the link with no time limit. Nothing says that a
@@ -459,6 +462,10 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
     with a radius of 250 to 510. From the centre they would all be one radius away.
   - two land fabbers put there 13 to 15 s earlier help, but less than G44 says: the Commander died in 9 of 24 games, against 3 of 30 without. In the first runs, with 40 Avengers, it was 10 of 12 against none of about 24.
 - Open question for the developers: as in G44, what the search for a target needs.
+- **Answered by the developers on 2026-12-25:** on a planet with ground, the search starts from the base's land rally point, for orbital units too. That point needs something of the AI's own with economic value
+  near it: fabbers, factories, extractors, power plants, scouts, or radar, not lasers, Avengers, or Anchors. Without it the search finds nothing and the group disbands (PA bug 1623).
+- Tested the same night, with a test AI v Absurd that had one group, `OrbitalLaserAttack`, and nothing else on other planets, six systems each: six Omegas killed the Commander in 1 of 6 games with nothing on the ground and in 5 of 6
+  with three fabbers and three power plants there, and 12 orbital lasers in 0 of 6 and 5 of 6. In the docs with [Queller-AI PR 459](https://github.com/Quitch/Queller-AI/pull/459).
 
 ### G50. The planet that asks for orbital units first keeps them
 - Docs: the order of the planets in `TransferOrbitalToPlanet` is described (the enemy Commander's planet comes second). Nothing says what happens to the group after the trip.
