@@ -301,7 +301,7 @@ class Factions(unittest.TestCase):
 
     def test_support_waits_for_fighters(self):
         """Together, not each kind for itself. Flak against a fleet of aircraft doesn't wait"""
-        plain, limited = (named(make(races=ALL, **given)[2]) for given in ({}, {"exiles.core": "0.25"}))
+        plain, limited = (named(make(races=ALL, **given)[2]) for given in ({"exiles.core": "0"}, {}))
         changed = {name for name in plain if plain[name] != limited[name]}
         self.assertEqual(changed, {"Ex Stryker", "Ex Grenadier", "Ex Meerkat", "Ex Spinner"})
         for name in changed:

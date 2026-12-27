@@ -234,7 +234,10 @@
       "lone": 1,
       "sea_max": 2,
       "sea_share": 0.25,
-      "radar_mex": 99
+      "radar_mex": 99,
+      "core": 0.25,
+      "spark": 0.3,
+      "pw_mex": 0.7
     },
     "fights": "Tank & AirDefense & Advanced & Land & Mobile & Custom6",
     "extractors": {

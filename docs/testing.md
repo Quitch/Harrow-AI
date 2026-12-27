@@ -2058,6 +2058,23 @@ One kind of support at up to a fifth costs nothing, and all of them together los
 **Submarines go with Harrow's losses, but the fleet isn't the reason.** Within each map and start place of fe16 to fe21 (1,038 games), each thousand metal that Q-Uber has put into Scillas by 420 s goes with 12% ±1.4 fewer points for Harrow, and each thousand in Crocs with 5% ±1.2.
 On the bench (3,500 metal a side, six places, both seats) Harrow's fleet of Crocs and Mortars beats Q-Uber's by +0.54 and Scillas alone by +0.76. With a quarter or a half of Scillas in it, it gets +0.26 and -0.06 against Q-Uber's. So the mix of ships stays.
 
+**Series fe22** (the Exiles' version e12: e11 with `adv_mex=34 adv_one=36`; the same twelve Hybrid maps and limits): **51%** over 186 counted games. The other six were stopped for memory.
+
+| Change | Settings | Score, ±5% | Lead, ±0.13 | Chance at ten minutes, ±4.6% |
+|---|---|---|---|---|
+| Support units are at most a quarter of the land army | `core=0.25` | +12% | +0.28 | +10.6% |
+| More power plants | `pw_mex=0.7` | +11% | +0.17 | +2.3% |
+| Fewer Cubs | `spark=0.3` | +9% | +0.31 | +7.3% |
+| Fewer fabbers | `fab_early=4 fab_free=4 fab_max=8` | +3% | +0.03 | -0.6% |
+| Roamers raid in threes | `rover_n=3` | +2% | +0.13 | +6.7% |
+| Early bombers, and pairs of bombers | `sting=4` | +2% | 0.00 | -0.4% |
+| Attack at worse odds | `beh_band=0.8` | -3% | -0.12 | -7.2% |
+| Safe routes from the start | `mine_safe=1` | -4% | +0.03 | +1.1% |
+
+The bench was right about the support units. The first three gain more than anything has since `mine_pri`, and they make version **e13**. Raids in threes would hold for every faction in the tree, and their gain isn't clear, so they stay out. If the three add up, e13 gets about two thirds of its points here.
+
+By map: Pacific 88%, Kelvin 84%, Fractured Islands 75%, Clutch II 69%, Shard 63%, Amplus 47%, Outreach 44%, Gargantuan 34%, Riptide 31%, Bayrange 25%, Skaro 23%, Meso 22%.
+
 ### Legion on Orbital maps
 
 l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3
