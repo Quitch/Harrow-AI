@@ -100,6 +100,8 @@ at speeds 3, 10 and 20. That is one game on one map, so treat it as provisional.
 
 | 3 | `m2d` | Q-Uber (Queller-AI `5f4c3607`) | 42-17-1 over 60 games (71%). Land 17-3, Hybrid 13-7, Orbital 12-7-1. **Beaten**, 2026-12-26 |
 | 4 | `m2d` | Absurd | 50-9-1 over 60 games (84%). Land 20-0, Hybrid 18-2, Orbital 12-7-1. **Beaten**, 2026-12-26 |
+| 5 | `l5`, Legion on both sides | Q-Uber (Queller-AI `5f4c3607`) | 45-12-3 over 60 games (78%). Land 18-2, Hybrid 16-4, Orbital 11-6-3. **Beaten**, 2026-12-27 |
+| 6 | `l5`, Legion on both sides | Absurd | 42-11-7 over 60 games (76%). Land 20-0, Hybrid 12-6-2, Orbital 10-5-5. **Beaten**, 2026-12-27 |
 
 In series 1 Harrow was 11-6 from the first seat and 13-4 from the second. What a counted series shows map by map isn't used for tuning.
 
@@ -130,6 +132,14 @@ personality and AI folder of both armies were read from every running game.
 |---|---|---|---|
 | Absurd | Bulkhead, Aquilaris, Snowball | 6 of 6 | 935–1,250 s |
 | Q-Uber | Echo, Nogolia, Snowball | 6 of 6 | 763–1,180 s |
+
+**Series 5 and 6: Legion.** One frozen version, `l5`, played both. Legion beat Q-Uber by more than the base-game army did (78% against 71%), and Absurd by less (76% against 84%).
+Orbital has 12.5 of 20 against both opponents, where 12 were needed, so it is the weak type here too.
+
+SHA-256 of `l5` `ec4aa1ecd21607f0324c5bb6eed55253cd87b9ee894e6ad1f4290b8414f3e716`.
+
+**The base-game army in a version with Legion.** `l5` isn't the same as `m2d` for a base-game army: its unit lists and some conditions of its attack groups also name Legion's units. So `l5` replays the 60 base-game games
+against Q-Uber before it is released. This is a check, not a counted series. `m2d` had 71%, with a standard error of six points. Set before the first game: `l5` goes out with 36 points or more. Below that the cause is looked for first.
 
 ## Milestone results
 
