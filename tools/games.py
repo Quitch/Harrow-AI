@@ -9,6 +9,8 @@ import threading
 
 from paths import TOOLS, WORK
 
+PLAYING = "playing.lock"   # play.py holds this file in its folder
+
 
 def pools(name="pools.json"):
     with open(os.path.join(TOOLS, name), encoding="utf8") as f:
@@ -31,13 +33,14 @@ def result(folder):
 
 
 def running(folder):
-    """Whether a game's server still writes to its log. Windows doesn't rename a file that a program has open for writing."""
-    for log in glob.glob(os.path.join(glob.escape(os.path.join(WORK, "games", folder)), "*", "stdout.txt")):
+    """Whether play.py is still at work in a folder, or a server that outlived it. Windows doesn't rename a file that a program has open for writing."""
+    place = glob.escape(os.path.join(WORK, "games", folder))
+    for held in glob.glob(os.path.join(place, PLAYING)) + glob.glob(os.path.join(place, "*", "stdout.txt")):
         try:
-            os.rename(log, log + "~")
+            os.rename(held, held + "~")
         except PermissionError:
             return True
-        os.rename(log + "~", log)
+        os.rename(held + "~", held)
     return False
 
 

@@ -13,7 +13,7 @@ import threading
 import time
 import zipfile
 
-from games import in_lanes, pools, tidy
+from games import PLAYING, in_lanes, pools, tidy
 from paths import LOCAL, PA, WORK
 from stats import read_json, table, unit_list
 
@@ -234,6 +234,11 @@ def main(argv=None):
         sys.exit("maps with neutral or hostile units already on them: " + ", ".join(placed))
     out = os.path.join(WORK, "games", args.out)
     os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, PLAYING), "w", encoding="utf8"):   # held open until the end, and running() looks for that
+        play_all(args, maps, out)
+
+
+def play_all(args, maps, out):
     entrants = Entrants((args.a, args.b))
     entrants.zip_all(out)
     results, writing = [], threading.Lock()
