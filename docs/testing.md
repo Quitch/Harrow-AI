@@ -1987,7 +1987,56 @@ A land scout is the cheap way to try: `spy=2` builds two Meerkats after the thir
 - **Up to 180 s they mostly stand still.** There isn't enough metal for six of them to build at full speed.
 - **From 300 s on a third of their walking is the way home.** Every power plant and every factory looks for a site in the main base first, so a fabber that has just finished an extractor far out walks about 500 back to put up a plant, and then out again. On that way it also meets the raiders.
 
-`near_pw=1` and `near_fac=1` take the base nearest to the builder first. The rules are the same for every faction. Series fe21 tests both. So far (143 of 192 games) they cost 10% and 4%, each ±6, so they left the generator with `hounds`. The tag `b4` has all three.
+`near_pw=1` and `near_fac=1` take the base nearest to the builder first. The rules are the same for every faction. Series fe21 tests both.
+
+**Series fe21** (the Exiles' version e11: e10 with `seers=1` and `radar_mex=99`; twelve Hybrid maps up to 1,500 s, an undecided game as half a point): **45%** over 175 counted games. The other 17 were stopped for memory, eleven of them on Bayrange.
+
+| Change | Settings | Score, ±5% | Lead, ±0.13 | Chance at ten minutes, ±4.6% |
+|---|---|---|---|---|
+| The advanced factory at 34 extractors | `adv_mex=34 adv_one=36` | +7% | +0.09 | +0.4% |
+| Early bombers, and pairs of bombers | `sting=4` | +3% | +0.05 | -2.6% |
+| Safe routes from the start | `mine_safe=1` | +2% | +0.11 | +1.1% |
+| Factories near the builder | `near_fac=1` | +1% | +0.04 | +2.3% |
+| Two Meerkats that scout early | `spy=2` | -2% | +0.07 | +5.4% |
+| More factories for each extractor | `fac_per_mex=0.4 fac_alone=0.55` | -2% | -0.14 | -7.0% |
+| Fabbers help factories only on a full store | `lend=0.8` | -9% | -0.19 | -0.6% |
+| Power plants near the builder | `near_pw=1` | -9% | -0.17 | -1.6% |
+
+`adv_mex=34` had +3% ±5 in fe19 too, so the Exiles have it now. `near_pw`, `near_fac`, and `hounds` left the generator. The tag `b4` has all three.
+
+By map: Fractured Islands 93%, Pacific 72%, Shard 55%, Kelvin 50%, Riptide 44%, Clutch II 41%, Outreach and Skaro 38%, Amplus 31%, Bayrange 30%, Meso 28%, Gargantuan 22%. So Harrow wins where the two land armies can't meet.
+
+**The other factions win by trading better.** The same twelve maps, thousands of metal at 540 s, Harrow against Q-Uber:
+
+| | Made in all | Army standing | Army lost | Extractors | Fabbers lost |
+|---|---|---|---|---|---|
+| Base game (m2c, 73%) | 46.9, 41.4 | 15.4, 8.4 | 10.7, 13.4 | 19.0, 16.6 | 4.3, 2.7 |
+| Legion (l5, 71%) | 43.8, 42.6 | 13.3, 8.7 | 9.1, 14.1 | 19.8, 16.1 | 4.1, 2.6 |
+| Bugs (b4, 79%) | 46.0, 39.8 | 15.3, 7.3 | 10.2, 16.0 | 19.0, 15.1 | 8.1, 4.0 |
+| Exiles (fe21, 45%) | 43.0, 45.3 | 12.3, 11.4 | 11.7, 13.6 | 17.7, 18.8 | 6.9, 2.1 |
+
+**More than half of the Exiles' early army is support.** At 240 s 54% of the metal in Harrow's land army is in Roamers, Meerkats, flak, and Hunters, and at 480 s 45%. With Q-Uber it's 26% and 34%. Each kind has its own share or number, and together they leave little for fighters.
+Small groups on the bench, against what Q-Uber has in the field at 330 s (38% Bolts, 24% Hellnews, 19% Cubs, 10% flak, 8% Meerkats), eight to ten fights for each number:
+
+| Mix | 1,600 metal | 4,000 metal |
+|---|---|---|
+| **what Harrow has at 330 s: 26% Tins, 21% Bolts, 20% Roamers, 14% Meerkats, 13% flak, 7% Hunters** | **-0.14** | **-0.06** |
+| without the flak | -0.29 | |
+| without the Roamers | -0.22 | |
+| without Roamers and Hunters | +0.19 | |
+| Tins and Bolts with 13% flak | +0.57 | +0.36 |
+| Tins and Bolts with 14% Meerkats | +0.41 | |
+| Tins and Bolts with 20% Roamers | +0.63 | |
+| Tins and Bolts with 20% Hunters | +0.65 | |
+| Tins and Bolts | +0.55 | +0.28 |
+| Tins, Bolts, and Cubs | +0.59 | +0.58 |
+| **Bolts and Cubs** | **+0.74** | **+0.64** |
+| Bolts | +0.71 | |
+| Tins | +0.69 | |
+| Cubs | +0.60 | |
+| Hellnews, Roamers, Hunters, each alone | -0.59, -0.64, -0.74 | |
+
+One kind of support at up to a fifth costs nothing, and all of them together lose the fight. The bench with 8,000 metal against the army of 600 s didn't show this: there the full mix was the best. The new option `core=0.25` lets support units be a quarter of the land army together.
 
 ### Legion on Orbital maps
 

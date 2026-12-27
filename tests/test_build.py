@@ -299,6 +299,15 @@ class Factions(unittest.TestCase):
         self.assertNotIn("PlanetHighestEnemyArmyThreatRatio", [t["test_type"] for t in named(platoons)["Sting"]["build_conditions"][0]])
         self.assertNotIn("HarrowSting", make(races=ALL)[4])
 
+    def test_support_waits_for_fighters(self):
+        """Together, not each kind for itself. Flak against a fleet of aircraft doesn't wait"""
+        plain, limited = (named(make(races=ALL, **given)[2]) for given in ({}, {"exiles.core": "0.25"}))
+        changed = {name for name in plain if plain[name] != limited[name]}
+        self.assertEqual(changed, {"Ex Stryker", "Ex Grenadier", "Ex Meerkat", "Ex Spinner"})
+        for name in changed:
+            for group in limited[name]["build_conditions"]:
+                self.assertTrue(any(test.get("value0") == 0.25 and "Hover | Artillery" in test["unit_type_string0"] for test in group), name)
+
     def test_a_land_scout_comes_after_the_first_fabbers(self):
         """The Exiles' is a tank with radar. It goes scouting before an attack group can take it"""
         units, _, factories, platoons, templates = make(races=ALL, **{"exiles.spy": "2"})

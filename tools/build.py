@@ -10,7 +10,7 @@ import shutil
 import sys
 
 from fabbers import HEAVY_LAND, Fabbers
-from factories import Factories
+from factories import Factories, support
 from platoons import Platoons
 from races import RACES, add
 from unit_names import unit_map
@@ -41,6 +41,8 @@ PARAMS = {
     # spy: land scouts right after the first spy_fab fabbers. The army has no target before a scout has been at the enemy's
     "spy": 0, "spy_fab": 3, "spy_n": 2, "spy_of": "",
     "sting": 0, "sting_n": 2, "sting_pri": 501, "sting_of": "",
+    # core: the share of the basic land army that its hover tanks, artillery, radar tanks, and flak may have together. A small group with more of them loses to plain fighters
+    "core": 0.0,
     # the mix of units. more: shares for the units that only a faction has, for example "Belcher:0.4/Stalker:0.2"
     "more": "", "inferno": 0.2, "spark": 0.6, "gren": 0.15, "van": 0.3, "frig": 0.4, "subs": 0.3, "aa_ratio": 4.0, "aa_panic": 10.0,
     "sky_sea": 0, "wing": 0,   # fighters to have before more air fabbers: where only aircraft and ships can expand, and anywhere
@@ -170,7 +172,7 @@ def tree(params, factions):
             sys.exit("a setting for %s changes the platoons, and all factions share those" % race)
         if not (own["eyes"] and RACES[race]["units"].get("HwFirefly") or own["eyes_land"]):
             sys.exit("the %s would have no scouts, and an army that knows of no target never attacks" % race)
-        add(race, parts, units, fabbers, factories, shares(own["more"]))
+        add(race, parts, units, fabbers, factories, shares(own["more"]), support(own))
     return units, fabbers, factories, platoons, templates
 
 

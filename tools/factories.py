@@ -14,12 +14,18 @@ ROVERS = "Tank & Hover & Basic & Mobile & Offense & Land"
 SPIES = "(Scout | Recon) & Land & Basic & Mobile"
 FLAK_UNITS = "Mobile & Land & AirDefense"
 LAND_UNITS = "Mobile & Land & Offense"
+SUPPORT = "Mobile & Land & Offense & Basic & (Hover | Artillery | Recon | AirDefense)"
 FIGHTERS = "Fighter & Air & Mobile"
 BOMBERS = "Bomber & Air & Mobile"
 
 
 def make(name, key, priority, builders, groups, n=-1, shared=None, helpers=(0, 0)):
     return entry(name, key, priority, builders, groups, n=n, shared=shared, sort=None, helpers=helpers)
+
+
+def support(params):
+    """The test that a unit for support waits for, or none"""
+    return [ratio(SUPPORT, LAND_UNITS, "<", params["core"])] if params["core"] else []
 
 
 class Factories:
@@ -105,6 +111,7 @@ class Factories:
 
     def land_units(self):
         p = self.p
+        few = support(p)
         flown, swarmed = (enemy_ratio(">", p[k], "Air", "AntiAir") for k in ("aa_ratio", "aa_panic"))
 
         def fight(name, key, priority, builders, tests):
@@ -112,15 +119,15 @@ class Factories:
         return [
             make("Skitter", "HwSkitter", 460, TANK, [[count("Scout & Land & Mobile", "<", p["eyes_land"])]], n=1),
             *([make("Skitter First", "HwSpy", 503, TANK, [[count(FABBERS, ">=", p["spy_fab"]), count(SPIES, "<", p["spy"])]], n=1)] if p["spy"] else []),
-            *([make("Stryker", "HwStryker", 455, TANK, [[SEA, count(ROVERS, "<", p["rovers"])]], n=2)] if p["rovers"] else []),
+            *([make("Stryker", "HwStryker", 455, TANK, [[SEA, count(ROVERS, "<", p["rovers"]), *few]], n=2)] if p["rovers"] else []),
             make("Spinner Sky", "HwSpinner", 435, TANK, [
                 [flown, ratio(FLAK_UNITS, LAND_UNITS, "<", 0.25)], [swarmed, ratio(FLAK_UNITS, LAND_UNITS, "<", 0.5)]], n=3, shared="hw-aa"),
             make("Stinger Sky", "HwStinger", 435, BOT, [[swarmed, ratio(FLAK_UNITS, LAND_UNITS, "<", 0.3)]], n=2, shared="hw-aa"),
-            make("Spinner", "HwSpinner", 430, TANK, [[seen(RAIDERS_AIR), ratio(FLAK_UNITS, LAND_UNITS, "<", 0.12)]], n=2, shared="hw-aa"),
-            make("Stinger", "HwStinger", 430, BOT, [[seen(RAIDERS_AIR), ratio(FLAK_UNITS, LAND_UNITS, "<", 0.08)]], n=2, shared="hw-aa"),
+            make("Spinner", "HwSpinner", 430, TANK, [[seen(RAIDERS_AIR), ratio(FLAK_UNITS, LAND_UNITS, "<", 0.12), *few]], n=2, shared="hw-aa"),
+            make("Stinger", "HwStinger", 430, BOT, [[seen(RAIDERS_AIR), ratio(FLAK_UNITS, LAND_UNITS, "<", 0.08), *few]], n=2, shared="hw-aa"),
             fight("Inferno", "HwInferno", 400, TANK, [ratio("Tank & Heavy & Basic & Mobile", TANKS, "<", p["inferno"])]),
             fight("Ant", "HwAnt", 390, TANK, []),
-            fight("Grenadier", "HwGrenadier", 402, BOT, [ratio("Bot & Artillery & Basic & Mobile", BOTS, "<", p["gren"])]),
+            fight("Grenadier", "HwGrenadier", 402, BOT, [ratio("Bot & Artillery & Basic & Mobile", BOTS, "<", p["gren"]), *few]),
             fight("Spark", "HwSpark", 400, BOT, [ratio("Bot & Heavy & Basic & Mobile", BOTS, "<", p["spark"])]),
             fight("Dox", "HwDox", 390, BOT, []),
         ]
