@@ -19,6 +19,11 @@ def form(name, template, priority, task, groups, n=-1, layers=None):
     return out
 
 
+def limit(factions):
+    """The end of a unit test that only the factions with an option pass. Without any, there's nothing to add"""
+    return " & (%s)" % factions if factions else ""
+
+
 class Platoons:
     def __init__(self, params):
         self.p = params
@@ -26,21 +31,21 @@ class Platoons:
         # with seers on, a unit that sees mines goes with a group and never makes one
         self.seers = "Tank & Recon & Land & Offense" + mine + " - Scout"
         self.army = "(Tank | Bot) & Land & Offense" + mine + " - AirDefense - Scout" + (" - Recon" if params["seers"] else "")
-        self.loners = self.army.replace(mine, mine + " & (%s)" % params["lone_of"]) if params["lone_of"] else self.army
+        self.loners = self.army.replace(mine, mine + limit(params["lone_of"]))
         self.crossers = "(Tank | Bot) & Land & Offense" + mine + " - Scout - Titan" + (" - Recon" if params["seers"] else "")
         self.heavy = "(Tank | Bot) & Land & Offense & Heavy" + mine
         self.guns = "(Tank | Bot) & Land & Offense & Artillery" + mine
         self.boom = "Bot & SelfDestruct" + mine
-        self.rovers = "Tank & Hover & Basic & Land & Offense" + mine + (" & (%s)" % params["rovers_of"] if params["rovers_of"] else "")
+        self.rovers = "Tank & Hover & Basic & Land & Offense" + mine + limit(params["rovers_of"])
         # tanks that a faction fights with, although their type says anti-air
         self.fights = [RACES[race]["fights"] for race in params["races"].split("+") if race and "fights" in RACES[race]]
         self.flak = "Land & AirDefense" + mine
         self.prowlers = "Bot & Basic & Land & Offense" + mine + " - Heavy - Artillery - AirDefense - SelfDestruct - Scout - Construction"
         self.scouts = {"Land": "Scout & Land" + mine, "Air": "Scout & Air" + mine}
-        self.spies = "(Scout | Recon) & Land & Basic" + mine + (" & (%s)" % params["spy_of"] if params["spy_of"] else "")
+        self.spies = "(Scout | Recon) & Land & Basic" + mine + limit(params["spy_of"])
         self.fighters = "Fighter & Air" + mine
         self.bombers = "Bomber & Air" + mine
-        self.stingers = self.bombers + (" & (%s)" % params["sting_of"] if params["sting_of"] else "")
+        self.stingers = self.bombers + limit(params["sting_of"])
         self.gunships = "Gunship & Air" + mine
         self.ships = "Naval & Offense" + mine
         self.orbital_fighters = "Orbital & Fighter" + mine
