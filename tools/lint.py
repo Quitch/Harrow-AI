@@ -190,8 +190,9 @@ class Lint:
             return
         self.need(key in self.tree.units, where, "to_build", key)
         target = self.tree.members(key)
-        if target and target[0] in specs:   # a missile is a projectile, not a unit
-            self.can_build(where, able, key, specs[target[0]])
+        if target and target[0] in specs:   # most missiles are in no unit list
+            if not any(target[0] in res(unit).get("buildable_projectiles", []) for unit in able):   # the Bugs' missile is in the unit list too
+                self.can_build(where, able, key, specs[target[0]])
 
     def can_build(self, where, able, key, types):
         buildable = {unit: res(unit).get("buildable_types", "") for unit in able}
