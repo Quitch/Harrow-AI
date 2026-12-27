@@ -2830,6 +2830,1279 @@
       "builders": [
         "HwShield"
       ]
+    },
+    {
+      "name": "Harrow Lg Bot Hands Early",
+      "instance_count": -1,
+      "priority": 500,
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile - Orbital",
+            "compare0": "<",
+            "value0": 4,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile - Orbital",
+            "compare0": "<",
+            "value0": 4,
+            "boolean": true
+          },
+          {
+            "test_type": "UnableToExpand",
+            "boolean": false
+          }
+        ]
+      ],
+      "to_build": "HwLgBotFab",
+      "builders": [
+        "HwLgBasicBotFactory"
+      ]
+    },
+    {
+      "name": "Harrow Lg Bot Hands",
+      "instance_count": 1,
+      "priority": 440,
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile - Orbital",
+            "compare0": "<",
+            "value0": 8,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile - Orbital",
+            "unit_type_string1": "Structure & MetalProduction",
+            "compare0": "<",
+            "value0": 0.6
+          },
+          {
+            "test_type": "UnableToExpand",
+            "boolean": false
+          }
+        ]
+      ],
+      "to_build": "HwLgBotFab",
+      "builders": [
+        "HwLgBasicBotFactory"
+      ]
+    },
+    {
+      "name": "Harrow Lg Tank Hands Early",
+      "instance_count": -1,
+      "priority": 500,
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile - Orbital",
+            "compare0": "<",
+            "value0": 4,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile - Orbital",
+            "compare0": "<",
+            "value0": 4,
+            "boolean": true
+          },
+          {
+            "test_type": "UnableToExpand",
+            "boolean": false
+          }
+        ]
+      ],
+      "to_build": "HwLgTankFab",
+      "builders": [
+        "HwLgBasicVehicleFactory"
+      ]
+    },
+    {
+      "name": "Harrow Lg Tank Hands",
+      "instance_count": 1,
+      "priority": 440,
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile - Orbital",
+            "compare0": "<",
+            "value0": 8,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile - Orbital",
+            "unit_type_string1": "Structure & MetalProduction",
+            "compare0": "<",
+            "value0": 0.6
+          },
+          {
+            "test_type": "UnableToExpand",
+            "boolean": false
+          }
+        ]
+      ],
+      "to_build": "HwLgTankFab",
+      "builders": [
+        "HwLgBasicVehicleFactory"
+      ]
+    },
+    {
+      "name": "Harrow Lg Tank Hands Master",
+      "instance_count": 1,
+      "priority": 505,
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile & Tank",
+            "compare0": "<",
+            "value0": 2,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & MetalProduction",
+            "compare0": ">=",
+            "value0": 6,
+            "boolean": true
+          }
+        ]
+      ],
+      "to_build": "HwLgTankFab",
+      "builders": [
+        "HwLgBasicVehicleFactory"
+      ]
+    },
+    {
+      "name": "Harrow Lg Air Hands",
+      "instance_count": 1,
+      "priority": 500,
+      "build_conditions": [
+        [
+          {
+            "test_type": "CanDeployLandFromBase",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile & Air",
+            "compare0": "<",
+            "value0": 5,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "CanDeployNavalFromBase",
+            "boolean": false
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile & Air",
+            "compare0": "<",
+            "value0": 5,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "CanDeployLandFromBase",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Basic & (Bot | Tank) & Structure",
+            "compare0": "<",
+            "value0": 1,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile & Air",
+            "compare0": "<",
+            "value0": 7,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & MetalProduction",
+            "compare0": ">=",
+            "value0": 6,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "CanDeployNavalFromBase",
+            "boolean": false
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Basic & (Bot | Tank) & Structure",
+            "compare0": "<",
+            "value0": 1,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile & Air",
+            "compare0": "<",
+            "value0": 7,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & MetalProduction",
+            "compare0": ">=",
+            "value0": 6,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "CanDeployLandFromBase",
+            "boolean": false
+          },
+          {
+            "test_type": "CanDeployNavalFromBase",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile & Air",
+            "compare0": "<",
+            "value0": 2,
+            "boolean": true
+          }
+        ]
+      ],
+      "to_build": "HwLgAirFab",
+      "builders": [
+        "HwLgBasicAirFactory"
+      ]
+    },
+    {
+      "name": "Harrow Lg Air Divers",
+      "instance_count": 2,
+      "priority": 499,
+      "build_conditions": [
+        [
+          {
+            "test_type": "CanDeployLandFromBase",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile & Air",
+            "compare0": "<",
+            "value0": 5,
+            "boolean": true
+          },
+          {
+            "test_type": "BaseHasEmptyMetalSpotForBasic",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile & Air",
+            "unit_type_string1": "Structure & MetalProduction",
+            "compare0": "<",
+            "value0": 0.6
+          }
+        ],
+        [
+          {
+            "test_type": "CanDeployNavalFromBase",
+            "boolean": false
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile & Air",
+            "compare0": "<",
+            "value0": 5,
+            "boolean": true
+          },
+          {
+            "test_type": "BaseHasEmptyMetalSpotForBasic",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile & Air",
+            "unit_type_string1": "Structure & MetalProduction",
+            "compare0": "<",
+            "value0": 0.6
+          }
+        ],
+        [
+          {
+            "test_type": "CanDeployLandFromBase",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & MetalProduction",
+            "compare0": "<",
+            "value0": 3,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile & Air",
+            "compare0": "<",
+            "value0": 6,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "CanDeployNavalFromBase",
+            "boolean": false
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & MetalProduction",
+            "compare0": "<",
+            "value0": 3,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile & Air",
+            "compare0": "<",
+            "value0": 6,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "CanDeployLandFromBase",
+            "boolean": false
+          },
+          {
+            "test_type": "CanDeployNavalFromBase",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Basic & Mobile & Air",
+            "compare0": "<",
+            "value0": 2,
+            "boolean": true
+          }
+        ]
+      ],
+      "to_build": "HwLgAirFab",
+      "builders": [
+        "HwLgBasicAirFactory"
+      ]
+    },
+    {
+      "name": "Harrow Lg Sea Hands",
+      "instance_count": 1,
+      "priority": 500,
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Naval & Mobile",
+            "compare0": "<",
+            "value0": 2,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Basic & (Bot | Tank) & Structure",
+            "compare0": "<",
+            "value0": 2,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Naval & Mobile",
+            "compare0": "<",
+            "value0": 3,
+            "boolean": true
+          }
+        ]
+      ],
+      "to_build": "HwLgShipFab",
+      "builders": [
+        "HwLgBasicNavalFactory"
+      ]
+    },
+    {
+      "name": "Harrow Lg Skitter",
+      "instance_count": 1,
+      "priority": 460,
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Scout & Land & Mobile",
+            "compare0": "<",
+            "value0": 0,
+            "boolean": true
+          }
+        ]
+      ],
+      "to_build": "HwLgSkitter",
+      "builders": [
+        "HwLgBasicBotFactory"
+      ]
+    },
+    {
+      "name": "Harrow Lg Spinner Sky",
+      "instance_count": 3,
+      "priority": 435,
+      "build_conditions": [
+        [
+          {
+            "test_type": "PlanetHighestEnemyArmyThreatRatio",
+            "string0": "Air",
+            "string1": "AntiAir",
+            "compare0": ">",
+            "value0": 4.0
+          },
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Mobile & Land & AirDefense",
+            "unit_type_string1": "Mobile & Land & Offense",
+            "compare0": "<",
+            "value0": 0.25
+          }
+        ],
+        [
+          {
+            "test_type": "PlanetHighestEnemyArmyThreatRatio",
+            "string0": "Air",
+            "string1": "AntiAir",
+            "compare0": ">",
+            "value0": 10.0
+          },
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Mobile & Land & AirDefense",
+            "unit_type_string1": "Mobile & Land & Offense",
+            "compare0": "<",
+            "value0": 0.5
+          }
+        ]
+      ],
+      "to_build": "HwLgSpinner",
+      "builders": [
+        "HwLgBasicBotFactory"
+      ],
+      "shared_instance_count": "hw-aa"
+    },
+    {
+      "name": "Harrow Lg Stinger Sky",
+      "instance_count": 2,
+      "priority": 435,
+      "build_conditions": [
+        [
+          {
+            "test_type": "PlanetHighestEnemyArmyThreatRatio",
+            "string0": "Air",
+            "string1": "AntiAir",
+            "compare0": ">",
+            "value0": 10.0
+          },
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Mobile & Land & AirDefense",
+            "unit_type_string1": "Mobile & Land & Offense",
+            "compare0": "<",
+            "value0": 0.3
+          }
+        ]
+      ],
+      "to_build": "HwLgStinger",
+      "builders": [
+        "HwLgBasicBotFactory"
+      ],
+      "shared_instance_count": "hw-aa"
+    },
+    {
+      "name": "Harrow Lg Spinner",
+      "instance_count": 2,
+      "priority": 430,
+      "build_conditions": [
+        [
+          {
+            "test_type": "HaveSeenEnemyUnits",
+            "boolean": true,
+            "unit_type_string0": "Air & Mobile & Offense - Scout"
+          },
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Mobile & Land & AirDefense",
+            "unit_type_string1": "Mobile & Land & Offense",
+            "compare0": "<",
+            "value0": 0.12
+          }
+        ]
+      ],
+      "to_build": "HwLgSpinner",
+      "builders": [
+        "HwLgBasicBotFactory"
+      ],
+      "shared_instance_count": "hw-aa"
+    },
+    {
+      "name": "Harrow Lg Stinger",
+      "instance_count": 2,
+      "priority": 430,
+      "build_conditions": [
+        [
+          {
+            "test_type": "HaveSeenEnemyUnits",
+            "boolean": true,
+            "unit_type_string0": "Air & Mobile & Offense - Scout"
+          },
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Mobile & Land & AirDefense",
+            "unit_type_string1": "Mobile & Land & Offense",
+            "compare0": "<",
+            "value0": 0.08
+          }
+        ]
+      ],
+      "to_build": "HwLgStinger",
+      "builders": [
+        "HwLgBasicBotFactory"
+      ],
+      "shared_instance_count": "hw-aa"
+    },
+    {
+      "name": "Harrow Lg Inferno",
+      "instance_count": -1,
+      "priority": 400,
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Tank & Heavy & Basic & Mobile",
+            "unit_type_string1": "Tank & Mobile & Offense & Land - AirDefense - Scout",
+            "compare0": "<",
+            "value0": 0
+          }
+        ]
+      ],
+      "to_build": "HwLgInferno",
+      "builders": [
+        "HwLgBasicVehicleFactory"
+      ]
+    },
+    {
+      "name": "Harrow Lg Ant",
+      "instance_count": -1,
+      "priority": 390,
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Commander",
+            "compare0": ">=",
+            "value0": 0,
+            "boolean": true
+          }
+        ]
+      ],
+      "to_build": "HwLgAnt",
+      "builders": [
+        "HwLgBasicVehicleFactory"
+      ]
+    },
+    {
+      "name": "Harrow Lg Dox",
+      "instance_count": -1,
+      "priority": 390,
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Commander",
+            "compare0": ">=",
+            "value0": 0,
+            "boolean": true
+          }
+        ]
+      ],
+      "to_build": "HwLgDox",
+      "builders": [
+        "HwLgBasicBotFactory"
+      ]
+    },
+    {
+      "name": "Harrow Lg Firefly",
+      "instance_count": 1,
+      "priority": 510,
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Scout & Air & Mobile",
+            "compare0": "<",
+            "value0": 1,
+            "boolean": true
+          }
+        ]
+      ],
+      "to_build": "HwLgFirefly",
+      "builders": [
+        "HwLgBasicAirFactory"
+      ]
+    },
+    {
+      "name": "Harrow Lg Hummingbird Sky",
+      "instance_count": -1,
+      "priority": 505,
+      "build_conditions": [
+        [
+          {
+            "test_type": "PlanetHighestEnemyArmyThreatRatio",
+            "string0": "Air",
+            "string1": "AntiAir",
+            "compare0": ">",
+            "value0": 4.0
+          }
+        ]
+      ],
+      "to_build": "HwLgHummingbird",
+      "builders": [
+        "HwLgBasicAirFactory"
+      ]
+    },
+    {
+      "name": "Harrow Lg Hummingbird",
+      "instance_count": -1,
+      "priority": 420,
+      "build_conditions": [
+        [
+          {
+            "test_type": "HaveSeenEnemyUnits",
+            "boolean": true,
+            "unit_type_string0": "Air & Mobile & Offense - Scout"
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fighter & Air & Mobile",
+            "compare0": "<",
+            "value0": 8,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fighter & Air & Mobile",
+            "compare0": "<",
+            "value0": 2,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "HaveSeenEnemyUnits",
+            "boolean": true,
+            "unit_type_string0": "Air & Mobile & Offense - Scout"
+          },
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Fighter & Air & Mobile",
+            "unit_type_string1": "Bomber & Air & Mobile",
+            "compare0": "<",
+            "value0": 1.0
+          }
+        ]
+      ],
+      "to_build": "HwLgHummingbird",
+      "builders": [
+        "HwLgBasicAirFactory"
+      ]
+    },
+    {
+      "name": "Harrow Lg Bumblebee",
+      "instance_count": -1,
+      "priority": 400,
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Commander",
+            "compare0": ">=",
+            "value0": 0,
+            "boolean": true
+          }
+        ]
+      ],
+      "to_build": "HwLgBumblebee",
+      "builders": [
+        "HwLgBasicAirFactory"
+      ]
+    },
+    {
+      "name": "Harrow Lg Narwhal",
+      "instance_count": -1,
+      "priority": 400,
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Naval & AirDefense & Mobile & Basic",
+            "unit_type_string1": "Naval & Mobile & Offense",
+            "compare0": "<",
+            "value0": 0.1
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Naval & Mobile & Offense",
+            "compare0": "<",
+            "value0": 6,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Naval & AirDefense & Mobile & Basic",
+            "unit_type_string1": "Naval & Mobile & Offense",
+            "compare0": "<",
+            "value0": 0.1
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Basic & (Bot | Tank) & Structure",
+            "compare0": "<",
+            "value0": 2,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Naval & AirDefense & Mobile & Basic",
+            "unit_type_string1": "Naval & Mobile & Offense",
+            "compare0": "<",
+            "value0": 0.1
+          },
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Naval & Mobile & Offense",
+            "unit_type_string1": "(Tank | Bot) & Land & Offense & Mobile & Custom1 - AirDefense - Scout",
+            "compare0": "<",
+            "value0": 0.1
+          }
+        ],
+        [
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Naval & AirDefense & Mobile & Basic",
+            "unit_type_string1": "Naval & Mobile & Offense",
+            "compare0": "<",
+            "value0": 0.1
+          },
+          {
+            "test_type": "PlanetHighestEnemyArmyThreatRatio",
+            "string0": "Naval",
+            "string1": "Naval",
+            "compare0": ">",
+            "value0": 0.3
+          }
+        ]
+      ],
+      "to_build": "HwLgNarwhal",
+      "builders": [
+        "HwLgBasicNavalFactory"
+      ]
+    },
+    {
+      "name": "Harrow Lg Barracuda",
+      "instance_count": -1,
+      "priority": 395,
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Sub & Naval & Mobile",
+            "unit_type_string1": "Naval & Mobile & Offense",
+            "compare0": "<",
+            "value0": 0.3
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Naval & Mobile & Offense",
+            "compare0": "<",
+            "value0": 6,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Sub & Naval & Mobile",
+            "unit_type_string1": "Naval & Mobile & Offense",
+            "compare0": "<",
+            "value0": 0.3
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Basic & (Bot | Tank) & Structure",
+            "compare0": "<",
+            "value0": 2,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Sub & Naval & Mobile",
+            "unit_type_string1": "Naval & Mobile & Offense",
+            "compare0": "<",
+            "value0": 0.3
+          },
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Naval & Mobile & Offense",
+            "unit_type_string1": "(Tank | Bot) & Land & Offense & Mobile & Custom1 - AirDefense - Scout",
+            "compare0": "<",
+            "value0": 0.1
+          }
+        ],
+        [
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Sub & Naval & Mobile",
+            "unit_type_string1": "Naval & Mobile & Offense",
+            "compare0": "<",
+            "value0": 0.3
+          },
+          {
+            "test_type": "PlanetHighestEnemyArmyThreatRatio",
+            "string0": "Naval",
+            "string1": "Naval",
+            "compare0": ">",
+            "value0": 0.3
+          }
+        ]
+      ],
+      "to_build": "HwLgBarracuda",
+      "builders": [
+        "HwLgBasicNavalFactory"
+      ]
+    },
+    {
+      "name": "Harrow Lg Orca",
+      "instance_count": -1,
+      "priority": 390,
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Naval & Mobile & Offense",
+            "compare0": "<",
+            "value0": 6,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Basic & (Bot | Tank) & Structure",
+            "compare0": "<",
+            "value0": 2,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Naval & Mobile & Offense",
+            "unit_type_string1": "(Tank | Bot) & Land & Offense & Mobile & Custom1 - AirDefense - Scout",
+            "compare0": "<",
+            "value0": 0.1
+          }
+        ],
+        [
+          {
+            "test_type": "PlanetHighestEnemyArmyThreatRatio",
+            "string0": "Naval",
+            "string1": "Naval",
+            "compare0": ">",
+            "value0": 0.3
+          }
+        ]
+      ],
+      "to_build": "HwLgOrca",
+      "builders": [
+        "HwLgBasicNavalFactory"
+      ]
+    },
+    {
+      "name": "Harrow Lg Heavy Hands",
+      "instance_count": 1,
+      "priority": 500,
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Advanced & Mobile - Orbital",
+            "compare0": "<",
+            "value0": 4,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Advanced & Mobile - Orbital",
+            "compare0": "<",
+            "value0": 8,
+            "boolean": true
+          },
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Fabber & Advanced & Mobile - Orbital",
+            "unit_type_string1": "Factory & Construction & Advanced & Structure - Orbital",
+            "compare0": "<",
+            "value0": 1.5
+          }
+        ]
+      ],
+      "to_build": "HwLgTankFab2",
+      "builders": [
+        "HwLgVehicleWorks2"
+      ]
+    },
+    {
+      "name": "Harrow Lg High Hands",
+      "instance_count": 1,
+      "priority": 500,
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Advanced & Mobile - Orbital",
+            "compare0": "<",
+            "value0": 2,
+            "boolean": true
+          }
+        ]
+      ],
+      "to_build": "HwLgAirFab2",
+      "builders": [
+        "HwLgAirWorks2"
+      ]
+    },
+    {
+      "name": "Harrow Lg Deep Hands",
+      "instance_count": 1,
+      "priority": 500,
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber & Advanced & Mobile - Orbital",
+            "compare0": "<",
+            "value0": 2,
+            "boolean": true
+          }
+        ]
+      ],
+      "to_build": "HwLgShipFab2",
+      "builders": [
+        "HwLgNavalWorks2"
+      ]
+    },
+    {
+      "name": "Harrow Lg Vanguard",
+      "instance_count": -1,
+      "priority": 410,
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Tank & Heavy & Advanced & Mobile",
+            "unit_type_string1": "Tank & Advanced & Mobile & Offense & Land",
+            "compare0": "<",
+            "value0": 0.3
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & MetalProduction & Advanced",
+            "compare0": ">=",
+            "value0": 5,
+            "boolean": true
+          }
+        ]
+      ],
+      "to_build": "HwLgVanguard",
+      "builders": [
+        "HwLgVehicleWorks2"
+      ]
+    },
+    {
+      "name": "Harrow Lg Leveler",
+      "instance_count": -1,
+      "priority": 400,
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & MetalProduction & Advanced",
+            "compare0": ">=",
+            "value0": 5,
+            "boolean": true
+          }
+        ]
+      ],
+      "to_build": "HwLgLeveler",
+      "builders": [
+        "HwLgVehicleWorks2"
+      ]
+    },
+    {
+      "name": "Harrow Lg Phoenix",
+      "instance_count": -1,
+      "priority": 410,
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Fighter & Advanced & Mobile",
+            "unit_type_string1": "Gunship & Mobile",
+            "compare0": "<",
+            "value0": 0.5
+          }
+        ]
+      ],
+      "to_build": "HwLgPhoenix",
+      "builders": [
+        "HwLgAirWorks2"
+      ]
+    },
+    {
+      "name": "Harrow Lg Kestrel",
+      "instance_count": -1,
+      "priority": 400,
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Commander",
+            "compare0": ">=",
+            "value0": 0,
+            "boolean": true
+          }
+        ]
+      ],
+      "to_build": "HwLgKestrel",
+      "builders": [
+        "HwLgAirWorks2"
+      ]
+    },
+    {
+      "name": "Harrow Lg Leviathan",
+      "instance_count": -1,
+      "priority": 400,
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Naval & Mobile & Offense",
+            "compare0": "<",
+            "value0": 6,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Factory & Basic & (Bot | Tank) & Structure",
+            "compare0": "<",
+            "value0": 2,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "Naval & Mobile & Offense",
+            "unit_type_string1": "(Tank | Bot) & Land & Offense & Mobile & Custom1 - AirDefense - Scout",
+            "compare0": "<",
+            "value0": 0.1
+          }
+        ],
+        [
+          {
+            "test_type": "PlanetHighestEnemyArmyThreatRatio",
+            "string0": "Naval",
+            "string1": "Naval",
+            "compare0": ">",
+            "value0": 0.3
+          }
+        ]
+      ],
+      "to_build": "HwLgLeviathan",
+      "builders": [
+        "HwLgNavalWorks2"
+      ]
+    },
+    {
+      "name": "Harrow Lg Ferry Boat",
+      "instance_count": 1,
+      "priority": 510,
+      "build_conditions": [
+        [
+          {
+            "test_type": "PlanetWithoutPresence",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCount",
+            "unit_type_string0": "Structure & MetalProduction",
+            "compare0": ">=",
+            "value0": 80,
+            "boolean": false
+          },
+          {
+            "test_type": "UnitCount",
+            "unit_type_string0": "Orbital & Transport & Mobile",
+            "compare0": "<",
+            "value0": 4,
+            "boolean": true
+          }
+        ],
+        [
+          {
+            "test_type": "SafePlanetWithoutPresence",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCount",
+            "unit_type_string0": "Orbital & Transport & Mobile",
+            "compare0": "<",
+            "value0": 4,
+            "boolean": true
+          }
+        ]
+      ],
+      "to_build": "HwLgFerry",
+      "builders": [
+        "HwLgOrbitalLauncher"
+      ]
+    },
+    {
+      "name": "Harrow Lg Orbital Hands",
+      "instance_count": 1,
+      "priority": 512,
+      "build_conditions": [
+        [
+          {
+            "test_type": "SafePlanetOrGasGiantWithoutPresence",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCount",
+            "unit_type_string0": "Fabber & Orbital & Mobile",
+            "compare0": "<",
+            "value0": 1,
+            "boolean": true
+          },
+          {
+            "test_type": "PlanetWithoutPresence",
+            "boolean": false
+          }
+        ]
+      ],
+      "to_build": "HwLgOrbFab",
+      "builders": [
+        "HwLgOrbitalLauncher"
+      ]
+    },
+    {
+      "name": "Harrow Lg Avenger",
+      "instance_count": -1,
+      "priority": 450,
+      "build_conditions": [
+        [
+          {
+            "test_type": "EnemyOrbitalPresenceOnPlanet",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Orbital & Fighter & Mobile",
+            "compare0": "<",
+            "value0": 24,
+            "boolean": true
+          }
+        ]
+      ],
+      "to_build": "HwLgAvenger",
+      "builders": [
+        "HwLgOrbitalLauncher"
+      ]
+    },
+    {
+      "name": "Harrow Lg Arkyd",
+      "instance_count": 1,
+      "priority": 470,
+      "build_conditions": [
+        [
+          {
+            "test_type": "PlanetCount",
+            "compare0": ">=",
+            "value0": 2
+          },
+          {
+            "test_type": "UnitCount",
+            "unit_type_string0": "Orbital & Recon & Mobile",
+            "compare0": "<",
+            "value0": 1,
+            "boolean": true
+          }
+        ]
+      ],
+      "to_build": "HwLgArkyd",
+      "builders": [
+        "HwLgOrbitalLauncher"
+      ]
+    },
+    {
+      "name": "Harrow Lg Shield Rocket",
+      "instance_count": -1,
+      "priority": 500,
+      "build_conditions": [
+        [
+          {
+            "test_type": "FactoryHasOpenSlot",
+            "boolean": true,
+            "string0": "harrow-shield"
+          }
+        ]
+      ],
+      "to_build": "HwLgShieldRocket",
+      "builders": [
+        "HwLgShield"
+      ]
     }
   ]
 }

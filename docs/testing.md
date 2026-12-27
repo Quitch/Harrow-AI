@@ -141,6 +141,17 @@ SHA-256 of `l5` `ec4aa1ecd21607f0324c5bb6eed55253cd87b9ee894e6ad1f4290b8414f3e71
 **The base-game army in a version with Legion.** `l5` isn't the same as `m2d` for a base-game army: its unit lists and some conditions of its attack groups also name Legion's units. So `l5` replays the 60 base-game games
 against Q-Uber before it is released. This is a check, not a counted series. `m2d` had 71%, with a standard error of six points. Set before the first game: `l5` goes out with 36 points or more. Below that the cause is looked for first.
 
+`l5` has **42.5 points (71%)**, as many as `m2d`: 41-16-3, with Land 17-3, Hybrid 13-6-1, and Orbital 11-7-2. Legion's files weren't installed on that server, so this also shows that the version works without them. Eleven of the 60 games were
+played again, because they had been stopped when the computer ran out of memory.
+
+**Legion in the real client** (2026-12-27, not counted): three maps against each opponent, one of each type, from both seats. `l5` won 9 of 12. The personality and AI folder of both armies were read from every running game. In the lobby, "Random"
+offers Harrow to an AI with a Legion Commander.
+
+| Opponent | Maps (Land, Hybrid, Orbital) | Won | Length of the games |
+|---|---|---|---|
+| Absurd | Bulkhead, Aquilaris, Snowball | 4 of 6: 1, 1, 2 | 903–2,419 s |
+| Q-Uber | Echo, Nogolia, Snowball | 5 of 6: 2, 2, 1 | 847–1,954 s |
+
 ## Milestone results
 
 48 games on the development maps of a type, from both seats, with a draw at 60 minutes. A type is a milestone from 60%.
