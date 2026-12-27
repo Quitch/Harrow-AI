@@ -1729,6 +1729,24 @@ is the fastest fabber of all factions (speed 50, against 30 for the base game's)
 
 The ten-minute predictor holds for the Exiles too: fitted on base-game matches, it puts a won and a lost Hybrid game of theirs in the right order in 95% of the pairs (302 games of fe7, fe8, and fe10 to fe13). Only its mean is too high, 32% where 24% was won.
 
+**Series fe15** (the Exiles; the eight Hybrid maps, 256 games up to 780 s): the change in the chance to win that the state at ten minutes gives, with one standard error of 4.1%, and what the change did to the number of extractors at 180 and 600 s (means 7.6 and 18.7). The chance was 44% over all versions.
+
+| Change | Settings | Chance | Extractors |
+|---|---|---|---|
+| **Extractors before land and naval factories** | `mine_pri=872` | **+14.3%** | +0.9, +2.1 |
+| No radar but the first | `radar_mex=99` | +8.0% | +0.1, +1.1 |
+| The Commander's extractors before factories | `com_pri=872` | +4.2% | +0.1, +0.4 |
+| The first air factory before the second land factory | `air_pri=872` | +3.0% | +0.3, +1.1 |
+| More air factories | `air_more=1.0` | +1.3% | -0.1, +1.2 |
+| More factories only on a fuller store | `bank=0.7` | +0.7% | -0.1, 0 |
+| Five air fabbers, not three | `air_fab=5` | -1.3% | +0.1, +0.3 |
+| Five extractors in the opening | `open_mex=5` | -4.6% | -0.4, -1.2 |
+| Three land fabbers first, not six | `fab_early=3 fab_free=3` | -4.9% | -0.8, -1.3 |
+| One scout, not two | `eyes=1` | -5.2% | +0.2, -0.4 |
+
+`mine_pri` gains more than three standard errors, and it gains on seven of the eight maps (nothing on Skaro). The Exiles have it now. A radar uses 150 energy a second, which the Exiles don't have, and `radar_mex=99` had the better lead in fe11 too. It, `com_pri`, and `air_pri` go into series fe16,
+which plays whole games, with attacks from one unit on (`att_min=1`) and fewer naval factories (`sea_max=2 sea_share=0.25`). `air_pri` does what it should: 0.5 more air fabbers at 180 s, and 0.6 at 300.
+
 ### Legion on Orbital maps
 
 l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3

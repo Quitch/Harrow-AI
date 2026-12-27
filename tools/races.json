@@ -212,7 +212,8 @@
       "guns2": 4,
       "adv_mex": 24,
       "adv_one": 26,
-      "rovers": 4
+      "rovers": 4,
+      "mine_pri": 872
     },
     "fights": "Tank & AirDefense & Advanced & Land & Mobile & Custom6",
     "masters": {
