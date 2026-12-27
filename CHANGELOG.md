@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Unreleased
+
+- Requires AI Bugfixes and Enhancements, which Community Mods installs with it
+
 ## v1.1.0-l5 - 2026-12-27
 
 - Harrow plays Legion armies too, with the Legion Expansion mod. It still doesn't know the units of Bugs or Exiles

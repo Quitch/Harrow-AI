@@ -93,6 +93,9 @@ at speeds 3, 10 and 20. That is one game on one map, so treat it as provisional.
 
 ## Counted series
 
+**Absurd with AI Bugfixes, from series 8 on.** Harrow requires that mod since 2026-12-27, so a player always meets stock's Absurd with its repairs, and every later series is played that way. It changes stock's AI files and some Exiles units, and nothing that an MLA, Legion, or Bugs army of Harrow's reads. The series against
+Absurd up to here were played without it, and those against Q-Uber with it. The next release that includes MLA and Legion first checks both against Absurd with the mod, 60 games each.
+
 | # | Tag | Opponent | Result |
 |---|---|---|---|
 | 1 | `absurd-1` | Absurd | 24-10 over 34 games (70.6%). Land 19-1, Hybrid 3-5, Orbital 2-4. It met the rule of the time at the exact minimum. **It doesn't meet the present rule** |
@@ -1931,8 +1934,8 @@ Medians, with Q-Uber's first advanced extractor at 618 s:
 
 The last one is as early as Q-Uber, and has only 14 to 18 extractors at 600 s, against 21 to 27. Its games went worse. So the early factory waits until the Exiles hold their ground.
 
-**An Exiles' extractor doesn't grow without AI Bugfixes.** It grows from 5 to 7 metal a second after 120 s, and to 9 after another 150, by a weapon that a player fires by hand (`t_metal_extractor_0_weapon.json` has `manual_fire`). AI Bugfixes ships one that fires by itself. The match
-runner loads that mod only when Queller plays, so in every game against Absurd, an idle enemy, or another Harrow nobody's extractors grow. A player who has Harrow and Exiles but not AI Bugfixes gets the weaker economy too.
+**An Exiles' extractor doesn't grow without AI Bugfixes.** It grows from 5 to 7 metal a second after 120 s, and to 9 after another 150, by a weapon that a player fires by hand (`t_metal_extractor_0_weapon.json` has `manual_fire`). AI Bugfixes ships one that fires by itself. Until
+2026-12-27 the match runner loaded that mod only when Queller played, so in every game against Absurd, an idle enemy, or another Harrow nobody's extractors grew. **Harrow requires AI Bugfixes since then** (Quitch's decision), and the runner loads it in every game that Harrow plays.
 
 **In peace the Exiles' economy is as good as Q-Uber's.** Harrow without its attack groups, against an idle enemy, beside a copy of Q-Uber without its attack groups (a subagent made the copy, and nobody read it here), eight maps, with AI Bugfixes loaded:
 
