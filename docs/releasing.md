@@ -29,7 +29,8 @@ level needs a line there.
    version is tagged already. It writes the version, the date, and the installed game's build into `modinfo.json`, so run it on the build that the version was tested on.
 3. Get that into `develop` with a pull request.
 4. Run `python release.py main`. It makes the commit on the local `main`, checks that the zip holds the named version, and puts the zip and the release notes in `work/release/`. It pushes nothing.
-5. Try the zip in the game: unpack it into `server_mods/com.pa.quitch.harrow/`, and play a game against Harrow.
+5. Try the zip in the game: unpack it into `server_mods/harrow-test/`, put `-dev` back at the end of the identifier in its `modinfo.json`, and play one game for each faction. Don't use the released identifier: Harrow is listed in
+   Community Mods, which replaces a zip under that name with the published one at every start, and turns a folder off. On 2026-12-27 the old version played the first test game of `v1.1.0-l5` in this way.
 6. Run the first command that the tool printed. It pushes `main`, and that's the step that ships.
 7. Look at `main` on GitHub, because it's the last chance: `modinfo.json`, the changelog, and what a downloaded zip of the branch holds.
 8. Run the second command. It makes the GitHub release, with the zip in it, on the commit that the tool made. It fails if that commit isn't on GitHub.

@@ -19,24 +19,33 @@ def form(name, template, priority, task, groups, n=-1, layers=None):
     return out
 
 
+def limit(factions):
+    """The end of a unit test that only the factions with an option pass. Without any, there's nothing to add"""
+    return " & (%s)" % factions if factions else ""
+
+
 class Platoons:
     def __init__(self, params):
         self.p = params
         mine = " & Mobile" if params["races"] else " & Mobile & Custom58"   # every faction's units have the same roles
-        self.army = "(Tank | Bot) & Land & Offense" + mine + " - AirDefense - Scout"
-        self.loners = self.army.replace(mine, mine + " & (%s)" % params["lone_of"]) if params["lone_of"] else self.army
-        self.crossers = "(Tank | Bot) & Land & Offense" + mine + " - Scout - Titan"
+        # with seers on, a unit that sees mines goes with a group and never makes one
+        self.seers = "Tank & Recon & Land & Offense" + mine + " - Scout"
+        self.army = "(Tank | Bot) & Land & Offense" + mine + " - AirDefense - Scout" + (" - Recon" if params["seers"] else "")
+        self.loners = self.army.replace(mine, mine + limit(params["lone_of"]))
+        self.crossers = "(Tank | Bot) & Land & Offense" + mine + " - Scout - Titan" + (" - Recon" if params["seers"] else "")
         self.heavy = "(Tank | Bot) & Land & Offense & Heavy" + mine
         self.guns = "(Tank | Bot) & Land & Offense & Artillery" + mine
         self.boom = "Bot & SelfDestruct" + mine
-        self.rovers = "Tank & Hover & Basic & Land & Offense" + mine + (" & (%s)" % params["rovers_of"] if params["rovers_of"] else "")
+        self.rovers = "Tank & Hover & Basic & Land & Offense" + mine + limit(params["rovers_of"])
         # tanks that a faction fights with, although their type says anti-air
         self.fights = [RACES[race]["fights"] for race in params["races"].split("+") if race and "fights" in RACES[race]]
         self.flak = "Land & AirDefense" + mine
         self.prowlers = "Bot & Basic & Land & Offense" + mine + " - Heavy - Artillery - AirDefense - SelfDestruct - Scout - Construction"
         self.scouts = {"Land": "Scout & Land" + mine, "Air": "Scout & Air" + mine}
+        self.spies = "(Scout | Recon) & Land & Basic" + mine + limit(params["spy_of"])
         self.fighters = "Fighter & Air" + mine
         self.bombers = "Bomber & Air" + mine
+        self.stingers = self.bombers + limit(params["sting_of"])
         self.gunships = "Gunship & Air" + mine
         self.ships = "Naval & Offense" + mine
         self.orbital_fighters = "Orbital & Fighter" + mine
@@ -52,7 +61,8 @@ class Platoons:
         return {"units": [
             row(rest, 0, most, "Close" if self.p["stand"] else "General"), row(self.heavy, 0, most, self.p["close"]),
             *(row(types, 0, most, "Close") for types in self.fights),
-            row(self.guns, 0, most // 2, "Artillery"), row(self.flak, 0, max(2, most // 8), self.p["flak_in"]), row(self.boom, 0, most, "Suicide")]}
+            row(self.guns, 0, most // 2, "Artillery"), row(self.flak, 0, max(2, most // 8), self.p["flak_in"]), row(self.boom, 0, most, "Suicide"),
+            *([row(self.seers, 0, max(2, most // 10), "Defense")] if self.p["seers"] else [])]}
 
     def templates(self):
         p = self.p
@@ -63,6 +73,10 @@ class Platoons:
             "HarrowSky": row(self.orbital_fighters, 3, 40)}
         options = (("won_cannon" if p["won_cannon"] else "quiet_cannon", "HarrowVolley", row(CANNONS, 1, 1)), ("recon", "HarrowArkyd", row(self.eyes, 1, 1)))
         one.update({name: squad for option, name, squad in options if p[option]})
+        if p["sting"] or p["sting_of"]:
+            one["HarrowSting"] = row(self.stingers, p["sting_n"], p["sting_n"] + 2)
+        if p["spy"] or p["spy_of"]:
+            one["HarrowSpy"] = row(self.spies, 1, 1)
         if p["eye_wing"]:
             one["HarrowEyeWing"] = row(self.fighters, 1, 1)
         if p["raid"]:
@@ -75,7 +89,8 @@ class Platoons:
                  "HarrowConvoy": {"units": [row(self.beams, p["laser_go"], 20), row(self.orbital_fighters, 0, 60)]}} if p["yard"] else {}
         return {
             **orbit, "HarrowBand": self.host(p["band_max"]), "HarrowHost": self.host(70), "HarrowHorde": self.host(160),
-            "HarrowCrossing": {"units": [row(self.crossers, self.p["cross_min"], 60), row(self.flak, 0, 6, "Escort")]},
+            "HarrowCrossing": {"units": [
+                row(self.crossers, self.p["cross_min"], 60), row(self.flak, 0, 6, "Escort"), *([row(self.seers, 0, 6, "Defense")] if self.p["seers"] else [])]},
             **{name: {"units": [squad]} for name, squad in one.items()}}
 
     # --- what they do
@@ -110,7 +125,9 @@ class Platoons:
     def scouting(self):
         # the Bugs have no scout that swims or flies, and an army that has seen nothing doesn't attack
         wing = [form("Eye Wing", "HarrowEyeWing", 270, "Scout", [[pool(self.fighters, ">=", 1), count("Scout & Mobile", "<", 1)]], n=self.p["eye_wing"])] if self.p["eye_wing"] else []
-        return wing + [form("Eye " + k, "HarrowEye" + k, 200, "Scout", [[pool(types, ">=", 1)]]) for k, types in self.scouts.items()]
+        # ahead of the attack groups, which would take a unit with radar along
+        spies = [form("Spy", "HarrowSpy", 326, "Scout", [[pool(self.spies, ">=", 1)]], n=self.p["spy_n"])] if self.p["spy"] or self.p["spy_of"] else []
+        return wing + spies + [form("Eye " + k, "HarrowEye" + k, 200, "Scout", [[pool(types, ">=", 1)]]) for k, types in self.scouts.items()]
 
     def air(self):
         support = check("CanProvideAirSupportWithPoolUnits", string0="fighter_attack", string1=SKY, string2=SKY, unit_type_string0="Mobile | Structure")
@@ -121,6 +138,7 @@ class Platoons:
             form("Kites Support", "HarrowKites", 261, "FighterAttack", [[pool(self.fighters, ">=", 4), support]]),
             form("Watch", "HarrowWatch", 262, "Patrol", [[pool(self.fighters, ">=", 2)]], n=2),
             form("Rain", "HarrowRain", 250, "BomberAttack", [[pool(self.bombers, ">=", self.p["rain"]), bomb]]),
+            *([form("Sting", "HarrowSting", 248, "BomberAttack", [[pool(self.stingers, ">=", self.p["sting_n"]), bomb]])] if self.p["sting"] or self.p["sting_of"] else []),
             *([form("Rain Guard", "HarrowRain", 252, "BomberAttack", [
                 [MANY_PLANETS, enemy_commander("<="), pool(self.bombers, ">=", self.p["rain_home"]), bomb]])] if self.p["quiet_bombs"] else []),
             form("Hail", "HarrowHail", 251, "BomberAttack", [[pool(self.gunships, ">=", 5), bomb]]),

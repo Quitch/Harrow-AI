@@ -25,12 +25,14 @@ FOLDERS = {
 MISSILES = {"HwRocket": "nuke_launcher/nuke_launcher_ammo", "HwShieldRocket": "anti_nuke_launcher/anti_nuke_launcher_ammo"}
 
 
-def unit_map(factions=False, orbital_factory=False):
+def unit_map(factions=False, orbital_factory=False, early_scout=False):
     """factions: the tree also serves other factions, so the Commander set must name the base game's own"""
     units = {key: {"spec_id": "/pa/units/%s/%s/%s.json" % (folder, unit, unit)} for folder, names in FOLDERS.items() for key, unit in names.items()}
     units.update({key: {"spec_id": "/pa/units/land/%s.json" % path} for key, path in MISSILES.items()})
     for key in () if orbital_factory else ("HwOrbitYard", "HwBeam"):
         del units[key]
+    if early_scout:
+        units["HwSpy"] = units["HwSkitter"]
     units["HwCommander"] = {"unit_types": "Commander & Custom58" if factions else "Commander"}
     units["HwFabs"] = {"unit_types": "Fabber & Basic & Mobile & Custom58 - Orbital"}
     units["HwLandFabs"] = {"unit_types": "Fabber & Basic & Mobile & Land & Custom58 - Orbital"}   # the ones that a teleporter takes

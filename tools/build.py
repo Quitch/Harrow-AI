@@ -35,7 +35,12 @@ PARAMS = {
     # hover tanks: how many to keep where there is water, and how many go raiding together
     "rovers": 0, "rover_n": 1, "rovers_of": "",
     # lone: attacks from one unit on. rovers_of and lone_of are worked out: the factions that have such an option for themselves
-    "lone": 0, "lone_of": "",
+    # seers: units that see mines go with the attack groups, and never alone
+    "lone": 0, "lone_of": "", "seers": 0,
+    # sting: that many early bombers. From then on every bomber raids in a group of sting_n to sting_n + 2, so there are hardly ever enough for rain
+    # spy: land scouts right after the first spy_fab fabbers. The army has no target before a scout has been at the enemy's
+    "spy": 0, "spy_fab": 3, "spy_n": 2, "spy_of": "",
+    "sting": 0, "sting_n": 2, "sting_pri": 501, "sting_of": "",
     # the mix of units. more: shares for the units that only a faction has, for example "Belcher:0.4/Stalker:0.2"
     "more": "", "inferno": 0.2, "spark": 0.6, "gren": 0.15, "van": 0.3, "frig": 0.4, "subs": 0.3, "aa_ratio": 4.0, "aa_panic": 10.0,
     "sky_sea": 0, "wing": 0,   # fighters to have before more air fabbers: where only aircraft and ships can expand, and anywhere
@@ -65,7 +70,7 @@ NEEDED = {
     "quiet": ("rest_army", "rest_fac", "rest_air", "rest_mex", "rest_bank", "quiet_adv", "quiet_fab", "quiet_bombs", "quiet_com", "quiet_mine", "quiet_cannon", "yard", "pads",
               "anti_all"),
     "rest_bank": ("umb_rich", "sky_rich", "cannon_rich", "cannon_crews")}
-FOR_THE_TREE = {"name", "path", "races", "dbg", "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay", "spots"}
+FOR_THE_TREE = {"name", "path", "races", "seers", "dbg", "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay", "spots"}
 
 
 def drop_unused(params):
@@ -81,7 +86,7 @@ def lists(params, quiet=0):
     platoons get where the parameters have it off, for a faction without a quiet home in a tree whose platoons know one"""
     groups = Platoons(drop_unused({**params, "quiet": params["quiet"] or quiet}))
     params = drop_unused(params)
-    return unit_map(bool(params["races"]), bool(params["yard"])), Fabbers(params).entries(), Factories(params).entries(), groups.entries(), groups.templates()
+    return unit_map(bool(params["races"]), bool(params["yard"]), bool(params["spy"])), Fabbers(params).entries(), Factories(params).entries(), groups.entries(), groups.templates()
 
 
 def refuse_mistakes(given):
@@ -152,7 +157,7 @@ def shares(text):
 def tree(params, factions):
     """What lists() gives, with the factions' entries in it"""
     races = params["races"].split("+") if params["races"] else ()
-    for option in ("rovers", "lone"):   # the platoons are shared, so a rule that only some factions have is limited to their units
+    for option in ("rovers", "lone", "sting", "spy"):   # the platoons are shared, so a rule that only some factions have is limited to their units
         if not params[option]:
             params = {**params, option + "_of": " | ".join(RACES[race]["mark"] for race in races if {**RACES[race]["params"], **factions[race]}.get(option))}
     units, fabbers, factories, platoons, templates = lists(params)

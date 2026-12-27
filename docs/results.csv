@@ -5626,3 +5626,147 @@ ct-l5-qUber,l5,qUber,Trench,orbital,0,win,37.6
 ct-l5-qUber,l5,qUber,Trench,orbital,1,win,27.6
 ct-l5-qUber,l5,qUber,Ulmost,orbital,0,draw,60.0
 ct-l5-qUber,l5,qUber,Ulmost,orbital,1,win,34.4
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Amplus,hybrid,0,win,19.9
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Amplus,hybrid,0,win,13.6
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Amplus,hybrid,1,win,13.5
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Amplus,hybrid,1,win,16.3
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Bayrange,hybrid,0,win,13.5
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Bayrange,hybrid,0,win,17.2
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Bayrange,hybrid,1,win,17.6
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Bayrange,hybrid,1,win,11.2
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Clutch II,hybrid,0,win,24.2
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Clutch II,hybrid,0,win,16.2
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Clutch II,hybrid,1,win,15.6
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Clutch II,hybrid,1,loss,19.9
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Fractured Islands,hybrid,0,win,17.2
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Fractured Islands,hybrid,0,win,14.5
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Fractured Islands,hybrid,1,win,13.0
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Fractured Islands,hybrid,1,win,14.4
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Gargantuan,hybrid,0,win,13.5
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Gargantuan,hybrid,0,win,14.9
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Gargantuan,hybrid,1,win,17.7
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Gargantuan,hybrid,1,win,19.6
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Kelvin,hybrid,0,loss,23.1
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Kelvin,hybrid,0,win,18.6
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Kelvin,hybrid,1,win,18.4
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Kelvin,hybrid,1,win,12.9
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Meso,hybrid,0,loss,43.1
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Meso,hybrid,0,loss,23.0
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Meso,hybrid,1,win,16.2
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Meso,hybrid,1,loss,20.9
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Outreach,hybrid,0,win,14.4
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Outreach,hybrid,0,loss,32.0
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Outreach,hybrid,1,win,16.3
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Outreach,hybrid,1,win,14.9
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Pacific,hybrid,0,win,24.0
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Pacific,hybrid,0,win,13.6
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Pacific,hybrid,1,loss,12.9
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Pacific,hybrid,1,win,20.7
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Riptide,hybrid,0,loss,10.9
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Riptide,hybrid,0,loss,18.4
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Riptide,hybrid,1,win,17.3
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Riptide,hybrid,1,loss,16.0
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Shard,hybrid,0,win,16.5
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Shard,hybrid,0,win,15.8
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Shard,hybrid,1,win,15.7
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Shard,hybrid,1,win,21.5
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Skaro,hybrid,0,win,14.4
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Skaro,hybrid,0,win,44.0
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Skaro,hybrid,1,win,19.6
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Skaro,hybrid,1,win,11.7
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Blitz,land,0,win,25.5
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Blitz,land,1,loss,17.3
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Canyon,land,0,win,20.4
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Canyon,land,1,win,17.4
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Castle,land,0,win,18.0
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Castle,land,1,win,15.1
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Centax-3,land,0,win,14.8
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Centax-3,land,1,win,18.5
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,City of Walkways,land,0,win,15.7
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,City of Walkways,land,1,win,17.2
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Complaint Department,land,0,win,14.9
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Complaint Department,land,1,win,18.6
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Demi-Mirum,land,0,win,18.1
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Demi-Mirum,land,1,win,10.8
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Devil's Causeway,land,0,win,14.2
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Devil's Causeway,land,1,win,19.9
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Fluviaat,land,0,win,14.2
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Fluviaat,land,1,win,20.5
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Fossil,land,0,win,13.2
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Fossil,land,1,loss,22.5
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Haze,land,0,win,13.3
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Haze,land,1,win,19.6
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Hyde,land,0,win,21.9
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Hyde,land,1,win,17.7
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Janus,land,0,loss,23.4
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Janus,land,1,win,19.9
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Line,land,0,win,13.6
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Line,land,1,win,14.2
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Lost Temple,land,0,win,22.3
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Lost Temple,land,1,win,11.1
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Maginot,land,0,win,20.6
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Maginot,land,1,win,15.8
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Moment,land,0,win,21.1
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Moment,land,1,win,17.9
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Rotunda,land,0,win,16.2
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Rotunda,land,1,win,15.8
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Spindel Range,land,0,win,12.2
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Spindel Range,land,1,win,19.1
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Tartarus,land,0,loss,26.0
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Tartarus,land,1,win,11.6
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Threshold,land,0,win,19.3
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Threshold,land,1,win,17.6
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Tropics,land,0,win,13.7
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Tropics,land,1,win,15.1
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Turnpike,land,0,win,16.8
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Turnpike,land,1,win,13.1
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Undergrowth,land,0,win,17.1
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Undergrowth,land,1,win,24.9
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Basilica,orbital,0,win,13.7
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Basilica,orbital,0,win,17.4
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Basilica,orbital,0,win,15.3
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Basilica,orbital,1,loss,44.7
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Basilica,orbital,1,draw,60.0
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Basilica,orbital,1,loss,23.4
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Duelist System,orbital,0,loss,25.7
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Duelist System,orbital,0,loss,15.7
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Duelist System,orbital,0,loss,18.1
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Duelist System,orbital,1,loss,25.1
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Duelist System,orbital,1,loss,14.4
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Duelist System,orbital,1,draw,60.0
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,EVAK,orbital,0,win,19.8
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,EVAK,orbital,0,win,16.4
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,EVAK,orbital,0,win,20.0
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,EVAK,orbital,1,win,24.0
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,EVAK,orbital,1,win,16.9
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,EVAK,orbital,1,win,25.4
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,EVAK-TWO,orbital,0,win,14.2
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,EVAK-TWO,orbital,0,loss,29.1
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,EVAK-TWO,orbital,0,win,12.4
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,EVAK-TWO,orbital,1,win,25.4
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,EVAK-TWO,orbital,1,loss,50.9
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,EVAK-TWO,orbital,1,loss,34.5
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Experiencia,orbital,0,win,22.3
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Experiencia,orbital,0,loss,37.6
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Experiencia,orbital,0,win,18.6
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Experiencia,orbital,1,loss,58.6
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Experiencia,orbital,1,draw,60.0
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Experiencia,orbital,1,win,17.5
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Hemlock,orbital,0,loss,18.7
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Hemlock,orbital,0,win,20.1
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Hemlock,orbital,0,loss,27.1
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Hemlock,orbital,1,win,17.4
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Hemlock,orbital,1,loss,24.3
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Hemlock,orbital,1,win,22.9
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Roc,orbital,0,win,13.0
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Roc,orbital,0,win,12.9
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Roc,orbital,0,win,14.5
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Roc,orbital,1,win,28.5
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Roc,orbital,1,win,19.3
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Roc,orbital,1,win,16.5
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Scarred Sands,orbital,0,win,21.8
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Scarred Sands,orbital,0,win,15.9
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Scarred Sands,orbital,0,win,23.7
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Scarred Sands,orbital,1,win,11.4
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Scarred Sands,orbital,1,loss,25.3
+ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Scarred Sands,orbital,1,win,11.3

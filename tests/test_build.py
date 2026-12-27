@@ -96,8 +96,8 @@ class Options(unittest.TestCase):
     def test_any_fabber_can_raise_an_advanced_factory(self):
         def crew(**given):
             return named(make(races="exiles", **given)[1])["Ex Heavy Works"]["builders"]
-        self.assertEqual(crew(works2="tank"), ["HwExTankFab", "HwExTankFab2"])
-        self.assertEqual(crew(works2="tank", any_fab="1"), ["HwExTankFab", "HwExTankFab2", "HwExBotFab", "HwExAirFab"])
+        self.assertEqual(crew(**{"exiles.any_fab": "0", "exiles.works2": "tank"}), ["HwExTankFab", "HwExTankFab2"])
+        self.assertEqual(crew(**{"exiles.works2": "tank"}), ["HwExTankFab", "HwExTankFab2", "HwExBotFab", "HwExAirFab"])
 
     def test_one_planet_has_its_own_factory_limit(self):
         shared, own = (named(make(fac_alone=share, quiet="0")[1])["Tank Works"]["build_conditions"] for share in ("0", "0.45"))
@@ -288,6 +288,44 @@ class Factions(unittest.TestCase):
         self.assertEqual(templates["HarrowRovers"]["units"][0]["min_count"], 1)
         self.assertNotIn("HarrowRovers", make(races="legion+bugs")[4])
 
+    def test_early_raiders_leave_by_themselves(self):
+        """Bombers in pairs, for one faction alone"""
+        _, _, factories, platoons, templates = make(races=ALL, **{"exiles.sting": "4"})
+        self.assertIn("Ex Bumblebee Early", named(factories))
+        self.assertFalse({"Lg Bumblebee Early", "Bumblebee Early"} & set(named(factories)))
+        squad = templates["HarrowSting"]["units"][0]
+        self.assertEqual(squad["min_count"], 2)
+        self.assertTrue(squad["unit_types"].endswith("& (Custom6)"), squad["unit_types"])
+        self.assertNotIn("PlanetHighestEnemyArmyThreatRatio", [t["test_type"] for t in named(platoons)["Sting"]["build_conditions"][0]])
+        self.assertNotIn("HarrowSting", make(races=ALL)[4])
+
+    def test_a_land_scout_comes_after_the_first_fabbers(self):
+        """The Exiles' is a tank with radar. It goes scouting before an attack group can take it"""
+        units, _, factories, platoons, templates = make(races=ALL, **{"exiles.spy": "2"})
+        first = named(factories)["Ex Skitter First"]
+        self.assertTrue(units[first["to_build"]]["spec_id"].endswith("meerkat.json"))
+        self.assertGreater(first["priority"], named(factories)["Ex Tank Hands Early"]["priority"])
+        self.assertNotIn("Skitter First", named(factories))
+        spy = named(platoons)["Spy"]
+        self.assertEqual((spy["task_type"], spy["instance_count"]), ("Scout", 2))
+        self.assertGreater(spy["priority"], max(e["priority"] for e in platoons if e["task_type"] == "LandAttack"))
+        self.assertTrue(templates["HarrowSpy"]["units"][0]["unit_types"].endswith("& (Custom6)"))
+        plain = make(races=ALL)
+        self.assertNotIn("HwSpy", plain[0])
+        self.assertNotIn("HarrowSpy", plain[4])
+
+    def test_units_that_see_mines_go_with_a_group(self):
+        """They have no weapon against ground units, so a group of them alone would only die"""
+        for seers, squads in (("0", []), ("1", ["Defense"])):
+            _, _, _, platoons, templates = make(races=ALL, seers=seers)
+            for name in ("HarrowBand", "HarrowCrossing"):
+                rows = [row for row in templates[name]["units"] if "& Recon" in row["unit_types"]]
+                self.assertEqual([row["squad"] for row in rows], squads)
+                self.assertEqual("- Recon" in templates[name]["units"][0]["unit_types"], seers == "1", name)
+            pools = {t["unit_type_string0"] for g in named(platoons)["Band"]["build_conditions"] for t in g if t["test_type"].startswith("UnitPoolCount")}
+            self.assertTrue(pools)
+            self.assertTrue(all(("- Recon" in types) == (seers == "1") for types in pools), pools)
+
     def test_shares_of_units_that_only_a_faction_has(self):
         """0 leaves one out, and a name that isn't in the list stops the build"""
         self.assertNotIn("Ex Stalker", named(self.factories))
@@ -318,9 +356,9 @@ class Factions(unittest.TestCase):
         self.assertEqual(tests("Bg Heavy Hands", guns2="4").count(guns), 2)
 
     def test_advanced_bots_in_place_of_tanks(self):
-        fabbers, factories = (named(part) for part in make(races="exiles", **{"exiles.works2": "bot"})[1:3])
+        fabbers, factories = (named(part) for part in make(races="exiles", **{"exiles.works2": "bot", "exiles.vfab": "2"})[1:3])
         works = fabbers["Ex Heavy Works"]
-        self.assertEqual((works["to_build"], set(works["builders"])), ("HwExBotWorks2", {"HwExBotFab", "HwExBotFab2", "HwExTankFab"}))
+        self.assertEqual((works["to_build"], set(works["builders"])), ("HwExBotWorks2", {"HwExBotFab", "HwExBotFab2", "HwExTankFab", "HwExAirFab"}))
         self.assertIn("Factory & Advanced & Bot", str(works["build_conditions"]))
         self.assertEqual((factories["Ex Slammer"]["builders"], factories["Ex Heavy Hands"]["to_build"]), (["HwExBotWorks2"], "HwExBotFab2"))
         self.assertNotIn("Ex Leveler", factories)

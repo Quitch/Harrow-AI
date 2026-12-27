@@ -53,7 +53,7 @@ class Fabbers:
             groups = [g + [count(WORKS, ">=", 1)] for g in groups]
         if kind == "sea":
             groups = [g + may for g in groups for may in sailing(self.p["lake"], self.p["lake_r"])]
-        return entry(name, key, priority, ANY, [g + [place(key)] for g in groups], n=n, helpers=(0, 3), shared=shared,
+        return entry(name, key, priority, ANY, [g + [place(key)] for g in groups], n=n, helpers=(0, 3), shared=shared, sort="FromMainBase",
                      placement=rules(buffer=buffer, near=near))
 
     def few(self, groups):
@@ -132,15 +132,15 @@ class Fabbers:
             entry("Power Emergency", "HwPower", 940, ANY, [
                 [low, energy_below(p["pw_em_st"]), short, place("HwPower")],
                 [value("CurrentEnergyEfficiency", "<", 0.6), energy_below(0.05), place("HwPower")]], n=p["pw_em_n"], helpers=(0, 3), shared="hw-power",
-                  placement=rules()),
+                  sort="FromMainBase", placement=rules()),
             entry("Power Emergency 2", "HwPower2", 945, ADVANCED, [[energy_below(0.7), short, place("HwPower2")]], n=2, helpers=(2, 6),
                   shared="hw-power2", placement=rules()),
             entry("Power Balance", "HwPower", 941, ANY, [
                 [metal_banked(p["bal_m"]), energy_below(p["bal_e"]), ratio(POWER, EXTRACTORS, "<", p["bal_cap"]), place("HwPower")]], n=p["bal_n"],
-                  helpers=(0, 3), shared="hw-power-bal", placement=rules()),
+                  helpers=(0, 3), shared="hw-power-bal", sort="FromMainBase", placement=rules()),
             entry("Power Ahead", "HwPower", p["pw_pri"], ANY, [
                 [ratio(POWER, EXTRACTORS, "<", p["pw_mex"]), energy_below(0.8), count(EXTRACTORS, ">=", 4), place("HwPower")]], helpers=(0, 2),
-                  shared="hw-power", placement=rules()),
+                  shared="hw-power", sort="FromMainBase", placement=rules()),
         ]) + [
             entry("Geothermal", "GeothermalPlant", 870, ANY, [[yes("CanFindEnergySpotToBuild"), count(EXTRACTORS, ">=", 6)]], n=2, helpers=(0, 2),
                   sort="FromBuilder", placement=rules("FromBaseCenter", 0)),

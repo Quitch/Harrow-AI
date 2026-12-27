@@ -11,9 +11,11 @@ TANKS_2 = "Tank & Advanced & Mobile & Offense & Land"
 BOTS_2 = "Bot & Advanced & Mobile & Offense & Land"
 BOTS = "Bot & Mobile & Offense & Land - AirDefense"
 ROVERS = "Tank & Hover & Basic & Mobile & Offense & Land"
+SPIES = "(Scout | Recon) & Land & Basic & Mobile"
 FLAK_UNITS = "Mobile & Land & AirDefense"
 LAND_UNITS = "Mobile & Land & Offense"
 FIGHTERS = "Fighter & Air & Mobile"
+BOMBERS = "Bomber & Air & Mobile"
 
 
 def make(name, key, priority, builders, groups, n=-1, shared=None, helpers=(0, 0)):
@@ -109,6 +111,7 @@ class Factories:
             return make(name, key, priority, builders, self.busy([tests or [always()]]))
         return [
             make("Skitter", "HwSkitter", 460, TANK, [[count("Scout & Land & Mobile", "<", p["eyes_land"])]], n=1),
+            *([make("Skitter First", "HwSpy", 503, TANK, [[count(FABBERS, ">=", p["spy_fab"]), count(SPIES, "<", p["spy"])]], n=1)] if p["spy"] else []),
             *([make("Stryker", "HwStryker", 455, TANK, [[SEA, count(ROVERS, "<", p["rovers"])]], n=2)] if p["rovers"] else []),
             make("Spinner Sky", "HwSpinner", 435, TANK, [
                 [flown, ratio(FLAK_UNITS, LAND_UNITS, "<", 0.25)], [swarmed, ratio(FLAK_UNITS, LAND_UNITS, "<", 0.5)]], n=3, shared="hw-aa"),
@@ -131,9 +134,11 @@ class Factories:
             *([make("Hummingbird Sea", "HwHummingbird", 503, AIR, [
                 [NO_LAND, count(FIGHTERS, "<", p["sky_sea"]), count(AIR_FABBERS, ">=", 2)]])] if p["sky_sea"] else []),   # only aircraft and ships expand there
             *([make("Hummingbird Early", "HwHummingbird", 502, AIR, [[ENEMY_HERE, count(FIGHTERS, "<", p["wing"]), count(AIR_FABBERS, ">=", 1)]])] if p["wing"] else []),
+            *([make("Bumblebee Early", "HwBumblebee", p["sting_pri"], AIR, [
+                [ENEMY_HERE, count(BOMBERS, "<", p["sting"]), count(AIR_FABBERS, ">=", 1)]])] if p["sting"] else []),
             make("Hummingbird", "HwHummingbird", 420, AIR, [
                 [seen(RAIDERS_AIR), count(FIGHTERS, "<", 8)], [count(FIGHTERS, "<", 2)],
-                [seen(RAIDERS_AIR), ratio(FIGHTERS, "Bomber & Air & Mobile", "<", 1.0)]]),
+                [seen(RAIDERS_AIR), ratio(FIGHTERS, BOMBERS, "<", 1.0)]]),
             make("Bumblebee", "HwBumblebee", 400, AIR, bombs),
             *self.guard_bombers(),
         ]
@@ -144,7 +149,7 @@ class Factories:
         if not p["quiet_bombs"]:
             return []
         return [make("Bumblebee Guard", "HwBumblebee", 415, AIR, [
-            [MANY_PLANETS, enemy_commander("<="), count(EXTRACTORS, ">=", p["quiet_mex"]), count("Bomber & Air & Mobile", "<", p["quiet_bombs"])]])]
+            [MANY_PLANETS, enemy_commander("<="), count(EXTRACTORS, ">=", p["quiet_mex"]), count(BOMBERS, "<", p["quiet_bombs"])]])]
 
     def sea_units(self):
         p = self.p
