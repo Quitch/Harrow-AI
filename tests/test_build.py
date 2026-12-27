@@ -96,8 +96,8 @@ class Options(unittest.TestCase):
     def test_any_fabber_can_raise_an_advanced_factory(self):
         def crew(**given):
             return named(make(races="exiles", **given)[1])["Ex Heavy Works"]["builders"]
-        self.assertEqual(crew(works2="tank"), ["HwExTankFab", "HwExTankFab2"])
-        self.assertEqual(crew(works2="tank", any_fab="1"), ["HwExTankFab", "HwExTankFab2", "HwExBotFab", "HwExAirFab"])
+        self.assertEqual(crew(**{"exiles.any_fab": "0", "exiles.works2": "tank"}), ["HwExTankFab", "HwExTankFab2"])
+        self.assertEqual(crew(**{"exiles.works2": "tank"}), ["HwExTankFab", "HwExTankFab2", "HwExBotFab", "HwExAirFab"])
 
     def test_one_planet_has_its_own_factory_limit(self):
         shared, own = (named(make(fac_alone=share, quiet="0")[1])["Tank Works"]["build_conditions"] for share in ("0", "0.45"))
@@ -328,9 +328,9 @@ class Factions(unittest.TestCase):
         self.assertEqual(tests("Bg Heavy Hands", guns2="4").count(guns), 2)
 
     def test_advanced_bots_in_place_of_tanks(self):
-        fabbers, factories = (named(part) for part in make(races="exiles", **{"exiles.works2": "bot"})[1:3])
+        fabbers, factories = (named(part) for part in make(races="exiles", **{"exiles.works2": "bot", "exiles.vfab": "2"})[1:3])
         works = fabbers["Ex Heavy Works"]
-        self.assertEqual((works["to_build"], set(works["builders"])), ("HwExBotWorks2", {"HwExBotFab", "HwExBotFab2", "HwExTankFab"}))
+        self.assertEqual((works["to_build"], set(works["builders"])), ("HwExBotWorks2", {"HwExBotFab", "HwExBotFab2", "HwExTankFab", "HwExAirFab"}))
         self.assertIn("Factory & Advanced & Bot", str(works["build_conditions"]))
         self.assertEqual((factories["Ex Slammer"]["builders"], factories["Ex Heavy Hands"]["to_build"]), (["HwExBotWorks2"], "HwExBotFab2"))
         self.assertNotIn("Ex Leveler", factories)

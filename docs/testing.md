@@ -1821,6 +1821,52 @@ The Exiles take the first line. It helps on every map, from +1% on Outreach to +
 
 By map: Fractured Islands 70%, Shard 54%, Pacific 48%, Skaro 47%, Riptide 35%, Meso and Outreach 32%, Bayrange 30%.
 
+**Series fe18** (the Exiles with `hands2=3`; the same eight maps and limits): **41%** over 249 counted games. The other seven were stopped for memory.
+
+| Change | Settings | Score, ±5% | Lead, ±0.12 | Chance at ten minutes, ±4% |
+|---|---|---|---|---|
+| Twice the Meerkats | `more=Meerkat:0.16` | +7% | +0.13 | -2.5% |
+| No battle fabbers beyond the ordinary ones | `vfab=0` | +7% | +0.09 | +2.2% |
+| Any fabber may raise an advanced factory | `any_fab=1` | +4% | +0.07 | +4.8% |
+| The advanced tank factory, not the bot factory | `works2=tank any_fab=1` | +4% | +0.01 | -0.7% |
+| Default task for extractors from ten on | `mine_safe=10` | +1% | +0.07 | +2.8% |
+| At least five helpers on it | `adv_lo=5` | +1% | -0.04 | -2.0% |
+| More fabbers | `fab_early=9 fab_free=9 fab_max=14` | +1% | +0.06 | -1.6% |
+| Ships attack alone | `fleet_min=1 fleet_pool=1` | -1% | +0.06 | +2.7% |
+| Five advanced fabbers, not three | `hands2=5` | -3% | -0.09 | -5.5% |
+| Four fighters early | `wing=4` | -4% | -0.09 | -5.4% |
+
+No change stands out. The first three are above zero by most measures, and `mine_safe=10` had +11% ±7 and +9% ±14 before, so these four go into the next base (e10), and the next series shows what they bring together.
+
+**What the two armies do, from seven games recorded in the client with positions** (e9 against Q-Uber on Outreach, Skaro, Meso, and Bayrange). A side's own third is where its own home is more than twice as near as the enemy's.
+
+| Seconds | Harrow's army: own third, middle, their third | Q-Uber's |
+|---|---|---|
+| 200 to 300 | 91%, 8%, 2% | 54%, 41%, 5% |
+| 300 to 400 | 71%, 25%, 3% | 44%, 39%, 17% |
+| 400 to 500 | 64%, 27%, 9% | 46%, 38%, 16% |
+| 700 to 800 | 67%, 28%, 5% | 57%, 38%, 5% |
+
+So the fights are at Harrow's home. Up to 500 s, a fabber in its own third dies there 13 times in 100 minutes with Harrow, and 3 times with Q-Uber. Harrow knows the enemy at 139 s (median of 16 short games). After that the pool is empty in half to
+nine tenths of the checks, and Q-Uber's army is too strong for the odds (`beh_band=1.2`) in a tenth to a third of them. A scout on land (`eyes_land=1`) knows no sooner, 134 s. A bot factory first (`first=bot`) knows at 125 s, and leaves a third of the army at 300 s.
+
+**The mix of units isn't the reason.** Twenty mixes of basic units with 8% Meerkats met the mix that Q-Uber's Exiles have standing at 600 s, and the one at 780 to 960 s, on the bench, 8,000 metal a side, six fights for each number, with a standard error of 0.07:
+
+| Mix | against the army at 600 s | at 780 to 960 s |
+|---|---|---|
+| **what Harrow builds: 46% Bolts, 24% Tins, 10% Roamers, 6% Hunters, 6% Cubs** | **+0.11** | **+0.36** |
+| Bolts | -0.03 | +0.07 |
+| Bolts and Cubs, half and half | -0.13 | -0.02 |
+| Tins and Hunters | -0.20 | +0.25 |
+| Bolts, Tins, and Hunters | -0.25 | +0.24 |
+| Cubs | -0.33 | -0.24 |
+| Bolts and Tins | -0.51 | -0.20 |
+| Tins | -0.52 | -0.28 |
+| Hunters | -0.67 | -0.23 |
+| Hellnews | -0.82 | -0.75 |
+
+The other eleven lie between these. But 13% of what Harrow's land army costs is flak that isn't in the mix, against 7 to 9% on the other side.
+
 ### Legion on Orbital maps
 
 l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3

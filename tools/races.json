@@ -213,16 +213,14 @@
       "adv_one": 26,
       "rovers": 4,
       "mine_pri": 872,
+      "mine_safe": 10,
+      "vfab": 0,
+      "any_fab": 1,
       "lone": 1,
       "sea_max": 2,
       "sea_share": 0.25
     },
     "fights": "Tank & AirDefense & Advanced & Land & Mobile & Custom6",
-    "masters": {
-      "HwBotWorks2": [
-        "HwTankFab"
-      ]
-    },
     "extractors": {
       "BasicMetalExtractor": "ExilesBasicMetalExtractor",
       "AdvancedMetalExtractor": "ExilesAdvancedMetalExtractor"
@@ -301,7 +299,7 @@
         "priority": 465,
         "types": "Tank & Recon & Basic & Mobile",
         "others": "(Tank | Bot) & Mobile & Offense & Land",
-        "below": 0.08
+        "below": 0.16
       },
       {
         "name": "Stalker",
