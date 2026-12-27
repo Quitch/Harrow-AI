@@ -73,7 +73,7 @@ def main(argv=None):
     ap.add_argument("--jobs", type=int, default=9)
     ap.add_argument("--draw", default="3600")
     ap.add_argument("--port", type=int, default=40000)
-    ap.add_argument("--wall", type=int, default=3600, help="seconds of real time after which a game is void")
+    ap.add_argument("--wall", type=int, default=7200, help="seconds of real time after which a game is void")
     ap.add_argument("--race", default="", help="@legion, @bugs, or @exiles: both sides play it")
     ap.add_argument("--counted", action="store_true", help="the accept maps: play these once for each version, and never tune on them")
     ap.add_argument("--show", action="store_true", help="only print the results so far")
