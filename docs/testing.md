@@ -1865,7 +1865,19 @@ nine tenths of the checks, and Q-Uber's army is too strong for the odds (`beh_ba
 | Hunters | -0.67 | -0.23 |
 | Hellnews | -0.82 | -0.75 |
 
-The other eleven lie between these. But 13% of what Harrow's land army costs is flak that isn't in the mix, against 7 to 9% on the other side.
+The other eleven lie between these. A second bench took one kind out of Harrow's mix at a time, doubled one, or changed the share of Meerkats to 4 or 14%, eight fights each: every variant is at -0.14 to +0.12 and +0.20 to +0.39. So any mix of several kinds will do,
+and at equal cost Harrow's army beats Q-Uber's. Meerkats that go with a group (`seers=1`) did as well there as Meerkats in the line.
+
+**Harrow has the metal and not the energy.** What the extractors give and what each side turns into units, metal a second on Bayrange, Skaro, Meso, Shard, Outreach, and Riptide (fe18, 186 games):
+
+| Seconds | 300 | 420 | 540 | 660 | 780 | 900 | 1,080 |
+|---|---|---|---|---|---|---|---|
+| Harrow: income, used | 79, 74 | 117, 102 | 145, 129 | 164, 149 | 174, 158 | 181, 166 | 191, 174 |
+| Q-Uber: income, used | 75, 71 | 117, 104 | 154, 147 | 181, 179 | 209, 206 | 234, 232 | 267, 277 |
+
+In eight debug games of e10, Harrow's energy store is empty in 13 to 23% of the checks from 300 to 720 s and in half of them after that, and its metal store runs over in up to half of the checks at 480 s and from 780 s on. Both sides have about the same number of power plants (17.2 and
+15.8 at 780 s). But Harrow has 4.9 radars and 7.4 Meerkats standing then, and Q-Uber no radar and 1.8 Meerkats. Each of them uses 150 energy a second, 1,850 a second together against 270. That is a fifth of Harrow's power, and what a factory needs to turn 41 metal a second into units.
+A radar costs 200 metal, and Legion's and the Bugs' use 300 energy a second. Series fe19 tests fewer of both.
 
 ### Legion on Orbital maps
 
