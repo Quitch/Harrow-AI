@@ -2144,7 +2144,15 @@ What differs between the Exiles' won and lost games, from the unit counts of fe1
 rest it walks (up to 36%) and stands. It's the same with the Bugs (12 games: 71%, 64%, and 39% against 82%, 74%, and 69%), and it was so with the base game in m2b. What it isn't: the engine's check that makes a Commander drop its build when a known enemy is near the base
 ([Queller-AI #466](https://github.com/Quitch/Queller-AI/pull/466)). That cost Harrow's Commander 3 to 5% of the metal it built with, and as much of Q-Uber's, and the Commander builds as little when no enemy has been near for five minutes.
 At the same time Harrow owns more builders: 127 metal a second of build power against 84 from 180 to 360 s. At work are 51 and 42. So the Exiles pay for fabbers that stand around or die.
-`com_fac` and `com_pw` give the Commander land factories and power plants of its own to build where it stands. Series fe24 tests them together with fewer fabbers.
+`com_fac` and `com_pw` give the Commander land factories and power plants of its own to build where it stands. Five recorded games of each version to 600 s, on Meso, Outreach, Skaro, Amplus, and Bayrange:
+
+| Harrow's Commander builds, share of the time | 0 to 60 s | 60 to 180 s | 180 to 360 s | 360 to 600 s |
+|---|---|---|---|---|
+| e13 | 51% | 67% | 44% | 63% |
+| `sting=4 com_fac=1 com_pw=1` | 56% | 69% | 56% | 39% |
+| the same, and it doesn't help fabbers (`lend_com=0`) | 64% | 70% | 72% | 59% |
+
+So it's busier from 180 to 360 s without the helping, and not later. Five games are few, so the series decides. Series fe24 tests the third line together with fewer fabbers.
 
 ### Legion on Orbital maps
 
