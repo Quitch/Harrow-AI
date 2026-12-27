@@ -2038,6 +2038,9 @@ Small groups on the bench, against what Q-Uber has in the field at 330 s (38% Bo
 
 One kind of support at up to a fifth costs nothing, and all of them together lose the fight. The bench with 8,000 metal against the army of 600 s didn't show this: there the full mix was the best. The new option `core=0.25` lets support units be a quarter of the land army together.
 
+**Submarines go with Harrow's losses, but the fleet isn't the reason.** Within each map and start place of fe16 to fe21 (1,038 games), each thousand metal that Q-Uber has put into Scillas by 420 s goes with 12% ±1.4 fewer points for Harrow, and each thousand in Crocs with 5% ±1.2.
+On the bench (3,500 metal a side, six places, both seats) Harrow's fleet of Crocs and Mortars beats Q-Uber's by +0.54 and Scillas alone by +0.76. With a quarter or a half of Scillas in it, it gets +0.26 and -0.06 against Q-Uber's. So the mix of ships stays.
+
 ### Legion on Orbital maps
 
 l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3
