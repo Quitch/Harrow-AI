@@ -2075,6 +2075,32 @@ The bench was right about the support units. The first three gain more than anyt
 
 By map: Pacific 88%, Kelvin 84%, Fractured Islands 75%, Clutch II 69%, Shard 63%, Amplus 47%, Outreach 44%, Gargantuan 34%, Riptide 31%, Bayrange 25%, Skaro 23%, Meso 22%.
 
+**e13's Hybrid milestone** against Q-Uber (the same twelve maps, 48 games up to 60 minutes): **not reached, 24 of 47, 51%**. One game was void. Harrow won 19 of the 29 games that ended within 24 minutes and 5 of the 18 longer ones, so the series that stopped at 25 minutes hid the weakness.
+In the 13 long games that it lost, means of Harrow and Q-Uber:
+
+| Minute | Basic extractors | Advanced extractors | Land army, thousands of metal | Advanced factories |
+|---|---|---|---|---|
+| 9 | 17.9, 19.4 | 0, 0.5 | 6.8, 5.8 | 0, 1.0 |
+| 12 | 21.5, 21.9 | 0, 3.2 | 10.0, 10.4 | 0, 1.3 |
+| 15 | 23.5, 20.2 | 0, 6.5 | 13.7, 14.7 | 0, 1.7 |
+| 18 | 23.5, 22.1 | 0.1, 9.2 | 16.5, 19.8 | 0.1, 2.1 |
+| 24 | 20.2, 29.2 | 0.6, 14.7 | 14.7, 32.4 | 0.2, 4.2 |
+
+They are even until 15 minutes, and then Q-Uber's advanced extractors decide. Harrow's advanced factory waits for 34 extractors, and an even game never brings them.
+
+**Every faction has its advanced factory late.** Median times in seconds over the games of at least 20 minutes, and the share of the games that got that far:
+
+| Games that Harrow lost to Q-Uber | 28 extractors | Harrow's first advanced factory | Q-Uber's | Harrow's fifth advanced extractor | Q-Uber's |
+|---|---|---|---|---|---|
+| Base game, m2d's counted series | 963, 76% | never, 38% | 453, all | never, 23% | 693, all |
+| Legion, l5's milestones | 871, 85% | 1,561, 57% | 633, all | never, 46% | 963, all |
+| Bugs, b4's milestones | 1,140, 60% | never, 30% | 901, all | never, 15% | 1,231, all |
+| Exiles, e13's milestone | never, 44% | never, 22% | 511, all | never, 16% | 871, all |
+
+In the games that Harrow won it was late too: 991 to 1,982 s, 360 to 1,100 s after the 28th extractor. The price isn't what holds it up. Free metal spots and basic factories have a higher priority, so a fabber only looks at the advanced factory when nothing else is left to build.
+Two options answer that: `adv_up` raises the factory above both, and `adv_works` starts one from a number of basic factories on, however few extractors there are. `adv_up=65` had -8% ±8 with Legion in series fl2, whose games stopped at 35 minutes, and starting at 16 to 24 extractors cost points in most series,
+all of them with games that were cut short. Series fe23 tests both, in games of up to 50 minutes.
+
 ### Legion on Orbital maps
 
 l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3
