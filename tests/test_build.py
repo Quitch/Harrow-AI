@@ -299,6 +299,16 @@ class Factions(unittest.TestCase):
         self.assertNotIn("PlanetHighestEnemyArmyThreatRatio", [t["test_type"] for t in named(platoons)["Sting"]["build_conditions"][0]])
         self.assertNotIn("HarrowSting", make(races=ALL)[4])
 
+    def test_basic_factories_open_the_way_to_an_advanced_one(self):
+        """An even game may never bring the extractors that it asks for otherwise"""
+        plain, more = (named(make(**given)[1])["Heavy Works"]["build_conditions"] for given in ({}, {"adv_works": "12"}))
+        added = [group for group in more if group not in plain]
+        self.assertEqual(len(more) - len(plain), len(added))
+        self.assertTrue(added)
+        for group in added:
+            self.assertTrue(any(test.get("value0") == 12 and "Factory" in test["unit_type_string0"] for test in group))
+            self.assertFalse(any("MetalProduction" in test.get("unit_type_string0", "") for test in group))
+
     def test_support_waits_for_fighters(self):
         """Together, not each kind for itself. Flak against a fleet of aircraft doesn't wait"""
         plain, limited = (named(make(races=ALL, **given)[2]) for given in ({"exiles.core": "0"}, {}))
