@@ -51,9 +51,9 @@ PARAMS = {
     "rain": 20, "fleet_min": 2, "fleet_pool": 3, "lake": 0.1, "lake_r": 0.3,
     # crossing to other planets
     "away_n": 12, "cross": 8, "cross_home": 60, "cross_go": 20, "cross_keep": 1.5, "cross_r": 1.0, "cross_min": 3, "cross_n": -1,
-    # cross_in: units go only to a planet that matters more, and one with an enemy on it sends some only below this threat ratio. Without it two planets send
-    # each other the same units for ever. Their gates stay linked, and an army that stands idle on a third planet can't come through
-    "cross_in": 0.0,
+    # cross_in: units go only to a planet that matters more, and one with an enemy on it sends some only below the threat ratio cross_safe. Without it two
+    # planets send each other the same units for ever. Their gates stay linked, and an army that stands idle on a third planet can't come through
+    "cross_in": 0, "cross_safe": 0.5, "cross_in_of": "",
     # other planets and orbit
     "ferry": 4, "ferry_safe": 80, "ferry_tank": 1, "ferry_fab": 3, "pad_soon": 6, "pad_pri": 871, "pad_sf": 2, "pad_mex": 20, "pad_fac": 4, "pad_back": 1, "crowd": 1, "crowd_fac": 3,
     "gas": 8, "gas_mex": 24, "gas_fac": 8, "gate_any": 2, "gate_mex": 8, "gate_first": 1, "gate_pri": 985, "gate_help": 4, "orb_lead": 0, "orb_free": 40, "sky": 48,
@@ -165,7 +165,7 @@ def shares(text):
 def tree(params, factions):
     """What lists() gives, with the factions' entries in it"""
     races = params["races"].split("+") if params["races"] else ()
-    for option in ("rovers", "lone", "sting", "spy", "silo"):   # the platoons are shared, so a rule that only some factions have is limited to their units
+    for option in ("rovers", "lone", "sting", "spy", "silo", "cross_in"):   # the platoons are shared, so a rule that only some factions have is limited to their units
         if not params[option]:
             params = {**params, option + "_of": " | ".join(RACES[race]["mark"] for race in races if {**RACES[race]["params"], **factions[race]}.get(option))}
     units, fabbers, factories, platoons, templates = lists(params)

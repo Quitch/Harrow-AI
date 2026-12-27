@@ -288,6 +288,17 @@ class Factions(unittest.TestCase):
         self.assertEqual(templates["HarrowRovers"]["units"][0]["min_count"], 1)
         self.assertNotIn("HarrowRovers", make(races="legion+bugs")[4])
 
+    def test_one_faction_crosses_inwards_only(self):
+        """The platoons are shared, so each group stands there twice: as it was for the others, and stricter for the one whose Commander has the mark"""
+        plain, own = (named(make(races=ALL, **more)[3])["Crossing Now"]["build_conditions"] for more in ({"bugs.cross_in": "0"}, {}))
+        self.assertNotIn("OtherPlanetNeedsLandUnitAssistance", str(plain))
+        marks = [[t for t in group if "Custom2" in t.get("unit_type_string0", "")] for group in own]
+        self.assertTrue(all(len(mark) == 1 for mark in marks))
+        for group, (mark,) in zip(own, marks):
+            self.assertEqual(mark["compare0"] == ">=", "OtherPlanetNeedsLandUnitAssistance" in [t["test_type"] for t in group])
+            if mark["compare0"] == "<":
+                self.assertIn([t for t in group if t is not mark], plain)
+
     def test_early_raiders_leave_by_themselves(self):
         """Bombers in pairs, for one faction alone"""
         _, _, factories, platoons, templates = make(races=ALL, **{"exiles.sting": "4"})

@@ -113,10 +113,16 @@
       "air_fab": 5,
       "pw_mex": 0.7,
       "umb_com": 2,
-      "umb": 0.1,
-      "sky": 24,
+      "umb": 0,
+      "umb_max": 0,
+      "umb_mex": 30,
+      "sky": 6,
       "quiet": 0,
-      "quiet_com": 0
+      "quiet_com": 0,
+      "core": 0.25,
+      "sea_max": 2,
+      "sea_share": 0.25,
+      "cross_in": 1
     },
     "without": {
       "HwFabs2": " - Amphibious",

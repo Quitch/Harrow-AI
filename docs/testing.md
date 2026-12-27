@@ -218,6 +218,7 @@ With a faction, both sides play it:
 | l5 | Legion | Q-Uber | Land | 41-7 | 85% | Held |
 | l5 | Legion | Q-Uber | Hybrid | 34-14 | 71% | Held |
 
+- **b5** is b4 with the changes that series fb6 found on Orbital maps: units cross only to a planet that matters more (`cross_in=1`), less in orbit (`umb=0 umb_max=0 umb_mex=30 sky=6`), fewer ships (`sea_max=2 sea_share=0.25`), and fewer support units early (`core=0.25`).
 - **b4** is b3 with the changes that series fb5 found on Orbital maps: no radars (`radar_mex=99`), no quiet home (`quiet=0`), Legion's settings for orbit (`umb_com=2 umb=0.1 sky=24`), and more air fabbers and power (`air_fab=5 pw_mex=0.7`).
   It scores 78% over the 144 games. Its weakest maps are Duelist System (half a point of six), Riptide, and Meso (one of four each). Seven Orbital games had no result the first time, because the computer ran out of memory, and were played again.
   Tree SHA-256 `88a4b4247e6ba1643d2ae4968ef910a0ab238d1cea8d0be695d829d180f214d6` for `build.py races=legion+bugs`. That tree is l5 with 153 entries more (70 for fabbers, 31 for factories, and 52 unit names), all of them the Bugs' own. Nothing that a base-game or
@@ -2321,6 +2322,25 @@ Q-Uber's units only ever cross to the planet with the Commanders.
 `cross_in` ends this. A group crosses only to a planet that matters more than its own (`OtherPlanetNeedsLandUnitAssistance` sees no other when the planet has a request itself), and a planet with an enemy on it sends some only below that threat ratio. With `cross_in=0.5`, 284 units crossed towards planet 0 on the same map up to 1,050 s, and four away from it.
 
 A test of the launchers alone (`silo=8 silo_mex=40 guard_all=45`, six games) changed nothing: Experiencia was won at 21 minutes before a launcher was due, and Basilica and EVAK-TWO were lost with 15 to 28 extractors against 30 to 38 at ten minutes.
+
+**Series fb6** (the Bugs' version b4; the eight Orbital maps up to 2,700 s, an undecided game as half a point): **68%** over 128 games, 80 won, 35 lost, and 13 undecided. The best map is Scarred Sands (75%), and the worst Duelist System (53%).
+
+| Change | Settings | Score, ±8% | Won | Lost | Undecided |
+|---|---|---|---|---|---|
+| Less in orbit: no Umbrellas but the Commander's, and fewer fighters | `umb=0 umb_max=0 umb_mex=30 sky=6` | +7% | +9% | -5% | -5% |
+| **Units cross only to a planet that matters more** | `cross_in=1` | +5% | +6% | -5% | -2% |
+| Fewer ships | `sea_max=2 sea_share=0.25` | +5% | +3% | -8% | +5% |
+| Fewer support units early | `core=0.25` | +4% | +3% | -5% | +2% |
+| Fighters before more air fabbers | `wing=4` | +2% | 0% | -5% | +5% |
+| One air fabber, and more bomber raids | `air_fab=1 dive=2` | +1% | 0% | -2% | +2% |
+| Extractors only where it is safe | `mine_safe=10` | -5% | 0% | +11% | -11% |
+| Fewer fabbers | `fab_early=3 fab_free=3 fab_max=5` | -7% | -9% | +5% | +5% |
+
+No change stands out from chance by itself. The first two together won 24 of 32 games, lost 6, and left 2 undecided (78%). For `cross_in` there is also a mechanism that the recordings show. The Bugs take the first four lines, which is version b5.
+Its milestone on new games decides whether that holds.
+
+At 20 minutes Harrow's army is worth 59 to 75 thousand of metal against 21 to 32 thousand, and still more than a third of the games isn't won. A minute before the end Harrow had at least 1.5 times the enemy's army in four of the 35 lost games (three of them on Experiencia) and in seven of the 13 undecided ones.
+On Experiencia it lost with 418 thousand against 44: the Commander died in a minute in which eight other units were lost, so the army wasn't there. The headless server's script can't read where a unit stands, so this needs recordings from the client.
 
 ## Settings of the recent versions
 
