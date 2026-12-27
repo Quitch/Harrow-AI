@@ -78,7 +78,8 @@ class Fabbers:
             ready.append([MANY_PLANETS, count(EXTRACTORS, ">=", p["adv_all"] // 2), count_all(EXTRACTORS, ">=", p["adv_all"])])
         if p["quiet_adv"]:
             ready.append(self.calm_home + [count(EXTRACTORS, ">=", p["quiet_adv"])])
-        return entry(name, key, priority, MASTERS[key], [g + r + [place(key)] for g in groups for r in ready], n=n, helpers=(p["adv_lo"], 8), shared=shared,
+        who = MASTERS[key] + ([b for b in ("HwTankFab", "HwBotFab", "HwAirFab") if b not in MASTERS[key]] if p["any_fab"] else [])
+        return entry(name, key, priority, who, [g + r + [place(key)] for g in groups for r in ready], n=n, helpers=(p["adv_lo"], 8), shared=shared,
                      placement=rules(buffer=5))
 
     # --- the opening

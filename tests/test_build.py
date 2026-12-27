@@ -93,6 +93,12 @@ class Options(unittest.TestCase):
         for kind in ("Emergency", "Balance", "Ahead"):
             self.assertLess(names.index("Harrow Power %s Beside" % kind), names.index("Harrow Power " + kind))
 
+    def test_any_fabber_can_raise_an_advanced_factory(self):
+        def crew(**given):
+            return named(make(races="exiles", **given)[1])["Ex Heavy Works"]["builders"]
+        self.assertEqual(crew(works2="tank"), ["HwExTankFab", "HwExTankFab2"])
+        self.assertEqual(crew(works2="tank", any_fab="1"), ["HwExTankFab", "HwExTankFab2", "HwExBotFab", "HwExAirFab"])
+
     def test_one_planet_has_its_own_factory_limit(self):
         shared, own = (named(make(fac_alone=share, quiet="0")[1])["Tank Works"]["build_conditions"] for share in ("0", "0.45"))
         self.assertEqual((len(shared), len(own)), (1, 2))
