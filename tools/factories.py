@@ -12,6 +12,7 @@ BOTS_2 = "Bot & Advanced & Mobile & Offense & Land"
 BOTS = "Bot & Mobile & Offense & Land - AirDefense"
 ROVERS = "Tank & Hover & Basic & Mobile & Offense & Land"
 HOUNDS = "Tank & Heavy & Basic & Mobile & Offense & Land"
+SPIES = "(Scout | Recon) & Land & Basic & Mobile"
 FLAK_UNITS = "Mobile & Land & AirDefense"
 LAND_UNITS = "Mobile & Land & Offense"
 FIGHTERS = "Fighter & Air & Mobile"
@@ -110,6 +111,7 @@ class Factories:
             return make(name, key, priority, builders, self.busy([tests or [always()]]))
         return [
             make("Skitter", "HwSkitter", 460, TANK, [[count("Scout & Land & Mobile", "<", p["eyes_land"])]], n=1),
+            *([make("Skitter First", "HwSpy", 503, TANK, [[count(FABBERS, ">=", p["spy_fab"]), count(SPIES, "<", p["spy"])]], n=1)] if p["spy"] else []),
             *([make("Stryker", "HwStryker", 455, TANK, [[SEA, count(ROVERS, "<", p["rovers"])]], n=2)] if p["rovers"] else []),
             *([make("Inferno Early", "HwInferno", 501, TANK, [[count(FABBERS, ">=", p["hound_fab"]), count(HOUNDS, "<", p["hounds"])]], n=1)] if p["hounds"] else []),
             make("Spinner Sky", "HwSpinner", 435, TANK, [

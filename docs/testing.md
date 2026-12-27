@@ -1948,6 +1948,26 @@ and the ones that are won 19.9 against 14.2. The 48 undecided ones are even at 7
 
 **What kills the fabbers,** in six games recorded in the client with a reading every five seconds, on Meso, Bayrange, and Outreach up to 540 s: Harrow lost 43, and Q-Uber 13. Of Harrow's, 25 fell to land units, seven to fighters (air fabbers), six to ships, and five to bombers. Fourteen of the 43 died to Hellnews (`tank_wheel`: 115 metal, speed 20, range 30), more than to any other unit. Q-Uber builds them one by one from about 100 s on, and each walks straight across: about 90 to 130 s after it's built, it's 1,000 from home. Harrow gave them up in fe9, because they are the worst unit in a line of battle. Its Bolts and Tins (speeds 10 and 14) don't get to a fabber in time. The deaths "with nothing near" of the older recordings came from their step of 27 s.
 
+**Early raiders of its own don't help Harrow.** With `hounds=5` a tank factory builds a Hellnew after the third fabber whenever fewer than five are standing, and each leaves for the enemy by itself. With `sting=4` the first four bombers raid in pairs. Four games up to 480 s on Bayrange and Outreach, from both seats:
+
+- 98 Hellnews were built, 11 thousand metal, and 82 were lost. Most met Q-Uber's army 200 to 500 from home, about 40 s after they were built. Only a quarter came farther than 800, and they killed one fabber. Q-Uber's own Hellnews get through, because Harrow's army stands at home at that time.
+- The bombers killed five of the eight fabbers that Q-Uber lost.
+- Harrow lost 18 fabbers, 4.5 a game, against 5.2 a game without the raiders. None of them died to a Hellnew.
+
+So `hounds` stays off, and `sting` goes into the next series.
+
+**Harrow's army leaves home when its first scout has seen the enemy, and that is late.** 17 recorded games against Q-Uber's Exiles, medians, in seconds:
+
+| | First unit within 600 of the enemy's first factory | Third fighter farther than 250 from home |
+|---|---|---|
+| Meso, Outreach, and Skaro: Harrow, Q-Uber | 250, 130 | 268, 172 |
+| Bayrange: Harrow, Q-Uber | 90, 113 | 187, 144 |
+
+An enemy raider at Harrow's base doesn't start its attacks: on the first three maps up to 48 units stood at home until a Dragonfly had come near the enemy. The scout comes from the first air factory, which stands at 125 to 272 s on the land-and-water maps, and Q-Uber's at 95 to 100 s (medians of fe19).
+
+Still, it doesn't decide the games. Within each map and start place of fe17, fe18, and fe19, the half of the games with the earlier scout has the same score as the other half (-1%, +10%, and -8%, each ±6), and an air factory before the second land factory (`air_pri=872`) cost 12% ±7 in fe16.
+A land scout is the cheap way to try: `spy=2` builds two Meerkats after the third fabber and sends them out alone. In three games they came near the enemy at 158 to 221 s, and the army left 30 to 80 s after that. It goes into the next series as well.
+
 ### Legion on Orbital maps
 
 l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3
@@ -2091,6 +2111,20 @@ So Harrow is ahead on average, and has three times the fabbers. Two things stand
   30% at 1,200 to 1,500 s. One game on EVAK-TWO ended with 187 radars. Q-Uber's Bugs have none until 1,500 s.
 
 In the three draws on Duelist System nothing changes on the ground after 1,800 s: each side holds its own planet. Series fb5 tests both points, with the changes that helped Legion on Orbital maps.
+
+**Series fb5** (`races=bugs`; the eight Orbital maps up to 2,700 s, an undecided game as half a point): **60%** over 109 counted games. Sixteen were stopped for memory, ten of them on Experiencia. Lead is the logarithm of the ratio of extractors and armies at 900 and 1,200 s.
+
+| Change | Settings | Score, ±8% | Lead, ±0.17 | Chance at ten minutes, ±4.7% |
+|---|---|---|---|---|
+| **No radar but the first** | `radar_mex=99` | **+14%** | +0.31 | +9.2% |
+| No quiet home | `quiet=0` | +11% | +0.03 | +1.1% |
+| Umbrellas for the Commander and fighters in orbit, as Legion has them | `umb_com=2 umb=0.1 sky=24` | +5% | +0.16 | +1.7% |
+| Five air fabbers, and more power | `air_fab=5 pw_mex=0.7` | +4% | +0.14 | +6.0% |
+| Hover tanks for raids | `rovers=4` | 0% | +0.09 | +3.6% |
+| Extractors before factories | `mine_pri=872` | -5% | +0.07 | +5.0% |
+| An advanced factory at 28 extractors in all | `adv_all=28` | -5% | -0.12 | -0.5% |
+
+The Bugs take the first four lines, which is version b4.
 
 ## Settings of the recent versions
 

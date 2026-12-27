@@ -38,6 +38,7 @@ class Platoons:
         self.flak = "Land & AirDefense" + mine
         self.prowlers = "Bot & Basic & Land & Offense" + mine + " - Heavy - Artillery - AirDefense - SelfDestruct - Scout - Construction"
         self.scouts = {"Land": "Scout & Land" + mine, "Air": "Scout & Air" + mine}
+        self.spies = "(Scout | Recon) & Land & Basic" + mine + (" & (%s)" % params["spy_of"] if params["spy_of"] else "")
         self.fighters = "Fighter & Air" + mine
         self.bombers = "Bomber & Air" + mine
         self.stingers = self.bombers + (" & (%s)" % params["sting_of"] if params["sting_of"] else "")
@@ -70,6 +71,8 @@ class Platoons:
         one.update({name: squad for option, name, squad in options if p[option]})
         if p["sting"] or p["sting_of"]:
             one["HarrowSting"] = row(self.stingers, p["sting_n"], p["sting_n"] + 2)
+        if p["spy"] or p["spy_of"]:
+            one["HarrowSpy"] = row(self.spies, 1, 1)
         if p["eye_wing"]:
             one["HarrowEyeWing"] = row(self.fighters, 1, 1)
         if p["raid"]:
@@ -122,7 +125,9 @@ class Platoons:
     def scouting(self):
         # the Bugs have no scout that swims or flies, and an army that has seen nothing doesn't attack
         wing = [form("Eye Wing", "HarrowEyeWing", 270, "Scout", [[pool(self.fighters, ">=", 1), count("Scout & Mobile", "<", 1)]], n=self.p["eye_wing"])] if self.p["eye_wing"] else []
-        return wing + [form("Eye " + k, "HarrowEye" + k, 200, "Scout", [[pool(types, ">=", 1)]]) for k, types in self.scouts.items()]
+        # ahead of the attack groups, which would take a unit with radar along
+        spies = [form("Spy", "HarrowSpy", 326, "Scout", [[pool(self.spies, ">=", 1)]], n=self.p["spy_n"])] if self.p["spy"] or self.p["spy_of"] else []
+        return wing + spies + [form("Eye " + k, "HarrowEye" + k, 200, "Scout", [[pool(types, ">=", 1)]]) for k, types in self.scouts.items()]
 
     def air(self):
         support = check("CanProvideAirSupportWithPoolUnits", string0="fighter_attack", string1=SKY, string2=SKY, unit_type_string0="Mobile | Structure")

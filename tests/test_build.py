@@ -301,6 +301,21 @@ class Factions(unittest.TestCase):
             self.assertNotIn("PlanetHighestEnemyArmyThreatRatio", tests)
         self.assertFalse({"HarrowHounds", "HarrowSting"} & set(make(races=ALL)[4]))
 
+    def test_a_land_scout_comes_after_the_first_fabbers(self):
+        """The Exiles' is a tank with radar. It goes scouting before an attack group can take it"""
+        units, _, factories, platoons, templates = make(races=ALL, **{"exiles.spy": "2"})
+        first = named(factories)["Ex Skitter First"]
+        self.assertTrue(units[first["to_build"]]["spec_id"].endswith("meerkat.json"))
+        self.assertGreater(first["priority"], named(factories)["Ex Tank Hands Early"]["priority"])
+        self.assertNotIn("Skitter First", named(factories))
+        spy = named(platoons)["Spy"]
+        self.assertEqual((spy["task_type"], spy["instance_count"]), ("Scout", 2))
+        self.assertGreater(spy["priority"], max(e["priority"] for e in platoons if e["task_type"] == "LandAttack"))
+        self.assertTrue(templates["HarrowSpy"]["units"][0]["unit_types"].endswith("& (Custom6)"))
+        plain = make(races=ALL)
+        self.assertNotIn("HwSpy", plain[0])
+        self.assertNotIn("HarrowSpy", plain[4])
+
     def test_units_that_see_mines_go_with_a_group(self):
         """They have no weapon against ground units, so a group of them alone would only die"""
         for seers, squads in (("0", []), ("1", ["Defense"])):

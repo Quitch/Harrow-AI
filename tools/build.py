@@ -38,6 +38,8 @@ PARAMS = {
     # seers: units that see mines go with the attack groups, and never alone
     "lone": 0, "lone_of": "", "seers": 0,
     # sting: early bombers that raid in groups of sting_n, before there are enough for rain
+    # spy: land scouts right after the first spy_fab fabbers. The army has no target before a scout has been at the enemy's
+    "spy": 0, "spy_fab": 3, "spy_n": 2, "spy_of": "",
     "sting": 0, "sting_n": 2, "sting_pri": 501, "sting_of": "",
     # hounds: fast heavy tanks after the first hound_fab fabbers. Each raids by itself, whatever the odds against the whole enemy army
     "hounds": 0, "hound_n": 1, "hound_fab": 3, "hounds_of": "",
@@ -86,7 +88,7 @@ def lists(params, quiet=0):
     platoons get where the parameters have it off, for a faction without a quiet home in a tree whose platoons know one"""
     groups = Platoons(drop_unused({**params, "quiet": params["quiet"] or quiet}))
     params = drop_unused(params)
-    return unit_map(bool(params["races"]), bool(params["yard"])), Fabbers(params).entries(), Factories(params).entries(), groups.entries(), groups.templates()
+    return unit_map(bool(params["races"]), bool(params["yard"]), bool(params["spy"])), Fabbers(params).entries(), Factories(params).entries(), groups.entries(), groups.templates()
 
 
 def refuse_mistakes(given):
@@ -157,7 +159,7 @@ def shares(text):
 def tree(params, factions):
     """What lists() gives, with the factions' entries in it"""
     races = params["races"].split("+") if params["races"] else ()
-    for option in ("rovers", "lone", "sting", "hounds"):   # the platoons are shared, so a rule that only some factions have is limited to their units
+    for option in ("rovers", "lone", "sting", "hounds", "spy"):   # the platoons are shared, so a rule that only some factions have is limited to their units
         if not params[option]:
             params = {**params, option + "_of": " | ".join(RACES[race]["mark"] for race in races if {**RACES[race]["params"], **factions[race]}.get(option))}
     units, fabbers, factories, platoons, templates = lists(params)
