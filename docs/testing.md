@@ -2102,6 +2102,50 @@ In the games that Harrow won it was late too: 991 to 1,982 s, 360 to 1,100 s aft
 Two options answer that: `adv_up` raises the factory above both, and `adv_works` starts one from a number of basic factories on, however few extractors there are. `adv_up=65` had -8% ±8 with Legion in series fl2, whose games stopped at 35 minutes, and starting at 16 to 24 extractors cost points in most series,
 all of them with games that were cut short. Series fe23 tests both, in games of up to 50 minutes.
 
+**Series fe23** (`races=exiles,seers=1`, which is e13; the same twelve Hybrid maps, up to 50 minutes): **41%** over 192 games, all counted.
+
+| Change | Settings | Score, ±6% | Lead, ±0.13 |
+|---|---|---|---|
+| More power still | `pw_mex=0.85` | +6% | -0.03 |
+| Early bombers, and pairs of bombers | `sting=4` | +4% | +0.04 |
+| An advanced factory at 26 extractors | `adv_mex=26 adv_one=26` | +4% | -0.03 |
+| Support units are at most 15% of the land army | `core=0.15` | +2% | -0.02 |
+| Four fabbers at least on an advanced factory | `adv_lo=4` | 0% | +0.04 |
+| The advanced factory above extractors and basic factories | `adv_up=65` | -8% | -0.11 |
+| An advanced factory from 12 basic ones on | `adv_works=12` | -10% | -0.25 |
+| Fewer basic factories | `fac_per_mex=0.25 fac_hot=0.5` | -10% | -0.17 |
+
+**The earlier advanced factory costs points.** With neither of the two changes that bring it Harrow has 48%, with `adv_works` 42%, with `adv_up` 44%, and with both 29%. So the late factory goes together with the losses and isn't what causes them. The base keeps `adv_mex=34 adv_one=36`.
+One case is untested: the first one stood at about 840 s at the earliest here, and Q-Uber's stands at 510. Six games with `adv_works=7 adv_hold=7 adv_up=65 adv_lo=4` had it at 420 to 600 s, and Harrow was far behind at 900 s in four of them. Series fe24 tests that too.
+`sting=4` had +2%, +4%, and more wins in each of three series, about +4% ±4 together. It goes into the next base.
+
+**The Exiles' Hybrid games are decided by minute ten.** Won and lost games of fe23 and of e13's milestone, by the two land armies and by the two incomes at 600 s:
+
+| Harrow's against Q-Uber's at 600 s | less than two thirds | up to equal | up to 1.5 times | more |
+|---|---|---|---|---|
+| Land army | 0-22 | 0-48 | 30-44 | 68-23 |
+| Income | 2-31 | 17-75 | 48-30 | 31-1 |
+
+**The same strength is worth less to the Exiles.** A fit of the result on both ratios gives the chance to win with the same army and the same income:
+
+| Harrow's | at 300 s | at 600 s |
+|---|---|---|
+| Bugs (b4's milestones and fb6, 270 games) | 73% | 56% |
+| Legion (l5's milestones, 143 games) | 78% | 32% |
+| Exiles (235 games) | 38% | 17% |
+
+What differs between the Exiles' won and lost games, from the unit counts of fe18 to fe23:
+
+- On the six worst maps (Amplus, Bayrange, Meso, Gargantuan, Skaro, Outreach) Harrow has lost 7 to 12 fabbers by 600 s, and Q-Uber 1 to 3.
+- Harrow loses 10.0 extractors from 300 to 600 s, and Q-Uber 6.7. With the other factions both lose about the same.
+- Of the metal spent up to 600 s, more in tanks and bots, in land factories, and in power goes with more points, and more in ships and in naval factories with fewer. Harrow makes 3.5 naval factories by then and Q-Uber 2.4, although `sea_max` is 2: "Sea Answer" starts two at once, and "Swim Works" adds more.
+
+**The Commander builds half of the time.** In 19 recorded games of the Exiles (e9 to e11), Harrow's Commander builds in 60%, 45%, and 46% of the time from 0 to 180, 180 to 360, and 360 to 600 s, and Q-Uber's in 78%, 72%, and 68%. The
+rest it walks (up to 36%) and stands. It's the same with the Bugs (12 games: 71%, 64%, and 39% against 82%, 74%, and 69%), and it was so with the base game in m2b. What it isn't: the engine's check that makes a Commander drop its build when a known enemy is near the base
+([Queller-AI #466](https://github.com/Quitch/Queller-AI/pull/466)). That cost Harrow's Commander 3 to 5% of the metal it built with, and as much of Q-Uber's, and the Commander builds as little when no enemy has been near for five minutes.
+At the same time Harrow owns more builders: 127 metal a second of build power against 84 from 180 to 360 s. At work are 51 and 42. So the Exiles pay for fabbers that stand around or die.
+`com_fac` and `com_pw` give the Commander land factories and power plants of its own to build where it stands. Series fe24 tests them together with fewer fabbers.
+
 ### Legion on Orbital maps
 
 l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3
