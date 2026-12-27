@@ -1779,6 +1779,26 @@ The last two looked good at ten minutes in fe15, where extractors didn't come fi
 By map: Fractured Islands 11.5 of 16, Shard 10.5, Riptide 9, Pacific 6.5, Skaro 5.5, Meso and Outreach 5, Bayrange 2.5. On the last five, Q-Uber has 25 basic and 6.7 advanced extractors at 960 s against 22 and 0.3. It lost 5.5 land and air fabbers until then, and Harrow 19. By 1,080 s Q-Uber has nine
 thousand metal standing in advanced factories, and Harrow one. Series fe17 tries ten changes to the middle game.
 
+**Series fe17** (the Exiles with `lone=1 sea_max=2 sea_share=0.25`; the same eight maps up to 1,500 s, an undecided game as half a point): **38%** over 243 counted games. The other 13 were stopped for memory. Half of the games carry
+the change that does the most harm, so the average is lower than fe16's. Lead is taken as in fe16.
+
+| Change | Settings | Score, ±5% | Lead, ±0.12 | Chance at ten minutes, ±4% |
+|---|---|---|---|---|
+| **Three advanced fabbers first, instead of four advanced fighters and then one** | `guns2=0 hands2=3` | **+8%** | +0.25 | **+14.9%** |
+| More factories for each extractor | `fac_per_mex=0.4 fac_alone=0.55` | +3% | -0.03 | -1.2% |
+| Attacks at shorter odds | `beh_band=2.0` | +2% | +0.13 | +2.6% |
+| Defence towers | `tower=0.05` | 0% | +0.08 | -1.0% |
+| More flak | `flak=0.2` | 0% | -0.04 | -3.0% |
+| Eight Roamers for raids | `rovers=8` | -3% | -0.07 | +0.4% |
+| More air fabbers | `air_fab=5` | -3% | -0.07 | +2.9% |
+| Bombers from ten on | `rain=10` | -3% | -0.03 | -2.0% |
+| The advanced factory at 18 extractors | `adv_mex=18 adv_one=18 adv_lo=5` | -6% | -0.13 | -1.9% |
+| **Ships wait for a larger fleet** | `fleet_min=4 fleet_pool=8` | **-13%** | -0.35 | -5.5% |
+
+The Exiles take the first line. It helps on every map, from +1% on Outreach to +30% on Riptide.
+
+By map: Fractured Islands 70%, Shard 54%, Pacific 48%, Skaro 47%, Riptide 35%, Meso and Outreach 32%, Bayrange 30%.
+
 ### Legion on Orbital maps
 
 l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3
