@@ -18,7 +18,7 @@ on another planet, it keeps a smaller army at home and builds up its economy, an
 
 ## How strong it is
 
-Results of version 1.0.0 on 30 ladder maps that it wasn't tuned on. Each type is 10 maps from both seats, and a draw counts half:
+Results of version 1.0.0 on 30 ladder maps that were kept apart from the maps it was tuned on, though earlier versions had played them too. Each type is 10 maps from both seats, and a draw counts half:
 
 | Opponent | Land | Hybrid (land and sea) | Orbital (more than one planet) | All 60 games |
 |---|---|---|---|---|

@@ -71,6 +71,16 @@ class Matches(unittest.TestCase):
         with open(os.path.join(games.WORK, "games", "both", "results.json"), encoding="utf8") as f:
             self.assertEqual([game["winner"] for game in json.load(f)], ["v/mine", "v/mine"])
 
+    def test_a_folder_shows_that_it_is_played_in(self):
+        held = []
+
+        def fake(*_):
+            held.append((os.path.exists(os.path.join(games.WORK, "games", "busy", games.PLAYING)), games.running("busy")))
+        with mock.patch.object(play, "play_all", side_effect=fake):
+            play.main(["--a", "v/mine", "--maps", "Field", "--out", "busy"])
+        self.assertEqual(held, [(True, os.name == "nt")], "only Windows refuses to rename an open file")
+        self.assertFalse(games.running("busy"))
+
     def test_a_game_that_never_began_is_played_again(self):
         self.assertIn("W1 L0 D0 void0", self.run_main("--b", "Easy", "--out", "again", "--half", stuck=2))
         self.assertEqual(self.seen[0]["config"]["match"]["starts"], [True, True])

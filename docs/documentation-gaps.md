@@ -505,7 +505,7 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 - What it costs: a loaded transport counts as presence, so `PlanetWithoutPresence` and `SafePlanetWithoutPresence` stop passing for that planet, and no task that looks for a planet without presence picks it again. The planet stays empty. It also holds its instance of the build entry.
 - The planet that is picked first is the same in nearly every game on a map, but it is neither the nearest nor always the first in the list.
 - Tested on 2026-12-26, build 124758, with the base game's Absurd on both sides and no server mod, in eight recorded games to 1,500 s. Six of 31 loaded transports never unloaded, in 3 of the 8 games. The six places are 19 to 29 above the height at which ships
-  float on that planet, or on a planet with lava. A screenshot wasn't possible. Written up as a report for the developers.
+  float on that planet, or on a planet with lava. A screenshot wasn't possible. The report went to the developers the same day.
 - What it means for an author: an orbital fabber counts as no presence, so one that leaves before the first transport reaches the planet all the same, and raises a teleporter on ground that the placement test has accepted. `orb_lead` does that, not tested yet.
 
 ### G55. A tank that only mine vision sees

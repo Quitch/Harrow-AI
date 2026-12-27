@@ -99,6 +99,18 @@ class Lanes(unittest.TestCase):
     def test_no_result_yet(self):
         self.assertIsNone(games.result("never"))
 
+    def test_a_log_that_a_server_writes_to(self):
+        write_result("held [1]", "Easy")
+        log = os.path.join(games.WORK, "games", "held [1]", "g", "stdout.txt")
+        with open(log, "w", encoding="utf8") as f:
+            f.write("said")
+        self.assertFalse(games.running("held [1]"))
+        with open(log, encoding="utf8") as f:
+            self.assertEqual(f.read(), "said")
+        with mock.patch.object(games.os, "rename", side_effect=PermissionError):
+            self.assertTrue(games.running("held [1]"))
+        self.assertFalse(games.running("never"))
+
 
 class Milestones(unittest.TestCase):
     def play(self, winner_of, version="v/m"):
@@ -208,6 +220,41 @@ class Factorials(unittest.TestCase):
                 mock.patch.object(fact.build, "main"), mock.patch.object(fact, "lint", return_value=0):
             text = quiet(fact.main, ["Only:late=1", "--opp", "Easy", "--maps", "Canyon", "--tag", "deep/voids"])
         self.assertIn("all: 0.0 of 0", text)
+
+    def test_an_opponent_can_have_its_own_faction(self):
+        quiet(stats.main)
+        for tag, opp, race, mine, enemy in (("ca", "Easy", "@legion", "@legion", "Easy@legion"), ("cb", "Easy@exiles", "@legion", "@legion", "Easy@exiles"),
+                                            ("cc", "Easy@exiles", "", "", "Easy@exiles")):
+            sides = set()
+
+            def fake(me, other, name, seat, folder, *_):
+                sides.add((me[len("v/ca-x0"):], other))
+                write_result(folder, other, me, other, seat, name)
+            with self.subTest(tag), mock.patch.object(fact, "play_one", side_effect=fake), mock.patch.object(fact.build, "main"), mock.patch.object(fact, "lint", return_value=0):
+                quiet(fact.main, ["Only:late=1", "--opp", opp, "--race", race, "--maps", "Canyon", "--tag", tag])
+                self.assertEqual(sides, {(mine, enemy)})
+
+    def test_a_stopped_series_goes_on(self):
+        quiet(stats.main)
+        outcomes, asked = ["void", "v/r-x0"], []
+
+        def fake(me, other, name, seat, folder, *_):
+            asked.append(folder)
+            write_result(folder, outcomes.pop(0) if outcomes else other, me, other, seat, name)
+        series = ["Only:late=1", "--opp", "Easy", "--maps", "Canyon", "--tag", "r"]
+        with mock.patch.object(fact, "play_one", side_effect=fake), mock.patch.object(fact.build, "main") as built, mock.patch.object(fact, "lint", return_value=0):
+            quiet(fact.main, series + ["--jobs", "1"])
+            void = asked[0]
+            quiet(fact.main, series + ["--resume"])
+            self.assertEqual((asked[2:], built.call_count), ([void], 2), "only the void game is played again, with the same versions")
+            quiet(fact.main, series + ["--resume"])
+            self.assertEqual(len(asked), 3)
+            write_result(void, "void")
+            with mock.patch.object(fact, "running", return_value=True), self.assertRaisesRegex(SystemExit, "1 games of the series r are still running"):
+                fact.main(series + ["--resume"])
+            for other in (["Only:late=2"] + series[1:], series + ["--draw", "640"]):
+                with self.subTest(other), self.assertRaisesRegex(SystemExit, "other settings"):
+                    fact.main(other + ["--resume"])
 
     def test_lead(self):
         units = {TANK: ["tank", TANK, 150] + [0] * 10 + [["Tank"]]}

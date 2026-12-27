@@ -57,6 +57,12 @@ class Whole(unittest.TestCase):
         self.check_tree(make(races=ALL))
         self.check_tree(make(races=ALL, **EVERY_OPTION))
 
+    def test_a_group_of_one_faction_takes_only_its_units(self):
+        rovers = make(races=ALL)[4]["HarrowRovers"]["units"][0]["unit_types"]
+        self.assertTrue(rovers.endswith("& (Custom6)"), rovers)
+        self.assertNotIn("HarrowRovers", make(races="legion")[4])
+        self.assertNotIn("Custom6", make(races=ALL, rovers="4")[4]["HarrowRovers"]["units"][0]["unit_types"])
+
     def test_only_used_templates(self):
         for given in ({}, EVERY_OPTION, NOTHING):
             parts = make(**given)
@@ -66,7 +72,7 @@ class Whole(unittest.TestCase):
 class Options(unittest.TestCase):
     def test_options_add_their_entries(self):
         added = {"blue": "Opening Works Sea 2", "ferry": "Ferry", "gate_first": "Gate First", "com_near": "Power Ahead Beside",
-                 "lend_com": "Lend a Hand Commander", "quiet_com": "Deep Mine Commander Quiet", "quiet_cannon": "Cannon Quiet", "anti_wide": "Shield Quiet Wide",
+                 "lend_com": "Lend a Hand Commander", "com_adv": "Lend a Hand Heavy Works", "quiet_com": "Deep Mine Commander Quiet", "quiet_cannon": "Cannon Quiet", "anti_wide": "Shield Quiet Wide",
                  "yard": "Orbit Yard"}
         for option, name in added.items():
             with self.subTest(option):
@@ -90,6 +96,14 @@ class Options(unittest.TestCase):
             limited = [any(t.get("value0") == 17 for t in g) for g in groups]
             alone = [any(t["test_type"] == "PlanetCount" and t["compare0"] == "<" for t in g) for g in groups]
             self.assertEqual((limited, alone), ([True, False], [True, False]), name)
+
+    def test_the_first_advanced_factory_before_more_mines(self):
+        plain, soon = (named(make(**more)[1]) for more in ({}, {"adv_up": "65", "adv_all": "30"}))
+        mine = plain["Mine Up"]["priority"]
+        self.assertTrue(plain["Heavy Works"]["priority"] < mine < soon["Heavy Works"]["priority"])
+        extra = [g for g in soon["Heavy Works"]["build_conditions"] if g not in plain["Heavy Works"]["build_conditions"]]
+        self.assertEqual(len(extra), 1)
+        self.assertEqual([t["value0"] for t in extra[0] if t["test_type"] in ("UnitCount", "UnitCountOnPlanet") and t["value0"] > 1], [15, 30])
 
     def test_gas_brings_its_crew_and_its_works(self):
         for on in (False, True):
@@ -148,6 +162,13 @@ class Options(unittest.TestCase):
         for name in ("Mine Commander", "Deep Mine Commander Quiet"):   # a Commander can't carry out AreaBuild
             self.assertNotIn("task_type", entries[name])
 
+    def test_fabbers_far_from_home_have_their_own_mines_first(self):
+        """They would take the places that the fabbers at home share with them"""
+        for given in ({}, {"mine_pri": "872"}):
+            with self.subTest(given):
+                entries = named(make(**given)[1])
+                self.assertEqual([entries["Mine " + kind]["priority"] - entries["Mine Up"]["priority"] for kind in ("Far", "Quiet")], [1, -1])
+
     def test_safe_trips_to_metal_after_the_first_extractors(self):
         fabbers = named(make(mine_safe="10")[1])
         self.assertEqual([(fabbers[name].get("task_type"), fabbers[name]["build_conditions"][0][-1]["compare0"]) for name in ("Mine", "Mine One")], [("AreaBuild", "<"), (None, ">=")])
@@ -164,6 +185,13 @@ class Options(unittest.TestCase):
         self.assertEqual((prowl["instance_count"], prowl["task_type"], squad["min_count"], squad["max_count"]), (4, "Scout", 2, 2))
         self.assertGreater(prowl["priority"], named(platoons)["Horde"]["priority"])
         self.assertNotIn("HarrowProwl", make()[4])
+
+    def test_raiders_leave_as_they_come(self):
+        platoons, templates = make(raid="6", raid_n="2")[3:]
+        raid, squad = named(platoons)["Raid"], templates["HarrowRaid"]["units"][0]
+        self.assertEqual((raid["instance_count"], raid["task_type"], squad["min_count"], squad["max_count"]), (6, "LandAttack", 1, 2))
+        self.assertGreater(raid["priority"], named(platoons)["Horde"]["priority"])
+        self.assertNotIn("HarrowRaid", make()[4])
 
     def test_fighters_scout_where_nothing_else_can(self):
         platoons, templates = make(races="bugs", eye_wing="2")[3:]
@@ -244,7 +272,7 @@ class Factions(unittest.TestCase):
         self.assertNotIn("Bg Stryker", named(factories))   # the Bugs have none, and theirs swim
         self.assertGreater(named(platoons)["Rovers"]["priority"], named(platoons)["Horde"]["priority"])
         self.assertEqual(templates["HarrowRovers"]["units"][0]["min_count"], 1)
-        self.assertNotIn("HarrowRovers", make(races=ALL)[4])
+        self.assertNotIn("HarrowRovers", make(races="legion+bugs")[4])
 
     def test_shares_of_units_that_only_a_faction_has(self):
         """0 leaves one out, and a name that isn't in the list stops the build"""
@@ -302,8 +330,8 @@ class Factions(unittest.TestCase):
         self.assertNotIn("Bg Tank Hands Master", named(self.factories))
 
     def test_every_faction_can_reach_other_planets(self):
-        """Exiles build the base game's orbital units, so the base game's own entries serve them"""
-        fabbers, factories = named(self.fabbers), named(self.factories)
+        """Exiles build the base game's orbital units, so the base game's own entries serve them. Legion's own settings leave the orbital factory out."""
+        fabbers, factories = map(named, make(races=ALL, **{"legion.quiet": "0.15"})[1:3])
         self.assertTrue({"Lg Orbital Hands", "Bg Orbital Hands", "Ex Orbital Hands", "Lg Beam"} <= set(factories))
         self.assertTrue({"Lg Orbit Gate", "Bg Orbit Gate", "Lg Orbit Yard"} <= set(fabbers))
         # this one counts the home army, so it needs the Exiles' marker
@@ -331,6 +359,15 @@ class Factions(unittest.TestCase):
     def test_a_faction_can_have_its_own_setting(self):
         _, factions = build.settle({"races": ALL, "bugs.first": "air"})
         self.assertEqual(factions, {"legion": {}, "bugs": {"first": "air"}, "exiles": {}})
+
+    def test_a_faction_without_a_quiet_home(self):
+        """The platoons stay as they are, and another faction keeps its quiet home"""
+        both = {"legion.quiet": "0", "bugs.quiet": "0.15"}
+        with_it, without = (make(races="legion+bugs", **{**both, "legion.quiet": value}) for value in ("0.15", "0"))
+        self.assertEqual(with_it[3:], without[3:])
+        self.assertIn("Lg Mine Quiet", named(with_it[1]))
+        self.assertNotIn("Lg Mine Quiet", named(without[1]))
+        self.assertIn("Bg Mine Quiet", named(without[1]))
 
 
 class Command(unittest.TestCase):

@@ -5,7 +5,14 @@
     "params": {
       "inferno": 0,
       "heavy": 0.15,
-      "frig": 0.1
+      "frig": 0.1,
+      "adv_all": 28,
+      "umb_com": 2,
+      "umb": 0.1,
+      "sky": 24,
+      "air_fab": 5,
+      "pw_mex": 0.7,
+      "quiet": 0
     },
     "extractors": {
       "BasicMetalExtractor": "LegionEcoBasicMetalExtractor",
@@ -204,7 +211,9 @@
       "hands2": 1,
       "guns2": 4,
       "adv_mex": 24,
-      "adv_one": 26
+      "adv_one": 26,
+      "rovers": 4,
+      "mine_pri": 872
     },
     "fights": "Tank & AirDefense & Advanced & Land & Mobile & Custom6",
     "masters": {
