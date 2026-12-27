@@ -2003,6 +2003,26 @@ has 4.5 of 7, and the one with just these two has 5.5 of 8.
 
 So Legion gets fewer frigates (`frig=0.1`). The base game's shares stay as they are, because its version is the one that beat Q-Uber.
 
+### The Bugs on Orbital maps
+
+b3's Orbital milestone against Q-Uber was stopped after 41 of 48 games, because 60% was out of reach: 19 wins, 16 losses, and 6 draws, **54%**. By map: Roc 5.5 of 6, Experiencia 3 of 4, Scarred Sands 3 of 4, EVAK-TWO and Hemlock 2.5 of 6, Basilica 2 of 5, EVAK 2 of 6,
+Duelist System 1.5 of 4.
+
+| Seconds | Extractors | Advanced ones | Fabbers | Power plants | Land army, thousands of metal | Umbrellas |
+|---|---|---|---|---|---|---|
+| 600 | 26 against 21 | none | 16 against 8 | 19 against 14 | 8 against 7 | 2.9 against 0.5 |
+| 900 | 39 against 29 | 0.1 against 0.4 | 27 against 10 | 30 against 19 | 24 against 14 | 5.5 against 1.4 |
+| 1,200 | 50 against 32 | 4.0 against 3.9 | 36 against 12 | 44 against 29 | 43 against 23 | 8.5 against 2.5 |
+| 1,500 | 58 against 32 | 20 against 11 | 42 against 14 | 68 against 42 | 78 against 40 | 10.7 against 3.6 |
+
+So Harrow is ahead on average, and has three times the fabbers. Two things stand out:
+
+- **Fabbers at a quiet home.** 29 of the 36 at 1,200 s are land fabbers. `quiet_fab` allows 36 on a planet without an enemy. Legion, which plays with `quiet=0`, has 9.
+- **Radars.** The entry for radars away from the first one has no upper limit: one every 190 units once a base has 14 extractors. The Bugs' radar uses 300 energy a second. On Orbital maps they take 11% of Harrow's power at 900 s and 14% at 1,500 s. In the milestone games on Land and Hybrid maps it was 25% at 900 s, and about
+  30% at 1,200 to 1,500 s. One game on EVAK-TWO ended with 187 radars. Q-Uber's Bugs have none until 1,500 s.
+
+In the three draws on Duelist System nothing changes on the ground after 1,800 s: each side holds its own planet. Series fb5 tests both points, with the changes that helped Legion on Orbital maps.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.
