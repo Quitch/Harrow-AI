@@ -1,6 +1,6 @@
 # Harrow AI
 
-An original skirmish AI for Planetary Annihilation: TITANS, built to beat the game's own Absurd difficulty and then Queller AI's Q-Uber on every type of map.
+A skirmish AI for Planetary Annihilation: TITANS that was itself designed, written, and tested by an AI. It was built to beat the game's own Absurd difficulty and then Queller AI's Q-Uber on every type of map.
 
 ## Playing against it
 
@@ -8,7 +8,7 @@ An original skirmish AI for Planetary Annihilation: TITANS, built to beat the ga
    `server_mods/com.pa.quitch.harrow/` in your Planetary Annihilation data folder.
 2. Host a game, add an AI, and pick **Harrow** in its list of personalities.
 
-Harrow plays MLA armies only so far. It doesn't know the units of Legion, Bugs, or Exiles yet. It needs TITANS, and it doesn't change Galactic War or any other AI.
+Harrow plays MLA and Legion armies so far. Legion needs the Legion Expansion mod. It doesn't know the units of Bugs or Exiles yet. It needs TITANS, and it doesn't change Galactic War or any other AI.
 
 ## How it plays
 
@@ -18,14 +18,42 @@ on another planet, it keeps a smaller army at home and builds up its economy, an
 
 ## How strong it is
 
-Results of version 1.0.0 on 30 ladder maps that it wasn't tuned on. Each type is 10 maps from both seats, and a draw counts half:
+Results on 30 ladder maps that were kept apart from the maps it was tuned on, though earlier versions had played them too. Both sides play the same faction. Each type is 10 maps from both seats, and a draw counts half:
 
-| Opponent | Land | Hybrid (land and sea) | Orbital (more than one planet) | All 60 games |
-|---|---|---|---|---|
-| Absurd | **100%** | **90%** | **62%** | **84%** |
-| Q-Uber | **85%** | **65%** | **62%** | **71%** |
+| Army | Opponent | Land | Hybrid (land and sea) | Orbital (more than one planet) | All 60 games |
+|---|---|---|---|---|---|
+| MLA (version 1.0.0) | Absurd | 100% | 90% | 62% | **84%** |
+| MLA (version 1.0.0) | Q-Uber | 85% | 65% | 62% | **71%** |
+| Legion (version 1.1.0) | Absurd | 100% | 65% | 62% | **76%** |
+| Legion (version 1.1.0) | Q-Uber | 90% | 80% | 62% | **78%** |
+
+MLA played its 60 games against Q-Uber again with version 1.1.0, and has 71% there too.
 
 The rules and every result are in [testing](https://github.com/Quitch/Harrow-AI/blob/develop/docs/testing.md).
+
+## How it differs from Queller
+
+**Queller was developed by a person.** Quitch has worked on it since 2014: watching games, seeing what went wrong, and changing it. Since August 2026 an AI has converted its MLA build orders for Bugs and Exiles armies and applied other changes, all directed by Quitch.
+
+**Harrow was developed by an AI, through experiments.** Quitch set the goal and the rules, and Claude did the rest. It started from written documentation of the game's AI engine, not from watching how people play, and tested its ideas in matches:
+
+1. **Generate.** A program writes Harrow's build orders, army groups, and personality, so changing one setting makes a new version.
+2. **Play.** The versions play other AIs without graphics, at 20 times normal speed, many games at once.
+3. **Measure.** Up to 16 changes are spread over 32 versions, so every game says something about every change.
+4. **Confirm.** The changes that help go into one version, which has to win full-length games, and then a final series on maps kept out of the tuning.
+
+Version 1.0.0 took three days and about 11,800 test games, or 3,500 hours of game time.
+
+| | Queller | Harrow |
+|---|---|---|
+| Aim | A humanlike opponent for every level of player | To win |
+| Difficulties | Six, from Casual to Uber | One |
+| Armies | MLA, Legion, Bugs, and Exiles | MLA and Legion so far |
+| Galactic War | Yes, with Galactic War Overhaul | No |
+
+Pick Queller to learn the game, or for an opponent at your own level. Pick Harrow if Q-Uber no longer troubles you. All of Harrow's results are against other AIs, and it hasn't been measured against people.
+
+Harrow also owes Queller a lot: the documentation it was designed from was written for Queller.
 
 ## Where it comes from
 

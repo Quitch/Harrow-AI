@@ -1,14 +1,16 @@
 """What the factories build"""
 from conditions import (
-    AIR_FABBERS, BEAMS, DEEP_EXTRACTORS, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, HEAVY_WORKS, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS,
+    AIR_FABBERS, BEAMS, DEEP_EXTRACTORS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, HEAVY_WORKS, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS,
     NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, UNREACHED_SPOT, WARSHIPS, always, awake, count, count_all, enemy_commander, enemy_ratio, entry, quiet, ratio, sailing, seen, spare, yes)
 
 BOT, TANK, AIR, SHIP = ["BasicBotFactory"], ["BasicVehicleFactory"], ["BasicAirFactory"], ["BasicNavalFactory"]
-TANK_2, AIR_2, SHIP_2 = ["HwVehicleWorks2"], ["HwAirWorks2"], ["HwNavalWorks2"]
+TANK_2, BOT_2, AIR_2, SHIP_2 = ["HwVehicleWorks2"], ["HwBotWorks2"], ["HwAirWorks2"], ["HwNavalWorks2"]
 PAD, CANNON, YARD = ["OrbitalLauncher"], ["HwCannon"], ["HwOrbitYard"]
 TANKS = "Tank & Mobile & Offense & Land - AirDefense - Scout"
 TANKS_2 = "Tank & Advanced & Mobile & Offense & Land"
+BOTS_2 = "Bot & Advanced & Mobile & Offense & Land"
 BOTS = "Bot & Mobile & Offense & Land - AirDefense"
+ROVERS = "Tank & Hover & Basic & Mobile & Offense & Land"
 FLAK_UNITS = "Mobile & Land & AirDefense"
 LAND_UNITS = "Mobile & Land & Offense"
 FIGHTERS = "Fighter & Air & Mobile"
@@ -42,9 +44,10 @@ class Factories:
             if p["quiet_fab"]:   # no raider kills them there, so more of them pay
                 out.append(make(kind + " Hands Quiet", key, 441, builders, [
                     quiet(p) + [count(FABBERS, "<", p["quiet_fab"]), ratio(FABBERS, EXTRACTORS, "<", p["quiet_fab_r"]), ROOM_LEFT]], n=p["quiet_hands"]))
-        if p["vfab"]:   # a tank works fabber is the one that can raise the heavy works
-            out.append(make("Tank Hands Master", "HwTankFab", 505, TANK, [
-                [count("Fabber & Basic & Mobile & Tank", "<", p["vfab"]), count(EXTRACTORS, ">=", p["vfab_mex"])]], n=1))
+        if p["vfab"]:   # only the fabber of its own kind can raise the heavy works
+            kind, key, builders = ("Bot", "HwBotFab", BOT) if p["works2"] == "bot" else ("Tank", "HwTankFab", TANK)
+            out.append(make(kind + " Hands Master", key, 505, builders, [
+                [count("Fabber & Basic & Mobile & " + kind, "<", p["vfab"]), count(EXTRACTORS, ">=", p["vfab_mex"])]], n=1))
         return out
 
     def dry_or_few(self, groups):
@@ -74,9 +77,11 @@ class Factories:
 
     def heavy_hands(self):
         hands = self.p["hands2"]
+        key, builders, army = ("HwBotFab2", BOT_2, BOTS_2) if self.p["works2"] == "bot" else ("HwTankFab2", TANK_2, TANKS_2)
+        guns = [count(army, ">=", self.p["guns2"])] if self.p["guns2"] else []   # advanced fighters before advanced fabbers
         return [
-            make("Heavy Hands", "HwTankFab2", 500, TANK_2, [
-                [count(FABBERS_2, "<", hands)], [count(FABBERS_2, "<", 2 * hands), ratio(FABBERS_2, HEAVY_WORKS, "<", 1.5)]], n=1),
+            make("Heavy Hands", key, 500, builders, [
+                [count(FABBERS_2, "<", hands)] + guns, [count(FABBERS_2, "<", 2 * hands), ratio(FABBERS_2, HEAVY_WORKS, "<", 1.5)] + guns], n=1),
             make("High Hands", "HwAirFab2", 500, AIR_2, [[count(FABBERS_2, "<", 2)]], n=1),
             make("Deep Hands", "HwShipFab2", 500, SHIP_2, [[count(FABBERS_2, "<", 2)]], n=1),
         ]
@@ -104,6 +109,7 @@ class Factories:
             return make(name, key, priority, builders, self.busy([tests or [always()]]))
         return [
             make("Skitter", "HwSkitter", 460, TANK, [[count("Scout & Land & Mobile", "<", p["eyes_land"])]], n=1),
+            *([make("Stryker", "HwStryker", 455, TANK, [[SEA, count(ROVERS, "<", p["rovers"])]], n=2)] if p["rovers"] else []),
             make("Spinner Sky", "HwSpinner", 435, TANK, [
                 [flown, ratio(FLAK_UNITS, LAND_UNITS, "<", 0.25)], [swarmed, ratio(FLAK_UNITS, LAND_UNITS, "<", 0.5)]], n=3, shared="hw-aa"),
             make("Stinger Sky", "HwStinger", 435, BOT, [[swarmed, ratio(FLAK_UNITS, LAND_UNITS, "<", 0.3)]], n=2, shared="hw-aa"),
@@ -122,6 +128,9 @@ class Factories:
         return [
             make("Firefly", "HwFirefly", 510, AIR, [[count("Scout & Air & Mobile", "<", p["eyes"])]], n=1),
             make("Hummingbird Sky", "HwHummingbird", 505, AIR, [[enemy_ratio(">", p["aa_ratio"], "Air", "AntiAir")]]),
+            *([make("Hummingbird Sea", "HwHummingbird", 503, AIR, [
+                [NO_LAND, count(FIGHTERS, "<", p["sky_sea"]), count(AIR_FABBERS, ">=", 2)]])] if p["sky_sea"] else []),   # only aircraft and ships expand there
+            *([make("Hummingbird Early", "HwHummingbird", 502, AIR, [[ENEMY_HERE, count(FIGHTERS, "<", p["wing"]), count(AIR_FABBERS, ">=", 1)]])] if p["wing"] else []),
             make("Hummingbird", "HwHummingbird", 420, AIR, [
                 [seen(RAIDERS_AIR), count(FIGHTERS, "<", 8)], [count(FIGHTERS, "<", 2)],
                 [seen(RAIDERS_AIR), ratio(FIGHTERS, "Bomber & Air & Mobile", "<", 1.0)]]),
@@ -148,10 +157,13 @@ class Factories:
 
     def heavy_units(self):
         few = [count(DEEP_EXTRACTORS, ">=", self.p["hold2"])] if self.p["hold2"] else []   # advanced extractors before advanced tanks
-        return [
+        tanks = [
             make("Storm", "HwStorm", 430, TANK_2, [[seen(RAIDERS_AIR), ratio("Tank & Advanced & AirDefense & Mobile", TANKS_2, "<", 0.1)] + few], n=1),
             make("Vanguard", "HwVanguard", 410, TANK_2, self.busy([[ratio("Tank & Heavy & Advanced & Mobile", TANKS_2, "<", self.p["van"])] + few])),
-            make("Leveler", "HwLeveler", 400, TANK_2, self.busy([few or [always()]])),
+            make("Leveler", "HwLeveler", 400, TANK_2, self.busy([few or [always()]]))]
+        bots = [make("Slammer", "HwSlammer", 400, BOT_2, self.busy([few or [always()]]))]
+        return [
+            *(bots if self.p["works2"] == "bot" else tanks),
             make("Phoenix", "HwPhoenix", 410, AIR_2, [[ratio("Fighter & Advanced & Mobile", "Gunship & Mobile", "<", 0.5)]]),
             make("Kestrel", "HwKestrel", 400, AIR_2, [[test] for test in awake(self.p)] if self.p["rest_air"] else [[always()]]),
             make("Leviathan", "HwLeviathan", 400, SHIP_2, [may or [always()] for may in sailing(self.p["lake"], self.p["lake_r"])]),

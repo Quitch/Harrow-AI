@@ -28,6 +28,12 @@ function counts() {
     });
 }
 
+function drop(units) {   // [army, spec, position], all on the first planet
+    _.forEach(units, function (u) {
+        sim.units.push({ army: sim.armies[u[0]], spec: u[1], planet: sim.planets[0], position: u[2], orientation: [0, 0, 0, 1] });
+    });
+}
+
 function describe(o) {
     var names = {};
     for (var p = o; p && p !== Object.prototype; p = Object.getPrototypeOf(p))
@@ -60,7 +66,7 @@ exports.enter = function () {
 };
 
 function watch(m) {
-        var described = false, nextSample = 0, over = false, t0 = 0, lastAdj = 0;
+        var described = false, nextSample = 0, over = false, dropped = false, t0 = 0, lastAdj = 0;
     setInterval(function () {
         if (over) return;
         if (!described && sim.units.length < sim.armies.length) return;
@@ -72,9 +78,12 @@ function watch(m) {
                 say('stats', sim.armies[0].stats);
             }
         }
+        var dropping = described && m.drops && !dropped && t >= m.drops.at;
+        if (dropping) { dropped = true; drop(m.drops.units); }
         if (described) track();
+        var beaten = dropped && t > m.drops.at + 20 && _.some(alive, function (a) { return _.size(a) < 2; });   // only its Commander is left
         var dead = _.map(_.range(sim.armies.length), function (i) { return !!sim.armies[i].defeated; });
-        if (t >= nextSample) {
+        if (dropping || beaten || t >= nextSample) {   // duel.py reads what landed, and what is left, from the samples
             nextSample = Math.floor(t / m.sample + 1) * m.sample;
             say('sample', { t: Math.round(t), units: counts(), lost: lost, stats: _.map(_.range(sim.armies.length), function (i) { return sim.armies[i].stats; }) });
         }
@@ -93,7 +102,7 @@ function watch(m) {
                 return;
             }
         }
-        if (_.some(dead) || t >= m.draw) {
+        if (beaten || _.some(dead) || t >= m.draw) {
             over = true;
             say('result', { t: Math.round(t), defeated: dead, units: counts() });
             setTimeout(function () { server.exit(); }, 200);

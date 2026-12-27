@@ -1,6 +1,6 @@
 """What the Commander and the fabbers build"""
 from conditions import (
-    ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BEAMS, BOT_WORKS, CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_BODY,
+    ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BEAMS, BOT_WORKS, BOT_WORKS_2, CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_BODY,
     FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, HEAVY_WORKS, HERE, HOME_ARMY, JIGS, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
     NO_LAND, NO_METAL_SPOT, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SAFE_PLANET, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS,
     SHIPS, SILOS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, check, count, count_all, enemy_ratio, energy_banked, energy_below, entry, metal_banked, place, pool, quiet, raiders_near, ratio, rules, sailing, seen, spare, value, yes)
@@ -11,7 +11,10 @@ ON_FOOT = ["HwLandFabs"]   # aircraft and ships can't use a teleporter
 FACTORY = {"bot": "BasicBotFactory", "tank": "BasicVehicleFactory", "air": "BasicAirFactory", "sea": "BasicNavalFactory"}
 WORKS_OF = {"bot": BOT_WORKS, "tank": TANK_WORKS, "air": AIR_WORKS}
 # only a basic fabber of the right kind can raise an advanced factory, or an advanced one of its own kind
-MASTERS = {"HwVehicleWorks2": ["HwTankFab", "HwTankFab2"], "HwAirWorks2": ["HwAirFab", "HwAirFab2"], "HwNavalWorks2": ["HwShipFab"]}
+MASTERS = {"HwVehicleWorks2": ["HwTankFab", "HwTankFab2"], "HwBotWorks2": ["HwBotFab", "HwBotFab2"], "HwAirWorks2": ["HwAirFab", "HwAirFab2"], "HwNavalWorks2": ["HwShipFab"]}
+
+
+HEAVY_LAND = {"tank": ("HwVehicleWorks2", TANK_WORKS, TANK_WORKS_2), "bot": ("HwBotWorks2", BOT_WORKS, BOT_WORKS_2)}
 
 
 class Fabbers:
@@ -71,9 +74,12 @@ class Fabbers:
         ready = [[count(EXTRACTORS, ">=", p["adv_mex"])]] if p["adv_mex"] else [[]]
         if p["adv_one"]:
             ready = [[ONE_PLANET, count(EXTRACTORS, ">=", p["adv_one"])], [MANY_PLANETS] + ready[0]]
+        if p["adv_all"]:   # the extractors of every planet together: a small planet may never have enough of its own
+            ready.append([MANY_PLANETS, count(EXTRACTORS, ">=", p["adv_all"] // 2), count_all(EXTRACTORS, ">=", p["adv_all"])])
         if p["quiet_adv"]:
             ready.append(self.calm_home + [count(EXTRACTORS, ">=", p["quiet_adv"])])
-        return entry(name, key, priority, MASTERS[key], [g + r + [place(key)] for g in groups for r in ready], n=n, helpers=(p["adv_lo"], 8), shared=shared,
+        who = MASTERS[key] + ([b for b in ("HwTankFab", "HwBotFab", "HwAirFab") if b not in MASTERS[key]] if p["any_fab"] else [])
+        return entry(name, key, priority, who, [g + r + [place(key)] for g in groups for r in ready], n=n, helpers=(p["adv_lo"], 8), shared=shared,
                      placement=rules(buffer=5))
 
     # --- the opening
@@ -151,21 +157,23 @@ class Fabbers:
                 self.calm_home + [ADVANCED_SPOT, count(EXTRACTORS, ">=", p["quiet_com"]), metal_banked(0.3)] + stay], sort="FromBuilder", placement=free))
         more = []   # an entry's number holds for every planet together
         if p["quiet_mine"]:
-            more.append(entry("Mine Quiet", "BasicMetalExtractor", 859 + p["mine_up"], BASIC, [self.calm_home + [METAL_SPOT]], n=p["quiet_mine"], sort=p["mine_sort"],
+            more.append(entry("Mine Quiet", "BasicMetalExtractor", p["mine_pri"] - 1 + p["mine_up"], BASIC, [self.calm_home + [METAL_SPOT]], n=p["quiet_mine"], sort=p["mine_sort"],
                               placement=free, task="AreaBuild" if p["mine_area"] else None))
         if p["far_mine"]:
-            more.append(entry("Mine Far", "BasicMetalExtractor", 861 + p["mine_up"], BASIC, [[count("Commander", "<", 1), METAL_SPOT] + calm], n=p["far_mine"], sort=p["mine_sort"],
+            more.append(entry("Mine Far", "BasicMetalExtractor", p["mine_pri"] + 1 + p["mine_up"], BASIC, [[count("Commander", "<", 1), METAL_SPOT] + calm], n=p["far_mine"], sort=p["mine_sort"],
                               placement=free, task="AreaBuild" if p["mine_area"] else None))
         ranks = (("", 0, []),) + ((("Up", p["mine_up"], [MANY_PLANETS]),) if p["mine_up"] else ())   # one planet has fewer spots, and an army on it from the start
+        rounds = [("", [], "AreaBuild" if p["mine_area"] else None)]
+        if p["mine_safe"]:   # on a round of AreaBuild a fabber walks straight to each spot. The default task takes a safe way to one spot.
+            rounds = [("", [count(EXTRACTORS, "<", p["mine_safe"])], "AreaBuild"), ("One", [count(EXTRACTORS, ">=", p["mine_safe"])], None)]
         return rich + more + [
-            *[entry(" ".join(filter(None, ("Mine", up))), "BasicMetalExtractor", 860 + rise, BASIC, [[METAL_SPOT] + calm + where], n=p["mine_n"], shared="hw-mine",
-                    sort=p["mine_sort"], placement=free, task="AreaBuild" if p["mine_area"] else None) for up, rise, where in ranks],
-            entry("Mine Commander", "BasicMetalExtractor", 850, COMMANDER, [[METAL_SPOT, count(EXTRACTORS, "<", p["com_mine"])]], sort="FromBuilder",
+            *[entry(" ".join(filter(None, ("Mine", up, way))), "BasicMetalExtractor", p["mine_pri"] + rise, BASIC, [[METAL_SPOT] + calm + where + when], n=p["mine_n"],
+                    shared="hw-mine", sort=p["mine_sort"], placement=free, task=task) for up, rise, where in ranks for way, when, task in rounds],
+            entry("Mine Commander", "BasicMetalExtractor", p["com_pri"], COMMANDER, [[METAL_SPOT, count(EXTRACTORS, "<", p["com_mine"])]], sort="FromBuilder",
                   placement=free),
             entry("Mine Veteran", "BasicMetalExtractor", 700, ADVANCED, [[METAL_SPOT]], shared="hw-mine", sort="FromBuilder", placement=free),
-            entry("Deep Mine", "AdvancedMetalExtractor", 900, ADVANCED, [[ADVANCED_SPOT, count(HEAVY_WORKS, ">=", 1)]], n=p["deep_n"],
-                  helpers=(0, p["deep_hi"]), sort="FromBuilder", placement=free, task="AreaBuild"),
-        ]
+        ] + ([entry("Deep Mine", "AdvancedMetalExtractor", 900, ADVANCED, [[ADVANCED_SPOT, count(HEAVY_WORKS, ">=", 1)]], n=p["deep_n"],
+                    helpers=(0, p["deep_hi"]), sort="FromBuilder", placement=free, task="AreaBuild")] if p["deep_n"] else [])
 
     def grid(self):
         """Power that follows storage: an advanced extractor pays as much as two basic ones, so the extractor count says too little"""
@@ -187,7 +195,7 @@ class Fabbers:
         second = {"bot": "tank", "tank": "bot", "air": "tank"}[p["first"]]
         few_air = [ratio(AIR_WORKS, SEA_WORKS, "<", 1.0 / p["blue"])] if p["blue"] else []
         return [
-            self.factory("air", "Air Works", 830, [[count(AIR_WORKS, "<", 1), count(WORKS, ">=", 1), count(EXTRACTORS, ">=", 4)]], shared="hw-works"),
+            self.factory("air", "Air Works", p["air_pri"], [[count(AIR_WORKS, "<", 1), count(WORKS, ">=", 1), count(EXTRACTORS, ">=", p["air_mex"])]], shared="hw-works"),
             self.factory(second, "Second Works", 825, [[count(WORKS_OF[second], "<", 1), LAND, count(EXTRACTORS, ">=", 6)]], shared="hw-works"),
             *self.land_pair("{} Works", 868, lambda mix: [[self.room, self.cap, LAND, mix]], shared="hw-works"),
             *self.land_pair("{} Works Bank", 869, lambda mix: [self.bank + [self.cap, LAND, mix, self.hot]], n=p["bank_n"], shared="hw-works-bank"),
@@ -239,21 +247,23 @@ class Fabbers:
 
     def heavy_works(self):
         p = self.p
-        started = count(TANK_WORKS_2, ">=", 1, False)
+        key, basic, heavy = HEAVY_LAND[p["works2"]]
+        started = count(heavy, ">=", 1, False)
+        crew = [count(FABBERS_2, ">=", 2)] if p["hands2"] else []
+        up = p["adv_up"]   # where there are other planets, mine_up sends fabbers to every free spot before they look at this
         works = [
-            self.advanced("HwVehicleWorks2", "Heavy Works", 865, [[RICH, LAND, count(TANK_WORKS_2, "<", 1), count(TANK_WORKS, ">=", 1)]]),
-            self.advanced("HwVehicleWorks2", "Heavy Works More", 835, [
-                [RICH, LAND, count(TANK_WORKS_2, "<", p["adv_fac"]), started, count(FABBERS_2, ">=", 2), metal_banked(p["adv_metal"])]]),
-            self.advanced("HwAirWorks2", "High Works", 864, [
+            self.advanced(key, "Heavy Works", 865 + up, [[RICH, LAND, count(heavy, "<", 1), count(basic, ">=", 1)]]),
+            self.advanced(key, "Heavy Works More", 835, [[RICH, LAND, count(heavy, "<", p["adv_fac"]), started, *crew, metal_banked(p["adv_metal"])]]),
+            self.advanced("HwAirWorks2", "High Works", 864 + up, [
                 [RICH, NO_LAND, count(AIR_WORKS_2, "<", 2), count(AIR_WORKS, ">=", 2)],
                 [RICH, count(LAND_WORKS, "<", p["fall"]), count(HEAVY_WORKS, "<", 1), count(AIR_WORKS, ">=", 2)]]),
-            self.advanced("HwNavalWorks2", "Deep Works", 866, [
+            self.advanced("HwNavalWorks2", "Deep Works", 866 + up, [
                 [RICH, NO_LAND, SEA, count(SEA_WORKS_2, "<", 1), count(SEA_WORKS, ">=", 1)],
                 [RICH, SEA, seen(SHIPS), self.sea_need(), count(SEA_WORKS_2, "<", 2), count(SEA_WORKS, ">=", 1)]]),
         ]
         if p["sink"]:   # a flood of metal buys heavier works
-            works.append(self.advanced("HwVehicleWorks2", "Sink Heavy Works", 903, [
-                [RICH, LAND, metal_banked(p["sink_m"]), energy_banked(0.3), started, count(TANK_WORKS_2, "<", p["sink_adv"])]], n=p["sink"],
+            works.append(self.advanced(key, "Sink Heavy Works", 903, [
+                [RICH, LAND, metal_banked(p["sink_m"]), energy_banked(0.3), started, count(heavy, "<", p["sink_adv"])]], n=p["sink"],
                                        shared="hw-sink"))
         return works
 
@@ -466,4 +476,7 @@ class Fabbers:
         out = [entry("Lend a Hand", None, 5, ANY, [[energy_banked(p["lend"])]], n=-1, task="BuilderAssist")]   # it holds a fabber until the building stands
         if p["lend_com"]:   # the Commander draws less energy for its metal than a fabber
             out.append(entry("Lend a Hand Commander", None, 6, COMMANDER, [[energy_banked(p["lend_com"])]], n=-1, task="BuilderAssist"))
+        if p["com_adv"]:   # its build arm is worth two to five fabbers, and it can't raise an advanced factory itself
+            out.append(entry("Lend a Hand Heavy Works", None, p["com_adv"], COMMANDER, [
+                [count(HEAVY_WORKS, "<", 1, False), count(HEAVY_WORKS, ">=", 1), count(WORKS, ">=", 3)]], n=-1, task="BuilderAssist"))
         return out

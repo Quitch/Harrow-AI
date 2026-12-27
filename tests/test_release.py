@@ -37,7 +37,7 @@ class Release(unittest.TestCase):
         data = '{\n  "share": 0.10,\n  "name": "é"\n}\n'
         text(os.path.join(self.work, "v", "m1", DATA), data)
         text(os.path.join(self.work, "v", "m1", "personality.json"), "{}")
-        self.files = {"CHANGELOG.md": ENTRY, "modinfo.json": json.dumps(INFO), "LICENSE": "MIT", "README.md": "Hello\n", "tools/x.py": "", DATA: data, SCRIPT: package.SCRIPT % "{}",
+        self.files = {"CHANGELOG.md": ENTRY, "modinfo.json": json.dumps(INFO), "LICENSE": "MIT", "README.md": "Hello\n", "tools/x.py": "", DATA: data, SCRIPT: package.script({}, []),
                       ".gitattributes": "* text=auto\ntools/ export-ignore\n.gitattributes export-ignore\n"}
         self.commit()
 

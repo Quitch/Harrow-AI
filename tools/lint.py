@@ -5,6 +5,7 @@ import re
 import sys
 
 from paths import LOCAL
+from races import RACES
 from stats import FACTIONS, res, unit_list
 
 ENGINE_KEYS = ("BasicMetalExtractor", "AdvancedMetalExtractor", "GeothermalPlant", "ControlModule", "BasicVehicleFactory", "BasicBotFactory",
@@ -131,6 +132,9 @@ class Lint:
             self.report(where, "matches no unit:", text)
 
     def run(self):
+        for race, table in RACES.items():   # with one of its two names missing, an army builds no extractors at all
+            names = table["extractors"].values()
+            self.need(len({name in self.tree.units for name in names}) == 1 and len(names) == 2, "unit map", race, "needs both extractors")
         for key in ENGINE_KEYS:
             self.need(key in self.tree.units, "engine key missing", key)
         for key, unit in self.tree.units.items():
