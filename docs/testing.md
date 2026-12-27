@@ -1927,12 +1927,26 @@ In the war of fe19 the income at 540 s is 140 against 152, and 166 against 214 a
 
 | Game | Fabbers lost, Harrow and Q-Uber | Extractors, Harrow and Q-Uber |
 |---|---|---|
-| Both at war (fe19) | 8.9 and 1.4 | 19.0 and 20.2 (at 600 s) |
+| Both at war (fe19) | 7.2 and 2.2 | 17.9 and 18.6 |
 | Harrow peaceful, Q-Uber at war | 10.8 and 0.1 | 12.9 and 24.2 |
 | Harrow at war, Q-Uber peaceful | 0.8 and 4.5 | 26.5 and 14.9 |
 
-- **Harrow's army saves hardly any of its fabbers:** 8.9 die with it, and 10.8 without it.
-- **Its attacks work once nobody attacks it.** They start a minute later than Q-Uber's (first fabber kills at 360 s, against 300 s), and kill half as many.
+- **Harrow's army saves a third of its fabbers:** 7.2 die with it, and 10.8 without it.
+- **Its attacks are half as good at raiding as Q-Uber's.** They start a minute later (first fabber kills at 360 s, against 300 s), and against an enemy that never attacks they kill 4.5 fabbers where Q-Uber's kill 10.8.
+
+**Both sides are equal up to 780 s, and only one of them has paid for the future by then** (all 256 games of fe19, thousands of metal in everything made so far):
+
+| At | All | Factories | Fabbers | Radars | Advanced factories, fabbers, and extractors | Army standing | Extractors |
+|---|---|---|---|---|---|---|---|
+| 540 s | 43.5 against 46.8 | 6.1 against 5.0 | 3.3 against 1.9 | 0.5 against 0 | 0 against 3.7 | 13.1 against 12.3 | 17.9 against 18.1 |
+| 660 s | 60.9 against 66.8 | 7.4 against 5.7 | 4.0 against 2.2 | 0.7 against 0 | 0 against 7.1 | 16.9 against 16.4 | 19.4 against 19.3 |
+| 780 s | 79.3 against 91.6 | 8.4 against 6.3 | 4.7 against 2.7 | 0.8 against 0 | 0.1 against 11.4 | 19.6 against 20.7 | 20.0 against 20.6 |
+| 900 s | 98.4 against 121.4 | 9.2 against 7.0 | 5.5 against 3.1 | 0.9 against 0 | 0.5 against 16.3 | 21.1 against 26.5 | 20.1 against 22.1 |
+
+By 660 s Harrow has put 4.2 thousand more into basic factories, fabbers, and radars, which is more than the price of an advanced factory (3.6 thousand), and has no more extractors for it. The games that are lost are lost early: those have 16.4 extractors against 20.5 at 540 s,
+and the ones that are won 19.9 against 14.2. The 48 undecided ones are even at 780 s, and then Q-Uber's income grows away from Harrow's.
+
+**What kills the fabbers,** in six games recorded in the client with a reading every five seconds, on Meso, Bayrange, and Outreach up to 540 s: Harrow lost 43, and Q-Uber 13. Of Harrow's, 25 fell to land units, seven to fighters (air fabbers), six to ships, and five to bombers. Fourteen of the 43 died to Hellnews (`tank_wheel`: 115 metal, speed 20, range 30), more than to any other unit. Q-Uber builds them one by one from about 100 s on, and each walks straight across: about 90 to 130 s after it's built, it's 1,000 from home. Harrow gave them up in fe9, because they are the worst unit in a line of battle. Its Bolts and Tins (speeds 10 and 14) don't get to a fabber in time. The deaths "with nothing near" of the older recordings came from their step of 27 s.
 
 ### Legion on Orbital maps
 
