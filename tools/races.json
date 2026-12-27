@@ -115,7 +115,8 @@
       "umb_com": 2,
       "umb": 0.1,
       "sky": 24,
-      "quiet": 0
+      "quiet": 0,
+      "quiet_com": 0
     },
     "without": {
       "HwFabs2": " - Amphibious",

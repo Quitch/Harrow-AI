@@ -26,8 +26,6 @@ PARAMS = {
     "sea_r": 1.0, "sea_max": 5, "sea_share": 0.45, "sea_n": 2, "shore": 6, "shore_fac": 2, "swim": 2, "swim_r": 0.6, "swim_army": 30, "blue": 3, "blue_fab": 2,
     # power
     "pw_pri": 862, "pw_mex": 0.55, "pw_cap": 0.9, "pw_em_eff": 0.9, "pw_em_st": 0.35, "pw_em_n": 2, "com_near": 45,
-    # near_pw, near_fac: power plants and factories go into the base nearest to the builder, so that a fabber far out doesn't walk home for them
-    "near_pw": 0, "near_fac": 0,
     "bal_m": 0.25, "bal_e": 0.5, "bal_cap": 1.0, "bal_n": 3, "lend": 0.5, "lend_com": 0.1, "grid": 2, "grid_e": 0.5,
     # advanced factories and extractors
     "adv_mex": 28, "adv_one": 40, "adv_all": 0, "adv_up": 0, "com_adv": 0, "adv_lo": 2, "any_fab": 0, "adv_fac": 4, "adv_metal": 0.25, "works2": "tank", "hands2": 4, "guns2": 0, "sink": 2, "sink_m": 0.65, "sink_adv": 10, "hold2": 5, "deep_n": 5, "deep_hi": 2,
@@ -39,12 +37,10 @@ PARAMS = {
     # lone: attacks from one unit on. rovers_of and lone_of are worked out: the factions that have such an option for themselves
     # seers: units that see mines go with the attack groups, and never alone
     "lone": 0, "lone_of": "", "seers": 0,
-    # sting: early bombers that raid in groups of sting_n, before there are enough for rain
+    # sting: that many early bombers. From then on every bomber raids in a group of sting_n to sting_n + 2, so there are hardly ever enough for rain
     # spy: land scouts right after the first spy_fab fabbers. The army has no target before a scout has been at the enemy's
     "spy": 0, "spy_fab": 3, "spy_n": 2, "spy_of": "",
     "sting": 0, "sting_n": 2, "sting_pri": 501, "sting_of": "",
-    # hounds: fast heavy tanks after the first hound_fab fabbers. Each raids by itself, whatever the odds against the whole enemy army
-    "hounds": 0, "hound_n": 1, "hound_fab": 3, "hounds_of": "",
     # the mix of units. more: shares for the units that only a faction has, for example "Belcher:0.4/Stalker:0.2"
     "more": "", "inferno": 0.2, "spark": 0.6, "gren": 0.15, "van": 0.3, "frig": 0.4, "subs": 0.3, "aa_ratio": 4.0, "aa_panic": 10.0,
     "sky_sea": 0, "wing": 0,   # fighters to have before more air fabbers: where only aircraft and ships can expand, and anywhere
@@ -161,7 +157,7 @@ def shares(text):
 def tree(params, factions):
     """What lists() gives, with the factions' entries in it"""
     races = params["races"].split("+") if params["races"] else ()
-    for option in ("rovers", "lone", "sting", "hounds", "spy"):   # the platoons are shared, so a rule that only some factions have is limited to their units
+    for option in ("rovers", "lone", "sting", "spy"):   # the platoons are shared, so a rule that only some factions have is limited to their units
         if not params[option]:
             params = {**params, option + "_of": " | ".join(RACES[race]["mark"] for race in races if {**RACES[race]["params"], **factions[race]}.get(option))}
     units, fabbers, factories, platoons, templates = lists(params)

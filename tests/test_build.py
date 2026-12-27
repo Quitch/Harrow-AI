@@ -289,25 +289,15 @@ class Factions(unittest.TestCase):
         self.assertNotIn("HarrowRovers", make(races="legion+bugs")[4])
 
     def test_early_raiders_leave_by_themselves(self):
-        """Fast tanks after the first fabbers, and bombers in pairs, for one faction alone"""
-        _, _, factories, platoons, templates = make(races=ALL, **{"exiles.hounds": "5", "exiles.sting": "4"})
-        self.assertTrue({"Ex Inferno Early", "Ex Bumblebee Early"} <= set(named(factories)))
-        self.assertFalse({"Inferno Early", "Lg Inferno Early", "Bumblebee Early"} & set(named(factories)))
-        for name, fewest in (("Hounds", 1), ("Sting", 2)):
-            squad = templates["Harrow" + name]["units"][0]
-            self.assertEqual(squad["min_count"], fewest)
-            self.assertTrue(squad["unit_types"].endswith("& (Custom6)"), squad["unit_types"])
-            tests = [t["test_type"] for t in named(platoons)[name]["build_conditions"][0]]
-            self.assertNotIn("PlanetHighestEnemyArmyThreatRatio", tests)
-        self.assertFalse({"HarrowHounds", "HarrowSting"} & set(make(races=ALL)[4]))
-
-    def test_power_and_factories_beside_the_builder(self):
-        """Without the options every plant and factory goes to the main base first. The opening ones always do."""
-        names = ("Power Ahead", "Power Balance", "Power Emergency", "Air Works", "Opening Works", "Opening Power")
-        for given, near in (({}, ()), ({"near_pw": "1"}, names[:3]), ({"near_fac": "1"}, names[3:4])):
-            fabbers = named(make(**given)[1])
-            for name in names:
-                self.assertEqual(fabbers[name]["base_sort"], "FromBuilder" if name in near else "FromMainBase", (given, name))
+        """Bombers in pairs, for one faction alone"""
+        _, _, factories, platoons, templates = make(races=ALL, **{"exiles.sting": "4"})
+        self.assertIn("Ex Bumblebee Early", named(factories))
+        self.assertFalse({"Lg Bumblebee Early", "Bumblebee Early"} & set(named(factories)))
+        squad = templates["HarrowSting"]["units"][0]
+        self.assertEqual(squad["min_count"], 2)
+        self.assertTrue(squad["unit_types"].endswith("& (Custom6)"), squad["unit_types"])
+        self.assertNotIn("PlanetHighestEnemyArmyThreatRatio", [t["test_type"] for t in named(platoons)["Sting"]["build_conditions"][0]])
+        self.assertNotIn("HarrowSting", make(races=ALL)[4])
 
     def test_a_land_scout_comes_after_the_first_fabbers(self):
         """The Exiles' is a tank with radar. It goes scouting before an attack group can take it"""
@@ -328,8 +318,10 @@ class Factions(unittest.TestCase):
         """They have no weapon against ground units, so a group of them alone would only die"""
         for seers, squads in (("0", []), ("1", ["Defense"])):
             _, _, _, platoons, templates = make(races=ALL, seers=seers)
-            rows = [row for row in templates["HarrowBand"]["units"] if "& Recon" in row["unit_types"]]
-            self.assertEqual([row["squad"] for row in rows], squads)
+            for name in ("HarrowBand", "HarrowCrossing"):
+                rows = [row for row in templates[name]["units"] if "& Recon" in row["unit_types"]]
+                self.assertEqual([row["squad"] for row in rows], squads)
+                self.assertEqual("- Recon" in templates[name]["units"][0]["unit_types"], seers == "1", name)
             pools = {t["unit_type_string0"] for g in named(platoons)["Band"]["build_conditions"] for t in g if t["test_type"].startswith("UnitPoolCount")}
             self.assertTrue(pools)
             self.assertTrue(all(("- Recon" in types) == (seers == "1") for types in pools), pools)

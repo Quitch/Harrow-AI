@@ -1955,7 +1955,7 @@ and the ones that are won 19.9 against 14.2. The 48 undecided ones are even at 7
 
 **What kills the fabbers,** in six games recorded in the client with a reading every five seconds, on Meso, Bayrange, and Outreach up to 540 s: Harrow lost 43, and Q-Uber 13. Of Harrow's, 25 fell to land units, seven to fighters (air fabbers), six to ships, and five to bombers. Fourteen of the 43 died to Hellnews (`tank_wheel`: 115 metal, speed 20, range 30), more than to any other unit. Q-Uber builds them one by one from about 100 s on, and each walks straight across: about 90 to 130 s after it's built, it's 1,000 from home. Harrow gave them up in fe9, because they are the worst unit in a line of battle. Its Bolts and Tins (speeds 10 and 14) don't get to a fabber in time. The deaths "with nothing near" of the older recordings came from their step of 27 s.
 
-**Early raiders of its own don't help Harrow.** With `hounds=5` a tank factory builds a Hellnew after the third fabber whenever fewer than five are standing, and each leaves for the enemy by itself. With `sting=4` the first four bombers raid in pairs. Four games up to 480 s on Bayrange and Outreach, from both seats:
+**Early raiders of its own don't help Harrow.** With `hounds=5` a tank factory builds a Hellnew after the third fabber whenever fewer than five are standing, and each leaves for the enemy by itself. With `sting=4` there are four early bombers, and every bomber raids in a group of two to four instead of waiting for a large one. Four games up to 480 s on Bayrange and Outreach, from both seats:
 
 - 98 Hellnews were built, 11 thousand metal, and 82 were lost. Most met Q-Uber's army 200 to 500 from home, about 40 s after they were built. Only a quarter came farther than 800, and they killed one fabber. Q-Uber's own Hellnews get through, because Harrow's army stands at home at that time.
 - The bombers killed five of the eight fabbers that Q-Uber lost.
@@ -1987,7 +1987,7 @@ A land scout is the cheap way to try: `spy=2` builds two Meerkats after the thir
 - **Up to 180 s they mostly stand still.** There isn't enough metal for six of them to build at full speed.
 - **From 300 s on a third of their walking is the way home.** Every power plant and every factory looks for a site in the main base first, so a fabber that has just finished an extractor far out walks about 500 back to put up a plant, and then out again. On that way it also meets the raiders.
 
-`near_pw=1` and `near_fac=1` take the base nearest to the builder first. The rules are the same for every faction. Series fe21 tests both.
+`near_pw=1` and `near_fac=1` take the base nearest to the builder first. The rules are the same for every faction. Series fe21 tests both. So far (143 of 192 games) they cost 10% and 4%, each ±6, so they left the generator with `hounds`. The tag `b4` has all three.
 
 ### Legion on Orbital maps
 
