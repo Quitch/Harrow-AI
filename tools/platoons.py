@@ -1,6 +1,6 @@
 """Which groups the units form, and what each group does"""
 from conditions import (
-    CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, GATES, MANY_PLANETS, NO_ENEMY_HERE, PADS, WORKS, check, count, count_all, enemy_commander, enemy_ratio, no, pool, ratio, value, yes)
+    CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, GATES, MANY_PLANETS, NO_ENEMY_HERE, PADS, SILOS, WORKS, check, count, count_all, enemy_commander, enemy_ratio, no, pool, ratio, value, yes)
 from races import RACES
 
 SURFACE, SKY, ORBIT = "WL_AnySurface", "WL_Air", "WL_Orbital"
@@ -77,6 +77,8 @@ class Platoons:
             one["HarrowSting"] = row(self.stingers, p["sting_n"], p["sting_n"] + 2)
         if p["spy"] or p["spy_of"]:
             one["HarrowSpy"] = row(self.spies, 1, 1)
+        if p["silo"] or p["silo_of"]:
+            one["HarrowStrike"] = row(SILOS, 1, 12)
         if p["eye_wing"]:
             one["HarrowEyeWing"] = row(self.fighters, 1, 1)
         if p["raid"]:
@@ -160,7 +162,8 @@ class Platoons:
 
     def sieges(self):
         p = self.p
-        return [form("Volley", "HarrowVolley", 320, "UnitCannon", [[pool(CANNONS, ">=", 1)]])] if p["won_cannon"] or p["quiet_cannon"] else []
+        strikes = [form("Strike", "HarrowStrike", 400, "Nuke", [[pool(SILOS, ">=", 1)]])] if p["silo"] or p["silo_of"] else []
+        return strikes + ([form("Volley", "HarrowVolley", 320, "UnitCannon", [[pool(CANNONS, ">=", 1)]])] if p["won_cannon"] or p["quiet_cannon"] else [])
 
     def recon(self):
         if not self.p["recon"]:

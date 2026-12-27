@@ -97,11 +97,11 @@ at speeds 3, 10 and 20. That is one game on one map, so treat it as provisional.
 |---|---|---|---|
 | 1 | `absurd-1` | Absurd | 24-10 over 34 games (70.6%). Land 19-1, Hybrid 3-5, Orbital 2-4. It met the rule of the time at the exact minimum. **It doesn't meet the present rule** |
 | 2 | `m2c` | Q-Uber (Queller-AI `5f4c3607`) | 38-22 over 60 games (63%). Land 18-2, Hybrid 14-6, Orbital 6-14. **Failed**, 2026-12-25: 70% overall and 60% on Orbital were needed |
-
 | 3 | `m2d` | Q-Uber (Queller-AI `5f4c3607`) | 42-17-1 over 60 games (71%). Land 17-3, Hybrid 13-7, Orbital 12-7-1. **Beaten**, 2026-12-26 |
 | 4 | `m2d` | Absurd | 50-9-1 over 60 games (84%). Land 20-0, Hybrid 18-2, Orbital 12-7-1. **Beaten**, 2026-12-26 |
 | 5 | `l5`, Legion on both sides | Q-Uber (Queller-AI `5f4c3607`) | 45-12-3 over 60 games (78%). Land 18-2, Hybrid 16-4, Orbital 11-6-3. **Beaten**, 2026-12-27 |
 | 6 | `l5`, Legion on both sides | Absurd | 42-11-7 over 60 games (76%). Land 20-0, Hybrid 12-6-2, Orbital 10-5-5. **Beaten**, 2026-12-27 |
+| 7 | `b4`, Bugs on both sides | Q-Uber (Queller-AI `5f4c3607`) | 41-13-5 over 59 games (74%). Land 16-4, Hybrid 17-3, Orbital 8-6-5. **Failed**, 2026-12-27: 60% on Orbital was needed, and it has 55% |
 
 In series 1 Harrow was 11-6 from the first seat and 13-4 from the second. What a counted series shows map by map isn't used for tuning.
 
@@ -137,6 +137,20 @@ personality and AI folder of both armies were read from every running game.
 Orbital has 12.5 of 20 against both opponents, where 12 were needed, so it is the weak type here too.
 
 SHA-256 of `l5` `ec4aa1ecd21607f0324c5bb6eed55253cd87b9ee894e6ad1f4290b8414f3e716`.
+
+**Series 7: the Bugs fail on Orbital maps.** `b4` was played from the tree `lb4` (`build.py races=legion+bugs`). It passes the total and two of the three types, but Orbital has 10.5 points of 19 games. The twentieth game used up its hour of real time
+undecided, at 3,420 s of game time. Even a win there would give 11.5, and 12 are needed. So the series stopped, and the Bugs aren't released yet. The series against Absurd had 27 wins in 27 games when it stopped (19 on Land, 8 on Hybrid). It doesn't count,
+because one version has to play both.
+
+How long a game lasts decides these games. On the 20 Orbital maps of the three armies' series against Q-Uber:
+
+| Army | Won before 30 minutes | Won after 30 minutes |
+|---|---|---|
+| Base game (`m2d`) | 5 | 7, between 34 and 41 minutes |
+| Legion (`l5`) | 11 | none |
+| Bugs (`b4`) | 8 | none |
+
+The base game has unit cannons, which end a game from another planet. The Bugs have none, and their orbital laser needs a research building that Harrow doesn't raise. [What the development games show](#the-bugs-long-games) is the starting point for the next version.
 
 **The base-game army in a version with Legion.** `l5` isn't the same as `m2d` for a base-game army: its unit lists and some conditions of its attack groups also name Legion's units. So `l5` replays the 60 base-game games
 against Q-Uber before it is released. This is a check, not a counted series. `m2d` had 71%, with a standard error of six points. Set before the first game: `l5` goes out with 36 points or more. Below that the cause is looked for first.
@@ -2198,6 +2212,35 @@ In the three draws on Duelist System nothing changes on the ground after 1,800 s
 | An advanced factory at 28 extractors in all | `adv_all=28` | -5% | -0.12 | -0.5% |
 
 The Bugs take the first four lines, which is version b4.
+
+### The Bugs' long games
+
+After [counted series 7](#counted-series) failed on Orbital maps, the development games of b4's milestone and of series fb5 were sorted by who was ahead (extractors and land army at least 1.3 times the other side's) and who was behind (fewer than 0.77 times its extractors):
+
+| Time, seconds | Ahead: won, drawn, lost | Even | Behind |
+|---|---|---|---|
+| 600 | 40, 3, 2 | 48, 12, 37 | 0, 0, 15 |
+| 900 | 46, 5, 3 | 15, 8, 11 | 2, 2, 36 |
+| 1,200 | 31, 8, 3 | 3, 3, 6 | 1, 4, 33 |
+| 1,800 | 3, 9, 4 | 0, 3, 3 | 0, 3, 12 |
+
+**A won game that never ends.** Whoever is ahead at 20 minutes and hasn't won by 30 hardly ever wins. On Experiencia Harrow had 1,310 Needlers and 415 Scorchers at the end, 585 thousand of metal against 51, and drew. In a debug log of that map the enemy Commander is on the third planet, and Harrow never has a
+teleporter there. Its army can only go where one stands, so it waits on the other two planets. Transports don't get through: up to 49 were lost in one game. Meanwhile Q-Uber builds nuclear launchers, 3 to 18 of them in 17 of 22 long games that Harrow lost, and Harrow has none, and at most three anti-nukes. The
+entries that build an anti-nuke against a launcher on another planet belong to the quiet home, and b4 has none (`quiet=0`). Three options go for this:
+
+- `silo`: nuclear launchers, once the land at home is won.
+- `guard_all`: anti-nukes near the Commander without a quiet home.
+- `raid_orb`: orbital fabbers raise a teleporter on the enemy's planet, once 60 units stand idle on one of Harrow's. An earlier option of this kind (`raid`) went with 20 units, and lost.
+
+**A game lost early.** Of the 16 losses in b4's milestone, 11 were behind at 900 s. By then Harrow has lost 35 to 50 fabbers and 15 to 47 extractors in them, and Q-Uber 3 to 18 fabbers. It isn't only so in lost games:
+
+| Fabbers lost by 900 s | Air | Land | Extractors lost |
+|---|---|---|---|
+| Bugs, games lost | 20.8 | 17.9 | 28.7 |
+| Bugs, games won | 14.7 | 10.0 | 20.1 |
+| Legion (l5), games lost | 9.6 | 14.1 | 31.2 |
+| Legion (l5), games won | 6.7 | 7.5 | 20.8 |
+| Q-Uber against the Bugs, games it lost | 2.7 | 7.4 | 16.6 |
 
 ## Settings of the recent versions
 

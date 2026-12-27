@@ -280,6 +280,10 @@ class Fabbers:
         p = self.p
         out = [entry("Cannon Won", "HwCannon", 901, ADVANCED, [
             self.ruling + [RICH, count(CANNONS, "<", p["won_cannon"]), place("HwCannon")]], helpers=(1, 6), placement=rules(buffer=4))] if p["won_cannon"] else []
+        if p["silo"]:
+            out.append(entry("Silo", "HwSilo", 901, ADVANCED, [
+                self.ruling + [RICH, count_all(EXTRACTORS, ">=", p["silo_mex"]), count(SILOS, "<", p["silo"]), place("HwSilo")]], n=p["silo_n"], helpers=(2, 6),
+                             placement=rules(buffer=4)))
         if p["quiet_cannon"]:
             banked = self.calm_home + [RICH, *spare(p), count(CANNONS, "<", p["cannon_rich"]), place("HwCannon")]
             out.append(entry("Cannon Quiet", "HwCannon", p["cannon_pri"], ADVANCED, [
@@ -314,8 +318,16 @@ class Fabbers:
                   placement=rules(buffer=4)),
             entry("Step Through", None, 995, ON_FOOT, [
                 [yes("PlanetWithoutFabberWithTeleporter"), count(GATES, ">=", 1, False), count(FABBERS, ">=", 4)]], n=2, task="TeleportFabberToPlanet"),
-            *self.gates(), *self.ferries(), *self.flight(), *self.gas(), *self.yard(),
+            *self.gates(), *self.ferries(), *self.flight(), *self.gas(), *self.yard(), *self.raid(),
         ]
+
+    def raid(self):
+        """A land fabber dies before it has raised a gate among the enemy's army. An orbital one is out of that army's reach."""
+        p = self.p
+        if not p["raid_orb"]:
+            return []
+        return [entry("Raid", None, 905, ["HwOrbFabs"], [[SOLID, FREE_PLANET, count(HOME_ARMY, ">=", p["raid_army"], False), count(GATES, ">=", 1, False)]],
+                      n=p["raid_orb"], task="OrbitalFabberMoveToPlanet")]
 
     def flight(self):
         """The Commander leaves a home that is being lost, through a gate, for a planet with less of the enemy's army. It can go back when that turns."""
@@ -332,8 +344,9 @@ class Fabbers:
         if not p["ferry"]:
             return []
         ready = [count(FABBERS, ">=", p["ferry_fab"]), pool(FERRIES, ">=", 1)]
+        early = [count(HOME_ARMY, "<", p["raid_army"], False)] if p["raid_orb"] else []   # a land fabber on its way counts as presence, and then a raid has nowhere to go
         crew = ["HwTankFab"] if p["ferry_tank"] else ON_FOOT   # one fabber goes to each planet, and a tank fabber raises a teleporter in 91 s, a bot in 143
-        out = [entry("Ferry", None, 1000, crew, [[FREE_PLANET] + ready + ([count_all(EXTRACTORS, ">=", p["ferry_safe"])] if p["ferry_safe"] else [])], n=p["ferry"],
+        out = [entry("Ferry", None, 1000, crew, [[FREE_PLANET] + ready + early + ([count_all(EXTRACTORS, ">=", p["ferry_safe"])] if p["ferry_safe"] else [])], n=p["ferry"],
                      task="TransportToPlanet")]
         if p["ferry_safe"]:   # a planet that the enemy holds takes 40 to 50 of them in a game, and each lives for seconds
             out.append(entry("Ferry Safe", None, 1000, crew, [[SAFE_PLANET] + ready], n=p["ferry"], task="TransportToSafePlanet"))
@@ -438,12 +451,14 @@ class Fabbers:
             out.append(entry("Shield", "HwShield", 899, ADVANCED, [
                 [RICH, seen(SILOS)] + few, [RICH, count(EXTRACTORS, ">=", p["anti_mex"]), NO_ENEMY_HERE] + few], helpers=(2, 6),
                              placement=rules(buffer=3)))
-        if p["anti_all"]:   # an enemy launcher on another planet is never seen from here, but the threat of the whole system has it
-            few = self.calm_home + [HERE, RICH, count(FABBERS_2, ">=", 2, False), count(SHIELDS, "<", 1), place("HwShield")]
-            reasons = [[check("SystemThreat", string0="Nuke", compare0=">", value0=0)] + few, [count_all(EXTRACTORS, ">=", p["anti_all"])] + few]
+        many = p["anti_all"] or p["guard_all"]
+        if many:   # an enemy launcher on another planet is never seen from here, but the threat of the whole system has it
+            home = self.calm_home if p["anti_all"] else [MANY_PLANETS]
+            few = home + [HERE, RICH, count(FABBERS_2, ">=", 2, False), count(SHIELDS, "<", 1), place("HwShield")]
+            reasons = [[check("SystemThreat", string0="Nuke", compare0=">", value0=0)] + few, [count_all(EXTRACTORS, ">=", many)] + few]
             if p["anti_n"] > 1:   # one launcher stops one missile at a time
-                reasons.append(self.calm_home + [HERE, RICH, count(SHIELDS, ">=", 1, False), count(SHIELDS, "<", p["anti_n"]),
-                                                 count_all(EXTRACTORS, ">=", 2 * p["anti_all"]), place("HwShield")])
+                reasons.append(home + [HERE, RICH, count(SHIELDS, ">=", 1, False), count(SHIELDS, "<", p["anti_n"]),
+                                                 count_all(EXTRACTORS, ">=", 2 * many), place("HwShield")])
             out.append(entry("Shield Quiet", "HwShield", p["anti_pri"], ADVANCED, reasons, helpers=(2, 6), shared="hw-shield-quiet",
                              placement=rules(near=("Commander", 90), buffer=3)))
             if p["anti_wide"]:   # a crowded home has no room beside the Commander, and one reaches 300

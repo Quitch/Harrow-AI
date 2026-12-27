@@ -63,6 +63,11 @@ PARAMS = {
     "quiet_cannon": 12, "cannon_all": 12, "cannon_pri": 906, "volley": "spark",
     # ending a won game
     "com_away": 1.2, "won": 0.35, "won_army": 40, "won_cannon": 2,
+    # silo: so many nuclear launchers where the land is won, from silo_mex extractors in all on, for an enemy that lives on another planet
+    # guard_all: anti-nukes round the Commander from so many extractors on, or as soon as the enemy has a launcher anywhere. A quiet home has anti_all for that
+    "silo": 0, "silo_mex": 60, "silo_n": 2, "silo_of": "", "guard_all": 0,
+    # raid: so many orbital fabbers that raise a teleporter on a planet that the enemy holds, once raid_army of the army stand idle at one of ours
+    "raid_orb": 0, "raid_army": 60,
     # the personality
     "mdrain": 0.6, "edrain": 0.75, "mdem": 0.6, "edem": 0.75, "micro": 2, "neural": 1.0, "adv_mod": 0.8, "adv_alone": 0.6, "unable": 0, "exp_delay": 0, "spots": 1,
 }
@@ -159,7 +164,7 @@ def shares(text):
 def tree(params, factions):
     """What lists() gives, with the factions' entries in it"""
     races = params["races"].split("+") if params["races"] else ()
-    for option in ("rovers", "lone", "sting", "spy"):   # the platoons are shared, so a rule that only some factions have is limited to their units
+    for option in ("rovers", "lone", "sting", "spy", "silo"):   # the platoons are shared, so a rule that only some factions have is limited to their units
         if not params[option]:
             params = {**params, option + "_of": " | ".join(RACES[race]["mark"] for race in races if {**RACES[race]["params"], **factions[race]}.get(option))}
     units, fabbers, factories, platoons, templates = lists(params)

@@ -204,6 +204,9 @@ class Factories:
         if p["gas"]:
             out.append(make("Orbital Hands", "HwOrbFab", 512, PAD, [
                 [FREE_BODY, count_all(ORBITAL_FABBERS, "<", 1, True), NO_FREE_PLANET]], n=1))
+        if p["raid_orb"]:
+            out.append(make("Raid Hands", "HwOrbFab", 515, PAD, [
+                [FREE_PLANET, count(HOME_ARMY, ">=", p["raid_army"], False), count_all(ORBITAL_FABBERS, "<", p["raid_orb"], True)]], n=2))
         if p["yard"]:
             fighters = count(ORBITAL_FIGHTERS, "<", 60)
             convoy = [count(BEAMS, ">=", 1), ratio(ORBITAL_FIGHTERS, BEAMS, "<", p["escort"]), fighters]
@@ -230,4 +233,5 @@ class Factories:
 
     def missiles(self):
         """Every kind of launcher needs a string of its own, or a full one of another kind answers for one that has room"""
-        return [make("Shield Rocket", "HwShieldRocket", 500, ["HwShield"], [[yes("FactoryHasOpenSlot", string0="harrow-shield")]])] if self.p["anti"] or self.p["anti_all"] else []
+        rockets = [make("Rocket", "HwRocket", 500, ["HwSilo"], [[yes("FactoryHasOpenSlot", string0="harrow-silo")]], helpers=(0, 4))] if self.p["silo"] else []
+        return rockets + [make("Shield Rocket", "HwShieldRocket", 500, ["HwShield"], [[yes("FactoryHasOpenSlot", string0="harrow-shield")]])] if self.p["anti"] or self.p["anti_all"] or self.p["guard_all"] else []
