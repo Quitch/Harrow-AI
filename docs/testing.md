@@ -1879,6 +1879,26 @@ In eight debug games of e10, Harrow's energy store is empty in 13 to 23% of the 
 15.8 at 780 s). But Harrow has 4.9 radars and 7.4 Meerkats standing then, and Q-Uber no radar and 1.8 Meerkats. Each of them uses 150 energy a second, 1,850 a second together against 270. That is a fifth of Harrow's power, and what a factory needs to turn 41 metal a second into units.
 A radar costs 200 metal, and Legion's and the Bugs' use 300 energy a second. Series fe19 tests fewer of both.
 
+**Series fe19** (the Exiles' version e10; the same eight maps and limits, 256 games): **40%**.
+
+| Change | Settings | Score, ±5% | Lead, ±0.12 | Chance at ten minutes, ±4% |
+|---|---|---|---|---|
+| Two Meerkats go with each attack group | `seers=1` | +7% | +0.20 | +2.0% |
+| No radar but the first | `radar_mex=99` | +5% | +0.19 | +5.3% |
+| The advanced factory at 34 extractors | `adv_mex=34 adv_one=36` | +3% | +0.06 | -2.2% |
+| The Commander stops at eight extractors | `com_mine=8` | +2% | +0.02 | +2.4% |
+| Fewer Meerkats | `more=Meerkat:0.06` | -1% | +0.07 | +2.0% |
+| The advanced tank factory | `works2=tank` | -1% | -0.10 | -3.7% |
+| More power allowed for each extractor | `pw_cap=1.4 bal_cap=1.6` | -2% | -0.06 | -3.6% |
+| Flak in the defence squad | `flak_in=Defense` | -2% | -0.06 | -5.1% |
+| Extractors near the main base first | `mine_sort=FromMainBase` | -2% | -0.05 | -0.9% |
+| Attacks at shorter odds | `beh_band=2.0` | -9% | -0.15 | +0.2% |
+
+Without radars, Harrow turned hardly more metal into units (157 a second at 780 s, against 154 with them), so the energy that they use isn't what holds it back. `radar_mex=99` was above zero in fe11, fe15, and fe19 all the same, and near it in fe16.
+
+**The advanced factory is hardly ever built.** On the six maps that go worst, Harrow has 27 extractors at 900 s in the games that it wins or draws, and 0.1 to 0.2 advanced factories, though the setting asks for one at 24 to 26. Over all of fe19 only 31% of the
+games with that setting have one, at 945 s, and Q-Uber has one in 88%, at 510 s, and 10 advanced extractors at 1,200 s against 0.5. With the factory at 18 extractors (fe17) it stood 270 s after the 18th extractor.
+
 ### Legion on Orbital maps
 
 l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3
