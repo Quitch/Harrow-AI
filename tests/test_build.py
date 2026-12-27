@@ -288,6 +288,16 @@ class Factions(unittest.TestCase):
         self.assertEqual(templates["HarrowRovers"]["units"][0]["min_count"], 1)
         self.assertNotIn("HarrowRovers", make(races="legion+bugs")[4])
 
+    def test_units_that_see_mines_go_with_a_group(self):
+        """They have no weapon against ground units, so a group of them alone would only die"""
+        for seers, squads in (("0", []), ("1", ["Defense"])):
+            _, _, _, platoons, templates = make(races=ALL, seers=seers)
+            rows = [row for row in templates["HarrowBand"]["units"] if "& Recon" in row["unit_types"]]
+            self.assertEqual([row["squad"] for row in rows], squads)
+            pools = {t["unit_type_string0"] for g in named(platoons)["Band"]["build_conditions"] for t in g if t["test_type"].startswith("UnitPoolCount")}
+            self.assertTrue(pools)
+            self.assertTrue(all(("- Recon" in types) == (seers == "1") for types in pools), pools)
+
     def test_shares_of_units_that_only_a_faction_has(self):
         """0 leaves one out, and a name that isn't in the list stops the build"""
         self.assertNotIn("Ex Stalker", named(self.factories))

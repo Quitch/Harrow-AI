@@ -23,7 +23,9 @@ class Platoons:
     def __init__(self, params):
         self.p = params
         mine = " & Mobile" if params["races"] else " & Mobile & Custom58"   # every faction's units have the same roles
-        self.army = "(Tank | Bot) & Land & Offense" + mine + " - AirDefense - Scout"
+        # with seers on, a unit that sees mines goes with a group and never makes one
+        self.seers = "Tank & Recon & Land & Offense" + mine + " - Scout"
+        self.army = "(Tank | Bot) & Land & Offense" + mine + " - AirDefense - Scout" + (" - Recon" if params["seers"] else "")
         self.loners = self.army.replace(mine, mine + " & (%s)" % params["lone_of"]) if params["lone_of"] else self.army
         self.crossers = "(Tank | Bot) & Land & Offense" + mine + " - Scout - Titan"
         self.heavy = "(Tank | Bot) & Land & Offense & Heavy" + mine
@@ -52,7 +54,8 @@ class Platoons:
         return {"units": [
             row(rest, 0, most, "Close" if self.p["stand"] else "General"), row(self.heavy, 0, most, self.p["close"]),
             *(row(types, 0, most, "Close") for types in self.fights),
-            row(self.guns, 0, most // 2, "Artillery"), row(self.flak, 0, max(2, most // 8), self.p["flak_in"]), row(self.boom, 0, most, "Suicide")]}
+            row(self.guns, 0, most // 2, "Artillery"), row(self.flak, 0, max(2, most // 8), self.p["flak_in"]), row(self.boom, 0, most, "Suicide"),
+            *([row(self.seers, 0, max(2, most // 10), "Defense")] if self.p["seers"] else [])]}
 
     def templates(self):
         p = self.p
