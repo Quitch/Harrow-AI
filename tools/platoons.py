@@ -186,16 +186,21 @@ class Platoons:
     def crossings(self):
         p = self.p
         gate = count(GATES, ">=", 1, False)
-        asked = yes(ASKED)
+        # a planet with a request of its own sees only one from a planet that matters more: first where our Commander is outgunned, then where the enemy's is
+        asked = [yes(ASKED)] + ([yes("OtherPlanetNeedsLandUnitAssistance")] if p["cross_in"] else [])
+
+        def inward(groups):
+            """Its request is open again a second after help was sent, and until then the planet would send what it has"""
+            return [g + [may] for g in groups for may in (NO_ENEMY_HERE, enemy_ratio("<", p["cross_in"]))] if p["cross_in"] else groups
         out = []
         if p["cross_go"]:   # small groups leave the pool as soon as they stand in it, so a test for a larger pool never passes
             # the army keeps leaving until these fail, so they decide what stays at home
             stays = [count(self.army, ">=", p["cross_go"], False)] + ([ratio(self.army, EXTRACTORS, ">=", p["cross_keep"])] if p["cross_keep"] else [])
-            out.append(form("Crossing Now", "HarrowCrossing", 330, "TeleportLandToPlanet", [[asked, gate, enemy_ratio("<", p["cross_r"])] + stays],
+            out.append(form("Crossing Now", "HarrowCrossing", 330, "TeleportLandToPlanet", inward([[*asked, gate, enemy_ratio("<", p["cross_r"])] + stays]),
                             n=p["cross_n"]))
+        surplus = [pool(self.army, ">=", 2 * p["cross"]), count(self.army, ">=", p["cross_home"], False)]
         out.append(form("Crossing", "HarrowCrossing", 310, "TeleportLandToPlanet", [
-            [asked, gate, NO_ENEMY_HERE, pool(self.army, ">=", p["cross"])],
-            [asked, gate, pool(self.army, ">=", 2 * p["cross"]), count(self.army, ">=", p["cross_home"], False)]], n=p["cross_n"]))
+            [*asked, gate, NO_ENEMY_HERE, pool(self.army, ">=", p["cross"])]] + inward([[*asked, gate, *surplus]]), n=p["cross_n"]))
         return out
 
     def probes(self):
