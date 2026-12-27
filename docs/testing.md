@@ -2262,6 +2262,21 @@ Early fighters are few on both sides: 0.3 against 2.4 at 240 s, 5.4 against 6.3 
 
 **Where the metal goes** (b4's Orbital games, thousands by 600 s): 59.9 against 52.3 in all. The land army gets 16.4 against 15.1, Umbrellas 2.6 against 0.2, orbital fighters 5.4 against 2.5, air fabbers 3.3 against 0.6, and power 7.8 against 5.6. Harrow has the better economy and spends the surplus on everything but the army.
 
+**The army crosses in circles.** In 26 of 55 lost Orbital games, Harrow has at least 1.25 times Q-Uber's land army at 900 s, and in 11 of those 26 fewer than 0.8 times its extractors. (133 games of series fb5 and b4's milestone that lasted that long. Of five more games with that army and those extractors, three were won and two drawn.)
+The recordings show where the army is. One game on Basilica, where both sides start on planet 0:
+
+| Seconds | Planet 0, units | Planet 1 | Planet 2 | Harrow's units that crossed since the last line |
+|---|---|---|---|---|
+| 600 | 48 against 57 | 44 against 14 | 20 against 0 | |
+| 750 | 106 against 83 | 62 against 35 | 77 against 0 | 78 from 0 to 1, 70 from 1 to 0 |
+| 900 | 123 against 118 | 160 against 25 | 233 against 0 | 252 from 0 to 1, 192 from 1 to 0 |
+| 1,050 | 201 against 139 | 402 against 21 | 331 against 0 | 144 from 0 to 1, 152 from 2 to 0 |
+
+Both planets with an enemy ask for help all the time, so each sends the other what it has. A teleporter has one link, and theirs stay linked to each other. So the army on the third planet, 400 units at 1,000 s, can't come through. On Hemlock, Harrow sent 94 units away from the planet with its own Commander, and was left there with 28 against 76.
+Q-Uber's units only ever cross to the planet with the Commanders.
+
+`cross_in` ends this. A group crosses only to a planet that matters more than its own (`OtherPlanetNeedsLandUnitAssistance` sees no other when the planet has a request itself), and a planet with an enemy on it sends some only below that threat ratio. With `cross_in=0.5`, 284 units crossed towards planet 0 on the same map up to 1,050 s, and four away from it.
+
 A test of the launchers alone (`silo=8 silo_mex=40 guard_all=45`, six games) changed nothing: Experiencia was won at 21 minutes before a launcher was due, and Basilica and EVAK-TWO were lost with 15 to 28 extractors against 30 to 38 at ten minutes.
 
 ## Settings of the recent versions
