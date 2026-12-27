@@ -204,9 +204,6 @@ class Factories:
         if p["gas"]:
             out.append(make("Orbital Hands", "HwOrbFab", 512, PAD, [
                 [FREE_BODY, count_all(ORBITAL_FABBERS, "<", 1, True), NO_FREE_PLANET]], n=1))
-        if p["raid_orb"]:
-            out.append(make("Raid Hands", "HwOrbFab", 515, PAD, [
-                [FREE_PLANET, count(HOME_ARMY, ">=", p["raid_army"], False), count_all(ORBITAL_FABBERS, "<", p["raid_orb"], True)]], n=2))
         if p["yard"]:
             fighters = count(ORBITAL_FIGHTERS, "<", 60)
             convoy = [count(BEAMS, ">=", 1), ratio(ORBITAL_FIGHTERS, BEAMS, "<", p["escort"]), fighters]

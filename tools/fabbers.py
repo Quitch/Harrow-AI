@@ -318,16 +318,8 @@ class Fabbers:
                   placement=rules(buffer=4)),
             entry("Step Through", None, 995, ON_FOOT, [
                 [yes("PlanetWithoutFabberWithTeleporter"), count(GATES, ">=", 1, False), count(FABBERS, ">=", 4)]], n=2, task="TeleportFabberToPlanet"),
-            *self.gates(), *self.ferries(), *self.flight(), *self.gas(), *self.yard(), *self.raid(),
+            *self.gates(), *self.ferries(), *self.flight(), *self.gas(), *self.yard(),
         ]
-
-    def raid(self):
-        """A land fabber dies before it has raised a gate among the enemy's army. An orbital one is out of that army's reach."""
-        p = self.p
-        if not p["raid_orb"]:
-            return []
-        return [entry("Raid", None, 905, ["HwOrbFabs"], [[SOLID, FREE_PLANET, count(HOME_ARMY, ">=", p["raid_army"], False), count(GATES, ">=", 1, False)]],
-                      n=p["raid_orb"], task="OrbitalFabberMoveToPlanet")]
 
     def flight(self):
         """The Commander leaves a home that is being lost, through a gate, for a planet with less of the enemy's army. It can go back when that turns."""
@@ -344,9 +336,8 @@ class Fabbers:
         if not p["ferry"]:
             return []
         ready = [count(FABBERS, ">=", p["ferry_fab"]), pool(FERRIES, ">=", 1)]
-        early = [count(HOME_ARMY, "<", p["raid_army"], False)] if p["raid_orb"] else []   # a land fabber on its way counts as presence, and then a raid has nowhere to go
         crew = ["HwTankFab"] if p["ferry_tank"] else ON_FOOT   # one fabber goes to each planet, and a tank fabber raises a teleporter in 91 s, a bot in 143
-        out = [entry("Ferry", None, 1000, crew, [[FREE_PLANET] + ready + early + ([count_all(EXTRACTORS, ">=", p["ferry_safe"])] if p["ferry_safe"] else [])], n=p["ferry"],
+        out = [entry("Ferry", None, 1000, crew, [[FREE_PLANET] + ready + ([count_all(EXTRACTORS, ">=", p["ferry_safe"])] if p["ferry_safe"] else [])], n=p["ferry"],
                      task="TransportToPlanet")]
         if p["ferry_safe"]:   # a planet that the enemy holds takes 40 to 50 of them in a game, and each lives for seconds
             out.append(entry("Ferry Safe", None, 1000, crew, [[SAFE_PLANET] + ready], n=p["ferry"], task="TransportToSafePlanet"))

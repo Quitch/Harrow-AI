@@ -2229,11 +2229,15 @@ After [counted series 7](#counted-series) failed on Orbital maps, the developmen
 
 **A won game that never ends.** Whoever is ahead at 20 minutes and hasn't won by 30 hardly ever wins. On Experiencia Harrow had 1,310 Needlers and 415 Scorchers at the end, 585 thousand of metal against 51, and drew. In a debug log of that map the enemy Commander is on the third planet, and Harrow never has a
 teleporter there. Its army can only go where one stands, so it waits on the other two planets. Transports don't get through: up to 49 were lost in one game. Meanwhile Q-Uber builds nuclear launchers, 3 to 18 of them in 17 of 22 long games that Harrow lost, and Harrow has none, and at most three anti-nukes. The
-entries that build an anti-nuke against a launcher on another planet belong to the quiet home, and b4 has none (`quiet=0`). Three options go for this:
+entries that build an anti-nuke against a launcher on another planet belong to the quiet home, and b4 has none (`quiet=0`). Two options go for this:
 
 - `silo`: nuclear launchers, once the land at home is won.
 - `guard_all`: anti-nukes near the Commander without a quiet home.
-- `raid_orb`: orbital fabbers raise a teleporter on the enemy's planet, once 60 units stand idle on one of Harrow's. An earlier option of this kind (`raid`) went with 20 units, and lost.
+
+A third one, orbital fabbers that raise a teleporter on the enemy's planet once the army stands idle, was built twice and taken out again. Both ways fail by how the engine works, as three logged games on Experiencia showed:
+
+- With `OrbitalFabberMoveToPlanet`, no fabber was ever built. The task needs `PlanetWithoutPresence`, and that is false nearly all game, because a transport that never unloads counts as presence on the enemy's planet.
+- In a platoon with `TransferOrbitalToPlanet`, two or three orbital fabbers were built and never left, with 170 Needlers waiting. The enemy's planet did ask for orbital units, but a unit type that a fabber entry names as its builder is kept out of the pool that platoons draw from. Harrow's orbital fabbers raise Jigs and teleporters, so they are.
 
 **A game lost early.** Of the 16 losses in b4's milestone, 11 were behind at 900 s. By then Harrow has lost 35 to 50 fabbers and 15 to 47 extractors in them, and Q-Uber 3 to 18 fabbers. It isn't only so in lost games:
 
@@ -2244,6 +2248,21 @@ entries that build an anti-nuke against a launcher on another planet belong to t
 | Legion (l5), games lost | 9.6 | 14.1 | 31.2 |
 | Legion (l5), games won | 6.7 | 7.5 | 20.8 |
 | Q-Uber against the Bugs, games it lost | 2.7 | 7.4 | 16.6 |
+
+**What kills them.** Six games recorded in the client (b4 against Q-Uber on Basilica, Hemlock, and Duelist System, from both seats, up to 1,100 s) show which enemy unit was in reach when a fabber or an extractor died, up to 900 s:
+
+| Lost in a game | Harrow | Q-Uber | Harrow's fell to | With no other unit of its side within 150 |
+|---|---|---|---|---|
+| Air fabbers | 20.5 | 1.0 | fighters 83%, mobile anti-air 16% | 35% |
+| Land fabbers | 20.7 | 5.8 | Needlers 26%, bombers 23%, Rippers 21%, Belchers 10% | 50% |
+| Extractors | 34.5 | 9.5 | Rippers 37%, Needlers 27%, bombers 21%, Belchers 8% | 70% |
+
+An air fabber of the Bugs has 25 health, costs 225 metal, and lives about 110 s. Seven of ten die on the planet where both sides start. Harrow has five at a time and replaces each one. So by 900 s about 4,600 metal of air fabbers is gone, and Q-Uber, which has two, loses one. The settings came from Legion, whose air fabbers live longer.
+Early fighters are few on both sides: 0.3 against 2.4 at 240 s, 5.4 against 6.3 at 600 s.
+
+**Where the metal goes** (b4's Orbital games, thousands by 600 s): 59.9 against 52.3 in all. The land army gets 16.4 against 15.1, Umbrellas 2.6 against 0.2, orbital fighters 5.4 against 2.5, air fabbers 3.3 against 0.6, and power 7.8 against 5.6. Harrow has the better economy and spends the surplus on everything but the army.
+
+A test of the launchers alone (`silo=8 silo_mex=40 guard_all=45`, six games) changed nothing: Experiencia was won at 21 minutes before a launcher was due, and Basilica and EVAK-TWO were lost with 15 to 28 extractors against 30 to 38 at ten minutes.
 
 ## Settings of the recent versions
 
