@@ -44,8 +44,15 @@ class Fabbers:
             return groups
         return groups + [[t for t in g if t is not self.room] + self.room_alone for g in groups if any(t is self.room for t in g)]
 
+    def saved(self, groups):
+        """From so many basic factories on, the next waits until an advanced one stands. Metal that piles up all the same may be spent."""
+        if not self.p["adv_hold"]:
+            return groups
+        reasons = (count(WORKS, "<", self.p["adv_hold"]), count(HEAVY_WORKS, ">=", 1, False), metal_banked(0.5))
+        return [g + [reason] for g in groups for reason in reasons]
+
     def factory(self, kind, name, priority, groups, n=1, shared=None, buffer=None, near=None):
-        groups = self.with_room(groups)
+        groups = self.saved(self.with_room(groups))
         if buffer is None:
             buffer = self.p["sea_buf"] if kind == "sea" else 5
         key = FACTORY[kind]

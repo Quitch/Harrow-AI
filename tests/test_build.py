@@ -5,7 +5,7 @@ import unittest
 
 import build
 import races
-from conditions import count, entry, ratio, rules
+from conditions import HEAVY_WORKS, WORKS, count, entry, metal_banked, ratio, rules
 
 ALL = "legion+bugs+exiles"
 EVERY_OPTION = {"crowd": "2", "gate_any": "2", "probe": "2", "calm": "250", "com_near": "45", "lend_com": "0.1", "orb_lead": "2"}
@@ -309,6 +309,14 @@ class Factions(unittest.TestCase):
         self.assertTrue(squad["unit_types"].endswith("& (Custom6)"), squad["unit_types"])
         self.assertNotIn("PlanetHighestEnemyArmyThreatRatio", [t["test_type"] for t in named(platoons)["Sting"]["build_conditions"][0]])
         self.assertNotIn("HarrowSting", make(races=ALL)[4])
+
+    def test_basic_factories_wait_for_the_first_advanced_one(self):
+        """All but the first few, and not when metal piles up"""
+        fabbers = named(make(adv_hold="7")[1])
+        for name in ("Tank Works", "Bot Works Bank", "Air Works More", "Sea Answer"):
+            for reason in (count(WORKS, "<", 7), count(HEAVY_WORKS, ">=", 1, False), metal_banked(0.5)):
+                self.assertTrue(any(reason in group for group in fabbers[name]["build_conditions"]), name)
+        self.assertEqual(fabbers["Heavy Works"], named(make()[1])["Heavy Works"])
 
     def test_basic_factories_open_the_way_to_an_advanced_one(self):
         """An even game may never bring the extractors that it asks for otherwise"""

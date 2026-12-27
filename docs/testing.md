@@ -2087,7 +2087,7 @@ In the 13 long games that it lost, means of Harrow and Q-Uber:
 | 18 | 23.5, 22.1 | 0.1, 9.2 | 16.5, 19.8 | 0.1, 2.1 |
 | 24 | 20.2, 29.2 | 0.6, 14.7 | 14.7, 32.4 | 0.2, 4.2 |
 
-They are even until 15 minutes, and then Q-Uber's advanced extractors decide. Harrow's advanced factory waits for 34 extractors, and an even game never brings them.
+They are even until 15 minutes, and then Q-Uber pulls away with its advanced extractors. Harrow's advanced factory waits for 34 extractors, and an even game never brings them. That goes together with the losses, but it needn't be what causes them: see series fe23 below.
 
 **Every faction has its advanced factory late.** Median times in seconds over the games of at least 20 minutes, and the share of the games that got that far:
 
@@ -2328,7 +2328,7 @@ A test of the launchers alone (`silo=8 silo_mex=40 guard_all=45`, six games) cha
 | Change | Settings | Score, ±8% | Won | Lost | Undecided |
 |---|---|---|---|---|---|
 | Less in orbit: no Umbrellas but the Commander's, and fewer fighters | `umb=0 umb_max=0 umb_mex=30 sky=6` | +7% | +9% | -5% | -5% |
-| **Units cross only to a planet that matters more** | `cross_in=1` | +5% | +6% | -5% | -2% |
+| **Units cross only to a planet that matters more** | `cross_in=0.5` | +5% | +6% | -5% | -2% |
 | Fewer ships | `sea_max=2 sea_share=0.25` | +5% | +3% | -8% | +5% |
 | Fewer support units early | `core=0.25` | +4% | +3% | -5% | +2% |
 | Fighters before more air fabbers | `wing=4` | +2% | 0% | -5% | +5% |
@@ -2336,11 +2336,12 @@ A test of the launchers alone (`silo=8 silo_mex=40 guard_all=45`, six games) cha
 | Extractors only where it is safe | `mine_safe=10` | -5% | 0% | +11% | -11% |
 | Fewer fabbers | `fab_early=3 fab_free=3 fab_max=5` | -7% | -9% | +5% | +5% |
 
-No change stands out from chance by itself. The first two together won 24 of 32 games, lost 6, and left 2 undecided (78%). For `cross_in` there is also a mechanism that the recordings show. The Bugs take the first four lines, which is version b5.
+No change stands out from chance by itself. The first two together won 24 of 32 games, lost 6, and left 2 undecided (78%). For `cross_in` there is also a mechanism that the recordings show. The Bugs take the first four lines, which is version b5. Since then the option is on or off for each faction, `cross_in=1`, and the threat ratio is the shared `cross_safe=0.5`. The groups are the same (compared with the build that fb6 played).
 Its milestone on new games decides whether that holds.
 
 At 20 minutes Harrow's army is worth 59 to 75 thousand of metal against 21 to 32 thousand, and still more than a third of the games isn't won. A minute before the end Harrow had at least 1.5 times the enemy's army in four of the 35 lost games (three of them on Experiencia) and in seven of the 13 undecided ones.
-On Experiencia it lost with 418 thousand against 44: the Commander died in a minute in which eight other units were lost, so the army wasn't there. The headless server's script can't read where a unit stands, so this needs recordings from the client.
+In five of these eleven games Q-Uber had 3 to 14 launchers, the first one at 1,290 to 1,950 s, and Harrow never more than one anti-nuke.
+On Experiencia it lost with 418 thousand against 44, and no launcher: the Commander died in a minute in which eight other units were lost, so the army wasn't there. The headless server's script can't read where a unit stands, so this needs recordings from the client.
 
 ## Settings of the recent versions
 

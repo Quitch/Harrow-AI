@@ -144,8 +144,8 @@ class Factories:
             *([make("Bumblebee Early", "HwBumblebee", p["sting_pri"], AIR, [
                 [ENEMY_HERE, count(BOMBERS, "<", p["sting"]), count(AIR_FABBERS, ">=", 1)]])] if p["sting"] else []),
             make("Hummingbird", "HwHummingbird", 420, AIR, [
-                [seen(RAIDERS_AIR), count(FIGHTERS, "<", 8)], [count(FIGHTERS, "<", 2)],
-                [seen(RAIDERS_AIR), ratio(FIGHTERS, BOMBERS, "<", 1.0)]]),
+                [seen(RAIDERS_AIR), count(FIGHTERS, "<", p["duel_n"])], [count(FIGHTERS, "<", 2)],
+                [seen(RAIDERS_AIR), ratio(FIGHTERS, BOMBERS, "<", p["duel"])]]),
             make("Bumblebee", "HwBumblebee", 400, AIR, bombs),
             *self.guard_bombers(),
         ]
