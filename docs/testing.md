@@ -152,6 +152,17 @@ offers Harrow to an AI with a Legion Commander.
 | Absurd | Bulkhead, Aquilaris, Snowball | 4 of 6: 1, 1, 2 | 903–2,419 s |
 | Q-Uber | Echo, Nogolia, Snowball | 5 of 6: 2, 2, 1 | 847–1,954 s |
 
+**Legion against the base game** (2026-12-27, not counted): the first two of the 12 pairings of the cross-faction survey, up to 3,600 s, both seats of Canyon, Castle, Haze, and Rotunda (Land), Fractured Islands, Shard, Riptide, and Skaro (Hybrid), and Roc, Hemlock,
+EVAK, and Basilica (Orbital). Three games of each Harrow row have no result.
+
+| Pairing | Harrow (`l5`) against Q-Uber | Q-Uber in Harrow's place |
+|---|---|---|
+| Legion against the base game | 14-7, 67% | 11-13, 46% |
+| The base game against Legion | 16-5, 76% | 13-11, 54% |
+
+So Harrow does better than Q-Uber with either army by more than 20 points, and nothing in this pairing stops it. With Legion it lost both games on Riptide and Hemlock, and with the base game both on Basilica, where Q-Uber's base-game army lost both to
+Legion as well.
+
 ## Milestone results
 
 48 games on the development maps of a type, from both seats, with a draw at 60 minutes. A type is a milestone from 60%.
