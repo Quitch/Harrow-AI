@@ -1,4 +1,5 @@
 """What the series scripts share: lanes of play.py runs, each with a folder and ports of its own"""
+import glob
 import json
 import os
 import queue
@@ -27,6 +28,17 @@ def result(folder):
         return None
     with open(path, encoding="utf8") as f:
         return json.load(f)[0]
+
+
+def running(folder):
+    """Whether a game's server still writes to its log. Windows doesn't rename a file that a program has open for writing."""
+    for log in glob.glob(os.path.join(glob.escape(os.path.join(WORK, "games", folder)), "*", "stdout.txt")):
+        try:
+            os.rename(log, log + "~")
+        except PermissionError:
+            return True
+        os.rename(log + "~", log)
+    return False
 
 
 def points(game, me):

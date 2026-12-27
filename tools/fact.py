@@ -15,7 +15,7 @@ from typing import NamedTuple
 
 import build
 import early
-from games import in_lanes, play_one, points, pools, result, tidy
+from games import in_lanes, play_one, points, pools, result, running, tidy
 from lint import main as lint
 from paths import WORK
 from stats import table, worth
@@ -212,6 +212,9 @@ class Series:
                     before = json.load(f)
             if before != self.settings():
                 sys.exit("the series %s began with other settings, or has no record of them" % self.args.tag)
+            alive = [self.folder(number) for number in self.open_jobs() if running(self.folder(number))]
+            if alive:   # the games of a series go on when only fact.py is stopped, and a second game would write to the same log
+                sys.exit("%d games of the series %s are still running: %s" % (len(alive), self.args.tag, " ".join(alive)))
             return
         self.make_versions()
         os.makedirs(folder)

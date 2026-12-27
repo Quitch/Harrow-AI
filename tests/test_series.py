@@ -99,6 +99,18 @@ class Lanes(unittest.TestCase):
     def test_no_result_yet(self):
         self.assertIsNone(games.result("never"))
 
+    def test_a_log_that_a_server_writes_to(self):
+        write_result("held [1]", "Easy")
+        log = os.path.join(games.WORK, "games", "held [1]", "g", "stdout.txt")
+        with open(log, "w", encoding="utf8") as f:
+            f.write("said")
+        self.assertFalse(games.running("held [1]"))
+        with open(log, encoding="utf8") as f:
+            self.assertEqual(f.read(), "said")
+        with mock.patch.object(games.os, "rename", side_effect=PermissionError):
+            self.assertTrue(games.running("held [1]"))
+        self.assertFalse(games.running("never"))
+
 
 class Milestones(unittest.TestCase):
     def play(self, winner_of, version="v/m"):
@@ -237,6 +249,9 @@ class Factorials(unittest.TestCase):
             self.assertEqual((asked[2:], built.call_count), ([void], 2), "only the void game is played again, with the same versions")
             quiet(fact.main, series + ["--resume"])
             self.assertEqual(len(asked), 3)
+            write_result(void, "void")
+            with mock.patch.object(fact, "running", return_value=True), self.assertRaisesRegex(SystemExit, "1 games of the series r are still running"):
+                fact.main(series + ["--resume"])
             for other in (["Only:late=2"] + series[1:], series + ["--draw", "640"]):
                 with self.subTest(other), self.assertRaisesRegex(SystemExit, "other settings"):
                     fact.main(other + ["--resume"])

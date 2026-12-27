@@ -156,10 +156,10 @@ class Fabbers:
                 self.calm_home + [ADVANCED_SPOT, count(EXTRACTORS, ">=", p["quiet_com"]), metal_banked(0.3)] + stay], sort="FromBuilder", placement=free))
         more = []   # an entry's number holds for every planet together
         if p["quiet_mine"]:
-            more.append(entry("Mine Quiet", "BasicMetalExtractor", 859 + p["mine_up"], BASIC, [self.calm_home + [METAL_SPOT]], n=p["quiet_mine"], sort=p["mine_sort"],
+            more.append(entry("Mine Quiet", "BasicMetalExtractor", p["mine_pri"] - 1 + p["mine_up"], BASIC, [self.calm_home + [METAL_SPOT]], n=p["quiet_mine"], sort=p["mine_sort"],
                               placement=free, task="AreaBuild" if p["mine_area"] else None))
         if p["far_mine"]:
-            more.append(entry("Mine Far", "BasicMetalExtractor", 861 + p["mine_up"], BASIC, [[count("Commander", "<", 1), METAL_SPOT] + calm], n=p["far_mine"], sort=p["mine_sort"],
+            more.append(entry("Mine Far", "BasicMetalExtractor", p["mine_pri"] + 1 + p["mine_up"], BASIC, [[count("Commander", "<", 1), METAL_SPOT] + calm], n=p["far_mine"], sort=p["mine_sort"],
                               placement=free, task="AreaBuild" if p["mine_area"] else None))
         ranks = (("", 0, []),) + ((("Up", p["mine_up"], [MANY_PLANETS]),) if p["mine_up"] else ())   # one planet has fewer spots, and an army on it from the start
         rounds = [("", [], "AreaBuild" if p["mine_area"] else None)]

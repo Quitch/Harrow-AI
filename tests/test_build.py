@@ -162,6 +162,13 @@ class Options(unittest.TestCase):
         for name in ("Mine Commander", "Deep Mine Commander Quiet"):   # a Commander can't carry out AreaBuild
             self.assertNotIn("task_type", entries[name])
 
+    def test_fabbers_far_from_home_have_their_own_mines_first(self):
+        """They would take the places that the fabbers at home share with them"""
+        for given in ({}, {"mine_pri": "872"}):
+            with self.subTest(given):
+                entries = named(make(**given)[1])
+                self.assertEqual([entries["Mine " + kind]["priority"] - entries["Mine Up"]["priority"] for kind in ("Far", "Quiet")], [1, -1])
+
     def test_safe_trips_to_metal_after_the_first_extractors(self):
         fabbers = named(make(mine_safe="10")[1])
         self.assertEqual([(fabbers[name].get("task_type"), fabbers[name]["build_conditions"][0][-1]["compare0"]) for name in ("Mine", "Mine One")], [("AreaBuild", "<"), (None, ">=")])
