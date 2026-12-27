@@ -163,6 +163,12 @@ With a faction, both sides play it:
 | l3 | Legion | Q-Uber | Land | 42-6 | 88% | Yes, 2026-12-26 |
 | l3 | Legion | Q-Uber | Hybrid | 34-14 | 71% | Yes, 2026-12-26 |
 | l5 | Legion | Q-Uber | Orbital | 28-16-4 | 62% | Yes, 2026-12-26 |
+| l5 | Legion | Q-Uber | Land | 41-7 | 85% | Held |
+| l5 | Legion | Q-Uber | Hybrid | 34-14 | 71% | Held |
+
+- **l5** is l3 with five changes from series fl2 to fl6, all found on Orbital maps: the first advanced factory counts the extractors of every planet (`adv_all=28`), fewer Umbrellas and Avengers
+  (`umb_com=2 umb=0.1 sky=24`), more air fabbers and power (`air_fab=5 pw_mex=0.7`), and no quiet home (`quiet=0`). It scores 73% over the 144 games. Its weakest maps are Riptide (one of four) and
+  EVAK-TWO (2.5 of six). Tree SHA-256 `ec4aa1ecd21607f0324c5bb6eed55253cd87b9ee894e6ad1f4290b8414f3e716` for `build.py races=legion`.
 
 - **m2b** is m2a with the four changes that screen s2 found, and a factory limit of its own for systems with one planet. It holds all six milestones, so it is the
   version in `develop`. Against Q-Uber it scored 68% over the 144 games. SHA-256 `9897da8beb21e04d05c75e3b0a69d65231e4a882189c5dacf477105feb1b4207`.
