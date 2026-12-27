@@ -63,6 +63,14 @@ class Whole(unittest.TestCase):
         self.assertNotIn("HarrowRovers", make(races="legion")[4])
         self.assertNotIn("Custom6", make(races=ALL, rovers="4")[4]["HarrowRovers"]["units"][0]["unit_types"])
 
+    def test_one_faction_attacks_from_one_unit_on(self):
+        def loners(**given):
+            groups = named(make(**given)[3])["Band"]["build_conditions"]
+            return [next(test for test in group if test["test_type"] == "UnitPoolCount")["unit_type_string0"] for group in groups[1:]]
+        self.assertEqual(loners(races=ALL), ["(Tank | Bot) & Land & Offense & Mobile & (Custom6) - AirDefense - Scout"])
+        self.assertEqual(loners(races=ALL, lone="1"), ["(Tank | Bot) & Land & Offense & Mobile - AirDefense - Scout"])
+        self.assertEqual(loners(races="legion") + loners(), [])
+
     def test_only_used_templates(self):
         for given in ({}, EVERY_OPTION, NOTHING):
             parts = make(**given)
@@ -84,6 +92,12 @@ class Options(unittest.TestCase):
         names = [item["name"] for item in make(com_near="45")[1]]
         for kind in ("Emergency", "Balance", "Ahead"):
             self.assertLess(names.index("Harrow Power %s Beside" % kind), names.index("Harrow Power " + kind))
+
+    def test_any_fabber_can_raise_an_advanced_factory(self):
+        def crew(**given):
+            return named(make(races="exiles", **given)[1])["Ex Heavy Works"]["builders"]
+        self.assertEqual(crew(works2="tank"), ["HwExTankFab", "HwExTankFab2"])
+        self.assertEqual(crew(works2="tank", any_fab="1"), ["HwExTankFab", "HwExTankFab2", "HwExBotFab", "HwExAirFab"])
 
     def test_one_planet_has_its_own_factory_limit(self):
         shared, own = (named(make(fac_alone=share, quiet="0")[1])["Tank Works"]["build_conditions"] for share in ("0", "0.45"))

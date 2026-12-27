@@ -28,12 +28,14 @@ PARAMS = {
     "pw_pri": 862, "pw_mex": 0.55, "pw_cap": 0.9, "pw_em_eff": 0.9, "pw_em_st": 0.35, "pw_em_n": 2, "com_near": 45,
     "bal_m": 0.25, "bal_e": 0.5, "bal_cap": 1.0, "bal_n": 3, "lend": 0.5, "lend_com": 0.1, "grid": 2, "grid_e": 0.5,
     # advanced factories and extractors
-    "adv_mex": 28, "adv_one": 40, "adv_all": 0, "adv_up": 0, "com_adv": 0, "adv_lo": 2, "adv_fac": 4, "adv_metal": 0.25, "works2": "tank", "hands2": 4, "guns2": 0, "sink": 2, "sink_m": 0.65, "sink_adv": 10, "hold2": 5, "deep_n": 5, "deep_hi": 2,
+    "adv_mex": 28, "adv_one": 40, "adv_all": 0, "adv_up": 0, "com_adv": 0, "adv_lo": 2, "any_fab": 0, "adv_fac": 4, "adv_metal": 0.25, "works2": "tank", "hands2": 4, "guns2": 0, "sink": 2, "sink_m": 0.65, "sink_adv": 10, "hold2": 5, "deep_n": 5, "deep_hi": 2,
     # towers, radar, and scouts
     "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "umb": 0.25, "umb_max": 4, "umb_com": 4, "umb_sky": 1, "anti": 1, "anti_mex": 20, "anti_all": 45, "anti_n": 2, "anti_wide": 1, "anti_pri": 904, "radar_mex": 14,
     "eyes": 1, "eyes_land": 0, "eye_wing": 2, "recon": 1,   # eye_wing: fighters that scout where there is no scout
     # hover tanks: how many to keep where there is water, and how many go raiding together
     "rovers": 0, "rover_n": 1, "rovers_of": "",
+    # lone: attacks from one unit on. rovers_of and lone_of are worked out: the factions that have such an option for themselves
+    "lone": 0, "lone_of": "",
     # the mix of units. more: shares for the units that only a faction has, for example "Belcher:0.4/Stalker:0.2"
     "more": "", "inferno": 0.2, "spark": 0.6, "gren": 0.15, "van": 0.3, "frig": 0.4, "subs": 0.3, "aa_ratio": 4.0, "aa_panic": 10.0,
     "sky_sea": 0, "wing": 0,   # fighters to have before more air fabbers: where only aircraft and ships can expand, and anywhere
@@ -150,8 +152,9 @@ def shares(text):
 def tree(params, factions):
     """What lists() gives, with the factions' entries in it"""
     races = params["races"].split("+") if params["races"] else ()
-    if not params["rovers"]:   # the platoons are shared, so a group that only some factions have is limited to their units
-        params = {**params, "rovers_of": " | ".join(RACES[race]["mark"] for race in races if {**RACES[race]["params"], **factions[race]}.get("rovers"))}
+    for option in ("rovers", "lone"):   # the platoons are shared, so a rule that only some factions have is limited to their units
+        if not params[option]:
+            params = {**params, option + "_of": " | ".join(RACES[race]["mark"] for race in races if {**RACES[race]["params"], **factions[race]}.get(option))}
     units, fabbers, factories, platoons, templates = lists(params)
     for race in races:
         own = {**params, **RACES[race]["params"], **factions[race]}

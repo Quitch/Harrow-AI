@@ -48,7 +48,7 @@ class Faction:
         if key and key not in self.names:
             return [], False
         role = self.roles.get(key)
-        who = [self.names[b] for b in ([role["works"]] if isinstance(role, dict) else item["builders"] + self.table.get("masters", {}).get(key, [])) if b in self.names]
+        who = [self.names[b] for b in ([role["works"]] if isinstance(role, dict) else dict.fromkeys(item["builders"] + self.table.get("masters", {}).get(key, []))) if b in self.names]
         borrowed = key and self.names[key] == key
         if key and not borrowed:   # a borrowed builder can't make the faction's own
             who = [b for b in who if self.names.get(b) != b]

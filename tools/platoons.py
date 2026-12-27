@@ -24,6 +24,7 @@ class Platoons:
         self.p = params
         mine = " & Mobile" if params["races"] else " & Mobile & Custom58"   # every faction's units have the same roles
         self.army = "(Tank | Bot) & Land & Offense" + mine + " - AirDefense - Scout"
+        self.loners = self.army.replace(mine, mine + " & (%s)" % params["lone_of"]) if params["lone_of"] else self.army
         self.crossers = "(Tank | Bot) & Land & Offense" + mine + " - Scout - Titan"
         self.heavy = "(Tank | Bot) & Land & Offense & Heavy" + mine
         self.guns = "(Tank | Bot) & Land & Offense & Artillery" + mine
@@ -90,6 +91,9 @@ class Platoons:
         def attack(name, priority, fewest, *more):
             return form(name, "Harrow" + name, priority, "LandAttack", [
                 [ENEMY_HERE, pool(self.army, ">=", fewest), *more, self.can_attack]], layers=[SURFACE])
+        band = attack("Band", 280, p["att_min"], enemy_ratio("<", p["beh_band"]))
+        if p["lone"] or p["lone_of"]:
+            band["build_conditions"].append([ENEMY_HERE, pool(self.loners, ">=", 1), enemy_ratio("<", p["beh_band"]), self.can_attack])
         # a hover tank crosses water, and the rest of the army can't follow it, so it raids alone
         rovers = [form("Rovers", "HarrowRovers", 310, "LandAttack", [
             [ENEMY_HERE, pool(self.rovers, ">=", p["rover_n"]), self.can_attack]], layers=[SURFACE])] if p["rovers"] or p["rovers_of"] else []
@@ -100,7 +104,7 @@ class Platoons:
         return prowlers + raiders + rovers + [
             attack("Horde", 300, p["att_big"]),
             attack("Host", 290, p["att_mid"], enemy_ratio("<", p["beh_host"])),
-            attack("Band", 280, p["att_min"], enemy_ratio("<", p["beh_band"])),
+            band,
         ]
 
     def scouting(self):

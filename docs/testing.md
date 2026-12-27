@@ -100,6 +100,8 @@ at speeds 3, 10 and 20. That is one game on one map, so treat it as provisional.
 
 | 3 | `m2d` | Q-Uber (Queller-AI `5f4c3607`) | 42-17-1 over 60 games (71%). Land 17-3, Hybrid 13-7, Orbital 12-7-1. **Beaten**, 2026-12-26 |
 | 4 | `m2d` | Absurd | 50-9-1 over 60 games (84%). Land 20-0, Hybrid 18-2, Orbital 12-7-1. **Beaten**, 2026-12-26 |
+| 5 | `l5`, Legion on both sides | Q-Uber (Queller-AI `5f4c3607`) | 45-12-3 over 60 games (78%). Land 18-2, Hybrid 16-4, Orbital 11-6-3. **Beaten**, 2026-12-27 |
+| 6 | `l5`, Legion on both sides | Absurd | 42-11-7 over 60 games (76%). Land 20-0, Hybrid 12-6-2, Orbital 10-5-5. **Beaten**, 2026-12-27 |
 
 In series 1 Harrow was 11-6 from the first seat and 13-4 from the second. What a counted series shows map by map isn't used for tuning.
 
@@ -130,6 +132,25 @@ personality and AI folder of both armies were read from every running game.
 |---|---|---|---|
 | Absurd | Bulkhead, Aquilaris, Snowball | 6 of 6 | 935–1,250 s |
 | Q-Uber | Echo, Nogolia, Snowball | 6 of 6 | 763–1,180 s |
+
+**Series 5 and 6: Legion.** One frozen version, `l5`, played both. Legion beat Q-Uber by more than the base-game army did (78% against 71%), and Absurd by less (76% against 84%).
+Orbital has 12.5 of 20 against both opponents, where 12 were needed, so it is the weak type here too.
+
+SHA-256 of `l5` `ec4aa1ecd21607f0324c5bb6eed55253cd87b9ee894e6ad1f4290b8414f3e716`.
+
+**The base-game army in a version with Legion.** `l5` isn't the same as `m2d` for a base-game army: its unit lists and some conditions of its attack groups also name Legion's units. So `l5` replays the 60 base-game games
+against Q-Uber before it is released. This is a check, not a counted series. `m2d` had 71%, with a standard error of six points. Set before the first game: `l5` goes out with 36 points or more. Below that the cause is looked for first.
+
+`l5` has **42.5 points (71%)**, as many as `m2d`: 41-16-3, with Land 17-3, Hybrid 13-6-1, and Orbital 11-7-2. Legion's files weren't installed on that server, so this also shows that the version works without them. Eleven of the 60 games
+had no result the first time, most of them because the computer ran out of memory, and were played again.
+
+**Legion in the real client** (2026-12-27, not counted): three maps against each opponent, one of each type, from both seats. `l5` won 9 of 12. The personality and AI folder of both armies were read from every running game. In the lobby, "Random"
+offers Harrow to an AI with a Legion Commander.
+
+| Opponent | Maps (Land, Hybrid, Orbital) | Won | Length of the games |
+|---|---|---|---|
+| Absurd | Bulkhead, Aquilaris, Snowball | 4 of 6: 1, 1, 2 | 903–2,419 s |
+| Q-Uber | Echo, Nogolia, Snowball | 5 of 6: 2, 2, 1 | 847–1,954 s |
 
 ## Milestone results
 
@@ -1752,6 +1773,42 @@ The ten-minute predictor holds for the Exiles too: fitted on base-game matches, 
 
 `mine_pri` gains more than three standard errors, and it gains on seven of the eight maps (nothing on Skaro). The Exiles have it now. A radar uses 150 energy a second, which the Exiles don't have, and `radar_mex=99` had the better lead in fe11 too. It, `com_pri`, and `air_pri` go into series fe16,
 which plays whole games, with attacks from one unit on (`att_min=1`) and fewer naval factories (`sea_max=2 sea_share=0.25`). `air_pri` does what it should: 0.5 more air fabbers at 180 s, and 0.6 at 300.
+
+**Series fe16** (the Exiles with `mine_pri=872`; the same eight maps, 128 games up to 1,500 s, an undecided game as half a point): **43%**, where fe13 had 31%. Lead is the logarithm of the ratio of extractors and armies at 900 and 1,200 s.
+
+| Change | Settings | Score, ±7% | Lead, ±0.17 | Chance at ten minutes, ±5.3% |
+|---|---|---|---|---|
+| **Fewer naval factories** | `sea_max=2 sea_share=0.25` | **+12%** | +0.33 | +6.4% |
+| **Attacks from one unit on** | `att_min=1` | **+10%** | +0.11 | -3.8% |
+| No radar but the first | `radar_mex=99` | -1% | +0.01 | +2.2% |
+| The Commander's extractors before factories | `com_pri=872` | -7% | -0.17 | -8.3% |
+| The first air factory before the second land factory | `air_pri=872` | -12% | -0.32 | -8.4% |
+
+The last two looked good at ten minutes in fe15, where extractors didn't come first yet. With them first, they cost. On Hybrid maps `att_min=1` now has +10% ±4 over fe12, fe13, and fe16 together. The gain of fewer naval factories is less sure: on Hybrid maps earlier series gave
+-4% ±6 (fe5, with fewer Hardtacks as well), +1% (fe9), and +3% ±4 (fe14). The Exiles have both now, the first as `lone=1`, which gives one faction in a tree with others an attack rule for its own units.
+
+By map: Fractured Islands 11.5 of 16, Shard 10.5, Riptide 9, Pacific 6.5, Skaro 5.5, Meso and Outreach 5, Bayrange 2.5. On the last five, Q-Uber has 25 basic and 6.7 advanced extractors at 960 s against 22 and 0.3. It lost 5.5 land and air fabbers until then, and Harrow 19. By 1,080 s Q-Uber has nine
+thousand metal standing in advanced factories, and Harrow one. Series fe17 tries ten changes to the middle game.
+
+**Series fe17** (the Exiles with `lone=1 sea_max=2 sea_share=0.25`; the same eight maps up to 1,500 s, an undecided game as half a point): **38%** over 243 counted games. The other 13 were stopped for memory. Half of the games carry
+the change that does the most harm, so the average is lower than fe16's. Lead is taken as in fe16.
+
+| Change | Settings | Score, ±5% | Lead, ±0.12 | Chance at ten minutes, ±4% |
+|---|---|---|---|---|
+| **Three advanced fabbers first, instead of four advanced fighters and then one** | `guns2=0 hands2=3` | **+8%** | +0.25 | **+14.9%** |
+| More factories for each extractor | `fac_per_mex=0.4 fac_alone=0.55` | +3% | -0.03 | -1.2% |
+| Attacks at shorter odds | `beh_band=2.0` | +2% | +0.13 | +2.6% |
+| Defence towers | `tower=0.05` | 0% | +0.08 | -1.0% |
+| More flak | `flak=0.2` | 0% | -0.04 | -3.0% |
+| Eight Roamers for raids | `rovers=8` | -3% | -0.07 | +0.4% |
+| More air fabbers | `air_fab=5` | -3% | -0.07 | +2.9% |
+| Bombers from ten on | `rain=10` | -3% | -0.03 | -2.0% |
+| The advanced factory at 18 extractors | `adv_mex=18 adv_one=18 adv_lo=5` | -6% | -0.13 | -1.9% |
+| **Ships wait for a larger fleet** | `fleet_min=4 fleet_pool=8` | **-13%** | -0.35 | -5.5% |
+
+The Exiles take the first line. It helps on every map, from +1% on Outreach to +30% on Riptide.
+
+By map: Fractured Islands 70%, Shard 54%, Pacific 48%, Skaro 47%, Riptide 35%, Meso and Outreach 32%, Bayrange 30%.
 
 ### Legion on Orbital maps
 
