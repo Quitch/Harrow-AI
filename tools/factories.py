@@ -131,6 +131,8 @@ class Factories:
             *([make("Hummingbird Sea", "HwHummingbird", 503, AIR, [
                 [NO_LAND, count(FIGHTERS, "<", p["sky_sea"]), count(AIR_FABBERS, ">=", 2)]])] if p["sky_sea"] else []),   # only aircraft and ships expand there
             *([make("Hummingbird Early", "HwHummingbird", 502, AIR, [[ENEMY_HERE, count(FIGHTERS, "<", p["wing"]), count(AIR_FABBERS, ">=", 1)]])] if p["wing"] else []),
+            *([make("Bumblebee Early", "HwBumblebee", p["sting_pri"], AIR, [
+                [ENEMY_HERE, count("Bomber & Air & Mobile", "<", p["sting"]), count(AIR_FABBERS, ">=", 1)]])] if p["sting"] else []),
             make("Hummingbird", "HwHummingbird", 420, AIR, [
                 [seen(RAIDERS_AIR), count(FIGHTERS, "<", 8)], [count(FIGHTERS, "<", 2)],
                 [seen(RAIDERS_AIR), ratio(FIGHTERS, "Bomber & Air & Mobile", "<", 1.0)]]),

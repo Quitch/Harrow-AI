@@ -39,6 +39,7 @@ class Platoons:
         self.scouts = {"Land": "Scout & Land" + mine, "Air": "Scout & Air" + mine}
         self.fighters = "Fighter & Air" + mine
         self.bombers = "Bomber & Air" + mine
+        self.stingers = self.bombers + (" & (%s)" % params["sting_of"] if params["sting_of"] else "")
         self.gunships = "Gunship & Air" + mine
         self.ships = "Naval & Offense" + mine
         self.orbital_fighters = "Orbital & Fighter" + mine
@@ -66,6 +67,8 @@ class Platoons:
             "HarrowSky": row(self.orbital_fighters, 3, 40)}
         options = (("won_cannon" if p["won_cannon"] else "quiet_cannon", "HarrowVolley", row(CANNONS, 1, 1)), ("recon", "HarrowArkyd", row(self.eyes, 1, 1)))
         one.update({name: squad for option, name, squad in options if p[option]})
+        if p["sting"] or p["sting_of"]:
+            one["HarrowSting"] = row(self.stingers, p["sting_n"], p["sting_n"] + 2)
         if p["eye_wing"]:
             one["HarrowEyeWing"] = row(self.fighters, 1, 1)
         if p["raid"]:
@@ -124,6 +127,7 @@ class Platoons:
             form("Kites Support", "HarrowKites", 261, "FighterAttack", [[pool(self.fighters, ">=", 4), support]]),
             form("Watch", "HarrowWatch", 262, "Patrol", [[pool(self.fighters, ">=", 2)]], n=2),
             form("Rain", "HarrowRain", 250, "BomberAttack", [[pool(self.bombers, ">=", self.p["rain"]), bomb]]),
+            *([form("Sting", "HarrowSting", 248, "BomberAttack", [[pool(self.stingers, ">=", self.p["sting_n"]), bomb]])] if self.p["sting"] or self.p["sting_of"] else []),
             *([form("Rain Guard", "HarrowRain", 252, "BomberAttack", [
                 [MANY_PLANETS, enemy_commander("<="), pool(self.bombers, ">=", self.p["rain_home"]), bomb]])] if self.p["quiet_bombs"] else []),
             form("Hail", "HarrowHail", 251, "BomberAttack", [[pool(self.gunships, ">=", 5), bomb]]),
