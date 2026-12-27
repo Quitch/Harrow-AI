@@ -34,6 +34,8 @@ PARAMS = {
     "eyes": 1, "eyes_land": 0, "eye_wing": 2, "recon": 1,   # eye_wing: fighters that scout where there is no scout
     # hover tanks: how many to keep where there is water, and how many go raiding together
     "rovers": 0, "rover_n": 1, "rovers_of": "",
+    # lone: attacks from one unit on. rovers_of and lone_of are worked out: the factions that have such an option for themselves
+    "lone": 0, "lone_of": "",
     # the mix of units. more: shares for the units that only a faction has, for example "Belcher:0.4/Stalker:0.2"
     "more": "", "inferno": 0.2, "spark": 0.6, "gren": 0.15, "van": 0.3, "frig": 0.4, "subs": 0.3, "aa_ratio": 4.0, "aa_panic": 10.0,
     "sky_sea": 0, "wing": 0,   # fighters to have before more air fabbers: where only aircraft and ships can expand, and anywhere
@@ -150,8 +152,9 @@ def shares(text):
 def tree(params, factions):
     """What lists() gives, with the factions' entries in it"""
     races = params["races"].split("+") if params["races"] else ()
-    if not params["rovers"]:   # the platoons are shared, so a group that only some factions have is limited to their units
-        params = {**params, "rovers_of": " | ".join(RACES[race]["mark"] for race in races if {**RACES[race]["params"], **factions[race]}.get("rovers"))}
+    for option in ("rovers", "lone"):   # the platoons are shared, so a rule that only some factions have is limited to their units
+        if not params[option]:
+            params = {**params, option + "_of": " | ".join(RACES[race]["mark"] for race in races if {**RACES[race]["params"], **factions[race]}.get(option))}
     units, fabbers, factories, platoons, templates = lists(params)
     for race in races:
         own = {**params, **RACES[race]["params"], **factions[race]}

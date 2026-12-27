@@ -63,6 +63,14 @@ class Whole(unittest.TestCase):
         self.assertNotIn("HarrowRovers", make(races="legion")[4])
         self.assertNotIn("Custom6", make(races=ALL, rovers="4")[4]["HarrowRovers"]["units"][0]["unit_types"])
 
+    def test_one_faction_attacks_from_one_unit_on(self):
+        def loners(**given):
+            groups = named(make(**given)[3])["Band"]["build_conditions"]
+            return [next(test for test in group if test["test_type"] == "UnitPoolCount")["unit_type_string0"] for group in groups[1:]]
+        self.assertEqual(loners(races=ALL), ["(Tank | Bot) & Land & Offense & Mobile & (Custom6) - AirDefense - Scout"])
+        self.assertEqual(loners(races=ALL, lone="1"), ["(Tank | Bot) & Land & Offense & Mobile - AirDefense - Scout"])
+        self.assertEqual(loners(races="legion") + loners(), [])
+
     def test_only_used_templates(self):
         for given in ({}, EVERY_OPTION, NOTHING):
             parts = make(**given)

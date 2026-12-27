@@ -1753,6 +1753,22 @@ The ten-minute predictor holds for the Exiles too: fitted on base-game matches, 
 `mine_pri` gains more than three standard errors, and it gains on seven of the eight maps (nothing on Skaro). The Exiles have it now. A radar uses 150 energy a second, which the Exiles don't have, and `radar_mex=99` had the better lead in fe11 too. It, `com_pri`, and `air_pri` go into series fe16,
 which plays whole games, with attacks from one unit on (`att_min=1`) and fewer naval factories (`sea_max=2 sea_share=0.25`). `air_pri` does what it should: 0.5 more air fabbers at 180 s, and 0.6 at 300.
 
+**Series fe16** (the Exiles with `mine_pri=872`; the same eight maps, 128 games up to 1,500 s, an undecided game as half a point): **43%**, where fe13 had 31%. Lead is the logarithm of the ratio of extractors and armies at 900 and 1,200 s.
+
+| Change | Settings | Score, ±7% | Lead, ±0.17 | Chance at ten minutes, ±5.3% |
+|---|---|---|---|---|
+| **Fewer naval factories** | `sea_max=2 sea_share=0.25` | **+12%** | +0.33 | +6.4% |
+| **Attacks from one unit on** | `att_min=1` | **+10%** | +0.11 | -3.8% |
+| No radar but the first | `radar_mex=99` | -1% | +0.01 | +2.2% |
+| The Commander's extractors before factories | `com_pri=872` | -7% | -0.17 | -8.3% |
+| The first air factory before the second land factory | `air_pri=872` | -12% | -0.32 | -8.4% |
+
+The last two looked good at ten minutes in fe15, where extractors didn't come first yet. With them first, they cost. On Hybrid maps `att_min=1` now has +10% ±4 over fe12, fe13, and fe16 together. The gain of fewer naval factories is less sure: on Hybrid maps earlier series gave
+-4% ±6 (fe5, with fewer Hardtacks as well), +1% (fe9), and +3% ±4 (fe14). The Exiles have both now, the first as `lone=1`, which gives one faction in a tree with others an attack rule for its own units.
+
+By map: Fractured Islands 11.5 of 16, Shard 10.5, Riptide 9, Pacific 6.5, Skaro 5.5, Meso and Outreach 5, Bayrange 2.5. On the last five, Q-Uber has 25 basic and 6.7 advanced extractors at 960 s against 22 and 0.3. It lost 5.5 land and air fabbers until then, and Harrow 19. By 1,080 s Q-Uber has nine
+thousand metal standing in advanced factories, and Harrow one. Series fe17 tries ten changes to the middle game.
+
 ### Legion on Orbital maps
 
 l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3
