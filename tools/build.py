@@ -26,6 +26,8 @@ PARAMS = {
     "sea_r": 1.0, "sea_max": 5, "sea_share": 0.45, "sea_n": 2, "shore": 6, "shore_fac": 2, "swim": 2, "swim_r": 0.6, "swim_army": 30, "blue": 3, "blue_fab": 2,
     # power
     "pw_pri": 862, "pw_mex": 0.55, "pw_cap": 0.9, "pw_em_eff": 0.9, "pw_em_st": 0.35, "pw_em_n": 2, "com_near": 45,
+    # near_pw, near_fac: power plants and factories go into the base nearest to the builder, so that a fabber far out doesn't walk home for them
+    "near_pw": 0, "near_fac": 0,
     "bal_m": 0.25, "bal_e": 0.5, "bal_cap": 1.0, "bal_n": 3, "lend": 0.5, "lend_com": 0.1, "grid": 2, "grid_e": 0.5,
     # advanced factories and extractors
     "adv_mex": 28, "adv_one": 40, "adv_all": 0, "adv_up": 0, "com_adv": 0, "adv_lo": 2, "any_fab": 0, "adv_fac": 4, "adv_metal": 0.25, "works2": "tank", "hands2": 4, "guns2": 0, "sink": 2, "sink_m": 0.65, "sink_adv": 10, "hold2": 5, "deep_n": 5, "deep_hi": 2,

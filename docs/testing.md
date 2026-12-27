@@ -1968,6 +1968,20 @@ An enemy raider at Harrow's base doesn't start its attacks: on the first three m
 Still, it doesn't decide the games. Within each map and start place of fe17, fe18, and fe19, the half of the games with the earlier scout has the same score as the other half (-1%, +10%, and -8%, each ±6), and an air factory before the second land factory (`air_pri=872`) cost 12% ±7 in fe16.
 A land scout is the cheap way to try: `spy=2` builds two Meerkats after the third fabber and sends them out alone. In three games they came near the enemy at 158 to 221 s, and the army left 30 to 80 s after that. It goes into the next series as well.
 
+**Harrow needs twice the fabbers for the same extractors.** Six recorded games of e10 against Q-Uber on Meso, Bayrange, and Outreach. By 420 s of fe19, Harrow had made 1.3 thousand metal more in fabbers on the maps that go worst (Outreach, Meso, and Skaro), and 2.5 thousand less in aircraft, with 0.3 thousand less in extractors.
+
+| Seconds | 30 to 180 | 180 to 300 | 300 to 420 | 420 to 540 |
+|---|---|---|---|---|
+| Fabber-minutes on land: Harrow, Q-Uber | 57, 40 | 82, 49 | 84, 66 | |
+| Share of the time that they walk | 35%, 52% | 62%, 63% | 64%, 64% | |
+| Mean length of a walk | 193, 204 | 339, 356 | 538, 356 | 566, 409 |
+| Share of all walking that ends at a new power plant or factory | 15%, 3% | 14%, 4% | 31%, 6% | 27%, 5% |
+
+- **Up to 180 s they mostly stand still.** There isn't enough metal for six of them to build at full speed.
+- **From 300 s on a third of their walking is the way home.** Every power plant and every factory looks for a site in the main base first, so a fabber that has just finished an extractor far out walks about 500 back to put up a plant, and then out again. On that way it also meets the raiders.
+
+`near_pw=1` and `near_fac=1` take the base nearest to the builder first. The rules are the same for every faction. Series fe21 tests both.
+
 ### Legion on Orbital maps
 
 l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3

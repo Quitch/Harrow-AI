@@ -301,6 +301,14 @@ class Factions(unittest.TestCase):
             self.assertNotIn("PlanetHighestEnemyArmyThreatRatio", tests)
         self.assertFalse({"HarrowHounds", "HarrowSting"} & set(make(races=ALL)[4]))
 
+    def test_power_and_factories_beside_the_builder(self):
+        """Without the options every plant and factory goes to the main base first. The opening ones always do."""
+        names = ("Power Ahead", "Power Balance", "Power Emergency", "Air Works", "Opening Works", "Opening Power")
+        for given, near in (({}, ()), ({"near_pw": "1"}, names[:3]), ({"near_fac": "1"}, names[3:4])):
+            fabbers = named(make(**given)[1])
+            for name in names:
+                self.assertEqual(fabbers[name]["base_sort"], "FromBuilder" if name in near else "FromMainBase", (given, name))
+
     def test_a_land_scout_comes_after_the_first_fabbers(self):
         """The Exiles' is a tank with radar. It goes scouting before an attack group can take it"""
         units, _, factories, platoons, templates = make(races=ALL, **{"exiles.spy": "2"})
