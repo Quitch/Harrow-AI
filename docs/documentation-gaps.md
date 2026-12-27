@@ -10,7 +10,7 @@ G24, G27 and G32 ([#447](https://github.com/Quitch/Queller-AI/pull/447)); G2 ([#
 G29, G30 and G31 ([#449](https://github.com/Quitch/Queller-AI/pull/449)), and G4, the rest of G21, G25 and G26
 ([#452](https://github.com/Quitch/Queller-AI/pull/452)), from the developers' answers of 2026-12-24. G7, G8, G13, G15, G17, G22, G23, G33, G34
 and G35 are in [#455](https://github.com/Quitch/Queller-AI/pull/455). G36 to G48, and one line on G34, are in [#457](https://github.com/Quitch/Queller-AI/pull/457) (2026-12-25), and G50, G51, G52, and G54
-in [#460](https://github.com/Quitch/Queller-AI/pull/460) (2026-12-26).
+in [#460](https://github.com/Quitch/Queller-AI/pull/460) (2026-12-26). G55 to G58 are in [#465](https://github.com/Quitch/Queller-AI/pull/465) (2026-12-27).
 Not asked yet: G18.
 
 ## Confirmed
@@ -527,3 +527,10 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
   games of 700 s. Without them, and with Crocs and Mortars only, it passed at nearly every check in four. With Hardtacks (`WaterHover`) it failed for up to 48 s at a time. The numbers are in [testing.md](testing.md).
 - Not known: why. The Skiff's way over land and the ships' way over water may have no common start.
 - What it means for an author: leave `Hover` out of a naval template (`Naval & Offense - Hover`), and give hovering ships a group of their own.
+
+### G58. Power that is enough for one faction isn't for another
+- Docs: `factions.md` says which entries a faction needs for its own units. Nothing says that the same army costs more energy in one faction than in another, or which units use energy while they stand.
+- From the unit specs, build 124758: a basic land factory uses 25 energy for each metal it spends in the base game, 25 and 37 for the Bugs, and 45 for Legion and the Exiles. A power plant costs 400 metal and gives 600 energy in all four. A basic radar uses 150 energy a second, 300 for Legion and the
+  Bugs, and a Meerkat uses 150.
+- Seen on 2026-12-27 in 249 games of the Exiles against Q-Uber's: Harrow left 8 to 11% of its metal income unspent from 540 s on, with its energy store empty in half of the checks from 780 s on. The numbers are in [testing.md](testing.md).
+- What it means for an author: count power against what the faction's own factories use, and count what radars and detectors use all the time.
