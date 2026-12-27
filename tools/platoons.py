@@ -32,6 +32,7 @@ class Platoons:
         self.guns = "(Tank | Bot) & Land & Offense & Artillery" + mine
         self.boom = "Bot & SelfDestruct" + mine
         self.rovers = "Tank & Hover & Basic & Land & Offense" + mine + (" & (%s)" % params["rovers_of"] if params["rovers_of"] else "")
+        self.hounds = "Tank & Heavy & Basic & Land & Offense" + mine + (" & (%s)" % params["hounds_of"] if params["hounds_of"] else "")
         # tanks that a faction fights with, although their type says anti-air
         self.fights = [RACES[race]["fights"] for race in params["races"].split("+") if race and "fights" in RACES[race]]
         self.flak = "Land & AirDefense" + mine
@@ -77,6 +78,8 @@ class Platoons:
             one["HarrowProwl"] = row(self.prowlers, p["prowl_n"], p["prowl_n"])
         if p["rovers"] or p["rovers_of"]:
             one["HarrowRovers"] = row(self.rovers, p["rover_n"], p["rover_n"] + 2)
+        if p["hounds"] or p["hounds_of"]:
+            one["HarrowHounds"] = row(self.hounds, p["hound_n"], p["hound_n"] + 1)
         orbit = {"HarrowBeams": {"units": [row(self.beams, 1, 20)]},
                  "HarrowConvoy": {"units": [row(self.beams, p["laser_go"], 20), row(self.orbital_fighters, 0, 60)]}} if p["yard"] else {}
         return {
@@ -103,11 +106,14 @@ class Platoons:
         # a hover tank crosses water, and the rest of the army can't follow it, so it raids alone
         rovers = [form("Rovers", "HarrowRovers", 310, "LandAttack", [
             [ENEMY_HERE, pool(self.rovers, ">=", p["rover_n"]), self.can_attack]], layers=[SURFACE])] if p["rovers"] or p["rovers_of"] else []
+        # one fast tank gets past an army and kills fabbers that work alone
+        hounds = [form("Hounds", "HarrowHounds", 311, "LandAttack", [
+            [ENEMY_HERE, pool(self.hounds, ">=", p["hound_n"]), self.can_attack]], layers=[SURFACE])] if p["hounds"] or p["hounds_of"] else []
         # a scout group never goes back to the pool, so a threat at home can't call it off. It goes from metal spot to metal spot, where the enemy's fabbers are
         prowlers = [form("Prowl", "HarrowProwl", 325, "Scout", [[pool(self.prowlers, ">=", p["prowl_n"])]], n=p["prowl"])] if p["prowl"] else []
         # one or two units find what a whole army is too slow for, and a threat at home empties the pool before three have come together
         raiders = [form("Raid", "HarrowRaid", 312, "LandAttack", [[ENEMY_HERE, pool(self.army, ">=", 1), self.can_attack]], n=p["raid"], layers=[SURFACE])] if p["raid"] else []
-        return prowlers + raiders + rovers + [
+        return prowlers + raiders + hounds + rovers + [
             attack("Horde", 300, p["att_big"]),
             attack("Host", 290, p["att_mid"], enemy_ratio("<", p["beh_host"])),
             band,

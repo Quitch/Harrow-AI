@@ -11,6 +11,7 @@ TANKS_2 = "Tank & Advanced & Mobile & Offense & Land"
 BOTS_2 = "Bot & Advanced & Mobile & Offense & Land"
 BOTS = "Bot & Mobile & Offense & Land - AirDefense"
 ROVERS = "Tank & Hover & Basic & Mobile & Offense & Land"
+HOUNDS = "Tank & Heavy & Basic & Mobile & Offense & Land"
 FLAK_UNITS = "Mobile & Land & AirDefense"
 LAND_UNITS = "Mobile & Land & Offense"
 FIGHTERS = "Fighter & Air & Mobile"
@@ -110,6 +111,7 @@ class Factories:
         return [
             make("Skitter", "HwSkitter", 460, TANK, [[count("Scout & Land & Mobile", "<", p["eyes_land"])]], n=1),
             *([make("Stryker", "HwStryker", 455, TANK, [[SEA, count(ROVERS, "<", p["rovers"])]], n=2)] if p["rovers"] else []),
+            *([make("Inferno Early", "HwInferno", 501, TANK, [[count(FABBERS, ">=", p["hound_fab"]), count(HOUNDS, "<", p["hounds"])]], n=1)] if p["hounds"] else []),
             make("Spinner Sky", "HwSpinner", 435, TANK, [
                 [flown, ratio(FLAK_UNITS, LAND_UNITS, "<", 0.25)], [swarmed, ratio(FLAK_UNITS, LAND_UNITS, "<", 0.5)]], n=3, shared="hw-aa"),
             make("Stinger Sky", "HwStinger", 435, BOT, [[swarmed, ratio(FLAK_UNITS, LAND_UNITS, "<", 0.3)]], n=2, shared="hw-aa"),

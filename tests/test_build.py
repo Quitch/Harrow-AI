@@ -288,6 +288,19 @@ class Factions(unittest.TestCase):
         self.assertEqual(templates["HarrowRovers"]["units"][0]["min_count"], 1)
         self.assertNotIn("HarrowRovers", make(races="legion+bugs")[4])
 
+    def test_early_raiders_leave_by_themselves(self):
+        """Fast tanks after the first fabbers, and bombers in pairs, for one faction alone"""
+        _, _, factories, platoons, templates = make(races=ALL, **{"exiles.hounds": "5", "exiles.sting": "4"})
+        self.assertTrue({"Ex Inferno Early", "Ex Bumblebee Early"} <= set(named(factories)))
+        self.assertFalse({"Inferno Early", "Lg Inferno Early", "Bumblebee Early"} & set(named(factories)))
+        for name, fewest in (("Hounds", 1), ("Sting", 2)):
+            squad = templates["Harrow" + name]["units"][0]
+            self.assertEqual(squad["min_count"], fewest)
+            self.assertTrue(squad["unit_types"].endswith("& (Custom6)"), squad["unit_types"])
+            tests = [t["test_type"] for t in named(platoons)[name]["build_conditions"][0]]
+            self.assertNotIn("PlanetHighestEnemyArmyThreatRatio", tests)
+        self.assertFalse({"HarrowHounds", "HarrowSting"} & set(make(races=ALL)[4]))
+
     def test_units_that_see_mines_go_with_a_group(self):
         """They have no weapon against ground units, so a group of them alone would only die"""
         for seers, squads in (("0", []), ("1", ["Defense"])):

@@ -39,6 +39,8 @@ PARAMS = {
     "lone": 0, "lone_of": "", "seers": 0,
     # sting: early bombers that raid in groups of sting_n, before there are enough for rain
     "sting": 0, "sting_n": 2, "sting_pri": 501, "sting_of": "",
+    # hounds: fast heavy tanks after the first hound_fab fabbers. Each raids by itself, whatever the odds against the whole enemy army
+    "hounds": 0, "hound_n": 1, "hound_fab": 3, "hounds_of": "",
     # the mix of units. more: shares for the units that only a faction has, for example "Belcher:0.4/Stalker:0.2"
     "more": "", "inferno": 0.2, "spark": 0.6, "gren": 0.15, "van": 0.3, "frig": 0.4, "subs": 0.3, "aa_ratio": 4.0, "aa_panic": 10.0,
     "sky_sea": 0, "wing": 0,   # fighters to have before more air fabbers: where only aircraft and ships can expand, and anywhere
@@ -155,7 +157,7 @@ def shares(text):
 def tree(params, factions):
     """What lists() gives, with the factions' entries in it"""
     races = params["races"].split("+") if params["races"] else ()
-    for option in ("rovers", "lone", "sting"):   # the platoons are shared, so a rule that only some factions have is limited to their units
+    for option in ("rovers", "lone", "sting", "hounds"):   # the platoons are shared, so a rule that only some factions have is limited to their units
         if not params[option]:
             params = {**params, option + "_of": " | ".join(RACES[race]["mark"] for race in races if {**RACES[race]["params"], **factions[race]}.get(option))}
     units, fabbers, factories, platoons, templates = lists(params)

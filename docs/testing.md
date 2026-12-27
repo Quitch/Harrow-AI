@@ -1899,6 +1899,41 @@ Without radars, Harrow turned hardly more metal into units (157 a second at 780 
 **The advanced factory is hardly ever built.** On the six maps that go worst, Harrow has 27 extractors at 900 s in the games that it wins or draws, and 0.1 to 0.2 advanced factories, though the setting asks for one at 24 to 26. Over all of fe19 only 31% of the
 games with that setting have one, at 945 s, and Q-Uber has one in 88%, at 510 s, and 10 advanced extractors at 1,200 s against 0.5. With the factory at 18 extractors (fe17) it stood 270 s after the 18th extractor.
 
+Two things hold it up, by 24 debug games on the same six maps. The Exiles' extractors have priority 872 and the advanced factory 865, so while a metal spot is free nobody starts it. And then one to three fabbers build it, which takes 150 to 270 s even against an idle enemy.
+Medians, with Q-Uber's first advanced extractor at 618 s:
+
+| Settings | Factory started | Factory done | First advanced extractor |
+|---|---|---|---|
+| `adv_mex=24` | 690 | seldom | seldom |
+| `adv_mex=18` | 421 | 871, or never | |
+| `adv_mex=18 adv_up=10` (the factory above the mines) | 333 | 497 | 631 |
+
+The last one is as early as Q-Uber, and has only 14 to 18 extractors at 600 s, against 21 to 27. Its games went worse. So the early factory waits until the Exiles hold their ground.
+
+**An Exiles' extractor doesn't grow without AI Bugfixes.** It grows from 5 to 7 metal a second after 120 s, and to 9 after another 150, by a weapon that a player fires by hand (`t_metal_extractor_0_weapon.json` has `manual_fire`). AI Bugfixes ships one that fires by itself. The match
+runner loads that mod only when Queller plays, so in every game against Absurd, an idle enemy, or another Harrow nobody's extractors grow. A player who has Harrow and Exiles but not AI Bugfixes gets the weaker economy too.
+
+**In peace the Exiles' economy is as good as Q-Uber's.** Harrow without its attack groups, against an idle enemy, beside a copy of Q-Uber without its attack groups (a subagent made the copy, and nobody read it here), eight maps, with AI Bugfixes loaded:
+
+| At | Extractors | Metal a second | All metal made, thousands |
+|---|---|---|---|
+| 540 s | 28.3 against 24.1 | 204 against 181 | 51.6 against 50.1 |
+| 660 s | | | 75.8 against 76.3 |
+| 780 s | | 289 against 326 | 104.3 against 109.7, and 69.5 against 61.4 in the army |
+
+In the war of fe19 the income at 540 s is 140 against 152, and 166 against 214 at 780. So up to eleven minutes the difference is made by contact with the enemy, not by the build order.
+
+**Who has to attack, and who has to defend?** Each side played against the peaceful copy of the other, on the eight maps from both seats, up to 660 s. Means at 540 s:
+
+| Game | Fabbers lost, Harrow and Q-Uber | Extractors, Harrow and Q-Uber |
+|---|---|---|
+| Both at war (fe19) | 8.9 and 1.4 | 19.0 and 20.2 (at 600 s) |
+| Harrow peaceful, Q-Uber at war | 10.8 and 0.1 | 12.9 and 24.2 |
+| Harrow at war, Q-Uber peaceful | 0.8 and 4.5 | 26.5 and 14.9 |
+
+- **Harrow's army saves hardly any of its fabbers:** 8.9 die with it, and 10.8 without it.
+- **Its attacks work once nobody attacks it.** They start a minute later than Q-Uber's (first fabber kills at 360 s, against 300 s), and kill half as many.
+
 ### Legion on Orbital maps
 
 l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3
