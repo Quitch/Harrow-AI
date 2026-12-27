@@ -318,6 +318,17 @@ class Factions(unittest.TestCase):
                 self.assertTrue(any(reason in group for group in fabbers[name]["build_conditions"]), name)
         self.assertEqual(fabbers["Heavy Works"], named(make()[1])["Heavy Works"])
 
+    def test_the_commander_has_work_of_its_own(self):
+        """Beside itself, and with a count that no fabber uses up"""
+        plain, busy = named(make()[1]), named(make(com_fac="1", com_pw="1.0")[1])
+        own = {"Tank Works Beside", "Bot Works Beside", "Power Commander"}
+        self.assertEqual({name for name in busy if name not in plain}, own)
+        for name in own:
+            self.assertEqual(busy[name]["builders"], ["HwCommander"])
+            self.assertEqual(busy[name]["placement_rules"]["unit_count_rules"][0]["unit_type_string"], "Commander")
+            self.assertNotIn(busy[name].get("shared_instance_count"), {e.get("shared_instance_count") for e in plain.values()} - {None})
+        self.assertEqual({name: busy[name] for name in plain}, plain)
+
     def test_basic_factories_open_the_way_to_an_advanced_one(self):
         """An even game may never bring the extractors that it asks for otherwise"""
         plain, more = (named(make(**given)[1])["Heavy Works"]["build_conditions"] for given in ({}, {"adv_works": "12"}))

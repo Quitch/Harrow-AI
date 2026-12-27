@@ -125,13 +125,19 @@ class Fabbers:
 
     # --- income
 
-    def beside_commander(self, entries):
+    def beside_commander(self, entries, **more):
         """The Commander looks for a site beside itself first: the strongest builder loses the most by walking"""
         if not self.p["com_near"]:
             return entries
-        close = rules(near=("Commander", self.p["com_near"]))
+        close = rules(near=("Commander", self.p["com_near"]), **more)
         return [dict(e, name=e["name"] + " Beside", builders=COMMANDER, base_sort="FromBuilder", placement_rules=close) for e in entries
                 if e["builders"] == ANY] + entries
+
+    def own_works(self, entries):
+        """With com_fac, the Commander also has land works of its own to build where it stands, and doesn't wait for the fabbers' turn"""
+        if not self.p["com_fac"]:
+            return entries
+        return [dict(e, shared_instance_count="hw-works-com") if e["name"].endswith(" Beside") else e for e in self.beside_commander(entries, buffer=5)]
 
     def power(self):
         p = self.p
@@ -150,7 +156,9 @@ class Fabbers:
             entry("Power Ahead", "HwPower", p["pw_pri"], ANY, [
                 [ratio(POWER, EXTRACTORS, "<", p["pw_mex"]), energy_below(0.8), count(EXTRACTORS, ">=", 4), place("HwPower")]], helpers=(0, 2),
                   shared="hw-power", sort="FromMainBase", placement=rules()),
-        ]) + [
+        ]) + ([entry("Power Commander", "HwPower", 851, COMMANDER, [
+            [ratio(POWER, EXTRACTORS, "<", p["com_pw"]), energy_below(0.95), count(EXTRACTORS, ">=", 4), place("HwPower")]], sort="FromBuilder",
+                     placement=rules(near=("Commander", p["com_near"] or 45)))] if p["com_pw"] else []) + [   # before it walks to an extractor
             entry("Geothermal", "GeothermalPlant", 870, ANY, [[yes("CanFindEnergySpotToBuild"), count(EXTRACTORS, ">=", 6)]], n=2, helpers=(0, 2),
                   sort="FromBuilder", placement=rules("FromBaseCenter", 0)),
         ]
@@ -206,7 +214,7 @@ class Fabbers:
         return [
             self.factory("air", "Air Works", p["air_pri"], [[count(AIR_WORKS, "<", 1), count(WORKS, ">=", 1), count(EXTRACTORS, ">=", p["air_mex"])]], shared="hw-works"),
             self.factory(second, "Second Works", 825, [[count(WORKS_OF[second], "<", 1), LAND, count(EXTRACTORS, ">=", 6)]], shared="hw-works"),
-            *self.land_pair("{} Works", 868, lambda mix: [[self.room, self.cap, LAND, mix]], shared="hw-works"),
+            *self.own_works(self.land_pair("{} Works", 868, lambda mix: [[self.room, self.cap, LAND, mix]], shared="hw-works")),
             *self.land_pair("{} Works Bank", 869, lambda mix: [self.bank + [self.cap, LAND, mix, self.hot]], n=p["bank_n"], shared="hw-works-bank"),
             self.factory("air", "Air Works More", 815, (self.few if p["rest_air"] else list)([
                 [self.room, self.cap, LAND, ratio(AIR_WORKS, WORKS, "<", p["air_more"])], [self.room, self.cap, NO_LAND] + few_air]), shared="hw-works"),
