@@ -192,12 +192,19 @@ With a faction, both sides play it:
 | b2 | Bugs | Q-Uber | Land | 39-9 | 81% | Yes, 2026-12-26 |
 | b3 | Bugs | Q-Uber | Land | 38-10 | 79% | Held |
 | b3 | Bugs | Q-Uber | Hybrid | 37-11 | 77% | Yes, 2026-12-26 |
+| b4 | Bugs | Q-Uber | Orbital | 29-16-3 | 64% | Yes, 2026-12-27 |
+| b4 | Bugs | Q-Uber | Land | 44-4 | 92% | Held |
+| b4 | Bugs | Q-Uber | Hybrid | 38-10 | 79% | Held |
 | l3 | Legion | Q-Uber | Land | 42-6 | 88% | Yes, 2026-12-26 |
 | l3 | Legion | Q-Uber | Hybrid | 34-14 | 71% | Yes, 2026-12-26 |
 | l5 | Legion | Q-Uber | Orbital | 28-16-4 | 62% | Yes, 2026-12-26 |
 | l5 | Legion | Q-Uber | Land | 41-7 | 85% | Held |
 | l5 | Legion | Q-Uber | Hybrid | 34-14 | 71% | Held |
 
+- **b4** is b3 with the changes that series fb5 found on Orbital maps: no radars (`radar_mex=99`), no quiet home (`quiet=0`), Legion's settings for orbit (`umb_com=2 umb=0.1 sky=24`), and more air fabbers and power (`air_fab=5 pw_mex=0.7`).
+  It scores 78% over the 144 games. Its weakest maps are Duelist System (half a point of six), Riptide, and Meso (one of four each). Seven Orbital games had no result the first time, because the computer ran out of memory, and were played again.
+  Tree SHA-256 `88a4b4247e6ba1643d2ae4968ef910a0ab238d1cea8d0be695d829d180f214d6` for `build.py races=legion+bugs`. That tree is l5 with 153 entries more (70 for fabbers, 31 for factories, and 52 unit names), all of them the Bugs' own. Nothing that a base-game or
+  Legion army reads is different, so what l5 has shown for them still holds.
 - **l5** is l3 with five changes from series fl2 to fl6, all found on Orbital maps: the first advanced factory counts the extractors of every planet (`adv_all=28`), fewer Umbrellas and Avengers
   (`umb_com=2 umb=0.1 sky=24`), more air fabbers and power (`air_fab=5 pw_mex=0.7`), and no quiet home (`quiet=0`). It scores 73% over the 144 games. Its weakest maps are Riptide (one of four) and
   EVAK-TWO (2.5 of six). Tree SHA-256 `ec4aa1ecd21607f0324c5bb6eed55253cd87b9ee894e6ad1f4290b8414f3e716` for `build.py races=legion`.
