@@ -2411,6 +2411,26 @@ has 4.5 of 7, and the one with just these two has 5.5 of 8.
 
 So Legion gets fewer frigates (`frig=0.1`). The base game's shares stay as they are, because its version is the one that beat Q-Uber.
 
+**Series fl7** (version l5 against Q-Uber; eight Orbital maps, up to 60 minutes) looks for what the Bugs' long games taught that also helps Legion, after Legion missed its check against Absurd: **60%** over 128 counted games.
+
+| Change | Settings | Score, ±8% | Lead, ±0.14 |
+|---|---|---|---|
+| **Anti-nukes round the Commander** | `guard_all=45` | +12% | +0.13 |
+| **Crossing only towards planets that matter more** | `cross_in=1` | +8% | +0.26 |
+| No radar but the first | `radar_mex=99` | +6% | +0.13 |
+| Few support units among basic land units | `core=0.25` | +5% | +0.01 |
+| Fewer ships | `sea_max=2 sea_share=0.25` | -2% | -0.09 |
+| A limit for the land army, and fabbers for the transports | `army_top=700 ferry_won=3` | -5% | -0.05 |
+| Launchers where the land is won | `silo=8 silo_mex=40` | -6% | -0.09 |
+| **Less in orbit** | `umb=0 umb_max=0 umb_mex=30 sky=6` | -12% | -0.32 |
+
+- What the Bugs do in orbit is wrong for Legion: with less there, Legion gets fewer leads (24 against 35) and wins fewer of them.
+- Of 59 leads of two to one in land army, 40 became wins, half of them within 195 s. Five stayed undecided. So against Q-Uber the leads aren't the trouble. The long games are: the 27 that went past 40 minutes brought 5 points.
+- Once Q-Uber has a nuclear launcher the game is as good as lost: 1 point from 25 games, against 73% in the others. Long games have more launchers, so that says little about the cause.
+
+**Against Absurd the trouble is another one.** Legion's two counted series against it left 14 Orbital games undecided, and all 14 end alike. Absurd's base is on another planet, with 10 to 35 extractors and 7 to 20 factories. Harrow has 384 thousand to 1.3 million metal of land army, which stays where it is,
+no orbital fabber, and no launcher. Series fl8 plays the same maps against Absurd with AI Bugfixes, for the six changes that aren't settled by fl7.
+
 ### The Bugs on Orbital maps
 
 b3's Orbital milestone against Q-Uber was stopped after 41 of 48 games, because 60% was out of reach: 19 wins, 16 losses, and 6 draws, **54%**. By map: Roc 5.5 of 6, Experiencia 3 of 4, Scarred Sands 3 of 4, EVAK-TWO and Hemlock 2.5 of 6, Basilica 2 of 5, EVAK 2 of 6,
