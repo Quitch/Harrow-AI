@@ -96,9 +96,10 @@ def add(race, parts, units, fabbers, factories, shares, support, full):
     """Adds a faction to the lists. parts: what lists() gives for the faction's parameters. shares, support, and full: for its units with no counterpart"""
     own_units, own_fabbers, own_factories = parts[:3]
     faction = Faction(race, own_units, units)
+    as_base = {"Harrow " + name for name in RACES[race].get("as_base", ())}   # for units it borrows, it does without its own setting there
     for own, base in (own_fabbers, fabbers), (own_factories, factories):
         mine, theirs = faction.covered(own), faction.covered(base)
-        changed = sorted(name for name in {*mine, *theirs} if mine.get(name) != theirs.get(name))
+        changed = sorted(name for name in {*mine, *theirs} - as_base if mine.get(name) != theirs.get(name))
         if changed:
             sys.exit("a setting for %s changes what it shares with the base game: %s" % (race, ", ".join(changed)))
     fabbers.extend(filter(None, map(faction.entry, own_fabbers)))

@@ -221,6 +221,7 @@
   "exiles": {
     "mark": "Custom6",
     "tag": "Ex",
+    "as_base": ["Orbit Assist", "Orbit Trip", "Vanguard Trip"],
     "params": {
       "quiet_com": 0,
       "hold2": 0,
@@ -248,11 +249,25 @@
       "sea_share": 0.25,
       "radar_mex": 99,
       "core": 0.25,
-      "spark": 0.3,
+      "spark": 0.15,
       "pw_mex": 0.85,
-      "sting": 4,
       "duel": 0.5,
-      "duel_n": 4
+      "duel_n": 4,
+      "eyes_late": 497,
+      "air_fab": 7,
+      "dive": 8,
+      "heavy": 0.55,
+      "cross_in": 1,
+      "quiet": 0,
+      "umb": 0,
+      "umb_max": 0,
+      "umb_mex": 30,
+      "sky": 6,
+      "army_top": 700,
+      "ferry_won": 3,
+      "silo": 8,
+      "silo_mex": 40,
+      "guard_all": 45
     },
     "fights": "Tank & AirDefense & Advanced & Land & Mobile & Custom6",
     "extractors": {

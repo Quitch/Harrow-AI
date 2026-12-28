@@ -2268,6 +2268,25 @@ Harrow's lead in extractors at 360 s was 4.2 and 3.2, against 0.8 before, and at
 
 **Series fe27** starts from there, with the new order in the air factory (`eyes_late=497 sting_pri=498 air_fab=5`), and tests the old order against it, an earlier air factory (`air_pri=872`), seven air fabbers, fewer land fabbers, no early bombers, more fighters, still more bot factories (`heavy=0.75`), and no Cubs.
 
+**fe27** (eight Land and eight Hybrid maps, up to 45 minutes): **64%** over 246 counted games, Land 76% and Hybrid 53%. The other ten were stopped for memory, or by mistake while they were replayed.
+
+| Change | Settings | Score, ±5% | Land, ±7% | Hybrid, ±9% |
+|---|---|---|---|---|
+| **No early bombers** | `sting=0` | +6% | +10% | +1% |
+| Seven air fabbers | `air_fab=7 dive=8` | +3% | +9% | -4% |
+| An earlier air factory | `air_pri=872` | +2% | -1% | +6% |
+| No Cubs | `spark=0` | +2% | +4% | +1% |
+| The old order in the air factory | `sting_pri=501 eyes_late=0 air_fab=3` | -1% | -11% | +9% |
+| More fighters | `duel=1 duel_n=8` | -1% | +4% | -6% |
+| Fewer land fabbers | `fab_early=4 fab_free=4 fab_max=8` | -2% | -1% | -4% |
+| Still more bot factories | `heavy=0.75` | -3% | -9% | +4% |
+
+- **On Land maps the new order in the air factory pays**, and so does leaving the early bombers out. Both also show in the lead (0.24 and 0.27, ±0.10), and both free the air factory for fabbers.
+- **On Hybrid maps nothing helps.** The old order is even ahead there, within its margin.
+- In the lost Hybrid games Harrow leads on land at 600 s (7.3 thousand metal against 5.7) and stops growing: 19 extractors at 600 s and 21 at 960 s, where the won games go from 22 to 32. Q-Uber's fleet grows from 7 to 14 thousand meanwhile, and Harrow's stays at 6. Both sides lose about as many ships, but Q-Uber builds 21 thousand from 600 to 1,000 s and Harrow 15.
+
+**Version e15** is e14 with fe27's base, without the early bombers, and with seven air fabbers: `eyes_late=497 sting=0 air_fab=7 dive=8 spark=0.15 heavy=0.55` and the Bugs' settings for orbit. The Exiles use the base game's orbital fabber, so three of its entries (`Orbit Trip`, `Vanguard Trip`, and `Orbit Assist`) stay as the base game has them.
+
 ### Legion on Orbital maps
 
 l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3
