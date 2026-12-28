@@ -8126,5 +8126,83 @@ ct-lb7-qUber,lb7,qUber,The Ardennes,land,0,loss,24.4,124761
 ct-lb7-qUber,lb7,qUber,The Ardennes,land,1,win,13.4,124761
 ct-lb7-qUber,lb7,qUber,The Marne,land,0,win,16.7,124761
 ct-lb7-qUber,lb7,qUber,The Marne,land,1,win,20.5,124761
+ct-lb7-qUber,lb7,qUber,Backbone,orbital,0,loss,22.6,124761
+ct-lb7-qUber,lb7,qUber,Backbone,orbital,1,win,17.4,124761
+ct-lb7-qUber,lb7,qUber,Current,orbital,0,win,34.8,124761
+ct-lb7-qUber,lb7,qUber,Current,orbital,1,win,13.0,124761
+ct-lb7-qUber,lb7,qUber,Fulcrum,orbital,0,loss,38.9,124761
+ct-lb7-qUber,lb7,qUber,Fulcrum,orbital,1,loss,32.9,124761
+ct-lb7-qUber,lb7,qUber,PAX Frontier,orbital,0,win,15.8,124761
+ct-lb7-qUber,lb7,qUber,PAX Frontier,orbital,1,win,20.6,124761
 ct-lb7-qUber,lb7,qUber,Riddler,orbital,0,win,13.0,124761
 ct-lb7-qUber,lb7,qUber,Riddler,orbital,1,win,17.2,124761
+ct-lb7-qUber,lb7,qUber,Shackle,orbital,0,win,13.6,124761
+ct-lb7-qUber,lb7,qUber,Shackle,orbital,1,win,20.7,124761
+ct-lb7-qUber,lb7,qUber,Snowball,orbital,0,win,22.2,124761
+ct-lb7-qUber,lb7,qUber,Snowball,orbital,1,win,20.0,124761
+ct-lb7-qUber,lb7,qUber,Tempo,orbital,0,win,26.3,124761
+ct-lb7-qUber,lb7,qUber,Tempo,orbital,1,loss,51.1,124761
+ct-lb7-qUber,lb7,qUber,Trench,orbital,0,draw,60.0,124761
+ct-lb7-qUber,lb7,qUber,Trench,orbital,1,win,12.9,124761
+ct-lb7-qUber,lb7,qUber,Ulmost,orbital,0,win,42.3,124761
+ct-lb7-qUber,lb7,qUber,Ulmost,orbital,1,win,46.6,124761
+ct-lb7-Absurd,lb7,Absurd,Angel's Causeway,hybrid,0,win,14.9,124761
+ct-lb7-Absurd,lb7,Absurd,Angel's Causeway,hybrid,1,win,23.8,124761
+ct-lb7-Absurd,lb7,Absurd,Aquilaris,hybrid,0,win,15.0,124761
+ct-lb7-Absurd,lb7,Absurd,Aquilaris,hybrid,1,win,16.9,124761
+ct-lb7-Absurd,lb7,Absurd,Basin,hybrid,0,win,15.8,124761
+ct-lb7-Absurd,lb7,Absurd,Basin,hybrid,1,win,11.8,124761
+ct-lb7-Absurd,lb7,Absurd,Canals,hybrid,0,win,12.9,124761
+ct-lb7-Absurd,lb7,Absurd,Canals,hybrid,1,win,16.4,124761
+ct-lb7-Absurd,lb7,Absurd,Clutch,hybrid,0,win,18.0,124761
+ct-lb7-Absurd,lb7,Absurd,Clutch,hybrid,1,win,22.6,124761
+ct-lb7-Absurd,lb7,Absurd,Diahydri,hybrid,0,loss,21.5,124761
+ct-lb7-Absurd,lb7,Absurd,Diahydri,hybrid,1,loss,29.2,124761
+ct-lb7-Absurd,lb7,Absurd,Disparity,hybrid,0,win,21.9,124761
+ct-lb7-Absurd,lb7,Absurd,Disparity,hybrid,1,draw,60.0,124761
+ct-lb7-Absurd,lb7,Absurd,Hopper,hybrid,0,loss,34.5,124761
+ct-lb7-Absurd,lb7,Absurd,Hopper,hybrid,1,win,23.7,124761
+ct-lb7-Absurd,lb7,Absurd,Nogolia,hybrid,0,win,17.4,124761
+ct-lb7-Absurd,lb7,Absurd,Nogolia,hybrid,1,win,19.7,124761
+ct-lb7-Absurd,lb7,Absurd,Pier,hybrid,0,win,12.3,124761
+ct-lb7-Absurd,lb7,Absurd,Pier,hybrid,1,win,17.8,124761
+ct-lb7-Absurd,lb7,Absurd,A-SAT,land,0,win,13.1,124761
+ct-lb7-Absurd,lb7,Absurd,A-SAT,land,1,win,13.9,124761
+ct-lb7-Absurd,lb7,Absurd,Alloy,land,0,win,14.8,124761
+ct-lb7-Absurd,lb7,Absurd,Alloy,land,1,win,15.8,124761
+ct-lb7-Absurd,lb7,Absurd,Bulkhead,land,0,win,14.2,124761
+ct-lb7-Absurd,lb7,Absurd,Bulkhead,land,1,win,18.7,124761
+ct-lb7-Absurd,lb7,Absurd,District,land,0,win,10.8,124761
+ct-lb7-Absurd,lb7,Absurd,District,land,1,win,15.8,124761
+ct-lb7-Absurd,lb7,Absurd,Echo,land,0,win,15.3,124761
+ct-lb7-Absurd,lb7,Absurd,Echo,land,1,win,14.4,124761
+ct-lb7-Absurd,lb7,Absurd,Niflhel,land,0,win,20.2,124761
+ct-lb7-Absurd,lb7,Absurd,Niflhel,land,1,win,15.2,124761
+ct-lb7-Absurd,lb7,Absurd,Plenty,land,0,win,9.4,124761
+ct-lb7-Absurd,lb7,Absurd,Plenty,land,1,win,13.8,124761
+ct-lb7-Absurd,lb7,Absurd,Surface,land,0,win,15.8,124761
+ct-lb7-Absurd,lb7,Absurd,Surface,land,1,win,12.5,124761
+ct-lb7-Absurd,lb7,Absurd,The Ardennes,land,0,win,17.4,124761
+ct-lb7-Absurd,lb7,Absurd,The Ardennes,land,1,win,15.1,124761
+ct-lb7-Absurd,lb7,Absurd,The Marne,land,0,win,18.9,124761
+ct-lb7-Absurd,lb7,Absurd,The Marne,land,1,win,18.0,124761
+ct-lb7-Absurd,lb7,Absurd,Backbone,orbital,0,loss,22.9,124761
+ct-lb7-Absurd,lb7,Absurd,Backbone,orbital,1,loss,17.9,124761
+ct-lb7-Absurd,lb7,Absurd,Current,orbital,0,loss,40.3,124761
+ct-lb7-Absurd,lb7,Absurd,Current,orbital,1,win,17.2,124761
+ct-lb7-Absurd,lb7,Absurd,Fulcrum,orbital,0,win,48.3,124761
+ct-lb7-Absurd,lb7,Absurd,Fulcrum,orbital,1,loss,24.9,124761
+ct-lb7-Absurd,lb7,Absurd,PAX Frontier,orbital,0,win,48.0,124761
+ct-lb7-Absurd,lb7,Absurd,PAX Frontier,orbital,1,loss,17.5,124761
+ct-lb7-Absurd,lb7,Absurd,Riddler,orbital,0,win,13.1,124761
+ct-lb7-Absurd,lb7,Absurd,Riddler,orbital,1,win,10.8,124761
+ct-lb7-Absurd,lb7,Absurd,Shackle,orbital,0,win,18.7,124761
+ct-lb7-Absurd,lb7,Absurd,Shackle,orbital,1,win,16.6,124761
+ct-lb7-Absurd,lb7,Absurd,Snowball,orbital,0,win,32.1,124761
+ct-lb7-Absurd,lb7,Absurd,Snowball,orbital,1,win,29.9,124761
+ct-lb7-Absurd,lb7,Absurd,Tempo,orbital,0,win,22.1,124761
+ct-lb7-Absurd,lb7,Absurd,Tempo,orbital,1,win,17.0,124761
+ct-lb7-Absurd,lb7,Absurd,Trench,orbital,0,win,22.3,124761
+ct-lb7-Absurd,lb7,Absurd,Trench,orbital,1,win,29.9,124761
+ct-lb7-Absurd,lb7,Absurd,Ulmost,orbital,0,win,42.4,124761
+ct-lb7-Absurd,lb7,Absurd,Ulmost,orbital,1,win,39.2,124761
