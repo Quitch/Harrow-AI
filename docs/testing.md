@@ -2444,8 +2444,14 @@ Five minutes after the lead Harrow has 7 to 11 land fabbers in the median game a
 | At the lead, not won | 65-18 | 60-41 | 2.0-1.8 | 15-9 | 1.6-2.3 |
 | Ten minutes later, not won | 180-52 | 83-57 | 2.0-1.7 | 24-17 | 5.4-7.7 |
 
-So the leads that aren't won are those where Q-Uber lives on another planet too, with 40 extractors, and Harrow doesn't get there. In all twelve recorded games Q-Uber has a teleporter on a second planet by about 485 s, and in ten of them by 245 s. `ferry_won` is one answer to that. Whether a landed fabber lives long enough to raise a teleporter, and whether the army then crosses, needs recordings of long games.
+So the leads that aren't won are those where Q-Uber lives on another planet too, with 40 extractors, and Harrow doesn't get there. In all twelve recorded games Q-Uber has a teleporter on a second planet by about 485 s, and in ten of them by 245 s. `ferry_won` is one answer to that.
 The recordings also show what the first transports do. Harrow makes two to four at 125 to 260 s for one or two free planets. In nine of the twelve games some that wait at home are gone by 312 s, nearly always with an enemy orbital fighter near, and in one game all four went before a fabber was aboard.
+
+**The unit limit by itself.** Four games of b5 against itself with `unit_cap` set to 300 (Duelist System and Experiencia, up to 40 minutes). Three ended before the limit could show much. In the fourth both sides reached it, and one of them stayed there from about 700 s on: its mobile units moved between 290 and 400, while its structures grew from 178 to 462 and its extractors from 72 to 165 by 2,160 s. So the limit holds mobile units only, and isn't sharp.
+That it also holds up missiles still rests on the hit rates above, because the samples don't show a missile in its launcher.
+
+**Version b6** is b5 with all four changes: `army_top=700 ferry_won=3 silo=8 silo_mex=40 guard_all=45`. Before it plays its milestone, eight games tried whether the parts work together (against Q-Uber, both seats): six headless ones on Duelist System, Experiencia, and Basilica, and two recorded ones on the first two maps. Harrow won all eight, after 684 to 2,144 s.
+In both recordings the whole chain works. On Duelist System the first transport lands at 164 s, a teleporter stands on the second planet from 730 s on, up to 8 thousand of metal in army crosses, and Q-Uber's Commander, which moved there at about 660 s, dies at 1,273 s, with its army at home as strong as Harrow's. On Experiencia Harrow holds all three planets from 360 s on.
 
 ## Settings of the recent versions
 

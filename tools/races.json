@@ -122,7 +122,12 @@
       "core": 0.25,
       "sea_max": 2,
       "sea_share": 0.25,
-      "cross_in": 1
+      "cross_in": 1,
+      "army_top": 700,
+      "ferry_won": 3,
+      "silo": 8,
+      "silo_mex": 40,
+      "guard_all": 45
     },
     "without": {
       "HwFabs2": " - Amphibious",
