@@ -174,12 +174,12 @@ SHA-256 of `lb6` `4ae938838adce37eeb2e978c7c09bf1034ddf8977b8a3002dd56aada9ca4ac
 | Army | Won-lost-drawn | Land | Hybrid | Orbital | All |
 |---|---|---|---|---|---|
 | MLA | 55-4-1 | 100% | 85% | 92% | **92%** |
-| Legion, 59 games | 38-15-6 | 90% | 62% | 55% | **69%** |
+| Legion | 38-15-7 | 90% | 62% | 55% | **69%** |
 
-**Legion misses the bar on Orbital maps, so the release waits.** The last game can bring Orbital to 11.5 points of 20 at most, and 12 are needed. In series 6, without the mod, Legion had 12.5. The mod isn't the likely cause:
+**Legion misses the bar on Orbital maps, so the release waits.** It has 11 points of 20 there, and 12 are needed. In series 6, without the mod, Legion had 12.5. The mod isn't the likely cause:
 
-- The games that cost the points are the same kind in both series: five Orbital games in each are undecided after 60 minutes with Legion far ahead, and in nine of those ten it has about 4,000 mobile units, which is its own limit (`unit_cap`). From there on it can't build a fabber or a transport any more, so it can't go to an enemy on a planet that it hasn't reached.
-- What differs is two wins, which is no more than chance.
+- The games that cost the points are the same kind in both series: after 60 minutes five Orbital games were undecided there and six are here, all with Legion far ahead, and in ten of those eleven it has about 4,000 mobile units, which is its own limit (`unit_cap`). From there on it can't build a fabber or a transport any more, so it can't go to an enemy on a planet that it hasn't reached.
+- What differs is one and a half points, which is no more than chance.
 - It's the fault that `b6` cures for the Bugs with a limit on the land army and transports to a planet that the enemy holds. Legion doesn't have those settings yet. Series fl7 tests them on development maps, and the version after it plays both opponents again.
 
 MLA had 62% on Orbital maps in series 4, and has 92% here. That's about two standard errors, and nothing in its files explains it.
