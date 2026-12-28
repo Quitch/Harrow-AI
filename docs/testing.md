@@ -2499,6 +2499,23 @@ Three games were undecided, all on EVAK-TWO. Legion gets the two changes that we
 
 **Version lb7** is `build.py races=legion+bugs` with those two. Against `lb6` it has two entries more ("Lg Shield Quiet" and "Lg Shield Quiet Wide") and two that differ: Legion's later radars, and the Bugs' Belcher in place of an entry that no unit name matched ([#24](https://github.com/Quitch/Harrow-AI/issues/24)).
 
+**Legion's long Orbital games** (224 games against Q-Uber: fl7, and the milestones of `l5` and `lb7`; unit counts, 2026-12-28). 113 of Harrow's 125 wins come before 1,900 s. The 79 games that last longer bring 12 wins, 12 draws, and 55 losses. Means of those 55, Harrow against Q-Uber:
+
+| Seconds | Extractors | Advanced ones | Advanced factories | Land army, thousands of metal | Its advanced part | Metal lost since the row before, thousands |
+|---|---|---|---|---|---|---|
+| 900 | 39 against 40 | 0 against 2.4 | 0.2 against 1.1 | 32 against 19 | 0 against 4 | |
+| 1,200 | 46 against 45 | 1.0 against 8.3 | 1.2 against 3.4 | 58 against 33 | 0 against 12 | 42 against 55 |
+| 1,500 | 46 against 49 | 7 against 17 | 1.8 against 6.2 | 79 against 59 | 3 against 26 | 53 against 64 |
+| 1,800 | 44 against 52 | 15 against 28 | 2.7 against 8.8 | 114 against 100 | 15 against 48 | 57 against 63 |
+| 2,100 | 42 against 56 | 19 against 37 | 4.0 against 11 | 164 against 143 | 35 against 72 | 100 against 87 |
+
+So Harrow has the larger army and the better exchange for half an hour, and doesn't end the game with it. Then the advanced army decides, and Harrow's comes late.
+
+- **Legion's advanced fabbers don't start with extractors.** From the first one to the first advanced extractor it takes a median of 120 s, and 0.1 to 1.2 other buildings of 2,500 to 15,600 metal come before it. A base-game army of Harrow's needs 31 s, the Exiles 60 s, and the Bugs 570 s. The entries for advanced power (945) and for anti-nukes (904) stand above the one for advanced extractors (900).
+- **The power isn't needed so badly then.** In three debug games the energy store is empty from about 300 to 500 s. From 960 s on, in two others, it is nearly always above 70%, which is where that entry stops.
+- **More advanced factories wait for banked metal,** a quarter of the store, and there is never that much.
+- Six of the 23 Orbital losses of `lb7` end with Harrow's land army still the larger one, up to 23 times. The enemy has one to five nuclear launchers in three of them, with up to five orbital lasers, and neither in the other three.
+
 ### The Bugs on Orbital maps
 
 b3's Orbital milestone against Q-Uber was stopped after 41 of 48 games, because 60% was out of reach: 19 wins, 16 losses, and 6 draws, **54%**. By map: Roc 5.5 of 6, Experiencia 3 of 4, Scarred Sands 3 of 4, EVAK-TWO and Hemlock 2.5 of 6, Basilica 2 of 5, EVAK 2 of 6,

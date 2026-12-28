@@ -35,8 +35,6 @@ PARAMS = {
     "deep_first": 0,
     # towers, radar, and scouts
     "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "umb": 0.25, "umb_max": 4, "umb_com": 4, "umb_sky": 1, "anti": 1, "anti_mex": 20, "anti_all": 45, "anti_n": 2, "anti_wide": 1, "anti_pri": 904, "radar_mex": 14,
-    # umb_late, sky_late: the limits for Umbrellas near the Commander and for Avengers from late_sky extractors in all on
-    "umb_late": 0, "sky_late": 0, "late_sky": 50,
     # eyes_late: the priority for air scouts after the first one. eye_wing: fighters that scout where there is no scout
     "eyes": 1, "eyes_late": 0, "eyes_land": 0, "eye_wing": 2, "recon": 1,
     # hover tanks: how many to keep where there is water, and how many go raiding together

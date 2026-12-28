@@ -8,8 +8,7 @@ import races
 from conditions import HEAVY_WORKS, HOME_ARMY, ORBITAL_FABBERS, WORKS, count, count_all, entry, metal_banked, ratio, rules
 
 ALL = "legion+bugs+exiles"
-EVERY_OPTION = {"crowd": "2", "gate_any": "2", "probe": "2", "calm": "250", "com_near": "45", "lend_com": "0.1", "orb_lead": "2", "deep_first": "5", "adv_per": "0.35", "umb_late": "8",
-                "sky_late": "60"}
+EVERY_OPTION = {"crowd": "2", "gate_any": "2", "probe": "2", "calm": "250", "com_near": "45", "lend_com": "0.1", "orb_lead": "2", "deep_first": "5", "adv_per": "0.35"}
 NOTHING = dict.fromkeys(("fab_free", "vfab", "late", "fall", "sink", "shore", "won_cannon", "swim", "gate_any", "gate_first", "gate_mex", "crowd", "umb",
                          "anti", "sky", "recon", "grid", "adv_mex", "blue", "lake", "stand", "ferry", "pad_soon", "cross_go", "cross_keep", "hold2",
                          "mine_area", "fac_alone", "quiet"), "0")
@@ -82,7 +81,7 @@ class Options(unittest.TestCase):
     def test_options_add_their_entries(self):
         added = {"blue": "Opening Works Sea 2", "ferry": "Ferry", "gate_first": "Gate First", "com_near": "Power Ahead Beside",
                  "lend_com": "Lend a Hand Commander", "com_adv": "Lend a Hand Heavy Works", "quiet_com": "Deep Mine Commander Quiet", "quiet_cannon": "Cannon Quiet", "anti_wide": "Shield Quiet Wide",
-                 "yard": "Orbit Yard", "deep_first": "Deep Mine First", "adv_per": "Heavy Works Grown", "umb_late": "Umbrella Late"}
+                 "yard": "Orbit Yard", "deep_first": "Deep Mine First", "adv_per": "Heavy Works Grown"}
         for option, name in added.items():
             with self.subTest(option):
                 without, given = (named(make(**{option: number})[1]) for number in ("0", "2"))
@@ -124,11 +123,6 @@ class Options(unittest.TestCase):
         entries = named(make(deep_first="5")[1])
         self.assertGreater(entries["Deep Mine First"]["priority"], entries["Power Emergency 2"]["priority"])
         self.assertGreater(entries["Power Emergency 2"]["priority"], entries["Deep Mine"]["priority"])
-
-    def test_more_avengers_once_there_are_many_extractors(self):
-        plain, late = (named(make(sky_late=limit, late_sky="50")[2])["Avenger"]["build_conditions"] for limit in ("0", "60"))
-        extra = [g for g in late if g not in plain]
-        self.assertEqual([[t.get("value0") for t in g] for g in extra], [[None, 50, 60]])
 
     def test_gas_brings_its_crew_and_its_works(self):
         for on in (False, True):

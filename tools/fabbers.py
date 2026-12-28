@@ -192,7 +192,7 @@ class Fabbers:
         ] + ([entry("Deep Mine", "AdvancedMetalExtractor", 900, ADVANCED, [[ADVANCED_SPOT, count(HEAVY_WORKS, ">=", 1)]], n=p["deep_n"],
                     helpers=(0, p["deep_hi"]), sort="FromBuilder", placement=free, task="AreaBuild")] if p["deep_n"] else []) + ([
                         entry("Deep Mine First", "AdvancedMetalExtractor", 946, ADVANCED, [[ADVANCED_SPOT, count(HEAVY_WORKS, ">=", 1), count(DEEP_EXTRACTORS, "<", p["deep_first"])]],
-                              n=2, helpers=(0, p["deep_hi"]), sort="FromBuilder", placement=free)] if p["deep_first"] else [])
+                              n=2, helpers=(0, p["deep_hi"]), sort="FromBuilder", placement=free, task="AreaBuild")] if p["deep_first"] else [])
 
     def grid(self):
         """Power that follows storage: an advanced extractor pays as much as two basic ones, so the extractor count says too little"""
@@ -455,10 +455,6 @@ class Fabbers:
             out.append(entry("Umbrella Guard", "HwUmbrella", 902, ANY, [
                 [HERE, *sign, count(UMBRELLAS, "<", p["umb_com"]), place("HwUmbrella")] for sign in self.from_orbit(BEAMS)], n=2, helpers=(1, 3), shared="hw-umb",
                              placement=rules(near=("Commander", 60), apart=(UMBRELLAS, 15))))
-        if p["umb_late"]:   # two of them are enough for one laser, and a long game brings many
-            out.append(entry("Umbrella Late", "HwUmbrella", 904, ANY, [
-                [HERE, *sign, count_all(EXTRACTORS, ">=", p["late_sky"]), count(UMBRELLAS, "<", p["umb_late"]), place("HwUmbrella")] for sign in self.from_orbit(BEAMS)],
-                             n=2, helpers=(1, 3), shared="hw-umb-late", placement=rules(near=("Commander", 80), apart=(UMBRELLAS, 14))))
         if p["umb_rich"]:   # a long game brings 20 lasers and a dozen Omegas, and the metal to stop them lies unused
             out.append(entry("Umbrella Rich", "HwUmbrella", 904, ANY, [
                 [HERE, MANY_PLANETS, *spare(p), count(UMBRELLAS, "<", p["umb_rich"]), place("HwUmbrella")]], n=3, helpers=(1, 3),
