@@ -113,13 +113,28 @@ class Matches(unittest.TestCase):
             play.main(["--a", "v/mine", "--b", "Easy", "--maps", "Field", "--out", "never"])
         run.assert_not_called()
 
+    def fresh_start(self):
+        """No game has started before this one"""
+        with contextlib.suppress(FileNotFoundError):
+            os.remove(os.path.join(play.WORK, "last-start"))
+
     def test_a_game_waits_for_free_memory(self):
+        self.fresh_start()
         with mock.patch.object(play, "free_memory", side_effect=[2.5, 5.9, 6.1]) as free, mock.patch.object(play.time, "sleep") as sleep:
             play.wait_for_memory()   # HARROW_FREE isn't set
             free.assert_not_called()
             with mock.patch.dict(os.environ, {"HARROW_FREE": "6"}):
                 play.wait_for_memory()
         self.assertEqual(sleep.call_count, 2)
+
+    def test_two_games_dont_start_at_the_same_moment(self):
+        self.fresh_start()
+        with mock.patch.object(play, "free_memory", return_value=9), mock.patch.object(play.time, "sleep") as sleep, mock.patch.dict(os.environ, {"HARROW_FREE": "6"}):
+            play.wait_for_memory()
+            sleep.assert_not_called()
+            sleep.side_effect = lambda _: os.utime(os.path.join(play.WORK, "last-start"), (0, 0))
+            play.wait_for_memory()
+        sleep.assert_called_once()
 
     def bench(self, *args, unended=0):
         """duel.py with a server that lets half of the tanks win, and leaves the first few fights without an end"""

@@ -5,6 +5,7 @@ import argparse
 import ctypes
 import json
 import os
+import random
 import re
 import shutil
 import subprocess
@@ -174,10 +175,16 @@ def free_memory():
 
 
 def wait_for_memory():
-    """Returns when HARROW_FREE GB are free, at once if it isn't set. A server on an Orbital map can grow to 4.5 GB, and one stopped for want of memory is a void game."""
+    """Returns when HARROW_FREE GB are free, at once if it isn't set. A server on an Orbital map can grow to 4.5 GB, and one stopped for want of memory is a void game.
+    Runners share a file that dates the last start, because a new server needs a minute before its memory shows."""
     wanted = float(os.environ.get("HARROW_FREE", "0"))
-    while wanted and free_memory() < wanted:
-        time.sleep(20)
+    if not wanted:
+        return
+    last = os.path.join(WORK, "last-start")
+    while free_memory() < wanted or (os.path.exists(last) and time.time() - os.path.getmtime(last) < 60):
+        time.sleep(random.uniform(5, 20))   # so that two runners don't look at the same moment
+    with open(last, "w", encoding="utf8"):
+        pass
 
 
 def play(game, folder, entrants, args, drops=None):
