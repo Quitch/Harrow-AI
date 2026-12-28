@@ -2216,8 +2216,8 @@ This is a link and not yet a cause, because a side that loses at sea may be losi
 
 Scouts rank first in the air factory, and with two of them (`eyes=2`) one is nearly always missing, because Q-Uber shoots them down. Then come the early bombers (`sting=4`, priority 501), and only then the fabbers (500).
 So the earlier tests of `air_fab=5` (-1.3% and -3%) and of an earlier air factory (+3% and -12%) say little: the fabbers that they allowed were never made. The new option `eyes_late` ranks every scout after the first lower.
-In five games of ten minutes each, with scouts and bombers behind the fabbers (`eyes_late=497 sting_pri=498`), the third air fabber came at 242 s, and with `air_fab=5` the fifth at 301 s. Before, only the first came by then.
-Harrow's lead in extractors at 360 s was 4.0 and 2.6, against 0.4 before, and at 600 s 3.0 and 5.2, against 3.6. That's too few games for more than this: the option does what it should. Series fe27 tests whether it wins games.
+In six games of ten minutes each, with scouts and bombers behind the fabbers (`eyes_late=497 sting_pri=498`), the third air fabber came at 242 s, and with `air_fab=5` the fifth at 288 s. Before, only the first came by then.
+Harrow's lead in extractors at 360 s was 4.2 and 3.2, against 0.8 before, and at 600 s 2.3 and 5.7, against 2.5. That's too few games for more than this: the option does what it should. Series fe27 tests whether it wins games.
 
 ### Legion on Orbital maps
 
