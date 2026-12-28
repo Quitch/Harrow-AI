@@ -91,6 +91,16 @@ would still reach 60% about one time in ten.
   Monday Night System, Pax, Piratical System, and Demon's Den System. They were picked by their structure only (several bodies, and more than one with starting areas), because the
   ladder has no Orbital maps left. They are for development, and never for a milestone or a counted series.
 
+## Game builds
+
+`docs/results.csv` names the game build of every game. Up to 2026-12-25 that was 124757, and from 2026-12-26 until 14:00 UTC on 2026-12-28 it was 124758. Since then it has been 124761. All three come from Steam's `labs` branch.
+
+**Build 124761 is a new start for the counts.** By the developers' notes, an AI now starts where the metal is best within its Commander's reach, a base checks each metal spot against the building that would go there, a spot with the AI's own advanced extractor counts as taken, and units cross only to a planet with a teleporter.
+No unit figure changed. Both sides get those changes, but how much each gains is unknown, so no earlier count is carried over: every faction in a release plays both of its counted series on the build that the release is made for.
+A copy of 124758 is kept to play the same games on both builds.
+
+One slip in the runner itself: from 124758 on it used the server scripts of 124757 with the new `server.exe`. One difference touches a match: `landing.js` hands out the landing zones in turn, and 124757 starts from the other end of the list. With an even number of zones on a planet the two armies then have each other's zones. Every map is played from both seats, so the totals stand.
+
 ## The runner
 
 `tools/play.py` runs `server.exe --headless` with the AI code, options and personalities of a real match. At 20x, Q-Uber beat Absurd 15-2 over
@@ -254,6 +264,7 @@ With a faction, both sides play it:
 | b6 | Bugs | Q-Uber | Hybrid | 41-7 | 85% | Held |
 | e14 | Exiles | Q-Uber | Hybrid | 30-18 | 62% | Yes, 2026-12-28 |
 | e14 | Exiles | Q-Uber | Land | 29-18-1 | 61% | Yes, 2026-12-28 |
+| e15 | Exiles | Q-Uber | Hybrid | 31-17 | 65% | Held |
 | l3 | Legion | Q-Uber | Land | 42-6 | 88% | Yes, 2026-12-26 |
 | l3 | Legion | Q-Uber | Hybrid | 34-14 | 71% | Yes, 2026-12-26 |
 | l5 | Legion | Q-Uber | Orbital | 28-16-4 | 62% | Yes, 2026-12-26 |
@@ -2438,6 +2449,21 @@ So Legion gets fewer frigates (`frig=0.1`). The base game's shares stay as they 
 
 **Against Absurd the trouble is another one.** Legion's two counted series against it left 14 Orbital games undecided, and all 14 end alike. Absurd's base is on another planet, with 10 to 35 extractors and 7 to 20 factories. Harrow has 384 thousand to 1.3 million metal of land army, which stays where it is,
 no orbital fabber, and no launcher. Series fl8 plays the same maps against Absurd with AI Bugfixes, for the six changes that aren't settled by fl7.
+
+**Series fl8** (version l5 against Absurd; the same maps, up to 60 minutes): **70%** over 72 of its 128 games. It was stopped there because build 124761 came out and the two largest effects were clear. Only five of the eight maps were played.
+
+| Change | Settings | Score against Absurd, ±9% | Against Q-Uber (fl7), ±8% | Both, ±6% |
+|---|---|---|---|---|
+| **Anti-nukes round the Commander** | `guard_all=45` | +25% | +12% | +17% |
+| No radar but the first | `radar_mex=99` | +6% | +6% | +6% |
+| Crossing only towards planets that matter more | `cross_in=1` | -9% | +8% | +2% |
+| A limit for the land army, and fabbers for the transports | `army_top=700 ferry_won=3` | +8% | -5% | 0% |
+| Few support units among basic land units | `core=0.25` | -17% | +5% | -3% |
+| **Launchers where the land is won** | `silo=8 silo_mex=40` | -22% | -6% | -12% |
+
+Three games were undecided, all on EVAK-TWO. Legion gets the two changes that were above zero against both opponents: `guard_all=45`, and `radar_mex=99`, whose gain may still be chance. The launchers, which helped the Bugs, cost Legion points against both.
+
+**Version lb7** is `build.py races=legion+bugs` with those two. Against `lb6` it has two entries more ("Lg Shield Quiet" and "Lg Shield Quiet Wide") and two that differ: Legion's later radars, and the Bugs' Belcher in place of an entry that no unit name matched ([#24](https://github.com/Quitch/Harrow-AI/issues/24)).
 
 ### The Bugs on Orbital maps
 

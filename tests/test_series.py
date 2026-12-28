@@ -41,7 +41,7 @@ console.log(model.aiPersonalityNames === names);
 TANK, MINE = UNITS + "land/tank/tank.json", UNITS + "land/mine/mine.json"
 
 
-def write_result(folder, winner, me="v/x", other="Easy", seat=0, map_name="Canyon", tanks=(4, 1)):
+def write_result(folder, winner, me="v/x", other="Easy", seat=0, map_name="Canyon", tanks=(4, 1), log=""):
     place = os.path.join(games.WORK, "games", folder)
     os.makedirs(os.path.join(place, "g"), exist_ok=True)
     first, second = (me, other) if seat == 0 else (other, me)
@@ -51,6 +51,9 @@ def write_result(folder, winner, me="v/x", other="Easy", seat=0, map_name="Canyo
     units = [{TANK: n} for n in (tanks if seat == 0 else tanks[::-1])]
     with open(os.path.join(place, "g", "samples.json"), "w", encoding="utf8") as f:
         json.dump([{"t": 660, "units": units}], f)
+    if log:
+        with open(os.path.join(place, "g", "stdout.txt"), "w", encoding="utf8") as f:
+            f.write(log)
 
 
 def quiet(function, *args):
@@ -374,7 +377,7 @@ class TenMinutes(unittest.TestCase):
 
 class Records(unittest.TestCase):
     def test_collect_replaces_a_series(self):
-        write_result("exp-c1/one", "v/x")
+        write_result("exp-c1/one", "v/x", log="[14:07:52.423] INFO Loaded build 124761\n")
         write_result("exp-c1/deep/two", "Easy", seat=1, map_name="Nowhere")
         write_result("exp-versions/one", "v/x", other="v/old")
         write_result("exp-others/one", "Easy", me="Hard")
@@ -391,8 +394,8 @@ class Records(unittest.TestCase):
                 quiet(collect.main, ["exp-c1/deep"], out)
             with open(out, encoding="utf8", newline="") as f:
                 rows = list(csv.DictReader(f))
-        self.assertEqual([(r["series"], r["version"], r["opponent"], r["result"], r["harrow_seat"], r["type"], r["minutes"]) for r in rows], [
-            ("c1", "x", "Easy", "loss", "1", "?", "15.0"), ("c1", "x", "Easy", "win", "0", "land", "15.0")])
+        self.assertEqual([(r["series"], r["version"], r["opponent"], r["result"], r["harrow_seat"], r["type"], r["minutes"], r["build"]) for r in rows], [
+            ("c1", "x", "Easy", "loss", "1", "?", "15.0", ""), ("c1", "x", "Easy", "win", "0", "land", "15.0", "124761")])
 
     def test_package(self):
         with tempfile.TemporaryDirectory() as folder:
