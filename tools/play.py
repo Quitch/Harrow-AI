@@ -176,12 +176,15 @@ def free_memory():
 
 def wait_for_memory():
     """Returns when HARROW_FREE GB are free, at once if it isn't set. A server on an Orbital map can grow to 4.5 GB, and one stopped for want of memory is a void game.
-    Runners share a file that dates the last start, because a new server needs a minute before its memory shows."""
+    Runners share a file that dates the last start, because a new server needs a minute before its memory shows. With twice that much free, 15 seconds do."""
     wanted = float(os.environ.get("HARROW_FREE", "0"))
     if not wanted:
         return
     last = os.path.join(WORK, "last-start")
-    while free_memory() < wanted or (os.path.exists(last) and time.time() - os.path.getmtime(last) < 60):
+    while True:
+        free = free_memory()
+        if free >= wanted and not (os.path.exists(last) and time.time() - os.path.getmtime(last) < (15 if free >= 2 * wanted else 60)):
+            break
         time.sleep(random.uniform(5, 20))   # so that two runners don't look at the same moment
     with open(last, "w", encoding="utf8"):
         pass

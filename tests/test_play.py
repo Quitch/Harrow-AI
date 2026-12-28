@@ -136,6 +136,20 @@ class Matches(unittest.TestCase):
             play.wait_for_memory()
         sleep.assert_called_once()
 
+    def test_the_pause_is_short_with_plenty_of_memory(self):
+        """20 seconds after a start, twice HARROW_FREE is enough for the next one, and less isn't"""
+        self.fresh_start()
+        for free, waits in ((13, 0), (11, 1)):
+            with (mock.patch.object(play, "free_memory", return_value=free), mock.patch.object(play.time, "sleep") as sleep,
+                  mock.patch.dict(os.environ, {"HARROW_FREE": "6"})):
+                last = os.path.join(play.WORK, "last-start")
+                with open(last, "w", encoding="utf8"):
+                    pass
+                os.utime(last, (play.time.time() - 20,) * 2)
+                sleep.side_effect = lambda _, last=last: os.utime(last, (0, 0))
+                play.wait_for_memory()
+                self.assertEqual(sleep.call_count, waits)
+
     def bench(self, *args, unended=0):
         """duel.py with a server that lets half of the tanks win, and leaves the first few fights without an end"""
         tank, fights = UNITS + "land/tank/tank.json", []
