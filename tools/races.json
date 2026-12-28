@@ -12,7 +12,8 @@
       "sky": 24,
       "air_fab": 5,
       "pw_mex": 0.7,
-      "quiet": 0
+      "quiet": 0,
+      "guard_all": 45
     },
     "extractors": {
       "BasicMetalExtractor": "LegionEcoBasicMetalExtractor",

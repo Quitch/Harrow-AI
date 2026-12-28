@@ -122,6 +122,15 @@ Whatever the control says, a version that is really at 60% misses a mark of 60% 
 
 Until that series shows what they are worth on 124761, `guard_all=45` and `radar_mex=99` are out of Legion's settings again (`races.json`), because a version that loses a milestone isn't merged. They stay in the tag `lb7`, whose counted series for MLA and the Bugs don't depend on them. The control waits until the counted series of the Bugs leave it room, and it isn't needed to start the series.
 
+**Do the Bugs' entries cost Legion games?** (written on 2026-12-28 at 20:40 UTC, before the first game of the test). The series on 124761, fl9, has Legion at 72% on these eight maps after 118 games, and at 78% in the 29 games with both changes of `lb7`. So neither the build nor
+the two changes explain the 50% of `lb7`. What is left is chance (the gap is 2.7 standard errors), or the tree: `lb7` was built with the Bugs (`races=legion+bugs`), and fl9 and the series before it without them. By 900 s Legion had 36 extractors in `lb7`'s games and 43 in fl9's.
+No entry of Legion's reads differently in the two trees, but one with the Bugs has 105 more entries for fabbers and factories, one more for attacks, and 52 more unit names.
+
+So the next version is played twice on the eight Orbital maps, 48 games each at the same time: `lb8`, the tree with the Bugs, and `lb8l`, the same without them. Both have `guard_all=45` as the only change to the released Legion.
+
+- `lb8l` ahead by more than two standard errors, in extractors at 900 s or in the score: the Bugs' entries cost Legion something. No version is counted until the cause is found.
+- Otherwise the gap of `lb7` was chance, and the games of `lb8` are its milestone.
+
 ## The runner
 
 `tools/play.py` runs `server.exe --headless` with the AI code, options and personalities of a real match. At 20x, Q-Uber beat Absurd 15-2 over
