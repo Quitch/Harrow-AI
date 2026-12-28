@@ -105,7 +105,7 @@ The audit of a5 asked for notes on these. Nothing in them looks copied:
 
 - **"Lg Shield Quiet" and "Lg Shield Quiet Wide"** are the Bugs' entries of series fb7, given to Legion after series fl7 and fl8. The 45 extractors come from fb7.
 - **"Eye Land" and "Eye Air"** have the priority 190 only to stand apart from other entries. Nothing else takes scouts, so the number decides nothing.
-- **"Ex Firefly" and "Ex Firefly Late"**: one entry was split in two (`eyes_late`). The first scout keeps its place, and later ones come right after the air fabbers, whose priority is one higher. Series fe27 tested that.
+- **"Ex Firefly" and "Ex Firefly Late"**: one entry was split in two (`eyes_late`). The first scout keeps its place, and later ones have 497, just below the air fabbers' 500. Series fe27 tested that.
 - **"Ex Air Divers", "Ex Spark", and the bot and tank works**: `dive=8`, `spark=0.15`, and `heavy=0.55` come from series fe22 to fe27, in [testing](testing.md).
 - **"Ex Tank Hands Crew" and "Ex Ferry"** are the Bugs' entries for transports (`ferry_won`, series fb7 and b6), for tank fabbers because those are the Exiles' fabbers that a transport takes.
 
