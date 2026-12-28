@@ -118,7 +118,9 @@ How the control is read (written on 2026-12-28 at 16:50 UTC, before its first ga
 - They go back to what `l5` had on 124758: it's the version. Then `lb6` with Legion plays them too, before a setting goes, because `lb7` also has the shared entries for scouts and crossings that came with the Bugs.
 - In between: chance is the likeliest reason, and Legion's level on Orbital maps is about 55 to 60%.
 
-Whatever the control says, a version that is really at 60% misses a mark of 60% about half the time. So Legion needs a real gain on Orbital maps, and a series on 124761 looks for one after the control, with the two changes of `lb7` among its factors.
+Whatever the control says, a version that is really at 60% misses a mark of 60% about half the time. So Legion needs a real gain on Orbital maps, and a series on 124761 looks for one, with the two changes of `lb7` among its factors.
+
+Until that series shows what they are worth on 124761, `guard_all=45` and `radar_mex=99` are out of Legion's settings again (`races.json`), because a version that loses a milestone isn't merged. They stay in the tag `lb7`, whose counted series for MLA and the Bugs don't depend on them. The control waits until the counted series of the Bugs leave it room, and it isn't needed to start the series.
 
 ## The runner
 
@@ -2493,7 +2495,7 @@ no orbital fabber, and no launcher. Three Hybrid games were undecided too, all o
 | Few support units among basic land units | `core=0.25` | -17% | +5% | -3% |
 | **Launchers where the land is won** | `silo=8 silo_mex=40` | -22% | -6% | -12% |
 
-Three games were undecided, all on EVAK-TWO. Legion gets the two changes that were above zero against both opponents: `guard_all=45`, and `radar_mex=99`, whose gain may still be chance. The launchers, which helped the Bugs, cost Legion points against both.
+Three games were undecided, all on EVAK-TWO. Legion gets the two changes that were above zero against both opponents in `lb7`: `guard_all=45`, and `radar_mex=99`, whose gain may still be chance. The launchers, which helped the Bugs, cost Legion points against both.
 
 **Version lb7** is `build.py races=legion+bugs` with those two. Against `lb6` it has two entries more ("Lg Shield Quiet" and "Lg Shield Quiet Wide") and two that differ: Legion's later radars, and the Bugs' Belcher in place of an entry that no unit name matched ([#24](https://github.com/Quitch/Harrow-AI/issues/24)).
 
