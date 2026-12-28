@@ -133,6 +133,9 @@ So the next version is played twice on the eight Orbital maps, 48 games each at 
 - `lb8l` ahead by more than two standard errors, in extractors at 900 s or in the score: the Bugs' entries cost Legion something. No version is counted until the cause is found.
 - Otherwise the gap of `lb7` was chance, and the games of `lb8` are its milestone.
 
+**They don't.** `lb8` has 29 of 48 points (60%: 26 won, 16 lost, 6 drawn), and `lb8l` 29.5 (61%: 28, 17, 3). At 900 s Legion has 42.5 extractors with the Bugs' entries and 39.2 without them, ±2.6 each. So `lb8` holds the Orbital milestone, by the smallest margin there is: one draw less and it would have missed it.
+Six of the 96 games were stopped for memory at first and played again. With `lb7`'s 50% and fl9's 71%, Legion's level on these maps is about 62% ("All of Legion's Orbital games together", below).
+
 ## The runner
 
 `tools/play.py` runs `server.exe --headless` with the AI code, options and personalities of a real match. At 20x, Q-Uber beat Absurd 15-2 over
@@ -170,6 +173,9 @@ Absurd up to here were played without it, and those against Q-Uber with it. The 
 So MLA holds its level unless one of the two series is clearly worse, by more than two standard errors, than those versions scored before: 71% against Q-Uber (twice, with `m2d` and `l5`) and 92% against Absurd with AI Bugfixes (`lb6`). The scores that a release names are the ones of these new series, whatever they are, and if one is under 70% the release says so.
 Legion's files changed and the Bugs have no release yet, so both have to pass the full rule.
 MLA holds its level: 72% against Q-Uber, and 86% against Absurd, where the standard error is about 4.5 points. Both also meet the full rule for a level.
+**Series 14 and 15 are Legion's, with `lb8`** (written on 2026-12-28 at 23:10 UTC, before their first game). `lb7`'s Legion missed its Orbital milestone, so its counted series weren't played. `lb8` differs from `lb7` in one entry of Legion's, "Harrow Lg Radar Field", so series 10 to 13 stand for it. Both series have to meet the full rule: 70% overall and 60% on each map type.
+The Orbital games go first, because Legion's level there is close to the mark. If a series can't reach the mark any more, it stops there and counts as failed.
+SHA-256 of `lb8` `2d562ee6ed53d970f356beb29886eb9e462c29b500958e61357cfa0e9ac3d6a6`, for `build.py races=legion+bugs` at the tag `lb8`.
 SHA-256 of `lb7` `a20425efb9434876b239a93149a2f0bcd9bf15a3c73e042393957f5581bf303d`, for `build.py races=legion+bugs` at the tag `lb7`.
 
 In series 1 Harrow was 11-6 from the first seat and 13-4 from the second. What a counted series shows map by map isn't used for tuning.
