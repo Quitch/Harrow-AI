@@ -54,6 +54,14 @@ couldn't tell the rounds apart.
    which only units with mine vision see. The base game has some, such as the Skitter, and Harrow builds none of them. The search isn't limited to that kind of case.
 4. An answer that is only for one enemy faction can wait until a unit of that faction has been seen (`HaveSeenEnemyUnits` with the faction's marker type).
 
+## Later: other economy rates, and more than two players
+
+Suggested by Quitch on 2026-12-28, for when every faction has passed and the big gains are made. Until then the readme says that neither has been tested.
+
+- **Economy rates** ([#25](https://github.com/Quitch/Harrow-AI/issues/25)). Every counted game is at a rate of 1.0. Queller's readme goes up to 1.6, as a challenge for top players, and Galactic War Overhaul gives AIs about 0.3 to 10.
+  Harrow mostly counts extractors, not income, to decide how many factories and power plants it needs and when to go for advanced ones. So at other rates those numbers may be wrong, in both directions.
+- **Free-for-alls** ([#26](https://github.com/Quitch/Harrow-AI/issues/26)). They need maps with more starting places than the pools here have, and the question is whether Harrow has to behave differently with several enemies.
+
 ## Milestones
 
 A pull request into `develop` is raised each time Harrow first does one of these against Absurd, Q-Gold, Q-Platinum, or Q-Uber:
