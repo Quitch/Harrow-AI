@@ -212,7 +212,9 @@ With a faction, both sides play it:
 | b4 | Bugs | Q-Uber | Orbital | 29-16-3 | 64% | Yes, 2026-12-27 |
 | b4 | Bugs | Q-Uber | Land | 44-4 | 92% | Held |
 | b4 | Bugs | Q-Uber | Hybrid | 38-10 | 79% | Held |
+| b6 | Bugs | Q-Uber | Orbital | 35-13 | 73% | Held |
 | b6 | Bugs | Q-Uber | Land | 40-8 | 83% | Held |
+| b6 | Bugs | Q-Uber | Hybrid | 41-7 | 85% | Held |
 | e14 | Exiles | Q-Uber | Hybrid | 30-18 | 62% | Yes, 2026-12-28 |
 | e14 | Exiles | Q-Uber | Land | 29-18-1 | 61% | Yes, 2026-12-28 |
 | l3 | Legion | Q-Uber | Land | 42-6 | 88% | Yes, 2026-12-26 |
@@ -221,6 +223,10 @@ With a faction, both sides play it:
 | l5 | Legion | Q-Uber | Land | 41-7 | 85% | Held |
 | l5 | Legion | Q-Uber | Hybrid | 34-14 | 71% | Held |
 
+- **b6** is b5 with the four changes for games that are won but don't end: a limit on the land army of a planet, transports to a planet that the enemy holds, nuclear launchers, and anti-nukes (`army_top=700 ferry_won=3 silo=8 silo_mex=40 guard_all=45`).
+  It scores 81% over the 144 games. None is undecided, where b4 left three Orbital games open, and Orbital has 73% where b4 had 64%. Its weakest map is Riptide, where it lost all four: the Bugs open there with two air factories and hardly any ships, and Q-Uber has 10 to 18 thousand metal of ships at ten minutes.
+  For the counted series it's in one tree with l5 (`lb6`, `build.py races=legion+bugs` at the tag `b6`, SHA-256 `4ae938838adce37eeb2e978c7c09bf1034ddf8977b8a3002dd56aada9ca4ac00`). Against l5 that tree has the Bugs' own entries and unit names more, "Strike" for the Bugs' launchers, and three differences in entries that all armies share:
+  the scouts' two entries have another priority, which decides nothing because nothing else takes scouts, and the two entries for crossing ask whether the Commander is the Bugs'. So a base-game or Legion army plays as in l5.
 - **b5** is b4 with the changes that series fb6 found on Orbital maps: units cross only to a planet that matters more (`cross_in=1`), less in orbit (`umb=0 umb_max=0 umb_mex=30 sky=6`), fewer ships (`sea_max=2 sea_share=0.25`), and fewer support units early (`core=0.25`).
 - **b4** is b3 with the changes that series fb5 found on Orbital maps: no radars (`radar_mex=99`), no quiet home (`quiet=0`), Legion's settings for orbit (`umb_com=2 umb=0.1 sky=24`), and more air fabbers and power (`air_fab=5 pw_mex=0.7`).
   It scores 78% over the 144 games. Its weakest maps are Duelist System (half a point of six), Riptide, and Meso (one of four each). Seven Orbital games had no result the first time, because the computer ran out of memory, and were played again.
