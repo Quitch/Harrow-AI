@@ -23,6 +23,8 @@ PARAMS = {
     # basic factories: how many for each extractor, and what banked metal adds
     "air_mex": 4, "air_pri": 830, "fac_per_mex": 0.3, "fac_alone": 0.45, "fac_hot": 0.6, "fac_max": 26, "bank": 0.3, "bank_n": 1, "heavy": 0.35, "air_more": 0.33, "fall": 2, "sea_buf": 5,
     "late": 4, "late_mex": 8, "late_m": 0.4, "late_cap": 45, "late_one": 16,
+    # surge: how many times our naval threat the enemy's has to be for more naval factories, up to surge_max. Without a ship of ours the engine's ratio is 2, so stay below that
+    "surge": 0.0, "surge_max": 5,
     "sea_r": 1.0, "sea_max": 5, "sea_share": 0.45, "sea_n": 2, "shore": 6, "shore_fac": 2, "swim": 2, "swim_r": 0.6, "swim_army": 30, "blue": 3, "blue_fab": 2,
     # power
     "pw_pri": 862, "pw_mex": 0.55, "pw_cap": 0.9, "pw_em_eff": 0.9, "pw_em_st": 0.35, "pw_em_n": 2, "com_near": 45,

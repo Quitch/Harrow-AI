@@ -234,9 +234,13 @@ class Fabbers:
 
     def sea_answer(self):
         p = self.p
-        return [self.factory("sea", "Sea Answer", 870, [
+        out = [self.factory("sea", "Sea Answer", 870, [
             [SEA, seen(SHIPS), self.sea_need(), count(EXTRACTORS, ">=", 7), count(SEA_WORKS, "<", p["sea_max"]), ratio(SEA_WORKS, WORKS, "<", p["sea_share"])]],
                              n=p["sea_n"], shared="hw-works-sea")]
+        if p["surge"]:   # ships near every base stop the fabbers there, and hold the whole land army at home, so this goes before extractors
+            out.append(self.factory("sea", "Sea Surge", 873, [
+                [SEA, seen(SHIPS), enemy_ratio(">", p["surge"], "Naval", "Naval"), count(WORKS, ">=", 2), count(SEA_WORKS, "<", p["surge_max"])]], n=2, shared="hw-works-surge"))
+        return out
 
     def sea_need(self):
         return enemy_ratio(">", self.p["sea_r"], "Naval", "Naval")

@@ -331,6 +331,15 @@ class Factions(unittest.TestCase):
         self.assertNotIn("PlanetHighestEnemyArmyThreatRatio", [t["test_type"] for t in named(platoons)["Sting"]["build_conditions"][0]])
         self.assertNotIn("HarrowSting", make(races=ALL, **{"exiles.sting": "0"})[4])
 
+    def test_far_behind_at_sea(self):
+        """Off unless asked for, before the land factories, and below the 2 that the engine gives a side without ships"""
+        self.assertNotIn("Sea Surge", named(make()[1]))
+        fabbers = named(make(surge="1.5")[1])
+        surge = fabbers["Sea Surge"]
+        self.assertGreater(surge["priority"], fabbers["Sea Answer"]["priority"])
+        behind = [t["value0"] for g in surge["build_conditions"] for t in g if t["test_type"] == "PlanetHighestEnemyArmyThreatRatio"]
+        self.assertTrue(behind and all(value < 2 for value in behind), behind)
+
     def test_basic_factories_wait_for_the_first_advanced_one(self):
         """All but the first few, and not when metal piles up"""
         fabbers = named(make(adv_hold="7")[1])

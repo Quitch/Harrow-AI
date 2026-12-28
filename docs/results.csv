@@ -6670,6 +6670,112 @@ fb7,fb7-x11@bugs,qUber@bugs,Duelist System,orbital,0,draw,60.0
 fb7,fb7-x11@bugs,qUber@bugs,Duelist System,orbital,1,win,13.7
 fb7,fb7-x11@bugs,qUber@bugs,Basilica,orbital,0,win,11.1
 fb7,fb7-x11@bugs,qUber@bugs,Basilica,orbital,1,loss,45.5
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Amplus,hybrid,0,win,15.3
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Amplus,hybrid,1,win,13.3
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Bayrange,hybrid,0,win,19.3
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Bayrange,hybrid,1,win,13.8
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Clutch II,hybrid,0,win,24.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Clutch II,hybrid,1,win,19.3
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Fractured Islands,hybrid,0,loss,21.9
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Fractured Islands,hybrid,1,win,16.3
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Gargantuan,hybrid,0,win,16.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Gargantuan,hybrid,1,win,23.5
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Kelvin,hybrid,0,win,16.9
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Meso,hybrid,0,win,34.2
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Meso,hybrid,1,win,16.5
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Outreach,hybrid,0,loss,16.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Outreach,hybrid,1,win,22.2
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Pacific,hybrid,0,win,13.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Pacific,hybrid,1,loss,19.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Riptide,hybrid,0,loss,16.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Riptide,hybrid,0,loss,11.2
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Riptide,hybrid,1,loss,13.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Shard,hybrid,0,win,11.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Shard,hybrid,1,win,20.8
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Skaro,hybrid,0,win,19.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Skaro,hybrid,1,win,13.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Blitz,land,0,win,15.3
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Blitz,land,1,loss,18.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Canyon,land,0,win,21.8
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Canyon,land,1,win,15.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Castle,land,0,win,13.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Castle,land,1,win,15.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Centax-3,land,0,win,11.5
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Centax-3,land,1,win,12.7
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,City of Walkways,land,0,win,13.7
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,City of Walkways,land,1,win,21.2
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Complaint Department,land,0,win,23.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Complaint Department,land,1,win,18.2
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Demi-Mirum,land,0,win,21.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Demi-Mirum,land,1,win,14.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Devil's Causeway,land,0,win,14.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Devil's Causeway,land,1,loss,24.5
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Fluviaat,land,0,win,13.3
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Fluviaat,land,1,win,17.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Fossil,land,0,loss,24.0
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Fossil,land,1,win,18.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Haze,land,0,win,15.3
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Haze,land,1,win,16.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Hyde,land,0,win,13.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Hyde,land,1,win,16.0
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Janus,land,0,loss,28.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Janus,land,1,win,15.5
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Line,land,0,loss,28.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Line,land,1,win,12.2
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Lost Temple,land,0,win,13.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Lost Temple,land,1,win,14.0
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Maginot,land,0,win,19.8
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Maginot,land,1,win,18.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Moment,land,0,win,20.9
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Moment,land,1,win,15.8
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Rotunda,land,0,loss,20.0
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Rotunda,land,1,win,17.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Spindel Range,land,0,win,17.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Spindel Range,land,1,win,17.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Tartarus,land,0,win,19.9
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Tartarus,land,1,win,16.0
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Threshold,land,0,win,26.8
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Threshold,land,1,loss,17.3
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Tropics,land,0,win,19.9
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Tropics,land,1,loss,16.5
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Turnpike,land,0,win,15.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Turnpike,land,1,win,14.2
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Undergrowth,land,0,win,19.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Undergrowth,land,1,win,11.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Basilica,orbital,0,win,19.8
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Basilica,orbital,0,win,12.9
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Basilica,orbital,0,win,18.3
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Basilica,orbital,1,loss,26.0
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Basilica,orbital,1,win,24.7
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Basilica,orbital,1,loss,33.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Duelist System,orbital,0,win,41.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Duelist System,orbital,0,win,12.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Duelist System,orbital,1,win,15.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Duelist System,orbital,1,loss,16.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,EVAK,orbital,0,loss,33.7
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,EVAK,orbital,0,win,16.9
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,EVAK,orbital,1,win,22.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,EVAK,orbital,1,win,20.5
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,EVAK-TWO,orbital,0,win,13.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,EVAK-TWO,orbital,0,win,22.7
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,EVAK-TWO,orbital,1,win,21.8
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,EVAK-TWO,orbital,1,loss,41.2
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Experiencia,orbital,0,win,25.7
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Experiencia,orbital,0,win,22.2
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Experiencia,orbital,1,loss,35.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Experiencia,orbital,1,win,24.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Hemlock,orbital,0,loss,28.7
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Hemlock,orbital,0,win,19.5
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Hemlock,orbital,1,win,14.5
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Hemlock,orbital,1,win,12.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Roc,orbital,0,win,17.2
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Roc,orbital,0,win,13.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Roc,orbital,1,win,45.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Roc,orbital,1,loss,33.7
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Scarred Sands,orbital,0,win,16.2
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Scarred Sands,orbital,0,win,12.2
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Scarred Sands,orbital,1,loss,16.8
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Scarred Sands,orbital,1,win,24.0
 ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Amplus,hybrid,0,loss,34.1
 ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Amplus,hybrid,0,win,18.2
 ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Amplus,hybrid,1,loss,17.6
@@ -6718,3 +6824,57 @@ ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Skaro,hybrid,0,loss,32.4
 ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Skaro,hybrid,0,win,38.2
 ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Skaro,hybrid,1,win,44.0
 ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Skaro,hybrid,1,loss,26.9
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Blitz,land,0,loss,19.8
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Blitz,land,1,loss,18.8
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Canyon,land,0,win,20.2
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Canyon,land,1,draw,60.0
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Castle,land,0,loss,27.8
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Castle,land,1,win,19.2
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Centax-3,land,0,win,30.9
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Centax-3,land,1,loss,18.4
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,City of Walkways,land,0,win,18.5
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,City of Walkways,land,1,win,16.8
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Complaint Department,land,0,win,17.4
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Complaint Department,land,1,loss,33.2
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Demi-Mirum,land,0,win,28.6
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Demi-Mirum,land,1,loss,19.5
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Devil's Causeway,land,0,win,23.6
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Devil's Causeway,land,1,loss,42.9
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Fluviaat,land,0,loss,23.2
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Fluviaat,land,1,loss,28.4
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Fossil,land,0,win,21.6
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Fossil,land,1,win,24.3
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Haze,land,0,loss,52.6
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Haze,land,1,loss,31.9
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Hyde,land,0,win,25.5
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Hyde,land,1,win,22.8
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Janus,land,0,win,20.6
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Janus,land,1,win,22.3
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Line,land,0,win,15.2
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Line,land,1,win,19.6
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Lost Temple,land,0,win,16.9
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Lost Temple,land,1,win,17.0
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Maginot,land,0,win,17.3
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Maginot,land,1,win,18.6
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Moment,land,0,loss,25.3
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Moment,land,1,loss,27.4
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Rotunda,land,0,loss,17.6
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Rotunda,land,1,win,37.7
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Spindel Range,land,0,win,22.4
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Spindel Range,land,1,loss,23.8
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Tartarus,land,0,win,19.5
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Tartarus,land,1,win,17.8
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Threshold,land,0,win,30.5
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Threshold,land,1,loss,22.7
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Tropics,land,0,loss,21.2
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Tropics,land,1,win,12.3
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Turnpike,land,0,loss,25.8
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Turnpike,land,1,win,18.2
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Undergrowth,land,0,win,20.2
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Undergrowth,land,1,win,19.5
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Basilica,orbital,1,loss,16.6
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,EVAK-TWO,orbital,0,win,37.9
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,EVAK-TWO,orbital,1,win,17.0
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Hemlock,orbital,0,loss,25.5
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Hemlock,orbital,1,loss,29.6
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Roc,orbital,0,win,17.9

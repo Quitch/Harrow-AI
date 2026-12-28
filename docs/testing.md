@@ -212,7 +212,9 @@ With a faction, both sides play it:
 | b4 | Bugs | Q-Uber | Orbital | 29-16-3 | 64% | Yes, 2026-12-27 |
 | b4 | Bugs | Q-Uber | Land | 44-4 | 92% | Held |
 | b4 | Bugs | Q-Uber | Hybrid | 38-10 | 79% | Held |
+| b6 | Bugs | Q-Uber | Land | 40-8 | 83% | Held |
 | e14 | Exiles | Q-Uber | Hybrid | 30-18 | 62% | Yes, 2026-12-28 |
+| e14 | Exiles | Q-Uber | Land | 29-18-1 | 61% | Yes, 2026-12-28 |
 | l3 | Legion | Q-Uber | Land | 42-6 | 88% | Yes, 2026-12-26 |
 | l3 | Legion | Q-Uber | Hybrid | 34-14 | 71% | Yes, 2026-12-26 |
 | l5 | Legion | Q-Uber | Orbital | 28-16-4 | 62% | Yes, 2026-12-26 |
@@ -2176,6 +2178,26 @@ The 63% is what e13's settings with `sting=4` and half of the other changes scor
 
 **e14's Hybrid milestone** against Q-Uber (the same twelve maps, 48 games up to 60 minutes, none void): **reached, 30 of 48, 62%**. e13 had 51%. Harrow won all four games on Fractured Islands, Bayrange, and Kelvin, three of four on Riptide, Pacific, and Clutch II, two of four on Skaro, Outreach, Meso, and Amplus, one on Gargantuan, and none on Shard.
 Over 48 games the standard error is 7 points, so e14 may really score a little under the 60% as well.
+
+**e14's Land milestone** (24 maps, both seats): **reached, 29-18-1, 61%**. Harrow lost both games on Haze, Fluviaat, Moment, and Blitz. The Orbital games were stopped after six (3-3), because e14 has none of the settings that helped Legion and the Bugs there. They come with the next version.
+
+**A lead is worth more than its size shows.** Over the 96 games of both milestones, Harrow won 36 of the 39 games in which its land army was twice the enemy's at 900 s. The Exiles have such a lead at 600 s in 33 of 96 games, the Bugs in 52, and Legion in 54. So the Exiles' trouble is in the first ten minutes, and in the leads they don't use.
+
+**Who holds the sea decides the leads that aren't used.** A recorded loss on Moment (Exiles, 2026-12-28) has Harrow's 9.8 thousand metal of land army at home against 1.6 thousand at 505 s, and it stays there until the game is lost.
+Harrow has one naval factory and no ships, and Q-Uber five naval factories and 77 Crocs, which are within reach of Harrow's bases in 90% of the readings. A debug game on the same map shows why: the attack entries fail because hardly any unit is in the pool. The base threat response has them all, and by the documentation it lets go only when no enemy threat on land or water reaches the base.
+A base that the ships reach isn't active either, so its fabbers get no build.
+
+The balance at sea at 600 s, in the 863 Exiles games of series fe21 to fe24 and the milestones of e13 and e14:
+
+| Enemy ships against Harrow's | Score with 1.25 times the land army or more | Score in all games |
+|---|---|---|
+| Hardly any | 78% | 63% |
+| Fewer | 74% | 56% |
+| Up to twice as many | 39% | 27% |
+| More than twice as many | 16% | 11% |
+
+What goes before it is the number of naval factories: with one more than Q-Uber at 480 s Harrow is ahead at sea at 600 s in 75% of the games, with one fewer in 21%, and with three fewer in 5%.
+This is a link and not yet a cause, because a side that loses at sea may be losing elsewhere too. `surge` tests it: far behind at sea (`surge=1.5`: the strongest enemy fleet has more than 1.5 times Harrow's threat), up to five naval factories go before the land factories.
 
 ### Legion on Orbital maps
 
