@@ -8206,3 +8206,123 @@ ct-lb7-Absurd,lb7,Absurd,Trench,orbital,0,win,22.3,124761
 ct-lb7-Absurd,lb7,Absurd,Trench,orbital,1,win,29.9,124761
 ct-lb7-Absurd,lb7,Absurd,Ulmost,orbital,0,win,42.4,124761
 ct-lb7-Absurd,lb7,Absurd,Ulmost,orbital,1,win,39.2,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Angel's Causeway,hybrid,0,win,15.5,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Angel's Causeway,hybrid,1,win,14.3,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Aquilaris,hybrid,0,win,21.1,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Aquilaris,hybrid,1,win,20.8,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Basin,hybrid,0,win,19.8,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Basin,hybrid,1,win,25.4,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Canals,hybrid,0,loss,21.3,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Canals,hybrid,1,win,13.9,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Clutch,hybrid,0,win,22.0,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Clutch,hybrid,1,loss,44.9,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Diahydri,hybrid,0,loss,18.9,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Diahydri,hybrid,1,loss,36.1,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Disparity,hybrid,0,win,43.2,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Disparity,hybrid,1,loss,52.5,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Hopper,hybrid,0,win,16.9,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Hopper,hybrid,1,win,17.9,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Nogolia,hybrid,0,win,21.0,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Nogolia,hybrid,1,win,16.4,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Pier,hybrid,0,win,21.0,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Pier,hybrid,1,win,16.0,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,A-SAT,land,0,win,16.7,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,A-SAT,land,1,win,21.0,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Alloy,land,0,win,16.3,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Alloy,land,1,win,14.0,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Bulkhead,land,0,win,26.1,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Bulkhead,land,1,win,17.4,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,District,land,0,win,15.6,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,District,land,1,loss,30.2,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Echo,land,0,win,14.5,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Echo,land,1,win,25.0,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Niflhel,land,0,loss,23.9,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Niflhel,land,1,win,17.9,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Plenty,land,0,win,12.6,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Plenty,land,1,win,13.0,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Surface,land,0,win,13.6,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Surface,land,1,win,20.8,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,The Ardennes,land,0,win,28.6,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,The Ardennes,land,1,win,22.0,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,The Marne,land,0,win,16.5,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,The Marne,land,1,win,13.5,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Backbone,orbital,0,loss,17.7,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Backbone,orbital,1,win,22.8,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Current,orbital,0,loss,37.4,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Current,orbital,1,win,10.6,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Fulcrum,orbital,0,draw,60.0,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Fulcrum,orbital,1,loss,51.2,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,PAX Frontier,orbital,0,win,14.4,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,PAX Frontier,orbital,1,win,13.0,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Riddler,orbital,0,win,13.5,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Riddler,orbital,1,win,13.3,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Shackle,orbital,0,win,19.3,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Shackle,orbital,1,win,20.5,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Snowball,orbital,0,win,18.5,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Snowball,orbital,1,win,19.6,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Tempo,orbital,0,loss,30.5,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Tempo,orbital,1,draw,60.0,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Trench,orbital,0,win,19.8,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Trench,orbital,1,win,18.2,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Ulmost,orbital,0,draw,60.0,124761
+ct-lb7-bugs-qUber-bugs,lb7@bugs,qUber@bugs,Ulmost,orbital,1,loss,40.7,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Angel's Causeway,hybrid,0,win,23.4,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Angel's Causeway,hybrid,1,win,17.6,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Aquilaris,hybrid,0,win,15.9,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Aquilaris,hybrid,1,win,10.9,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Basin,hybrid,0,win,15.6,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Basin,hybrid,1,win,25.7,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Canals,hybrid,0,loss,24.2,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Canals,hybrid,1,loss,49.7,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Clutch,hybrid,0,win,23.1,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Clutch,hybrid,1,loss,47.8,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Diahydri,hybrid,0,win,23.8,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Diahydri,hybrid,1,win,14.4,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Disparity,hybrid,0,win,37.8,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Disparity,hybrid,1,loss,34.3,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Hopper,hybrid,0,win,14.4,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Hopper,hybrid,1,win,18.0,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Nogolia,hybrid,0,win,21.0,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Nogolia,hybrid,1,win,17.9,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Pier,hybrid,0,win,20.1,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Pier,hybrid,1,win,17.2,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,A-SAT,land,0,win,11.9,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,A-SAT,land,1,win,11.5,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Alloy,land,0,win,15.5,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Alloy,land,1,win,15.1,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Bulkhead,land,0,win,26.0,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Bulkhead,land,1,win,34.1,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,District,land,0,win,13.7,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,District,land,1,win,14.4,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Echo,land,0,win,12.8,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Echo,land,1,win,15.9,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Niflhel,land,0,win,18.7,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Niflhel,land,1,win,21.2,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Plenty,land,0,win,15.9,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Plenty,land,1,win,16.9,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Surface,land,0,win,13.9,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Surface,land,1,win,14.5,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,The Ardennes,land,0,win,15.8,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,The Ardennes,land,1,win,18.8,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,The Marne,land,0,win,8.2,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,The Marne,land,1,win,17.6,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Backbone,orbital,0,loss,28.0,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Backbone,orbital,1,loss,24.6,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Current,orbital,0,win,8.5,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Current,orbital,1,win,9.6,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Fulcrum,orbital,0,win,59.2,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Fulcrum,orbital,1,win,44.1,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,PAX Frontier,orbital,0,win,17.2,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,PAX Frontier,orbital,1,win,22.4,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Riddler,orbital,0,win,10.7,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Riddler,orbital,1,win,14.4,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Shackle,orbital,0,win,14.1,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Shackle,orbital,1,loss,29.1,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Snowball,orbital,0,win,15.3,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Snowball,orbital,1,win,15.4,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Tempo,orbital,0,win,17.1,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Tempo,orbital,1,win,18.3,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Trench,orbital,0,win,21.5,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Trench,orbital,1,loss,10.2,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Ulmost,orbital,0,win,42.4,124761
+ct-lb7-bugs-Absurd-bugs,lb7@bugs,Absurd@bugs,Ulmost,orbital,1,win,43.3,124761
