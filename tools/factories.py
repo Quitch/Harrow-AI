@@ -29,7 +29,7 @@ def support(params):
 
 
 def army_room(params):
-    """The limit on a planet's land army, or none. An army at the engine's limit of units gets no fabbers, transports, or missiles either"""
+    """The limit on a planet's land army, or none. An army at the engine's limit of units gets no fabbers or transports either"""
     return [count(HOME_ARMY, "<", params["army_top"], False)] if params["army_top"] else []
 
 

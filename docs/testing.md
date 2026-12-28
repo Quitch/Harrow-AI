@@ -2522,8 +2522,8 @@ With or without launchers, 12 of 22 leads of two to one in land army (60 thousan
 
 **What holds a lead up late.** Three rules of Harrow's own, and none needs the enemy:
 
-1. **The unit limit.** `ai_config.json` allows an army 4,000 mobile units, and at that number the factories only replace what is lost, and fabbers, transports, and missiles have to share those places. Harrow's land units had no limit of their own. In the two games with launchers on Duelist System one missile hit at 2,160 and 2,400 s, and the other launchers, seven and six in the end,
-   had none for the last 20 minutes, against an enemy with 34 and 21 units and no extractor. With both sides' Bugs, a launcher hits 2.8 times an hour below Q-Uber's own limit of 3,000 (96 launcher hours) and 0.3 times at it (19 hours). Harrow's hit 1.0 and 0.2 times (6 and 4 hours).
+1. **The unit limit.** `ai_config.json` allows an army 4,000 mobile units, and at that number the factories only replace what is lost, so fabbers and transports have to share those places. Harrow's land units had no limit of their own. The launchers in the two games with launchers on Duelist System are another matter: one missile hit at 2,160 and 2,400 s, and the others, seven and six in the end,
+   had none for the last 20 minutes, against an enemy with 34 and 21 units and no extractor. This page first put that down to the limit. That was wrong, see "The unit limit by itself" below.
 2. **No fabbers for the transports.** The entry for land fabbers counts aircraft too, and where no metal spot is left five air fabbers fill it. At the end of all three games Harrow had 5 air fabbers and no basic land fabber, the only kind that a transport takes.
 3. **Transports that don't come back.** An empty transport stays where it unloaded. Four of them on the enemy's planet are the four that Harrow allows, so no more are built. The end of these games has four each, and a recording of b4 on the same map shows four empty ones over the enemy's planet.
    On top of that, transports went to a planet with an enemy only from 80 extractors on, and that map's first planet has 49.
@@ -2543,7 +2543,19 @@ So the leads that aren't won are those where Q-Uber lives on another planet too,
 The recordings also show what the first transports do. Harrow makes two to four at 125 to 260 s for one or two free planets. In nine of the twelve games some that wait at home are gone by 312 s, nearly always with an enemy orbital fighter near, and in one game all four went before a fabber was aboard.
 
 **The unit limit by itself.** Four games of b5 against itself with `unit_cap` set to 300 (Duelist System and Experiencia, up to 40 minutes). On Duelist System one side just reached it. On Experiencia both sides did in both games, and in the longer one a side stayed there from about 720 s to the end at 2,400 s: its mobile units moved between 290 and 404, while its structures grew from 178 to 481 and its extractors from 72 to 172. So the limit holds mobile units only, and isn't sharp.
-That it also holds up missiles still rests on the hit rates above, because the samples don't show a missile in its launcher.
+
+**Missiles are built at the limit.** This page first said that they aren't, from hit rates: Q-Uber's Bugs hit 2.8 times an hour for each launcher below their limit and 0.3 times at it. The developers then said that by the code only factories that build units stop, and nuclear launchers go on, with each stored missile counted as a unit (PA #1774). A test on 2026-12-28 agrees with them.
+Two copies of Harrow without attacks played an idle enemy on Haze with four times the economy (build 124758), one with a limit of 150 and one with 4,000, and the log showed when a launcher had a free slot. The first stood at 165 to 167 mobile units from 607 to 1,502 s and lost nothing. Its first two launchers were loaded about 340 s after their orders, against about 300 s in the other game.
+
+The hit rates come from the enemy's size. In the same games of the Bugs, counting a launcher from 400 s after it stands:
+
+| Q-Uber's launchers | Launcher hours below its limit | Hits an hour | Launcher hours at its limit | Hits an hour |
+|---|---|---|---|---|
+| Enemy with 600 units or more | 46 | 5.8 | 2 | 4.5 |
+| Enemy with 150 to 599 | 2.5 | 5.2 | 1.9 | 0 |
+| Enemy with fewer than 150 | 0.7 | 0 | 8.8 | 0 |
+
+Most of the time at the limit is against an enemy with hardly anything left. A launch needs a known enemy building with economy value, so that is one likely reason, and scouts, which stop at the limit too (PA #1499), are another. Neither was tested.
 
 **Version b6** is b5 with all four changes: `army_top=700 ferry_won=3 silo=8 silo_mex=40 guard_all=45`. Before it plays its milestone, eight games tried whether the parts work together (against Q-Uber, both seats): six headless ones on Duelist System, Experiencia, and Basilica, and two recorded ones on the first two maps. Harrow won all eight, after 684 to 2,144 s.
 In both recordings the whole chain works. On Duelist System the first transport lands at 164 s, a teleporter stands on the second planet from 730 s on, up to 8 thousand of metal in army crosses, and Q-Uber's Commander, which moved there at about 660 s, dies at 1,273 s, with its army at home as strong as Harrow's. On Experiencia Harrow holds all three planets from 360 s on.
