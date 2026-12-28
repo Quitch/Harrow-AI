@@ -58,7 +58,7 @@ PARAMS = {
     # planets send each other the same units for ever. Their gates stay linked, and an army that stands idle on a third planet can't come through
     "cross_in": 0, "cross_safe": 0.5, "cross_in_of": "",
     # other planets and orbit
-    "ferry": 4, "ferry_safe": 80, "ferry_tank": 1, "ferry_fab": 3, "pad_soon": 6, "pad_pri": 871, "pad_sf": 2, "pad_mex": 20, "pad_fac": 4, "pad_back": 1, "crowd": 1, "crowd_fac": 3,
+    "ferry": 4, "ferry_safe": 80, "ferry_tank": 1, "ferry_types": "Tank", "ferry_fab": 3, "pad_soon": 6, "pad_pri": 871, "pad_sf": 2, "pad_mex": 20, "pad_fac": 4, "pad_back": 1, "crowd": 1, "crowd_fac": 3,
     "gas": 8, "gas_mex": 24, "gas_fac": 8, "gate_any": 2, "gate_mex": 8, "gate_first": 1, "gate_pri": 985, "gate_help": 4, "orb_lead": 0, "orb_free": 40, "sky": 48,
     # a quiet home, where the enemy lives on another planet: what the army leaves goes into orbit. Off while quiet is 0
     "quiet": 0.15, "quiet_army": 6, "quiet_mex": 6, "rest_army": 15, "rest_fac": 5, "rest_air": 1, "quiet_adv": 12, "quiet_fab": 36,

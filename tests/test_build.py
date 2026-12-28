@@ -5,7 +5,7 @@ import unittest
 
 import build
 import races
-from conditions import HEAVY_WORKS, HOME_ARMY, LAND_FABBERS, WORKS, count, entry, metal_banked, ratio, rules
+from conditions import HEAVY_WORKS, HOME_ARMY, WORKS, count, entry, metal_banked, ratio, rules
 
 ALL = "legion+bugs+exiles"
 EVERY_OPTION = {"crowd": "2", "gate_any": "2", "probe": "2", "calm": "250", "com_near": "45", "lend_com": "0.1", "orb_lead": "2"}
@@ -175,13 +175,19 @@ class Options(unittest.TestCase):
         plain, more = make(), make(ferry_won="3")
         self.assertNotIn("Tank Hands Crew", named(plain[2]))
         crew = named(more[2])["Tank Hands Crew"]["build_conditions"]
-        self.assertIn(count(LAND_FABBERS, "<", 3), crew[0])
-        self.assertNotIn("Air", LAND_FABBERS)
+        tanks, bots = "Fabber & Basic & Mobile & Tank - Orbital", "Fabber & Basic & Mobile & (Bot | Tank) - Orbital"
+        self.assertIn(count(tanks, "<", 3), crew[0])
+        self.assertIn(count(bots, "<", 3), named(make(ferry_won="3", ferry_tank="0")[2])["Bot Hands Crew"]["build_conditions"][0])
+        self.assertIn(count(bots, "<", 3), named(make(races="bugs")[2])["Bg Tank Hands Crew"]["build_conditions"][0])   # their tank factory's fabber is a bot
         for entries, name in ((1, "Ferry"), (2, "Ferry Boat")):
             old, new = (named(tree[entries])[name]["build_conditions"] for tree in (plain, more))
             self.assertEqual(new[:-1], old)
             self.assertFalse([t for t in new[-1] if t["test_type"] == "UnitCount"])
             self.assertIn("PlanetWithoutPresence", [t["test_type"] for t in new[-1]])
+
+    def test_launchers_get_missiles_without_anti_nukes(self):
+        rockets = [name for name in named(make(silo="8", anti="0", anti_all="0")[2]) if "Rocket" in name]
+        self.assertEqual(rockets, ["Rocket"])
 
     def test_the_land_army_leaves_room_under_the_unit_limit(self):
         """On each planet, for the basic and the advanced ones"""

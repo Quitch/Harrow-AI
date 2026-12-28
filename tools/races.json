@@ -124,6 +124,7 @@
       "sea_share": 0.25,
       "cross_in": 1,
       "army_top": 700,
+      "ferry_types": "(Bot | Tank)",
       "ferry_won": 3,
       "silo": 8,
       "silo_mex": 40,

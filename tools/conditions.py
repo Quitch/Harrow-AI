@@ -29,7 +29,6 @@ FABBERS = "Fabber & Basic & Mobile - Orbital"
 FABBERS_2 = "Fabber & Advanced & Mobile - Orbital"
 AIR_FABBERS = "Fabber & Basic & Mobile & Air"
 SEA_FABBERS = "Fabber & Naval & Mobile"
-LAND_FABBERS = "Fabber & Basic & Mobile & (Bot | Tank) - Orbital"
 ORBITAL_FABBERS = "Fabber & Orbital & Mobile"
 FERRIES = "Orbital & Transport & Mobile"
 
@@ -154,6 +153,11 @@ def awake(p):
 def ruled(p):
     """Several planets, and the enemy's army on this one is no match for ours"""
     return [MANY_PLANETS, enemy_ratio("<", p["won"]), count(HOME_ARMY, ">=", p["won_army"], False)]
+
+
+def ferry_crew(p):
+    """The fabbers that may board a transport. ferry_types: what the unit is that a faction's tank factory makes as its fabber"""
+    return "Fabber & Basic & Mobile & %s - Orbital" % (p["ferry_types"] if p["ferry_tank"] else "(Bot | Tank)")
 
 
 def spare(p):
