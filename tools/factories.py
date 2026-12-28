@@ -28,6 +28,11 @@ def support(params):
     return [ratio(SUPPORT, LAND_UNITS, "<", params["core"])] if params["core"] else []
 
 
+def army_room(params):
+    """The limit on a planet's land army, or none. An army at the engine's limit of units gets no fabbers, transports, or missiles either"""
+    return [count(HOME_ARMY, "<", params["army_top"], False)] if params["army_top"] else []
+
+
 class Factories:
     def __init__(self, params):
         self.p = params
@@ -102,8 +107,7 @@ class Factories:
     def busy(self, groups):
         """At a quiet home land units stop at a guard, unless another planet can take them: their metal does more in orbit"""
         p = self.p
-        if p["army_top"]:   # an army at the engine's limit of units gets no fabbers, transports, or missiles either
-            groups = [g + [count(HOME_ARMY, "<", p["army_top"], False)] for g in groups]
+        groups = [g + army_room(p) for g in groups]
         if not p["rest_army"]:
             return groups
         reasons = [[test] for test in (*awake(p), count(HOME_ARMY, "<", p["rest_army"], False), yes("OtherPlanetCanReceiveLandUnitAssistance"))]

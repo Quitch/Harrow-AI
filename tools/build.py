@@ -10,7 +10,7 @@ import shutil
 import sys
 
 from fabbers import HEAVY_LAND, Fabbers
-from factories import Factories, support
+from factories import Factories, army_room, support
 from platoons import Platoons
 from races import RACES, add
 from unit_names import unit_map
@@ -185,7 +185,7 @@ def tree(params, factions):
             sys.exit("a setting for %s changes the platoons, and all factions share those" % race)
         if not (own["eyes"] and RACES[race]["units"].get("HwFirefly") or own["eyes_land"]):
             sys.exit("the %s would have no scouts, and an army that knows of no target never attacks" % race)
-        add(race, parts, units, fabbers, factories, shares(own["more"]), support(own))
+        add(race, parts, units, fabbers, factories, shares(own["more"]), support(own), army_room(own))
     return units, fabbers, factories, platoons, templates
 
 

@@ -196,6 +196,11 @@ class Options(unittest.TestCase):
         for name in ("Ant", "Dox", "Inferno", "Leveler"):
             self.assertTrue(all(full in group for group in factories[name]["build_conditions"]), name)
         self.assertFalse([name for name, e in named(make()[2]).items() if any(full in group for group in e["build_conditions"])])
+        factories = named(make(races=ALL, **{"exiles.army_top": "700"})[2])
+        for name, mark in (("Bg Belcher", "Custom2"), ("Bg Ant", "Custom2"), ("Ex Ant", "Custom6")):
+            self.assertIn(count(HOME_ARMY.replace("Custom58", mark), "<", 700, False), factories[name]["build_conditions"][0], name)
+        for name in ("Ex Meerkat", "Ex MortarBoat"):
+            self.assertNotIn(count(HOME_ARMY.replace("Custom58", "Custom6"), "<", 700, False), factories[name]["build_conditions"][0], name)
 
     def test_mine_tasks(self):
         entries = named(make()[1])

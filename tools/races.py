@@ -72,8 +72,9 @@ class Faction:
                 test["string0"] = self.names.get(test["string0"], test["string0"])
         return own
 
-    def more(self, units, factories, shares, support):
-        """The units that have no counterpart in the base game. shares: {name: "below"} where it isn't the table's. support: tests for the ones marked so"""
+    def more(self, units, factories, shares, support, full):
+        """The units that have no counterpart in the base game. shares: {name: "below"} where it isn't the table's. support: tests for the ones marked so. full: for the other land units"""
+        full = json.loads(json.dumps(full).replace(self.OWN, self.mark))
         unknown = set(shares) - {unit["name"] for unit in self.table["more"]}
         if unknown:
             sys.exit("no unit %s in the more list of %s" % (", ".join(sorted(unknown)), self.race))
@@ -83,7 +84,7 @@ class Faction:
                 continue
             key = "Hw" + self.tag + unit["name"]
             units[key] = {"spec_id": unit["unit"]}
-            tests = [ratio(unit["types"], unit["others"], "<", below)] + (support if unit.get("support") else [])
+            tests = [ratio(unit["types"], unit["others"], "<", below)] + (support if unit.get("support") else full if "/units/land/" in unit["unit"] else [])
             like = [item for item in factories if item["name"] == "Harrow " + unit["like"]] if "like" in unit else []
             if "like" in unit and not like:
                 sys.exit("%s of %s takes its conditions from %s, and there is no such entry" % (unit["name"], self.race, unit["like"]))
@@ -91,8 +92,8 @@ class Faction:
                    "builders": [self.names[unit["works"]]], "build_conditions": [tests + group for item in like for group in self.entry(item)["build_conditions"]] or [tests]}
 
 
-def add(race, parts, units, fabbers, factories, shares, support):
-    """Adds a faction to the lists. parts: what lists() gives for the faction's parameters. shares and support: for its units with no counterpart"""
+def add(race, parts, units, fabbers, factories, shares, support, full):
+    """Adds a faction to the lists. parts: what lists() gives for the faction's parameters. shares, support, and full: for its units with no counterpart"""
     own_units, own_fabbers, own_factories = parts[:3]
     faction = Faction(race, own_units, units)
     for own, base in (own_fabbers, fabbers), (own_factories, factories):
@@ -102,4 +103,4 @@ def add(race, parts, units, fabbers, factories, shares, support):
             sys.exit("a setting for %s changes what it shares with the base game: %s" % (race, ", ".join(changed)))
     fabbers.extend(filter(None, map(faction.entry, own_fabbers)))
     factories.extend(filter(None, map(faction.entry, own_factories)))
-    factories.extend(faction.more(units, own_factories, shares, support))
+    factories.extend(faction.more(units, own_factories, shares, support, full))
