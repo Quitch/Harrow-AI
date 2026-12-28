@@ -2205,6 +2205,20 @@ The balance at sea at 600 s, in the 863 Exiles games of series fe21 to fe24 and 
 What goes before it is the number of naval factories: with one more than Q-Uber at 480 s Harrow is ahead at sea at 600 s in 75% of the games, with one fewer in 21%, and with three fewer in 5%.
 This is a link and not yet a cause, because a side that loses at sea may be losing elsewhere too. `surge` tests it: far behind at sea (`surge=1.5`: the strongest enemy fleet has more than 1.5 times Harrow's threat), up to five naval factories go before the land factories.
 
+**The Exiles' air factory never gets to its fabbers.** On the Land maps of the milestones the Bugs and Legion lead Q-Uber by more than five extractors at 600 s (22.4 to 16.5 and 22.1 to 16.7), and the Exiles don't (19.6 to 20.2). They have one air fabber where the other two have four or five:
+
+| Land milestones, 48 games each | Exiles (e14) | Bugs (b6) | Legion (l5) |
+|---|---|---|---|
+| Second air fabber made, median | 451 s | 183 s | 271 s |
+| Air fabbers made by 360 s | 1.3 | 6.9 | 4.9 |
+| Scouts made by 600 s | 12.2 | none | 6.1 |
+| Bombers made by 600 s | 10.5 | 5.4 | 0.2 |
+
+Scouts rank first in the air factory, and with two of them (`eyes=2`) one is nearly always missing, because Q-Uber shoots them down. Then come the early bombers (`sting=4`, priority 501), and only then the fabbers (500).
+So the earlier tests of `air_fab=5` (-1.3% and -3%) and of an earlier air factory (+3% and -12%) say little: the fabbers that they allowed were never made. The new option `eyes_late` ranks every scout after the first lower.
+In five games of ten minutes each, with scouts and bombers behind the fabbers (`eyes_late=497 sting_pri=498`), the third air fabber came at 242 s, and with `air_fab=5` the fifth at 301 s. Before, only the first came by then.
+Harrow's lead in extractors at 360 s was 4.0 and 2.6, against 0.4 before, and at 600 s 3.0 and 5.2, against 3.6. That's too few games for more than this: the option does what it should. Series fe27 tests whether it wins games.
+
 ### Legion on Orbital maps
 
 l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3

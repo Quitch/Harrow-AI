@@ -455,6 +455,13 @@ class Factions(unittest.TestCase):
         self.assertIn(fabbers, str(named(make()[1])["Heavy Works More"]["build_conditions"]))
         self.assertNotIn(fabbers, str(named(make(hands2="0")[1])["Heavy Works More"]["build_conditions"]))
 
+    def test_only_the_first_air_scout_comes_before_fabbers(self):
+        works = named(make(eyes="2", eyes_late="497")[2])
+        self.assertGreater(works["Firefly"]["priority"], works["Air Hands"]["priority"])
+        self.assertGreater(works["Air Hands"]["priority"], works["Firefly Late"]["priority"])
+        self.assertEqual([[test["value0"] for test in works[name]["build_conditions"][0] if "value0" in test] for name in ("Firefly", "Firefly Late")], [[1], [2]])
+        self.assertNotIn("Firefly Late", named(make(eyes="2")[2]))
+
     def test_every_faction_has_scouts(self):
         """The Bugs' air scout can't be built, so they need land scouts"""
         self.assertEqual(named(self.factories)["Bg Skitter"]["build_conditions"][0][0]["value0"], 2)

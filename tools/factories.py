@@ -141,7 +141,7 @@ class Factories:
         p = self.p
         bombs = [[test] for test in awake(p)] if p["rest_air"] else [[always()]]   # aircraft can't leave a planet
         return [
-            make("Firefly", "HwFirefly", 510, AIR, [[count("Scout & Air & Mobile", "<", p["eyes"])]], n=1),
+            *self.air_scouts(),
             make("Hummingbird Sky", "HwHummingbird", 505, AIR, [[enemy_ratio(">", p["aa_ratio"], "Air", "AntiAir")]]),
             *([make("Hummingbird Sea", "HwHummingbird", 503, AIR, [
                 [NO_LAND, count(FIGHTERS, "<", p["sky_sea"]), count(AIR_FABBERS, ">=", 2)]])] if p["sky_sea"] else []),   # only aircraft and ships expand there
@@ -154,6 +154,15 @@ class Factories:
             make("Bumblebee", "HwBumblebee", 400, AIR, bombs),
             *self.guard_bombers(),
         ]
+
+    def air_scouts(self):
+        """The enemy shoots scouts down all the time, so replacing them ahead of the air fabbers can leave the factory no time for any"""
+        flying, late = "Scout & Air & Mobile", self.p["eyes_late"]
+        first = min(1, self.p["eyes"]) if late else self.p["eyes"]
+        out = [make("Firefly", "HwFirefly", 510, AIR, [[count(flying, "<", first)]], n=1)]
+        if late:
+            out.append(make("Firefly Late", "HwFirefly", late, AIR, [[count(flying, "<", self.p["eyes"])]], n=1))
+        return out
 
     def guard_bombers(self):
         """The enemy's orbital fabber raises a teleporter on the far side of a quiet home. Bombers get there in time, the army needs two minutes."""
