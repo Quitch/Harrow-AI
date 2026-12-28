@@ -129,7 +129,7 @@ class Platoons:
         wing = [form("Eye Wing", "HarrowEyeWing", 270, "Scout", [[pool(self.fighters, ">=", 1), count("Scout & Mobile", "<", 1)]], n=self.p["eye_wing"])] if self.p["eye_wing"] else []
         # ahead of the attack groups, which would take a unit with radar along
         spies = [form("Spy", "HarrowSpy", 326, "Scout", [[pool(self.spies, ">=", 1)]], n=self.p["spy_n"])] if self.p["spy"] or self.p["spy_of"] else []
-        return wing + spies + [form("Eye " + k, "HarrowEye" + k, 200, "Scout", [[pool(types, ">=", 1)]]) for k, types in self.scouts.items()]
+        return wing + spies + [form("Eye " + k, "HarrowEye" + k, 190, "Scout", [[pool(types, ">=", 1)]]) for k, types in self.scouts.items()]
 
     def air(self):
         support = check("CanProvideAirSupportWithPoolUnits", string0="fighter_attack", string1=SKY, string2=SKY, unit_type_string0="Mobile | Structure")

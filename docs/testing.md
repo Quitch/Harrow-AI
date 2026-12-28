@@ -2167,7 +2167,7 @@ So it's busier from 180 to 360 s without the helping, and not later. Five games 
 | The Commander's own factories and power plants, and no helping | `com_fac=1 com_pw=1 lend_com=0` | 0% | -11% |
 | Fewer fabbers | `fab_early=4 fab_free=4 fab_max=8` | -4% | -4% |
 | Fewer ships and naval factories | `sea_max=1 sea_n=1 swim=0` | -4% | -4% |
-| Two bots for each tank | `heavy=0.2` | -7% | -8% |
+| Fewer bot factories | `heavy=0.2` | -7% | -8% |
 | **An advanced factory at 420 to 600 s** | `adv_works=7 adv_hold=7 adv_up=65 adv_lo=4` | **-38%** | |
 
 **The early advanced factory is settled: it costs the Exiles 38 points.** With it Harrow has 25%, without it 63%. Together with fe23, every earlier start than 34 extractors that was tested costs points or gains nothing that is clear of chance.

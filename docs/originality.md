@@ -88,7 +88,7 @@ The audit of m2d asked for the origin of these:
 
 The audit of b3 and l3 left two notes:
 
-- **The scouts' entries** ("Eye Land" and "Eye Air") have one test each, and that test, the task, and the priority equal an opponent's. No other entry takes scouts, so the priority does nothing. The next version of the whole tree gets other numbers. b4 still has the old ones: it adds the Bugs to l5 and changes nothing that l5 has.
+- **The scouts' entries** ("Eye Land" and "Eye Air") have one test each, and that test, the task, and the priority equal an opponent's. No other entry takes scouts, so the priority does nothing. b4 to b6 and e14 still have the old ones. From the release tree with the Bugs (`lb6`) on it's 190, which keeps the two entries last in the list, for every faction.
 - **"Eye Wing"**, the fighters that scout for the Bugs, comes from Harrow's own debug games: the Bugs have no scout that swims or flies, and an army that has seen nothing doesn't attack.
 
 The audit of l5 asked for the origin of these numbers, which equal an opponent's. None is new in l5:
