@@ -534,3 +534,9 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
   Bugs, and a Meerkat uses 150.
 - Seen on 2026-12-27 in 249 games of the Exiles against Q-Uber's: Harrow left 8 to 11% of its metal income unspent from 540 s on, with its energy store empty in half of the checks from 780 s on. The numbers are in [testing.md](testing.md).
 - What it means for an author: count power against what the faction's own factories use, and count what radars and detectors use all the time.
+
+### G59. What the unit cap counts, and what stops at it
+
+`ai-engine.md` says that `unit_cap` caps how many units the army keeps alive, and no more. In Harrow's games the number of **mobile** units stops at the cap (4,000, 4,001, and 4,001 with a cap of 4,000, for 1,000 seconds and more), and structures don't count (134 to 453 on top).
+At the cap the factories make nothing at all, and that includes fabbers, transports, and the missiles of a nuclear launcher, whose spec has `UNITTYPE_Mobile`. So an AI that has won the land and keeps making tanks can't end the game any more. 71 of Harrow's games of 25 minutes and more reached 3,900 units, and it won 6.
+Queller's tiers have a cap of 3,000 by `tier-inventory.md`, and whether they get there wasn't looked at. For the docs: what counts, what stops, and the advice to give every entry that builds army units without end a limit below the cap.

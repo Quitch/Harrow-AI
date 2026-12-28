@@ -6630,3 +6630,43 @@ ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Scarred Sands,orbital,0,void,
 ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Scarred Sands,orbital,1,loss,42.6
 ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Scarred Sands,orbital,1,win,15.0
 ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Scarred Sands,orbital,1,void,
+fb7,fb7-x00@bugs,qUber@bugs,Basilica,orbital,0,win,15.6
+fb7,fb7-x00@bugs,qUber@bugs,EVAK-TWO,orbital,0,loss,11.0
+fb7,fb7-x00@bugs,qUber@bugs,EVAK-TWO,orbital,1,win,16.3
+fb7,fb7-x00@bugs,qUber@bugs,Basilica,orbital,1,win,13.9
+fb7,fb7-x00@bugs,qUber@bugs,Roc,orbital,0,loss,16.0
+fb7,fb7-x00@bugs,qUber@bugs,Roc,orbital,1,loss,43.0
+fb7,fb7-x00@bugs,qUber@bugs,Duelist System,orbital,0,win,12.4
+fb7,fb7-x00@bugs,qUber@bugs,Duelist System,orbital,1,loss,16.1
+fb7,fb7-x00@bugs,qUber@bugs,Experiencia,orbital,0,win,20.6
+fb7,fb7-x00@bugs,qUber@bugs,Experiencia,orbital,1,loss,49.9
+fb7,fb7-x01@bugs,qUber@bugs,Experiencia,orbital,0,draw,60.0
+fb7,fb7-x01@bugs,qUber@bugs,Experiencia,orbital,1,draw,60.0
+fb7,fb7-x01@bugs,qUber@bugs,EVAK-TWO,orbital,0,loss,33.1
+fb7,fb7-x01@bugs,qUber@bugs,EVAK-TWO,orbital,1,win,30.7
+fb7,fb7-x01@bugs,qUber@bugs,Roc,orbital,0,loss,35.7
+fb7,fb7-x01@bugs,qUber@bugs,Roc,orbital,1,win,17.0
+fb7,fb7-x01@bugs,qUber@bugs,Basilica,orbital,0,win,27.4
+fb7,fb7-x01@bugs,qUber@bugs,Duelist System,orbital,0,win,14.8
+fb7,fb7-x01@bugs,qUber@bugs,Duelist System,orbital,1,draw,60.0
+fb7,fb7-x01@bugs,qUber@bugs,Basilica,orbital,1,win,15.1
+fb7,fb7-x10@bugs,qUber@bugs,Experiencia,orbital,0,win,48.0
+fb7,fb7-x10@bugs,qUber@bugs,Experiencia,orbital,1,win,21.5
+fb7,fb7-x10@bugs,qUber@bugs,EVAK-TWO,orbital,0,win,16.4
+fb7,fb7-x10@bugs,qUber@bugs,EVAK-TWO,orbital,1,loss,47.1
+fb7,fb7-x10@bugs,qUber@bugs,Roc,orbital,0,win,13.2
+fb7,fb7-x10@bugs,qUber@bugs,Roc,orbital,1,loss,47.0
+fb7,fb7-x10@bugs,qUber@bugs,Duelist System,orbital,0,win,9.5
+fb7,fb7-x10@bugs,qUber@bugs,Duelist System,orbital,1,draw,60.0
+fb7,fb7-x10@bugs,qUber@bugs,Basilica,orbital,0,loss,41.6
+fb7,fb7-x10@bugs,qUber@bugs,Basilica,orbital,1,loss,40.1
+fb7,fb7-x11@bugs,qUber@bugs,Experiencia,orbital,0,win,24.3
+fb7,fb7-x11@bugs,qUber@bugs,Experiencia,orbital,1,win,20.1
+fb7,fb7-x11@bugs,qUber@bugs,EVAK-TWO,orbital,0,loss,40.3
+fb7,fb7-x11@bugs,qUber@bugs,EVAK-TWO,orbital,1,win,32.5
+fb7,fb7-x11@bugs,qUber@bugs,Roc,orbital,0,win,18.7
+fb7,fb7-x11@bugs,qUber@bugs,Roc,orbital,1,win,10.9
+fb7,fb7-x11@bugs,qUber@bugs,Duelist System,orbital,0,draw,60.0
+fb7,fb7-x11@bugs,qUber@bugs,Duelist System,orbital,1,win,13.7
+fb7,fb7-x11@bugs,qUber@bugs,Basilica,orbital,0,win,11.1
+fb7,fb7-x11@bugs,qUber@bugs,Basilica,orbital,1,loss,45.5

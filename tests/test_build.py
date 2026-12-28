@@ -5,7 +5,7 @@ import unittest
 
 import build
 import races
-from conditions import HEAVY_WORKS, WORKS, count, entry, metal_banked, ratio, rules
+from conditions import HEAVY_WORKS, HOME_ARMY, LAND_FABBERS, WORKS, count, entry, metal_banked, ratio, rules
 
 ALL = "legion+bugs+exiles"
 EVERY_OPTION = {"crowd": "2", "gate_any": "2", "probe": "2", "calm": "250", "com_near": "45", "lend_com": "0.1", "orb_lead": "2"}
@@ -169,6 +169,27 @@ class Options(unittest.TestCase):
             factories = named(make(orb_lead=lead)[2])
             self.assertEqual("Lead Hands" in factories, lead != "0")
             self.assertEqual(len(factories["Ferry Boat"]["build_conditions"]), groups)
+
+    def test_a_won_planet_sends_fabbers_to_the_enemy(self):
+        """Aircraft don't count for the crew, empty transports elsewhere don't count as boats, and the number of extractors doesn't matter"""
+        plain, more = make(), make(ferry_won="3")
+        self.assertNotIn("Tank Hands Crew", named(plain[2]))
+        crew = named(more[2])["Tank Hands Crew"]["build_conditions"]
+        self.assertIn(count(LAND_FABBERS, "<", 3), crew[0])
+        self.assertNotIn("Air", LAND_FABBERS)
+        for entries, name in ((1, "Ferry"), (2, "Ferry Boat")):
+            old, new = (named(tree[entries])[name]["build_conditions"] for tree in (plain, more))
+            self.assertEqual(new[:-1], old)
+            self.assertFalse([t for t in new[-1] if t["test_type"] == "UnitCount"])
+            self.assertIn("PlanetWithoutPresence", [t["test_type"] for t in new[-1]])
+
+    def test_the_land_army_leaves_room_under_the_unit_limit(self):
+        """On each planet, for the basic and the advanced ones"""
+        factories = named(make(army_top="700", quiet="0")[2])
+        full = count(HOME_ARMY, "<", 700, False)
+        for name in ("Ant", "Dox", "Inferno", "Leveler"):
+            self.assertTrue(all(full in group for group in factories[name]["build_conditions"]), name)
+        self.assertFalse([name for name, e in named(make()[2]).items() if any(full in group for group in e["build_conditions"])])
 
     def test_mine_tasks(self):
         entries = named(make()[1])

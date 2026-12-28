@@ -29,6 +29,7 @@ FABBERS = "Fabber & Basic & Mobile - Orbital"
 FABBERS_2 = "Fabber & Advanced & Mobile - Orbital"
 AIR_FABBERS = "Fabber & Basic & Mobile & Air"
 SEA_FABBERS = "Fabber & Naval & Mobile"
+LAND_FABBERS = "Fabber & Basic & Mobile & (Bot | Tank) - Orbital"
 ORBITAL_FABBERS = "Fabber & Orbital & Mobile"
 FERRIES = "Orbital & Transport & Mobile"
 
@@ -148,6 +149,11 @@ def quiet(p):
 def awake(p):
     """The opposite of quiet, as tests of which any one is enough"""
     return [ONE_PLANET, enemy_commander(), enemy_ratio(">=", p["quiet"])]
+
+
+def ruled(p):
+    """Several planets, and the enemy's army on this one is no match for ours"""
+    return [MANY_PLANETS, enemy_ratio("<", p["won"]), count(HOME_ARMY, ">=", p["won_army"], False)]
 
 
 def spare(p):

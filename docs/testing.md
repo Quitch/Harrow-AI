@@ -2414,6 +2414,27 @@ At 20 minutes Harrow's army is worth 59 to 75 thousand of metal against 21 to 32
 In five of these eleven games Q-Uber had 3 to 14 launchers, the first one at 1,290 to 1,950 s, and Harrow never more than one anti-nuke.
 On Experiencia it lost with 418 thousand against 44, and no launcher: the Commander died in a minute in which eight other units were lost, so the army wasn't there. The headless server's script can't read where a unit stands, so this needs recordings from the client.
 
+b5's Orbital milestone against Q-Uber isn't complete: 24 wins and 8 losses in 32 counted games (75%), and 16 void ones, 15 of them stopped for memory. They weren't played again, because the leads that don't turn into wins came first.
+
+**Series fb7** (`races=bugs`, which is b5; Basilica, Experiencia, EVAK-TWO, Roc, and Duelist System, both seats, up to 60 minutes): **61%** over 40 games.
+
+| Change | Settings | Score, ±14% |
+|---|---|---|
+| Launchers where the land is won | `silo=8 silo_mex=40` | +8% |
+| Anti-nukes round the Commander | `guard_all=45` | +18% |
+
+With or without launchers, 12 of 22 leads of two to one in land army (60 thousand of metal at least, after 600 s) became wins: 6 of 11 each. All three leads on Duelist System ended undecided at 60 minutes, and those three games show why.
+
+**A big lead locks itself.** Three rules of Harrow's own do it, and none needs the enemy:
+
+1. **The unit limit.** `ai_config.json` allows an army 4,000 mobile units, and at that number the factories build nothing at all: no fabber, no transport, and no missile. Harrow's land units had no limit of their own. In the two games with launchers on Duelist System one missile hit at 2,160 and 2,400 s, and the other launchers, seven and six in the end,
+   had none for the last 20 minutes, against an enemy with 34 and 21 units and no extractor. Of all games on disk that lasted 25 minutes or longer, Harrow reached 3,900 units in 71, with the base game, Legion, and the Bugs. It won 6 of them, lost 16, and 49 were undecided.
+2. **No fabbers for the transports.** The entry for land fabbers counts aircraft too, and where no metal spot is left five air fabbers fill it. At the end of all three games Harrow had 5 air fabbers and no basic land fabber, the only kind that a transport takes.
+3. **Transports that don't come back.** An empty transport stays where it unloaded. Four of them on the enemy's planet are the four that Harrow allows, so no more are built. The end of these games has four each, and a recording of b4 on the same map shows four empty ones over the enemy's planet.
+   On top of that, transports went to a planet with an enemy only from 80 extractors on, and that map's first planet has 49.
+
+`army_top` stops the land units of a planet at a number, and `ferry_won` keeps land fabbers for the transports where the land is won, counts only the transports on the planet, and sends them to an enemy's planet too. Both are off until a series has tested them.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.
