@@ -30,9 +30,13 @@ PARAMS = {
     "pw_pri": 862, "pw_mex": 0.55, "pw_cap": 0.9, "pw_em_eff": 0.9, "pw_em_st": 0.35, "pw_em_n": 2, "com_near": 45,
     "bal_m": 0.25, "bal_e": 0.5, "bal_cap": 1.0, "bal_n": 3, "lend": 0.5, "lend_com": 0.1, "com_fac": 0, "com_pw": 0.0, "grid": 2, "grid_e": 0.5,
     # advanced factories and extractors
-    "adv_mex": 28, "adv_one": 40, "adv_all": 0, "adv_works": 0, "adv_hold": 0, "adv_up": 0, "com_adv": 0, "adv_lo": 2, "any_fab": 0, "adv_fac": 4, "adv_metal": 0.25, "works2": "tank", "hands2": 4, "guns2": 0, "sink": 2, "sink_m": 0.65, "sink_adv": 10, "hold2": 5, "deep_n": 5, "deep_hi": 2,
+    "adv_mex": 28, "adv_one": 40, "adv_all": 0, "adv_works": 0, "adv_hold": 0, "adv_up": 0, "com_adv": 0, "adv_lo": 2, "any_fab": 0, "adv_fac": 4, "adv_metal": 0.25, "works2": "tank", "hands2": 4, "guns2": 0, "adv_per": 0.0, "adv_top": 12, "sink": 2, "sink_m": 0.65, "sink_adv": 10, "hold2": 5, "deep_n": 5, "deep_hi": 2,
+    # deep_first: so many advanced extractors before advanced power and anti-nukes. adv_per: advanced factories for each advanced extractor, up to adv_top
+    "deep_first": 0,
     # towers, radar, and scouts
     "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "umb": 0.25, "umb_max": 4, "umb_com": 4, "umb_sky": 1, "anti": 1, "anti_mex": 20, "anti_all": 45, "anti_n": 2, "anti_wide": 1, "anti_pri": 904, "radar_mex": 14,
+    # umb_late, sky_late: the limits for Umbrellas near the Commander and for Avengers from late_sky extractors in all on
+    "umb_late": 0, "sky_late": 0, "late_sky": 50,
     # eyes_late: the priority for air scouts after the first one. eye_wing: fighters that scout where there is no scout
     "eyes": 1, "eyes_late": 0, "eyes_land": 0, "eye_wing": 2, "recon": 1,
     # hover tanks: how many to keep where there is water, and how many go raiding together

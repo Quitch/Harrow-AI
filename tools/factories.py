@@ -234,6 +234,8 @@ class Factories:
         if p["sky"]:
             known = yes("EnemyOrbitalPresenceOnPlanet")
             fleet = [[known, count("Orbital & Fighter & Mobile", "<", p["sky"])]]
+            if p["sky_late"]:
+                fleet.append([known, count_all(EXTRACTORS, ">=", p["late_sky"]), count(ORBITAL_FIGHTERS, "<", p["sky_late"])])
             out.append(make("Avenger", "HwAvenger", 450, PAD, fleet + (
                     [[MANY_PLANETS, *spare(p), count(ORBITAL_FIGHTERS, "<", p["sky_rich"])]] if p["sky_rich"] else [])))
         if p["recon"]:
