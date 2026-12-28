@@ -10,7 +10,7 @@ import shutil
 import sys
 
 from fabbers import HEAVY_LAND, Fabbers
-from factories import Factories, support
+from factories import Factories, army_room, support
 from platoons import Platoons
 from races import RACES, add
 from unit_names import unit_map
@@ -33,7 +33,8 @@ PARAMS = {
     "adv_mex": 28, "adv_one": 40, "adv_all": 0, "adv_works": 0, "adv_hold": 0, "adv_up": 0, "com_adv": 0, "adv_lo": 2, "any_fab": 0, "adv_fac": 4, "adv_metal": 0.25, "works2": "tank", "hands2": 4, "guns2": 0, "sink": 2, "sink_m": 0.65, "sink_adv": 10, "hold2": 5, "deep_n": 5, "deep_hi": 2,
     # towers, radar, and scouts
     "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "umb": 0.25, "umb_max": 4, "umb_com": 4, "umb_sky": 1, "anti": 1, "anti_mex": 20, "anti_all": 45, "anti_n": 2, "anti_wide": 1, "anti_pri": 904, "radar_mex": 14,
-    "eyes": 1, "eyes_land": 0, "eye_wing": 2, "recon": 1,   # eye_wing: fighters that scout where there is no scout
+    # eyes_late: the priority for air scouts after the first one. eye_wing: fighters that scout where there is no scout
+    "eyes": 1, "eyes_late": 0, "eyes_land": 0, "eye_wing": 2, "recon": 1,
     # hover tanks: how many to keep where there is water, and how many go raiding together
     "rovers": 0, "rover_n": 1, "rovers_of": "",
     # lone: attacks from one unit on. rovers_of and lone_of are worked out: the factions that have such an option for themselves
@@ -73,7 +74,7 @@ PARAMS = {
     # guard_all: anti-nukes round the Commander from so many extractors on, or as soon as the enemy has a launcher anywhere. A quiet home has anti_all for that
     "silo": 0, "silo_mex": 60, "silo_n": 2, "silo_of": "", "guard_all": 0,
     # ferry_won: where the land is won, so many land fabbers are kept for the transports, and these go to an enemy's planet too
-    # army_top: no more land fighters on a planet from so many on. The engine's limit is 4,000 units, and with that many nothing else is built either
+    # army_top: no more land fighters on a planet from so many on. At the engine's limit of 4,000 mobile units no fabbers or transports are built either
     "ferry_won": 0, "army_top": 0,
     # the personality
     "mdrain": 0.6, "edrain": 0.75, "mdem": 0.6, "edem": 0.75, "micro": 2, "neural": 1.0, "adv_mod": 0.8, "adv_alone": 0.6, "unable": 0, "exp_delay": 0, "spots": 1,
@@ -184,7 +185,7 @@ def tree(params, factions):
             sys.exit("a setting for %s changes the platoons, and all factions share those" % race)
         if not (own["eyes"] and RACES[race]["units"].get("HwFirefly") or own["eyes_land"]):
             sys.exit("the %s would have no scouts, and an army that knows of no target never attacks" % race)
-        add(race, parts, units, fabbers, factories, shares(own["more"]), support(own))
+        add(race, parts, units, fabbers, factories, shares(own["more"]), support(own), army_room(own))
     return units, fabbers, factories, platoons, templates
 
 

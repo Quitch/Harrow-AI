@@ -5,7 +5,7 @@ import unittest
 
 import build
 import races
-from conditions import HEAVY_WORKS, HOME_ARMY, WORKS, count, entry, metal_banked, ratio, rules
+from conditions import HEAVY_WORKS, HOME_ARMY, ORBITAL_FABBERS, WORKS, count, count_all, entry, metal_banked, ratio, rules
 
 ALL = "legion+bugs+exiles"
 EVERY_OPTION = {"crowd": "2", "gate_any": "2", "probe": "2", "calm": "250", "com_near": "45", "lend_com": "0.1", "orb_lead": "2"}
@@ -196,6 +196,11 @@ class Options(unittest.TestCase):
         for name in ("Ant", "Dox", "Inferno", "Leveler"):
             self.assertTrue(all(full in group for group in factories[name]["build_conditions"]), name)
         self.assertFalse([name for name, e in named(make()[2]).items() if any(full in group for group in e["build_conditions"])])
+        factories = named(make(races=ALL, **{"exiles.army_top": "700"})[2])
+        for name, mark in (("Bg Belcher", "Custom2"), ("Bg Ant", "Custom2"), ("Ex Ant", "Custom6")):
+            self.assertIn(count(HOME_ARMY.replace("Custom58", mark), "<", 700, False), factories[name]["build_conditions"][0], name)
+        for name in ("Ex Meerkat", "Ex MortarBoat"):
+            self.assertNotIn(count(HOME_ARMY.replace("Custom58", "Custom6"), "<", 700, False), factories[name]["build_conditions"][0], name)
 
     def test_mine_tasks(self):
         entries = named(make()[1])
@@ -317,7 +322,7 @@ class Factions(unittest.TestCase):
 
     def test_one_faction_crosses_inwards_only(self):
         """The platoons are shared, so each group stands there twice: as it was for the others, and stricter for the one whose Commander has the mark"""
-        plain, own = (named(make(races=ALL, **more)[3])["Crossing Now"]["build_conditions"] for more in ({"bugs.cross_in": "0"}, {}))
+        plain, own = (named(make(races=ALL, **more)[3])["Crossing Now"]["build_conditions"] for more in ({"bugs.cross_in": "0", "exiles.cross_in": "0"}, {"exiles.cross_in": "0"}))
         self.assertNotIn("OtherPlanetNeedsLandUnitAssistance", str(plain))
         marks = [[t for t in group if "Custom2" in t.get("unit_type_string0", "")] for group in own]
         self.assertTrue(all(len(mark) == 1 for mark in marks))
@@ -328,14 +333,14 @@ class Factions(unittest.TestCase):
 
     def test_early_raiders_leave_by_themselves(self):
         """Bombers in pairs, for one faction alone"""
-        _, _, factories, platoons, templates = make(races=ALL)
+        _, _, factories, platoons, templates = make(races=ALL, **{"exiles.sting": "4"})
         self.assertIn("Ex Bumblebee Early", named(factories))
         self.assertFalse({"Lg Bumblebee Early", "Bumblebee Early"} & set(named(factories)))
         squad = templates["HarrowSting"]["units"][0]
         self.assertEqual(squad["min_count"], 2)
         self.assertTrue(squad["unit_types"].endswith("& (Custom6)"), squad["unit_types"])
         self.assertNotIn("PlanetHighestEnemyArmyThreatRatio", [t["test_type"] for t in named(platoons)["Sting"]["build_conditions"][0]])
-        self.assertNotIn("HarrowSting", make(races=ALL, **{"exiles.sting": "0"})[4])
+        self.assertNotIn("HarrowSting", make(races=ALL)[4])
 
     def test_far_behind_at_sea(self):
         """Off unless asked for, before the land factories, and below the 2 that the engine gives a side without ships"""
@@ -421,12 +426,19 @@ class Factions(unittest.TestCase):
         with self.assertRaises(SystemExit):
             make(races="bugs", more="Stalker:0.3")
 
-    def test_a_setting_that_the_base_games_entry_would_ignore(self):
-        """Exiles borrow the base game's orbital fabber, so its entries can't follow a setting for the Exiles alone"""
-        for given in ({"exiles.yard_fab": "1"}, {"exiles.gas": "0"}):
-            with self.subTest(given), self.assertRaisesRegex(SystemExit, "Orbit Trip"):
-                make(races=ALL, **given)
-        make(races=ALL, yard_fab="1")
+    def test_a_setting_for_a_borrowed_builder(self):
+        """Exiles borrow the base game's orbital fabber, so the Commander tells which of the two entries is whose"""
+        both, none = (named(make(races=ALL, **more)[1]) for more in ({}, {"exiles.gas": "0"}))
+        self.assertNotIn("Custom6", str(both["Jig"]))
+        self.assertNotIn("Ex Jig", {**both, **none})
+        self.assertTrue(all(group[-1] == count_all("Commander & Custom6", "<", 1) for group in none["Jig"]["build_conditions"]))
+        later = named(make(races=ALL, **{"exiles.gas": "3"})[1])
+        self.assertEqual(len(later["Ex Jig"]["build_conditions"]), len(later["Jig"]["build_conditions"]))
+        self.assertTrue(all(group[-1] == count_all("Commander & Custom6", ">=", 1) for group in later["Ex Jig"]["build_conditions"]))
+        self.assertEqual(later["Ex Jig"]["builders"], later["Jig"]["builders"])
+        alone = named(make(races=ALL, gas="0", **{"exiles.gas": "8"})[1])
+        self.assertEqual({name for name in alone if name.endswith(("Jig", "Orbit Trip", "Orbit Gate")) and not name.startswith(("Bg", "Lg"))}, {"Ex Jig", "Ex Orbit Trip", "Ex Orbit Gate"})
+        self.assertEqual(alone["Ex Orbit Gate"]["to_build"], both["Orbit Gate"]["to_build"])
 
     def test_the_exiles_name_their_advanced_extractor(self):
         units, fabbers = make(races=ALL)[:2]
@@ -455,6 +467,23 @@ class Factions(unittest.TestCase):
         self.assertIn(fabbers, str(named(make()[1])["Heavy Works More"]["build_conditions"]))
         self.assertNotIn(fabbers, str(named(make(hands2="0")[1])["Heavy Works More"]["build_conditions"]))
 
+    def test_only_the_first_air_scout_comes_before_fabbers(self):
+        works = named(make(eyes="2", eyes_late="497")[2])
+        self.assertGreater(works["Firefly"]["priority"], works["Air Hands"]["priority"])
+        self.assertGreater(works["Air Hands"]["priority"], works["Firefly Late"]["priority"])
+        self.assertEqual([[test["value0"] for test in works[name]["build_conditions"][0] if "value0" in test] for name in ("Firefly", "Firefly Late")], [[1], [2]])
+        self.assertNotIn("Firefly Late", named(make(eyes="2")[2]))
+
+    def test_borrowed_orbital_fabbers_keep_the_base_games_entries(self):
+        """The Exiles use the base game's orbital fabber and have no quiet home, so their only one goes to a free planet at once. In a tree without them the base game's entries stay as they are"""
+        fabbers, without = named(self.fabbers), named(make(races="legion+bugs")[1])
+        trip = fabbers["Ex Orbit Trip"]["build_conditions"]
+        self.assertEqual([len(trip), len(fabbers["Orbit Trip"]["build_conditions"])], [1, 2])
+        self.assertNotIn(count(ORBITAL_FABBERS, ">=", 2), trip[0])
+        for name in ("Orbit Trip", "Vanguard Trip", "Orbit Assist"):
+            self.assertEqual([group[:-1] for group in fabbers[name]["build_conditions"]], without[name]["build_conditions"], name)
+        self.assertFalse({"Ex Vanguard Trip", "Ex Orbit Assist"} & set(fabbers))
+
     def test_every_faction_has_scouts(self):
         """The Bugs' air scout can't be built, so they need land scouts"""
         self.assertEqual(named(self.factories)["Bg Skitter"]["build_conditions"][0][0]["value0"], 2)
@@ -467,8 +496,8 @@ class Factions(unittest.TestCase):
         self.assertNotIn("Bg Tank Hands Master", named(self.factories))
 
     def test_every_faction_can_reach_other_planets(self):
-        """Exiles build the base game's orbital units, so the base game's own entries serve them. Legion's own settings leave the orbital factory out."""
-        fabbers, factories = map(named, make(races=ALL, **{"legion.quiet": "0.15"})[1:3])
+        """Exiles build the base game's orbital units, so the base game's own entries serve them. The settings of Legion and the Exiles leave the orbital factory out."""
+        fabbers, factories = map(named, make(races=ALL, **{"legion.quiet": "0.15", "exiles.quiet": "0.15"})[1:3])
         self.assertTrue({"Lg Orbital Hands", "Bg Orbital Hands", "Ex Orbital Hands", "Lg Beam"} <= set(factories))
         self.assertTrue({"Lg Orbit Gate", "Bg Orbit Gate", "Lg Orbit Yard"} <= set(fabbers))
         # this one counts the home army, so it needs the Exiles' marker

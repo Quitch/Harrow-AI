@@ -69,6 +69,7 @@ personalities. It reported no opponent's values.
 | l5 (Legion) | 2026-12-26 | No evidence of copying. Against l3, 27 of Legion's entries changed, 16 went, and none is new; the platoons are the same. None of the 32 new condition groups equals or is near one of theirs. This audit also matched tests by the units that they count, which is wider than the text, and found one equal group, "Kites Support", and three near ones: "Horde", and the second group of "Power Emergency" for the base game and Legion. All four are in m2d or l3 already. No template or whole placement rule matches. The median likeness is 0.23, against 0.45 between the base game and Queller, and 8% of the comparable numbers equal one of theirs (8% for m2d by the same count, 51% between the base game and Queller). The personality is m2d's |
 | b4 (the Bugs, in one tree with Legion) | 2026-12-27 | No evidence of copying. Against b3, 26 of the Bugs' entries changed, 9 went, and none is new. Of the 727 condition groups of the whole tree, four equal one of theirs: three of a single test, and "Kites Support", which is noted for l5. None of the Bugs' 186 does. No template or placement rule matches. The median likeness is 0.20 (0.18 for the changed entries), against 0.43 between the base game and Queller. 10 of the 64 comparable numbers of the Bugs equal one of theirs, which is chance level. The one that is new for them is `umb_com` 2, noted for l5 |
 | a4 (all four factions in one tree: l5, b6, and e14) | 2026-12-28 | No evidence of copying, in the whole, for the Exiles, or in what is new for the Bugs. None of the Exiles' 274 condition groups and none of the 23 new ones of the Bugs matches one of theirs. One of the 940 in the whole tree does, "Kites Support", and the single-test group of "Strike" is a common one. No new name and none of the 144 new priorities equals one. The median likeness is 0.27 for the Exiles and 0.30 for the Bugs' new entries, against 0.43 between the base game and Queller |
+| a5 (all four factions: l5 with two changes, b6, and e15; `lb7` and `e15` hold no entry that a5 lacks) | 2026-12-28 | No evidence of copying. Against a4, 6 entries are new, 37 changed, and 12 went. None of their 71 condition groups with two or more tests matches or is near one of theirs, and "Kites Support" is still the only one in the whole tree. No new name, template, or placement rule matches, and none of the 43 priorities does. The median likeness is 0.28 for the new and changed entries and 0.27 for the tree, against 0.43 between the base game and Queller. 7 of the 19 comparable new numbers equal one of theirs, where chance gives 7.6. The personality is a4's |
 
 The audit named two personality numbers that equal an opponent's and that these pages don't explain: `factory_alone_on_planet_mod` 0.5 and
 `max_basic_fabbers` 20. They were typed in on 2026-12-23, before any opponent's value was seen. They back `Need*Factory`, `Need*Fabber`, and
@@ -99,6 +100,14 @@ The audit of l5 asked for the origin of these numbers, which equal an opponent's
 - **`umb_com` 2** has its row below: it comes from the Umbrellas that Q-Uber was seen to build.
 
 The audit of a4 asked for the origin of equal numbers in "Sea Works", "Swim Works", "Sea Hands", "Spinner Sky", "Storm", and "Step Through". All are in b4's tree already, and none has a note from the time it was typed in.
+
+The audit of a5 asked for notes on these. Nothing in them looks copied:
+
+- **"Lg Shield Quiet" and "Lg Shield Quiet Wide"** are the Bugs' entries of series fb7, given to Legion after series fl7 and fl8. The 45 extractors come from fb7.
+- **"Eye Land" and "Eye Air"** have the priority 190 only to stand apart from other entries. Nothing else takes scouts, so the number decides nothing.
+- **"Ex Firefly" and "Ex Firefly Late"**: one entry was split in two (`eyes_late`). The first scout keeps its place, and later ones have 497, just below the air fabbers' 500. Series fe27 tested that.
+- **"Ex Air Divers", "Ex Spark", and the bot and tank works**: `dive=8`, `spark=0.15`, and `heavy=0.55` come from series fe22 to fe27, in [testing](testing.md).
+- **"Ex Tank Hands Crew" and "Ex Ferry"** are the Bugs' entries for transports (`ferry_won`, series fb7 and b6), for tank fabbers because those are the Exiles' fabbers that a transport takes.
 
 One number has no setting of its own: on a system of many planets, the first advanced factory needs `adv_all` extractors in all and half as many on its own planet (14 with Legion's 28). The half is in `tools/fabbers.py`.
 

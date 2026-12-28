@@ -28,6 +28,11 @@ def support(params):
     return [ratio(SUPPORT, LAND_UNITS, "<", params["core"])] if params["core"] else []
 
 
+def army_room(params):
+    """The limit on a planet's land army, or none. An army at the engine's limit of units gets no fabbers or transports either"""
+    return [count(HOME_ARMY, "<", params["army_top"], False)] if params["army_top"] else []
+
+
 class Factories:
     def __init__(self, params):
         self.p = params
@@ -102,8 +107,7 @@ class Factories:
     def busy(self, groups):
         """At a quiet home land units stop at a guard, unless another planet can take them: their metal does more in orbit"""
         p = self.p
-        if p["army_top"]:   # an army at the engine's limit of units gets no fabbers, transports, or missiles either
-            groups = [g + [count(HOME_ARMY, "<", p["army_top"], False)] for g in groups]
+        groups = [g + army_room(p) for g in groups]
         if not p["rest_army"]:
             return groups
         reasons = [[test] for test in (*awake(p), count(HOME_ARMY, "<", p["rest_army"], False), yes("OtherPlanetCanReceiveLandUnitAssistance"))]
@@ -141,7 +145,7 @@ class Factories:
         p = self.p
         bombs = [[test] for test in awake(p)] if p["rest_air"] else [[always()]]   # aircraft can't leave a planet
         return [
-            make("Firefly", "HwFirefly", 510, AIR, [[count("Scout & Air & Mobile", "<", p["eyes"])]], n=1),
+            *self.air_scouts(),
             make("Hummingbird Sky", "HwHummingbird", 505, AIR, [[enemy_ratio(">", p["aa_ratio"], "Air", "AntiAir")]]),
             *([make("Hummingbird Sea", "HwHummingbird", 503, AIR, [
                 [NO_LAND, count(FIGHTERS, "<", p["sky_sea"]), count(AIR_FABBERS, ">=", 2)]])] if p["sky_sea"] else []),   # only aircraft and ships expand there
@@ -154,6 +158,15 @@ class Factories:
             make("Bumblebee", "HwBumblebee", 400, AIR, bombs),
             *self.guard_bombers(),
         ]
+
+    def air_scouts(self):
+        """The enemy shoots scouts down all the time, so replacing them ahead of the air fabbers can leave the factory no time for any"""
+        flying, late = "Scout & Air & Mobile", self.p["eyes_late"]
+        first = min(1, self.p["eyes"]) if late else self.p["eyes"]
+        out = [make("Firefly", "HwFirefly", 510, AIR, [[count(flying, "<", first)]], n=1)]
+        if late:
+            out.append(make("Firefly Late", "HwFirefly", late, AIR, [[count(flying, "<", self.p["eyes"])]], n=1))
+        return out
 
     def guard_bombers(self):
         """The enemy's orbital fabber raises a teleporter on the far side of a quiet home. Bombers get there in time, the army needs two minutes."""
