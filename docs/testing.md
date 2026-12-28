@@ -101,6 +101,15 @@ A copy of 124758 is kept to play the same games on both builds.
 
 One slip in the runner itself: from 124758 on it used the server scripts of 124757 with the new `server.exe`. One difference touches a match: `landing.js` hands out the landing zones in turn, and 124757 starts from the other end of the list. With an even number of zones on a planet the two armies then have each other's zones. Every map is played from both seats, so the totals stand.
 
+**What 124761 changed for Harrow: nothing that shows so far.** Before the counted series every faction played both opponents once on Haze and once on Basilica. Harrow won 15 of the 16, and no log had a fault. After that the same games, map for map and seat for seat, compare like this:
+
+| Games against Q-Uber | On 124758 | On 124761 |
+|---|---|---|
+| MLA, 39 Land and Hybrid games, same files | 74% (`m2d`), 76% (`l5`) | 72% (`lb7`) |
+| Legion, 96 Land and Hybrid games, two changes between the versions | 78% (`l5`) | 85% (`lb7`) |
+
+At 300, 600, and 900 s the extractors, armies, and fabbers of both sides differ little and without a pattern. The largest gaps in Harrow's extractors at 300 s are 1.4 more than `l5` had for the base game (±0.6), and 1.1 fewer for Legion on Land maps (±0.4).
+
 ## The runner
 
 `tools/play.py` runs `server.exe --headless` with the AI code, options and personalities of a real match. At 20x, Q-Uber beat Absurd 15-2 over
@@ -277,6 +286,8 @@ With a faction, both sides play it:
 | l5 | Legion | Q-Uber | Orbital | 28-16-4 | 62% | Yes, 2026-12-26 |
 | l5 | Legion | Q-Uber | Land | 41-7 | 85% | Held |
 | l5 | Legion | Q-Uber | Hybrid | 34-14 | 71% | Held |
+| lb7 | Legion | Q-Uber | Land | 41-7 | 85% | Held, on 124761 |
+| lb7 | Legion | Q-Uber | Hybrid | 41-7 | 85% | Held, on 124761 |
 
 - **b6** is b5 with the four changes for games that are won but don't end: a limit on the land army of a planet, transports to a planet that the enemy holds, nuclear launchers, and anti-nukes (`army_top=700 ferry_won=3 silo=8 silo_mex=40 guard_all=45`).
   It scores 81% over the 144 games. None is undecided, where b4 left three Orbital games open, and Orbital has 73% where b4 had 64%. Its weakest map is Riptide, where it lost all four: the Bugs open there with two air factories and hardly any ships, and Q-Uber has 10 to 18 thousand metal of ships at ten minutes.
