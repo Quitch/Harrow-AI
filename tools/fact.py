@@ -235,7 +235,7 @@ class Series:
 
     def play(self, number):
         levels, name, seat = self.jobs[number]
-        play_one(self.entrant(levels), self.enemy(), name, seat, self.folder(number), self.args.port + 4 * number, self.args.draw, 2400, self.args.adj)
+        play_one(self.entrant(levels), self.enemy(), name, seat, self.folder(number), self.args.port + 4 * number, self.args.draw, self.args.wall, self.args.adj)
 
     def read(self, folder):
         """A game from its folder's name and its result, so --show doesn't need the opponent and maps that the series was played with"""
@@ -283,6 +283,7 @@ def main(argv=None):
     ap.add_argument("--jobs", type=int, default=11)
     ap.add_argument("--draw", default="2400")
     ap.add_argument("--port", type=int, default=23100)
+    ap.add_argument("--wall", type=int, default=2400, help="seconds of real time after which a game is void. Late games with thousands of units run slowly")
     ap.add_argument("--adj", type=float, default=0, help="end a game when one side is worth this many times the other for two minutes, after 10 minutes. "
                     "With 2, on maps with one planet, that side won 339 of 340 games that weren't drawn. On Orbital maps it won only 171 of 186.")
     ap.add_argument("--lead-at", type=lambda text: tuple(map(int, text.split(","))), default=LEAD_AT, help="the seconds that the lead is the average of")

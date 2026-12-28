@@ -5770,3 +5770,1149 @@ ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Scarred Sands,orbital,0,win,23.7
 ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Scarred Sands,orbital,1,win,11.4
 ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Scarred Sands,orbital,1,loss,25.3
 ms-b4-bugs-qUber-bugs,b4@bugs,qUber@bugs,Scarred Sands,orbital,1,win,11.3
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Angel's Causeway,hybrid,0,win,14.4
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Angel's Causeway,hybrid,1,win,18.2
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Aquilaris,hybrid,0,win,16.3
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Aquilaris,hybrid,1,win,19.3
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Basin,hybrid,0,win,15.9
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Basin,hybrid,1,win,15.2
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Canals,hybrid,0,win,17.2
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Canals,hybrid,1,win,34.0
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Clutch,hybrid,0,win,24.5
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Clutch,hybrid,1,win,34.1
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Diahydri,hybrid,0,loss,11.4
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Diahydri,hybrid,1,loss,24.9
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Disparity,hybrid,0,win,25.5
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Disparity,hybrid,1,win,28.9
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Hopper,hybrid,0,win,31.8
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Hopper,hybrid,1,win,16.0
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Nogolia,hybrid,0,loss,26.8
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Nogolia,hybrid,1,win,29.8
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Pier,hybrid,0,win,16.8
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Pier,hybrid,1,win,19.6
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,A-SAT,land,0,loss,23.2
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,A-SAT,land,1,win,14.4
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Alloy,land,0,win,14.1
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Alloy,land,1,win,17.5
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Bulkhead,land,0,win,34.0
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Bulkhead,land,1,win,19.2
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,District,land,0,loss,53.4
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,District,land,1,win,15.0
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Echo,land,0,win,16.8
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Echo,land,1,win,10.8
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Niflhel,land,0,win,18.3
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Niflhel,land,1,loss,27.1
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Plenty,land,0,win,15.7
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Plenty,land,1,win,16.6
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Surface,land,0,win,13.6
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Surface,land,1,win,17.8
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,The Ardennes,land,0,win,13.6
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,The Ardennes,land,1,win,13.3
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,The Marne,land,0,win,15.5
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,The Marne,land,1,loss,29.4
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Backbone,orbital,0,win,19.5
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Backbone,orbital,1,loss,24.8
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Current,orbital,0,loss,41.0
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Current,orbital,1,loss,32.1
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Fulcrum,orbital,0,draw,60.0
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Fulcrum,orbital,1,draw,60.0
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,PAX Frontier,orbital,0,win,17.6
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,PAX Frontier,orbital,1,win,15.2
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Riddler,orbital,0,win,15.1
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Riddler,orbital,1,win,17.6
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Shackle,orbital,0,loss,15.1
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Shackle,orbital,1,loss,50.3
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Snowball,orbital,0,win,9.9
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Snowball,orbital,1,win,15.5
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Tempo,orbital,0,draw,60.0
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Tempo,orbital,1,draw,60.0
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Trench,orbital,0,void,
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Trench,orbital,1,win,15.0
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Ulmost,orbital,0,loss,36.1
+ct-lb4-bugs-qUber-bugs,lb4@bugs,qUber@bugs,Ulmost,orbital,1,draw,60.0
+fe22,fe22-x00001111@exiles,qUber@exiles,Riptide,hybrid,0,loss,23.3
+fe22,fe22-x00001111@exiles,qUber@exiles,Meso,hybrid,1,draw,25.0
+fe22,fe22-x00001111@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0
+fe22,fe22-x00001111@exiles,qUber@exiles,Clutch II,hybrid,1,draw,25.0
+fe22,fe22-x00001111@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,20.4
+fe22,fe22-x00001111@exiles,qUber@exiles,Fractured Islands,hybrid,1,draw,25.0
+fe22,fe22-x00001111@exiles,qUber@exiles,Kelvin,hybrid,1,win,20.7
+fe22,fe22-x00001111@exiles,qUber@exiles,Bayrange,hybrid,0,loss,16.1
+fe22,fe22-x00001111@exiles,qUber@exiles,Shard,hybrid,1,draw,25.0
+fe22,fe22-x00001111@exiles,qUber@exiles,Skaro,hybrid,0,loss,23.2
+fe22,fe22-x00001111@exiles,qUber@exiles,Outreach,hybrid,1,loss,16.9
+fe22,fe22-x00001111@exiles,qUber@exiles,Pacific,hybrid,0,win,13.7
+fe22,fe22-x00011000@exiles,qUber@exiles,Meso,hybrid,0,loss,13.8
+fe22,fe22-x00011000@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0
+fe22,fe22-x00011000@exiles,qUber@exiles,Clutch II,hybrid,0,win,15.5
+fe22,fe22-x00011000@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,23.8
+fe22,fe22-x00011000@exiles,qUber@exiles,Kelvin,hybrid,0,win,19.6
+fe22,fe22-x00011000@exiles,qUber@exiles,Fractured Islands,hybrid,0,loss,16.7
+fe22,fe22-x00011000@exiles,qUber@exiles,Riptide,hybrid,1,loss,20.6
+fe22,fe22-x00011000@exiles,qUber@exiles,Bayrange,hybrid,1,loss,18.5
+fe22,fe22-x00011000@exiles,qUber@exiles,Shard,hybrid,0,win,17.4
+fe22,fe22-x00011000@exiles,qUber@exiles,Skaro,hybrid,1,loss,14.8
+fe22,fe22-x00011000@exiles,qUber@exiles,Outreach,hybrid,0,loss,21.8
+fe22,fe22-x00011000@exiles,qUber@exiles,Pacific,hybrid,1,win,11.0
+fe22,fe22-x00100001@exiles,qUber@exiles,Meso,hybrid,0,loss,14.3
+fe22,fe22-x00100001@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0
+fe22,fe22-x00100001@exiles,qUber@exiles,Clutch II,hybrid,0,win,18.4
+fe22,fe22-x00100001@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,24.5
+fe22,fe22-x00100001@exiles,qUber@exiles,Kelvin,hybrid,0,win,17.2
+fe22,fe22-x00100001@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,14.8
+fe22,fe22-x00100001@exiles,qUber@exiles,Riptide,hybrid,1,loss,12.4
+fe22,fe22-x00100001@exiles,qUber@exiles,Bayrange,hybrid,1,loss,18.5
+fe22,fe22-x00100001@exiles,qUber@exiles,Shard,hybrid,0,loss,18.5
+fe22,fe22-x00100001@exiles,qUber@exiles,Skaro,hybrid,1,loss,23.1
+fe22,fe22-x00100001@exiles,qUber@exiles,Outreach,hybrid,0,loss,17.3
+fe22,fe22-x00100001@exiles,qUber@exiles,Pacific,hybrid,1,loss,18.1
+fe22,fe22-x00110110@exiles,qUber@exiles,Meso,hybrid,1,loss,20.9
+fe22,fe22-x00110110@exiles,qUber@exiles,Amplus,hybrid,0,loss,14.9
+fe22,fe22-x00110110@exiles,qUber@exiles,Clutch II,hybrid,1,draw,25.0
+fe22,fe22-x00110110@exiles,qUber@exiles,Gargantuan,hybrid,0,win,20.6
+fe22,fe22-x00110110@exiles,qUber@exiles,Kelvin,hybrid,1,win,23.9
+fe22,fe22-x00110110@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,13.4
+fe22,fe22-x00110110@exiles,qUber@exiles,Bayrange,hybrid,0,draw,25.0
+fe22,fe22-x00110110@exiles,qUber@exiles,Riptide,hybrid,0,loss,16.0
+fe22,fe22-x00110110@exiles,qUber@exiles,Shard,hybrid,1,win,16.4
+fe22,fe22-x00110110@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0
+fe22,fe22-x00110110@exiles,qUber@exiles,Outreach,hybrid,1,loss,16.6
+fe22,fe22-x00110110@exiles,qUber@exiles,Pacific,hybrid,0,win,12.5
+fe22,fe22-x01000010@exiles,qUber@exiles,Pacific,hybrid,1,win,12.8
+fe22,fe22-x01000010@exiles,qUber@exiles,Meso,hybrid,0,loss,16.6
+fe22,fe22-x01000010@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0
+fe22,fe22-x01000010@exiles,qUber@exiles,Clutch II,hybrid,0,win,21.5
+fe22,fe22-x01000010@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,17.1
+fe22,fe22-x01000010@exiles,qUber@exiles,Kelvin,hybrid,0,draw,25.0
+fe22,fe22-x01000010@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,17.9
+fe22,fe22-x01000010@exiles,qUber@exiles,Bayrange,hybrid,1,loss,24.2
+fe22,fe22-x01000010@exiles,qUber@exiles,Riptide,hybrid,1,win,16.0
+fe22,fe22-x01000010@exiles,qUber@exiles,Shard,hybrid,0,loss,19.6
+fe22,fe22-x01000010@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0
+fe22,fe22-x01000010@exiles,qUber@exiles,Outreach,hybrid,0,win,20.9
+fe22,fe22-x01010101@exiles,qUber@exiles,Pacific,hybrid,0,win,13.5
+fe22,fe22-x01010101@exiles,qUber@exiles,Meso,hybrid,1,loss,22.6
+fe22,fe22-x01010101@exiles,qUber@exiles,Amplus,hybrid,0,loss,16.9
+fe22,fe22-x01010101@exiles,qUber@exiles,Clutch II,hybrid,1,draw,25.0
+fe22,fe22-x01010101@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,18.8
+fe22,fe22-x01010101@exiles,qUber@exiles,Kelvin,hybrid,1,win,24.2
+fe22,fe22-x01010101@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,15.4
+fe22,fe22-x01010101@exiles,qUber@exiles,Bayrange,hybrid,0,loss,17.8
+fe22,fe22-x01010101@exiles,qUber@exiles,Shard,hybrid,1,win,16.5
+fe22,fe22-x01010101@exiles,qUber@exiles,Riptide,hybrid,0,loss,18.2
+fe22,fe22-x01010101@exiles,qUber@exiles,Skaro,hybrid,0,loss,19.8
+fe22,fe22-x01010101@exiles,qUber@exiles,Outreach,hybrid,1,loss,14.0
+fe22,fe22-x01101100@exiles,qUber@exiles,Pacific,hybrid,0,win,11.9
+fe22,fe22-x01101100@exiles,qUber@exiles,Meso,hybrid,1,draw,25.0
+fe22,fe22-x01101100@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0
+fe22,fe22-x01101100@exiles,qUber@exiles,Clutch II,hybrid,1,loss,19.8
+fe22,fe22-x01101100@exiles,qUber@exiles,Gargantuan,hybrid,0,win,18.8
+fe22,fe22-x01101100@exiles,qUber@exiles,Kelvin,hybrid,1,win,18.8
+fe22,fe22-x01101100@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,10.8
+fe22,fe22-x01101100@exiles,qUber@exiles,Bayrange,hybrid,0,draw,25.0
+fe22,fe22-x01101100@exiles,qUber@exiles,Shard,hybrid,1,win,18.0
+fe22,fe22-x01101100@exiles,qUber@exiles,Riptide,hybrid,0,loss,18.4
+fe22,fe22-x01101100@exiles,qUber@exiles,Skaro,hybrid,0,loss,21.2
+fe22,fe22-x01101100@exiles,qUber@exiles,Outreach,hybrid,1,loss,24.8
+fe22,fe22-x01111011@exiles,qUber@exiles,Pacific,hybrid,1,win,16.0
+fe22,fe22-x01111011@exiles,qUber@exiles,Meso,hybrid,0,loss,17.7
+fe22,fe22-x01111011@exiles,qUber@exiles,Amplus,hybrid,1,win,16.1
+fe22,fe22-x01111011@exiles,qUber@exiles,Clutch II,hybrid,0,draw,25.0
+fe22,fe22-x01111011@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,20.1
+fe22,fe22-x01111011@exiles,qUber@exiles,Kelvin,hybrid,0,win,21.3
+fe22,fe22-x01111011@exiles,qUber@exiles,Fractured Islands,hybrid,0,loss,24.6
+fe22,fe22-x01111011@exiles,qUber@exiles,Bayrange,hybrid,1,loss,18.4
+fe22,fe22-x01111011@exiles,qUber@exiles,Shard,hybrid,0,void,
+fe22,fe22-x01111011@exiles,qUber@exiles,Skaro,hybrid,1,void,
+fe22,fe22-x01111011@exiles,qUber@exiles,Riptide,hybrid,1,win,19.6
+fe22,fe22-x01111011@exiles,qUber@exiles,Outreach,hybrid,0,win,20.4
+fe22,fe22-x10000100@exiles,qUber@exiles,Pacific,hybrid,1,win,13.1
+fe22,fe22-x10000100@exiles,qUber@exiles,Meso,hybrid,0,draw,25.0
+fe22,fe22-x10000100@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0
+fe22,fe22-x10000100@exiles,qUber@exiles,Clutch II,hybrid,0,win,19.1
+fe22,fe22-x10000100@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,21.8
+fe22,fe22-x10000100@exiles,qUber@exiles,Kelvin,hybrid,0,win,22.0
+fe22,fe22-x10000100@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,18.0
+fe22,fe22-x10000100@exiles,qUber@exiles,Bayrange,hybrid,1,loss,23.1
+fe22,fe22-x10000100@exiles,qUber@exiles,Shard,hybrid,0,loss,14.6
+fe22,fe22-x10000100@exiles,qUber@exiles,Skaro,hybrid,1,void,
+fe22,fe22-x10000100@exiles,qUber@exiles,Outreach,hybrid,0,win,21.9
+fe22,fe22-x10000100@exiles,qUber@exiles,Riptide,hybrid,1,loss,25.0
+fe22,fe22-x10010011@exiles,qUber@exiles,Pacific,hybrid,0,win,18.0
+fe22,fe22-x10010011@exiles,qUber@exiles,Meso,hybrid,1,draw,25.0
+fe22,fe22-x10010011@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0
+fe22,fe22-x10010011@exiles,qUber@exiles,Clutch II,hybrid,1,win,15.2
+fe22,fe22-x10010011@exiles,qUber@exiles,Gargantuan,hybrid,0,draw,25.0
+fe22,fe22-x10010011@exiles,qUber@exiles,Kelvin,hybrid,1,draw,25.0
+fe22,fe22-x10010011@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,16.8
+fe22,fe22-x10010011@exiles,qUber@exiles,Bayrange,hybrid,0,draw,25.0
+fe22,fe22-x10010011@exiles,qUber@exiles,Shard,hybrid,1,loss,21.0
+fe22,fe22-x10010011@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0
+fe22,fe22-x10010011@exiles,qUber@exiles,Outreach,hybrid,1,draw,25.0
+fe22,fe22-x10010011@exiles,qUber@exiles,Riptide,hybrid,0,loss,21.8
+fe22,fe22-x10101010@exiles,qUber@exiles,Pacific,hybrid,0,loss,18.4
+fe22,fe22-x10101010@exiles,qUber@exiles,Riptide,hybrid,0,loss,20.4
+fe22,fe22-x10101010@exiles,qUber@exiles,Meso,hybrid,1,draw,25.0
+fe22,fe22-x10101010@exiles,qUber@exiles,Amplus,hybrid,0,win,15.8
+fe22,fe22-x10101010@exiles,qUber@exiles,Clutch II,hybrid,1,draw,25.0
+fe22,fe22-x10101010@exiles,qUber@exiles,Gargantuan,hybrid,0,win,16.5
+fe22,fe22-x10101010@exiles,qUber@exiles,Kelvin,hybrid,1,draw,25.0
+fe22,fe22-x10101010@exiles,qUber@exiles,Fractured Islands,hybrid,1,loss,23.9
+fe22,fe22-x10101010@exiles,qUber@exiles,Bayrange,hybrid,0,win,22.2
+fe22,fe22-x10101010@exiles,qUber@exiles,Shard,hybrid,1,win,23.4
+fe22,fe22-x10101010@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0
+fe22,fe22-x10101010@exiles,qUber@exiles,Outreach,hybrid,1,win,16.7
+fe22,fe22-x10111101@exiles,qUber@exiles,Pacific,hybrid,1,win,10.1
+fe22,fe22-x10111101@exiles,qUber@exiles,Riptide,hybrid,1,win,14.3
+fe22,fe22-x10111101@exiles,qUber@exiles,Meso,hybrid,0,draw,25.0
+fe22,fe22-x10111101@exiles,qUber@exiles,Amplus,hybrid,1,loss,23.1
+fe22,fe22-x10111101@exiles,qUber@exiles,Clutch II,hybrid,0,win,16.8
+fe22,fe22-x10111101@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,18.3
+fe22,fe22-x10111101@exiles,qUber@exiles,Kelvin,hybrid,0,draw,25.0
+fe22,fe22-x10111101@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,18.3
+fe22,fe22-x10111101@exiles,qUber@exiles,Bayrange,hybrid,1,loss,14.8
+fe22,fe22-x10111101@exiles,qUber@exiles,Shard,hybrid,0,loss,16.5
+fe22,fe22-x10111101@exiles,qUber@exiles,Skaro,hybrid,1,loss,21.8
+fe22,fe22-x10111101@exiles,qUber@exiles,Outreach,hybrid,0,draw,25.0
+fe22,fe22-x11001001@exiles,qUber@exiles,Pacific,hybrid,0,win,17.1
+fe22,fe22-x11001001@exiles,qUber@exiles,Meso,hybrid,1,draw,25.0
+fe22,fe22-x11001001@exiles,qUber@exiles,Riptide,hybrid,0,loss,17.3
+fe22,fe22-x11001001@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0
+fe22,fe22-x11001001@exiles,qUber@exiles,Clutch II,hybrid,1,draw,25.0
+fe22,fe22-x11001001@exiles,qUber@exiles,Gargantuan,hybrid,0,draw,25.0
+fe22,fe22-x11001001@exiles,qUber@exiles,Kelvin,hybrid,1,win,23.1
+fe22,fe22-x11001001@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,10.9
+fe22,fe22-x11001001@exiles,qUber@exiles,Bayrange,hybrid,0,loss,23.8
+fe22,fe22-x11001001@exiles,qUber@exiles,Shard,hybrid,1,win,12.0
+fe22,fe22-x11001001@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0
+fe22,fe22-x11001001@exiles,qUber@exiles,Outreach,hybrid,1,win,13.3
+fe22,fe22-x11011110@exiles,qUber@exiles,Pacific,hybrid,1,win,22.2
+fe22,fe22-x11011110@exiles,qUber@exiles,Meso,hybrid,0,loss,19.9
+fe22,fe22-x11011110@exiles,qUber@exiles,Riptide,hybrid,1,win,15.1
+fe22,fe22-x11011110@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0
+fe22,fe22-x11011110@exiles,qUber@exiles,Clutch II,hybrid,0,win,14.4
+fe22,fe22-x11011110@exiles,qUber@exiles,Gargantuan,hybrid,1,draw,25.0
+fe22,fe22-x11011110@exiles,qUber@exiles,Kelvin,hybrid,0,draw,25.0
+fe22,fe22-x11011110@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,14.4
+fe22,fe22-x11011110@exiles,qUber@exiles,Bayrange,hybrid,1,draw,25.0
+fe22,fe22-x11011110@exiles,qUber@exiles,Shard,hybrid,0,win,20.8
+fe22,fe22-x11011110@exiles,qUber@exiles,Skaro,hybrid,1,void,
+fe22,fe22-x11011110@exiles,qUber@exiles,Outreach,hybrid,0,loss,22.6
+fe22,fe22-x11100111@exiles,qUber@exiles,Pacific,hybrid,1,win,22.2
+fe22,fe22-x11100111@exiles,qUber@exiles,Meso,hybrid,0,loss,16.1
+fe22,fe22-x11100111@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0
+fe22,fe22-x11100111@exiles,qUber@exiles,Riptide,hybrid,1,win,14.1
+fe22,fe22-x11100111@exiles,qUber@exiles,Clutch II,hybrid,0,win,17.4
+fe22,fe22-x11100111@exiles,qUber@exiles,Gargantuan,hybrid,1,win,19.3
+fe22,fe22-x11100111@exiles,qUber@exiles,Kelvin,hybrid,0,win,19.3
+fe22,fe22-x11100111@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,17.7
+fe22,fe22-x11100111@exiles,qUber@exiles,Bayrange,hybrid,1,win,25.0
+fe22,fe22-x11100111@exiles,qUber@exiles,Shard,hybrid,0,win,21.4
+fe22,fe22-x11100111@exiles,qUber@exiles,Skaro,hybrid,1,void,
+fe22,fe22-x11100111@exiles,qUber@exiles,Outreach,hybrid,0,loss,16.7
+fe22,fe22-x11110000@exiles,qUber@exiles,Pacific,hybrid,0,win,14.8
+fe22,fe22-x11110000@exiles,qUber@exiles,Meso,hybrid,1,loss,22.6
+fe22,fe22-x11110000@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0
+fe22,fe22-x11110000@exiles,qUber@exiles,Clutch II,hybrid,1,loss,22.6
+fe22,fe22-x11110000@exiles,qUber@exiles,Riptide,hybrid,0,loss,21.1
+fe22,fe22-x11110000@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,18.7
+fe22,fe22-x11110000@exiles,qUber@exiles,Kelvin,hybrid,1,win,20.9
+fe22,fe22-x11110000@exiles,qUber@exiles,Fractured Islands,hybrid,1,draw,25.0
+fe22,fe22-x11110000@exiles,qUber@exiles,Bayrange,hybrid,0,loss,16.3
+fe22,fe22-x11110000@exiles,qUber@exiles,Shard,hybrid,1,win,17.9
+fe22,fe22-x11110000@exiles,qUber@exiles,Skaro,hybrid,0,void,
+fe22,fe22-x11110000@exiles,qUber@exiles,Outreach,hybrid,1,win,17.8
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Amplus,hybrid,0,win,24.3
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Amplus,hybrid,0,loss,17.7
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Amplus,hybrid,1,loss,30.1
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Amplus,hybrid,1,void,
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Bayrange,hybrid,0,win,18.3
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Bayrange,hybrid,0,win,21.8
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Bayrange,hybrid,1,loss,21.8
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Bayrange,hybrid,1,loss,25.4
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Clutch II,hybrid,0,win,17.3
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Clutch II,hybrid,0,win,10.4
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Clutch II,hybrid,1,win,18.2
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Clutch II,hybrid,1,win,16.9
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Fractured Islands,hybrid,0,loss,27.9
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,50.2
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Fractured Islands,hybrid,1,loss,24.2
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,14.0
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,33.5
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,20.5
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Gargantuan,hybrid,1,win,21.1
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,19.1
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Kelvin,hybrid,0,loss,51.0
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Kelvin,hybrid,0,loss,28.3
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Kelvin,hybrid,1,win,26.6
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Kelvin,hybrid,1,win,36.9
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Meso,hybrid,0,loss,23.9
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Meso,hybrid,0,loss,17.8
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Meso,hybrid,1,loss,27.0
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Meso,hybrid,1,win,17.2
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Outreach,hybrid,0,loss,36.8
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Outreach,hybrid,0,win,19.9
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Outreach,hybrid,1,loss,28.4
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Outreach,hybrid,1,loss,30.6
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Pacific,hybrid,0,win,8.8
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Pacific,hybrid,0,win,10.9
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Pacific,hybrid,1,win,14.2
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Pacific,hybrid,1,win,13.1
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Riptide,hybrid,0,loss,22.1
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Riptide,hybrid,0,loss,15.1
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Riptide,hybrid,1,win,12.5
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Riptide,hybrid,1,win,20.6
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Shard,hybrid,0,loss,25.4
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Shard,hybrid,0,win,14.3
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Shard,hybrid,1,loss,13.9
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Shard,hybrid,1,win,15.3
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Skaro,hybrid,0,win,44.6
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Skaro,hybrid,0,loss,27.6
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Skaro,hybrid,1,win,18.9
+ms-e13-exiles-qUber-exiles,e13@exiles,qUber@exiles,Skaro,hybrid,1,loss,21.2
+fe23,fe23-x00001111@exiles,qUber@exiles,Riptide,hybrid,0,win,14.5
+fe23,fe23-x00001111@exiles,qUber@exiles,Meso,hybrid,1,loss,16.0
+fe23,fe23-x00001111@exiles,qUber@exiles,Amplus,hybrid,0,loss,43.6
+fe23,fe23-x00001111@exiles,qUber@exiles,Clutch II,hybrid,1,loss,34.7
+fe23,fe23-x00001111@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,23.9
+fe23,fe23-x00001111@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,15.2
+fe23,fe23-x00001111@exiles,qUber@exiles,Kelvin,hybrid,1,win,22.2
+fe23,fe23-x00001111@exiles,qUber@exiles,Bayrange,hybrid,0,loss,27.9
+fe23,fe23-x00001111@exiles,qUber@exiles,Shard,hybrid,1,loss,25.2
+fe23,fe23-x00001111@exiles,qUber@exiles,Skaro,hybrid,0,win,23.1
+fe23,fe23-x00001111@exiles,qUber@exiles,Outreach,hybrid,1,loss,20.2
+fe23,fe23-x00001111@exiles,qUber@exiles,Pacific,hybrid,0,win,21.7
+fe23,fe23-x00011000@exiles,qUber@exiles,Meso,hybrid,0,loss,14.5
+fe23,fe23-x00011000@exiles,qUber@exiles,Amplus,hybrid,1,loss,36.4
+fe23,fe23-x00011000@exiles,qUber@exiles,Clutch II,hybrid,0,win,28.2
+fe23,fe23-x00011000@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,34.2
+fe23,fe23-x00011000@exiles,qUber@exiles,Kelvin,hybrid,0,win,39.5
+fe23,fe23-x00011000@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,18.4
+fe23,fe23-x00011000@exiles,qUber@exiles,Riptide,hybrid,1,win,11.2
+fe23,fe23-x00011000@exiles,qUber@exiles,Bayrange,hybrid,1,loss,16.6
+fe23,fe23-x00011000@exiles,qUber@exiles,Shard,hybrid,0,win,22.1
+fe23,fe23-x00011000@exiles,qUber@exiles,Skaro,hybrid,1,loss,26.1
+fe23,fe23-x00011000@exiles,qUber@exiles,Outreach,hybrid,0,loss,21.7
+fe23,fe23-x00011000@exiles,qUber@exiles,Pacific,hybrid,1,loss,21.6
+fe23,fe23-x00100001@exiles,qUber@exiles,Meso,hybrid,0,loss,14.5
+fe23,fe23-x00100001@exiles,qUber@exiles,Amplus,hybrid,1,loss,29.4
+fe23,fe23-x00100001@exiles,qUber@exiles,Clutch II,hybrid,0,loss,24.8
+fe23,fe23-x00100001@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,27.4
+fe23,fe23-x00100001@exiles,qUber@exiles,Kelvin,hybrid,0,win,25.6
+fe23,fe23-x00100001@exiles,qUber@exiles,Fractured Islands,hybrid,0,loss,24.2
+fe23,fe23-x00100001@exiles,qUber@exiles,Riptide,hybrid,1,loss,28.7
+fe23,fe23-x00100001@exiles,qUber@exiles,Bayrange,hybrid,1,win,16.9
+fe23,fe23-x00100001@exiles,qUber@exiles,Shard,hybrid,0,loss,19.2
+fe23,fe23-x00100001@exiles,qUber@exiles,Skaro,hybrid,1,loss,19.5
+fe23,fe23-x00100001@exiles,qUber@exiles,Outreach,hybrid,0,loss,34.0
+fe23,fe23-x00100001@exiles,qUber@exiles,Pacific,hybrid,1,win,15.1
+fe23,fe23-x00110110@exiles,qUber@exiles,Meso,hybrid,1,win,26.4
+fe23,fe23-x00110110@exiles,qUber@exiles,Amplus,hybrid,0,win,29.4
+fe23,fe23-x00110110@exiles,qUber@exiles,Clutch II,hybrid,1,win,16.1
+fe23,fe23-x00110110@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,37.5
+fe23,fe23-x00110110@exiles,qUber@exiles,Kelvin,hybrid,1,win,26.1
+fe23,fe23-x00110110@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,12.6
+fe23,fe23-x00110110@exiles,qUber@exiles,Bayrange,hybrid,0,win,25.4
+fe23,fe23-x00110110@exiles,qUber@exiles,Riptide,hybrid,0,win,13.8
+fe23,fe23-x00110110@exiles,qUber@exiles,Shard,hybrid,1,win,17.2
+fe23,fe23-x00110110@exiles,qUber@exiles,Skaro,hybrid,0,loss,26.4
+fe23,fe23-x00110110@exiles,qUber@exiles,Outreach,hybrid,1,win,40.5
+fe23,fe23-x00110110@exiles,qUber@exiles,Pacific,hybrid,0,win,8.3
+fe23,fe23-x01000010@exiles,qUber@exiles,Pacific,hybrid,1,win,19.6
+fe23,fe23-x01000010@exiles,qUber@exiles,Meso,hybrid,0,loss,15.1
+fe23,fe23-x01000010@exiles,qUber@exiles,Amplus,hybrid,1,win,13.3
+fe23,fe23-x01000010@exiles,qUber@exiles,Clutch II,hybrid,0,win,15.9
+fe23,fe23-x01000010@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,19.5
+fe23,fe23-x01000010@exiles,qUber@exiles,Kelvin,hybrid,0,loss,24.9
+fe23,fe23-x01000010@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,17.4
+fe23,fe23-x01000010@exiles,qUber@exiles,Bayrange,hybrid,1,loss,16.6
+fe23,fe23-x01000010@exiles,qUber@exiles,Riptide,hybrid,1,win,23.2
+fe23,fe23-x01000010@exiles,qUber@exiles,Shard,hybrid,0,win,14.6
+fe23,fe23-x01000010@exiles,qUber@exiles,Skaro,hybrid,1,loss,32.6
+fe23,fe23-x01000010@exiles,qUber@exiles,Outreach,hybrid,0,loss,20.3
+fe23,fe23-x01010101@exiles,qUber@exiles,Pacific,hybrid,0,loss,15.4
+fe23,fe23-x01010101@exiles,qUber@exiles,Meso,hybrid,1,loss,20.3
+fe23,fe23-x01010101@exiles,qUber@exiles,Amplus,hybrid,0,loss,35.1
+fe23,fe23-x01010101@exiles,qUber@exiles,Clutch II,hybrid,1,loss,33.8
+fe23,fe23-x01010101@exiles,qUber@exiles,Gargantuan,hybrid,0,win,27.1
+fe23,fe23-x01010101@exiles,qUber@exiles,Kelvin,hybrid,1,loss,28.5
+fe23,fe23-x01010101@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,20.7
+fe23,fe23-x01010101@exiles,qUber@exiles,Bayrange,hybrid,0,loss,27.8
+fe23,fe23-x01010101@exiles,qUber@exiles,Shard,hybrid,1,win,13.9
+fe23,fe23-x01010101@exiles,qUber@exiles,Riptide,hybrid,0,loss,27.8
+fe23,fe23-x01010101@exiles,qUber@exiles,Skaro,hybrid,0,win,32.5
+fe23,fe23-x01010101@exiles,qUber@exiles,Outreach,hybrid,1,loss,22.2
+fe23,fe23-x01101100@exiles,qUber@exiles,Pacific,hybrid,0,loss,20.7
+fe23,fe23-x01101100@exiles,qUber@exiles,Meso,hybrid,1,win,31.5
+fe23,fe23-x01101100@exiles,qUber@exiles,Amplus,hybrid,0,loss,17.7
+fe23,fe23-x01101100@exiles,qUber@exiles,Clutch II,hybrid,1,win,18.1
+fe23,fe23-x01101100@exiles,qUber@exiles,Gargantuan,hybrid,0,win,25.3
+fe23,fe23-x01101100@exiles,qUber@exiles,Kelvin,hybrid,1,win,28.4
+fe23,fe23-x01101100@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,13.4
+fe23,fe23-x01101100@exiles,qUber@exiles,Bayrange,hybrid,0,loss,34.8
+fe23,fe23-x01101100@exiles,qUber@exiles,Shard,hybrid,1,loss,17.5
+fe23,fe23-x01101100@exiles,qUber@exiles,Riptide,hybrid,0,loss,21.8
+fe23,fe23-x01101100@exiles,qUber@exiles,Skaro,hybrid,0,win,30.0
+fe23,fe23-x01101100@exiles,qUber@exiles,Outreach,hybrid,1,loss,32.2
+fe23,fe23-x01111011@exiles,qUber@exiles,Pacific,hybrid,1,win,12.9
+fe23,fe23-x01111011@exiles,qUber@exiles,Meso,hybrid,0,loss,18.9
+fe23,fe23-x01111011@exiles,qUber@exiles,Amplus,hybrid,1,loss,20.3
+fe23,fe23-x01111011@exiles,qUber@exiles,Clutch II,hybrid,0,win,19.5
+fe23,fe23-x01111011@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,21.2
+fe23,fe23-x01111011@exiles,qUber@exiles,Kelvin,hybrid,0,win,22.8
+fe23,fe23-x01111011@exiles,qUber@exiles,Fractured Islands,hybrid,0,loss,21.3
+fe23,fe23-x01111011@exiles,qUber@exiles,Bayrange,hybrid,1,loss,28.4
+fe23,fe23-x01111011@exiles,qUber@exiles,Shard,hybrid,0,win,26.6
+fe23,fe23-x01111011@exiles,qUber@exiles,Skaro,hybrid,1,loss,42.9
+fe23,fe23-x01111011@exiles,qUber@exiles,Riptide,hybrid,1,loss,16.0
+fe23,fe23-x01111011@exiles,qUber@exiles,Outreach,hybrid,0,loss,29.4
+fe23,fe23-x10000100@exiles,qUber@exiles,Pacific,hybrid,1,win,10.9
+fe23,fe23-x10000100@exiles,qUber@exiles,Meso,hybrid,0,loss,31.8
+fe23,fe23-x10000100@exiles,qUber@exiles,Amplus,hybrid,1,loss,32.8
+fe23,fe23-x10000100@exiles,qUber@exiles,Clutch II,hybrid,0,win,13.9
+fe23,fe23-x10000100@exiles,qUber@exiles,Gargantuan,hybrid,1,win,17.6
+fe23,fe23-x10000100@exiles,qUber@exiles,Kelvin,hybrid,0,win,21.3
+fe23,fe23-x10000100@exiles,qUber@exiles,Fractured Islands,hybrid,0,loss,29.7
+fe23,fe23-x10000100@exiles,qUber@exiles,Bayrange,hybrid,1,loss,22.6
+fe23,fe23-x10000100@exiles,qUber@exiles,Shard,hybrid,0,loss,29.7
+fe23,fe23-x10000100@exiles,qUber@exiles,Skaro,hybrid,1,loss,27.8
+fe23,fe23-x10000100@exiles,qUber@exiles,Outreach,hybrid,0,win,16.1
+fe23,fe23-x10000100@exiles,qUber@exiles,Riptide,hybrid,1,loss,17.8
+fe23,fe23-x10010011@exiles,qUber@exiles,Pacific,hybrid,0,win,8.6
+fe23,fe23-x10010011@exiles,qUber@exiles,Meso,hybrid,1,loss,29.8
+fe23,fe23-x10010011@exiles,qUber@exiles,Amplus,hybrid,0,loss,46.7
+fe23,fe23-x10010011@exiles,qUber@exiles,Clutch II,hybrid,1,loss,28.1
+fe23,fe23-x10010011@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,25.6
+fe23,fe23-x10010011@exiles,qUber@exiles,Kelvin,hybrid,1,win,15.0
+fe23,fe23-x10010011@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,15.6
+fe23,fe23-x10010011@exiles,qUber@exiles,Bayrange,hybrid,0,loss,22.3
+fe23,fe23-x10010011@exiles,qUber@exiles,Shard,hybrid,1,win,20.1
+fe23,fe23-x10010011@exiles,qUber@exiles,Skaro,hybrid,0,loss,27.9
+fe23,fe23-x10010011@exiles,qUber@exiles,Outreach,hybrid,1,loss,24.9
+fe23,fe23-x10010011@exiles,qUber@exiles,Riptide,hybrid,0,loss,18.2
+fe23,fe23-x10101010@exiles,qUber@exiles,Pacific,hybrid,0,loss,16.9
+fe23,fe23-x10101010@exiles,qUber@exiles,Riptide,hybrid,0,loss,25.2
+fe23,fe23-x10101010@exiles,qUber@exiles,Meso,hybrid,1,win,24.8
+fe23,fe23-x10101010@exiles,qUber@exiles,Amplus,hybrid,0,loss,18.2
+fe23,fe23-x10101010@exiles,qUber@exiles,Clutch II,hybrid,1,loss,25.6
+fe23,fe23-x10101010@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,20.6
+fe23,fe23-x10101010@exiles,qUber@exiles,Kelvin,hybrid,1,win,21.2
+fe23,fe23-x10101010@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,14.1
+fe23,fe23-x10101010@exiles,qUber@exiles,Bayrange,hybrid,0,win,17.3
+fe23,fe23-x10101010@exiles,qUber@exiles,Shard,hybrid,1,win,11.8
+fe23,fe23-x10101010@exiles,qUber@exiles,Skaro,hybrid,0,loss,27.6
+fe23,fe23-x10101010@exiles,qUber@exiles,Outreach,hybrid,1,win,25.5
+fe23,fe23-x10111101@exiles,qUber@exiles,Pacific,hybrid,1,win,33.8
+fe23,fe23-x10111101@exiles,qUber@exiles,Riptide,hybrid,1,win,14.1
+fe23,fe23-x10111101@exiles,qUber@exiles,Meso,hybrid,0,loss,14.3
+fe23,fe23-x10111101@exiles,qUber@exiles,Amplus,hybrid,1,loss,40.5
+fe23,fe23-x10111101@exiles,qUber@exiles,Clutch II,hybrid,0,win,23.2
+fe23,fe23-x10111101@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,24.6
+fe23,fe23-x10111101@exiles,qUber@exiles,Kelvin,hybrid,0,loss,27.2
+fe23,fe23-x10111101@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,18.1
+fe23,fe23-x10111101@exiles,qUber@exiles,Bayrange,hybrid,1,loss,19.4
+fe23,fe23-x10111101@exiles,qUber@exiles,Shard,hybrid,0,win,22.6
+fe23,fe23-x10111101@exiles,qUber@exiles,Skaro,hybrid,1,win,35.6
+fe23,fe23-x10111101@exiles,qUber@exiles,Outreach,hybrid,0,loss,20.1
+fe23,fe23-x11001001@exiles,qUber@exiles,Pacific,hybrid,0,win,8.0
+fe23,fe23-x11001001@exiles,qUber@exiles,Meso,hybrid,1,loss,19.7
+fe23,fe23-x11001001@exiles,qUber@exiles,Riptide,hybrid,0,loss,21.3
+fe23,fe23-x11001001@exiles,qUber@exiles,Amplus,hybrid,0,loss,25.7
+fe23,fe23-x11001001@exiles,qUber@exiles,Clutch II,hybrid,1,loss,23.6
+fe23,fe23-x11001001@exiles,qUber@exiles,Gargantuan,hybrid,0,win,22.2
+fe23,fe23-x11001001@exiles,qUber@exiles,Kelvin,hybrid,1,loss,29.9
+fe23,fe23-x11001001@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,13.5
+fe23,fe23-x11001001@exiles,qUber@exiles,Bayrange,hybrid,0,loss,28.0
+fe23,fe23-x11001001@exiles,qUber@exiles,Shard,hybrid,1,win,15.3
+fe23,fe23-x11001001@exiles,qUber@exiles,Skaro,hybrid,0,loss,28.4
+fe23,fe23-x11001001@exiles,qUber@exiles,Outreach,hybrid,1,win,25.2
+fe23,fe23-x11011110@exiles,qUber@exiles,Pacific,hybrid,1,loss,20.2
+fe23,fe23-x11011110@exiles,qUber@exiles,Meso,hybrid,0,loss,17.6
+fe23,fe23-x11011110@exiles,qUber@exiles,Riptide,hybrid,1,loss,19.3
+fe23,fe23-x11011110@exiles,qUber@exiles,Amplus,hybrid,1,loss,39.0
+fe23,fe23-x11011110@exiles,qUber@exiles,Clutch II,hybrid,0,loss,28.8
+fe23,fe23-x11011110@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,21.7
+fe23,fe23-x11011110@exiles,qUber@exiles,Kelvin,hybrid,0,loss,21.7
+fe23,fe23-x11011110@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,12.9
+fe23,fe23-x11011110@exiles,qUber@exiles,Bayrange,hybrid,1,loss,23.4
+fe23,fe23-x11011110@exiles,qUber@exiles,Shard,hybrid,0,win,26.3
+fe23,fe23-x11011110@exiles,qUber@exiles,Skaro,hybrid,1,loss,20.6
+fe23,fe23-x11011110@exiles,qUber@exiles,Outreach,hybrid,0,win,18.2
+fe23,fe23-x11100111@exiles,qUber@exiles,Pacific,hybrid,1,loss,23.9
+fe23,fe23-x11100111@exiles,qUber@exiles,Meso,hybrid,0,loss,17.4
+fe23,fe23-x11100111@exiles,qUber@exiles,Amplus,hybrid,1,loss,24.5
+fe23,fe23-x11100111@exiles,qUber@exiles,Riptide,hybrid,1,loss,15.8
+fe23,fe23-x11100111@exiles,qUber@exiles,Clutch II,hybrid,0,win,39.9
+fe23,fe23-x11100111@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,33.6
+fe23,fe23-x11100111@exiles,qUber@exiles,Kelvin,hybrid,0,win,22.2
+fe23,fe23-x11100111@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,18.4
+fe23,fe23-x11100111@exiles,qUber@exiles,Bayrange,hybrid,1,loss,17.7
+fe23,fe23-x11100111@exiles,qUber@exiles,Shard,hybrid,0,loss,16.5
+fe23,fe23-x11100111@exiles,qUber@exiles,Skaro,hybrid,1,loss,18.8
+fe23,fe23-x11100111@exiles,qUber@exiles,Outreach,hybrid,0,loss,15.4
+fe23,fe23-x11110000@exiles,qUber@exiles,Pacific,hybrid,0,loss,21.7
+fe23,fe23-x11110000@exiles,qUber@exiles,Meso,hybrid,1,loss,19.7
+fe23,fe23-x11110000@exiles,qUber@exiles,Amplus,hybrid,0,loss,23.9
+fe23,fe23-x11110000@exiles,qUber@exiles,Clutch II,hybrid,1,win,18.9
+fe23,fe23-x11110000@exiles,qUber@exiles,Riptide,hybrid,0,loss,48.6
+fe23,fe23-x11110000@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,17.4
+fe23,fe23-x11110000@exiles,qUber@exiles,Kelvin,hybrid,1,loss,31.1
+fe23,fe23-x11110000@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,14.5
+fe23,fe23-x11110000@exiles,qUber@exiles,Bayrange,hybrid,0,loss,22.3
+fe23,fe23-x11110000@exiles,qUber@exiles,Shard,hybrid,1,win,19.0
+fe23,fe23-x11110000@exiles,qUber@exiles,Skaro,hybrid,0,loss,28.6
+fe23,fe23-x11110000@exiles,qUber@exiles,Outreach,hybrid,1,loss,18.8
+fb6,fb6-x00001111@bugs,qUber@bugs,Basilica,orbital,0,win,18.1
+fb6,fb6-x00001111@bugs,qUber@bugs,Duelist System,orbital,1,win,14.2
+fb6,fb6-x00001111@bugs,qUber@bugs,EVAK-TWO,orbital,1,loss,36.4
+fb6,fb6-x00001111@bugs,qUber@bugs,Hemlock,orbital,0,win,14.8
+fb6,fb6-x00001111@bugs,qUber@bugs,Roc,orbital,1,draw,45.0
+fb6,fb6-x00001111@bugs,qUber@bugs,EVAK,orbital,0,win,13.1
+fb6,fb6-x00001111@bugs,qUber@bugs,Experiencia,orbital,1,win,19.0
+fb6,fb6-x00001111@bugs,qUber@bugs,Scarred Sands,orbital,0,win,36.5
+fb6,fb6-x00011000@bugs,qUber@bugs,Duelist System,orbital,0,win,13.1
+fb6,fb6-x00011000@bugs,qUber@bugs,EVAK-TWO,orbital,0,win,16.2
+fb6,fb6-x00011000@bugs,qUber@bugs,Basilica,orbital,1,draw,45.0
+fb6,fb6-x00011000@bugs,qUber@bugs,Hemlock,orbital,1,loss,17.8
+fb6,fb6-x00011000@bugs,qUber@bugs,Roc,orbital,0,win,14.6
+fb6,fb6-x00011000@bugs,qUber@bugs,EVAK,orbital,1,loss,17.1
+fb6,fb6-x00011000@bugs,qUber@bugs,Experiencia,orbital,0,win,19.5
+fb6,fb6-x00011000@bugs,qUber@bugs,Scarred Sands,orbital,1,win,22.3
+fb6,fb6-x00100001@bugs,qUber@bugs,Duelist System,orbital,0,loss,13.7
+fb6,fb6-x00100001@bugs,qUber@bugs,EVAK-TWO,orbital,0,win,29.9
+fb6,fb6-x00100001@bugs,qUber@bugs,Basilica,orbital,1,draw,45.0
+fb6,fb6-x00100001@bugs,qUber@bugs,Hemlock,orbital,1,win,16.4
+fb6,fb6-x00100001@bugs,qUber@bugs,Roc,orbital,0,draw,45.0
+fb6,fb6-x00100001@bugs,qUber@bugs,EVAK,orbital,1,loss,43.3
+fb6,fb6-x00100001@bugs,qUber@bugs,Experiencia,orbital,0,win,16.1
+fb6,fb6-x00100001@bugs,qUber@bugs,Scarred Sands,orbital,1,loss,36.1
+fb6,fb6-x00110110@bugs,qUber@bugs,Duelist System,orbital,1,win,10.0
+fb6,fb6-x00110110@bugs,qUber@bugs,EVAK-TWO,orbital,1,win,25.8
+fb6,fb6-x00110110@bugs,qUber@bugs,Hemlock,orbital,0,loss,29.7
+fb6,fb6-x00110110@bugs,qUber@bugs,Basilica,orbital,0,loss,43.2
+fb6,fb6-x00110110@bugs,qUber@bugs,Roc,orbital,1,win,37.0
+fb6,fb6-x00110110@bugs,qUber@bugs,EVAK,orbital,0,win,15.9
+fb6,fb6-x00110110@bugs,qUber@bugs,Experiencia,orbital,1,win,26.7
+fb6,fb6-x00110110@bugs,qUber@bugs,Scarred Sands,orbital,0,loss,16.9
+fb6,fb6-x01000010@bugs,qUber@bugs,Scarred Sands,orbital,1,win,21.6
+fb6,fb6-x01000010@bugs,qUber@bugs,Duelist System,orbital,0,win,12.5
+fb6,fb6-x01000010@bugs,qUber@bugs,EVAK-TWO,orbital,0,loss,33.4
+fb6,fb6-x01000010@bugs,qUber@bugs,Hemlock,orbital,1,loss,25.9
+fb6,fb6-x01000010@bugs,qUber@bugs,Basilica,orbital,1,win,15.8
+fb6,fb6-x01000010@bugs,qUber@bugs,Roc,orbital,0,loss,41.7
+fb6,fb6-x01000010@bugs,qUber@bugs,EVAK,orbital,1,win,22.1
+fb6,fb6-x01000010@bugs,qUber@bugs,Experiencia,orbital,0,loss,27.9
+fb6,fb6-x01010101@bugs,qUber@bugs,Scarred Sands,orbital,0,win,13.4
+fb6,fb6-x01010101@bugs,qUber@bugs,Duelist System,orbital,1,loss,22.4
+fb6,fb6-x01010101@bugs,qUber@bugs,EVAK-TWO,orbital,1,loss,35.1
+fb6,fb6-x01010101@bugs,qUber@bugs,Hemlock,orbital,0,loss,28.7
+fb6,fb6-x01010101@bugs,qUber@bugs,Roc,orbital,1,win,18.6
+fb6,fb6-x01010101@bugs,qUber@bugs,Basilica,orbital,0,win,18.8
+fb6,fb6-x01010101@bugs,qUber@bugs,EVAK,orbital,0,win,10.9
+fb6,fb6-x01010101@bugs,qUber@bugs,Experiencia,orbital,1,win,35.6
+fb6,fb6-x01101100@bugs,qUber@bugs,Scarred Sands,orbital,0,win,21.4
+fb6,fb6-x01101100@bugs,qUber@bugs,Duelist System,orbital,1,loss,38.7
+fb6,fb6-x01101100@bugs,qUber@bugs,EVAK-TWO,orbital,1,win,20.6
+fb6,fb6-x01101100@bugs,qUber@bugs,Hemlock,orbital,0,win,14.1
+fb6,fb6-x01101100@bugs,qUber@bugs,Roc,orbital,1,loss,28.2
+fb6,fb6-x01101100@bugs,qUber@bugs,Basilica,orbital,0,win,13.3
+fb6,fb6-x01101100@bugs,qUber@bugs,EVAK,orbital,0,win,20.7
+fb6,fb6-x01101100@bugs,qUber@bugs,Experiencia,orbital,1,draw,45.0
+fb6,fb6-x01111011@bugs,qUber@bugs,Scarred Sands,orbital,1,win,15.2
+fb6,fb6-x01111011@bugs,qUber@bugs,Duelist System,orbital,0,win,11.8
+fb6,fb6-x01111011@bugs,qUber@bugs,EVAK-TWO,orbital,0,loss,13.9
+fb6,fb6-x01111011@bugs,qUber@bugs,Hemlock,orbital,1,win,24.4
+fb6,fb6-x01111011@bugs,qUber@bugs,Roc,orbital,0,win,12.9
+fb6,fb6-x01111011@bugs,qUber@bugs,EVAK,orbital,1,draw,45.0
+fb6,fb6-x01111011@bugs,qUber@bugs,Basilica,orbital,1,draw,45.0
+fb6,fb6-x01111011@bugs,qUber@bugs,Experiencia,orbital,0,win,21.7
+fb6,fb6-x10000100@bugs,qUber@bugs,Scarred Sands,orbital,1,win,18.6
+fb6,fb6-x10000100@bugs,qUber@bugs,Duelist System,orbital,0,win,11.7
+fb6,fb6-x10000100@bugs,qUber@bugs,EVAK-TWO,orbital,0,loss,30.4
+fb6,fb6-x10000100@bugs,qUber@bugs,Hemlock,orbital,1,loss,18.7
+fb6,fb6-x10000100@bugs,qUber@bugs,Roc,orbital,0,win,25.9
+fb6,fb6-x10000100@bugs,qUber@bugs,EVAK,orbital,1,win,15.8
+fb6,fb6-x10000100@bugs,qUber@bugs,Experiencia,orbital,0,win,20.1
+fb6,fb6-x10000100@bugs,qUber@bugs,Basilica,orbital,1,loss,34.2
+fb6,fb6-x10010011@bugs,qUber@bugs,Scarred Sands,orbital,0,win,10.8
+fb6,fb6-x10010011@bugs,qUber@bugs,Duelist System,orbital,1,draw,45.0
+fb6,fb6-x10010011@bugs,qUber@bugs,EVAK-TWO,orbital,1,win,14.6
+fb6,fb6-x10010011@bugs,qUber@bugs,Hemlock,orbital,0,win,14.8
+fb6,fb6-x10010011@bugs,qUber@bugs,Roc,orbital,1,win,15.2
+fb6,fb6-x10010011@bugs,qUber@bugs,EVAK,orbital,0,loss,21.6
+fb6,fb6-x10010011@bugs,qUber@bugs,Experiencia,orbital,1,draw,45.0
+fb6,fb6-x10010011@bugs,qUber@bugs,Basilica,orbital,0,draw,45.0
+fb6,fb6-x10101010@bugs,qUber@bugs,Scarred Sands,orbital,0,loss,35.4
+fb6,fb6-x10101010@bugs,qUber@bugs,Basilica,orbital,0,win,18.0
+fb6,fb6-x10101010@bugs,qUber@bugs,Duelist System,orbital,1,win,11.6
+fb6,fb6-x10101010@bugs,qUber@bugs,EVAK-TWO,orbital,1,win,9.3
+fb6,fb6-x10101010@bugs,qUber@bugs,Hemlock,orbital,0,win,18.0
+fb6,fb6-x10101010@bugs,qUber@bugs,Roc,orbital,1,win,25.8
+fb6,fb6-x10101010@bugs,qUber@bugs,EVAK,orbital,0,win,24.1
+fb6,fb6-x10101010@bugs,qUber@bugs,Experiencia,orbital,1,draw,45.0
+fb6,fb6-x10111101@bugs,qUber@bugs,Scarred Sands,orbital,1,win,18.4
+fb6,fb6-x10111101@bugs,qUber@bugs,Basilica,orbital,1,loss,24.6
+fb6,fb6-x10111101@bugs,qUber@bugs,Duelist System,orbital,0,loss,15.2
+fb6,fb6-x10111101@bugs,qUber@bugs,EVAK-TWO,orbital,0,win,12.8
+fb6,fb6-x10111101@bugs,qUber@bugs,Hemlock,orbital,1,win,16.7
+fb6,fb6-x10111101@bugs,qUber@bugs,Roc,orbital,0,loss,36.8
+fb6,fb6-x10111101@bugs,qUber@bugs,EVAK,orbital,1,loss,34.8
+fb6,fb6-x10111101@bugs,qUber@bugs,Experiencia,orbital,0,loss,36.7
+fb6,fb6-x11001001@bugs,qUber@bugs,Scarred Sands,orbital,0,win,19.6
+fb6,fb6-x11001001@bugs,qUber@bugs,Duelist System,orbital,1,loss,17.4
+fb6,fb6-x11001001@bugs,qUber@bugs,Basilica,orbital,0,win,12.4
+fb6,fb6-x11001001@bugs,qUber@bugs,EVAK-TWO,orbital,1,win,16.6
+fb6,fb6-x11001001@bugs,qUber@bugs,Hemlock,orbital,0,win,14.0
+fb6,fb6-x11001001@bugs,qUber@bugs,Roc,orbital,1,win,27.5
+fb6,fb6-x11001001@bugs,qUber@bugs,EVAK,orbital,0,win,18.2
+fb6,fb6-x11001001@bugs,qUber@bugs,Experiencia,orbital,1,win,18.6
+fb6,fb6-x11011110@bugs,qUber@bugs,Scarred Sands,orbital,1,loss,36.4
+fb6,fb6-x11011110@bugs,qUber@bugs,Duelist System,orbital,0,loss,16.5
+fb6,fb6-x11011110@bugs,qUber@bugs,Basilica,orbital,1,draw,45.0
+fb6,fb6-x11011110@bugs,qUber@bugs,EVAK-TWO,orbital,0,win,15.5
+fb6,fb6-x11011110@bugs,qUber@bugs,Hemlock,orbital,1,win,19.4
+fb6,fb6-x11011110@bugs,qUber@bugs,Roc,orbital,0,win,17.1
+fb6,fb6-x11011110@bugs,qUber@bugs,EVAK,orbital,1,win,22.8
+fb6,fb6-x11011110@bugs,qUber@bugs,Experiencia,orbital,0,loss,38.1
+fb6,fb6-x11100111@bugs,qUber@bugs,Scarred Sands,orbital,1,win,15.7
+fb6,fb6-x11100111@bugs,qUber@bugs,Duelist System,orbital,0,loss,13.4
+fb6,fb6-x11100111@bugs,qUber@bugs,Basilica,orbital,1,win,17.0
+fb6,fb6-x11100111@bugs,qUber@bugs,EVAK-TWO,orbital,0,win,35.4
+fb6,fb6-x11100111@bugs,qUber@bugs,Hemlock,orbital,1,win,23.4
+fb6,fb6-x11100111@bugs,qUber@bugs,Roc,orbital,0,win,18.9
+fb6,fb6-x11100111@bugs,qUber@bugs,EVAK,orbital,1,win,20.6
+fb6,fb6-x11100111@bugs,qUber@bugs,Experiencia,orbital,0,win,10.7
+fb6,fb6-x11110000@bugs,qUber@bugs,Scarred Sands,orbital,0,win,9.7
+fb6,fb6-x11110000@bugs,qUber@bugs,Duelist System,orbital,1,win,13.8
+fb6,fb6-x11110000@bugs,qUber@bugs,Basilica,orbital,0,win,13.1
+fb6,fb6-x11110000@bugs,qUber@bugs,EVAK-TWO,orbital,1,win,26.7
+fb6,fb6-x11110000@bugs,qUber@bugs,Hemlock,orbital,0,win,11.8
+fb6,fb6-x11110000@bugs,qUber@bugs,Roc,orbital,1,loss,28.0
+fb6,fb6-x11110000@bugs,qUber@bugs,EVAK,orbital,0,win,16.9
+fb6,fb6-x11110000@bugs,qUber@bugs,Experiencia,orbital,1,draw,45.0
+fe24,fe24-x00001111@exiles,qUber@exiles,Riptide,hybrid,0,loss,18.7
+fe24,fe24-x00001111@exiles,qUber@exiles,Meso,hybrid,1,loss,25.0
+fe24,fe24-x00001111@exiles,qUber@exiles,Amplus,hybrid,0,win,27.5
+fe24,fe24-x00001111@exiles,qUber@exiles,Clutch II,hybrid,1,loss,23.1
+fe24,fe24-x00001111@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,17.0
+fe24,fe24-x00001111@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,17.4
+fe24,fe24-x00001111@exiles,qUber@exiles,Kelvin,hybrid,1,win,21.1
+fe24,fe24-x00001111@exiles,qUber@exiles,Bayrange,hybrid,0,loss,26.0
+fe24,fe24-x00001111@exiles,qUber@exiles,Shard,hybrid,1,loss,21.9
+fe24,fe24-x00001111@exiles,qUber@exiles,Skaro,hybrid,0,loss,22.7
+fe24,fe24-x00001111@exiles,qUber@exiles,Outreach,hybrid,1,loss,34.5
+fe24,fe24-x00001111@exiles,qUber@exiles,Pacific,hybrid,0,void,
+fe24,fe24-x00011000@exiles,qUber@exiles,Meso,hybrid,0,win,24.6
+fe24,fe24-x00011000@exiles,qUber@exiles,Amplus,hybrid,1,win,25.4
+fe24,fe24-x00011000@exiles,qUber@exiles,Clutch II,hybrid,0,win,13.3
+fe24,fe24-x00011000@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,23.1
+fe24,fe24-x00011000@exiles,qUber@exiles,Kelvin,hybrid,0,win,17.4
+fe24,fe24-x00011000@exiles,qUber@exiles,Fractured Islands,hybrid,0,loss,13.8
+fe24,fe24-x00011000@exiles,qUber@exiles,Riptide,hybrid,1,win,27.4
+fe24,fe24-x00011000@exiles,qUber@exiles,Bayrange,hybrid,1,loss,25.9
+fe24,fe24-x00011000@exiles,qUber@exiles,Shard,hybrid,0,win,34.5
+fe24,fe24-x00011000@exiles,qUber@exiles,Skaro,hybrid,1,win,18.6
+fe24,fe24-x00011000@exiles,qUber@exiles,Outreach,hybrid,0,void,
+fe24,fe24-x00011000@exiles,qUber@exiles,Pacific,hybrid,1,void,
+fe24,fe24-x00100001@exiles,qUber@exiles,Meso,hybrid,0,loss,19.3
+fe24,fe24-x00100001@exiles,qUber@exiles,Amplus,hybrid,1,win,16.9
+fe24,fe24-x00100001@exiles,qUber@exiles,Clutch II,hybrid,0,win,15.0
+fe24,fe24-x00100001@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,14.6
+fe24,fe24-x00100001@exiles,qUber@exiles,Kelvin,hybrid,0,win,30.9
+fe24,fe24-x00100001@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,16.0
+fe24,fe24-x00100001@exiles,qUber@exiles,Riptide,hybrid,1,win,10.4
+fe24,fe24-x00100001@exiles,qUber@exiles,Bayrange,hybrid,1,win,22.3
+fe24,fe24-x00100001@exiles,qUber@exiles,Shard,hybrid,0,win,14.3
+fe24,fe24-x00100001@exiles,qUber@exiles,Skaro,hybrid,1,loss,18.9
+fe24,fe24-x00100001@exiles,qUber@exiles,Outreach,hybrid,0,void,
+fe24,fe24-x00100001@exiles,qUber@exiles,Pacific,hybrid,1,win,23.2
+fe24,fe24-x00110110@exiles,qUber@exiles,Meso,hybrid,1,loss,32.1
+fe24,fe24-x00110110@exiles,qUber@exiles,Amplus,hybrid,0,void,
+fe24,fe24-x00110110@exiles,qUber@exiles,Clutch II,hybrid,1,win,17.9
+fe24,fe24-x00110110@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,14.8
+fe24,fe24-x00110110@exiles,qUber@exiles,Kelvin,hybrid,1,loss,19.9
+fe24,fe24-x00110110@exiles,qUber@exiles,Fractured Islands,hybrid,1,loss,19.4
+fe24,fe24-x00110110@exiles,qUber@exiles,Bayrange,hybrid,0,loss,16.1
+fe24,fe24-x00110110@exiles,qUber@exiles,Riptide,hybrid,0,loss,21.1
+fe24,fe24-x00110110@exiles,qUber@exiles,Shard,hybrid,1,win,18.5
+fe24,fe24-x00110110@exiles,qUber@exiles,Skaro,hybrid,0,loss,22.6
+fe24,fe24-x00110110@exiles,qUber@exiles,Outreach,hybrid,1,void,
+fe24,fe24-x00110110@exiles,qUber@exiles,Pacific,hybrid,0,void,
+fe24,fe24-x01000010@exiles,qUber@exiles,Pacific,hybrid,1,loss,14.4
+fe24,fe24-x01000010@exiles,qUber@exiles,Meso,hybrid,0,loss,16.3
+fe24,fe24-x01000010@exiles,qUber@exiles,Amplus,hybrid,1,loss,14.5
+fe24,fe24-x01000010@exiles,qUber@exiles,Clutch II,hybrid,0,loss,20.2
+fe24,fe24-x01000010@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,19.6
+fe24,fe24-x01000010@exiles,qUber@exiles,Kelvin,hybrid,0,win,32.7
+fe24,fe24-x01000010@exiles,qUber@exiles,Fractured Islands,hybrid,0,loss,21.4
+fe24,fe24-x01000010@exiles,qUber@exiles,Bayrange,hybrid,1,loss,19.8
+fe24,fe24-x01000010@exiles,qUber@exiles,Riptide,hybrid,1,win,14.7
+fe24,fe24-x01000010@exiles,qUber@exiles,Shard,hybrid,0,loss,16.9
+fe24,fe24-x01000010@exiles,qUber@exiles,Skaro,hybrid,1,loss,11.4
+fe24,fe24-x01000010@exiles,qUber@exiles,Outreach,hybrid,0,void,
+fe24,fe24-x01010101@exiles,qUber@exiles,Pacific,hybrid,0,void,
+fe24,fe24-x01010101@exiles,qUber@exiles,Meso,hybrid,1,win,21.2
+fe24,fe24-x01010101@exiles,qUber@exiles,Amplus,hybrid,0,loss,21.6
+fe24,fe24-x01010101@exiles,qUber@exiles,Clutch II,hybrid,1,win,14.4
+fe24,fe24-x01010101@exiles,qUber@exiles,Gargantuan,hybrid,0,win,20.6
+fe24,fe24-x01010101@exiles,qUber@exiles,Kelvin,hybrid,1,win,20.1
+fe24,fe24-x01010101@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,16.5
+fe24,fe24-x01010101@exiles,qUber@exiles,Bayrange,hybrid,0,win,20.3
+fe24,fe24-x01010101@exiles,qUber@exiles,Shard,hybrid,1,loss,18.5
+fe24,fe24-x01010101@exiles,qUber@exiles,Riptide,hybrid,0,loss,18.8
+fe24,fe24-x01010101@exiles,qUber@exiles,Skaro,hybrid,0,draw,40.0
+fe24,fe24-x01010101@exiles,qUber@exiles,Outreach,hybrid,1,void,
+fe24,fe24-x01101100@exiles,qUber@exiles,Pacific,hybrid,0,void,
+fe24,fe24-x01101100@exiles,qUber@exiles,Meso,hybrid,1,win,18.0
+fe24,fe24-x01101100@exiles,qUber@exiles,Amplus,hybrid,0,loss,13.4
+fe24,fe24-x01101100@exiles,qUber@exiles,Clutch II,hybrid,1,win,23.6
+fe24,fe24-x01101100@exiles,qUber@exiles,Gargantuan,hybrid,0,win,21.0
+fe24,fe24-x01101100@exiles,qUber@exiles,Kelvin,hybrid,1,win,23.1
+fe24,fe24-x01101100@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,15.4
+fe24,fe24-x01101100@exiles,qUber@exiles,Bayrange,hybrid,0,win,16.1
+fe24,fe24-x01101100@exiles,qUber@exiles,Shard,hybrid,1,win,18.8
+fe24,fe24-x01101100@exiles,qUber@exiles,Riptide,hybrid,0,loss,21.1
+fe24,fe24-x01101100@exiles,qUber@exiles,Skaro,hybrid,0,loss,27.1
+fe24,fe24-x01101100@exiles,qUber@exiles,Outreach,hybrid,1,loss,15.7
+fe24,fe24-x01111011@exiles,qUber@exiles,Pacific,hybrid,1,loss,18.9
+fe24,fe24-x01111011@exiles,qUber@exiles,Meso,hybrid,0,loss,18.9
+fe24,fe24-x01111011@exiles,qUber@exiles,Amplus,hybrid,1,loss,18.2
+fe24,fe24-x01111011@exiles,qUber@exiles,Clutch II,hybrid,0,win,19.2
+fe24,fe24-x01111011@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,20.4
+fe24,fe24-x01111011@exiles,qUber@exiles,Kelvin,hybrid,0,loss,32.9
+fe24,fe24-x01111011@exiles,qUber@exiles,Fractured Islands,hybrid,0,loss,24.4
+fe24,fe24-x01111011@exiles,qUber@exiles,Bayrange,hybrid,1,loss,12.7
+fe24,fe24-x01111011@exiles,qUber@exiles,Shard,hybrid,0,loss,19.6
+fe24,fe24-x01111011@exiles,qUber@exiles,Skaro,hybrid,1,loss,24.6
+fe24,fe24-x01111011@exiles,qUber@exiles,Riptide,hybrid,1,loss,18.2
+fe24,fe24-x01111011@exiles,qUber@exiles,Outreach,hybrid,0,void,
+fe24,fe24-x10000100@exiles,qUber@exiles,Pacific,hybrid,1,void,
+fe24,fe24-x10000100@exiles,qUber@exiles,Meso,hybrid,0,loss,13.8
+fe24,fe24-x10000100@exiles,qUber@exiles,Amplus,hybrid,1,loss,26.9
+fe24,fe24-x10000100@exiles,qUber@exiles,Clutch II,hybrid,0,win,13.2
+fe24,fe24-x10000100@exiles,qUber@exiles,Gargantuan,hybrid,1,win,25.2
+fe24,fe24-x10000100@exiles,qUber@exiles,Kelvin,hybrid,0,win,20.4
+fe24,fe24-x10000100@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,18.0
+fe24,fe24-x10000100@exiles,qUber@exiles,Bayrange,hybrid,1,loss,24.5
+fe24,fe24-x10000100@exiles,qUber@exiles,Shard,hybrid,0,win,11.9
+fe24,fe24-x10000100@exiles,qUber@exiles,Skaro,hybrid,1,win,36.4
+fe24,fe24-x10000100@exiles,qUber@exiles,Outreach,hybrid,0,void,
+fe24,fe24-x10000100@exiles,qUber@exiles,Riptide,hybrid,1,loss,24.3
+fe24,fe24-x10010011@exiles,qUber@exiles,Pacific,hybrid,0,win,10.6
+fe24,fe24-x10010011@exiles,qUber@exiles,Meso,hybrid,1,loss,16.6
+fe24,fe24-x10010011@exiles,qUber@exiles,Amplus,hybrid,0,loss,14.4
+fe24,fe24-x10010011@exiles,qUber@exiles,Clutch II,hybrid,1,loss,16.0
+fe24,fe24-x10010011@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,18.7
+fe24,fe24-x10010011@exiles,qUber@exiles,Kelvin,hybrid,1,win,22.4
+fe24,fe24-x10010011@exiles,qUber@exiles,Fractured Islands,hybrid,1,loss,22.6
+fe24,fe24-x10010011@exiles,qUber@exiles,Bayrange,hybrid,0,win,24.5
+fe24,fe24-x10010011@exiles,qUber@exiles,Shard,hybrid,1,loss,22.0
+fe24,fe24-x10010011@exiles,qUber@exiles,Skaro,hybrid,0,void,
+fe24,fe24-x10010011@exiles,qUber@exiles,Outreach,hybrid,1,loss,20.8
+fe24,fe24-x10010011@exiles,qUber@exiles,Riptide,hybrid,0,loss,18.6
+fe24,fe24-x10101010@exiles,qUber@exiles,Pacific,hybrid,0,void,
+fe24,fe24-x10101010@exiles,qUber@exiles,Riptide,hybrid,0,loss,13.1
+fe24,fe24-x10101010@exiles,qUber@exiles,Meso,hybrid,1,loss,24.2
+fe24,fe24-x10101010@exiles,qUber@exiles,Amplus,hybrid,0,draw,40.0
+fe24,fe24-x10101010@exiles,qUber@exiles,Clutch II,hybrid,1,loss,29.0
+fe24,fe24-x10101010@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,20.0
+fe24,fe24-x10101010@exiles,qUber@exiles,Kelvin,hybrid,1,loss,20.3
+fe24,fe24-x10101010@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,13.2
+fe24,fe24-x10101010@exiles,qUber@exiles,Bayrange,hybrid,0,loss,18.4
+fe24,fe24-x10101010@exiles,qUber@exiles,Shard,hybrid,1,win,21.9
+fe24,fe24-x10101010@exiles,qUber@exiles,Skaro,hybrid,0,loss,27.8
+fe24,fe24-x10101010@exiles,qUber@exiles,Outreach,hybrid,1,void,
+fe24,fe24-x10111101@exiles,qUber@exiles,Pacific,hybrid,1,win,18.2
+fe24,fe24-x10111101@exiles,qUber@exiles,Riptide,hybrid,1,win,21.4
+fe24,fe24-x10111101@exiles,qUber@exiles,Meso,hybrid,0,loss,22.1
+fe24,fe24-x10111101@exiles,qUber@exiles,Amplus,hybrid,1,win,31.8
+fe24,fe24-x10111101@exiles,qUber@exiles,Clutch II,hybrid,0,win,15.2
+fe24,fe24-x10111101@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,20.6
+fe24,fe24-x10111101@exiles,qUber@exiles,Kelvin,hybrid,0,win,26.6
+fe24,fe24-x10111101@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,17.2
+fe24,fe24-x10111101@exiles,qUber@exiles,Bayrange,hybrid,1,loss,18.2
+fe24,fe24-x10111101@exiles,qUber@exiles,Shard,hybrid,0,loss,26.4
+fe24,fe24-x10111101@exiles,qUber@exiles,Skaro,hybrid,1,draw,40.0
+fe24,fe24-x10111101@exiles,qUber@exiles,Outreach,hybrid,0,void,
+fe24,fe24-x11001001@exiles,qUber@exiles,Pacific,hybrid,0,loss,22.6
+fe24,fe24-x11001001@exiles,qUber@exiles,Meso,hybrid,1,win,22.5
+fe24,fe24-x11001001@exiles,qUber@exiles,Riptide,hybrid,0,loss,18.2
+fe24,fe24-x11001001@exiles,qUber@exiles,Amplus,hybrid,0,win,19.1
+fe24,fe24-x11001001@exiles,qUber@exiles,Clutch II,hybrid,1,loss,26.8
+fe24,fe24-x11001001@exiles,qUber@exiles,Gargantuan,hybrid,0,win,23.9
+fe24,fe24-x11001001@exiles,qUber@exiles,Kelvin,hybrid,1,win,21.5
+fe24,fe24-x11001001@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,20.4
+fe24,fe24-x11001001@exiles,qUber@exiles,Bayrange,hybrid,0,win,22.4
+fe24,fe24-x11001001@exiles,qUber@exiles,Shard,hybrid,1,win,13.9
+fe24,fe24-x11001001@exiles,qUber@exiles,Skaro,hybrid,0,void,
+fe24,fe24-x11001001@exiles,qUber@exiles,Outreach,hybrid,1,void,
+fe24,fe24-x11011110@exiles,qUber@exiles,Pacific,hybrid,1,win,21.5
+fe24,fe24-x11011110@exiles,qUber@exiles,Meso,hybrid,0,loss,14.3
+fe24,fe24-x11011110@exiles,qUber@exiles,Riptide,hybrid,1,win,17.2
+fe24,fe24-x11011110@exiles,qUber@exiles,Amplus,hybrid,1,loss,25.9
+fe24,fe24-x11011110@exiles,qUber@exiles,Clutch II,hybrid,0,win,29.0
+fe24,fe24-x11011110@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,19.1
+fe24,fe24-x11011110@exiles,qUber@exiles,Kelvin,hybrid,0,loss,28.5
+fe24,fe24-x11011110@exiles,qUber@exiles,Fractured Islands,hybrid,0,loss,26.9
+fe24,fe24-x11011110@exiles,qUber@exiles,Bayrange,hybrid,1,loss,16.4
+fe24,fe24-x11011110@exiles,qUber@exiles,Shard,hybrid,0,loss,11.8
+fe24,fe24-x11011110@exiles,qUber@exiles,Skaro,hybrid,1,void,
+fe24,fe24-x11011110@exiles,qUber@exiles,Outreach,hybrid,0,loss,27.3
+fe24,fe24-x11100111@exiles,qUber@exiles,Pacific,hybrid,1,loss,25.8
+fe24,fe24-x11100111@exiles,qUber@exiles,Meso,hybrid,0,void,
+fe24,fe24-x11100111@exiles,qUber@exiles,Amplus,hybrid,1,loss,16.9
+fe24,fe24-x11100111@exiles,qUber@exiles,Riptide,hybrid,1,loss,18.7
+fe24,fe24-x11100111@exiles,qUber@exiles,Clutch II,hybrid,0,win,24.4
+fe24,fe24-x11100111@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,19.6
+fe24,fe24-x11100111@exiles,qUber@exiles,Kelvin,hybrid,0,win,18.6
+fe24,fe24-x11100111@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,17.8
+fe24,fe24-x11100111@exiles,qUber@exiles,Bayrange,hybrid,1,loss,16.6
+fe24,fe24-x11100111@exiles,qUber@exiles,Shard,hybrid,0,win,19.6
+fe24,fe24-x11100111@exiles,qUber@exiles,Skaro,hybrid,1,void,
+fe24,fe24-x11100111@exiles,qUber@exiles,Outreach,hybrid,0,void,
+fe24,fe24-x11110000@exiles,qUber@exiles,Pacific,hybrid,0,loss,17.6
+fe24,fe24-x11110000@exiles,qUber@exiles,Meso,hybrid,1,win,27.5
+fe24,fe24-x11110000@exiles,qUber@exiles,Amplus,hybrid,0,loss,15.2
+fe24,fe24-x11110000@exiles,qUber@exiles,Clutch II,hybrid,1,loss,21.5
+fe24,fe24-x11110000@exiles,qUber@exiles,Riptide,hybrid,0,win,17.9
+fe24,fe24-x11110000@exiles,qUber@exiles,Gargantuan,hybrid,0,draw,40.0
+fe24,fe24-x11110000@exiles,qUber@exiles,Kelvin,hybrid,1,loss,37.2
+fe24,fe24-x11110000@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,15.6
+fe24,fe24-x11110000@exiles,qUber@exiles,Bayrange,hybrid,0,win,31.3
+fe24,fe24-x11110000@exiles,qUber@exiles,Shard,hybrid,1,loss,22.8
+fe24,fe24-x11110000@exiles,qUber@exiles,Skaro,hybrid,0,void,
+fe24,fe24-x11110000@exiles,qUber@exiles,Outreach,hybrid,1,void,
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Basilica,orbital,0,win,12.6
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Basilica,orbital,0,win,20.1
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Basilica,orbital,0,win,19.6
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Basilica,orbital,1,loss,27.1
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Basilica,orbital,1,win,15.3
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Basilica,orbital,1,win,25.4
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Duelist System,orbital,0,win,11.8
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Duelist System,orbital,0,void,
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Duelist System,orbital,0,void,
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Duelist System,orbital,1,win,18.8
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Duelist System,orbital,1,win,11.4
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Duelist System,orbital,1,void,
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,EVAK,orbital,0,win,15.7
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,EVAK,orbital,0,win,13.5
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,EVAK,orbital,0,void,
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,EVAK,orbital,1,win,28.1
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,EVAK,orbital,1,loss,44.3
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,EVAK,orbital,1,void,
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,EVAK-TWO,orbital,0,loss,32.9
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,EVAK-TWO,orbital,0,win,17.6
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,EVAK-TWO,orbital,0,void,
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,EVAK-TWO,orbital,1,win,36.3
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,EVAK-TWO,orbital,1,win,22.3
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,EVAK-TWO,orbital,1,void,
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Experiencia,orbital,0,win,14.6
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Experiencia,orbital,0,loss,11.8
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Experiencia,orbital,0,void,
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Experiencia,orbital,1,win,26.7
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Experiencia,orbital,1,void,
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Experiencia,orbital,1,void,
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Hemlock,orbital,0,loss,36.9
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Hemlock,orbital,0,win,23.0
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Hemlock,orbital,0,void,
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Hemlock,orbital,1,loss,18.8
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Hemlock,orbital,1,loss,25.9
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Hemlock,orbital,1,void,
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Roc,orbital,0,win,15.4
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Roc,orbital,0,win,18.6
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Roc,orbital,0,void,
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Roc,orbital,1,win,12.3
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Roc,orbital,1,win,17.3
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Roc,orbital,1,void,
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Scarred Sands,orbital,0,win,15.1
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Scarred Sands,orbital,0,win,15.7
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Scarred Sands,orbital,0,void,
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Scarred Sands,orbital,1,loss,42.6
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Scarred Sands,orbital,1,win,15.0
+ms-b5-bugs-qUber-bugs,b5@bugs,qUber@bugs,Scarred Sands,orbital,1,void,
+fb7,fb7-x00@bugs,qUber@bugs,Basilica,orbital,0,win,15.6
+fb7,fb7-x00@bugs,qUber@bugs,EVAK-TWO,orbital,0,loss,11.0
+fb7,fb7-x00@bugs,qUber@bugs,EVAK-TWO,orbital,1,win,16.3
+fb7,fb7-x00@bugs,qUber@bugs,Basilica,orbital,1,win,13.9
+fb7,fb7-x00@bugs,qUber@bugs,Roc,orbital,0,loss,16.0
+fb7,fb7-x00@bugs,qUber@bugs,Roc,orbital,1,loss,43.0
+fb7,fb7-x00@bugs,qUber@bugs,Duelist System,orbital,0,win,12.4
+fb7,fb7-x00@bugs,qUber@bugs,Duelist System,orbital,1,loss,16.1
+fb7,fb7-x00@bugs,qUber@bugs,Experiencia,orbital,0,win,20.6
+fb7,fb7-x00@bugs,qUber@bugs,Experiencia,orbital,1,loss,49.9
+fb7,fb7-x01@bugs,qUber@bugs,Experiencia,orbital,0,draw,60.0
+fb7,fb7-x01@bugs,qUber@bugs,Experiencia,orbital,1,draw,60.0
+fb7,fb7-x01@bugs,qUber@bugs,EVAK-TWO,orbital,0,loss,33.1
+fb7,fb7-x01@bugs,qUber@bugs,EVAK-TWO,orbital,1,win,30.7
+fb7,fb7-x01@bugs,qUber@bugs,Roc,orbital,0,loss,35.7
+fb7,fb7-x01@bugs,qUber@bugs,Roc,orbital,1,win,17.0
+fb7,fb7-x01@bugs,qUber@bugs,Basilica,orbital,0,win,27.4
+fb7,fb7-x01@bugs,qUber@bugs,Duelist System,orbital,0,win,14.8
+fb7,fb7-x01@bugs,qUber@bugs,Duelist System,orbital,1,draw,60.0
+fb7,fb7-x01@bugs,qUber@bugs,Basilica,orbital,1,win,15.1
+fb7,fb7-x10@bugs,qUber@bugs,Experiencia,orbital,0,win,48.0
+fb7,fb7-x10@bugs,qUber@bugs,Experiencia,orbital,1,win,21.5
+fb7,fb7-x10@bugs,qUber@bugs,EVAK-TWO,orbital,0,win,16.4
+fb7,fb7-x10@bugs,qUber@bugs,EVAK-TWO,orbital,1,loss,47.1
+fb7,fb7-x10@bugs,qUber@bugs,Roc,orbital,0,win,13.2
+fb7,fb7-x10@bugs,qUber@bugs,Roc,orbital,1,loss,47.0
+fb7,fb7-x10@bugs,qUber@bugs,Duelist System,orbital,0,win,9.5
+fb7,fb7-x10@bugs,qUber@bugs,Duelist System,orbital,1,draw,60.0
+fb7,fb7-x10@bugs,qUber@bugs,Basilica,orbital,0,loss,41.6
+fb7,fb7-x10@bugs,qUber@bugs,Basilica,orbital,1,loss,40.1
+fb7,fb7-x11@bugs,qUber@bugs,Experiencia,orbital,0,win,24.3
+fb7,fb7-x11@bugs,qUber@bugs,Experiencia,orbital,1,win,20.1
+fb7,fb7-x11@bugs,qUber@bugs,EVAK-TWO,orbital,0,loss,40.3
+fb7,fb7-x11@bugs,qUber@bugs,EVAK-TWO,orbital,1,win,32.5
+fb7,fb7-x11@bugs,qUber@bugs,Roc,orbital,0,win,18.7
+fb7,fb7-x11@bugs,qUber@bugs,Roc,orbital,1,win,10.9
+fb7,fb7-x11@bugs,qUber@bugs,Duelist System,orbital,0,draw,60.0
+fb7,fb7-x11@bugs,qUber@bugs,Duelist System,orbital,1,win,13.7
+fb7,fb7-x11@bugs,qUber@bugs,Basilica,orbital,0,win,11.1
+fb7,fb7-x11@bugs,qUber@bugs,Basilica,orbital,1,loss,45.5
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Amplus,hybrid,0,loss,34.1
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Amplus,hybrid,0,win,18.2
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Amplus,hybrid,1,loss,17.6
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Amplus,hybrid,1,win,27.4
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Bayrange,hybrid,0,win,18.2
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Bayrange,hybrid,0,win,26.1
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Bayrange,hybrid,1,win,19.5
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Bayrange,hybrid,1,win,40.4
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Clutch II,hybrid,0,win,15.1
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Clutch II,hybrid,0,win,16.7
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Clutch II,hybrid,1,win,20.7
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Clutch II,hybrid,1,loss,38.2
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,18.9
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,14.5
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,17.7
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,14.7
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,21.8
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,33.6
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,37.9
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Gargantuan,hybrid,1,win,31.7
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Kelvin,hybrid,0,win,19.2
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Kelvin,hybrid,0,win,20.8
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Kelvin,hybrid,1,win,21.9
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Kelvin,hybrid,1,win,18.1
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Meso,hybrid,0,win,17.7
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Meso,hybrid,0,loss,18.6
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Meso,hybrid,1,win,16.1
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Meso,hybrid,1,loss,18.4
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Outreach,hybrid,0,loss,26.1
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Outreach,hybrid,0,loss,21.4
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Outreach,hybrid,1,win,14.1
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Outreach,hybrid,1,win,28.2
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Pacific,hybrid,0,win,24.3
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Pacific,hybrid,0,win,12.8
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Pacific,hybrid,1,win,13.5
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Pacific,hybrid,1,loss,17.1
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Riptide,hybrid,0,loss,18.4
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Riptide,hybrid,0,win,14.8
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Riptide,hybrid,1,win,18.0
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Riptide,hybrid,1,win,25.5
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Shard,hybrid,0,loss,15.9
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Shard,hybrid,0,loss,15.3
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Shard,hybrid,1,loss,25.4
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Shard,hybrid,1,loss,19.5
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Skaro,hybrid,0,loss,32.4
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Skaro,hybrid,0,win,38.2
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Skaro,hybrid,1,win,44.0
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Skaro,hybrid,1,loss,26.9
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Blitz,land,0,loss,19.8
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Blitz,land,1,loss,18.8
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Canyon,land,0,win,20.2
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Canyon,land,1,draw,60.0
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Castle,land,0,loss,27.8
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Castle,land,1,win,19.2
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Centax-3,land,0,win,30.9
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Centax-3,land,1,loss,18.4
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,City of Walkways,land,0,win,18.5
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,City of Walkways,land,1,win,16.8
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Complaint Department,land,0,win,17.4
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Complaint Department,land,1,loss,33.2
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Demi-Mirum,land,0,win,28.6
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Demi-Mirum,land,1,loss,19.5
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Devil's Causeway,land,0,win,23.6
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Devil's Causeway,land,1,loss,42.9
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Fluviaat,land,0,loss,23.2
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Fluviaat,land,1,loss,28.4
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Fossil,land,0,win,21.6
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Fossil,land,1,win,24.3
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Haze,land,0,loss,52.6
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Haze,land,1,loss,31.9
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Hyde,land,0,win,25.5
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Hyde,land,1,win,22.8
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Janus,land,0,win,20.6
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Janus,land,1,win,22.3
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Line,land,0,win,15.2
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Line,land,1,win,19.6
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Lost Temple,land,0,win,16.9
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Lost Temple,land,1,win,17.0
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Maginot,land,0,win,17.3
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Maginot,land,1,win,18.6
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Moment,land,0,loss,25.3
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Moment,land,1,loss,27.4
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Rotunda,land,0,loss,17.6
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Rotunda,land,1,win,37.7
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Spindel Range,land,0,win,22.4
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Spindel Range,land,1,loss,23.8
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Tartarus,land,0,win,19.5
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Tartarus,land,1,win,17.8
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Threshold,land,0,win,30.5
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Threshold,land,1,loss,22.7
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Tropics,land,0,loss,21.2
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Tropics,land,1,win,12.3
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Turnpike,land,0,loss,25.8
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Turnpike,land,1,win,18.2
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Undergrowth,land,0,win,20.2
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Undergrowth,land,1,win,19.5
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Basilica,orbital,1,loss,16.6
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,EVAK-TWO,orbital,0,win,37.9
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,EVAK-TWO,orbital,1,win,17.0
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Hemlock,orbital,0,loss,25.5
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Hemlock,orbital,1,loss,29.6
+ms-e14-exiles-qUber-exiles,e14@exiles,qUber@exiles,Roc,orbital,0,win,17.9
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Amplus,hybrid,0,win,15.3
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Amplus,hybrid,0,win,17.7
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Amplus,hybrid,1,win,13.3
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Amplus,hybrid,1,win,15.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Bayrange,hybrid,0,win,19.3
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Bayrange,hybrid,0,win,15.5
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Bayrange,hybrid,1,win,13.8
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Bayrange,hybrid,1,win,19.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Clutch II,hybrid,0,win,24.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Clutch II,hybrid,0,win,18.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Clutch II,hybrid,1,win,19.3
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Clutch II,hybrid,1,win,23.8
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Fractured Islands,hybrid,0,loss,21.9
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Fractured Islands,hybrid,0,win,17.2
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Fractured Islands,hybrid,1,win,16.3
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Fractured Islands,hybrid,1,win,16.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Gargantuan,hybrid,0,win,16.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Gargantuan,hybrid,0,win,14.7
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Gargantuan,hybrid,1,win,23.5
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Gargantuan,hybrid,1,win,16.7
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Kelvin,hybrid,0,win,16.9
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Kelvin,hybrid,0,win,19.7
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Kelvin,hybrid,1,win,15.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Kelvin,hybrid,1,win,15.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Meso,hybrid,0,win,34.2
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Meso,hybrid,0,win,29.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Meso,hybrid,1,win,16.5
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Meso,hybrid,1,win,12.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Outreach,hybrid,0,loss,16.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Outreach,hybrid,0,win,15.5
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Outreach,hybrid,1,win,22.2
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Outreach,hybrid,1,win,18.7
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Pacific,hybrid,0,win,13.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Pacific,hybrid,0,win,10.5
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Pacific,hybrid,1,loss,19.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Pacific,hybrid,1,win,15.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Riptide,hybrid,0,loss,16.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Riptide,hybrid,0,loss,11.2
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Riptide,hybrid,1,loss,13.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Riptide,hybrid,1,loss,15.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Shard,hybrid,0,win,11.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Shard,hybrid,0,win,12.3
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Shard,hybrid,1,win,20.8
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Shard,hybrid,1,win,19.0
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Skaro,hybrid,0,win,19.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Skaro,hybrid,0,win,23.7
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Skaro,hybrid,1,win,13.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Skaro,hybrid,1,win,28.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Blitz,land,0,win,15.3
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Blitz,land,1,loss,18.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Canyon,land,0,win,21.8
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Canyon,land,1,win,15.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Castle,land,0,win,13.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Castle,land,1,win,15.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Centax-3,land,0,win,11.5
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Centax-3,land,1,win,12.7
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,City of Walkways,land,0,win,13.7
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,City of Walkways,land,1,win,21.2
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Complaint Department,land,0,win,23.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Complaint Department,land,1,win,18.2
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Demi-Mirum,land,0,win,21.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Demi-Mirum,land,1,win,14.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Devil's Causeway,land,0,win,14.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Devil's Causeway,land,1,loss,24.5
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Fluviaat,land,0,win,13.3
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Fluviaat,land,1,win,17.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Fossil,land,0,loss,24.0
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Fossil,land,1,win,18.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Haze,land,0,win,15.3
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Haze,land,1,win,16.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Hyde,land,0,win,13.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Hyde,land,1,win,16.0
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Janus,land,0,loss,28.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Janus,land,1,win,15.5
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Line,land,0,loss,28.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Line,land,1,win,12.2
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Lost Temple,land,0,win,13.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Lost Temple,land,1,win,14.0
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Maginot,land,0,win,19.8
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Maginot,land,1,win,18.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Moment,land,0,win,20.9
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Moment,land,1,win,15.8
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Rotunda,land,0,loss,20.0
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Rotunda,land,1,win,17.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Spindel Range,land,0,win,17.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Spindel Range,land,1,win,17.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Tartarus,land,0,win,19.9
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Tartarus,land,1,win,16.0
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Threshold,land,0,win,26.8
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Threshold,land,1,loss,17.3
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Tropics,land,0,win,19.9
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Tropics,land,1,loss,16.5
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Turnpike,land,0,win,15.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Turnpike,land,1,win,14.2
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Undergrowth,land,0,win,19.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Undergrowth,land,1,win,11.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Basilica,orbital,0,win,19.8
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Basilica,orbital,0,win,12.9
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Basilica,orbital,0,win,18.3
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Basilica,orbital,1,loss,26.0
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Basilica,orbital,1,win,24.7
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Basilica,orbital,1,loss,33.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Duelist System,orbital,0,win,41.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Duelist System,orbital,0,win,12.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Duelist System,orbital,0,win,45.9
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Duelist System,orbital,1,win,15.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Duelist System,orbital,1,loss,16.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Duelist System,orbital,1,loss,14.2
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,EVAK,orbital,0,loss,33.7
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,EVAK,orbital,0,win,16.9
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,EVAK,orbital,0,loss,35.0
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,EVAK,orbital,1,win,22.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,EVAK,orbital,1,win,20.5
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,EVAK,orbital,1,win,19.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,EVAK-TWO,orbital,0,win,13.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,EVAK-TWO,orbital,0,win,22.7
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,EVAK-TWO,orbital,0,loss,38.8
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,EVAK-TWO,orbital,1,win,21.8
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,EVAK-TWO,orbital,1,loss,41.2
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,EVAK-TWO,orbital,1,win,57.8
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Experiencia,orbital,0,win,25.7
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Experiencia,orbital,0,win,22.2
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Experiencia,orbital,0,win,21.2
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Experiencia,orbital,1,loss,35.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Experiencia,orbital,1,win,24.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Experiencia,orbital,1,win,18.9
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Hemlock,orbital,0,loss,28.7
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Hemlock,orbital,0,win,19.5
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Hemlock,orbital,0,win,17.7
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Hemlock,orbital,1,win,14.5
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Hemlock,orbital,1,win,12.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Hemlock,orbital,1,win,19.9
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Roc,orbital,0,win,17.2
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Roc,orbital,0,win,13.4
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Roc,orbital,0,win,14.5
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Roc,orbital,1,win,45.1
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Roc,orbital,1,loss,33.7
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Roc,orbital,1,loss,40.6
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Scarred Sands,orbital,0,win,16.2
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Scarred Sands,orbital,0,win,12.2
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Scarred Sands,orbital,0,win,12.9
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Scarred Sands,orbital,1,loss,16.8
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Scarred Sands,orbital,1,win,24.0
+ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Scarred Sands,orbital,1,win,46.6

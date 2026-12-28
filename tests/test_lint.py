@@ -117,7 +117,7 @@ class Verdicts(unittest.TestCase):
         def join(tree):
             tree["unit_maps/units"]["unit_map"]["LgTank"] = {"spec_id": UNITS + "land/l_tank/l_tank.json"}
             test_of(tree, "platoon", 0)["unit_type_string0"] = "Tank & Mobile & Custom1"
-        self.assertEqual(problems(join)[0], 0)
+        self.assertEqual(problems(join)[0], 0)   # its missile is in the unit list, and no unit's buildable_types cover it
 
 
 class Expressions(unittest.TestCase):

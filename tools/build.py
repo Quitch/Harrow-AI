@@ -10,7 +10,7 @@ import shutil
 import sys
 
 from fabbers import HEAVY_LAND, Fabbers
-from factories import Factories
+from factories import Factories, support
 from platoons import Platoons
 from races import RACES, add
 from unit_names import unit_map
@@ -23,12 +23,14 @@ PARAMS = {
     # basic factories: how many for each extractor, and what banked metal adds
     "air_mex": 4, "air_pri": 830, "fac_per_mex": 0.3, "fac_alone": 0.45, "fac_hot": 0.6, "fac_max": 26, "bank": 0.3, "bank_n": 1, "heavy": 0.35, "air_more": 0.33, "fall": 2, "sea_buf": 5,
     "late": 4, "late_mex": 8, "late_m": 0.4, "late_cap": 45, "late_one": 16,
+    # surge: how many times our naval threat the enemy's has to be for more naval factories, up to surge_max. Without a ship of ours the engine's ratio is 2, so stay below that
+    "surge": 0.0, "surge_max": 5,
     "sea_r": 1.0, "sea_max": 5, "sea_share": 0.45, "sea_n": 2, "shore": 6, "shore_fac": 2, "swim": 2, "swim_r": 0.6, "swim_army": 30, "blue": 3, "blue_fab": 2,
     # power
     "pw_pri": 862, "pw_mex": 0.55, "pw_cap": 0.9, "pw_em_eff": 0.9, "pw_em_st": 0.35, "pw_em_n": 2, "com_near": 45,
-    "bal_m": 0.25, "bal_e": 0.5, "bal_cap": 1.0, "bal_n": 3, "lend": 0.5, "lend_com": 0.1, "grid": 2, "grid_e": 0.5,
+    "bal_m": 0.25, "bal_e": 0.5, "bal_cap": 1.0, "bal_n": 3, "lend": 0.5, "lend_com": 0.1, "com_fac": 0, "com_pw": 0.0, "grid": 2, "grid_e": 0.5,
     # advanced factories and extractors
-    "adv_mex": 28, "adv_one": 40, "adv_all": 0, "adv_up": 0, "com_adv": 0, "adv_lo": 2, "any_fab": 0, "adv_fac": 4, "adv_metal": 0.25, "works2": "tank", "hands2": 4, "guns2": 0, "sink": 2, "sink_m": 0.65, "sink_adv": 10, "hold2": 5, "deep_n": 5, "deep_hi": 2,
+    "adv_mex": 28, "adv_one": 40, "adv_all": 0, "adv_works": 0, "adv_hold": 0, "adv_up": 0, "com_adv": 0, "adv_lo": 2, "any_fab": 0, "adv_fac": 4, "adv_metal": 0.25, "works2": "tank", "hands2": 4, "guns2": 0, "sink": 2, "sink_m": 0.65, "sink_adv": 10, "hold2": 5, "deep_n": 5, "deep_hi": 2,
     # towers, radar, and scouts
     "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "umb": 0.25, "umb_max": 4, "umb_com": 4, "umb_sky": 1, "anti": 1, "anti_mex": 20, "anti_all": 45, "anti_n": 2, "anti_wide": 1, "anti_pri": 904, "radar_mex": 14,
     "eyes": 1, "eyes_land": 0, "eye_wing": 2, "recon": 1,   # eye_wing: fighters that scout where there is no scout
@@ -41,16 +43,22 @@ PARAMS = {
     # spy: land scouts right after the first spy_fab fabbers. The army has no target before a scout has been at the enemy's
     "spy": 0, "spy_fab": 3, "spy_n": 2, "spy_of": "",
     "sting": 0, "sting_n": 2, "sting_pri": 501, "sting_of": "",
+    # core: the share of the basic land army that its hover tanks, artillery, radar tanks, and flak may have together. A small group with more of them loses to plain fighters
+    "core": 0.0,
     # the mix of units. more: shares for the units that only a faction has, for example "Belcher:0.4/Stalker:0.2"
     "more": "", "inferno": 0.2, "spark": 0.6, "gren": 0.15, "van": 0.3, "frig": 0.4, "subs": 0.3, "aa_ratio": 4.0, "aa_panic": 10.0,
     "sky_sea": 0, "wing": 0,   # fighters to have before more air fabbers: where only aircraft and ships can expand, and anywhere
+    "duel_n": 8, "duel": 1.0,   # against enemy aircraft: fighters to have first, and then for each bomber
     # attacks
     "band_max": 30, "prowl": 0, "prowl_n": 2, "raid": 0, "raid_n": 2, "att_min": 3, "att_mid": 28, "att_big": 55, "beh_band": 1.2, "beh_host": 2.0, "close": "Close", "stand": 1, "flak_in": "Escort",
     "rain": 20, "fleet_min": 2, "fleet_pool": 3, "lake": 0.1, "lake_r": 0.3,
     # crossing to other planets
     "away_n": 12, "cross": 8, "cross_home": 60, "cross_go": 20, "cross_keep": 1.5, "cross_r": 1.0, "cross_min": 3, "cross_n": -1,
+    # cross_in: units go only to a planet that matters more, and one with an enemy on it sends some only below the threat ratio cross_safe. Without it two
+    # planets send each other the same units for ever. Their gates stay linked, and an army that stands idle on a third planet can't come through
+    "cross_in": 0, "cross_safe": 0.5, "cross_in_of": "",
     # other planets and orbit
-    "ferry": 4, "ferry_safe": 80, "ferry_tank": 1, "ferry_fab": 3, "pad_soon": 6, "pad_pri": 871, "pad_sf": 2, "pad_mex": 20, "pad_fac": 4, "pad_back": 1, "crowd": 1, "crowd_fac": 3,
+    "ferry": 4, "ferry_safe": 80, "ferry_tank": 1, "ferry_types": "Tank", "ferry_fab": 3, "pad_soon": 6, "pad_pri": 871, "pad_sf": 2, "pad_mex": 20, "pad_fac": 4, "pad_back": 1, "crowd": 1, "crowd_fac": 3,
     "gas": 8, "gas_mex": 24, "gas_fac": 8, "gate_any": 2, "gate_mex": 8, "gate_first": 1, "gate_pri": 985, "gate_help": 4, "orb_lead": 0, "orb_free": 40, "sky": 48,
     # a quiet home, where the enemy lives on another planet: what the army leaves goes into orbit. Off while quiet is 0
     "quiet": 0.15, "quiet_army": 6, "quiet_mex": 6, "rest_army": 15, "rest_fac": 5, "rest_air": 1, "quiet_adv": 12, "quiet_fab": 36,
@@ -61,6 +69,12 @@ PARAMS = {
     "quiet_cannon": 12, "cannon_all": 12, "cannon_pri": 906, "volley": "spark",
     # ending a won game
     "com_away": 1.2, "won": 0.35, "won_army": 40, "won_cannon": 2,
+    # silo: so many nuclear launchers where the land is won, from silo_mex extractors in all on, for an enemy that lives on another planet
+    # guard_all: anti-nukes round the Commander from so many extractors on, or as soon as the enemy has a launcher anywhere. A quiet home has anti_all for that
+    "silo": 0, "silo_mex": 60, "silo_n": 2, "silo_of": "", "guard_all": 0,
+    # ferry_won: where the land is won, so many land fabbers are kept for the transports, and these go to an enemy's planet too
+    # army_top: no more land fighters on a planet from so many on. The engine's limit is 4,000 units, and with that many nothing else is built either
+    "ferry_won": 0, "army_top": 0,
     # the personality
     "mdrain": 0.6, "edrain": 0.75, "mdem": 0.6, "edem": 0.75, "micro": 2, "neural": 1.0, "adv_mod": 0.8, "adv_alone": 0.6, "unable": 0, "exp_delay": 0, "spots": 1,
 }
@@ -157,7 +171,7 @@ def shares(text):
 def tree(params, factions):
     """What lists() gives, with the factions' entries in it"""
     races = params["races"].split("+") if params["races"] else ()
-    for option in ("rovers", "lone", "sting", "spy"):   # the platoons are shared, so a rule that only some factions have is limited to their units
+    for option in ("rovers", "lone", "sting", "spy", "silo", "cross_in"):   # the platoons are shared, so a rule that only some factions have is limited to their units
         if not params[option]:
             params = {**params, option + "_of": " | ".join(RACES[race]["mark"] for race in races if {**RACES[race]["params"], **factions[race]}.get(option))}
     units, fabbers, factories, platoons, templates = lists(params)
@@ -170,7 +184,7 @@ def tree(params, factions):
             sys.exit("a setting for %s changes the platoons, and all factions share those" % race)
         if not (own["eyes"] and RACES[race]["units"].get("HwFirefly") or own["eyes_land"]):
             sys.exit("the %s would have no scouts, and an army that knows of no target never attacks" % race)
-        add(race, parts, units, fabbers, factories, shares(own["more"]))
+        add(race, parts, units, fabbers, factories, shares(own["more"]), support(own))
     return units, fabbers, factories, platoons, templates
 
 

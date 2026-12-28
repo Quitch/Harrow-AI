@@ -60,8 +60,8 @@ class Entrants:
     def sources(self, name):
         plain = name.partition("@")[0]
         mods = [faction(name)] if faction(name) else []
-        if plain not in self.opponents:
-            return [os.path.join(WORK, plain)] + [os.path.join(LOCAL, "src", mod) for mod in mods]
+        if plain not in self.opponents:   # Harrow's modinfo.json requires AI Bugfixes, so a player always has both
+            return [os.path.join(WORK, plain)] + [os.path.join(LOCAL, "src", mod) for mod in ["aibf"] + mods]
         return [os.path.join(LOCAL, "src", mod) for mod in (["queller", "aibf"] if plain.startswith("q") else []) + mods]
 
     def zip_all(self, folder):

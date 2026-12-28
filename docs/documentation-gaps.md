@@ -534,3 +534,18 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
   Bugs, and a Meerkat uses 150.
 - Seen on 2026-12-27 in 249 games of the Exiles against Q-Uber's: Harrow left 8 to 11% of its metal income unspent from 540 s on, with its energy store empty in half of the checks from 780 s on. The numbers are in [testing.md](testing.md).
 - What it means for an author: count power against what the faction's own factories use, and count what radars and detectors use all the time.
+
+### G59. What the unit cap counts, and what stops at it
+
+`ai-engine.md` says that `unit_cap` caps how many units the army keeps alive, and no more. In Harrow's games the number of **mobile** units stops at the cap (4,000, 4,001, and 4,001 with a cap of 4,000, for 1,000 seconds and more), and structures don't count (134 to 453 on top).
+A direct test with a cap of 300 (Bugs against themselves, one side at the cap from 720 to 2,400 s) shows the same for mobile units and structures, and that the cap isn't sharp: 290 to 404 mobile units with up to 173 factories, and land and air fabbers together still rose from 20 to 58. Why it goes over isn't known; units that are still being built may not count.
+At the cap the factories make little more than what replaces the losses, and that goes for fabbers, transports, and the missiles of a nuclear launcher, whose spec has `UNITTYPE_Mobile`. In games of the Bugs, a launcher of Q-Uber's hit 2.8 times an hour below the cap and 0.3 times at it. What it costs in won games isn't known.
+Q-Uber, with a cap of 3,000 by `tier-inventory.md`, stops the same way: 25 of its games of 20 minutes and more got there, and it won 10 and left 15 undecided. In one of them it built launchers from 7 to 35 in 24 minutes, and none of them ever fired ([Queller-AI #468](https://github.com/Quitch/Queller-AI/issues/468)). For the docs: what counts, what stops, and the advice to give every entry that builds army units without end a limit below the cap.
+
+### G60. Ships near a base hold the whole land army at home
+
+- Docs: the base threat response in `ai-engine.md` takes the whole pool when the enemy at a base has land **or naval** threat, and lets go when no known enemy's reach overlaps the base's outer radius. Nothing says what that means when the enemy is a fleet that land units can't reach, or that such a fleet also makes the base not Active, so that its fabbers get no build.
+- Seen on 2026-12-28, build 124758, Harrow's Exiles against Q-Uber's. In a recorded loss on Moment, 9.8 thousand metal of land army stands at home against 1.6 thousand from 505 s until the game is lost, with ships in reach of a base in 90% of the readings. In a debug game there the attack entries fail on `UnitPoolCount` at nearly every check.
+- In 863 games, a side with 1.25 times the enemy's land army at 600 s scores 74 to 78% when the enemy has fewer ships or hardly any, 39% when it has up to twice as many, and 16% beyond that. The table is in [testing.md](testing.md). That is a link, and other causes can be behind both.
+- Not known: whether units that can't reach a ship are kept for good, or only until the threat memory fades.
+- What it means for an author: on a map with water, ships that keep the enemy's fleet away from the bases also free the land army. Count them against the enemy's (`PlanetHighestEnemyArmyThreatRatio` with `Naval` on both sides), and remember that it gives 2 to a side without ships.

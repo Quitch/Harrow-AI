@@ -5,7 +5,7 @@ import unittest
 
 import build
 import races
-from conditions import count, entry, ratio, rules
+from conditions import HEAVY_WORKS, HOME_ARMY, WORKS, count, entry, metal_banked, ratio, rules
 
 ALL = "legion+bugs+exiles"
 EVERY_OPTION = {"crowd": "2", "gate_any": "2", "probe": "2", "calm": "250", "com_near": "45", "lend_com": "0.1", "orb_lead": "2"}
@@ -170,6 +170,33 @@ class Options(unittest.TestCase):
             self.assertEqual("Lead Hands" in factories, lead != "0")
             self.assertEqual(len(factories["Ferry Boat"]["build_conditions"]), groups)
 
+    def test_a_won_planet_sends_fabbers_to_the_enemy(self):
+        """Aircraft don't count for the crew, empty transports elsewhere don't count as boats, and the number of extractors doesn't matter"""
+        plain, more = make(), make(ferry_won="3")
+        self.assertNotIn("Tank Hands Crew", named(plain[2]))
+        crew = named(more[2])["Tank Hands Crew"]["build_conditions"]
+        tanks, bots = "Fabber & Basic & Mobile & Tank - Orbital", "Fabber & Basic & Mobile & (Bot | Tank) - Orbital"
+        self.assertIn(count(tanks, "<", 3), crew[0])
+        self.assertIn(count(bots, "<", 3), named(make(ferry_won="3", ferry_tank="0")[2])["Bot Hands Crew"]["build_conditions"][0])
+        self.assertIn(count(bots, "<", 3), named(make(races="bugs")[2])["Bg Tank Hands Crew"]["build_conditions"][0])   # their tank factory's fabber is a bot
+        for entries, name in ((1, "Ferry"), (2, "Ferry Boat")):
+            old, new = (named(tree[entries])[name]["build_conditions"] for tree in (plain, more))
+            self.assertEqual(new[:-1], old)
+            self.assertFalse([t for t in new[-1] if t["test_type"] == "UnitCount"])
+            self.assertIn("PlanetWithoutPresence", [t["test_type"] for t in new[-1]])
+
+    def test_launchers_get_missiles_without_anti_nukes(self):
+        rockets = [name for name in named(make(silo="8", anti="0", anti_all="0")[2]) if "Rocket" in name]
+        self.assertEqual(rockets, ["Rocket"])
+
+    def test_the_land_army_leaves_room_under_the_unit_limit(self):
+        """On each planet, for the basic and the advanced ones"""
+        factories = named(make(army_top="700", quiet="0")[2])
+        full = count(HOME_ARMY, "<", 700, False)
+        for name in ("Ant", "Dox", "Inferno", "Leveler"):
+            self.assertTrue(all(full in group for group in factories[name]["build_conditions"]), name)
+        self.assertFalse([name for name, e in named(make()[2]).items() if any(full in group for group in e["build_conditions"])])
+
     def test_mine_tasks(self):
         entries = named(make()[1])
         self.assertEqual([entries[name]["task_type"] for name in ("Mine", "Deep Mine")], ["AreaBuild", "AreaBuild"])
@@ -288,16 +315,74 @@ class Factions(unittest.TestCase):
         self.assertEqual(templates["HarrowRovers"]["units"][0]["min_count"], 1)
         self.assertNotIn("HarrowRovers", make(races="legion+bugs")[4])
 
+    def test_one_faction_crosses_inwards_only(self):
+        """The platoons are shared, so each group stands there twice: as it was for the others, and stricter for the one whose Commander has the mark"""
+        plain, own = (named(make(races=ALL, **more)[3])["Crossing Now"]["build_conditions"] for more in ({"bugs.cross_in": "0"}, {}))
+        self.assertNotIn("OtherPlanetNeedsLandUnitAssistance", str(plain))
+        marks = [[t for t in group if "Custom2" in t.get("unit_type_string0", "")] for group in own]
+        self.assertTrue(all(len(mark) == 1 for mark in marks))
+        for group, (mark,) in zip(own, marks):
+            self.assertEqual(mark["compare0"] == ">=", "OtherPlanetNeedsLandUnitAssistance" in [t["test_type"] for t in group])
+            if mark["compare0"] == "<":
+                self.assertIn([t for t in group if t is not mark], plain)
+
     def test_early_raiders_leave_by_themselves(self):
         """Bombers in pairs, for one faction alone"""
-        _, _, factories, platoons, templates = make(races=ALL, **{"exiles.sting": "4"})
+        _, _, factories, platoons, templates = make(races=ALL)
         self.assertIn("Ex Bumblebee Early", named(factories))
         self.assertFalse({"Lg Bumblebee Early", "Bumblebee Early"} & set(named(factories)))
         squad = templates["HarrowSting"]["units"][0]
         self.assertEqual(squad["min_count"], 2)
         self.assertTrue(squad["unit_types"].endswith("& (Custom6)"), squad["unit_types"])
         self.assertNotIn("PlanetHighestEnemyArmyThreatRatio", [t["test_type"] for t in named(platoons)["Sting"]["build_conditions"][0]])
-        self.assertNotIn("HarrowSting", make(races=ALL)[4])
+        self.assertNotIn("HarrowSting", make(races=ALL, **{"exiles.sting": "0"})[4])
+
+    def test_far_behind_at_sea(self):
+        """Off unless asked for, before the land factories, and below the 2 that the engine gives a side without ships"""
+        self.assertNotIn("Sea Surge", named(make()[1]))
+        fabbers = named(make(surge="1.5")[1])
+        surge = fabbers["Sea Surge"]
+        self.assertGreater(surge["priority"], fabbers["Sea Answer"]["priority"])
+        behind = [t["value0"] for g in surge["build_conditions"] for t in g if t["test_type"] == "PlanetHighestEnemyArmyThreatRatio"]
+        self.assertTrue(behind and all(value < 2 for value in behind), behind)
+
+    def test_basic_factories_wait_for_the_first_advanced_one(self):
+        """All but the first few, and not when metal piles up"""
+        fabbers = named(make(adv_hold="7")[1])
+        for name in ("Tank Works", "Bot Works Bank", "Air Works More", "Sea Answer"):
+            for reason in (count(WORKS, "<", 7), count(HEAVY_WORKS, ">=", 1, False), metal_banked(0.5)):
+                self.assertTrue(any(reason in group for group in fabbers[name]["build_conditions"]), name)
+        self.assertEqual(fabbers["Heavy Works"], named(make()[1])["Heavy Works"])
+
+    def test_the_commander_has_work_of_its_own(self):
+        """Beside itself, and with a count that no fabber uses up"""
+        plain, busy = named(make()[1]), named(make(com_fac="1", com_pw="1.0")[1])
+        own = {"Tank Works Beside", "Bot Works Beside", "Power Commander"}
+        self.assertEqual({name for name in busy if name not in plain}, own)
+        for name in own:
+            self.assertEqual(busy[name]["builders"], ["HwCommander"])
+            self.assertEqual(busy[name]["placement_rules"]["unit_count_rules"][0]["unit_type_string"], "Commander")
+            self.assertNotIn(busy[name].get("shared_instance_count"), {e.get("shared_instance_count") for e in plain.values()} - {None})
+        self.assertEqual({name: busy[name] for name in plain}, plain)
+
+    def test_basic_factories_open_the_way_to_an_advanced_one(self):
+        """An even game may never bring the extractors that it asks for otherwise"""
+        plain, more = (named(make(**given)[1])["Heavy Works"]["build_conditions"] for given in ({}, {"adv_works": "12"}))
+        added = [group for group in more if group not in plain]
+        self.assertEqual(len(more) - len(plain), len(added))
+        self.assertTrue(added)
+        for group in added:
+            self.assertTrue(any(test.get("value0") == 12 and "Factory" in test["unit_type_string0"] for test in group))
+            self.assertFalse(any("MetalProduction" in test.get("unit_type_string0", "") for test in group))
+
+    def test_support_waits_for_fighters(self):
+        """Together, not each kind for itself. Flak against a fleet of aircraft doesn't wait"""
+        plain, limited = (named(make(races=ALL, **given)[2]) for given in ({"exiles.core": "0"}, {}))
+        changed = {name for name in plain if plain[name] != limited[name]}
+        self.assertEqual(changed, {"Ex Stryker", "Ex Grenadier", "Ex Meerkat", "Ex Spinner"})
+        for name in changed:
+            for group in limited[name]["build_conditions"]:
+                self.assertTrue(any(test.get("value0") == 0.25 and "Hover | Artillery" in test["unit_type_string0"] for test in group), name)
 
     def test_a_land_scout_comes_after_the_first_fabbers(self):
         """The Exiles' is a tank with radar. It goes scouting before an attack group can take it"""

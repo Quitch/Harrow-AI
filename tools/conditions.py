@@ -150,6 +150,16 @@ def awake(p):
     return [ONE_PLANET, enemy_commander(), enemy_ratio(">=", p["quiet"])]
 
 
+def ruled(p):
+    """Several planets, and the enemy's army on this one is no match for ours"""
+    return [MANY_PLANETS, enemy_ratio("<", p["won"]), count(HOME_ARMY, ">=", p["won_army"], False)]
+
+
+def ferry_crew(p):
+    """The fabbers that may board a transport. ferry_types: what the unit is that a faction's tank factory makes as its fabber"""
+    return "Fabber & Basic & Mobile & %s - Orbital" % (p["ferry_types"] if p["ferry_tank"] else "(Bot | Tank)")
+
+
 def spare(p):
     """Metal that the caps of a quiet home leave unused. With few extractors a full store only means that the fabbers are busy, and the metal is theirs."""
     return [metal_banked(p["rest_bank"])] + ([count_all(EXTRACTORS, ">=", p["rich_mex"])] if p["rich_mex"] else [])

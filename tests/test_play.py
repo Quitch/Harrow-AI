@@ -143,6 +143,11 @@ class Matches(unittest.TestCase):
         self.assertEqual(text.count("the fight never ended"), 2)
         self.assertNotIn("+0.50", text)
 
+    def test_every_game_of_harrow_has_the_mod_it_requires(self):
+        entrants = play.Entrants(("Easy",))
+        self.assertEqual(entrants.sources("Easy"), [])
+        self.assertEqual([os.path.basename(s) for s in entrants.sources("v/x@legion")], ["x", "aibf", "legion"])
+
     def test_faction_mods_are_mounted_first(self):
         entrants = play.Entrants(("qHard@legion",))
         self.assertEqual([os.path.basename(s) for s in entrants.sources("qHard@legion")], ["queller", "aibf", "legion"])

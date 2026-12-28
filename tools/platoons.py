@@ -1,6 +1,6 @@
 """Which groups the units form, and what each group does"""
 from conditions import (
-    CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, GATES, MANY_PLANETS, NO_ENEMY_HERE, PADS, WORKS, check, count, count_all, enemy_commander, enemy_ratio, no, pool, ratio, value, yes)
+    CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, GATES, MANY_PLANETS, NO_ENEMY_HERE, PADS, SILOS, WORKS, check, count, count_all, enemy_commander, enemy_ratio, no, pool, ratio, value, yes)
 from races import RACES
 
 SURFACE, SKY, ORBIT = "WL_AnySurface", "WL_Air", "WL_Orbital"
@@ -77,6 +77,8 @@ class Platoons:
             one["HarrowSting"] = row(self.stingers, p["sting_n"], p["sting_n"] + 2)
         if p["spy"] or p["spy_of"]:
             one["HarrowSpy"] = row(self.spies, 1, 1)
+        if p["silo"] or p["silo_of"]:
+            one["HarrowStrike"] = row(SILOS, 1, 12)
         if p["eye_wing"]:
             one["HarrowEyeWing"] = row(self.fighters, 1, 1)
         if p["raid"]:
@@ -127,7 +129,7 @@ class Platoons:
         wing = [form("Eye Wing", "HarrowEyeWing", 270, "Scout", [[pool(self.fighters, ">=", 1), count("Scout & Mobile", "<", 1)]], n=self.p["eye_wing"])] if self.p["eye_wing"] else []
         # ahead of the attack groups, which would take a unit with radar along
         spies = [form("Spy", "HarrowSpy", 326, "Scout", [[pool(self.spies, ">=", 1)]], n=self.p["spy_n"])] if self.p["spy"] or self.p["spy_of"] else []
-        return wing + spies + [form("Eye " + k, "HarrowEye" + k, 200, "Scout", [[pool(types, ">=", 1)]]) for k, types in self.scouts.items()]
+        return wing + spies + [form("Eye " + k, "HarrowEye" + k, 190, "Scout", [[pool(types, ">=", 1)]]) for k, types in self.scouts.items()]
 
     def air(self):
         support = check("CanProvideAirSupportWithPoolUnits", string0="fighter_attack", string1=SKY, string2=SKY, unit_type_string0="Mobile | Structure")
@@ -160,7 +162,8 @@ class Platoons:
 
     def sieges(self):
         p = self.p
-        return [form("Volley", "HarrowVolley", 320, "UnitCannon", [[pool(CANNONS, ">=", 1)]])] if p["won_cannon"] or p["quiet_cannon"] else []
+        strikes = [form("Strike", "HarrowStrike", 400, "Nuke", [[pool(SILOS, ">=", 1)]])] if p["silo"] or p["silo_of"] else []
+        return strikes + ([form("Volley", "HarrowVolley", 320, "UnitCannon", [[pool(CANNONS, ">=", 1)]])] if p["won_cannon"] or p["quiet_cannon"] else [])
 
     def recon(self):
         if not self.p["recon"]:
@@ -180,6 +183,16 @@ class Platoons:
                 [NO_COMMANDER, NO_ENEMY_HERE, pool(self.army, ">=", p["away_n"]), self.can_attack]], n=3, layers=[SURFACE]),
         ]
 
+    def inward(self, *groups, quiet=False):
+        """A planet with a request of its own sees only one from a planet that matters more: first where our Commander is outgunned, then where the enemy's is.
+        Its request is open again a second after help was sent, and until then the planet would send what it has. quiet: the groups already ask for no enemy."""
+        needed = yes("OtherPlanetNeedsLandUnitAssistance")
+        more = [[needed]] if quiet else [[needed, may] for may in (NO_ENEMY_HERE, enemy_ratio("<", self.p["cross_safe"]))]
+        if self.p["cross_in_of"]:   # the platoons are shared, so the Commander tells whose they are
+            ours = "Commander & (%s)" % self.p["cross_in_of"]
+            return [g + [count_all(ours, "<", 1)] for g in groups] + [g + [count_all(ours, ">=", 1)] + m for g in groups for m in more]
+        return [g + m for g in groups for m in more] if self.p["cross_in"] else list(groups)
+
     def crossings(self):
         p = self.p
         gate = count(GATES, ">=", 1, False)
@@ -188,11 +201,11 @@ class Platoons:
         if p["cross_go"]:   # small groups leave the pool as soon as they stand in it, so a test for a larger pool never passes
             # the army keeps leaving until these fail, so they decide what stays at home
             stays = [count(self.army, ">=", p["cross_go"], False)] + ([ratio(self.army, EXTRACTORS, ">=", p["cross_keep"])] if p["cross_keep"] else [])
-            out.append(form("Crossing Now", "HarrowCrossing", 330, "TeleportLandToPlanet", [[asked, gate, enemy_ratio("<", p["cross_r"])] + stays],
+            out.append(form("Crossing Now", "HarrowCrossing", 330, "TeleportLandToPlanet", self.inward([asked, gate, enemy_ratio("<", p["cross_r"])] + stays),
                             n=p["cross_n"]))
-        out.append(form("Crossing", "HarrowCrossing", 310, "TeleportLandToPlanet", [
-            [asked, gate, NO_ENEMY_HERE, pool(self.army, ">=", p["cross"])],
-            [asked, gate, pool(self.army, ">=", 2 * p["cross"]), count(self.army, ">=", p["cross_home"], False)]], n=p["cross_n"]))
+        surplus = [pool(self.army, ">=", 2 * p["cross"]), count(self.army, ">=", p["cross_home"], False)]
+        out.append(form("Crossing", "HarrowCrossing", 310, "TeleportLandToPlanet",
+                        self.inward([asked, gate, NO_ENEMY_HERE, pool(self.army, ">=", p["cross"])], quiet=True) + self.inward([asked, gate, *surplus]), n=p["cross_n"]))
         return out
 
     def probes(self):
