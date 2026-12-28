@@ -122,7 +122,9 @@ Whatever the control says, a version that is really at 60% misses a mark of 60% 
 
 Until that series shows what they are worth on 124761, `guard_all=45` and `radar_mex=99` are out of Legion's settings again (`races.json`), because a version that loses a milestone isn't merged. They stay in the tag `lb7`, whose counted series for MLA and the Bugs don't depend on them. The control waits until the counted series of the Bugs leave it room, and it isn't needed to start the series.
 
-**Do the Bugs' entries cost Legion games?** (written on 2026-12-28 at 20:40 UTC, before the first game of the test). The series on 124761, fl9, has Legion at 72% on these eight maps after 118 games, and at 78% in the 29 games with both changes of `lb7`. So neither the build nor
+That series, fl9, is played: `guard_all=45` is back in Legion's settings, and `radar_mex=99` stays out ("Series fl9", below).
+
+**Do the Bugs' entries cost Legion games?** (written on 2026-12-28 at 20:10 UTC, before the first game of the test had ended). The series on 124761, fl9, has Legion at 72% on these eight maps after 118 games, and at 78% in the 29 games with both changes of `lb7`. So neither the build nor
 the two changes explain the 50% of `lb7`. What is left is chance (the gap is 2.7 standard errors), or the tree: `lb7` was built with the Bugs (`races=legion+bugs`), and fl9 and the series before it without them. By 900 s Legion had 36 extractors in `lb7`'s games and 43 in fl9's.
 No entry of Legion's reads differently in the two trees, but one with the Bugs has 105 more entries for fabbers and factories, one more for attacks, and 52 more unit names.
 
@@ -2531,6 +2533,27 @@ So Harrow has the larger army and the better exchange for half an hour, and does
 - **The power isn't needed so badly then.** In three debug games the energy store is empty from about 300 to 500 s. From 960 s on, in two others, it is nearly always above 70%, which is where that entry stops.
 - **More advanced factories wait for banked metal,** a quarter of the store, and there is never that much.
 - Six of the 23 Orbital losses of `lb7` end with Harrow's land army still the larger one, up to 23 times. The enemy has one to five nuclear launchers in three of them, with up to five orbital lasers, and neither in the other three.
+
+**Series fl9** (the released Legion, `races=legion`, against Q-Uber on 124761; the eight Orbital maps, up to 60 minutes, 2026-12-28): **71%** over 128 games. 57 games were stopped for memory at first and played again. Games of up to 1,900 s brought 75 points of 88, the longer ones 15.5 of 40. By map:
+Roc 15 of 16, Hemlock 14.5, Scarred Sands 13.5, EVAK 12, Experiencia 10.5, Basilica and Duelist System 9.5 each, EVAK-TWO 6.
+
+| Change | Settings | Score, ±7% | In the 40 long games, ±12% |
+|---|---|---|---|
+| **Anti-nukes round the Commander** | `guard_all=45` | +9% | +16% |
+| More advanced fabbers from 5 extractors | `adv_lo=5` | +7% | +11% |
+| Crossing only towards planets that matter more | `cross_in=1` | +4% | -19% |
+| The first five advanced extractors before advanced power and anti-nukes | `deep_first=5` | +4% | +5% |
+| Advanced factories by the number of advanced extractors | `adv_per=0.35` | +1% | 0% |
+| Advanced tanks from two advanced extractors | `hold2=2` | +1% | +17% |
+| No radar but the first | `radar_mex=99` | -2% | 0% |
+| More fabbers for advanced extractors | `hands2=8` | -7% | -26% |
+
+- **`guard_all=45` is the only change with support:** +12%, +25%, and +9% in three series, together +14% ±4.5. It does what it should: 0.9 more anti-nuke launchers at 1,800 s (±0.25).
+- **`radar_mex=99` goes.** The three series together give +3% ±4.5, and it leaves Legion with 13 radars fewer at 1,800 s for nothing that can be shown.
+- **The two new settings don't do what they were made for.** `deep_first` and `adv_per` change neither the number of advanced extractors nor that of advanced factories at 900, 1,200, or 1,800 s by more than its standard error. So the order of those entries isn't what holds Legion's advanced economy back. Both stay in the generator, turned off.
+- Short and long games give 16 effects between them, so about one of two standard errors is expected by chance. Nothing is chosen by the last column.
+
+**Version lb8** is `lb7` with Legion's radars as released: `build.py races=legion+bugs guard_all=45`. It differs from `lb7` in one entry, "Harrow Lg Radar Field".
 
 ### The Bugs on Orbital maps
 
