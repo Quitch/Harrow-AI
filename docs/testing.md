@@ -212,6 +212,7 @@ With a faction, both sides play it:
 | b4 | Bugs | Q-Uber | Orbital | 29-16-3 | 64% | Yes, 2026-12-27 |
 | b4 | Bugs | Q-Uber | Land | 44-4 | 92% | Held |
 | b4 | Bugs | Q-Uber | Hybrid | 38-10 | 79% | Held |
+| e14 | Exiles | Q-Uber | Hybrid | 30-18 | 62% | Yes, 2026-12-28 |
 | l3 | Legion | Q-Uber | Land | 42-6 | 88% | Yes, 2026-12-26 |
 | l3 | Legion | Q-Uber | Hybrid | 34-14 | 71% | Yes, 2026-12-26 |
 | l5 | Legion | Q-Uber | Orbital | 28-16-4 | 62% | Yes, 2026-12-26 |
@@ -2172,6 +2173,9 @@ So it's busier from 180 to 360 s without the helping, and not later. Five games 
 
 The next version, e14, has `sting=4` (+4% ±4 over three series), `duel=0.5 duel_n=4`, and `pw_mex=0.85`. More power was ahead in three series in a row: +11% ±5 from 0.55 to 0.7, +6% ±7 from 0.7 to 0.85, and +5% ±7 from 0.7 to 0.9. Only the first is clear of its margin.
 The 63% is what e13's settings with `sting=4` and half of the other changes score. With every map counted the same it's about 60%, so e14 is close to the milestone's bar and not clearly above it.
+
+**e14's Hybrid milestone** against Q-Uber (the same twelve maps, 48 games up to 60 minutes, none void): **reached, 30 of 48, 62%**. e13 had 51%. Harrow won all four games on Fractured Islands, Bayrange, and Kelvin, three of four on Riptide, Pacific, and Clutch II, two of four on Skaro, Outreach, Meso, and Amplus, one on Gargantuan, and none on Shard.
+Over 48 games the standard error is 7 points, so e14 may really score a little under the 60% as well.
 
 ### Legion on Orbital maps
 
