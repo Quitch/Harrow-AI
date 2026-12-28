@@ -44,8 +44,7 @@ class Vocabulary:
 
 def malformed(expression):
     """Whether a type expression has a stray character, a missing or doubled term, or an open bracket. Since build 124761 the game's server stops at such a mistake."""
-    text = re.sub(r"\w+", "x", expression)
-    text = re.sub(r"\s*([&|()-])\s*", r"\1", text.strip())
+    text = "".join(re.sub(r"\w+", "x", expression).split())
     while text != "x":
         shorter = re.sub(r"\(x\)|x[&|-]x", "x", text)
         if shorter == text:

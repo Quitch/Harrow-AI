@@ -105,7 +105,8 @@ class Faction:
                 continue
             key = "Hw" + self.tag + unit["name"]
             units[key] = {"spec_id": unit["unit"]}
-            tests = [ratio(unit["types"], unit["others"], "<", below)] + (support if unit.get("support") else full if "/units/land/" in unit["unit"] else [])
+            limits = full if "/units/land/" in unit["unit"] else []
+            tests = [ratio(unit["types"], unit["others"], "<", below)] + (support if unit.get("support") else limits)
             like = [item for item in factories if item["name"] == "Harrow " + unit["like"]] if "like" in unit else []
             if "like" in unit and not like:
                 sys.exit("%s of %s takes its conditions from %s, and there is no such entry" % (unit["name"], self.race, unit["like"]))
