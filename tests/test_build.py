@@ -301,14 +301,14 @@ class Factions(unittest.TestCase):
 
     def test_early_raiders_leave_by_themselves(self):
         """Bombers in pairs, for one faction alone"""
-        _, _, factories, platoons, templates = make(races=ALL, **{"exiles.sting": "4"})
+        _, _, factories, platoons, templates = make(races=ALL)
         self.assertIn("Ex Bumblebee Early", named(factories))
         self.assertFalse({"Lg Bumblebee Early", "Bumblebee Early"} & set(named(factories)))
         squad = templates["HarrowSting"]["units"][0]
         self.assertEqual(squad["min_count"], 2)
         self.assertTrue(squad["unit_types"].endswith("& (Custom6)"), squad["unit_types"])
         self.assertNotIn("PlanetHighestEnemyArmyThreatRatio", [t["test_type"] for t in named(platoons)["Sting"]["build_conditions"][0]])
-        self.assertNotIn("HarrowSting", make(races=ALL)[4])
+        self.assertNotIn("HarrowSting", make(races=ALL, **{"exiles.sting": "0"})[4])
 
     def test_basic_factories_wait_for_the_first_advanced_one(self):
         """All but the first few, and not when metal piles up"""

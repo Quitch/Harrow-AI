@@ -243,7 +243,10 @@
       "radar_mex": 99,
       "core": 0.25,
       "spark": 0.3,
-      "pw_mex": 0.7
+      "pw_mex": 0.85,
+      "sting": 4,
+      "duel": 0.5,
+      "duel_n": 4
     },
     "fights": "Tank & AirDefense & Advanced & Land & Mobile & Custom6",
     "extractors": {

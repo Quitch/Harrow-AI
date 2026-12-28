@@ -2154,6 +2154,25 @@ At the same time Harrow owns more builders: 127 metal a second of build power ag
 
 So it's busier from 180 to 360 s without the helping, and not later. Five games are few, so the series decides. Series fe24 tests the third line together with fewer fabbers.
 
+**Series fe24** (`races=exiles,seers=1,sting=4`; the same twelve Hybrid maps, up to 40 minutes): **44%** over 166 counted games. The other 26 were stopped for memory, 13 with the early advanced factory and 13 without. 12 of the 26 missing games are on Outreach, one of the Exiles' worst maps, so the sums are a little too good.
+
+| Change | Settings | Score, ±7% | Score in the 83 games without the early advanced factory, ±11% |
+|---|---|---|---|
+| Power again | `pw_mex=0.9` | +5% | -1% |
+| Bombers after half as many fighters | `duel=0.5 duel_n=4` | +5% | +6% |
+| More basic factories | `fac_per_mex=0.4 fac_hot=0.8` | +1% | +7% |
+| The Commander's own factories and power plants, and no helping | `com_fac=1 com_pw=1 lend_com=0` | 0% | -11% |
+| Fewer fabbers | `fab_early=4 fab_free=4 fab_max=8` | -4% | -4% |
+| Fewer ships and naval factories | `sea_max=1 sea_n=1 swim=0` | -4% | -4% |
+| Two bots for each tank | `heavy=0.2` | -7% | -8% |
+| **An advanced factory at 420 to 600 s** | `adv_works=7 adv_hold=7 adv_up=65 adv_lo=4` | **-38%** | |
+
+**The early advanced factory is settled: it costs the Exiles 38 points.** With it Harrow has 25%, without it 63%. Together with fe23, every earlier start than 34 extractors that was tested costs points or gains nothing that is clear of chance.
+**The busier Commander doesn't win games.** It has more work, as the recordings show, and the score stays where it was. The same goes for fewer fabbers, so the fabbers that stand around aren't what the Exiles lack either. Both options stay off.
+
+The next version, e14, has `sting=4` (+4% ±4 over three series), `duel=0.5 duel_n=4`, and `pw_mex=0.85`. More power was ahead in three series in a row: +11% ±5 from 0.55 to 0.7, +6% ±7 from 0.7 to 0.85, and +5% ±7 from 0.7 to 0.9. Only the first is clear of its margin.
+The 63% is what e13's settings with `sting=4` and half of the other changes score. With every map counted the same it's about 60%, so e14 is close to the milestone's bar and not clearly above it.
+
 ### Legion on Orbital maps
 
 l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3
