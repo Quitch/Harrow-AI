@@ -2423,17 +2423,29 @@ b5's Orbital milestone against Q-Uber isn't complete: 24 wins and 8 losses in 32
 | Launchers where the land is won | `silo=8 silo_mex=40` | +8% |
 | Anti-nukes round the Commander | `guard_all=45` | +18% |
 
-With or without launchers, 12 of 22 leads of two to one in land army (60 thousand of metal at least, after 600 s) became wins: 6 of 11 each. All three leads on Duelist System ended undecided at 60 minutes, and those three games show why.
+With or without launchers, 12 of 22 leads of two to one in land army (60 thousand of metal at least, after 600 s) became wins: 6 of 11 each. All three leads on Duelist System ended undecided at 60 minutes, and those three games show what holds a lead up late.
 
-**A big lead locks itself.** Three rules of Harrow's own do it, and none needs the enemy:
+**What holds a lead up late.** Three rules of Harrow's own, and none needs the enemy:
 
 1. **The unit limit.** `ai_config.json` allows an army 4,000 mobile units, and at that number the factories build nothing at all: no fabber, no transport, and no missile. Harrow's land units had no limit of their own. In the two games with launchers on Duelist System one missile hit at 2,160 and 2,400 s, and the other launchers, seven and six in the end,
-   had none for the last 20 minutes, against an enemy with 34 and 21 units and no extractor. Of all games on disk that lasted 25 minutes or longer, Harrow reached 3,900 units in 71, with the base game, Legion, and the Bugs. It won 6 of them, lost 16, and 49 were undecided.
+   had none for the last 20 minutes, against an enemy with 34 and 21 units and no extractor. With both sides' Bugs, a launcher hits 2.8 times an hour below Q-Uber's own limit of 3,000 (96 launcher hours) and 0.3 times at it (19 hours). Harrow's hit 1.0 and 0.2 times (6 and 4 hours).
 2. **No fabbers for the transports.** The entry for land fabbers counts aircraft too, and where no metal spot is left five air fabbers fill it. At the end of all three games Harrow had 5 air fabbers and no basic land fabber, the only kind that a transport takes.
 3. **Transports that don't come back.** An empty transport stays where it unloaded. Four of them on the enemy's planet are the four that Harrow allows, so no more are built. The end of these games has four each, and a recording of b4 on the same map shows four empty ones over the enemy's planet.
    On top of that, transports went to a planet with an enemy only from 80 extractors on, and that map's first planet has 49.
 
 `army_top` stops the land units of a planet at a number, and `ferry_won` keeps land fabbers for the transports where the land is won, counts only the transports on the planet, and sends them to an enemy's planet too. Both are off until a series has tested them.
+
+**That isn't the whole answer.** In those three games the lead came at 813 to 1,411 s and the unit limit at 2,131 to 2,430 s, so something else held it up for 12 to 22 minutes. Of 141 leads in series fb5 to fb7 and in b4's and b5's milestones, 92 were won, 62 of them within five minutes. Of the 49 others, 17 ever reached the limit. (Harrow reached 3,900 units in 71 of its games of 25 minutes and more, and won 6. That says little by itself, as only games that don't end live that long.)
+Five minutes after the lead Harrow has 7 to 11 land fabbers in the median game and two or three transports. What differs is the enemy:
+
+| Means, Harrow against Q-Uber | Land army, thousand of metal | Extractors | Teleporters | Orbital fighters | Advanced factories |
+|---|---|---|---|---|---|
+| At the lead, won later | 63-9 | 63-20 | 2.5-1.2 | 10-2 | 0.6-0.7 |
+| At the lead, not won | 65-18 | 60-41 | 2.0-1.8 | 15-9 | 1.6-2.3 |
+| Ten minutes later, not won | 180-52 | 83-57 | 2.0-1.7 | 24-17 | 5.4-7.7 |
+
+So the leads that aren't won are those where Q-Uber lives on another planet too, with 40 extractors, and Harrow doesn't get there. In all twelve recorded games Q-Uber has a teleporter on a second planet by about 485 s, and in ten of them by 245 s. `ferry_won` is one answer to that. Whether a landed fabber lives long enough to raise a teleporter, and whether the army then crosses, needs recordings of long games.
+The recordings also show what the first transports do. Harrow makes two to four at 125 to 260 s for one or two free planets. In nine of the twelve games some that wait at home are gone by 312 s, nearly always with an enemy orbital fighter near, and in one game all four went before a fabber was aboard.
 
 ## Settings of the recent versions
 
