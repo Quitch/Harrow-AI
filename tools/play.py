@@ -160,6 +160,26 @@ def cores():
     return int(os.environ.get("HARROW_CORES", "0xFFFF"), 0)
 
 
+class Memory(ctypes.Structure):
+    """MEMORYSTATUSEX, as Windows fills it"""
+    _fields_ = [("length", ctypes.c_uint32), ("load", ctypes.c_uint32)] + [(name, ctypes.c_uint64) for name in (
+        "total", "free", "total_page", "free_page", "total_virtual", "free_virtual", "extended")]
+
+
+def free_memory():
+    """GB of memory that no program uses"""
+    state = Memory(length=ctypes.sizeof(Memory))
+    ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(state))
+    return state.free / 2 ** 30
+
+
+def wait_for_memory():
+    """Returns when HARROW_FREE GB are free, at once if it isn't set. A server on an Orbital map can grow to 4.5 GB, and one stopped for want of memory is a void game."""
+    wanted = float(os.environ.get("HARROW_FREE", "0"))
+    while wanted and free_memory() < wanted:
+        time.sleep(20)
+
+
 def play(game, folder, entrants, args, drops=None):
     """One game. game: number, name, both sides, and map"""
     number, gid, pair, map_name = game
@@ -172,6 +192,7 @@ def play(game, folder, entrants, args, drops=None):
         json.dump(match_config(armies, args.systems[map_name], args, drops), f)
     line = command(folder, downloads, entrants.mounts(pair, downloads), args.port + number, args)
     log = os.path.join(folder, "stdout.txt")
+    wait_for_memory()
     started = time.time()
     code = run_server(line, log, args.wall, args.cores)
     shutil.rmtree(downloads, ignore_errors=True)

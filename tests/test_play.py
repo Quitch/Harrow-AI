@@ -113,6 +113,14 @@ class Matches(unittest.TestCase):
             play.main(["--a", "v/mine", "--b", "Easy", "--maps", "Field", "--out", "never"])
         run.assert_not_called()
 
+    def test_a_game_waits_for_free_memory(self):
+        with mock.patch.object(play, "free_memory", side_effect=[2.5, 5.9, 6.1]) as free, mock.patch.object(play.time, "sleep") as sleep:
+            play.wait_for_memory()   # HARROW_FREE isn't set
+            free.assert_not_called()
+            with mock.patch.dict(os.environ, {"HARROW_FREE": "6"}):
+                play.wait_for_memory()
+        self.assertEqual(sleep.call_count, 2)
+
     def bench(self, *args, unended=0):
         """duel.py with a server that lets half of the tanks win, and leaves the first few fights without an end"""
         tank, fights = UNITS + "land/tank/tank.json", []

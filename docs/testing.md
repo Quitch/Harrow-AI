@@ -130,6 +130,8 @@ Until that series shows what they are worth on 124761, `guard_all=45` and `radar
 Don't run it unthrottled (`--speed 0`). In the one mirror match checked, the simulation outran the AI: 4 and 5 units after a minute, against 8 and 8
 at speeds 3, 10 and 20. That is one game on one map, so treat it as provisional.
 
+A server on an Orbital map can grow to 4.5 GB. With `HARROW_FREE=6` in the environment, `play.py` starts a game only while 6 GB of memory are free.
+
 ## Counted series
 
 **Absurd with AI Bugfixes, from series 8 on.** Harrow requires that mod since 2026-12-27, so a player always meets stock's Absurd with its repairs, and every later series is played that way. It changes stock's AI files and some Exiles units, and nothing that an MLA, Legion, or Bugs army of Harrow's reads. The series against
