@@ -436,6 +436,9 @@ class Factions(unittest.TestCase):
         self.assertEqual(len(later["Ex Jig"]["build_conditions"]), len(later["Jig"]["build_conditions"]))
         self.assertTrue(all(group[-1] == count_all("Commander & Custom6", ">=", 1) for group in later["Ex Jig"]["build_conditions"]))
         self.assertEqual(later["Ex Jig"]["builders"], later["Jig"]["builders"])
+        alone = named(make(races=ALL, gas="0", **{"exiles.gas": "8"})[1])
+        self.assertEqual({name for name in alone if name.endswith(("Jig", "Orbit Trip", "Orbit Gate")) and not name.startswith(("Bg", "Lg"))}, {"Ex Jig", "Ex Orbit Trip", "Ex Orbit Gate"})
+        self.assertEqual(alone["Ex Orbit Gate"]["to_build"], both["Orbit Gate"]["to_build"])
 
     def test_the_exiles_name_their_advanced_extractor(self):
         units, fabbers = make(races=ALL)[:2]

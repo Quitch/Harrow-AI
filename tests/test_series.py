@@ -378,12 +378,13 @@ class TenMinutes(unittest.TestCase):
 class Records(unittest.TestCase):
     def test_collect_replaces_a_series(self):
         write_result("exp-c1/one", "v/x", log="[14:07:52.423] INFO Loaded build 124761\n")
-        write_result("exp-c1/deep/two", "Easy", seat=1, map_name="Nowhere")
+        write_result("exp-c1/deep/two", "Easy", seat=1, map_name="Nowhere", log="INFO Loaded build 124758\n")
         write_result("exp-versions/one", "v/x", other="v/old")
         write_result("exp-others/one", "Easy", me="Hard")
         with tempfile.TemporaryDirectory() as folder:
             out = os.path.join(folder, "results.csv")
             quiet(collect.main, ["exp-c1/deep"], out)
+            os.remove(os.path.join(games.WORK, "games", "exp-c1", "deep", "two", "g", "stdout.txt"))
             quiet(collect.main, ["exp-c1"], out)
             os.remove(os.path.join(games.WORK, "games", "exp-c1", "one", "g", "stdout.txt"))
             quiet(collect.main, ["exp-c1"], out)
@@ -397,7 +398,7 @@ class Records(unittest.TestCase):
             with open(out, encoding="utf8", newline="") as f:
                 rows = list(csv.DictReader(f))
         self.assertEqual([(r["series"], r["version"], r["opponent"], r["result"], r["harrow_seat"], r["type"], r["minutes"], r["build"]) for r in rows], [
-            ("c1", "x", "Easy", "loss", "1", "?", "15.0", ""), ("c1", "x", "Easy", "win", "0", "land", "15.0", "124761")])
+            ("c1", "x", "Easy", "loss", "1", "?", "15.0", "124758"), ("c1", "x", "Easy", "win", "0", "land", "15.0", "124761")])
 
     def test_package(self):
         with tempfile.TemporaryDirectory() as folder:

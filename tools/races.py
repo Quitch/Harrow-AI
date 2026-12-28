@@ -48,6 +48,8 @@ class Faction:
         if key and key not in self.names:
             return [], False
         role = self.roles.get(key)
+        if self.borrows(item):
+            return item["builders"], self.OWN not in json.dumps(item["build_conditions"])
         who = [self.names[b] for b in ([role["works"]] if isinstance(role, dict) else item["builders"]) if b in self.names]
         borrowed = key and self.names[key] == key
         if key and not borrowed:   # a borrowed builder can't make the faction's own
@@ -55,6 +57,10 @@ class Faction:
         counts_own_units = self.OWN in json.dumps(item["build_conditions"])
         covered = bool(who) and all(b in self.base for b in who) and (not key or borrowed) and not counts_own_units
         return who, covered
+
+    def borrows(self, item):
+        """Whether all of an entry's builders are the base game's units for this faction too. They make the base game's units, as in its own entry."""
+        return all(self.names.get(b) == b for b in item["builders"])
 
     def covered(self, entries):
         return {item["name"]: item for item in entries if self.builders(item)[1]}
@@ -65,11 +71,12 @@ class Faction:
             return None
         own = json.loads(json.dumps(item).replace(self.OWN, self.mark))
         own.update(name=self.tagged(own["name"]), builders=who)
+        names = {} if self.borrows(item) else self.names
         if "to_build" in own:
-            own["to_build"] = self.names[own["to_build"]]
+            own["to_build"] = names.get(own["to_build"], own["to_build"])
         for test in (test for group in own["build_conditions"] for test in group):
             if test["test_type"] == "CanFindPlaceToBuild":
-                test["string0"] = self.names.get(test["string0"], test["string0"])
+                test["string0"] = names.get(test["string0"], test["string0"])
         return own
 
     def part(self, own, base):

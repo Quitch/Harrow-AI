@@ -34,8 +34,8 @@ def row(series, game, types, build=""):
 
 
 def game_key(row):
-    """Everything about a game but its build, which the table keeps when the game's log is gone"""
-    return tuple(str(row[name]) for name in HEAD if name != "build")
+    """What identifies a game among those of a series, for keeping its build when the log is gone"""
+    return tuple(str(row[name]) for name in HEAD if name not in ("series", "type", "build"))
 
 
 def games(folder):
@@ -53,7 +53,6 @@ def main(names, out=OUT):
     if os.path.exists(out):
         with open(out, encoding="utf8", newline="") as f:
             rows = list(csv.DictReader(f))
-    builds = {game_key(r): r["build"] for r in rows if r.get("build")}
     root = os.path.realpath(os.path.join(WORK, "games"))
     for folder in (os.path.realpath(os.path.join(root, name)) for name in names):   # its own spelling, however it was typed
         series = os.path.relpath(folder, root).replace("\\", "/").removeprefix("exp-")
@@ -62,11 +61,13 @@ def main(names, out=OUT):
         played = [row(series, game, types, build) for game, build in games(folder)]
         if not played:
             sys.exit("no games in " + folder)
-        for r in played:
-            r["build"] = r["build"] or builds.get(game_key(r), "")
         if any(series.startswith(r["series"] + "/") for r in rows):
             sys.exit(series + " is part of a series that is in the table: collect that one")
-        rows = [r for r in rows if r["series"] != series and not r["series"].startswith(series + "/")] + played
+        old = [r for r in rows if (r["series"] + "/").startswith(series + "/")]
+        builds = {game_key(r): r["build"] for r in old if r.get("build")}
+        for r in played:
+            r["build"] = r["build"] or builds.get(game_key(r), "")
+        rows = [r for r in rows if r not in old] + played
     with open(out, "w", encoding="utf8", newline="") as f:
         writer = csv.DictWriter(f, HEAD, restval="", lineterminator="\n")
         writer.writeheader()
