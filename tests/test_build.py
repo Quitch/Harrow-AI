@@ -2,11 +2,10 @@ import json
 import os
 import tempfile
 import unittest
-from unittest import mock
 
 import build
 import races
-from conditions import HEAVY_WORKS, HOME_ARMY, WORKS, count, entry, metal_banked, ratio, rules
+from conditions import HEAVY_WORKS, HOME_ARMY, ORBITAL_FABBERS, WORKS, count, count_all, entry, metal_banked, ratio, rules
 
 ALL = "legion+bugs+exiles"
 EVERY_OPTION = {"crowd": "2", "gate_any": "2", "probe": "2", "calm": "250", "com_near": "45", "lend_com": "0.1", "orb_lead": "2"}
@@ -427,11 +426,16 @@ class Factions(unittest.TestCase):
         with self.assertRaises(SystemExit):
             make(races="bugs", more="Stalker:0.3")
 
-    def test_a_setting_that_the_base_games_entry_would_ignore(self):
-        """Exiles borrow the base game's orbital fabber, so its entries can't follow a setting for the Exiles alone. as_base names those that may stay"""
-        with self.assertRaisesRegex(SystemExit, "base game: Harrow Jig$"):
-            make(races=ALL, **{"exiles.gas": "0"})
-        make(races=ALL, gas="0")
+    def test_a_setting_for_a_borrowed_builder(self):
+        """Exiles borrow the base game's orbital fabber, so the Commander tells which of the two entries is whose"""
+        both, none = (named(make(races=ALL, **more)[1]) for more in ({}, {"exiles.gas": "0"}))
+        self.assertNotIn("Custom6", str(both["Jig"]))
+        self.assertNotIn("Ex Jig", {**both, **none})
+        self.assertTrue(all(group[-1] == count_all("Commander & Custom6", "<", 1) for group in none["Jig"]["build_conditions"]))
+        later = named(make(races=ALL, **{"exiles.gas": "3"})[1])
+        self.assertEqual(len(later["Ex Jig"]["build_conditions"]), len(later["Jig"]["build_conditions"]))
+        self.assertTrue(all(group[-1] == count_all("Commander & Custom6", ">=", 1) for group in later["Ex Jig"]["build_conditions"]))
+        self.assertEqual(later["Ex Jig"]["builders"], later["Jig"]["builders"])
 
     def test_the_exiles_name_their_advanced_extractor(self):
         units, fabbers = make(races=ALL)[:2]
@@ -468,13 +472,14 @@ class Factions(unittest.TestCase):
         self.assertNotIn("Firefly Late", named(make(eyes="2")[2]))
 
     def test_borrowed_orbital_fabbers_keep_the_base_games_entries(self):
-        """The Exiles use the base game's orbital fabber and have no quiet home. Only the entries named in as_base may differ from the base game's"""
-        fabbers = named(self.fabbers)
-        for name in races.RACES["exiles"]["as_base"]:
-            self.assertIn(name, fabbers)
-            self.assertNotIn("Ex " + name, fabbers)
-        with mock.patch.dict(races.RACES["exiles"], as_base=[]), self.assertRaisesRegex(SystemExit, "what it shares with the base game: Harrow Orbit"):
-            make(races="exiles")
+        """The Exiles use the base game's orbital fabber and have no quiet home, so their only one goes to a free planet at once. In a tree without them the base game's entries stay as they are"""
+        fabbers, without = named(self.fabbers), named(make(races="legion+bugs")[1])
+        trip = fabbers["Ex Orbit Trip"]["build_conditions"]
+        self.assertEqual([len(trip), len(fabbers["Orbit Trip"]["build_conditions"])], [1, 2])
+        self.assertNotIn(count(ORBITAL_FABBERS, ">=", 2), trip[0])
+        for name in ("Orbit Trip", "Vanguard Trip", "Orbit Assist"):
+            self.assertEqual([group[:-1] for group in fabbers[name]["build_conditions"]], without[name]["build_conditions"], name)
+        self.assertFalse({"Ex Vanguard Trip", "Ex Orbit Assist"} & set(fabbers))
 
     def test_every_faction_has_scouts(self):
         """The Bugs' air scout can't be built, so they need land scouts"""

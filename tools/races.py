@@ -10,7 +10,7 @@ import json
 import os
 import sys
 
-from conditions import ratio
+from conditions import count_all, ratio
 
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "races.json"), encoding="utf8") as table:
     RACES = json.load(table)
@@ -64,13 +64,27 @@ class Faction:
         if not who or covered:
             return None
         own = json.loads(json.dumps(item).replace(self.OWN, self.mark))
-        own.update(name=own["name"].replace("Harrow", "Harrow " + self.tag, 1), builders=who)
+        own.update(name=self.tagged(own["name"]), builders=who)
         if "to_build" in own:
             own["to_build"] = self.names[own["to_build"]]
         for test in (test for group in own["build_conditions"] for test in group):
             if test["test_type"] == "CanFindPlaceToBuild":
                 test["string0"] = self.names.get(test["string0"], test["string0"])
         return own
+
+    def part(self, own, base):
+        """A builder that the faction borrows matches the base game's entries too. Where the faction's settings differ there, the Commander tells whose
+        entry it is: the base game's leaves this faction out, and the faction's own comes back to be added."""
+        mine, theirs = self.covered(own), self.covered(base)
+        ours = "Commander & " + self.mark
+        for name, item in theirs.items():
+            if mine.get(name) != item:
+                item["build_conditions"] = [group + [count_all(ours, "<", 1)] for group in item["build_conditions"]]
+        return [{**item, "name": self.tagged(name), "build_conditions": [group + [count_all(ours, ">=", 1)] for group in item["build_conditions"]]}
+                for name, item in mine.items() if item != theirs.get(name)]
+
+    def tagged(self, name):
+        return name.replace("Harrow", "Harrow " + self.tag, 1)
 
     def more(self, units, factories, shares, support, full):
         """The units that have no counterpart in the base game. shares: {name: "below"} where it isn't the table's. support: tests for the ones marked so. full: for the other land units"""
@@ -96,12 +110,6 @@ def add(race, parts, units, fabbers, factories, shares, support, full):
     """Adds a faction to the lists. parts: what lists() gives for the faction's parameters. shares, support, and full: for its units with no counterpart"""
     own_units, own_fabbers, own_factories = parts[:3]
     faction = Faction(race, own_units, units)
-    as_base = {"Harrow " + name for name in RACES[race].get("as_base", ())}   # for units it borrows, it does without its own setting there
     for own, base in (own_fabbers, fabbers), (own_factories, factories):
-        mine, theirs = faction.covered(own), faction.covered(base)
-        changed = sorted(name for name in {*mine, *theirs} - as_base if mine.get(name) != theirs.get(name))
-        if changed:
-            sys.exit("a setting for %s changes what it shares with the base game: %s" % (race, ", ".join(changed)))
-    fabbers.extend(filter(None, map(faction.entry, own_fabbers)))
-    factories.extend(filter(None, map(faction.entry, own_factories)))
+        base.extend(faction.part(own, base) + [item for item in map(faction.entry, own) if item])
     factories.extend(faction.more(units, own_factories, shares, support, full))

@@ -385,6 +385,8 @@ class Records(unittest.TestCase):
             out = os.path.join(folder, "results.csv")
             quiet(collect.main, ["exp-c1/deep"], out)
             quiet(collect.main, ["exp-c1"], out)
+            os.remove(os.path.join(games.WORK, "games", "exp-c1", "one", "g", "stdout.txt"))
+            quiet(collect.main, ["exp-c1"], out)
             quiet(collect.main, ["./exp-c1/"], out)
             quiet(collect.main, [os.path.join(games.WORK, "games", "exp-c1")], out)
             for bad in ("c1", "exp-versions", "exp-others", "."):

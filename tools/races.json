@@ -223,7 +223,6 @@
   "exiles": {
     "mark": "Custom6",
     "tag": "Ex",
-    "as_base": ["Orbit Assist", "Orbit Trip", "Vanguard Trip"],
     "params": {
       "quiet_com": 0,
       "hold2": 0,
