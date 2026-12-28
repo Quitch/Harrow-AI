@@ -2553,6 +2553,33 @@ Roc 15 of 16, Hemlock 14.5, Scarred Sands 13.5, EVAK 12, Experiencia 10.5, Basil
 - **The two new settings don't do what they were made for.** `deep_first` and `adv_per` change neither the number of advanced extractors nor that of advanced factories at 900, 1,200, or 1,800 s by more than its standard error. So the order of those entries isn't what holds Legion's advanced economy back. Both stay in the generator, turned off.
 - Short and long games give 16 effects between them, so about one of two standard errors is expected by chance. Nothing is chosen by the last column.
 
+**All of Legion's Orbital games together** (440 games against Q-Uber on these eight maps: `l5`, fl7, `lb7`, fl9, `lb8`, and `lb8l`, with four games of each half of the last pair still missing): **62%**. EVAK-TWO is far below the rest:
+
+| Map | Score | Lost before 1,900 s | Lost later | Drawn |
+|---|---|---|---|---|
+| EVAK-TWO | 32% | 18 | 18 | 4 |
+| Basilica | 53% | 5 | 18 | 5 |
+| Experiencia | 60% | 2 | 15 | 10 |
+| EVAK | 62% | 7 | 10 | 6 |
+| Duelist System | 65% | 16 | 1 | 5 |
+| Scarred Sands | 69% | 7 | 9 | 3 |
+| Hemlock | 74% | 5 | 9 | 1 |
+| Roc | 82% | 4 | 6 | 0 |
+
+What each side buys in the 86 of them that Harrow loses after 1,900 s, in thousands of metal (what stands and what was lost, from the unit counts):
+
+| Seconds | All | Advanced extractors | Advanced factories | Land army, basic and advanced | Orbital units |
+|---|---|---|---|---|---|
+| 600 to 900 | 69 against 72 | 0.2 against 3.4 | 0.8 against 4.6 | 31 against 28 | 6 against 5 |
+| 900 to 1,200 | 94 against 112 | 2.1 against 9.8 | 4.3 against 11 | 48 against 46 | 6 against 8 |
+| 1,200 to 1,500 | 109 against 148 | 11 against 17 | 3.5 against 14 | 52 against 60 | 4 against 17 |
+| 1,500 to 1,800 | 138 against 192 | 18 against 20 | 6.5 against 14 | 69 against 77 | 4 against 32 |
+| 1,800 to 2,100 | 167 against 231 | 15 against 19 | 9.0 against 12 | 97 against 94 | 4 against 49 |
+
+- **Harrow wastes no metal.** Both sides spend 90 to 100% of what their extractors can bring, at any time, and Harrow has the higher income up to 1,800 s when all games are taken together. So it's about what is bought, not about power or idle builders.
+- **The five minutes from 600 s on make the difference.** Both spend the same. Q-Uber puts a ninth of it into advanced factories and extractors, and has the higher income from then on. Harrow's first advanced factory comes about 200 s later.
+- **In the 34 drawn games Harrow has the army and doesn't end the game:** from 1,500 to 2,400 s it buys land units for 126 to 220 thousand metal in every five minutes, and Q-Uber for 50 to 72. Q-Uber puts 20 to 32 thousand into orbital units instead, and Harrow 5.
+
 **Version lb8** is `lb7` with Legion's radars as released: `build.py races=legion+bugs guard_all=45`. It differs from `lb7` in one entry, "Harrow Lg Radar Field".
 
 ### The Bugs on Orbital maps
