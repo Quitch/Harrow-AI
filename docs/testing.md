@@ -2431,7 +2431,7 @@ With or without launchers, 12 of 22 leads of two to one in land army (60 thousan
 
 **What holds a lead up late.** Three rules of Harrow's own, and none needs the enemy:
 
-1. **The unit limit.** `ai_config.json` allows an army 4,000 mobile units, and at that number the factories build nothing at all: no fabber, no transport, and no missile. Harrow's land units had no limit of their own. In the two games with launchers on Duelist System one missile hit at 2,160 and 2,400 s, and the other launchers, seven and six in the end,
+1. **The unit limit.** `ai_config.json` allows an army 4,000 mobile units, and at that number the factories only replace what is lost, and fabbers, transports, and missiles have to share those places. Harrow's land units had no limit of their own. In the two games with launchers on Duelist System one missile hit at 2,160 and 2,400 s, and the other launchers, seven and six in the end,
    had none for the last 20 minutes, against an enemy with 34 and 21 units and no extractor. With both sides' Bugs, a launcher hits 2.8 times an hour below Q-Uber's own limit of 3,000 (96 launcher hours) and 0.3 times at it (19 hours). Harrow's hit 1.0 and 0.2 times (6 and 4 hours).
 2. **No fabbers for the transports.** The entry for land fabbers counts aircraft too, and where no metal spot is left five air fabbers fill it. At the end of all three games Harrow had 5 air fabbers and no basic land fabber, the only kind that a transport takes.
 3. **Transports that don't come back.** An empty transport stays where it unloaded. Four of them on the enemy's planet are the four that Harrow allows, so no more are built. The end of these games has four each, and a recording of b4 on the same map shows four empty ones over the enemy's planet.
