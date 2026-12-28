@@ -2219,6 +2219,26 @@ So the earlier tests of `air_fab=5` (-1.3% and -3%) and of an earlier air factor
 In six games of ten minutes each, with scouts and bombers behind the fabbers (`eyes_late=497 sting_pri=498`), the third air fabber came at 242 s, and with `air_fab=5` the fifth at 288 s. Before, only the first came by then.
 Harrow's lead in extractors at 360 s was 4.2 and 3.2, against 0.8 before, and at 600 s 2.3 and 5.7, against 2.5. That's too few games for more than this: the option does what it should. Series fe27 tests whether it wins games.
 
+**Series fe26** (Exiles, e14 with one half of the changes each; eight Land and eight Hybrid maps, up to 45 minutes): **58%** over 235 counted games, Land 63% and Hybrid 53%. The other 21 were stopped for memory in their first minute and a half.
+
+| Change | Settings | Score, ±6% | Land, ±9% | Hybrid, ±8% |
+|---|---|---|---|---|
+| More bot factories | `heavy=0.55` | +4% | +8% | +1% |
+| Fewer Cubs | `spark=0.15` | +4% | -1% | +9% |
+| The Bugs' settings for orbit and long games | `cross_in=1 quiet=0 umb=0 umb_max=0 umb_mex=30 sky=6 army_top=700 ferry_won=3 silo=8 silo_mex=40 guard_all=45` | +3% | +2% | +4% |
+| More naval factories when far behind at sea | `surge=1.5` | +1% | +2% | -1% |
+| A smaller share for helping | `lend=0.3` | -2% | -12% | +7% |
+| Attacks with fewer units | `att_mid=18 att_big=36` | -7% | -12% | -2% |
+| **More basic factories** | `fac_per_mex=0.4 fac_hot=0.8` | **-11%** | -14% | -7% |
+| **A bot factory first** | `first=bot` | **-23%** | -23% | -23% |
+
+- **A tank factory first is settled**, with both kinds of map saying the same. So is the number of basic factories: this series and fe24 together have it at -5%.
+- **`surge` doesn't do its job.** In the 123 games in which Q-Uber had a naval factory by 480 s, Harrow had 3.9 of them at 900 s with it and 3.7 without, and it was behind at sea as often (13 of 63 games, and 13 of 60). It stays off. Those games stay the ones that are lost: 15% and 23%.
+- `heavy=0.55` and `spark=0.15` go into the next series' base. Neither is clear by itself. But fe24 had fewer bot factories at -7%, and fe22 fewer Cubs at +9%, so both point the same way twice.
+- The settings for orbit do no harm on maps with one planet, so they go into the base too. The Orbital milestone needs them.
+
+**Series fe27** starts from there, with the new order in the air factory (`eyes_late=497 sting_pri=498 air_fab=5`), and tests the old order against it, an earlier air factory (`air_pri=872`), seven air fabbers, fewer land fabbers, no early bombers, more fighters, still more bot factories (`heavy=0.75`), and no Cubs.
+
 ### Legion on Orbital maps
 
 l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3

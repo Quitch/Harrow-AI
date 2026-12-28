@@ -6916,3 +6916,319 @@ ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Scarred Sands,orbital,0,win,12.9
 ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Scarred Sands,orbital,1,loss,16.8
 ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Scarred Sands,orbital,1,win,24.0
 ms-b6-bugs-qUber-bugs,b6@bugs,qUber@bugs,Scarred Sands,orbital,1,win,46.6
+fe26,fe26-x00001111@exiles,qUber@exiles,Canyon,land,0,loss,37.5
+fe26,fe26-x00001111@exiles,qUber@exiles,Fluviaat,land,1,win,24.8
+fe26,fe26-x00001111@exiles,qUber@exiles,Riptide,hybrid,0,win,22.1
+fe26,fe26-x00001111@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,21.5
+fe26,fe26-x00001111@exiles,qUber@exiles,Bayrange,hybrid,0,win,18.0
+fe26,fe26-x00001111@exiles,qUber@exiles,Castle,land,1,win,23.4
+fe26,fe26-x00001111@exiles,qUber@exiles,Shard,hybrid,1,win,13.7
+fe26,fe26-x00001111@exiles,qUber@exiles,Skaro,hybrid,0,win,21.4
+fe26,fe26-x00001111@exiles,qUber@exiles,Outreach,hybrid,1,win,19.6
+fe26,fe26-x00001111@exiles,qUber@exiles,Pacific,hybrid,0,win,7.6
+fe26,fe26-x00001111@exiles,qUber@exiles,Meso,hybrid,1,win,19.6
+fe26,fe26-x00001111@exiles,qUber@exiles,Haze,land,0,loss,20.9
+fe26,fe26-x00001111@exiles,qUber@exiles,Lost Temple,land,1,win,21.2
+fe26,fe26-x00001111@exiles,qUber@exiles,Rotunda,land,0,win,25.1
+fe26,fe26-x00001111@exiles,qUber@exiles,Maginot,land,1,win,24.6
+fe26,fe26-x00001111@exiles,qUber@exiles,Threshold,land,0,void,
+fe26,fe26-x00011000@exiles,qUber@exiles,Fluviaat,land,0,void,
+fe26,fe26-x00011000@exiles,qUber@exiles,Riptide,hybrid,1,win,22.4
+fe26,fe26-x00011000@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,40.4
+fe26,fe26-x00011000@exiles,qUber@exiles,Bayrange,hybrid,1,loss,28.3
+fe26,fe26-x00011000@exiles,qUber@exiles,Shard,hybrid,0,win,16.8
+fe26,fe26-x00011000@exiles,qUber@exiles,Castle,land,0,win,23.2
+fe26,fe26-x00011000@exiles,qUber@exiles,Skaro,hybrid,1,loss,29.0
+fe26,fe26-x00011000@exiles,qUber@exiles,Canyon,land,1,loss,39.5
+fe26,fe26-x00011000@exiles,qUber@exiles,Outreach,hybrid,0,loss,29.4
+fe26,fe26-x00011000@exiles,qUber@exiles,Pacific,hybrid,1,win,19.3
+fe26,fe26-x00011000@exiles,qUber@exiles,Meso,hybrid,0,loss,19.9
+fe26,fe26-x00011000@exiles,qUber@exiles,Haze,land,1,win,19.3
+fe26,fe26-x00011000@exiles,qUber@exiles,Lost Temple,land,0,win,25.9
+fe26,fe26-x00011000@exiles,qUber@exiles,Rotunda,land,1,win,20.8
+fe26,fe26-x00011000@exiles,qUber@exiles,Maginot,land,0,void,
+fe26,fe26-x00011000@exiles,qUber@exiles,Threshold,land,1,win,18.9
+fe26,fe26-x00100001@exiles,qUber@exiles,Fluviaat,land,0,win,24.0
+fe26,fe26-x00100001@exiles,qUber@exiles,Riptide,hybrid,1,win,14.6
+fe26,fe26-x00100001@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,11.9
+fe26,fe26-x00100001@exiles,qUber@exiles,Bayrange,hybrid,1,loss,20.6
+fe26,fe26-x00100001@exiles,qUber@exiles,Shard,hybrid,0,loss,29.5
+fe26,fe26-x00100001@exiles,qUber@exiles,Castle,land,0,win,21.9
+fe26,fe26-x00100001@exiles,qUber@exiles,Skaro,hybrid,1,loss,20.2
+fe26,fe26-x00100001@exiles,qUber@exiles,Outreach,hybrid,0,loss,18.7
+fe26,fe26-x00100001@exiles,qUber@exiles,Pacific,hybrid,1,loss,26.3
+fe26,fe26-x00100001@exiles,qUber@exiles,Meso,hybrid,0,loss,27.4
+fe26,fe26-x00100001@exiles,qUber@exiles,Canyon,land,1,win,21.3
+fe26,fe26-x00100001@exiles,qUber@exiles,Haze,land,1,win,16.7
+fe26,fe26-x00100001@exiles,qUber@exiles,Lost Temple,land,0,loss,40.2
+fe26,fe26-x00100001@exiles,qUber@exiles,Rotunda,land,1,loss,22.4
+fe26,fe26-x00100001@exiles,qUber@exiles,Maginot,land,0,void,
+fe26,fe26-x00100001@exiles,qUber@exiles,Threshold,land,1,loss,19.6
+fe26,fe26-x00110110@exiles,qUber@exiles,Fluviaat,land,1,loss,18.6
+fe26,fe26-x00110110@exiles,qUber@exiles,Riptide,hybrid,0,loss,20.9
+fe26,fe26-x00110110@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,17.8
+fe26,fe26-x00110110@exiles,qUber@exiles,Bayrange,hybrid,0,loss,35.3
+fe26,fe26-x00110110@exiles,qUber@exiles,Shard,hybrid,1,loss,15.8
+fe26,fe26-x00110110@exiles,qUber@exiles,Skaro,hybrid,0,win,25.1
+fe26,fe26-x00110110@exiles,qUber@exiles,Castle,land,1,win,14.3
+fe26,fe26-x00110110@exiles,qUber@exiles,Outreach,hybrid,1,loss,19.6
+fe26,fe26-x00110110@exiles,qUber@exiles,Pacific,hybrid,0,loss,23.4
+fe26,fe26-x00110110@exiles,qUber@exiles,Meso,hybrid,1,win,17.3
+fe26,fe26-x00110110@exiles,qUber@exiles,Haze,land,0,loss,34.4
+fe26,fe26-x00110110@exiles,qUber@exiles,Canyon,land,0,loss,31.6
+fe26,fe26-x00110110@exiles,qUber@exiles,Lost Temple,land,1,loss,17.3
+fe26,fe26-x00110110@exiles,qUber@exiles,Rotunda,land,0,loss,27.4
+fe26,fe26-x00110110@exiles,qUber@exiles,Maginot,land,1,loss,10.9
+fe26,fe26-x00110110@exiles,qUber@exiles,Threshold,land,0,void,
+fe26,fe26-x01000010@exiles,qUber@exiles,Threshold,land,1,loss,38.4
+fe26,fe26-x01000010@exiles,qUber@exiles,Fluviaat,land,0,loss,25.6
+fe26,fe26-x01000010@exiles,qUber@exiles,Riptide,hybrid,1,win,12.5
+fe26,fe26-x01000010@exiles,qUber@exiles,Fractured Islands,hybrid,0,loss,27.1
+fe26,fe26-x01000010@exiles,qUber@exiles,Bayrange,hybrid,1,loss,17.4
+fe26,fe26-x01000010@exiles,qUber@exiles,Shard,hybrid,0,win,25.7
+fe26,fe26-x01000010@exiles,qUber@exiles,Skaro,hybrid,1,loss,26.9
+fe26,fe26-x01000010@exiles,qUber@exiles,Castle,land,0,draw,45.0
+fe26,fe26-x01000010@exiles,qUber@exiles,Outreach,hybrid,0,win,19.6
+fe26,fe26-x01000010@exiles,qUber@exiles,Pacific,hybrid,1,loss,24.4
+fe26,fe26-x01000010@exiles,qUber@exiles,Meso,hybrid,0,loss,17.0
+fe26,fe26-x01000010@exiles,qUber@exiles,Haze,land,1,win,14.9
+fe26,fe26-x01000010@exiles,qUber@exiles,Canyon,land,1,loss,33.0
+fe26,fe26-x01000010@exiles,qUber@exiles,Lost Temple,land,0,win,15.9
+fe26,fe26-x01000010@exiles,qUber@exiles,Rotunda,land,1,draw,45.0
+fe26,fe26-x01000010@exiles,qUber@exiles,Maginot,land,0,win,26.8
+fe26,fe26-x01010101@exiles,qUber@exiles,Threshold,land,0,void,
+fe26,fe26-x01010101@exiles,qUber@exiles,Fluviaat,land,1,win,16.0
+fe26,fe26-x01010101@exiles,qUber@exiles,Riptide,hybrid,0,loss,24.9
+fe26,fe26-x01010101@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,16.2
+fe26,fe26-x01010101@exiles,qUber@exiles,Bayrange,hybrid,0,win,26.1
+fe26,fe26-x01010101@exiles,qUber@exiles,Shard,hybrid,1,win,13.8
+fe26,fe26-x01010101@exiles,qUber@exiles,Skaro,hybrid,0,void,
+fe26,fe26-x01010101@exiles,qUber@exiles,Outreach,hybrid,1,win,17.9
+fe26,fe26-x01010101@exiles,qUber@exiles,Castle,land,1,win,27.2
+fe26,fe26-x01010101@exiles,qUber@exiles,Pacific,hybrid,0,win,14.8
+fe26,fe26-x01010101@exiles,qUber@exiles,Meso,hybrid,1,win,19.2
+fe26,fe26-x01010101@exiles,qUber@exiles,Haze,land,0,win,14.3
+fe26,fe26-x01010101@exiles,qUber@exiles,Lost Temple,land,1,win,15.1
+fe26,fe26-x01010101@exiles,qUber@exiles,Canyon,land,0,draw,45.0
+fe26,fe26-x01010101@exiles,qUber@exiles,Rotunda,land,0,win,20.8
+fe26,fe26-x01010101@exiles,qUber@exiles,Maginot,land,1,void,
+fe26,fe26-x01101100@exiles,qUber@exiles,Threshold,land,0,void,
+fe26,fe26-x01101100@exiles,qUber@exiles,Fluviaat,land,1,win,20.4
+fe26,fe26-x01101100@exiles,qUber@exiles,Riptide,hybrid,0,win,18.0
+fe26,fe26-x01101100@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,13.5
+fe26,fe26-x01101100@exiles,qUber@exiles,Bayrange,hybrid,0,loss,17.5
+fe26,fe26-x01101100@exiles,qUber@exiles,Shard,hybrid,1,win,20.4
+fe26,fe26-x01101100@exiles,qUber@exiles,Skaro,hybrid,0,void,
+fe26,fe26-x01101100@exiles,qUber@exiles,Outreach,hybrid,1,loss,14.6
+fe26,fe26-x01101100@exiles,qUber@exiles,Castle,land,1,win,26.7
+fe26,fe26-x01101100@exiles,qUber@exiles,Pacific,hybrid,0,win,24.6
+fe26,fe26-x01101100@exiles,qUber@exiles,Meso,hybrid,1,loss,24.7
+fe26,fe26-x01101100@exiles,qUber@exiles,Haze,land,0,win,19.9
+fe26,fe26-x01101100@exiles,qUber@exiles,Lost Temple,land,1,win,26.4
+fe26,fe26-x01101100@exiles,qUber@exiles,Canyon,land,0,win,28.4
+fe26,fe26-x01101100@exiles,qUber@exiles,Rotunda,land,0,loss,20.9
+fe26,fe26-x01101100@exiles,qUber@exiles,Maginot,land,1,void,
+fe26,fe26-x01111011@exiles,qUber@exiles,Threshold,land,1,void,
+fe26,fe26-x01111011@exiles,qUber@exiles,Fluviaat,land,0,loss,16.4
+fe26,fe26-x01111011@exiles,qUber@exiles,Riptide,hybrid,1,win,13.6
+fe26,fe26-x01111011@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,12.9
+fe26,fe26-x01111011@exiles,qUber@exiles,Bayrange,hybrid,1,loss,35.2
+fe26,fe26-x01111011@exiles,qUber@exiles,Shard,hybrid,0,loss,19.3
+fe26,fe26-x01111011@exiles,qUber@exiles,Skaro,hybrid,1,win,20.4
+fe26,fe26-x01111011@exiles,qUber@exiles,Outreach,hybrid,0,loss,16.3
+fe26,fe26-x01111011@exiles,qUber@exiles,Pacific,hybrid,1,loss,13.2
+fe26,fe26-x01111011@exiles,qUber@exiles,Castle,land,0,win,27.1
+fe26,fe26-x01111011@exiles,qUber@exiles,Meso,hybrid,0,loss,15.8
+fe26,fe26-x01111011@exiles,qUber@exiles,Haze,land,1,win,14.3
+fe26,fe26-x01111011@exiles,qUber@exiles,Lost Temple,land,0,loss,19.5
+fe26,fe26-x01111011@exiles,qUber@exiles,Rotunda,land,1,win,35.7
+fe26,fe26-x01111011@exiles,qUber@exiles,Canyon,land,1,win,21.9
+fe26,fe26-x01111011@exiles,qUber@exiles,Maginot,land,0,loss,24.6
+fe26,fe26-x10000100@exiles,qUber@exiles,Threshold,land,1,win,16.5
+fe26,fe26-x10000100@exiles,qUber@exiles,Fluviaat,land,0,win,29.6
+fe26,fe26-x10000100@exiles,qUber@exiles,Riptide,hybrid,1,loss,27.7
+fe26,fe26-x10000100@exiles,qUber@exiles,Fractured Islands,hybrid,0,loss,21.9
+fe26,fe26-x10000100@exiles,qUber@exiles,Bayrange,hybrid,1,win,13.7
+fe26,fe26-x10000100@exiles,qUber@exiles,Shard,hybrid,0,win,24.4
+fe26,fe26-x10000100@exiles,qUber@exiles,Skaro,hybrid,1,win,39.4
+fe26,fe26-x10000100@exiles,qUber@exiles,Outreach,hybrid,0,win,21.6
+fe26,fe26-x10000100@exiles,qUber@exiles,Pacific,hybrid,1,win,9.6
+fe26,fe26-x10000100@exiles,qUber@exiles,Meso,hybrid,0,loss,16.8
+fe26,fe26-x10000100@exiles,qUber@exiles,Castle,land,0,win,32.2
+fe26,fe26-x10000100@exiles,qUber@exiles,Haze,land,1,win,15.6
+fe26,fe26-x10000100@exiles,qUber@exiles,Lost Temple,land,0,win,20.1
+fe26,fe26-x10000100@exiles,qUber@exiles,Rotunda,land,1,win,18.8
+fe26,fe26-x10000100@exiles,qUber@exiles,Maginot,land,0,void,
+fe26,fe26-x10000100@exiles,qUber@exiles,Canyon,land,1,loss,37.4
+fe26,fe26-x10010011@exiles,qUber@exiles,Threshold,land,0,void,
+fe26,fe26-x10010011@exiles,qUber@exiles,Fluviaat,land,1,win,18.1
+fe26,fe26-x10010011@exiles,qUber@exiles,Riptide,hybrid,0,loss,22.0
+fe26,fe26-x10010011@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,19.6
+fe26,fe26-x10010011@exiles,qUber@exiles,Bayrange,hybrid,0,win,22.3
+fe26,fe26-x10010011@exiles,qUber@exiles,Shard,hybrid,1,win,22.6
+fe26,fe26-x10010011@exiles,qUber@exiles,Skaro,hybrid,0,draw,45.0
+fe26,fe26-x10010011@exiles,qUber@exiles,Outreach,hybrid,1,loss,18.1
+fe26,fe26-x10010011@exiles,qUber@exiles,Pacific,hybrid,0,win,8.3
+fe26,fe26-x10010011@exiles,qUber@exiles,Meso,hybrid,1,loss,21.0
+fe26,fe26-x10010011@exiles,qUber@exiles,Castle,land,1,win,17.8
+fe26,fe26-x10010011@exiles,qUber@exiles,Haze,land,0,loss,27.0
+fe26,fe26-x10010011@exiles,qUber@exiles,Lost Temple,land,1,win,20.6
+fe26,fe26-x10010011@exiles,qUber@exiles,Rotunda,land,0,win,19.6
+fe26,fe26-x10010011@exiles,qUber@exiles,Maginot,land,1,win,16.1
+fe26,fe26-x10010011@exiles,qUber@exiles,Canyon,land,0,win,20.9
+fe26,fe26-x10101010@exiles,qUber@exiles,Threshold,land,0,win,18.9
+fe26,fe26-x10101010@exiles,qUber@exiles,Canyon,land,0,win,37.6
+fe26,fe26-x10101010@exiles,qUber@exiles,Fluviaat,land,1,loss,36.9
+fe26,fe26-x10101010@exiles,qUber@exiles,Riptide,hybrid,0,loss,17.2
+fe26,fe26-x10101010@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,20.2
+fe26,fe26-x10101010@exiles,qUber@exiles,Bayrange,hybrid,0,win,33.6
+fe26,fe26-x10101010@exiles,qUber@exiles,Shard,hybrid,1,win,13.8
+fe26,fe26-x10101010@exiles,qUber@exiles,Skaro,hybrid,0,win,24.1
+fe26,fe26-x10101010@exiles,qUber@exiles,Outreach,hybrid,1,loss,14.2
+fe26,fe26-x10101010@exiles,qUber@exiles,Pacific,hybrid,0,loss,13.8
+fe26,fe26-x10101010@exiles,qUber@exiles,Meso,hybrid,1,loss,22.7
+fe26,fe26-x10101010@exiles,qUber@exiles,Castle,land,1,win,13.7
+fe26,fe26-x10101010@exiles,qUber@exiles,Haze,land,0,win,18.2
+fe26,fe26-x10101010@exiles,qUber@exiles,Lost Temple,land,1,win,18.5
+fe26,fe26-x10101010@exiles,qUber@exiles,Rotunda,land,0,loss,25.8
+fe26,fe26-x10101010@exiles,qUber@exiles,Maginot,land,1,loss,13.9
+fe26,fe26-x10111101@exiles,qUber@exiles,Threshold,land,1,void,
+fe26,fe26-x10111101@exiles,qUber@exiles,Canyon,land,1,loss,37.4
+fe26,fe26-x10111101@exiles,qUber@exiles,Fluviaat,land,0,win,23.9
+fe26,fe26-x10111101@exiles,qUber@exiles,Riptide,hybrid,1,loss,32.4
+fe26,fe26-x10111101@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,15.7
+fe26,fe26-x10111101@exiles,qUber@exiles,Bayrange,hybrid,1,loss,23.2
+fe26,fe26-x10111101@exiles,qUber@exiles,Shard,hybrid,0,win,26.3
+fe26,fe26-x10111101@exiles,qUber@exiles,Skaro,hybrid,1,loss,23.7
+fe26,fe26-x10111101@exiles,qUber@exiles,Outreach,hybrid,0,win,23.9
+fe26,fe26-x10111101@exiles,qUber@exiles,Pacific,hybrid,1,loss,23.4
+fe26,fe26-x10111101@exiles,qUber@exiles,Meso,hybrid,0,loss,21.5
+fe26,fe26-x10111101@exiles,qUber@exiles,Castle,land,0,loss,32.9
+fe26,fe26-x10111101@exiles,qUber@exiles,Haze,land,1,loss,18.1
+fe26,fe26-x10111101@exiles,qUber@exiles,Lost Temple,land,0,loss,32.9
+fe26,fe26-x10111101@exiles,qUber@exiles,Rotunda,land,1,loss,20.7
+fe26,fe26-x10111101@exiles,qUber@exiles,Maginot,land,0,loss,31.9
+fe26,fe26-x11001001@exiles,qUber@exiles,Threshold,land,0,void,
+fe26,fe26-x11001001@exiles,qUber@exiles,Fluviaat,land,1,win,21.1
+fe26,fe26-x11001001@exiles,qUber@exiles,Canyon,land,0,loss,32.8
+fe26,fe26-x11001001@exiles,qUber@exiles,Riptide,hybrid,0,loss,29.8
+fe26,fe26-x11001001@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,30.9
+fe26,fe26-x11001001@exiles,qUber@exiles,Bayrange,hybrid,0,win,15.8
+fe26,fe26-x11001001@exiles,qUber@exiles,Shard,hybrid,1,win,20.3
+fe26,fe26-x11001001@exiles,qUber@exiles,Skaro,hybrid,0,loss,21.0
+fe26,fe26-x11001001@exiles,qUber@exiles,Outreach,hybrid,1,win,18.3
+fe26,fe26-x11001001@exiles,qUber@exiles,Pacific,hybrid,0,win,14.8
+fe26,fe26-x11001001@exiles,qUber@exiles,Meso,hybrid,1,win,32.5
+fe26,fe26-x11001001@exiles,qUber@exiles,Castle,land,1,win,18.6
+fe26,fe26-x11001001@exiles,qUber@exiles,Haze,land,0,win,21.0
+fe26,fe26-x11001001@exiles,qUber@exiles,Lost Temple,land,1,win,20.0
+fe26,fe26-x11001001@exiles,qUber@exiles,Rotunda,land,0,win,28.9
+fe26,fe26-x11001001@exiles,qUber@exiles,Maginot,land,1,win,20.4
+fe26,fe26-x11011110@exiles,qUber@exiles,Threshold,land,1,void,
+fe26,fe26-x11011110@exiles,qUber@exiles,Fluviaat,land,0,win,19.9
+fe26,fe26-x11011110@exiles,qUber@exiles,Canyon,land,1,loss,25.4
+fe26,fe26-x11011110@exiles,qUber@exiles,Riptide,hybrid,1,win,15.6
+fe26,fe26-x11011110@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,19.8
+fe26,fe26-x11011110@exiles,qUber@exiles,Bayrange,hybrid,1,loss,17.2
+fe26,fe26-x11011110@exiles,qUber@exiles,Shard,hybrid,0,win,39.3
+fe26,fe26-x11011110@exiles,qUber@exiles,Skaro,hybrid,1,win,23.4
+fe26,fe26-x11011110@exiles,qUber@exiles,Outreach,hybrid,0,loss,21.5
+fe26,fe26-x11011110@exiles,qUber@exiles,Pacific,hybrid,1,loss,18.3
+fe26,fe26-x11011110@exiles,qUber@exiles,Meso,hybrid,0,loss,21.8
+fe26,fe26-x11011110@exiles,qUber@exiles,Castle,land,0,loss,26.3
+fe26,fe26-x11011110@exiles,qUber@exiles,Haze,land,1,win,16.5
+fe26,fe26-x11011110@exiles,qUber@exiles,Lost Temple,land,0,win,17.3
+fe26,fe26-x11011110@exiles,qUber@exiles,Rotunda,land,1,loss,44.1
+fe26,fe26-x11011110@exiles,qUber@exiles,Maginot,land,0,void,
+fe26,fe26-x11100111@exiles,qUber@exiles,Threshold,land,1,loss,15.8
+fe26,fe26-x11100111@exiles,qUber@exiles,Fluviaat,land,0,loss,23.9
+fe26,fe26-x11100111@exiles,qUber@exiles,Riptide,hybrid,1,loss,15.6
+fe26,fe26-x11100111@exiles,qUber@exiles,Canyon,land,1,win,17.5
+fe26,fe26-x11100111@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,22.1
+fe26,fe26-x11100111@exiles,qUber@exiles,Bayrange,hybrid,1,loss,27.0
+fe26,fe26-x11100111@exiles,qUber@exiles,Shard,hybrid,0,loss,17.3
+fe26,fe26-x11100111@exiles,qUber@exiles,Skaro,hybrid,1,win,31.5
+fe26,fe26-x11100111@exiles,qUber@exiles,Outreach,hybrid,0,loss,15.9
+fe26,fe26-x11100111@exiles,qUber@exiles,Pacific,hybrid,1,loss,23.9
+fe26,fe26-x11100111@exiles,qUber@exiles,Meso,hybrid,0,loss,15.4
+fe26,fe26-x11100111@exiles,qUber@exiles,Castle,land,0,win,21.1
+fe26,fe26-x11100111@exiles,qUber@exiles,Haze,land,1,loss,22.6
+fe26,fe26-x11100111@exiles,qUber@exiles,Lost Temple,land,0,win,15.8
+fe26,fe26-x11100111@exiles,qUber@exiles,Rotunda,land,1,win,16.3
+fe26,fe26-x11100111@exiles,qUber@exiles,Maginot,land,0,void,
+fe26,fe26-x11110000@exiles,qUber@exiles,Threshold,land,0,void,
+fe26,fe26-x11110000@exiles,qUber@exiles,Fluviaat,land,1,win,20.6
+fe26,fe26-x11110000@exiles,qUber@exiles,Riptide,hybrid,0,win,15.0
+fe26,fe26-x11110000@exiles,qUber@exiles,Fractured Islands,hybrid,1,loss,19.9
+fe26,fe26-x11110000@exiles,qUber@exiles,Canyon,land,0,draw,45.0
+fe26,fe26-x11110000@exiles,qUber@exiles,Bayrange,hybrid,0,loss,23.2
+fe26,fe26-x11110000@exiles,qUber@exiles,Shard,hybrid,1,win,14.4
+fe26,fe26-x11110000@exiles,qUber@exiles,Skaro,hybrid,0,win,23.9
+fe26,fe26-x11110000@exiles,qUber@exiles,Outreach,hybrid,1,win,31.7
+fe26,fe26-x11110000@exiles,qUber@exiles,Pacific,hybrid,0,win,22.2
+fe26,fe26-x11110000@exiles,qUber@exiles,Meso,hybrid,1,loss,20.0
+fe26,fe26-x11110000@exiles,qUber@exiles,Castle,land,1,win,18.9
+fe26,fe26-x11110000@exiles,qUber@exiles,Haze,land,0,win,15.0
+fe26,fe26-x11110000@exiles,qUber@exiles,Lost Temple,land,1,win,16.4
+fe26,fe26-x11110000@exiles,qUber@exiles,Rotunda,land,0,loss,40.5
+fe26,fe26-x11110000@exiles,qUber@exiles,Maginot,land,1,void,
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Angel's Causeway,hybrid,0,win,15.3
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Angel's Causeway,hybrid,1,win,21.2
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Aquilaris,hybrid,0,win,17.1
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Aquilaris,hybrid,1,win,18.3
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Basin,hybrid,0,win,19.4
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Basin,hybrid,1,win,14.1
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Canals,hybrid,0,win,14.4
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Canals,hybrid,1,win,21.1
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Clutch,hybrid,0,win,26.9
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Clutch,hybrid,1,win,29.2
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Diahydri,hybrid,0,loss,11.5
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Diahydri,hybrid,1,loss,16.5
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Disparity,hybrid,0,win,24.0
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Disparity,hybrid,1,win,23.9
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Hopper,hybrid,0,win,15.1
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Hopper,hybrid,1,win,12.0
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Nogolia,hybrid,0,win,16.8
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Nogolia,hybrid,1,win,15.8
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Pier,hybrid,0,win,16.2
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Pier,hybrid,1,win,23.5
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,A-SAT,land,0,win,16.6
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,A-SAT,land,1,win,10.2
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Alloy,land,0,win,19.9
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Alloy,land,1,win,21.5
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Bulkhead,land,0,win,20.4
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Bulkhead,land,1,win,22.8
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,District,land,0,loss,24.9
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,District,land,1,win,11.0
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Echo,land,0,win,18.0
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Echo,land,1,win,15.9
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Niflhel,land,0,win,15.9
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Niflhel,land,1,loss,21.6
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Plenty,land,0,win,12.8
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Plenty,land,1,win,23.9
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Surface,land,0,win,16.0
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Surface,land,1,win,18.8
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,The Ardennes,land,0,win,15.9
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,The Ardennes,land,1,win,14.0
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,The Marne,land,0,win,16.7
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,The Marne,land,1,win,19.3
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Backbone,orbital,0,loss,50.3
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Backbone,orbital,1,loss,16.3
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Current,orbital,0,win,9.3
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Current,orbital,1,loss,37.2
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Fulcrum,orbital,0,win,49.9
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Fulcrum,orbital,1,win,42.8
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,PAX Frontier,orbital,0,win,14.3
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,PAX Frontier,orbital,1,win,19.0
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Riddler,orbital,0,win,13.1
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Riddler,orbital,1,loss,27.6
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Shackle,orbital,0,win,13.8
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Shackle,orbital,1,win,26.0
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Snowball,orbital,0,win,25.7
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Snowball,orbital,1,win,15.9
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Tempo,orbital,0,loss,19.5
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Tempo,orbital,1,win,33.9
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Trench,orbital,0,loss,24.8
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Trench,orbital,1,draw,60.0
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Ulmost,orbital,0,win,11.7
+ct-lb6-bugs-qUber-bugs,lb6@bugs,qUber@bugs,Ulmost,orbital,1,win,43.9
