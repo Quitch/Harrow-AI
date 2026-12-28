@@ -2232,7 +2232,7 @@ Harrow's lead in extractors at 360 s was 4.2 and 3.2, against 0.8 before, and at
 | **More basic factories** | `fac_per_mex=0.4 fac_hot=0.8` | **-11%** | -14% | -7% |
 | **A bot factory first** | `first=bot` | **-23%** | -23% | -23% |
 
-- **A tank factory first is settled**, with both kinds of map saying the same. So is the number of basic factories: this series and fe24 together have it at -5%.
+- **A tank factory first is settled**, with both kinds of map saying the same. More basic factories don't pay either: this series and fe24 together have them at -6% ±5.
 - **`surge` doesn't do its job.** In the 123 games in which Q-Uber had a naval factory by 480 s, Harrow had 3.9 of them at 900 s with it and 3.7 without, and it was behind at sea as often (13 of 63 games, and 13 of 60). It stays off. Those games stay the ones that are lost: 15% and 23%.
 - `heavy=0.55` and `spark=0.15` go into the next series' base. Neither is clear by itself. But fe24 had fewer bot factories at -7%, and fe22 fewer Cubs at +9%, so both point the same way twice.
 - The settings for orbit do no harm on maps with one planet, so they go into the base too. The Orbital milestone needs them.
