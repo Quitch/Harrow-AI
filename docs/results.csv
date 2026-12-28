@@ -7918,6 +7918,30 @@ ms-e15-exiles-qUber-exiles,e15@exiles,qUber@exiles,Skaro,hybrid,1,loss,29.9,1247
 ms-e15-exiles-qUber-exiles,e15@exiles,qUber@exiles,Skaro,hybrid,1,loss,31.8,124758
 ms-e15-exiles-qUber-exiles,e15@exiles,qUber@exiles,Castle,land,1,win,16.5,124758
 ms-e15-exiles-qUber-exiles,e15@exiles,qUber@exiles,Haze,land,1,win,13.8,124758
+smoke-761,e15@exiles,Absurd@exiles,Basilica,orbital,0,win,26.9,124761
+smoke-761,e15@exiles,Absurd@exiles,Haze,land,0,win,18.5,124761
+smoke-761,e15@exiles,qUber@exiles,Haze,land,0,win,15.9,124761
+smoke-761,e15@exiles,qUber@exiles,Basilica,orbital,0,win,15.5,124761
+smoke-761,lb6,Absurd,Basilica,orbital,0,win,19.5,124761
+smoke-761,lb6,Absurd,Haze,land,0,win,12.7,124761
+smoke-761,lb6@bugs,Absurd@bugs,Basilica,orbital,0,win,15.2,124761
+smoke-761,lb6@bugs,Absurd@bugs,Haze,land,0,win,11.7,124761
+smoke-761,lb6@bugs,qUber@bugs,Haze,land,0,win,13.7,124761
+smoke-761,lb6@bugs,qUber@bugs,Basilica,orbital,0,loss,36.5,124761
+smoke-761,lb6@legion,Absurd@legion,Basilica,orbital,0,win,19.1,124761
+smoke-761,lb6@legion,Absurd@legion,Haze,land,0,win,12.0,124761
+smoke-761,lb6@legion,qUber@legion,Haze,land,0,win,11.8,124761
+smoke-761,lb6@legion,qUber@legion,Basilica,orbital,0,win,25.4,124761
+smoke-761,lb6,qUber,Haze,land,0,win,13.1,124761
+smoke-761,lb6,qUber,Basilica,orbital,0,win,25.7,124761
+smoke-758,e15@exiles,qUber@exiles,Basilica,orbital,0,void,,124758
+smoke-758,e15@exiles,qUber@exiles,Haze,land,0,win,13.3,124758
+smoke-758,lb6@bugs,qUber@bugs,Haze,land,0,win,19.2,124758
+smoke-758,lb6@bugs,qUber@bugs,Basilica,orbital,0,win,15.6,124758
+smoke-758,lb6@legion,qUber@legion,Basilica,orbital,0,loss,25.4,124758
+smoke-758,lb6@legion,qUber@legion,Haze,land,0,win,15.2,124758
+smoke-758,lb6,qUber,Haze,land,0,win,17.6,124758
+smoke-758,lb6,qUber,Basilica,orbital,0,loss,27.0,124758
 ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Amplus,hybrid,0,loss,13.7,124761
 ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Amplus,hybrid,0,win,30.2,124761
 ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Amplus,hybrid,1,win,16.9,124761
@@ -8015,31 +8039,92 @@ ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Turnpike,land,1,loss,31.2,124
 ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Undergrowth,land,0,win,15.5,124761
 ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Undergrowth,land,1,win,12.2,124761
 ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Basilica,orbital,0,win,26.1,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Basilica,orbital,0,loss,53.5,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Basilica,orbital,0,loss,27.6,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Basilica,orbital,1,loss,45.5,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Basilica,orbital,1,loss,34.3,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Basilica,orbital,1,win,20.5,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Duelist System,orbital,0,draw,60.0,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Duelist System,orbital,0,loss,13.7,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Duelist System,orbital,0,loss,28.2,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Duelist System,orbital,1,win,24.8,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Duelist System,orbital,1,loss,16.8,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Duelist System,orbital,1,win,17.2,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,EVAK,orbital,0,win,25.3,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,EVAK,orbital,0,win,21.3,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,EVAK,orbital,0,win,18.3,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,EVAK,orbital,1,loss,54.5,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,EVAK,orbital,1,loss,47.6,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,EVAK,orbital,1,loss,18.4,124761
 ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,EVAK-TWO,orbital,0,loss,39.2,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,EVAK-TWO,orbital,0,win,22.7,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,EVAK-TWO,orbital,0,loss,38.7,124761
 ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,EVAK-TWO,orbital,1,loss,15.5,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,EVAK-TWO,orbital,1,win,25.9,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,EVAK-TWO,orbital,1,loss,37.7,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Experiencia,orbital,0,loss,53.6,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Experiencia,orbital,0,loss,44.6,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Experiencia,orbital,0,win,19.0,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Experiencia,orbital,1,win,49.3,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Experiencia,orbital,1,draw,60.0,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Experiencia,orbital,1,win,20.6,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Hemlock,orbital,0,win,51.4,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Hemlock,orbital,0,loss,26.1,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Hemlock,orbital,0,win,28.8,124761
 ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Hemlock,orbital,1,win,15.5,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Hemlock,orbital,1,win,24.3,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Hemlock,orbital,1,loss,41.5,124761
 ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Roc,orbital,0,loss,16.5,124761
-smoke-761,e15@exiles,Absurd@exiles,Basilica,orbital,0,win,26.9,124761
-smoke-761,e15@exiles,Absurd@exiles,Haze,land,0,win,18.5,124761
-smoke-761,e15@exiles,qUber@exiles,Haze,land,0,win,15.9,124761
-smoke-761,e15@exiles,qUber@exiles,Basilica,orbital,0,win,15.5,124761
-smoke-761,lb6,Absurd,Basilica,orbital,0,win,19.5,124761
-smoke-761,lb6,Absurd,Haze,land,0,win,12.7,124761
-smoke-761,lb6@bugs,Absurd@bugs,Basilica,orbital,0,win,15.2,124761
-smoke-761,lb6@bugs,Absurd@bugs,Haze,land,0,win,11.7,124761
-smoke-761,lb6@bugs,qUber@bugs,Haze,land,0,win,13.7,124761
-smoke-761,lb6@bugs,qUber@bugs,Basilica,orbital,0,loss,36.5,124761
-smoke-761,lb6@legion,Absurd@legion,Basilica,orbital,0,win,19.1,124761
-smoke-761,lb6@legion,Absurd@legion,Haze,land,0,win,12.0,124761
-smoke-761,lb6@legion,qUber@legion,Haze,land,0,win,11.8,124761
-smoke-761,lb6@legion,qUber@legion,Basilica,orbital,0,win,25.4,124761
-smoke-761,lb6,qUber,Haze,land,0,win,13.1,124761
-smoke-761,lb6,qUber,Basilica,orbital,0,win,25.7,124761
-smoke-758,e15@exiles,qUber@exiles,Basilica,orbital,0,void,,124758
-smoke-758,e15@exiles,qUber@exiles,Haze,land,0,win,13.3,124758
-smoke-758,lb6@bugs,qUber@bugs,Haze,land,0,win,19.2,124758
-smoke-758,lb6@bugs,qUber@bugs,Basilica,orbital,0,win,15.6,124758
-smoke-758,lb6@legion,qUber@legion,Basilica,orbital,0,loss,25.4,124758
-smoke-758,lb6@legion,qUber@legion,Haze,land,0,win,15.2,124758
-smoke-758,lb6,qUber,Haze,land,0,win,17.6,124758
-smoke-758,lb6,qUber,Basilica,orbital,0,loss,27.0,124758
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Roc,orbital,0,win,19.7,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Roc,orbital,0,win,13.5,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Roc,orbital,1,win,20.5,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Roc,orbital,1,win,15.7,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Roc,orbital,1,win,21.7,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Scarred Sands,orbital,0,loss,48.2,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Scarred Sands,orbital,0,loss,18.4,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Scarred Sands,orbital,0,win,23.1,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Scarred Sands,orbital,1,loss,21.9,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Scarred Sands,orbital,1,loss,31.3,124761
+ms-lb7-legion-qUber-legion,lb7@legion,qUber@legion,Scarred Sands,orbital,1,win,26.1,124761
+ct-lb7-qUber,lb7,qUber,Angel's Causeway,hybrid,0,win,20.1,124761
+ct-lb7-qUber,lb7,qUber,Angel's Causeway,hybrid,1,win,15.7,124761
+ct-lb7-qUber,lb7,qUber,Aquilaris,hybrid,0,loss,19.4,124761
+ct-lb7-qUber,lb7,qUber,Aquilaris,hybrid,1,win,13.3,124761
+ct-lb7-qUber,lb7,qUber,Basin,hybrid,0,win,12.8,124761
+ct-lb7-qUber,lb7,qUber,Basin,hybrid,1,loss,23.5,124761
+ct-lb7-qUber,lb7,qUber,Canals,hybrid,0,loss,21.9,124761
+ct-lb7-qUber,lb7,qUber,Canals,hybrid,1,win,19.8,124761
+ct-lb7-qUber,lb7,qUber,Clutch,hybrid,0,win,30.8,124761
+ct-lb7-qUber,lb7,qUber,Clutch,hybrid,1,win,25.1,124761
+ct-lb7-qUber,lb7,qUber,Diahydri,hybrid,0,win,24.7,124761
+ct-lb7-qUber,lb7,qUber,Diahydri,hybrid,1,loss,20.1,124761
+ct-lb7-qUber,lb7,qUber,Disparity,hybrid,0,win,49.0,124761
+ct-lb7-qUber,lb7,qUber,Disparity,hybrid,1,loss,57.3,124761
+ct-lb7-qUber,lb7,qUber,Hopper,hybrid,0,win,18.0,124761
+ct-lb7-qUber,lb7,qUber,Hopper,hybrid,1,loss,25.9,124761
+ct-lb7-qUber,lb7,qUber,Nogolia,hybrid,0,loss,11.7,124761
+ct-lb7-qUber,lb7,qUber,Nogolia,hybrid,1,win,15.3,124761
+ct-lb7-qUber,lb7,qUber,Pier,hybrid,0,win,15.5,124761
+ct-lb7-qUber,lb7,qUber,Pier,hybrid,1,win,14.2,124761
+ct-lb7-qUber,lb7,qUber,A-SAT,land,0,win,10.4,124761
+ct-lb7-qUber,lb7,qUber,A-SAT,land,1,loss,22.0,124761
+ct-lb7-qUber,lb7,qUber,Alloy,land,0,loss,48.4,124761
+ct-lb7-qUber,lb7,qUber,Alloy,land,1,win,17.8,124761
+ct-lb7-qUber,lb7,qUber,Bulkhead,land,0,win,15.1,124761
+ct-lb7-qUber,lb7,qUber,Bulkhead,land,1,win,17.1,124761
+ct-lb7-qUber,lb7,qUber,District,land,0,win,15.3,124761
+ct-lb7-qUber,lb7,qUber,District,land,1,win,18.8,124761
+ct-lb7-qUber,lb7,qUber,Echo,land,0,win,18.3,124761
+ct-lb7-qUber,lb7,qUber,Echo,land,1,win,12.5,124761
+ct-lb7-qUber,lb7,qUber,Niflhel,land,0,win,17.9,124761
+ct-lb7-qUber,lb7,qUber,Niflhel,land,1,win,17.1,124761
+ct-lb7-qUber,lb7,qUber,Plenty,land,0,loss,20.6,124761
+ct-lb7-qUber,lb7,qUber,Plenty,land,1,loss,23.0,124761
+ct-lb7-qUber,lb7,qUber,Surface,land,0,win,12.7,124761
+ct-lb7-qUber,lb7,qUber,Surface,land,1,win,14.2,124761
+ct-lb7-qUber,lb7,qUber,The Ardennes,land,0,loss,24.4,124761
+ct-lb7-qUber,lb7,qUber,The Ardennes,land,1,win,13.4,124761
+ct-lb7-qUber,lb7,qUber,The Marne,land,0,win,16.7,124761
+ct-lb7-qUber,lb7,qUber,The Marne,land,1,win,20.5,124761
+ct-lb7-qUber,lb7,qUber,Riddler,orbital,0,win,13.0,124761
+ct-lb7-qUber,lb7,qUber,Riddler,orbital,1,win,17.2,124761

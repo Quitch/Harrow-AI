@@ -101,14 +101,24 @@ A copy of 124758 is kept to play the same games on both builds.
 
 One slip in the runner itself: from 124758 on it used the server scripts of 124757 with the new `server.exe`. One difference touches a match: `landing.js` hands out the landing zones in turn, and 124757 starts from the other end of the list. With an even number of zones on a planet the two armies then have each other's zones. Every map is played from both seats, so the totals stand.
 
-**What 124761 changed for Harrow: nothing that shows so far.** Before the counted series every faction played both opponents once on Haze and once on Basilica. Harrow won 15 of the 16, and no log had a fault. After that the same games, map for map and seat for seat, compare like this:
+**What 124761 changed for Harrow** isn't settled. Before the counted series every faction played both opponents once on Haze and once on Basilica. Harrow won 15 of the 16, and no log had a fault. After that the same games, map for map and seat for seat, compare like this:
 
 | Games against Q-Uber | On 124758 | On 124761 |
 |---|---|---|
 | MLA, 39 Land and Hybrid games, no change in its own entries | 74% (`m2d`), 76% (`l5`) | 72% (`lb7`) |
 | Legion, 96 Land and Hybrid games, two changes between the versions | 78% (`l5`) | 85% (`lb7`) |
 
-At 300, 600, and 900 s the extractors, armies, and fabbers of both sides differ little and without a pattern. The largest gaps in Harrow's extractors at 300 s are 1.4 more than `l5` had for the base game (±0.6), and 1.1 fewer for Legion on Land maps (±0.4).
+At 300, 600, and 900 s the armies and fabbers of both sides differ little. Harrow's extractors at 300 s are 1.4 more than `l5` had for the base game (±0.6), and 1.1 fewer for Legion on Land maps (±0.4), with 2.1 fewer at 600 s (±1.0).
+
+**Legion's Orbital games are worse:** 24 of 48 (50%) with `lb7` on 124761, where the same 48 games gave `l5` 30 (62%) on 124758. The difference has a standard error of about ten points. Harrow has 37.5 extractors at 900 s against 42.9 (5.4 fewer, ±2.3). That can be the build, the version, or chance, so a control plays `l5` on 124761, in the same 48 games.
+
+How the control is read (written on 2026-12-28 at 16:50 UTC, before its first game): the scores can't decide, because the gap is as wide as their error. So Harrow's extractors at 600, 900, and 1,200 s count first, game against game.
+
+- They stay as low as `lb7`'s: it's the build, and `lb7`'s changes stay in question only by what the series on 124758 said.
+- They go back to what `l5` had on 124758: it's the version. Then `lb6` with Legion plays them too, before a setting goes, because `lb7` also has the shared entries for scouts and crossings that came with the Bugs.
+- In between: chance is the likeliest reason, and Legion's level on Orbital maps is about 55 to 60%.
+
+Whatever the control says, a version that is really at 60% misses a mark of 60% about half the time. So Legion needs a real gain on Orbital maps, and a series on 124761 looks for one after the control, with the two changes of `lb7` among its factors.
 
 ## The runner
 
@@ -288,6 +298,7 @@ With a faction, both sides play it:
 | l5 | Legion | Q-Uber | Hybrid | 34-14 | 71% | Held |
 | lb7 | Legion | Q-Uber | Land | 41-7 | 85% | Held, on 124761 |
 | lb7 | Legion | Q-Uber | Hybrid | 41-7 | 85% | Held, on 124761 |
+| lb7 | Legion | Q-Uber | Orbital | 23-23-2 | 50% | **Not held**, on 124761 |
 
 - **b6** is b5 with the four changes for games that are won but don't end: a limit on the land army of a planet, transports to a planet that the enemy holds, nuclear launchers, and anti-nukes (`army_top=700 ferry_won=3 silo=8 silo_mex=40 guard_all=45`).
   It scores 81% over the 144 games. None is undecided, where b4 left three Orbital games open, and Orbital has 73% where b4 had 64%. Its weakest map is Riptide, where it lost all four: the Bugs open there with two air factories and hardly any ships, and Q-Uber has 10 to 18 thousand metal of ships at ten minutes.
