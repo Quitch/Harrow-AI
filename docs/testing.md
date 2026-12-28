@@ -105,6 +105,8 @@ Absurd up to here were played without it, and those against Q-Uber with it. The 
 | 5 | `l5`, Legion on both sides | Q-Uber (Queller-AI `5f4c3607`) | 45-12-3 over 60 games (78%). Land 18-2, Hybrid 16-4, Orbital 11-6-3. **Beaten**, 2026-12-27 |
 | 6 | `l5`, Legion on both sides | Absurd | 42-11-7 over 60 games (76%). Land 20-0, Hybrid 12-6-2, Orbital 10-5-5. **Beaten**, 2026-12-27 |
 | 7 | `b4`, Bugs on both sides | Q-Uber (Queller-AI `5f4c3607`) | 41-13-5 over 59 games (74%). Land 16-4, Hybrid 17-3, Orbital 8-6-5. **Failed**, 2026-12-27: 60% on Orbital was needed, and it has 55% |
+| 8 | `b6`, Bugs on both sides | Q-Uber (Queller-AI `5f4c3607`) | 49-10-1 over 60 games (82%). Land 18-2, Hybrid 18-2, Orbital 13-6-1. **Beaten**, 2026-12-28 |
+| 9 | `b6`, Bugs on both sides | Absurd with AI Bugfixes 3.1.4 | 53-5-2 over 60 games (90%). Land 19-1, Hybrid 19-1, Orbital 15-3-2. **Beaten**, 2026-12-28 |
 
 In series 1 Harrow was 11-6 from the first seat and 13-4 from the second. What a counted series shows map by map isn't used for tuning.
 
@@ -154,6 +156,33 @@ How long a game lasts decides these games. On the 20 Orbital maps of the three a
 | Bugs (`b4`) | 8 | none |
 
 The base game has unit cannons, which end a game from another planet. The Bugs have none, and their orbital laser needs a research building that Harrow doesn't raise. [What the development games show](#the-bugs-long-games) is the starting point for the next version.
+
+**Series 8 and 9: the Bugs beat both.** `b6` was played from the tree `lb6` (`build.py races=legion+bugs` at the tag `b6`). What `b4` lacked has changed: of its 13 Orbital wins against Q-Uber, four came after 30 minutes, where `b4` had none, and one
+game was undecided instead of five. Those are the games that the unit limit, the transports to a planet that the enemy holds, and the nuclear launchers were made for. Which of them won the games isn't known.
+
+SHA-256 of `lb6` `4ae938838adce37eeb2e978c7c09bf1034ddf8977b8a3002dd56aada9ca4ac00`.
+
+**The Bugs in the real client** (2026-12-28, not counted): three maps against each opponent, one of each type, from both seats. `lb6` won 11 of 12.
+
+| Opponent | Maps (Land, Hybrid, Orbital) | Won | Length of the games |
+|---|---|---|---|
+| Absurd with AI Bugfixes | Bulkhead, Aquilaris, Snowball | 6 of 6 | 858–1,455 s |
+| Q-Uber | Echo, Nogolia, Snowball | 5 of 6: 2, 1, 2 | 758–1,720 s |
+
+**MLA and Legion against Absurd with AI Bugfixes** (2026-12-28, checks before the next release, and not counted series). The bars, set before the first game, are those of a counted series: 70% overall and 60% of each type. Both armies were played with `lb6`.
+
+| Army | Won-lost-drawn | Land | Hybrid | Orbital | All |
+|---|---|---|---|---|---|
+| MLA | 55-4-1 | 100% | 85% | 92% | **92%** |
+| Legion, 59 games | 38-15-6 | 90% | 62% | 55% | **69%** |
+
+**Legion misses the bar on Orbital maps, so the release waits.** The last game can bring Orbital to 11.5 points of 20 at most, and 12 are needed. In series 6, without the mod, Legion had 12.5. The mod isn't the likely cause:
+
+- The games that cost the points are the same kind in both series: five Orbital games in each are undecided after 60 minutes with Legion far ahead, and in nine of those ten it has about 4,000 mobile units, which is its own limit (`unit_cap`). From there on it can't build a fabber or a transport any more, so it can't go to an enemy on a planet that it hasn't reached.
+- What differs is two wins, which is no more than chance.
+- It's the fault that `b6` cures for the Bugs with a limit on the land army and transports to a planet that the enemy holds. Legion doesn't have those settings yet. Series fl7 tests them on development maps, and the version after it plays both opponents again.
+
+MLA had 62% on Orbital maps in series 4, and has 92% here. That's about two standard errors, and nothing in its files explains it.
 
 **The base-game army in a version with Legion.** `l5` isn't the same as `m2d` for a base-game army: its unit lists and some conditions of its attack groups also name Legion's units. So `l5` replays the 60 base-game games
 against Q-Uber before it is released. This is a check, not a counted series. `m2d` had 71%, with a standard error of six points. Set before the first game: `l5` goes out with 36 points or more. Below that the cause is looked for first.
