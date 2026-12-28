@@ -30,6 +30,11 @@ MLA played its 60 games against Q-Uber again with version 1.1.0, and has 71% the
 
 The rules and every result are in [testing](https://github.com/Quitch/Harrow-AI/blob/develop/docs/testing.md).
 
+## What hasn't been tested
+
+- **More than two players.** Every test game had one AI on each side, so team games and free-for-alls are untested.
+- **Economy modifiers.** Its results are all at the normal economy rate of 1.0. How well it plays with a lower or a higher one isn't known.
+
 ## How it differs from Queller
 
 **Queller was developed by a person.** Quitch has worked on it since 2014: watching games, seeing what went wrong, and changing it. Since August 2026 an AI has converted its MLA build orders for Bugs and Exiles armies and applied other changes, all directed by Quitch.

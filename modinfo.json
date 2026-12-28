@@ -2,7 +2,7 @@
   "context": "server",
   "identifier": "com.pa.quitch.harrow-dev",
   "display_name": "Harrow AI DEV",
-  "description": "A skirmish AI for TITANS that scores 70% or more in test matches against both the stock AI's Absurd and Queller AI's Q-Uber. Queller was shaped by a person watching games. Harrow was designed by an AI and tuned over thousands of matches. It expands fast, attacks with massed tanks and bots, and settles other planets early. Plays MLA and Legion armies so far. Pick Harrow in the AI list.",
+  "description": "A skirmish AI for TITANS that scores 70% or more in test matches against both the stock AI's Absurd and Queller AI's Q-Uber. Queller was shaped by a person watching games. Harrow was designed by an AI and tuned over thousands of matches. It expands fast, attacks with massed tanks and bots, and settles other planets early. Plays MLA and Legion armies so far. Tested only in 1v1 at the normal economy rate. Pick Harrow in the AI list.",
   "author": "Quitch",
   "version": "1.1.0-l5",
   "build": "124758",
