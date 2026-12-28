@@ -32,7 +32,7 @@ The rules and every result are in [testing](https://github.com/Quitch/Harrow-AI/
 
 ## What hasn't been tested
 
-- **More than two players.** Every test game was one Harrow against one other AI, so team games and free-for-alls are untested.
+- **More than two players.** Every test game had one AI on each side, so team games and free-for-alls are untested.
 - **Economy modifiers.** Its results are all at the normal economy rate of 1.0. How well it plays with a lower or a higher one isn't known.
 
 ## How it differs from Queller
