@@ -2777,6 +2777,31 @@ twice the enemy's army and more from 720 s on, and got no large group allowed un
 
 **And when there is nobody to attack.** In a logged draw on Basilica 657 land units stood idle from about 1,800 s on, without a loss, as Harrow knew of no enemy left on the ground of that planet, while Q-Uber still had 830 land units and 170 buildings at 2,400 s, so probably on the asteroids. No network helps there.
 
+### Networks of Harrow's own
+
+The game asks a neural network when a group of land units, bombers, or fighters may attack, when it turns back, and what it goes for. A tree without a `neural_networks` folder gets the game's own three. `net=1` gives Harrow three of its own ([nets.py](../tools/nets.py)). They aren't trained: each is one comparison, how strong a group is
+against the enemies at a place. The form of the files was read from the game by a subagent, which reported no weight and no value of the game's networks.
+
+- **A land group** attacks from 0.6 times the enemies' strength on, half of it health and half damage, and turns back below 0.3 times. Where it has less than 0.3 of all units and buildings at a place it counts as weaker, so a small group stays away from a base.
+- **Targets:** a Commander in reach first, then whatever is closest. Bombers go for fabbers, then factories, then extractors and power. Fighters go for bombers first.
+- **What they can't see:** the engine gives own / max(own, enemy) for each figure, so a lead of three to one looks like an even fight, and enemy towers only show in the count of all units and buildings.
+
+**Series net1** (base game against Q-Uber, the 16 maps of `ground`, undecided at 1,500 s; 32 games with the game's networks and 32 with Harrow's, 2026-12-29, build 124761):
+
+| Networks | Score | Win comes at (median) |
+|---|---|---|
+| the game's | 67% | 1,006 s |
+| Harrow's, `net=1` | 81% (13 of 16) | |
+| Harrow's, bolder: `net_go=0.35 net_run=0.1 net_few=0.1` | 69% (11 of 16) | |
+| Harrow's, both together | 75% | 913 s |
+
+Against the game's networks that is +8% ±9 in score, +0.18 ±0.16 in lead, and +7% ±7 in the chance at ten minutes: three times above zero, and none of them sure. The bolder one is no better, so a group that holds back a little is the base.
+
+**Series net2** (base `net=1`; Canyon, Haze, Lost Temple, Threshold, Meso, Skaro, Outreach, and Pacific, undecided at 1,500 s; 256 games) has eleven changes: `net_go=0.8`; `net_run=0.45`; `net_few=0.5`; `net_aim=mines` (fabbers and extractors before the closest target); `net_mode=Range` (attacks that keep their distance);
+`net_com=0.5` (0.8 times the strength before a group goes for a Commander); `rain_go=0.3 rain_run=0.1 rain_few=0.1` (bolder bombers); `rain_aim=com` (bombers go for the Commander first); `kite_go=0.8 kite_run=0.5` (careful fighters); `att_min=8 att_mid=40` (larger groups); and `beh_band=2.0 beh_host=4` (the odds are left to the network).
+
+How it is read (written before its first result): a change goes in if score and lead are both above zero, one of them by at least one and a half standard errors. Then the version plays 128 games against the same one with the game's networks.
+
 ### The Bugs on Orbital maps
 
 b3's Orbital milestone against Q-Uber was stopped after 41 of 48 games, because 60% was out of reach: 19 wins, 16 losses, and 6 draws, **54%**. By map: Roc 5.5 of 6, Experiencia 3 of 4, Scarred Sands 3 of 4, EVAK-TWO and Hemlock 2.5 of 6, Basilica 2 of 5, EVAK 2 of 6,

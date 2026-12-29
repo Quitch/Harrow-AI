@@ -44,6 +44,15 @@ class Networks(unittest.TestCase):
         self.nets = networks({**self.p, "net_aim": "works"})
         self.assertEqual("Attack Factory", self.land(1, 1)[0])
 
+    def test_kind_of_attack_comes_before_the_plain_one(self):
+        out = answer(networks({**self.p, "net_mode": "Range"})["land_attack"], {HEALTH: 1, DAMAGE: 1, UNITS: 1})
+        self.assertEqual(["Attack Closest Range", "Attack Closest"], sorted(out, key=out.get, reverse=True)[:2])
+
+    def test_commander_can_ask_for_a_stronger_group(self):
+        for com, goes in ((0, True), (0.6, False)):
+            out = answer(networks({**self.p, "net_com": com})["land_attack"], {HEALTH: 0.5, DAMAGE: 0.5, UNITS: 1})
+            self.assertEqual(goes, out["Attack Commander"] >= min(out["RunAway"], 0.5))
+
     def test_health_of_the_enemies_below_does_not_count_for_aircraft(self):
         for name, away in (("bomber_attack", "RunAway"), ("fighter_attack", "Run Away")):
             out = answer(self.nets[name], {HEALTH: 0.01, DAMAGE: 1, UNITS: 1})

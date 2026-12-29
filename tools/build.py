@@ -91,7 +91,8 @@ PARAMS = {
     "ferry_won": 0, "army_top": 0, "won_top": 0,
     # net: Harrow's own networks in place of the game's (see nets.py). A land group attacks from net_go times the enemies' strength at a place on, and turns back below
     # net_run times. It counts as weaker where it has less than net_few of the units and buildings there. rain and kite are the same for bombers and fighters
-    "net": 0, "net_go": 0.6, "net_run": 0.3, "net_few": 0.3, "net_aim": "near", "rain_go": 0.5, "rain_run": 0.25, "rain_few": 0.25, "kite_go": 0.5, "kite_run": 0.25,
+    # net_com: so much more strength before it goes for a Commander in reach. net_mode: Range or Micro, for attacks of that kind
+    "net": 0, "net_go": 0.6, "net_run": 0.3, "net_few": 0.3, "net_aim": "near", "net_mode": "", "net_com": 0.0, "rain_aim": "works", "rain_go": 0.5, "rain_run": 0.25, "rain_few": 0.25, "kite_go": 0.5, "kite_run": 0.25,
     # the personality
     "mdrain": 0.6, "edrain": 0.75, "mdem": 0.6, "edem": 0.75, "micro": 2, "neural": 1.0, "adv_mod": 0.8, "adv_alone": 0.6, "unable": 0, "exp_delay": 0, "spots": 1,
 }
@@ -101,7 +102,7 @@ NEEDED = {
     "quiet": ("rest_army", "rest_fac", "rest_air", "rest_mex", "rest_bank", "quiet_adv", "quiet_fab", "quiet_bombs", "quiet_com", "quiet_mine", "quiet_cannon", "yard", "pads",
               "anti_all"),
     "rest_bank": ("umb_rich", "sky_rich", "cannon_rich", "cannon_crews")}
-FOR_THE_TREE = {"name", "path", "races", "seers", "dbg", "net", "net_go", "net_run", "net_few", "net_aim", "rain_go", "rain_run", "rain_few", "kite_go", "kite_run",
+FOR_THE_TREE = {"name", "path", "races", "seers", "dbg", "net", "net_go", "net_run", "net_few", "net_aim", "net_mode", "net_com", "rain_aim", "rain_go", "rain_run", "rain_few", "kite_go", "kite_run",
                  "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay", "spots"}
 
 
