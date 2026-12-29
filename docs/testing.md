@@ -2850,6 +2850,27 @@ for each fabber, which an army that has won its planet can pay. `lb14` is `lb13`
 
 How it is read (written before its first result): a change goes into the candidate if score and lead are both above zero, one of them by at least one and a half standard errors. `cross_rest` also goes in if its score is above zero by any amount, because the mechanism was seen in the log and in the recordings. The candidate then plays 128 whole games of its own.
 
+It gave **72%** over 128 games: 88 wins, 9 draws, and 31 losses, none void.
+
+| Change | Settings | Score, ±7.2% | Lead, ±0.13 | Chance at ten minutes, ±4.6% |
+|---|---|---|---|---|
+| A landing party of advanced air fabbers | `beach=3` | +10% | -0.11 | -2.6% |
+| Harrow's own networks | `net=1` | +2% | +0.12 | +6.6% |
+| **Attack first, then help** | `cross_in=1 cross_rest=12` | +1% | -0.02 | +0.8% |
+| Late launchers and four scout satellites | `silo=3 silo_n=3 silo_mex=60 silo_deep=15 salvo=3 silo_eyes=4` | +1% | -0.09 | -4.5% |
+| Single units may attack | `lone=1` | -5% | -0.01 | +1.0% |
+| Fewer support units | `core=0.25` | -9% | -0.14 | -3.3% |
+
+- **Attack first goes in by its rule, and it's worth nothing that can be measured here.** After 27 games it stood at +34%, after 63 at +22%, and at the end at +1%. What the recordings showed is real, but curing it doesn't win more of Legion's games.
+- **The landing party doesn't pass, because of its lead.** But the lead is taken at 900 and 1,200 s, and by then the party has only cost metal. In the 61 games that lasted longer than 1,300 s it has 18 wins, 3 draws, and 10 losses, and without it Harrow has 7, 6, and 18. That was looked up after the series, so it's a reason to test it again and no proof.
+- **The launchers bring nothing** in whole games, after two versions built round them (`lb12` and `lb13`). They stay out.
+
+**Series fl13** tests the two again, in every combination: `cross_in=1 cross_rest=12` and `beach=3`, on the same base and maps, both seats, 128 whole games. How it is read (written before its first game), with the score of fl12 and fl13 together (±5%):
+
+- The landing party goes in if that score is at least one and a half standard errors above zero. The lead doesn't count for it.
+- Attack first stays in if that score is above zero.
+- The version that comes out plays the counted series if both series together put it at 70% or more.
+
 ### Networks of Harrow's own
 
 The game asks a neural network when a group of land units, bombers, or fighters may attack, when it turns back, and what it goes for. A tree without a `neural_networks` folder gets the game's own three. `net=1` gives Harrow three of its own ([nets.py](../tools/nets.py)). They aren't trained: each is one comparison, how strong a group is
