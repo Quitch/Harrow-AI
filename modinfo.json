@@ -21,7 +21,8 @@
   },
   "titansOnly": true,
   "dependencies": [
-    "com.pa.quitch.AIBugfixEnhancement"
+    "com.pa.quitch.AIBugfixEnhancement",
+    "com.pa.quitch.mod-changelogs"
   ],
   "github": "https://github.com/Quitch/Harrow-AI"
 }
