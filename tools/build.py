@@ -11,6 +11,7 @@ import sys
 
 from fabbers import HEAVY_LAND, Fabbers
 from factories import Factories, army_room, support
+from nets import networks
 from platoons import Platoons
 from races import RACES, add
 from unit_names import unit_map
@@ -88,6 +89,9 @@ PARAMS = {
     # army_top: no more land fighters on a planet from so many on. At the engine's limit of 4,000 mobile units no fabbers or transports are built either
     # won_top: the same where the land is won, as those left idle there cost what launchers and extractors need
     "ferry_won": 0, "army_top": 0, "won_top": 0,
+    # net: Harrow's own networks in place of the game's (see nets.py). A land group attacks from net_go times the enemies' strength at a place on, and turns back below
+    # net_run times. It counts as weaker where it has less than net_few of the units and buildings there. rain and kite are the same for bombers and fighters
+    "net": 0, "net_go": 0.6, "net_run": 0.3, "net_few": 0.3, "net_aim": "near", "rain_go": 0.5, "rain_run": 0.25, "rain_few": 0.25, "kite_go": 0.5, "kite_run": 0.25,
     # the personality
     "mdrain": 0.6, "edrain": 0.75, "mdem": 0.6, "edem": 0.75, "micro": 2, "neural": 1.0, "adv_mod": 0.8, "adv_alone": 0.6, "unable": 0, "exp_delay": 0, "spots": 1,
 }
@@ -97,7 +101,8 @@ NEEDED = {
     "quiet": ("rest_army", "rest_fac", "rest_air", "rest_mex", "rest_bank", "quiet_adv", "quiet_fab", "quiet_bombs", "quiet_com", "quiet_mine", "quiet_cannon", "yard", "pads",
               "anti_all"),
     "rest_bank": ("umb_rich", "sky_rich", "cannon_rich", "cannon_crews")}
-FOR_THE_TREE = {"name", "path", "races", "seers", "dbg", "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay", "spots"}
+FOR_THE_TREE = {"name", "path", "races", "seers", "dbg", "net", "net_go", "net_run", "net_few", "net_aim", "rain_go", "rain_run", "rain_few", "kite_go", "kite_run",
+                 "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay", "spots"}
 
 
 def drop_unused(params):
@@ -170,10 +175,10 @@ def mark_debug(entries, pattern):
                 test["debug"] = True
 
 
-def write_json(path, content):
+def write_json(path, content, indent=2):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", newline="\n", encoding="utf8") as f:
-        f.write(json.dumps(content, indent=2) + "\n")
+        f.write(json.dumps(content, indent=indent, separators=None if indent else (",", ":")) + "\n")
 
 
 def shares(text):
@@ -214,6 +219,8 @@ def main(out, given):
         "platoon_builds/harrow_hosts": {"build_list": platoons}}
     for name, content in files.items():
         write_json(os.path.join(root, *(name + ".json").split("/")), content)
+    for name, content in networks(params).items() if params["net"] else ():   # all three or none, as the engine never takes one kind from the game's own folder
+        write_json(os.path.join(root, "neural_networks", name + ".json"), content, indent=None)
     write_json(os.path.join(out, "personality.json"), personality(params))
 
 

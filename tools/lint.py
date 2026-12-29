@@ -4,6 +4,7 @@ import os
 import re
 import sys
 
+from nets import HIDDEN, INPUTS
 from paths import LOCAL
 from races import RACES
 from stats import FACTIONS, res, unit_list
@@ -12,6 +13,7 @@ ENGINE_KEYS = ("BasicMetalExtractor", "AdvancedMetalExtractor", "GeothermalPlant
                "BasicAirFactory", "BasicNavalFactory", "OrbitalLauncher")
 COMMANDER_TASKS = ("Build", "BuilderAssist", "TransportToPlanet", "TeleportFabberToPlanet")
 ATTACK_WORDS = ("fighter_attack", "land_attack", "bomber_attack")
+OUTPUTS = dict(zip(ATTACK_WORDS, (9, 46, 14)))   # the engine takes no other counts
 NOT_INFLUENCE = ("BaseThreatened", "DistFromNearestEnemyThreat")
 WORD = re.compile(r"\w+")
 
@@ -164,7 +166,21 @@ class Lint:
         for name, template in self.tree.templates.items():
             for squad in template["units"]:
                 self.squad(name, squad)
+        self.networks()
         return self.problems
+
+    def networks(self):
+        """The engine never takes one network from its own folder when a tree has another, and one that it can't read becomes a random one"""
+        folder = os.path.join(self.tree.root, "neural_networks")
+        if not os.path.isdir(folder):
+            return
+        self.need(sorted(os.listdir(folder)) == sorted(name + ".json" for name in OUTPUTS), "neural_networks must hold", *OUTPUTS)
+        for net in self.tree.files("neural_networks"):
+            count, last = net["outputNodes"], net["hiddenLayers"][-1]
+            sizes = [len(net[key]) for key in ("inputWeights", "inputBiasWeights", "outputNames", "outputToTypes")] + [len(last["weights"]), len(last["biasWeights"])]
+            self.need(count in OUTPUTS.values() and sizes == [INPUTS * HIDDEN, HIDDEN, count, count, HIDDEN * count, count], "network sizes", count, sizes)
+            for types in set(net["outputToTypes"]) - {""}:
+                self.expression(types, "network")
 
     def squad(self, name, squad):
         types = squad["unit_types"]
