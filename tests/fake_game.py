@@ -31,12 +31,13 @@ GAME = {
     UNITS + "land/tank/rocket.json": {"rate_of_fire": 1, "max_range": 150, "ammo_id": [{"id": UNITS + "land/tank/shell.json"}]},
     UNITS + "land/tank/empty.json": {"rate_of_fire": 1, "ammo_id": []},
     UNITS + "land/mine/mine.json": unit("Structure Basic MetalProduction Custom58", build_metal_cost=170, production={"metal": 7}),
-    UNITS + "land/silo/silo.json": unit("Structure Defense Factory Custom58", build_metal_cost=900),
+    UNITS + "land/silo/silo.json": unit("Structure Defense Factory Custom58", build_metal_cost=900, buildable_projectiles=[UNITS + "land/silo/silo_ammo.json"]),
 }
 FACTION = {
-    UNITS + "unit_list.json": {"units": GAME[UNITS + "unit_list.json"]["units"] + [UNITS + "land/l_tank/l_tank.json"]},
+    UNITS + "unit_list.json": {"units": GAME[UNITS + "unit_list.json"]["units"] + [UNITS + "land/l_tank/l_tank.json", UNITS + "land/silo/silo_ammo.json"]},
     UNITS + "land/l_tank/l_tank.json": unit("Mobile Land Tank Custom1", build_metal_cost=200),
     UNITS + "land/tank/tank.json": unit("Mobile Land Tank Custom58", build_metal_cost=1),
+    UNITS + "land/silo/silo_ammo.json": unit("Mobile Orbital", build_metal_cost=300),
 }
 SYSTEMS = [{"name": "Field", "planets": [{"name": "Field"}]}, {"name": "Camp", "planets": [{"name": "Camp", "units": [{"spec": "tank"}]}]}]
 OPPONENTS = {"Easy": {"name": "Easy", "ai_path": "/pa/ai"}, "qHard": {"name": "qHard", "ai_path": "/pa/ai_queller/q_hard"}}

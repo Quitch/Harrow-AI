@@ -42,8 +42,21 @@ class Vocabulary:
         return set(re.findall(r"^\| `([^`]+)`", self.sections[heading], re.M))
 
 
+def malformed(expression):
+    """Whether a type expression has a stray character, a missing or doubled term, or an open bracket. Since build 124761 the game's server stops at such a mistake."""
+    text = "".join(re.sub(r"\w+", "x", expression).split())
+    while text != "x":
+        shorter = re.sub(r"\(x\)|x[&|-]x", "x", text)
+        if shorter == text:
+            return True
+        text = shorter
+    return False
+
+
 def matches(expression, types):
-    """Whether a unit with these types fits a type expression. & and - bind closer than |."""
+    """Whether a unit with these types fits a type expression. & and - bind closer than |. Nothing fits a malformed one."""
+    if malformed(expression):
+        return False
     tokens = re.findall(r"\w+|[&|()-]", expression)
 
     def atom():
@@ -126,7 +139,9 @@ class Lint:
 
     def expression(self, text, where):
         unknown = [word for word in WORD.findall(text) if word not in self.tree.types]
-        if unknown:
+        if malformed(text):
+            self.report(where, "malformed expression:", text)
+        elif unknown:
             self.report(where, "unknown types", unknown)
         elif not any(matches(text, types) for types in self.tree.specs.values()):
             self.report(where, "matches no unit:", text)
@@ -190,8 +205,9 @@ class Lint:
             return
         self.need(key in self.tree.units, where, "to_build", key)
         target = self.tree.members(key)
-        if target and target[0] in specs:   # a missile is a projectile, not a unit
-            self.can_build(where, able, key, specs[target[0]])
+        if target and target[0] in specs:   # most missiles are in no unit list
+            if not any(target[0] in res(unit).get("buildable_projectiles", []) for unit in able):   # the Bugs' missile is in the unit list too
+                self.can_build(where, able, key, specs[target[0]])
 
     def can_build(self, where, able, key, types):
         buildable = {unit: res(unit).get("buildable_types", "") for unit in able}

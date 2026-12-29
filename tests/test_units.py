@@ -22,7 +22,7 @@ class Specs(unittest.TestCase):
         self.assertEqual(stats.load("/pa/units/none.json"), {})
 
     def test_a_faction_list_holds_only_its_own(self):
-        self.assertEqual(stats.unit_list("legion"), [UNITS + "land/l_tank/l_tank.json"])
+        self.assertEqual(stats.unit_list("legion"), [UNITS + "land/l_tank/l_tank.json", UNITS + "land/silo/silo_ammo.json"])
 
 
 class Table(unittest.TestCase):

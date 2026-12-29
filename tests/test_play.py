@@ -3,6 +3,10 @@ import contextlib
 import io
 import json
 import os
+import subprocess
+import sys
+import threading
+import time
 import unittest
 import zipfile
 from unittest import mock
@@ -113,6 +117,72 @@ class Matches(unittest.TestCase):
             play.main(["--a", "v/mine", "--b", "Easy", "--maps", "Field", "--out", "never"])
         run.assert_not_called()
 
+    @contextlib.contextmanager
+    def memory(self, *free, total=32.0, started=()):
+        """The free memory at each look, after games that started so many seconds ago. A wait lets a minute pass. Yields the mock of time.sleep."""
+        def write(*ago):
+            with open(os.path.join(play.WORK, "last-start"), "w", encoding="utf8") as f:
+                f.writelines("%.0f\n" % (time.time() - seconds) for seconds in ago)
+        write(*started)
+        with mock.patch.object(play, "memory", side_effect=[(gb, total) for gb in free]), mock.patch.object(play.time, "sleep", side_effect=lambda _: write()) as sleep:
+            yield sleep
+
+    def test_a_game_waits_for_free_memory(self):
+        with self.memory(2.5, 5.9, 6.1) as sleep:
+            play.wait_for_memory(0)
+            sleep.assert_not_called()
+            play.wait_for_memory(6)
+        self.assertEqual(sleep.call_count, 2)
+
+    def test_two_games_dont_start_at_the_same_moment(self):
+        with self.memory(9, 9, 9) as sleep:
+            play.wait_for_memory(6)
+            sleep.assert_not_called()
+            play.wait_for_memory(6)
+        sleep.assert_called_once()
+
+    def test_each_start_of_the_last_minute_asks_for_as_much_again(self):
+        for free, started, starts in ((13, (20,), True), (11, (20,), False), (13, (20, 40), False), (7, (70, 300), True)):
+            with self.subTest(free=free, started=started), self.memory(free, started=started):
+                self.assertEqual(play.may_start(6), starts)
+
+    def test_starts_add_up(self):
+        with self.memory(*[13] * 5):
+            self.assertEqual([play.may_start(6) for _ in range(5)], [True, True, False, False, False])
+
+    def test_only_one_thread_starts_a_game(self):
+        together, got = threading.Barrier(8), []
+
+        def look():
+            together.wait()
+            got.append(play.may_start(6))
+        with self.memory(*[9] * 8):
+            threads = [threading.Thread(target=look) for _ in range(8)]
+            for thread in threads:
+                thread.start()
+            for thread in threads:
+                thread.join()
+        self.assertEqual(sorted(got), [False] * 7 + [True])
+
+    def test_the_lock_of_a_stopped_runner_goes(self):
+        """The file stays, and nobody holds it any more"""
+        holds = "import os, play, sys\nlock = open(sys.argv[1], 'a')\nprint(play.take(lock), flush=True)\nsys.stdin.read()\nos._exit(1)"
+        with self.memory(9), subprocess.Popen([sys.executable, "-c", holds, os.path.join(play.WORK, "last-start.lock")], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
+                                              cwd=os.path.dirname(play.__file__)) as other:
+            self.assertEqual(other.stdout.readline().strip(), "True")
+            self.assertFalse(play.may_start(6))
+            other.communicate()   # it ends without giving the lock back
+            self.assertTrue(play.may_start(6))
+
+    def test_memory_wanted(self):
+        self.assertEqual(play.memory_wanted(), 0)
+        for given, wanted in (("6", 6), ("0", 0), ("6GB", None), ("6000", None), ("-1", None), ("nan", None)):
+            with self.subTest(given), self.memory(9), mock.patch.dict(os.environ, {"HARROW_FREE": given}):
+                if wanted is None:
+                    self.assertRaises(SystemExit, play.memory_wanted)
+                else:
+                    self.assertEqual(play.memory_wanted(), wanted)
+
     def bench(self, *args, unended=0):
         """duel.py with a server that lets half of the tanks win, and leaves the first few fights without an end"""
         tank, fights = UNITS + "land/tank/tank.json", []
@@ -142,6 +212,11 @@ class Matches(unittest.TestCase):
         text, _ = self.bench("--repeat", "1", unended=2)
         self.assertEqual(text.count("the fight never ended"), 2)
         self.assertNotIn("+0.50", text)
+
+    def test_every_game_of_harrow_has_the_mod_it_requires(self):
+        entrants = play.Entrants(("Easy",))
+        self.assertEqual(entrants.sources("Easy"), [])
+        self.assertEqual([os.path.basename(s) for s in entrants.sources("v/x@legion")], ["x", "aibf", "legion"])
 
     def test_faction_mods_are_mounted_first(self):
         entrants = play.Entrants(("qHard@legion",))

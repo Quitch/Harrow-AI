@@ -73,6 +73,7 @@ class Verdicts(unittest.TestCase):
             "no such unit": lambda t: units(t)["Tank"].update(spec_id="/pa/units/none.json"),
             "unknown types": lambda t: units(t)["Hands"].update(unit_types="Fabbers"),
             "matches no unit": lambda t: units(t)["Hands"].update(unit_types="Fabber & Tank"),
+            "malformed expression": lambda t: units(t)["Hands"].update(unit_types="Fabber &"),
             "squad keys": lambda t: squad(t).update(size=3),
             "Host squad": lambda t: squad(t).update(squad="Loose"),
             "no Mobile": lambda t: squad(t).update(unit_types="Tank"),
@@ -117,7 +118,7 @@ class Verdicts(unittest.TestCase):
         def join(tree):
             tree["unit_maps/units"]["unit_map"]["LgTank"] = {"spec_id": UNITS + "land/l_tank/l_tank.json"}
             test_of(tree, "platoon", 0)["unit_type_string0"] = "Tank & Mobile & Custom1"
-        self.assertEqual(problems(join)[0], 0)
+        self.assertEqual(problems(join)[0], 0)   # its missile is in the unit list, and no unit's buildable_types cover it
 
 
 class Expressions(unittest.TestCase):
@@ -127,6 +128,12 @@ class Expressions(unittest.TestCase):
                            ("Tank - Air", True), ("(Bot | Tank) & Land", True), ("Tank & (Air | Bot)", False), ("(Tank - (Bot | Air)) & Mobile", True)):
             with self.subTest(text):
                 self.assertEqual(lint.matches(text, types), fits)
+
+    def test_malformed(self):
+        for good in ("Tank", "Tank & Land - Scout", "((Tank | Bot) & Land) | (Fabber - Air)", " Tank|Bot "):
+            self.assertFalse(lint.malformed(good), good)
+        for bad in ("", "Land Tank", "(Land & Tank", "Land &", "Land)", "& Land", "Land ; Tank", "()", "Land - (Tank | )"):
+            self.assertTrue(lint.malformed(bad), bad)
 
     def test_vocabulary(self):
         words = lint.Vocabulary(VOCABULARY)

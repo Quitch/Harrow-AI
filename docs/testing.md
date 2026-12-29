@@ -54,6 +54,14 @@ couldn't tell the rounds apart.
    which only units with mine vision see. The base game has some, such as the Skitter, and Harrow builds none of them. The search isn't limited to that kind of case.
 4. An answer that is only for one enemy faction can wait until a unit of that faction has been seen (`HaveSeenEnemyUnits` with the faction's marker type).
 
+## Later: other economy rates, and more than two players
+
+Suggested by Quitch on 2026-12-28, for when every faction has passed and the big gains are made. Until then the readme says that neither has been tested.
+
+- **Economy rates** ([#25](https://github.com/Quitch/Harrow-AI/issues/25)). Every counted game is at a rate of 1.0. Queller's readme goes up to 1.6, as a challenge for top players, and Galactic War Overhaul gives AIs about 0.3 to 10.
+  Harrow mostly counts extractors, not income, to decide how many factories and power plants it needs and when to go for advanced ones. So at other rates those numbers may be wrong, in both directions.
+- **Free-for-alls** ([#26](https://github.com/Quitch/Harrow-AI/issues/26)). The pools here were chosen for 1v1, so the maps have to be picked by how many players they are made for, and `tools/play.py` needs more than two armies and a score for them. The question is whether Harrow has to behave differently with several enemies.
+
 ## Milestones
 
 A pull request into `develop` is raised each time Harrow first does one of these against Absurd, Q-Gold, Q-Platinum, or Q-Uber:
@@ -83,6 +91,51 @@ would still reach 60% about one time in ten.
   Monday Night System, Pax, Piratical System, and Demon's Den System. They were picked by their structure only (several bodies, and more than one with starting areas), because the
   ladder has no Orbital maps left. They are for development, and never for a milestone or a counted series.
 
+## Game builds
+
+`docs/results.csv` names the game build of every game. Up to 2026-12-25 that was 124757, and from 2026-12-26 until 14:00 UTC on 2026-12-28 it was 124758. Since then it has been 124761. All three come from Steam's `labs` branch.
+
+**Build 124761 is a new start for the counts.** By the developers' notes, an AI now starts where the metal is best within its Commander's reach, a base checks each metal spot against the building that would go there, a spot with the AI's own advanced extractor counts as taken, and units cross only to a planet with a teleporter.
+No unit figure changed. Both sides get those changes, but how much each gains is unknown, so no earlier count is carried over: every faction in a release plays both of its counted series on the build that the release is made for.
+A copy of 124758 is kept to play the same games on both builds.
+
+One slip in the runner itself: from 124758 on it used the server scripts of 124757 with the new `server.exe`. One difference touches a match: `landing.js` hands out the landing zones in turn, and 124757 starts from the other end of the list. With an even number of zones on a planet the two armies then have each other's zones. Every map is played from both seats, so the totals stand.
+
+**What 124761 changed for Harrow** isn't settled. Before the counted series every faction played both opponents once on Haze and once on Basilica. Harrow won 15 of the 16, and no log had a fault. After that the same games, map for map and seat for seat, compare like this:
+
+| Games against Q-Uber | On 124758 | On 124761 |
+|---|---|---|
+| MLA, 39 Land and Hybrid games, no change in its own entries | 74% (`m2d`), 76% (`l5`) | 72% (`lb7`) |
+| Legion, 96 Land and Hybrid games, two changes between the versions | 78% (`l5`) | 85% (`lb7`) |
+
+At 300, 600, and 900 s the armies and fabbers of both sides differ little. Harrow's extractors at 300 s are 1.4 more than `l5` had for the base game (±0.6), and 1.1 fewer for Legion on Land maps (±0.4), with 2.1 fewer at 600 s (±1.0).
+
+**Legion's Orbital games are worse:** 24 of 48 (50%) with `lb7` on 124761, where the same 48 games gave `l5` 30 (62%) on 124758. The difference has a standard error of about ten points. Harrow has 37.5 extractors at 900 s against 42.9 (5.4 fewer, ±2.3). That can be the build, the version, or chance, so a control plays `l5` on 124761, in the same 48 games.
+
+How the control is read (written on 2026-12-28 at 16:50 UTC, before its first game): the scores can't decide, because the gap is as wide as their error. So Harrow's extractors at 600, 900, and 1,200 s count first, game against game.
+
+- They stay as low as `lb7`'s: it's the build, and `lb7`'s changes stay in question only by what the series on 124758 said.
+- They go back to what `l5` had on 124758: it's the version. Then `lb6` with Legion plays them too, before a setting goes, because `lb7` also has the shared entries for scouts and crossings that came with the Bugs.
+- In between: chance is the likeliest reason, and Legion's level on Orbital maps is about 55 to 60%.
+
+Whatever the control says, a version that is really at 60% misses a mark of 60% about half the time. So Legion needs a real gain on Orbital maps, and a series on 124761 looks for one, with the two changes of `lb7` among its factors.
+
+Until that series shows what they are worth on 124761, `guard_all=45` and `radar_mex=99` are out of Legion's settings again (`races.json`), because a version that loses a milestone isn't merged. They stay in the tag `lb7`, whose counted series for MLA and the Bugs don't depend on them. The control waits until the counted series of the Bugs leave it room, and it isn't needed to start the series.
+
+That series, fl9, is played: `guard_all=45` is back in Legion's settings, and `radar_mex=99` stays out ("Series fl9", below).
+
+**Do the Bugs' entries cost Legion games?** (written on 2026-12-28 at 20:10 UTC, before the first game of the test had ended). The series on 124761, fl9, has Legion at 72% on these eight maps after 118 games, and at 78% in the 29 games with both changes of `lb7`. So neither the build nor
+the two changes explain the 50% of `lb7`. What is left is chance (the gap is 2.7 standard errors), or the tree: `lb7` was built with the Bugs (`races=legion+bugs`), and fl9 and the series before it without them. By 900 s Legion had 36 extractors in `lb7`'s games and 43 in fl9's.
+No entry of Legion's reads differently in the two trees, but one with the Bugs has 105 more entries for fabbers and factories, one more for attacks, and 52 more unit names.
+
+So the next version is played twice on the eight Orbital maps, 48 games each at the same time: `lb8`, the tree with the Bugs, and `lb8l`, the same without them. Both have `guard_all=45` as the only change to the released Legion.
+
+- `lb8l` ahead by more than two standard errors, in extractors at 900 s or in the score: the Bugs' entries cost Legion something. No version is counted until the cause is found.
+- Otherwise the gap of `lb7` was chance, and the games of `lb8` are its milestone.
+
+**They don't.** `lb8` has 29 of 48 points (60%: 26 won, 16 lost, 6 drawn), and `lb8l` 29.5 (61%: 28, 17, 3). At 900 s Legion has 42.5 extractors with the Bugs' entries and 39.2 without them, ±2.6 each. So `lb8` holds the Orbital milestone, by the smallest margin there is: one draw less and it would have missed it.
+Six of the 96 games were stopped for memory at first and played again. With `lb7`'s 50% and fl9's 71%, Legion's level on these maps is about 62% ("All of Legion's Orbital games together", below).
+
 ## The runner
 
 `tools/play.py` runs `server.exe --headless` with the AI code, options and personalities of a real match. At 20x, Q-Uber beat Absurd 15-2 over
@@ -91,17 +144,47 @@ would still reach 60% about one time in ten.
 Don't run it unthrottled (`--speed 0`). In the one mirror match checked, the simulation outran the AI: 4 and 5 units after a minute, against 8 and 8
 at speeds 3, 10 and 20. That is one game on one map, so treat it as provisional.
 
+A server on an Orbital map can grow to 4.5 GB. With `HARROW_FREE=6` in the environment, `play.py` starts a game only while 6 GB of memory are free, and 6 more for each game that a runner with this variable started in the last minute. `duel.py` doesn't wait.
+
 ## Counted series
+
+**Absurd with AI Bugfixes, from series 8 on.** Harrow requires that mod since 2026-12-27, so a player always meets stock's Absurd with its repairs, and every later series is played that way. It changes stock's AI files and some Exiles units, and nothing that an MLA, Legion, or Bugs army of Harrow's reads. The series against
+Absurd up to here were played without it, and those against Q-Uber with it. The next release that includes MLA and Legion first checks both against Absurd with the mod, 60 games each.
 
 | # | Tag | Opponent | Result |
 |---|---|---|---|
 | 1 | `absurd-1` | Absurd | 24-10 over 34 games (70.6%). Land 19-1, Hybrid 3-5, Orbital 2-4. It met the rule of the time at the exact minimum. **It doesn't meet the present rule** |
 | 2 | `m2c` | Q-Uber (Queller-AI `5f4c3607`) | 38-22 over 60 games (63%). Land 18-2, Hybrid 14-6, Orbital 6-14. **Failed**, 2026-12-25: 70% overall and 60% on Orbital were needed |
-
 | 3 | `m2d` | Q-Uber (Queller-AI `5f4c3607`) | 42-17-1 over 60 games (71%). Land 17-3, Hybrid 13-7, Orbital 12-7-1. **Beaten**, 2026-12-26 |
 | 4 | `m2d` | Absurd | 50-9-1 over 60 games (84%). Land 20-0, Hybrid 18-2, Orbital 12-7-1. **Beaten**, 2026-12-26 |
 | 5 | `l5`, Legion on both sides | Q-Uber (Queller-AI `5f4c3607`) | 45-12-3 over 60 games (78%). Land 18-2, Hybrid 16-4, Orbital 11-6-3. **Beaten**, 2026-12-27 |
 | 6 | `l5`, Legion on both sides | Absurd | 42-11-7 over 60 games (76%). Land 20-0, Hybrid 12-6-2, Orbital 10-5-5. **Beaten**, 2026-12-27 |
+| 7 | `b4`, Bugs on both sides | Q-Uber (Queller-AI `5f4c3607`) | 41-13-5 over 59 games (74%). Land 16-4, Hybrid 17-3, Orbital 8-6-5. **Failed**, 2026-12-27: 60% on Orbital was needed, and it has 55% |
+| 8 | `b6`, Bugs on both sides | Q-Uber (Queller-AI `5f4c3607`) | 49-10-1 over 60 games (82%). Land 18-2, Hybrid 18-2, Orbital 13-6-1. **Beaten**, 2026-12-28 |
+| 9 | `b6`, Bugs on both sides | Absurd with AI Bugfixes 3.1.4 | 53-5-2 over 60 games (90%). Land 19-1, Hybrid 19-1, Orbital 15-3-2. **Beaten**, 2026-12-28 |
+| 10 | `lb7`, MLA on both sides, build 124761 | Q-Uber (Queller-AI `5f4c3607`) | 43-16-1 over 60 games (72%). Land 15-5, Hybrid 13-7, Orbital 15-4-1. **Beaten**, 2026-12-28 |
+| 11 | `lb7`, MLA on both sides, build 124761 | Absurd with AI Bugfixes 3.1.4 | 51-8-1 over 60 games (86%). Land 20-0, Hybrid 16-3-1, Orbital 15-5. **Beaten**, 2026-12-28 |
+| 12 | `lb7`, Bugs on both sides, build 124761 | Q-Uber (Queller-AI `5f4c3607`) | 45-12-3 over 60 games (78%). Land 18-2, Hybrid 15-5, Orbital 12-5-3. **Beaten**, 2026-12-28 |
+| 13 | `lb7`, Bugs on both sides, build 124761 | Absurd with AI Bugfixes 3.1.4 | 52-8 over 60 games (87%). Land 20-0, Hybrid 16-4, Orbital 16-4. **Beaten**, 2026-12-28 |
+| 14 | `lb8`, Legion on both sides, build 124761 | Q-Uber (Queller-AI `5f4c3607`) | 43-15-2 over 60 games (73%). Land 18-2, Hybrid 16-4, Orbital 9-9-2. **Failed**, 2026-12-29: 60% on Orbital was needed, and it has 50% |
+| 15 | `lb8`, Legion on both sides, build 124761 | Absurd with AI Bugfixes 3.1.4 | 42-15-3 over 60 games (72%). Land 18-2, Hybrid 15-5, Orbital 9-8-3. **Failed**, 2026-12-29: 60% on Orbital was needed, and it has 52% |
+
+**Series 10 to 15, on build 124761.** One frozen version, `lb7`, plays MLA, Legion, and Bugs against both opponents, 60 games each. Its opponents' files are the ones of series 8 and 9 (Queller v5.30.2 and AI Bugfixes 3.1.4), except that the Legion mod is now release 1.35.2, whose transfers need a teleporter. That is one file, and only stock's AI reads it. The two series of each faction decide for that faction alone, by the rule above. If Legion needs another change, its two series start again, and the others stand as long as the new tree differs in Legion's entries only.
+
+**How MLA's two series are read** (written on 2026-12-28 at 14:50 UTC, when MLA had 22 points from 32 games against Q-Uber and none against Absurd). No entry for MLA's own fabbers, Commander, or factories has changed since `m2d`, which beat both opponents. What differs are the lists of units that all armies share, and conditions of the attack groups that name the other factions' units (see "The base-game army in a version with Legion"). `l5` had most of that already and scored the same. So for MLA these series test the build and hardly the version. (This reason said "the same files" at first, which was wrong. The rule below is as it was written.) An AI that is really at 71% scores under 70% in four such series of ten.
+So MLA holds its level unless one of the two series is clearly worse, by more than two standard errors, than those versions scored before: 71% against Q-Uber (twice, with `m2d` and `l5`) and 92% against Absurd with AI Bugfixes (`lb6`). The scores that a release names are the ones of these new series, whatever they are, and if one is under 70% the release says so.
+Legion's files changed and the Bugs have no release yet, so both have to pass the full rule.
+MLA holds its level: 72% against Q-Uber, and 86% against Absurd, where the standard error is about 4.5 points. Both also meet the full rule for a level.
+**Series 14 and 15 are Legion's, with `lb8`** (written on 2026-12-28 at 23:10 UTC, before their first game). `lb7`'s Legion missed its Orbital milestone, so its counted series weren't played. `lb8` differs from `lb7` in one entry of Legion's, "Harrow Lg Radar Field", so series 10 to 13 stand for it. Both series have to meet the full rule: 70% overall and 60% on each map type.
+The Orbital games go first, because Legion's level there is close to the mark. If a series can't reach the mark any more, it stops there and counts as failed.
+**After series 14** (written on 2026-12-29 at 00:14 UTC). 10 of 20 is within one standard error of Legion's level of about 62%, so it says nothing new about `lb8`. It does say that the version was frozen too early: at 62% a series of 20 games reaches 12 points about six times in ten, and two of them in a row about one time in three.
+
+- **Both series are played to the end,** 60 games each, although 14 has failed and stays failed. The scores are needed for the release.
+- **`v1.2.0` doesn't wait for Legion any more.** The Bugs have passed, and holding them back protects nobody. `v1.1.0` already has this Legion, without the two entries for anti-nukes, and those are worth +14% ±4.5 over three series. The release says that Legion missed the mark on Orbital maps, with its scores. The condition is that `lb8` holds its Hybrid milestone, which is still being played.
+- **Legion's next counted series** need a version with about 70% on the eight Orbital development maps over at least 130 games (±4%). At a true 70% both series pass about three times in four.
+
+SHA-256 of `lb8` `2d562ee6ed53d970f356beb29886eb9e462c29b500958e61357cfa0e9ac3d6a6`, for `build.py races=legion+bugs` at the tag `lb8`.
+SHA-256 of `lb7` `a20425efb9434876b239a93149a2f0bcd9bf15a3c73e042393957f5581bf303d`, for `build.py races=legion+bugs` at the tag `lb7`.
 
 In series 1 Harrow was 11-6 from the first seat and 13-4 from the second. What a counted series shows map by map isn't used for tuning.
 
@@ -138,6 +221,47 @@ Orbital has 12.5 of 20 against both opponents, where 12 were needed, so it is th
 
 SHA-256 of `l5` `ec4aa1ecd21607f0324c5bb6eed55253cd87b9ee894e6ad1f4290b8414f3e716`.
 
+**Series 7: the Bugs fail on Orbital maps.** `b4` was played from the tree `lb4` (`build.py races=legion+bugs`). It passes the total and two of the three types, but Orbital has 10.5 points of 19 games. The twentieth game used up its hour of real time
+undecided, at 3,420 s of game time. Even a win there would give 11.5, and 12 are needed. So the series stopped, and the Bugs aren't released yet. The series against Absurd had 27 wins in 27 games when it stopped (19 on Land, 8 on Hybrid). It doesn't count,
+because one version has to play both.
+
+How long a game lasts decides these games. On the 20 Orbital maps of the three armies' series against Q-Uber:
+
+| Army | Won before 30 minutes | Won after 30 minutes |
+|---|---|---|
+| Base game (`m2d`) | 5 | 7, between 34 and 41 minutes |
+| Legion (`l5`) | 11 | none |
+| Bugs (`b4`) | 8 | none |
+
+The base game has unit cannons, which end a game from another planet. The Bugs have none, and their orbital laser needs a research building that Harrow doesn't raise. [What the development games show](#the-bugs-long-games) is the starting point for the next version.
+
+**Series 8 and 9: the Bugs beat both.** `b6` was played from the tree `lb6` (`build.py races=legion+bugs` at the tag `b6`). What `b4` lacked has changed: of its 13 Orbital wins against Q-Uber, four came after 30 minutes, where `b4` had none, and one
+game was undecided instead of five. Those are the games that the unit limit, the transports to a planet that the enemy holds, and the nuclear launchers were made for. Which of them won the games isn't known.
+
+SHA-256 of `lb6` `4ae938838adce37eeb2e978c7c09bf1034ddf8977b8a3002dd56aada9ca4ac00`.
+
+**The Bugs in the real client** (2026-12-28, not counted): three maps against each opponent, one of each type, from both seats. `lb6` won 11 of 12.
+
+| Opponent | Maps (Land, Hybrid, Orbital) | Won | Length of the games |
+|---|---|---|---|
+| Absurd with AI Bugfixes | Bulkhead, Aquilaris, Snowball | 6 of 6 | 858–1,455 s |
+| Q-Uber | Echo, Nogolia, Snowball | 5 of 6: 2, 1, 2 | 758–1,720 s |
+
+**MLA and Legion against Absurd with AI Bugfixes** (2026-12-28, checks before the next release, and not counted series). The bars, set before the first game, are those of a counted series: 70% overall and 60% of each type. Both armies were played with `lb6`.
+
+| Army | Won-lost-drawn | Land | Hybrid | Orbital | All |
+|---|---|---|---|---|---|
+| MLA | 55-4-1 | 100% | 85% | 92% | **92%** |
+| Legion | 38-15-7 | 90% | 62% | 55% | **69%** |
+
+**Legion misses the bar on Orbital maps, so the release waits.** It has 11 points of 20 there, and 12 are needed. In series 6, without the mod, Legion had 12.5. The mod isn't the likely cause:
+
+- The games that cost the points are the same kind in both series: after 60 minutes five Orbital games were undecided there and six are here, all with Legion far ahead, and in ten of those eleven it has about 4,000 mobile units, which is its own limit (`unit_cap`). From there on it can't build a fabber or a transport any more, so it can't go to an enemy on a planet that it hasn't reached.
+- What differs is one and a half points, which is no more than chance.
+- It's the fault that `b6` cures for the Bugs with a limit on the land army and transports to a planet that the enemy holds. Legion doesn't have those settings yet. Series fl7 tests them on development maps, and the version after it plays both opponents again.
+
+MLA had 62% on Orbital maps in series 4, and has 92% here. That's about two standard errors, and nothing in its files explains it.
+
 **The base-game army in a version with Legion.** `l5` isn't the same as `m2d` for a base-game army: its unit lists and some conditions of its attack groups also name Legion's units. So `l5` replays the 60 base-game games
 against Q-Uber before it is released. This is a check, not a counted series. `m2d` had 71%, with a standard error of six points. Set before the first game: `l5` goes out with 36 points or more. Below that the cause is looked for first.
 
@@ -151,6 +275,17 @@ offers Harrow to an AI with a Legion Commander.
 |---|---|---|---|
 | Absurd | Bulkhead, Aquilaris, Snowball | 4 of 6: 1, 1, 2 | 903–2,419 s |
 | Q-Uber | Echo, Nogolia, Snowball | 5 of 6: 2, 2, 1 | 847–1,954 s |
+
+**Legion against the base game** (2026-12-27, not counted): the first two of the 12 pairings of the cross-faction survey, up to 3,600 s, both seats of Canyon, Castle, Haze, and Rotunda (Land), Fractured Islands, Shard, Riptide, and Skaro (Hybrid), and Roc, Hemlock,
+EVAK, and Basilica (Orbital). Three games of each Harrow row have no result.
+
+| Pairing | Harrow (`l5`) against Q-Uber | Q-Uber in Harrow's place |
+|---|---|---|
+| Legion against the base game | 14-7, 67% | 11-13, 46% |
+| The base game against Legion | 16-5, 76% | 13-11, 54% |
+
+So Harrow does better than Q-Uber with either army by more than 20 points, and nothing in this pairing stops it. With Legion it lost both games on Riptide and Hemlock, and with the base game both on Basilica, where Q-Uber's base-game army lost both to
+Legion as well.
 
 ## Milestone results
 
@@ -181,12 +316,38 @@ With a faction, both sides play it:
 | b2 | Bugs | Q-Uber | Land | 39-9 | 81% | Yes, 2026-12-26 |
 | b3 | Bugs | Q-Uber | Land | 38-10 | 79% | Held |
 | b3 | Bugs | Q-Uber | Hybrid | 37-11 | 77% | Yes, 2026-12-26 |
+| b4 | Bugs | Q-Uber | Orbital | 29-16-3 | 64% | Yes, 2026-12-27 |
+| b4 | Bugs | Q-Uber | Land | 44-4 | 92% | Held |
+| b4 | Bugs | Q-Uber | Hybrid | 38-10 | 79% | Held |
+| b6 | Bugs | Q-Uber | Orbital | 35-13 | 73% | Held |
+| b6 | Bugs | Q-Uber | Land | 40-8 | 83% | Held |
+| b6 | Bugs | Q-Uber | Hybrid | 41-7 | 85% | Held |
+| e14 | Exiles | Q-Uber | Hybrid | 30-18 | 62% | Yes, 2026-12-28 |
+| e14 | Exiles | Q-Uber | Land | 29-18-1 | 61% | Yes, 2026-12-28 |
+| e15 | Exiles | Q-Uber | Hybrid | 31-17 | 65% | Held |
+| a5 | Exiles | Q-Uber | Land | 36-9-1 of 46 | 79% | Held, on 124761. Two games had no result |
+| a5 | Exiles | Q-Uber | Hybrid | 21-20 of 41 | 51% | **Not held**, on 124761. 60% was out of reach |
 | l3 | Legion | Q-Uber | Land | 42-6 | 88% | Yes, 2026-12-26 |
 | l3 | Legion | Q-Uber | Hybrid | 34-14 | 71% | Yes, 2026-12-26 |
 | l5 | Legion | Q-Uber | Orbital | 28-16-4 | 62% | Yes, 2026-12-26 |
 | l5 | Legion | Q-Uber | Land | 41-7 | 85% | Held |
 | l5 | Legion | Q-Uber | Hybrid | 34-14 | 71% | Held |
+| lb7 | Legion | Q-Uber | Land | 41-7 | 85% | Held, on 124761 |
+| lb7 | Legion | Q-Uber | Hybrid | 41-7 | 85% | Held, on 124761 |
+| lb7 | Legion | Q-Uber | Orbital | 23-23-2 | 50% | **Not held**, on 124761 |
+| lb8 | Legion | Q-Uber | Land | 43-5 | 90% | Held, on 124761 |
+| lb8 | Legion | Q-Uber | Hybrid | 36-12 | 75% | Held, on 124761 |
+| lb8 | Legion | Q-Uber | Orbital | 26-16-6 | 60% | Held by the exact minimum, on 124761 |
 
+- **b6** is b5 with the four changes for games that are won but don't end: a limit on the land army of a planet, transports to a planet that the enemy holds, nuclear launchers, and anti-nukes (`army_top=700 ferry_won=3 silo=8 silo_mex=40 guard_all=45`).
+  It scores 81% over the 144 games. None is undecided, where b4 left three Orbital games open, and Orbital has 73% where b4 had 64%. Its weakest map is Riptide, where it lost all four: the Bugs open there with two air factories and hardly any ships, and Q-Uber has 10 to 18 thousand metal of ships at ten minutes.
+  For the counted series it's in one tree with l5 (`lb6`, `build.py races=legion+bugs` at the tag `b6`, SHA-256 `4ae938838adce37eeb2e978c7c09bf1034ddf8977b8a3002dd56aada9ca4ac00`). Against l5 that tree has the Bugs' own entries and unit names more, "Strike" for the Bugs' launchers, and three differences in entries that all armies share:
+  the scouts' two entries have another priority, which decides nothing because nothing else takes scouts, and the two entries for crossing ask whether the Commander is the Bugs'. So a base-game or Legion army plays as in l5.
+- **b5** is b4 with the changes that series fb6 found on Orbital maps: units cross only to a planet that matters more (`cross_in=1`), less in orbit (`umb=0 umb_max=0 umb_mex=30 sky=6`), fewer ships (`sea_max=2 sea_share=0.25`), and fewer support units early (`core=0.25`).
+- **b4** is b3 with the changes that series fb5 found on Orbital maps: no radars (`radar_mex=99`), no quiet home (`quiet=0`), Legion's settings for orbit (`umb_com=2 umb=0.1 sky=24`), and more air fabbers and power (`air_fab=5 pw_mex=0.7`).
+  It scores 78% over the 144 games. Its weakest maps are Duelist System (half a point of six), Riptide, and Meso (one of four each). Seven Orbital games had no result the first time, because the computer ran out of memory, and were played again.
+  Tree SHA-256 `88a4b4247e6ba1643d2ae4968ef910a0ab238d1cea8d0be695d829d180f214d6` for `build.py races=legion+bugs`. That tree is l5 with 153 entries more (70 for fabbers, 31 for factories, and 52 unit names), all of them the Bugs' own. Nothing that a base-game or
+  Legion army reads is different, so what l5 has shown for them still holds.
 - **l5** is l3 with five changes from series fl2 to fl6, all found on Orbital maps: the first advanced factory counts the extractors of every planet (`adv_all=28`), fewer Umbrellas and Avengers
   (`umb_com=2 umb=0.1 sky=24`), more air fabbers and power (`air_fab=5 pw_mex=0.7`), and no quiet home (`quiet=0`). It scores 73% over the 144 games. Its weakest maps are Riptide (one of four) and
   EVAK-TWO (2.5 of six). Tree SHA-256 `ec4aa1ecd21607f0324c5bb6eed55253cd87b9ee894e6ad1f4290b8414f3e716` for `build.py races=legion`.
@@ -1810,6 +1971,412 @@ The Exiles take the first line. It helps on every map, from +1% on Outreach to +
 
 By map: Fractured Islands 70%, Shard 54%, Pacific 48%, Skaro 47%, Riptide 35%, Meso and Outreach 32%, Bayrange 30%.
 
+**Series fe18** (the Exiles with `hands2=3`; the same eight maps and limits): **41%** over 249 counted games. The other seven were stopped for memory.
+
+| Change | Settings | Score, ±5% | Lead, ±0.12 | Chance at ten minutes, ±4% |
+|---|---|---|---|---|
+| Twice the Meerkats | `more=Meerkat:0.16` | +7% | +0.13 | -2.5% |
+| No battle fabbers beyond the ordinary ones | `vfab=0` | +7% | +0.09 | +2.2% |
+| Any fabber may raise an advanced factory | `any_fab=1` | +4% | +0.07 | +4.8% |
+| The advanced tank factory, not the bot factory | `works2=tank any_fab=1` | +4% | +0.01 | -0.7% |
+| Default task for extractors from ten on | `mine_safe=10` | +1% | +0.07 | +2.8% |
+| At least five helpers on it | `adv_lo=5` | +1% | -0.04 | -2.0% |
+| More fabbers | `fab_early=9 fab_free=9 fab_max=14` | +1% | +0.06 | -1.6% |
+| Ships attack alone | `fleet_min=1 fleet_pool=1` | -1% | +0.06 | +2.7% |
+| Five advanced fabbers, not three | `hands2=5` | -3% | -0.09 | -5.5% |
+| Four fighters early | `wing=4` | -4% | -0.09 | -5.4% |
+
+No change stands out. The first three are above zero by most measures, and `mine_safe=10` had +11% ±7 and +9% ±14 before, so these four go into the next base (e10), and the next series shows what they bring together.
+
+**What the two armies do, from seven games recorded in the client with positions** (e9 against Q-Uber on Outreach, Skaro, Meso, and Bayrange). A side's own third is where its own home is more than twice as near as the enemy's.
+
+| Seconds | Harrow's army: own third, middle, their third | Q-Uber's |
+|---|---|---|
+| 200 to 300 | 91%, 8%, 2% | 54%, 41%, 5% |
+| 300 to 400 | 71%, 25%, 3% | 44%, 39%, 17% |
+| 400 to 500 | 64%, 27%, 9% | 46%, 38%, 16% |
+| 700 to 800 | 67%, 28%, 5% | 57%, 38%, 5% |
+
+So the fights are at Harrow's home. Up to 500 s, a fabber in its own third dies there 13 times in 100 minutes with Harrow, and 3 times with Q-Uber. Harrow knows the enemy at 139 s (median of 16 short games). After that the pool is empty in half to
+nine tenths of the checks, and Q-Uber's army is too strong for the odds (`beh_band=1.2`) in a tenth to a third of them. A scout on land (`eyes_land=1`) knows no sooner, 134 s. A bot factory first (`first=bot`) knows at 125 s, and leaves a third of the army at 300 s.
+
+**The mix of units isn't the reason.** Twenty mixes of basic units with 8% Meerkats met the mix that Q-Uber's Exiles have standing at 600 s, and the one at 780 to 960 s, on the bench, 8,000 metal a side, six fights for each number, with a standard error of 0.07:
+
+| Mix | against the army at 600 s | at 780 to 960 s |
+|---|---|---|
+| **what Harrow builds: 46% Bolts, 24% Tins, 10% Roamers, 6% Hunters, 6% Cubs** | **+0.11** | **+0.36** |
+| Bolts | -0.03 | +0.07 |
+| Bolts and Cubs, half and half | -0.13 | -0.02 |
+| Tins and Hunters | -0.20 | +0.25 |
+| Bolts, Tins, and Hunters | -0.25 | +0.24 |
+| Cubs | -0.33 | -0.24 |
+| Bolts and Tins | -0.51 | -0.20 |
+| Tins | -0.52 | -0.28 |
+| Hunters | -0.67 | -0.23 |
+| Hellnews | -0.82 | -0.75 |
+
+The other eleven lie between these. A second bench took one kind out of Harrow's mix at a time, doubled one, or changed the share of Meerkats to 4 or 14%, eight fights each: every variant is at -0.14 to +0.12 and +0.20 to +0.39. So any mix of several kinds will do,
+and at equal cost Harrow's army beats Q-Uber's. Meerkats that go with a group (`seers=1`) did as well there as Meerkats in the line.
+
+**Harrow has the metal and not the energy.** What the extractors give and what each side turns into units, metal a second on Bayrange, Skaro, Meso, Shard, Outreach, and Riptide (fe18, 186 games):
+
+| Seconds | 300 | 420 | 540 | 660 | 780 | 900 | 1,080 |
+|---|---|---|---|---|---|---|---|
+| Harrow: income, used | 79, 74 | 117, 102 | 145, 129 | 164, 149 | 174, 158 | 181, 166 | 191, 174 |
+| Q-Uber: income, used | 75, 71 | 117, 104 | 154, 147 | 181, 179 | 209, 206 | 234, 232 | 267, 277 |
+
+In eight debug games of e10, Harrow's energy store is empty in 13 to 23% of the checks from 300 to 720 s and in half of them after that, and its metal store runs over in up to half of the checks at 480 s and from 780 s on. Both sides have about the same number of power plants (17.2 and
+15.8 at 780 s). But Harrow has 4.9 radars and 7.4 Meerkats standing then, and Q-Uber no radar and 1.8 Meerkats. Each of them uses 150 energy a second, 1,850 a second together against 270. That is a fifth of Harrow's power, and what a factory needs to turn 41 metal a second into units.
+A radar costs 200 metal, and Legion's and the Bugs' use 300 energy a second. Series fe19 tests fewer of both.
+
+**Series fe19** (the Exiles' version e10; the same eight maps and limits, 256 games): **40%**.
+
+| Change | Settings | Score, ±5% | Lead, ±0.12 | Chance at ten minutes, ±4% |
+|---|---|---|---|---|
+| Two Meerkats go with each attack group | `seers=1` | +7% | +0.20 | +2.0% |
+| No radar but the first | `radar_mex=99` | +5% | +0.19 | +5.3% |
+| The advanced factory at 34 extractors | `adv_mex=34 adv_one=36` | +3% | +0.06 | -2.2% |
+| The Commander stops at eight extractors | `com_mine=8` | +2% | +0.02 | +2.4% |
+| Fewer Meerkats | `more=Meerkat:0.06` | -1% | +0.07 | +2.0% |
+| The advanced tank factory | `works2=tank` | -1% | -0.10 | -3.7% |
+| More power allowed for each extractor | `pw_cap=1.4 bal_cap=1.6` | -2% | -0.06 | -3.6% |
+| Flak in the defence squad | `flak_in=Defense` | -2% | -0.06 | -5.1% |
+| Extractors near the main base first | `mine_sort=FromMainBase` | -2% | -0.05 | -0.9% |
+| Attacks at shorter odds | `beh_band=2.0` | -9% | -0.15 | +0.2% |
+
+Without radars, Harrow turned hardly more metal into units (157 a second at 780 s, against 154 with them), so the energy that they use isn't what holds it back. `radar_mex=99` was above zero in fe11, fe15, and fe19 all the same, and near it in fe16.
+
+**The advanced factory is hardly ever built.** On the six maps that go worst, Harrow has 27 extractors at 900 s in the games that it wins or draws, and 0.1 to 0.2 advanced factories, though the setting asks for one at 24 to 26. Over all of fe19 only 31% of the
+games with that setting have one, at 945 s, and Q-Uber has one in 88%, at 510 s, and 10 advanced extractors at 1,200 s against 0.5. With the factory at 18 extractors (fe17) it stood 270 s after the 18th extractor.
+
+Two things hold it up, by 24 debug games on the same six maps. The Exiles' extractors have priority 872 and the advanced factory 865, so while a metal spot is free nobody starts it. And then one to three fabbers build it, which takes 150 to 270 s even against an idle enemy.
+Medians, with Q-Uber's first advanced extractor at 618 s:
+
+| Settings | Factory started | Factory done | First advanced extractor |
+|---|---|---|---|
+| `adv_mex=24` | 690 | seldom | seldom |
+| `adv_mex=18` | 421 | 871, or never | |
+| `adv_mex=18 adv_up=10` (the factory above the mines) | 333 | 497 | 631 |
+
+The last one is as early as Q-Uber, and has only 14 to 18 extractors at 600 s, against 21 to 27. Its games went worse. So the early factory waits until the Exiles hold their ground.
+
+**An Exiles' extractor doesn't grow without AI Bugfixes.** It grows from 5 to 7 metal a second after 120 s, and to 9 after another 150, by a weapon that a player fires by hand (`t_metal_extractor_0_weapon.json` has `manual_fire`). AI Bugfixes ships one that fires by itself. Until
+2026-12-27 the match runner loaded that mod only when Queller played, so in every game against Absurd, an idle enemy, or another Harrow nobody's extractors grew. **Harrow requires AI Bugfixes since then** (Quitch's decision), and the runner loads it in every game that Harrow plays.
+
+**In peace the Exiles' economy is as good as Q-Uber's.** Harrow without its attack groups, against an idle enemy, beside a copy of Q-Uber without its attack groups (a subagent made the copy, and nobody read it here), eight maps, with AI Bugfixes loaded:
+
+| At | Extractors | Metal a second | All metal made, thousands |
+|---|---|---|---|
+| 540 s | 28.3 against 24.1 | 204 against 181 | 51.6 against 50.1 |
+| 660 s | | | 75.8 against 76.3 |
+| 780 s | | 289 against 326 | 104.3 against 109.7, and 69.5 against 61.4 in the army |
+
+In the war of fe19 the income at 540 s is 140 against 152, and 166 against 214 at 780. So up to eleven minutes the difference is made by contact with the enemy, not by the build order.
+
+**Who has to attack, and who has to defend?** Each side played against the peaceful copy of the other, on the eight maps from both seats, up to 660 s. Means at 540 s:
+
+| Game | Fabbers lost, Harrow and Q-Uber | Extractors, Harrow and Q-Uber |
+|---|---|---|
+| Both at war (fe19) | 7.2 and 2.2 | 17.9 and 18.6 |
+| Harrow peaceful, Q-Uber at war | 10.8 and 0.1 | 12.9 and 24.2 |
+| Harrow at war, Q-Uber peaceful | 0.8 and 4.5 | 26.5 and 14.9 |
+
+- **Harrow's army saves a third of its fabbers:** 7.2 die with it, and 10.8 without it.
+- **Its attacks are half as good at raiding as Q-Uber's.** They start a minute later (first fabber kills at 360 s, against 300 s), and against an enemy that never attacks they kill 4.5 fabbers where Q-Uber's kill 10.8.
+
+**Both sides are equal up to 780 s, and only one of them has paid for the future by then** (all 256 games of fe19, thousands of metal in everything made so far):
+
+| At | All | Factories | Fabbers | Radars | Advanced factories, fabbers, and extractors | Army standing | Extractors |
+|---|---|---|---|---|---|---|---|
+| 540 s | 43.5 against 46.8 | 6.1 against 5.0 | 3.3 against 1.9 | 0.5 against 0 | 0 against 3.7 | 13.1 against 12.3 | 17.9 against 18.1 |
+| 660 s | 60.9 against 66.8 | 7.4 against 5.7 | 4.0 against 2.2 | 0.7 against 0 | 0 against 7.1 | 16.9 against 16.4 | 19.4 against 19.3 |
+| 780 s | 79.3 against 91.6 | 8.4 against 6.3 | 4.7 against 2.7 | 0.8 against 0 | 0.1 against 11.4 | 19.6 against 20.7 | 20.0 against 20.6 |
+| 900 s | 98.4 against 121.4 | 9.2 against 7.0 | 5.5 against 3.1 | 0.9 against 0 | 0.5 against 16.3 | 21.1 against 26.5 | 20.1 against 22.1 |
+
+By 660 s Harrow has put 4.2 thousand more into basic factories, fabbers, and radars, which is more than the price of an advanced factory (3.6 thousand), and has no more extractors for it. The games that are lost are lost early: those have 16.4 extractors against 20.5 at 540 s,
+and the ones that are won 19.9 against 14.2. The 48 undecided ones are even at 780 s, and then Q-Uber's income grows away from Harrow's.
+
+**What kills the fabbers,** in six games recorded in the client with a reading every five seconds, on Meso, Bayrange, and Outreach up to 540 s: Harrow lost 43, and Q-Uber 13. Of Harrow's, 25 fell to land units, seven to fighters (air fabbers), six to ships, and five to bombers. Fourteen of the 43 died to Hellnews (`tank_wheel`: 115 metal, speed 20, range 30), more than to any other unit. Q-Uber builds them one by one from about 100 s on, and each walks straight across: about 90 to 130 s after it's built, it's 1,000 from home. Harrow gave them up in fe9, because they are the worst unit in a line of battle. Its Bolts and Tins (speeds 10 and 14) don't get to a fabber in time. The deaths "with nothing near" of the older recordings came from their step of 27 s.
+
+**Early raiders of its own don't help Harrow.** With `hounds=5` a tank factory builds a Hellnew after the third fabber whenever fewer than five are standing, and each leaves for the enemy by itself. With `sting=4` there are four early bombers, and every bomber raids in a group of two to four instead of waiting for a large one. Four games up to 480 s on Bayrange and Outreach, from both seats:
+
+- 98 Hellnews were built, 11 thousand metal, and 82 were lost. Most met Q-Uber's army 200 to 500 from home, about 40 s after they were built. Only a quarter came farther than 800, and they killed one fabber. Q-Uber's own Hellnews get through, because Harrow's army stands at home at that time.
+- The bombers killed five of the eight fabbers that Q-Uber lost.
+- Harrow lost 18 fabbers, 4.5 a game, against 5.2 a game without the raiders. None of them died to a Hellnew.
+
+So `hounds` stays off, and `sting` goes into the next series.
+
+**Harrow's army leaves home when its first scout has seen the enemy, and that is late.** 17 recorded games against Q-Uber's Exiles, medians, in seconds:
+
+| | First unit within 600 of the enemy's first factory | Third fighter farther than 250 from home |
+|---|---|---|
+| Meso, Outreach, and Skaro: Harrow, Q-Uber | 250, 130 | 268, 172 |
+| Bayrange: Harrow, Q-Uber | 90, 113 | 187, 144 |
+
+An enemy raider at Harrow's base doesn't start its attacks: on the first three maps up to 48 units stood at home until a Dragonfly had come near the enemy. The scout comes from the first air factory, which stands at 125 to 272 s on the land-and-water maps, and Q-Uber's at 95 to 100 s (medians of fe19).
+
+Still, it doesn't decide the games. Within each map and start place of fe17, fe18, and fe19, the half of the games with the earlier scout has the same score as the other half (-1%, +10%, and -8%, each ±6), and an air factory before the second land factory (`air_pri=872`) cost 12% ±7 in fe16.
+A land scout is the cheap way to try: `spy=2` builds two Meerkats after the third fabber and sends them out alone. In three games they came near the enemy at 158 to 221 s, and the army left 30 to 80 s after that. It goes into the next series as well.
+
+**Harrow needs twice the fabbers for the same extractors.** Six recorded games of e10 against Q-Uber on Meso, Bayrange, and Outreach. By 420 s of fe19, Harrow had made 1.3 thousand metal more in fabbers on the maps that go worst (Outreach, Meso, and Skaro), and 2.5 thousand less in aircraft, with 0.3 thousand less in extractors.
+
+| Seconds | 30 to 180 | 180 to 300 | 300 to 420 | 420 to 540 |
+|---|---|---|---|---|
+| Fabber-minutes on land: Harrow, Q-Uber | 57, 40 | 82, 49 | 84, 66 | |
+| Share of the time that they walk | 35%, 52% | 62%, 63% | 64%, 64% | |
+| Mean length of a walk | 193, 204 | 339, 356 | 538, 356 | 566, 409 |
+| Share of all walking that ends at a new power plant or factory | 15%, 3% | 14%, 4% | 31%, 6% | 27%, 5% |
+
+- **Up to 180 s they mostly stand still.** There isn't enough metal for six of them to build at full speed.
+- **From 300 s on a third of their walking is the way home.** Every power plant and every factory looks for a site in the main base first, so a fabber that has just finished an extractor far out walks about 500 back to put up a plant, and then out again. On that way it also meets the raiders.
+
+`near_pw=1` and `near_fac=1` take the base nearest to the builder first. The rules are the same for every faction. Series fe21 tests both.
+
+**Series fe21** (the Exiles' version e11: e10 with `seers=1` and `radar_mex=99`; twelve Hybrid maps up to 1,500 s, an undecided game as half a point): **45%** over 175 counted games. The other 17 were stopped for memory, eleven of them on Bayrange.
+
+| Change | Settings | Score, ±5% | Lead, ±0.13 | Chance at ten minutes, ±4.6% |
+|---|---|---|---|---|
+| The advanced factory at 34 extractors | `adv_mex=34 adv_one=36` | +7% | +0.09 | +0.4% |
+| Early bombers, and pairs of bombers | `sting=4` | +3% | +0.05 | -2.6% |
+| Safe routes from the start | `mine_safe=1` | +2% | +0.11 | +1.1% |
+| Factories near the builder | `near_fac=1` | +1% | +0.04 | +2.3% |
+| Two Meerkats that scout early | `spy=2` | -2% | +0.07 | +5.4% |
+| More factories for each extractor | `fac_per_mex=0.4 fac_alone=0.55` | -2% | -0.14 | -7.0% |
+| Fabbers help factories only on a full store | `lend=0.8` | -9% | -0.19 | -0.6% |
+| Power plants near the builder | `near_pw=1` | -9% | -0.17 | -1.6% |
+
+`adv_mex=34` had +3% ±5 in fe19 too, so the Exiles have it now. `near_pw`, `near_fac`, and `hounds` left the generator. The tag `b4` has all three.
+
+By map: Fractured Islands 93%, Pacific 72%, Shard 55%, Kelvin 50%, Riptide 44%, Clutch II 41%, Outreach and Skaro 38%, Amplus 31%, Bayrange 30%, Meso 28%, Gargantuan 22%. So Harrow wins where the two land armies can't meet.
+
+**The other factions win by trading better.** The same twelve maps, thousands of metal at 540 s, Harrow against Q-Uber:
+
+| | Made in all | Army standing | Army lost | Extractors | Fabbers lost |
+|---|---|---|---|---|---|
+| Base game (m2c, 73%) | 46.9, 41.4 | 15.4, 8.4 | 10.7, 13.4 | 19.0, 16.6 | 4.3, 2.7 |
+| Legion (l5, 71%) | 43.8, 42.6 | 13.3, 8.7 | 9.1, 14.1 | 19.8, 16.1 | 4.1, 2.6 |
+| Bugs (b4, 79%) | 46.0, 39.8 | 15.3, 7.3 | 10.2, 16.0 | 19.0, 15.1 | 8.1, 4.0 |
+| Exiles (fe21, 45%) | 43.0, 45.3 | 12.3, 11.4 | 11.7, 13.6 | 17.7, 18.8 | 6.9, 2.1 |
+
+**More than half of the Exiles' early army is support.** At 240 s 54% of the metal in Harrow's land army is in Roamers, Meerkats, flak, and Hunters, and at 480 s 45%. With Q-Uber it's 26% and 34%. Each kind has its own share or number, and together they leave little for fighters.
+Small groups on the bench, against what Q-Uber has in the field at 330 s (38% Bolts, 24% Hellnews, 19% Cubs, 10% flak, 8% Meerkats), eight to ten fights for each number:
+
+| Mix | 1,600 metal | 4,000 metal |
+|---|---|---|
+| **what Harrow has at 330 s: 26% Tins, 21% Bolts, 20% Roamers, 14% Meerkats, 13% flak, 7% Hunters** | **-0.14** | **-0.06** |
+| without the flak | -0.29 | |
+| without the Roamers | -0.22 | |
+| without Roamers and Hunters | +0.19 | |
+| Tins and Bolts with 13% flak | +0.57 | +0.36 |
+| Tins and Bolts with 14% Meerkats | +0.41 | |
+| Tins and Bolts with 20% Roamers | +0.63 | |
+| Tins and Bolts with 20% Hunters | +0.65 | |
+| Tins and Bolts | +0.55 | +0.28 |
+| Tins, Bolts, and Cubs | +0.59 | +0.58 |
+| **Bolts and Cubs** | **+0.74** | **+0.64** |
+| Bolts | +0.71 | |
+| Tins | +0.69 | |
+| Cubs | +0.60 | |
+| Hellnews, Roamers, Hunters, each alone | -0.59, -0.64, -0.74 | |
+
+One kind of support at up to a fifth costs nothing, and all of them together lose the fight. The bench with 8,000 metal against the army of 600 s didn't show this: there the full mix was the best. The new option `core=0.25` lets support units be a quarter of the land army together.
+
+**Submarines go with Harrow's losses, but the fleet isn't the reason.** Within each map and start place of fe16 to fe21 (1,038 games), each thousand metal that Q-Uber has put into Scillas by 420 s goes with 12% ±1.4 fewer points for Harrow, and each thousand in Crocs with 5% ±1.2.
+On the bench (3,500 metal a side, six places, both seats) Harrow's fleet of Crocs and Mortars beats Q-Uber's by +0.54 and Scillas alone by +0.76. With a quarter or a half of Scillas in it, it gets +0.26 and -0.06 against Q-Uber's. So the mix of ships stays.
+
+**Series fe22** (the Exiles' version e12: e11 with `adv_mex=34 adv_one=36`; the same twelve Hybrid maps and limits): **51%** over 186 counted games. The other six were stopped for memory.
+
+| Change | Settings | Score, ±5% | Lead, ±0.13 | Chance at ten minutes, ±4.6% |
+|---|---|---|---|---|
+| Support units are at most a quarter of the land army | `core=0.25` | +12% | +0.28 | +10.6% |
+| More power plants | `pw_mex=0.7` | +11% | +0.17 | +2.3% |
+| Fewer Cubs | `spark=0.3` | +9% | +0.31 | +7.3% |
+| Fewer fabbers | `fab_early=4 fab_free=4 fab_max=8` | +3% | +0.03 | -0.6% |
+| Roamers raid in threes | `rover_n=3` | +2% | +0.13 | +6.7% |
+| Early bombers, and pairs of bombers | `sting=4` | +2% | 0.00 | -0.4% |
+| Attack at worse odds | `beh_band=0.8` | -3% | -0.12 | -7.2% |
+| Safe routes from the start | `mine_safe=1` | -4% | +0.03 | +1.1% |
+
+The bench was right about the support units. The first three gain more than anything has since `mine_pri`, and they make version **e13**. Raids in threes would hold for every faction in the tree, and their gain isn't clear, so they stay out. If the three add up, e13 gets about two thirds of its points here.
+
+By map: Pacific 88%, Kelvin 84%, Fractured Islands 75%, Clutch II 69%, Shard 63%, Amplus 47%, Outreach 44%, Gargantuan 34%, Riptide 31%, Bayrange 25%, Skaro 23%, Meso 22%.
+
+**e13's Hybrid milestone** against Q-Uber (the same twelve maps, 48 games up to 60 minutes): **not reached, 24 of 47, 51%**. One game was void. Harrow won 19 of the 29 games that ended within 24 minutes and 5 of the 18 longer ones, so the series that stopped at 25 minutes hid the weakness.
+In the 13 long games that it lost, means of Harrow and Q-Uber:
+
+| Minute | Basic extractors | Advanced extractors | Land army, thousands of metal | Advanced factories |
+|---|---|---|---|---|
+| 9 | 17.9, 19.4 | 0, 0.5 | 6.8, 5.8 | 0, 1.0 |
+| 12 | 21.5, 21.9 | 0, 3.2 | 10.0, 10.4 | 0, 1.3 |
+| 15 | 23.5, 20.2 | 0, 6.5 | 13.7, 14.7 | 0, 1.7 |
+| 18 | 23.5, 22.1 | 0.1, 9.2 | 16.5, 19.8 | 0.1, 2.1 |
+| 24 | 20.2, 29.2 | 0.6, 14.7 | 14.7, 32.4 | 0.2, 4.2 |
+
+They are even until 15 minutes, and then Q-Uber pulls away with its advanced extractors. Harrow's advanced factory waits for 34 extractors, and an even game never brings them. That goes together with the losses, but it needn't be what causes them: see series fe23 below.
+
+**Every faction has its advanced factory late.** Median times in seconds over the games of at least 20 minutes, and the share of the games that got that far:
+
+| Games that Harrow lost to Q-Uber | 28 extractors | Harrow's first advanced factory | Q-Uber's | Harrow's fifth advanced extractor | Q-Uber's |
+|---|---|---|---|---|---|
+| Base game, m2d's counted series | 963, 76% | never, 38% | 453, all | never, 23% | 693, all |
+| Legion, l5's milestones | 871, 85% | 1,561, 57% | 633, all | never, 46% | 963, all |
+| Bugs, b4's milestones | 1,140, 60% | never, 30% | 901, all | never, 15% | 1,231, all |
+| Exiles, e13's milestone | never, 44% | never, 22% | 511, all | never, 16% | 871, all |
+
+In the games that Harrow won it was late too: 991 to 1,982 s, 360 to 1,100 s after the 28th extractor. The price isn't what holds it up. Free metal spots and basic factories have a higher priority, so a fabber only looks at the advanced factory when nothing else is left to build.
+Two options answer that: `adv_up` raises the factory above both, and `adv_works` starts one from a number of basic factories on, however few extractors there are. `adv_up=65` had -8% ±8 with Legion in series fl2, whose games stopped at 35 minutes, and starting at 16 to 24 extractors cost points in most series,
+all of them with games that were cut short. Series fe23 tests both, in games of up to 50 minutes.
+
+**Series fe23** (`races=exiles,seers=1`, which is e13; the same twelve Hybrid maps, up to 50 minutes): **41%** over 192 games, all counted.
+
+| Change | Settings | Score, ±6% | Lead, ±0.13 |
+|---|---|---|---|
+| More power still | `pw_mex=0.85` | +6% | -0.03 |
+| Early bombers, and pairs of bombers | `sting=4` | +4% | +0.04 |
+| An advanced factory at 26 extractors | `adv_mex=26 adv_one=26` | +4% | -0.03 |
+| Support units are at most 15% of the land army | `core=0.15` | +2% | -0.02 |
+| Four fabbers at least on an advanced factory | `adv_lo=4` | 0% | +0.04 |
+| The advanced factory above extractors and basic factories | `adv_up=65` | -8% | -0.11 |
+| An advanced factory from 12 basic ones on | `adv_works=12` | -10% | -0.25 |
+| Fewer basic factories | `fac_per_mex=0.25 fac_hot=0.5` | -10% | -0.17 |
+
+**The earlier advanced factory costs points.** With neither of the two changes that bring it Harrow has 48%, with `adv_works` 42%, with `adv_up` 44%, and with both 29%. So the late factory goes together with the losses and isn't what causes them. The base keeps `adv_mex=34 adv_one=36`.
+One case is untested: the first one stood at about 840 s at the earliest here, and Q-Uber's stands at 510. Six games with `adv_works=7 adv_hold=7 adv_up=65 adv_lo=4` had it at 420 to 600 s, and Harrow was far behind at 900 s in four of them. Series fe24 tests that too.
+`sting=4` had +2%, +4%, and more wins in each of three series, about +4% ±4 together. It goes into the next base.
+
+**The Exiles' Hybrid games are decided by minute ten.** Won and lost games of fe23 and of e13's milestone, by the two land armies and by the two incomes at 600 s:
+
+| Harrow's against Q-Uber's at 600 s | less than two thirds | up to equal | up to 1.5 times | more |
+|---|---|---|---|---|
+| Land army | 0-22 | 0-48 | 30-44 | 68-23 |
+| Income | 2-31 | 17-75 | 48-30 | 31-1 |
+
+**The same strength is worth less to the Exiles.** A fit of the result on both ratios gives the chance to win with the same army and the same income:
+
+| Harrow's | at 300 s | at 600 s |
+|---|---|---|
+| Bugs (b4's milestones and fb6, 270 games) | 73% | 56% |
+| Legion (l5's milestones, 143 games) | 78% | 32% |
+| Exiles (235 games) | 38% | 17% |
+
+What differs between the Exiles' won and lost games, from the unit counts of fe18 to fe23:
+
+- On the six worst maps (Amplus, Bayrange, Meso, Gargantuan, Skaro, Outreach) Harrow has lost 7 to 12 fabbers by 600 s, and Q-Uber 1 to 3.
+- Harrow loses 10.0 extractors from 300 to 600 s, and Q-Uber 6.7. With the other factions both lose about the same.
+- Of the metal spent up to 600 s, more in tanks and bots, in land factories, and in power goes with more points, and more in ships and in naval factories with fewer. Harrow makes 3.5 naval factories by then and Q-Uber 2.4, although `sea_max` is 2: "Sea Answer" starts two at once, and "Swim Works" adds more.
+
+**The Commander builds half of the time.** In 19 recorded games of the Exiles (e9 to e11), Harrow's Commander builds in 60%, 45%, and 46% of the time from 0 to 180, 180 to 360, and 360 to 600 s, and Q-Uber's in 78%, 72%, and 68%. The
+rest it walks (up to 36%) and stands. It's the same with the Bugs (12 games: 71%, 64%, and 39% against 82%, 74%, and 69%), and it was so with the base game in m2b. What it isn't: the engine's check that makes a Commander drop its build when a known enemy is near the base
+([Queller-AI #466](https://github.com/Quitch/Queller-AI/pull/466)). That cost Harrow's Commander 3 to 5% of the metal it built with, and as much of Q-Uber's, and the Commander builds as little when no enemy has been near for five minutes.
+At the same time Harrow owns more builders: 127 metal a second of build power against 84 from 180 to 360 s. At work are 51 and 42. So the Exiles pay for fabbers that stand around or die.
+`com_fac` and `com_pw` give the Commander land factories and power plants of its own to build where it stands. Five recorded games of each version to 600 s, on Meso, Outreach, Skaro, Amplus, and Bayrange:
+
+| Harrow's Commander builds, share of the time | 0 to 60 s | 60 to 180 s | 180 to 360 s | 360 to 600 s |
+|---|---|---|---|---|
+| e13 | 51% | 67% | 44% | 63% |
+| `sting=4 com_fac=1 com_pw=1` | 56% | 69% | 56% | 39% |
+| the same, and it doesn't help fabbers (`lend_com=0`) | 64% | 70% | 72% | 59% |
+
+So it's busier from 180 to 360 s without the helping, and not later. Five games are few, so the series decides. Series fe24 tests the third line together with fewer fabbers.
+
+**Series fe24** (`races=exiles,seers=1,sting=4`; the same twelve Hybrid maps, up to 40 minutes): **44%** over 166 counted games. The other 26 were stopped for memory, 13 with the early advanced factory and 13 without. 12 of the 26 missing games are on Outreach, one of the Exiles' worst maps, so the sums are a little too good.
+
+| Change | Settings | Score, ±7% | Score in the 83 games without the early advanced factory, ±11% |
+|---|---|---|---|
+| Power again | `pw_mex=0.9` | +5% | -1% |
+| Bombers after half as many fighters | `duel=0.5 duel_n=4` | +5% | +6% |
+| More basic factories | `fac_per_mex=0.4 fac_hot=0.8` | +1% | +7% |
+| The Commander's own factories and power plants, and no helping | `com_fac=1 com_pw=1 lend_com=0` | 0% | -11% |
+| Fewer fabbers | `fab_early=4 fab_free=4 fab_max=8` | -4% | -4% |
+| Fewer ships and naval factories | `sea_max=1 sea_n=1 swim=0` | -4% | -4% |
+| Fewer bot factories | `heavy=0.2` | -7% | -8% |
+| **An advanced factory at 420 to 600 s** | `adv_works=7 adv_hold=7 adv_up=65 adv_lo=4` | **-38%** | |
+
+**The early advanced factory is settled: it costs the Exiles 38 points.** With it Harrow has 25%, without it 63%. Together with fe23, every earlier start than 34 extractors that was tested costs points or gains nothing that is clear of chance.
+**The busier Commander doesn't win games.** It has more work, as the recordings show, and the score stays where it was. The same goes for fewer fabbers, so the fabbers that stand around aren't what the Exiles lack either. Both options stay off.
+
+The next version, e14, has `sting=4` (+4% ±4 over three series), `duel=0.5 duel_n=4`, and `pw_mex=0.85`. More power was ahead in three series in a row: +11% ±5 from 0.55 to 0.7, +6% ±7 from 0.7 to 0.85, and +5% ±7 from 0.7 to 0.9. Only the first is clear of its margin.
+The 63% is what e13's settings with `sting=4` and half of the other changes score. With every map counted the same it's about 60%, so e14 is close to the milestone's bar and not clearly above it.
+
+**e14's Hybrid milestone** against Q-Uber (the same twelve maps, 48 games up to 60 minutes, none void): **reached, 30 of 48, 62%**. e13 had 51%. Harrow won all four games on Fractured Islands, Bayrange, and Kelvin, three of four on Riptide, Pacific, and Clutch II, two of four on Skaro, Outreach, Meso, and Amplus, one on Gargantuan, and none on Shard.
+Over 48 games the standard error is 7 points, so e14 may really score a little under the 60% as well.
+
+**e14's Land milestone** (24 maps, both seats): **reached, 29-18-1, 61%**. Harrow lost both games on Haze, Fluviaat, Moment, and Blitz. The Orbital games were stopped after six (3-3), because e14 has none of the settings that helped Legion and the Bugs there. They come with the next version.
+
+**A lead is worth more than its size shows.** Over the 96 games of both milestones, Harrow won 36 of the 39 games in which its land army was twice the enemy's at 900 s. The Exiles have such a lead at 600 s in 33 of 96 games, the Bugs in 52, and Legion in 54. So the Exiles' trouble is in the first ten minutes, and in the leads they don't use.
+
+**Who holds the sea decides the leads that aren't used.** A recorded loss on Moment (Exiles, 2026-12-28) has Harrow's 9.8 thousand metal of land army at home against 1.6 thousand at 505 s, and it stays there until the game is lost.
+Harrow has one naval factory and no ships, and Q-Uber five naval factories and 77 Crocs, which are within reach of Harrow's bases in 90% of the readings. A debug game on the same map shows why: the attack entries fail because hardly any unit is in the pool. The base threat response has them all, and by the documentation it lets go only when no enemy threat on land or water reaches the base.
+A base that the ships reach isn't active either, so its fabbers get no build.
+
+The balance at sea at 600 s, in the 863 Exiles games of series fe21 to fe24 and the milestones of e13 and e14:
+
+| Enemy ships against Harrow's | Score with 1.25 times the land army or more | Score in all games |
+|---|---|---|
+| Hardly any | 78% | 63% |
+| Fewer | 74% | 56% |
+| Up to twice as many | 39% | 27% |
+| More than twice as many | 16% | 11% |
+
+What goes before it is the number of naval factories: with one more than Q-Uber at 480 s Harrow is ahead at sea at 600 s in 75% of the games, with one fewer in 21%, and with three fewer in 5%.
+This is a link and not yet a cause, because a side that loses at sea may be losing elsewhere too. `surge` tests it: far behind at sea (`surge=1.5`: the strongest enemy fleet has more than 1.5 times Harrow's threat), up to five naval factories go before the land factories.
+
+**The Exiles' air factory never gets to its fabbers.** On the Land maps of the milestones the Bugs and Legion lead Q-Uber by more than five extractors at 600 s (22.4 to 16.5 and 22.1 to 16.7), and the Exiles don't (19.6 to 20.2). They have one air fabber where the other two have four or five:
+
+| Land milestones, 48 games each | Exiles (e14) | Bugs (b6) | Legion (l5) |
+|---|---|---|---|
+| Second air fabber made, median | 451 s | 183 s | 271 s |
+| Air fabbers made by 360 s | 1.3 | 6.9 | 4.9 |
+| Scouts made by 600 s | 12.2 | none | 6.1 |
+| Bombers made by 600 s | 10.5 | 5.4 | 0.2 |
+
+Scouts rank first in the air factory, and with two of them (`eyes=2`) one is nearly always missing, because Q-Uber shoots them down. Then come the early bombers (`sting=4`, priority 501), and only then the fabbers (500).
+So the earlier tests of `air_fab=5` (-1.3% and -3%) and of an earlier air factory (+3% and -12%) say little: the fabbers that they allowed were never made. The new option `eyes_late` ranks every scout after the first lower.
+In six games of ten minutes each, with scouts and bombers behind the fabbers (`eyes_late=497 sting_pri=498`), the third air fabber came at 242 s, and with `air_fab=5` the fifth at 288 s. Before, only the first came by then.
+Harrow's lead in extractors at 360 s was 4.2 and 3.2, against 0.8 before, and at 600 s 2.3 and 5.7, against 2.5. That's too few games for more than this: the option does what it should. Series fe27 tests whether it wins games.
+
+**Series fe26** (Exiles, e14 with one half of the changes each; eight Land and eight Hybrid maps, up to 45 minutes): **58%** over 235 counted games, Land 63% and Hybrid 53%. The other 21 were stopped for memory in their first minute and a half.
+
+| Change | Settings | Score, ±6% | Land, ±9% | Hybrid, ±8% |
+|---|---|---|---|---|
+| More bot factories | `heavy=0.55` | +4% | +8% | +1% |
+| Fewer Cubs | `spark=0.15` | +4% | -1% | +9% |
+| The Bugs' settings for orbit and long games | `cross_in=1 quiet=0 umb=0 umb_max=0 umb_mex=30 sky=6 army_top=700 ferry_won=3 silo=8 silo_mex=40 guard_all=45` | +3% | +2% | +4% |
+| More naval factories when far behind at sea | `surge=1.5` | +1% | +2% | -1% |
+| A smaller share for helping | `lend=0.3` | -2% | -12% | +7% |
+| Attacks with fewer units | `att_mid=18 att_big=36` | -7% | -12% | -2% |
+| **More basic factories** | `fac_per_mex=0.4 fac_hot=0.8` | **-11%** | -14% | -7% |
+| **A bot factory first** | `first=bot` | **-23%** | -23% | -23% |
+
+- **A tank factory first is settled**, with both kinds of map saying the same. More basic factories don't pay either: this series and fe24 together have them at -6% ±5.
+- **`surge` doesn't do its job.** In the 123 games in which Q-Uber had a naval factory by 480 s, Harrow had 3.9 of them at 900 s with it and 3.7 without, and it was behind at sea as often (13 of 63 games, and 13 of 60). It stays off. Those games stay the ones that are lost: 15% and 23%.
+- `heavy=0.55` and `spark=0.15` go into the next series' base. Neither is clear by itself. But fe24 had fewer bot factories at -7%, and fe22 fewer Cubs at +9%, so both point the same way twice.
+- The settings for orbit do no harm on maps with one planet, so they go into the base too. The Orbital milestone needs them.
+
+**Series fe27** starts from there, with the new order in the air factory (`eyes_late=497 sting_pri=498 air_fab=5`), and tests the old order against it, an earlier air factory (`air_pri=872`), seven air fabbers, fewer land fabbers, no early bombers, more fighters, still more bot factories (`heavy=0.75`), and no Cubs.
+
+**fe27** (eight Land and eight Hybrid maps, up to 45 minutes): **64%** over 246 counted games, Land 76% and Hybrid 53%. The other ten were stopped for memory, or by mistake while they were replayed.
+
+| Change | Settings | Score, ±5% | Land, ±7% | Hybrid, ±9% |
+|---|---|---|---|---|
+| **No early bombers** | `sting=0` | +6% | +10% | +1% |
+| Seven air fabbers | `air_fab=7 dive=8` | +3% | +9% | -4% |
+| An earlier air factory | `air_pri=872` | +2% | -1% | +6% |
+| No Cubs | `spark=0` | +2% | +4% | +1% |
+| The old order in the air factory | `sting_pri=501 eyes_late=0 air_fab=3` | -1% | -11% | +9% |
+| More fighters | `duel=1 duel_n=8` | -1% | +4% | -6% |
+| Fewer land fabbers | `fab_early=4 fab_free=4 fab_max=8` | -2% | -1% | -4% |
+| Still more bot factories | `heavy=0.75` | -3% | -9% | +4% |
+
+- **On Land maps the new order in the air factory pays**, and so does leaving the early bombers out. Both also show in the lead (0.24 and 0.27, ±0.10), and both free the air factory for fabbers.
+- **On Hybrid maps nothing helps.** The old order is even ahead there, within its margin.
+- In the lost Hybrid games Harrow leads on land at 600 s (7.3 thousand metal against 5.7) and stops growing: 19 extractors at 600 s and 21 at 960 s, where the won games go from 22 to 32. Q-Uber's fleet grows from 7 to 14 thousand meanwhile, and Harrow's stays at 6. Both sides lose about as many ships, but Q-Uber builds 21 thousand from 600 to 1,000 s and Harrow 15.
+
+**Version e15** is e14 with fe27's base, without the early bombers, and with seven air fabbers: `eyes_late=497 sting=0 air_fab=7 dive=8 spark=0.15 heavy=0.55` and the Bugs' settings for orbit. The Exiles use the base game's orbital fabber, so three of its entries (`Orbit Trip`, `Vanguard Trip`, and `Orbit Assist`) stayed as the base game has them.
+
+**Version e16** is e15 with its own trip for the orbital fabber. The review of [#28](https://github.com/Quitch/Harrow-AI/pull/28) found that the base game's trip waits for a second orbital fabber or an enemy army, and that the Exiles without a quiet home never build a second one. So their only orbital fabber would never have left a calm home.
+Since then a faction that borrows a builder gets its own entry wherever its settings differ, and the Commander's type marker tells which of the two applies (`part()` in `tools/races.py`). The tree with e16 is `a6`. Its only difference from `a5`, the tree with e15, is that trip and the test for the Commander in the base game's three entries, so on maps with one planet the two play alike, and `a5`'s Land and Hybrid games count for `a6`.
+
 ### Legion on Orbital maps
 
 l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3
@@ -1933,6 +2500,279 @@ has 4.5 of 7, and the one with just these two has 5.5 of 8.
 | `sea_scout` | -0.58 |
 
 So Legion gets fewer frigates (`frig=0.1`). The base game's shares stay as they are, because its version is the one that beat Q-Uber.
+
+**Series fl7** (version l5 against Q-Uber; eight Orbital maps, up to 60 minutes) looks for what the Bugs' long games taught that also helps Legion, after Legion missed its check against Absurd: **60%** over 128 counted games.
+
+| Change | Settings | Score, ±8% | Lead, ±0.14 |
+|---|---|---|---|
+| **Anti-nukes round the Commander** | `guard_all=45` | +12% | +0.13 |
+| **Crossing only towards planets that matter more** | `cross_in=1` | +8% | +0.26 |
+| No radar but the first | `radar_mex=99` | +6% | +0.13 |
+| Few support units among basic land units | `core=0.25` | +5% | +0.01 |
+| Fewer ships | `sea_max=2 sea_share=0.25` | -2% | -0.09 |
+| A limit for the land army, and fabbers for the transports | `army_top=700 ferry_won=3` | -5% | -0.05 |
+| Launchers where the land is won | `silo=8 silo_mex=40` | -6% | -0.09 |
+| **Less in orbit** | `umb=0 umb_max=0 umb_mex=30 sky=6` | -12% | -0.32 |
+
+- What the Bugs do in orbit is wrong for Legion: with less there, Legion gets fewer leads (24 against 35) and wins fewer of them.
+- Of 59 leads of two to one in land army, 40 became wins, half of them within 195 s. Five stayed undecided. So against Q-Uber the leads aren't the trouble. The long games are: the 27 that went past 40 minutes brought 5 points.
+- Once Q-Uber has a nuclear launcher the game is as good as lost: 1 point from 25 games, against 73% in the others. Long games have more launchers, so that says little about the cause.
+
+**Against Absurd the trouble is another one.** Legion's counted series against it (`l5`) and its later check (`lb6`) left 11 Orbital games undecided, and all of them end alike. Absurd's base is on another planet, with 10 to 34 extractors and 7 to 20 factories. Harrow has 919 thousand to 1.3 million metal of land army, which stays where it is,
+no orbital fabber, and no launcher. Three Hybrid games were undecided too, all on Disparity, which has one planet: Harrow had 2.3 to 11 times the enemy's land army there. Why those didn't end isn't known. Series fl8 plays the same maps against Absurd with AI Bugfixes, for the six changes that aren't settled by fl7.
+
+**Series fl8** (version l5 against Absurd; the same maps, up to 60 minutes): **70%** over 72 of its 128 games. It was stopped there because build 124761 came out and the two largest effects were clear. Only five of the eight maps were played.
+
+| Change | Settings | Score against Absurd, ±9% | Against Q-Uber (fl7), ±8% | Both, ±6% |
+|---|---|---|---|---|
+| **Anti-nukes round the Commander** | `guard_all=45` | +25% | +12% | +17% |
+| No radar but the first | `radar_mex=99` | +6% | +6% | +6% |
+| Crossing only towards planets that matter more | `cross_in=1` | -9% | +8% | +2% |
+| A limit for the land army, and fabbers for the transports | `army_top=700 ferry_won=3` | +8% | -5% | 0% |
+| Few support units among basic land units | `core=0.25` | -17% | +5% | -3% |
+| **Launchers where the land is won** | `silo=8 silo_mex=40` | -22% | -6% | -12% |
+
+Three games were undecided, all on EVAK-TWO. Legion gets the two changes that were above zero against both opponents in `lb7`: `guard_all=45`, and `radar_mex=99`, whose gain may still be chance. The launchers, which helped the Bugs, cost Legion points against both.
+
+**Version lb7** is `build.py races=legion+bugs` with those two. Against `lb6` it has two entries more ("Lg Shield Quiet" and "Lg Shield Quiet Wide") and two that differ: Legion's later radars, and the Bugs' Belcher in place of an entry that no unit name matched ([#24](https://github.com/Quitch/Harrow-AI/issues/24)).
+
+**Legion's long Orbital games** (224 games against Q-Uber: fl7, and the milestones of `l5` and `lb7`; unit counts, 2026-12-28). 113 of Harrow's 125 wins come before 1,900 s. The 79 games that last longer bring 12 wins, 12 draws, and 55 losses. Means of those 55, Harrow against Q-Uber:
+
+| Seconds | Extractors | Advanced ones | Advanced factories | Land army, thousands of metal | Its advanced part | Metal lost since the row before, thousands |
+|---|---|---|---|---|---|---|
+| 900 | 39 against 40 | 0 against 2.4 | 0.2 against 1.1 | 32 against 19 | 0 against 4 | |
+| 1,200 | 46 against 45 | 1.0 against 8.3 | 1.2 against 3.4 | 58 against 33 | 0 against 12 | 42 against 55 |
+| 1,500 | 46 against 49 | 7 against 17 | 1.8 against 6.2 | 79 against 59 | 3 against 26 | 53 against 64 |
+| 1,800 | 44 against 52 | 15 against 28 | 2.7 against 8.8 | 114 against 100 | 15 against 48 | 57 against 63 |
+| 2,100 | 42 against 56 | 19 against 37 | 4.0 against 11 | 164 against 143 | 35 against 72 | 100 against 87 |
+
+So Harrow has the larger army and the better exchange for half an hour, and doesn't end the game with it. Then the advanced army decides, and Harrow's comes late.
+
+- **Legion's advanced fabbers don't start with extractors.** From the first one to the first advanced extractor it takes a median of 120 s, and 0.1 to 1.2 other buildings of 2,500 to 15,600 metal come before it. A base-game army of Harrow's needs 31 s, the Exiles 60 s, and the Bugs 570 s. The entries for advanced power (945) and for anti-nukes (904) stand above the one for advanced extractors (900).
+- **The power isn't needed so badly then.** In three debug games the energy store is empty from about 300 to 500 s. From 960 s on, in two others, it is nearly always above 70%, which is where that entry stops.
+- **More advanced factories wait for banked metal,** a quarter of the store, and there is never that much.
+- Six of the 23 Orbital losses of `lb7` end with Harrow's land army still the larger one, up to 23 times. The enemy has one to five nuclear launchers in three of them, with up to five orbital lasers, and neither in the other three.
+
+**Series fl9** (the released Legion, `races=legion`, against Q-Uber on 124761; the eight Orbital maps, up to 60 minutes, 2026-12-28): **71%** over 128 games. 57 games were stopped for memory at first and played again. Games of up to 1,900 s brought 75 points of 88, the longer ones 15.5 of 40. By map:
+Roc 15 of 16, Hemlock 14.5, Scarred Sands 13.5, EVAK 12, Experiencia 10.5, Basilica and Duelist System 9.5 each, EVAK-TWO 6.
+
+| Change | Settings | Score, ±7% | In the 40 long games, ±12% |
+|---|---|---|---|
+| **Anti-nukes round the Commander** | `guard_all=45` | +9% | +16% |
+| More advanced fabbers from 5 extractors | `adv_lo=5` | +7% | +11% |
+| Crossing only towards planets that matter more | `cross_in=1` | +4% | -19% |
+| The first five advanced extractors before advanced power and anti-nukes | `deep_first=5` | +4% | +5% |
+| Advanced factories by the number of advanced extractors | `adv_per=0.35` | +1% | 0% |
+| Advanced tanks from two advanced extractors | `hold2=2` | +1% | +17% |
+| No radar but the first | `radar_mex=99` | -2% | 0% |
+| More fabbers for advanced extractors | `hands2=8` | -7% | -26% |
+
+- **`guard_all=45` is the only change with support:** +12%, +25%, and +9% in three series, together +14% ±4.5. It does what it should: 0.9 more anti-nuke launchers at 1,800 s (±0.25).
+- **`radar_mex=99` goes.** The three series together give +3% ±4.5, and it leaves Legion with 13 radars fewer at 1,800 s for nothing that can be shown.
+- **The two new settings don't do what they were made for.** `deep_first` and `adv_per` change neither the number of advanced extractors nor that of advanced factories at 900, 1,200, or 1,800 s by more than its standard error. So the order of those entries isn't what holds Legion's advanced economy back. Both stay in the generator, turned off.
+- Short and long games give 16 effects between them, so about one of two standard errors is expected by chance. Nothing is chosen by the last column.
+
+**All of Legion's Orbital games together** (440 games against Q-Uber on these eight maps: `l5`, fl7, `lb7`, fl9, `lb8`, and `lb8l`, with four games of each half of the last pair still missing): **62%**. EVAK-TWO is far below the rest:
+
+| Map | Score | Lost before 1,900 s | Lost later | Drawn |
+|---|---|---|---|---|
+| EVAK-TWO | 32% | 18 | 18 | 4 |
+| Basilica | 53% | 5 | 18 | 5 |
+| Experiencia | 60% | 2 | 15 | 10 |
+| EVAK | 62% | 7 | 10 | 6 |
+| Duelist System | 65% | 16 | 1 | 5 |
+| Scarred Sands | 69% | 7 | 9 | 3 |
+| Hemlock | 74% | 5 | 9 | 1 |
+| Roc | 82% | 4 | 6 | 0 |
+
+What each side buys in the 86 of them that Harrow loses after 1,900 s, in thousands of metal (what stands and what was lost, from the unit counts):
+
+| Seconds | All | Advanced extractors | Advanced factories | Land army, basic and advanced | Orbital units |
+|---|---|---|---|---|---|
+| 600 to 900 | 69 against 72 | 0.2 against 3.4 | 0.8 against 4.6 | 31 against 28 | 6 against 5 |
+| 900 to 1,200 | 94 against 112 | 2.1 against 9.8 | 4.3 against 11 | 48 against 46 | 6 against 8 |
+| 1,200 to 1,500 | 109 against 148 | 11 against 17 | 3.5 against 14 | 52 against 60 | 4 against 17 |
+| 1,500 to 1,800 | 138 against 192 | 18 against 20 | 6.5 against 14 | 69 against 77 | 4 against 32 |
+| 1,800 to 2,100 | 167 against 231 | 15 against 19 | 9.0 against 12 | 97 against 94 | 4 against 49 |
+
+- **Harrow wastes no metal.** Both sides spend 90 to 100% of what their extractors can bring, at any time, and Harrow has the higher income up to 1,800 s when all games are taken together. So it's about what is bought, not about power or idle builders.
+- **The five minutes from 600 s on make the difference.** Both spend the same. Q-Uber puts a ninth of it into advanced factories and extractors, and has the higher income from then on. Harrow's first advanced factory comes about 200 s later.
+- **In the 34 drawn games Harrow has the army and doesn't end the game:** from 1,500 to 2,400 s it buys land units for 126 to 220 thousand metal in every five minutes, and Q-Uber for 50 to 72. Q-Uber puts 20 to 32 thousand into orbital units instead, and Harrow 5.
+
+**Version lb8** is `lb7` with Legion's radars as released: `build.py races=legion+bugs guard_all=45`. It differs from `lb7` in one entry, "Harrow Lg Radar Field". It holds all three of Legion's milestones against Q-Uber: Land 90%, Hybrid 75%, and Orbital 60%, the last by the exact minimum.
+
+**Series fl10** (Legion as in `lb8`, against Q-Uber on 124761; the eight Orbital maps up to 1,500 s, 256 games, an undecided game as half a point) looks for a better first quarter of an hour, because Q-Uber's lead in advanced buildings starts at 600 s. Its 16 changes: `cross_in=1`, `adv_all=20`, `mine_pri=872`, `core=0.25`, `adv_lo=5`, `lone=1`,
+`duel=0.5 duel_n=4`, `pad_mex=12`, `pw_mex=0.85`, `air_fab=7 dive=8`, `sting=4`, `gate_mex=5`, `mine_n=6`, `mine_safe=10`, `van=0.1`, and `fac_hot=0.9`. Most of them helped another faction, and none was tested for Legion before except the first, `core`, and `adv_lo`.
+
+How it is read (written before its first game): a change goes into the candidate if score and lead are both above zero, one of them by at least one and a half standard errors. The candidate then plays whole games, at least 130 of them on these maps, and gets its counted series only at about 70%.
+
+### The Bugs on Orbital maps
+
+b3's Orbital milestone against Q-Uber was stopped after 41 of 48 games, because 60% was out of reach: 19 wins, 16 losses, and 6 draws, **54%**. By map: Roc 5.5 of 6, Experiencia 3 of 4, Scarred Sands 3 of 4, EVAK-TWO and Hemlock 2.5 of 6, Basilica 2 of 5, EVAK 2 of 6,
+Duelist System 1.5 of 4.
+
+| Seconds | Extractors | Advanced ones | Fabbers | Power plants | Land army, thousands of metal | Umbrellas |
+|---|---|---|---|---|---|---|
+| 600 | 26 against 21 | none | 16 against 8 | 19 against 14 | 8 against 7 | 2.9 against 0.5 |
+| 900 | 39 against 29 | 0.1 against 0.4 | 27 against 10 | 30 against 19 | 24 against 14 | 5.5 against 1.4 |
+| 1,200 | 50 against 32 | 4.0 against 3.9 | 36 against 12 | 44 against 29 | 43 against 23 | 8.5 against 2.5 |
+| 1,500 | 58 against 32 | 20 against 11 | 42 against 14 | 68 against 42 | 78 against 40 | 10.7 against 3.6 |
+
+So Harrow is ahead on average, and has three times the fabbers. Two things stand out:
+
+- **Fabbers at a quiet home.** 29 of the 36 at 1,200 s are land fabbers. `quiet_fab` allows 36 on a planet without an enemy. Legion, which plays with `quiet=0`, has 9.
+- **Radars.** The entry for radars away from the first one has no upper limit: one every 190 units once a base has 14 extractors. The Bugs' radar uses 300 energy a second. On Orbital maps they take 11% of Harrow's power at 900 s and 14% at 1,500 s. In the milestone games on Land and Hybrid maps it was 25% at 900 s, and about
+  30% at 1,200 to 1,500 s. One game on EVAK-TWO ended with 187 radars. Q-Uber's Bugs have none until 1,500 s.
+
+In the three draws on Duelist System nothing changes on the ground after 1,800 s: each side holds its own planet. Series fb5 tests both points, with the changes that helped Legion on Orbital maps.
+
+**Series fb5** (`races=bugs`; the eight Orbital maps up to 2,700 s, an undecided game as half a point): **60%** over 109 counted games. Sixteen were stopped for memory, ten of them on Experiencia. Lead is the logarithm of the ratio of extractors and armies at 900 and 1,200 s.
+
+| Change | Settings | Score, ±8% | Lead, ±0.17 | Chance at ten minutes, ±4.7% |
+|---|---|---|---|---|
+| **No radar but the first** | `radar_mex=99` | **+14%** | +0.31 | +9.2% |
+| No quiet home | `quiet=0` | +11% | +0.03 | +1.1% |
+| Umbrellas for the Commander and fighters in orbit, as Legion has them | `umb_com=2 umb=0.1 sky=24` | +5% | +0.16 | +1.7% |
+| Five air fabbers, and more power | `air_fab=5 pw_mex=0.7` | +4% | +0.14 | +6.0% |
+| Hover tanks for raids | `rovers=4` | 0% | +0.09 | +3.6% |
+| Extractors before factories | `mine_pri=872` | -5% | +0.07 | +5.0% |
+| An advanced factory at 28 extractors in all | `adv_all=28` | -5% | -0.12 | -0.5% |
+
+The Bugs take the first four lines, which is version b4.
+
+### The Bugs' long games
+
+After [counted series 7](#counted-series) failed on Orbital maps, the development games of b4's milestone and of series fb5 were sorted by who was ahead (extractors and land army at least 1.3 times the other side's) and who was behind (fewer than 0.77 times its extractors):
+
+| Time, seconds | Ahead: won, drawn, lost | Even | Behind |
+|---|---|---|---|
+| 600 | 40, 3, 2 | 48, 12, 37 | 0, 0, 15 |
+| 900 | 46, 5, 3 | 15, 8, 11 | 2, 2, 36 |
+| 1,200 | 31, 8, 3 | 3, 3, 6 | 1, 4, 33 |
+| 1,800 | 3, 9, 4 | 0, 3, 3 | 0, 3, 12 |
+
+**A won game that never ends.** Whoever is ahead at 20 minutes and hasn't won by 30 hardly ever wins. On Experiencia Harrow had 1,310 Needlers and 415 Scorchers at the end, 585 thousand of metal against 51, and drew. In a debug log of that map the enemy Commander is on the third planet, and Harrow never has a
+teleporter there. Its army can only go where one stands, so it waits on the other two planets. Transports don't get through: up to 49 were lost in one game. Meanwhile Q-Uber builds nuclear launchers, 3 to 18 of them in 17 of 22 long games that Harrow lost, and Harrow has none, and at most three anti-nukes. The
+entries that build an anti-nuke against a launcher on another planet belong to the quiet home, and b4 has none (`quiet=0`). Two options go for this:
+
+- `silo`: nuclear launchers, once the land at home is won.
+- `guard_all`: anti-nukes near the Commander without a quiet home.
+
+A third one, orbital fabbers that raise a teleporter on the enemy's planet once the army stands idle, was built twice and taken out again. Both ways fail by how the engine works, as three logged games on Experiencia showed:
+
+- With `OrbitalFabberMoveToPlanet`, no fabber was ever built. The task needs `PlanetWithoutPresence`, and that is false nearly all game, because a transport that never unloads counts as presence on the enemy's planet.
+- In a platoon with `TransferOrbitalToPlanet`, two or three orbital fabbers were built and never left, with 170 Needlers waiting. The enemy's planet did ask for orbital units, but a unit type that a fabber entry names as its builder is kept out of the pool that platoons draw from. Harrow's orbital fabbers raise Jigs and teleporters, so they are.
+
+**A game lost early.** Of the 16 losses in b4's milestone, 11 were behind at 900 s. By then Harrow has lost 35 to 50 fabbers and 15 to 47 extractors in them, and Q-Uber 3 to 18 fabbers. It isn't only so in lost games:
+
+| Fabbers lost by 900 s | Air | Land | Extractors lost |
+|---|---|---|---|
+| Bugs, games lost | 20.8 | 17.9 | 28.7 |
+| Bugs, games won | 14.7 | 10.0 | 20.1 |
+| Legion (l5), games lost | 9.6 | 14.1 | 31.2 |
+| Legion (l5), games won | 6.7 | 7.5 | 20.8 |
+| Q-Uber against the Bugs, games it lost | 2.7 | 7.4 | 16.6 |
+
+**What kills them.** Six games recorded in the client (b4 against Q-Uber on Basilica, Hemlock, and Duelist System, from both seats, up to 1,100 s) show which enemy unit was in reach when a fabber or an extractor died, up to 900 s:
+
+| Lost in a game | Harrow | Q-Uber | Harrow's fell to | With no other unit of its side within 150 |
+|---|---|---|---|---|
+| Air fabbers | 20.5 | 1.0 | fighters 83%, mobile anti-air 16% | 35% |
+| Land fabbers | 20.7 | 5.8 | Needlers 26%, bombers 23%, Rippers 21%, Belchers 10% | 50% |
+| Extractors | 34.5 | 9.5 | Rippers 37%, Needlers 27%, bombers 21%, Belchers 8% | 70% |
+
+An air fabber of the Bugs has 25 health, costs 225 metal, and lives about 110 s. Seven of ten die on the planet where both sides start. Harrow has five at a time and replaces each one. So by 900 s about 4,600 metal of air fabbers is gone, and Q-Uber, which has two, loses one. The settings came from Legion, whose air fabbers live longer.
+Early fighters are few on both sides: 0.3 against 2.4 at 240 s, 5.4 against 6.3 at 600 s.
+
+**Where the metal goes** (b4's Orbital games, thousands by 600 s): 59.9 against 52.3 in all. The land army gets 16.4 against 15.1, Umbrellas 2.6 against 0.2, orbital fighters 5.4 against 2.5, air fabbers 3.3 against 0.6, and power 7.8 against 5.6. Harrow has the better economy and spends the surplus on everything but the army.
+
+**The army crosses in circles.** In 26 of 55 lost Orbital games, Harrow has at least 1.25 times Q-Uber's land army at 900 s, and in 11 of those 26 fewer than 0.8 times its extractors. (133 games of series fb5 and b4's milestone that lasted that long. Of five more games with that army and those extractors, three were won and two drawn.)
+The recordings show where the army is. One game on Basilica, where both sides start on planet 0:
+
+| Seconds | Planet 0, units | Planet 1 | Planet 2 | Harrow's units that crossed since the last line |
+|---|---|---|---|---|
+| 600 | 48 against 57 | 44 against 14 | 20 against 0 | |
+| 750 | 106 against 83 | 62 against 35 | 77 against 0 | 78 from 0 to 1, 70 from 1 to 0 |
+| 900 | 123 against 118 | 160 against 25 | 233 against 0 | 252 from 0 to 1, 192 from 1 to 0 |
+| 1,050 | 201 against 139 | 402 against 21 | 331 against 0 | 144 from 0 to 1, 152 from 2 to 0 |
+
+Both planets with an enemy ask for help all the time, so each sends the other what it has. A teleporter has one link, and theirs stay linked to each other. So the army on the third planet, 400 units at 1,000 s, can't come through. On Hemlock, Harrow sent 94 units away from the planet with its own Commander, and was left there with 28 against 76.
+Q-Uber's units only ever cross to the planet with the Commanders.
+
+`cross_in` ends this. A group crosses only to a planet that matters more than its own (`OtherPlanetNeedsLandUnitAssistance` sees no other when the planet has a request itself), and a planet with an enemy on it sends some only below that threat ratio. With `cross_in=0.5`, 284 units crossed towards planet 0 on the same map up to 1,050 s, and four away from it.
+
+A test of the launchers alone (`silo=8 silo_mex=40 guard_all=45`, six games) changed nothing: Experiencia was won at 21 minutes before a launcher was due, and Basilica and EVAK-TWO were lost with 15 to 28 extractors against 30 to 38 at ten minutes.
+
+**Series fb6** (the Bugs' version b4; the eight Orbital maps up to 2,700 s, an undecided game as half a point): **68%** over 128 games, 80 won, 35 lost, and 13 undecided. The best map is Scarred Sands (75%), and the worst Duelist System (53%).
+
+| Change | Settings | Score, ±8% | Won | Lost | Undecided |
+|---|---|---|---|---|---|
+| Less in orbit: no Umbrellas but the Commander's, and fewer fighters | `umb=0 umb_max=0 umb_mex=30 sky=6` | +7% | +9% | -5% | -5% |
+| **Units cross only to a planet that matters more** | `cross_in=0.5` | +5% | +6% | -5% | -2% |
+| Fewer ships | `sea_max=2 sea_share=0.25` | +5% | +3% | -8% | +5% |
+| Fewer support units early | `core=0.25` | +4% | +3% | -5% | +2% |
+| Fighters before more air fabbers | `wing=4` | +2% | 0% | -5% | +5% |
+| One air fabber, and more bomber raids | `air_fab=1 dive=2` | +1% | 0% | -2% | +2% |
+| Extractors only where it is safe | `mine_safe=10` | -5% | 0% | +11% | -11% |
+| Fewer fabbers | `fab_early=3 fab_free=3 fab_max=5` | -7% | -9% | +5% | +5% |
+
+No change stands out from chance by itself. The first two together won 24 of 32 games, lost 6, and left 2 undecided (78%). For `cross_in` there is also a mechanism that the recordings show. The Bugs take the first four lines, which is version b5. Since then the option is on or off for each faction, `cross_in=1`, and the threat ratio is the shared `cross_safe=0.5`. The groups are the same (compared with the build that fb6 played).
+Its milestone on new games decides whether that holds.
+
+At 20 minutes Harrow's army is worth 59 to 75 thousand of metal against 21 to 32 thousand, and still more than a third of the games isn't won. A minute before the end Harrow had at least 1.5 times the enemy's army in four of the 35 lost games (three of them on Experiencia) and in seven of the 13 undecided ones.
+In five of these eleven games Q-Uber had 3 to 14 launchers, the first one at 1,290 to 1,950 s, and Harrow never more than one anti-nuke.
+On Experiencia it lost with 418 thousand against 44, and no launcher: the Commander died in a minute in which eight other units were lost, so the army wasn't there. The headless server's script can't read where a unit stands, so this needs recordings from the client.
+
+b5's Orbital milestone against Q-Uber isn't complete: 24 wins and 8 losses in 32 counted games (75%), and 16 void ones, 15 of them stopped for memory. They weren't played again, because the leads that don't turn into wins came first.
+
+**Series fb7** (`races=bugs`, which is b5; Basilica, Experiencia, EVAK-TWO, Roc, and Duelist System, both seats, up to 60 minutes): **61%** over 40 games.
+
+| Change | Settings | Score, ±14% |
+|---|---|---|
+| Launchers where the land is won | `silo=8 silo_mex=40` | +8% |
+| Anti-nukes round the Commander | `guard_all=45` | +18% |
+
+With or without launchers, 12 of 22 leads of two to one in land army (60 thousand of metal at least, after 600 s) became wins: 6 of 11 each. All three leads on Duelist System ended undecided at 60 minutes, and those three games show what holds a lead up late.
+
+**What holds a lead up late.** Three rules of Harrow's own, and none needs the enemy:
+
+1. **The unit limit.** `ai_config.json` allows an army 4,000 mobile units, and at that number the factories only replace what is lost, so fabbers and transports have to share those places. Harrow's land units had no limit of their own. The launchers in the two games with launchers on Duelist System are another matter: one missile hit at 2,160 and 2,400 s, and the others, seven and six in the end,
+   had none for the last 20 minutes, against an enemy with 34 and 21 units and no extractor. This page first put that down to the limit. That was wrong, see "The unit limit by itself" below.
+2. **No fabbers for the transports.** The entry for land fabbers counts aircraft too, and where no metal spot is left five air fabbers fill it. At the end of all three games Harrow had 5 air fabbers and no basic land fabber, the only kind that a transport takes.
+3. **Transports that don't come back.** An empty transport stays where it unloaded. Four of them on the enemy's planet are the four that Harrow allows, so no more are built. The end of these games has four each, and a recording of b4 on the same map shows four empty ones over the enemy's planet.
+   On top of that, transports went to a planet with an enemy only from 80 extractors on, and that map's first planet has 49.
+
+`army_top` stops the land units of a planet at a number, and `ferry_won` keeps land fabbers for the transports where the land is won, counts only the transports on the planet, and sends them to an enemy's planet too. Both are off until a series has tested them.
+
+**That isn't the whole answer.** In those three games the lead came at 813 to 1,411 s and the unit limit at 2,131 to 2,430 s, so something else held it up for 12 to 22 minutes. Of 141 leads in series fb5 to fb7 and in b4's and b5's milestones, 92 were won, 62 of them within five minutes. Of the 49 others, 17 ever reached the limit. (Harrow reached 3,900 units in 71 of its games of 25 minutes and more, and won 6. That says little by itself, as only games that don't end live that long.)
+Five minutes after the lead Harrow has 7 to 11 land fabbers in the median game and two or three transports. What differs is the enemy:
+
+| Means, Harrow against Q-Uber | Land army, thousand of metal | Extractors | Teleporters | Orbital fighters | Advanced factories |
+|---|---|---|---|---|---|
+| At the lead, won later | 63-9 | 63-20 | 2.5-1.2 | 10-2 | 0.6-0.7 |
+| At the lead, not won | 65-18 | 60-41 | 2.0-1.8 | 15-9 | 1.6-2.3 |
+| Ten minutes later, not won | 180-52 | 83-57 | 2.0-1.7 | 24-17 | 5.4-7.7 |
+
+So the leads that aren't won are those where Q-Uber lives on another planet too, with 40 extractors, and Harrow doesn't get there. In all twelve recorded games Q-Uber has a teleporter on a second planet by about 485 s, and in ten of them by 245 s. `ferry_won` is one answer to that.
+The recordings also show what the first transports do. Harrow makes two to four at 125 to 260 s for one or two free planets. In nine of the twelve games some that wait at home are gone by 312 s, nearly always with an enemy orbital fighter near, and in one game all four went before a fabber was aboard.
+
+**The unit limit by itself.** Four games of b5 against itself with `unit_cap` set to 300 (Duelist System and Experiencia, up to 40 minutes). On Duelist System one side just reached it. On Experiencia both sides did in both games, and in the longer one a side stayed there from about 720 s to the end at 2,400 s: its mobile units moved between 290 and 404, while its structures grew from 178 to 481 and its extractors from 72 to 172. So the limit holds mobile units only, and isn't sharp.
+
+**Missiles are built at the limit.** This page first said that they aren't, from hit rates: Q-Uber's Bugs hit 2.8 times an hour for each launcher below their limit and 0.3 times at it. The developers then said that by the code only factories that build units stop, and nuclear launchers go on, with each stored missile counted as a unit (PA #1774). A test on 2026-12-28 agrees with them.
+Two copies of Harrow without attacks played an idle enemy on Haze with four times the economy (build 124758), one with a limit of 150 and one with 4,000, and the log showed when a launcher had a free slot. The first stood at 165 to 167 mobile units from 607 to 1,502 s and lost two of them, a scout and a fabber. Its first two launchers were loaded about 340 s after their orders, against about 300 s in the other game.
+
+The hit rates come from the enemy's size. In the same games of the Bugs, counting a launcher from 400 s after it stands:
+
+| Q-Uber's launchers | Launcher hours below its limit | Hits an hour | Launcher hours at its limit | Hits an hour |
+|---|---|---|---|---|
+| Enemy with 600 units or more | 46 | 5.8 | 2 | 4.5 |
+| Enemy with 150 to 599 | 2.5 | 5.2 | 1.9 | 0 |
+| Enemy with fewer than 150 | 0.7 | 0 | 8.8 | 0 |
+
+Most of the time at the limit is against an enemy with hardly anything left. A launch needs a known enemy building with economy value, so that is one likely reason, and scouts, which stop at the limit too (PA #1499), are another. Neither was tested.
+
+**Version b6** is b5 with all four changes: `army_top=700 ferry_won=3 silo=8 silo_mex=40 guard_all=45`. Before it plays its milestone, eight games tried whether the parts work together (against Q-Uber, both seats): six headless ones on Duelist System, Experiencia, and Basilica, and two recorded ones on the first two maps. Harrow won all eight, after 684 to 2,144 s.
+In both recordings the whole chain works. On Duelist System the first transport lands at 164 s, a teleporter stands on the second planet from 730 s on, up to 8 thousand of metal in army crosses, and Q-Uber's Commander, which moved there at about 660 s, dies at 1,273 s, with its army at home as strong as Harrow's. On Experiencia Harrow holds all three planets from 360 s on.
 
 ## Settings of the recent versions
 

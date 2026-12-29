@@ -10,7 +10,7 @@ G24, G27 and G32 ([#447](https://github.com/Quitch/Queller-AI/pull/447)); G2 ([#
 G29, G30 and G31 ([#449](https://github.com/Quitch/Queller-AI/pull/449)), and G4, the rest of G21, G25 and G26
 ([#452](https://github.com/Quitch/Queller-AI/pull/452)), from the developers' answers of 2026-12-24. G7, G8, G13, G15, G17, G22, G23, G33, G34
 and G35 are in [#455](https://github.com/Quitch/Queller-AI/pull/455). G36 to G48, and one line on G34, are in [#457](https://github.com/Quitch/Queller-AI/pull/457) (2026-12-25), and G50, G51, G52, and G54
-in [#460](https://github.com/Quitch/Queller-AI/pull/460) (2026-12-26).
+in [#460](https://github.com/Quitch/Queller-AI/pull/460) (2026-12-26). G55 to G58 are in [#465](https://github.com/Quitch/Queller-AI/pull/465) (2026-12-27).
 Not asked yet: G18.
 
 ## Confirmed
@@ -527,3 +527,27 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
   games of 700 s. Without them, and with Crocs and Mortars only, it passed at nearly every check in four. With Hardtacks (`WaterHover`) it failed for up to 48 s at a time. The numbers are in [testing.md](testing.md).
 - Not known: why. The Skiff's way over land and the ships' way over water may have no common start.
 - What it means for an author: leave `Hover` out of a naval template (`Naval & Offense - Hover`), and give hovering ships a group of their own.
+
+### G58. Power that is enough for one faction isn't for another
+- Docs: `factions.md` says which entries a faction needs for its own units. Nothing says that the same army costs more energy in one faction than in another, or which units use energy while they stand.
+- From the unit specs, build 124758: a basic land factory uses 25 energy for each metal it spends in the base game, 25 and 37 for the Bugs, and 45 for Legion and the Exiles. A power plant costs 400 metal and gives 600 energy in all four. A basic radar uses 150 energy a second, 300 for Legion and the
+  Bugs, and a Meerkat uses 150.
+- Seen on 2026-12-27 in 249 games of the Exiles against Q-Uber's: Harrow left 8 to 11% of its metal income unspent from 540 s on, with its energy store empty in half of the checks from 780 s on. The numbers are in [testing.md](testing.md).
+- What it means for an author: count power against what the faction's own factories use, and count what radars and detectors use all the time.
+
+### G59. What the unit cap counts, and what stops at it
+
+`ai-engine.md` says that `unit_cap` caps how many units the army keeps alive, and no more. In Harrow's games the number of **mobile** units stops at the cap (4,000, 4,001, and 4,001 with a cap of 4,000, for 1,000 seconds and more), and structures don't count (134 to 453 on top).
+A direct test with a cap of 300 (Bugs against themselves, one side at the cap from 720 to 2,400 s) shows the same for mobile units and structures, and that the cap isn't sharp: 290 to 404 mobile units with up to 173 factories, and land and air fabbers together still rose from 20 to 58. Why it goes over isn't known; units that are still being built may not count.
+At the cap the factories make little more than what replaces the losses, and that goes for fabbers and transports too. **Answered by the developers on 2026-12-28**, from the code: only factories that build units stop, the Orbital Launcher and the Unit Cannon among them. Nuclear launchers go on, and each stored missile counts as a unit (PA #1774).
+Scouts and orbital fabbers are among what stops, so AIs on separate planets may never find each other (PA #1499).
+This entry first said that missiles stop too. That was inferred from hit rates and is wrong: in a test with a cap of 150, launchers were loaded at the cap, about as fast as without it, and the hit rates come from the enemy's size ([testing.md](testing.md)).
+Q-Uber, with a cap of 3,000 by `tier-inventory.md`, stops the same way: 25 of its games of 20 minutes and more got there, and it won 10 and left 15 undecided ([Queller-AI #468](https://github.com/Quitch/Queller-AI/issues/468)). How much of that the cap causes isn't known. For the docs: what counts, what stops, and the advice to give every entry that builds army units without end a limit below the cap.
+
+### G60. Ships near a base hold the whole land army at home
+
+- Docs: the base threat response in `ai-engine.md` takes the whole pool when the enemy at a base has land **or naval** threat, and lets go when no known enemy's reach overlaps the base's outer radius. Nothing says what that means when the enemy is a fleet that land units can't reach, or that such a fleet also makes the base not Active, so that its fabbers get no build.
+- Seen on 2026-12-28, build 124758, Harrow's Exiles against Q-Uber's. In a recorded loss on Moment, 9.8 thousand metal of land army stands at home against 1.6 thousand from 505 s until the game is lost, with ships in reach of a base in 90% of the readings. In a debug game there the attack entries fail on `UnitPoolCount` at nearly every check.
+- In 863 games, a side with 1.25 times the enemy's land army at 600 s scores 74 to 78% when the enemy has fewer ships or hardly any, 39% when it has up to twice as many, and 16% beyond that. The table is in [testing.md](testing.md). That is a link, and other causes can be behind both.
+- Not known: whether units that can't reach a ship are kept for good, or only until the threat memory fades.
+- What it means for an author: on a map with water, ships that keep the enemy's fleet away from the bases also free the land army. Count them against the enemy's (`PlanetHighestEnemyArmyThreatRatio` with `Naval` on both sides), and remember that it gives 2 to a side without ships.

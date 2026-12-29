@@ -12,7 +12,8 @@
       "sky": 24,
       "air_fab": 5,
       "pw_mex": 0.7,
-      "quiet": 0
+      "quiet": 0,
+      "guard_all": 45
     },
     "extractors": {
       "BasicMetalExtractor": "LegionEcoBasicMetalExtractor",
@@ -70,6 +71,10 @@
         "unit": "/pa/units/land/l_scout_bot/l_scout_bot.json",
         "works": "BasicBotFactory"
       },
+      "HwSpy": {
+        "unit": "/pa/units/land/l_scout_bot/l_scout_bot.json",
+        "works": "BasicBotFactory"
+      },
       "HwFirefly": "/pa/units/air/l_raider/l_raider.json",
       "HwHummingbird": "/pa/units/air/l_fighter/l_fighter.json",
       "HwBumblebee": "/pa/units/air/l_bomber/l_bomber.json",
@@ -102,10 +107,29 @@
     "tag": "Bg",
     "params": {
       "vfab": 0,
-      "quiet_com": 0,
       "eyes_land": 2,
       "yard_fab": 0,
-      "pads": 0
+      "pads": 0,
+      "radar_mex": 99,
+      "air_fab": 5,
+      "pw_mex": 0.7,
+      "umb_com": 2,
+      "umb": 0,
+      "umb_max": 0,
+      "umb_mex": 30,
+      "sky": 6,
+      "quiet": 0,
+      "quiet_com": 0,
+      "core": 0.25,
+      "sea_max": 2,
+      "sea_share": 0.25,
+      "cross_in": 1,
+      "army_top": 700,
+      "ferry_types": "(Bot | Tank)",
+      "ferry_won": 3,
+      "silo": 8,
+      "silo_mex": 40,
+      "guard_all": 45
     },
     "without": {
       "HwFabs2": " - Amphibious",
@@ -154,6 +178,10 @@
       "HwSpinner": "/pa/units/land/bug_aa/bug_aa.json",
       "HwLeveler": "/pa/units/land/bug_scorcher/bug_scorcher.json",
       "HwSkitter": {
+        "unit": "/pa/units/land/bug_runner/bug_runner.json",
+        "works": "BasicBotFactory"
+      },
+      "HwSpy": {
         "unit": "/pa/units/land/bug_runner/bug_runner.json",
         "works": "BasicBotFactory"
       },
@@ -209,20 +237,39 @@
       "subs": 0,
       "works2": "bot",
       "hands2": 3,
-      "adv_mex": 24,
-      "adv_one": 26,
+      "adv_mex": 34,
+      "adv_one": 36,
       "rovers": 4,
       "mine_pri": 872,
+      "mine_safe": 10,
+      "vfab": 0,
+      "any_fab": 1,
       "lone": 1,
       "sea_max": 2,
-      "sea_share": 0.25
+      "sea_share": 0.25,
+      "radar_mex": 99,
+      "core": 0.25,
+      "spark": 0.15,
+      "pw_mex": 0.85,
+      "duel": 0.5,
+      "duel_n": 4,
+      "eyes_late": 497,
+      "air_fab": 7,
+      "dive": 8,
+      "heavy": 0.55,
+      "cross_in": 1,
+      "quiet": 0,
+      "umb": 0,
+      "umb_max": 0,
+      "umb_mex": 30,
+      "sky": 6,
+      "army_top": 700,
+      "ferry_won": 3,
+      "silo": 8,
+      "silo_mex": 40,
+      "guard_all": 45
     },
     "fights": "Tank & AirDefense & Advanced & Land & Mobile & Custom6",
-    "masters": {
-      "HwBotWorks2": [
-        "HwTankFab"
-      ]
-    },
     "extractors": {
       "BasicMetalExtractor": "ExilesBasicMetalExtractor",
       "AdvancedMetalExtractor": "ExilesAdvancedMetalExtractor"
@@ -277,6 +324,7 @@
         "unit": "/pa/units/land/lice/lice.json",
         "works": "BasicBotFactory"
       },
+      "HwSpy": "/pa/units/land/meerkat/meerkat.json",
       "HwFirefly": "/pa/units/air/scout/dragonfly.json",
       "HwHummingbird": "/pa/units/air/fighter_stealth/fighter_stealth.json",
       "HwBumblebee": "/pa/units/air/t_bomber/t_bomber.json",
@@ -296,12 +344,13 @@
     "more": [
       {
         "name": "Meerkat",
+        "support": true,
         "unit": "/pa/units/land/meerkat/meerkat.json",
         "works": "BasicVehicleFactory",
         "priority": 465,
         "types": "Tank & Recon & Basic & Mobile",
         "others": "(Tank | Bot) & Mobile & Offense & Land",
-        "below": 0.08
+        "below": 0.16
       },
       {
         "name": "Stalker",
