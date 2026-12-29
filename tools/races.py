@@ -94,7 +94,7 @@ class Faction:
         return name.replace("Harrow", "Harrow " + self.tag, 1)
 
     def more(self, units, factories, shares, support, full):
-        """The units that have no counterpart in the base game. shares: {name: "below"} where it isn't the table's. support: tests for the ones marked so. full: for the other land units"""
+        """The units that have no counterpart in the base game. shares: {name: "below"} where it isn't the table's. support: tests for the ones marked so. full: condition groups for the other land units"""
         full = json.loads(json.dumps(full).replace(self.OWN, self.mark))
         unknown = set(shares) - {unit["name"] for unit in self.table["more"]}
         if unknown:
@@ -105,13 +105,15 @@ class Faction:
                 continue
             key = "Hw" + self.tag + unit["name"]
             units[key] = {"spec_id": unit["unit"]}
-            limits = full if "/units/land/" in unit["unit"] else []
-            tests = [ratio(unit["types"], unit["others"], "<", below)] + (support if unit.get("support") else limits)
+            limits = full if "/units/land/" in unit["unit"] else [[]]
+            if unit.get("support"):
+                limits = [support]
+            tests = [[ratio(unit["types"], unit["others"], "<", below)] + limit for limit in limits]
             like = [item for item in factories if item["name"] == "Harrow " + unit["like"]] if "like" in unit else []
             if "like" in unit and not like:
                 sys.exit("%s of %s takes its conditions from %s, and there is no such entry" % (unit["name"], self.race, unit["like"]))
             yield {"name": "Harrow %s %s" % (self.tag, unit["name"]), "instance_count": -1, "priority": unit["priority"], "to_build": key,
-                   "builders": [self.names[unit["works"]]], "build_conditions": [tests + group for item in like for group in self.entry(item)["build_conditions"]] or [tests]}
+                   "builders": [self.names[unit["works"]]], "build_conditions": [test + group for test in tests for item in like for group in self.entry(item)["build_conditions"]] or tests}
 
 
 def add(race, parts, units, fabbers, factories, shares, support, full):

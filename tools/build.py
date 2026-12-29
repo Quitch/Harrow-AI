@@ -10,7 +10,8 @@ import shutil
 import sys
 
 from fabbers import HEAVY_LAND, Fabbers
-from factories import Factories, army_room, support
+from factories import Factories, fighter_room, support
+from nets import networks
 from platoons import Platoons
 from races import RACES, add
 from unit_names import unit_map
@@ -34,7 +35,8 @@ PARAMS = {
     # deep_first: so many advanced extractors before advanced power and anti-nukes. adv_per: advanced factories for each advanced extractor, up to adv_top
     "deep_first": 0,
     # towers, radar, and scouts
-    "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "umb": 0.25, "umb_max": 4, "umb_com": 4, "umb_sky": 1, "anti": 1, "anti_mex": 20, "anti_all": 45, "anti_n": 2, "anti_wide": 1, "anti_pri": 904, "radar_mex": 14,
+    "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "flak_com": 0, "umb": 0.25, "umb_max": 4, "umb_com": 4, "umb_sky": 1, "anti": 1, "anti_mex": 20, "anti_all": 45, "anti_n": 2, "anti_wide": 1, "anti_pri": 904, "radar_mex": 14,
+    # flak_com: so many anti-air towers on the Commander's planet, those round it first, once enemy bombers were seen. A mass of these kills it in one pass
     # eyes_late: the priority for air scouts after the first one. eye_wing: fighters that scout where there is no scout
     "eyes": 1, "eyes_late": 0, "eyes_land": 0, "eye_wing": 2, "recon": 1,
     # hover tanks: how many to keep where there is water, and how many go raiding together
@@ -53,16 +55,23 @@ PARAMS = {
     "sky_sea": 0, "wing": 0,   # fighters to have before more air fabbers: where only aircraft and ships can expand, and anywhere
     "duel_n": 8, "duel": 1.0,   # against enemy aircraft: fighters to have first, and then for each bomber
     # attacks
-    "band_max": 30, "prowl": 0, "prowl_n": 2, "raid": 0, "raid_n": 2, "att_min": 3, "att_mid": 28, "att_big": 55, "beh_band": 1.2, "beh_host": 2.0, "close": "Close", "stand": 1, "flak_in": "Escort",
-    "rain": 20, "fleet_min": 2, "fleet_pool": 3, "lake": 0.1, "lake_r": 0.3,
+    # keep: a small group forms only when so many more fighters than att_min are in the pool, and takes up to band_max of them. Only units in the pool answer a threat at home
+    "keep": 0, "band_max": 30, "prowl": 0, "prowl_n": 2, "raid": 0, "raid_n": 2, "att_min": 3, "att_mid": 28, "att_big": 55, "beh_band": 1.2, "beh_host": 2.0, "close": "Close", "stand": 1, "flak_in": "Escort",
+    # sizes_of is worked out: the group sizes (see SIZES) of the factions that have others than the base game's
+    "sizes_of": {}, "rain": 20, "fleet_min": 2, "fleet_pool": 3, "lake": 0.1, "lake_r": 0.3,
     # crossing to other planets
     "away_n": 12, "cross": 8, "cross_home": 60, "cross_go": 20, "cross_keep": 1.5, "cross_r": 1.0, "cross_min": 3, "cross_n": -1,
     # cross_in: units go only to a planet that matters more, and one with an enemy on it sends some only below the threat ratio cross_safe. Without it two
     # planets send each other the same units for ever. Their gates stay linked, and an army that stands idle on a third planet can't come through
-    "cross_in": 0, "cross_safe": 0.5, "cross_in_of": "",
-    # other planets and orbit
-    "ferry": 4, "ferry_safe": 80, "ferry_tank": 1, "ferry_types": "Tank", "ferry_fab": 3, "pad_soon": 6, "pad_pri": 871, "pad_sf": 2, "pad_mex": 20, "pad_fac": 4, "pad_back": 1, "crowd": 1, "crowd_fac": 3,
-    "gas": 8, "gas_mex": 24, "gas_fac": 8, "gate_any": 2, "gate_mex": 8, "gate_first": 1, "gate_pri": 985, "gate_help": 4, "orb_lead": 0, "orb_free": 40, "sky": 48,
+    # cross_rest: a planet that still has a weaker enemy on it attacks first, and sends what the attack groups leave, at least so many. Without it, every unit that comes free leaves
+    "cross_in": 0, "cross_safe": 0.5, "cross_rest": 0, "cross_in_of": "",
+    # other planets and orbit. ferry_air: transports carry air fabbers (1), or these and the land fabbers (2). One with a land fabber aboard never unloads over water, and then no other
+    # goes to that planet
+    "ferry": 4, "ferry_safe": 80, "ferry_tank": 1, "ferry_types": "Tank", "ferry_air": 0, "ferry_fab": 3, "pad_soon": 6, "pad_pri": 871, "pad_sf": 2, "pad_mex": 20, "pad_fac": 4, "pad_back": 1, "crowd": 1, "crowd_fac": 3,
+    "gas": 8, "gas_mex": 24, "gas_fac": 8, "gate_any": 2, "gate_mex": 8, "gate_first": 1, "gate_pri": 985, "gate_help": 4, "sky": 48,
+    # orb_lead: an orbital fabber settles other planets, orb_n of them at a time, ahead of the transports (1), or after the first one (2). With ferry=0 there are
+    # no transports. orb_mine: it builds basic extractors there up to that number before it goes on
+    "orb_lead": 0, "orb_n": 1, "orb_free": 40, "orb_mine": 0,
     # a quiet home, where the enemy lives on another planet: what the army leaves goes into orbit. Off while quiet is 0
     "quiet": 0.15, "quiet_army": 6, "quiet_mex": 6, "rest_army": 15, "rest_fac": 5, "rest_air": 1, "quiet_adv": 12, "quiet_fab": 36,
     "rest_mex": 0.6, "rest_bank": 0.4, "mine_up": 60, "rest_top": 800, "umb_rich": 16, "sky_rich": 120, "cannon_rich": 40, "cannon_crews": 3, "rich_mex": 40, "umb_mex": 16, "quiet_fab_r": 0.8, "quiet_bombs": 14, "rain_home": 6, "quiet_hands": 4, "quiet_com": 10, "quiet_com_hi": 30, "quiet_mine": 14, "far_mine": 16,
@@ -74,10 +83,20 @@ PARAMS = {
     "com_away": 1.2, "won": 0.35, "won_army": 40, "won_cannon": 2,
     # silo: so many nuclear launchers where the land is won, from silo_mex extractors in all on, for an enemy that lives on another planet
     # guard_all: anti-nukes round the Commander from so many extractors on, or as soon as the enemy has a launcher anywhere. A quiet home has anti_all for that
-    "silo": 0, "silo_mex": 60, "silo_n": 2, "silo_of": "", "guard_all": 0,
+    # silo_deep: launchers only from so many advanced extractors on, in all, as one asks as many advanced fabbers to help as those need. salvo: no missile is started
+    # before so many launchers stand on the planet. Missiles take the same time, so they are ready together, and an anti-nuke stops only one at a time
+    # silo_eyes: so many scout satellites once there is a launcher. It fires only at what the AI knows of, and one satellite never stays long where the enemy lives
+    "silo": 0, "silo_mex": 60, "silo_n": 2, "silo_of": "", "silo_deep": 0, "salvo": 0, "silo_eyes": 0, "guard_all": 0,
     # ferry_won: where the land is won, so many land fabbers are kept for the transports, and these go to an enemy's planet too
     # army_top: no more land fighters on a planet from so many on. At the engine's limit of 4,000 mobile units no fabbers or transports are built either
-    "ferry_won": 0, "army_top": 0,
+    # won_top: the same where the land is won, as those left idle there cost what launchers and extractors need
+    # beach: where the land is won, so many advanced air fabbers for the transports in place of the land fabbers. One unloads over water too, and raises a teleporter
+    # in 17 s, where a tank fabber takes 91 and the enemy is there within a minute
+    "ferry_won": 0, "beach": 0, "army_top": 0, "won_top": 0,
+    # net: Harrow's own networks in place of the game's (see nets.py). A land group attacks from net_go times the enemies' strength at a place on, and turns back below
+    # net_run times. It counts as weaker where it has less than net_few of the units and buildings there. rain and kite are the same for bombers and fighters
+    # net_com: so much more strength before it goes for a Commander in reach. net_mode: Range or Micro, for attacks of that kind
+    "net": 0, "net_go": 0.6, "net_run": 0.3, "net_few": 0.3, "net_aim": "near", "net_mode": "", "net_com": 0.0, "rain_aim": "works", "rain_go": 0.5, "rain_run": 0.25, "rain_few": 0.25, "kite_go": 0.5, "kite_run": 0.25,
     # the personality
     "mdrain": 0.6, "edrain": 0.75, "mdem": 0.6, "edem": 0.75, "micro": 2, "neural": 1.0, "adv_mod": 0.8, "adv_alone": 0.6, "unable": 0, "exp_delay": 0, "spots": 1,
 }
@@ -87,7 +106,10 @@ NEEDED = {
     "quiet": ("rest_army", "rest_fac", "rest_air", "rest_mex", "rest_bank", "quiet_adv", "quiet_fab", "quiet_bombs", "quiet_com", "quiet_mine", "quiet_cannon", "yard", "pads",
               "anti_all"),
     "rest_bank": ("umb_rich", "sky_rich", "cannon_rich", "cannon_crews")}
-FOR_THE_TREE = {"name", "path", "races", "seers", "dbg", "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay", "spots"}
+FOR_THE_TREE = {"name", "path", "races", "seers", "dbg", "cross_rest", "net", "net_go", "net_run", "net_few", "net_aim", "net_mode", "net_com", "rain_aim", "rain_go", "rain_run", "rain_few", "kite_go", "kite_run",
+                 "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay", "spots"}
+
+SIZES = ("keep", "band_max", "att_min", "att_mid", "att_big", "beh_band", "beh_host")
 
 
 def drop_unused(params):
@@ -160,10 +182,10 @@ def mark_debug(entries, pattern):
                 test["debug"] = True
 
 
-def write_json(path, content):
+def write_json(path, content, indent=2):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", newline="\n", encoding="utf8") as f:
-        f.write(json.dumps(content, indent=2) + "\n")
+        f.write(json.dumps(content, indent=indent, separators=None if indent else (",", ":")) + "\n")
 
 
 def shares(text):
@@ -177,9 +199,11 @@ def tree(params, factions):
     for option in ("rovers", "lone", "sting", "spy", "silo", "cross_in"):   # the platoons are shared, so a rule that only some factions have is limited to their units
         if not params[option]:
             params = {**params, option + "_of": " | ".join(RACES[race]["mark"] for race in races if {**RACES[race]["params"], **factions[race]}.get(option))}
+    chosen = {race: {**{key: params[key] for key in SIZES}, **{key: value for key, value in {**RACES[race]["params"], **factions[race]}.items() if key in SIZES}} for race in races}
+    params = {**params, "sizes_of": {race: sizes for race, sizes in chosen.items() if any(sizes[key] != params[key] for key in SIZES)}}
     units, fabbers, factories, platoons, templates = lists(params)
     for race in races:
-        own = {**params, **RACES[race]["params"], **factions[race]}
+        own = {**params, **RACES[race]["params"], **factions[race], **{key: params[key] for key in SIZES}}
         if HEAVY_LAND[own["works2"]][0] not in RACES[race]["units"]:
             sys.exit("the %s have no factory for works2=%s" % (race, own["works2"]))
         parts = lists(own, params["quiet"])
@@ -187,7 +211,7 @@ def tree(params, factions):
             sys.exit("a setting for %s changes the platoons, and all factions share those" % race)
         if not (own["eyes"] and RACES[race]["units"].get("HwFirefly") or own["eyes_land"]):
             sys.exit("the %s would have no scouts, and an army that knows of no target never attacks" % race)
-        add(race, parts, units, fabbers, factories, shares(own["more"]), support(own), army_room(own))
+        add(race, parts, units, fabbers, factories, shares(own["more"]), support(own), fighter_room(own))
     return units, fabbers, factories, platoons, templates
 
 
@@ -204,6 +228,8 @@ def main(out, given):
         "platoon_builds/harrow_hosts": {"build_list": platoons}}
     for name, content in files.items():
         write_json(os.path.join(root, *(name + ".json").split("/")), content)
+    for name, content in networks(params).items() if params["net"] else ():   # all three or none, as the engine never takes one kind from the game's own folder
+        write_json(os.path.join(root, "neural_networks", name + ".json"), content, indent=None)
     write_json(os.path.join(out, "personality.json"), personality(params))
 
 

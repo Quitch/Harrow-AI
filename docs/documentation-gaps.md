@@ -10,7 +10,8 @@ G24, G27 and G32 ([#447](https://github.com/Quitch/Queller-AI/pull/447)); G2 ([#
 G29, G30 and G31 ([#449](https://github.com/Quitch/Queller-AI/pull/449)), and G4, the rest of G21, G25 and G26
 ([#452](https://github.com/Quitch/Queller-AI/pull/452)), from the developers' answers of 2026-12-24. G7, G8, G13, G15, G17, G22, G23, G33, G34
 and G35 are in [#455](https://github.com/Quitch/Queller-AI/pull/455). G36 to G48, and one line on G34, are in [#457](https://github.com/Quitch/Queller-AI/pull/457) (2026-12-25), and G50, G51, G52, and G54
-in [#460](https://github.com/Quitch/Queller-AI/pull/460) (2026-12-26). G55 to G58 are in [#465](https://github.com/Quitch/Queller-AI/pull/465) (2026-12-27).
+in [#460](https://github.com/Quitch/Queller-AI/pull/460) (2026-12-26). G55 to G58 are in [#465](https://github.com/Quitch/Queller-AI/pull/465) (2026-12-27), G59
+in [#470](https://github.com/Quitch/Queller-AI/pull/470) (2026-12-28), and G60 in [#473](https://github.com/Quitch/Queller-AI/pull/473) (2026-12-29).
 Not asked yet: G18.
 
 ## Confirmed
@@ -34,7 +35,9 @@ Not asked yet: G18.
 - Trap worth documenting: with `--mount-zips` the last zip mounted wins a file that two of them ship. A Legion side played beside a Bug
   side never built anything while the Bug mod's unit list was mounted after the merged one.
 - Trap worth documenting: `sim.units` in a server script holds only the units the script made. Count with
-  `army.unitsOfAnyType(['Mobile', 'Structure'])`.
+  `army.unitsOfAnyType(['Mobile', 'Structure'])`. The call also adds what it returns to `sim.units`, each unit once, and dead units
+  stay there: 389 of 622 after twelve minutes of an Absurd mirror on Shard (build 124761, 2026-12-29). So check `dead`. The call is
+  in the LABS builds from 124757 on at least, and not on the developers' `main` yet (their answer of the same day).
 
 ### G3. No factory entry is shown, and `task_type` on one is not covered
 - Docs: worked examples cover a fabber entry and a platoon entry only.
@@ -506,7 +509,12 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 - The planet that is picked first is the same in nearly every game on a map, but it is neither the nearest nor always the first in the list.
 - Tested on 2026-12-26, build 124758, with the base game's Absurd on both sides and no server mod, in eight recorded games to 1,500 s. Six of 31 loaded transports never unloaded, in 3 of the 8 games. The six places are 19 to 29 above the height at which ships
   float on that planet, or on a planet with lava. A screenshot wasn't possible. The report went to the developers the same day.
-- What it means for an author: an orbital fabber counts as no presence, so one that leaves before the first transport reaches the planet all the same, and raises a teleporter on ground that the placement test has accepted. `orb_lead` does that, not tested yet.
+- What it means for an author: an orbital fabber counts as no presence, so one that leaves before the first transport reaches the planet all the same, and raises a teleporter on ground that the placement test has accepted. `orb_lead` does that.
+- **Orbital fabbers are too slow for it** (2026-12-29, one recorded game on EVAK-TWO): one lands on each of the two other planets at 400 and 615 s, for 1,300 metal each and 1,500 energy a second, and Harrow has 8 extractors at 314 s instead of 13. A series had -18% ±9 for it.
+- **A transport unloads an air fabber anywhere** (2026-12-29, build 124761, four recorded games of Harrow's Legion with `ferry_air=1`, on Experiencia and EVAK-TWO). By its unit spec it carries `(Mobile & Land) | (Fabber & (Air | Naval))`. In 17 trips no air fabber stayed aboard for more than about 20 s, also on the planets where land
+  fabbers do, and the first ones built a factory and a teleporter there. In the same games two of Q-Uber's transports, with land fabbers, stood loaded over the second planet for 400 and 660 s and more.
+- **The pickup can fail.** In one of the four games the first four pairs of transport and air fabber never met. In one pair both stood still, 5 apart, for 240 s. In the others the fabber flew round the planet at its full speed with the transport straight above it, for two to eight minutes. Pairs that formed later in the same game
+  took 20 to 40 s, as in the other three games. Why is not known; a fabber that is on the move when it's chosen may start it.
 
 ### G55. A tank that only mine vision sees
 - Docs: `factions.md`, "What the minesweepers look for", says that an army that has seen the Exiles suspects mines, and gives the dead Tin as the reason. Nothing says that the Exiles' Stalker, an advanced tank for 1,000 metal, is hidden the same way: its spec puts it on the mine layer.
@@ -551,3 +559,9 @@ Q-Uber, with a cap of 3,000 by `tier-inventory.md`, stops the same way: 25 of it
 - In 863 games, a side with 1.25 times the enemy's land army at 600 s scores 74 to 78% when the enemy has fewer ships or hardly any, 39% when it has up to twice as many, and 16% beyond that. The table is in [testing.md](testing.md). That is a link, and other causes can be behind both.
 - Not known: whether units that can't reach a ship are kept for good, or only until the threat memory fades.
 - What it means for an author: on a map with water, ships that keep the enemy's fleet away from the bases also free the land army. Count them against the enemy's (`PlanetHighestEnemyArmyThreatRatio` with `Naval` on both sides), and remember that it gives 2 to a side without ships.
+
+### G61. A flying teleporter never gets into the unit pool
+
+- Docs: `ai-engine.md` says that teleporters are kept out of the pool that platoons draw from, and transports aren't. Legion's Comet (`l_flying_teleporter`: `Transport`, `Teleporter`, `Air`, `Mobile`, `Interplanetary`) is both.
+- Tested on 2026-12-29, build 124761: a script put two Comets and an orbital transport beside Harrow's Commander at 30 s. `UnitPoolCount` never counted a Comet in 170 to 470 s of checks, neither on the planet nor in all, and an entry that asks for a transport in the pool passed. So no platoon can take a Comet anywhere.
+- What it means for an author: leave it out of the build lists. An AI can only build it and let it stand.

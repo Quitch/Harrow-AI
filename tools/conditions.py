@@ -28,12 +28,14 @@ JIGS = "Orbital & Structure & MetalProduction"
 FABBERS = "Fabber & Basic & Mobile - Orbital"
 FABBERS_2 = "Fabber & Advanced & Mobile - Orbital"
 AIR_FABBERS = "Fabber & Basic & Mobile & Air"
+AIR_FABBERS_2 = "Fabber & Advanced & Mobile & Air"
 SEA_FABBERS = "Fabber & Naval & Mobile"
 ORBITAL_FABBERS = "Fabber & Orbital & Mobile"
 FERRIES = "Orbital & Transport & Mobile"
 
 HOME_ARMY = "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout"
 RAIDERS_AIR = "Air & Mobile & Offense - Scout"
+BOMBERS = "Bomber & Air & Mobile"
 ORBITAL_FLEET = "Orbital & Mobile & Offense"
 ORBITAL_FIGHTERS = "Orbital & Fighter & Mobile"
 BEAMS = "Orbital & LaserPlatform & Mobile"
@@ -157,7 +159,10 @@ def ruled(p):
 
 def ferry_crew(p):
     """The fabbers that may board a transport. ferry_types: what the unit is that a faction's tank factory makes as its fabber"""
-    return "Fabber & Basic & Mobile & %s - Orbital" % (p["ferry_types"] if p["ferry_tank"] else "(Bot | Tank)")
+    kinds = [p["ferry_types"]] if p["ferry_tank"] else ["Bot", "Tank"]
+    if p["ferry_air"]:
+        kinds = ["Air"] if p["ferry_air"] == 1 else [*kinds, "Air"]
+    return "Fabber & Basic & Mobile & %s - Orbital" % (kinds[0] if len(kinds) == 1 else "(%s)" % " | ".join(kinds))
 
 
 def spare(p):

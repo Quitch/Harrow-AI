@@ -1,6 +1,6 @@
 """What the Commander and the fabbers build"""
 from conditions import (
-    ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BEAMS, BOT_WORKS, BOT_WORKS_2, CANNONS, ENEMY_HERE, DEEP_EXTRACTORS, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_BODY,
+    ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BEAMS, BOMBERS, BOT_WORKS, BOT_WORKS_2, CANNONS, ENEMY_HERE, DEEP_EXTRACTORS, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_BODY,
     FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, HEAVY_WORKS, HERE, HOME_ARMY, JIGS, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
     NO_LAND, NO_METAL_SPOT, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SAFE_PLANET, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS,
     SHIPS, SILOS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, check, count, count_all, enemy_ratio, energy_banked, energy_below, entry, ferry_crew, metal_banked, place, pool, quiet, raiders_near, ratio, ruled, rules, sailing, seen, spare, value, yes)
@@ -284,6 +284,10 @@ class Fabbers:
                 [RICH, NO_LAND, SEA, count(SEA_WORKS_2, "<", 1), count(SEA_WORKS, ">=", 1)],
                 [RICH, SEA, seen(SHIPS), self.sea_need(), count(SEA_WORKS_2, "<", 2), count(SEA_WORKS, ">=", 1)]]),
         ]
+        if p["ferry"] and p["beach"]:
+            works.append(entry("Beach Works", "HwAirWorks2", 905, MASTERS["HwAirWorks2"], [
+                self.ruling + [RICH, FREE_PLANET, count(PADS, ">=", 1), count(AIR_WORKS, ">=", 1), count(AIR_WORKS_2, "<", 1), place("HwAirWorks2")]], helpers=(2, 8),
+                               shared="hw-works2-beach", placement=rules(buffer=5)))
         if p["adv_per"]:   # an advanced factory for so many advanced extractors, without waiting for banked metal
             works.append(self.advanced(key, "Heavy Works Grown", 903, [[RICH, LAND, started, count(heavy, "<", p["adv_top"]), ratio(heavy, DEEP_EXTRACTORS, "<", p["adv_per"])]]))
         if p["sink"]:   # a flood of metal buys heavier works
@@ -306,8 +310,9 @@ class Fabbers:
         out = [entry("Cannon Won", "HwCannon", 901, ADVANCED, [
             self.ruling + [RICH, count(CANNONS, "<", p["won_cannon"]), place("HwCannon")]], helpers=(1, 6), placement=rules(buffer=4))] if p["won_cannon"] else []
         if p["silo"]:
+            deep = [count_all(DEEP_EXTRACTORS, ">=", p["silo_deep"])] if p["silo_deep"] else []
             out.append(entry("Silo", "HwSilo", 901, ADVANCED, [
-                self.ruling + [RICH, count_all(EXTRACTORS, ">=", p["silo_mex"]), count(SILOS, "<", p["silo"]), place("HwSilo")]], n=p["silo_n"], helpers=(2, 6),
+                self.ruling + [RICH, count_all(EXTRACTORS, ">=", p["silo_mex"]), *deep, count(SILOS, "<", p["silo"]), place("HwSilo")]], n=p["silo_n"], helpers=(2, 6),
                              placement=rules(buffer=4)))
         if p["quiet_cannon"]:
             banked = self.calm_home + [RICH, *spare(p), count(CANNONS, "<", p["cannon_rich"]), place("HwCannon")]
@@ -362,10 +367,16 @@ class Fabbers:
             return []
         ready = [count(FABBERS, ">=", p["ferry_fab"]), pool(FERRIES, ">=", 1)]
         crew = ["HwTankFab"] if p["ferry_tank"] else ON_FOOT   # one fabber goes to each planet, and a tank fabber raises a teleporter in 91 s, a bot in 143
+        if p["ferry_air"]:
+            crew = ["HwAirFab"] if p["ferry_air"] == 1 else [*crew, "HwAirFab"]
         trips = [[FREE_PLANET] + ready + ([count_all(EXTRACTORS, ">=", p["ferry_safe"])] if p["ferry_safe"] else [])]
-        if p["ferry_won"]:   # the enemy has nowhere else to live, so it doesn't matter how many of them die there
+        if p["beach"]:   # while the land isn't won. One that hangs over an enemy's planet shuts it to the others
+            trips = [trips[0] + [test] for test in (enemy_ratio(">=", p["won"]), count(HOME_ARMY, "<", p["won_army"], False))]
+        elif p["ferry_won"]:   # the enemy has nowhere else to live, so it doesn't matter how many of them die there
             trips.append(self.ruling + [FREE_PLANET, count(ferry_crew(p), ">=", 1, False), pool(FERRIES, ">=", 1)])
         out = [entry("Ferry", None, 1000, crew, trips, n=p["ferry"], task="TransportToPlanet")]
+        if p["beach"]:
+            out.append(entry("Beach", None, 1001, ["HwAirFab2"], [self.ruling + [FREE_PLANET, pool(FERRIES, ">=", 1)]], n=p["beach"], task="TransportToPlanet"))
         if p["ferry_safe"]:   # a planet that the enemy holds takes 40 to 50 of them in a game, and each lives for seconds
             out.append(entry("Ferry Safe", None, 1000, crew, [[SAFE_PLANET] + ready], n=p["ferry"], task="TransportToSafePlanet"))
         return out
@@ -380,6 +391,8 @@ class Fabbers:
         return [
             entry("Jig", "HwJig", 940, crew, [[GAS_GIANT, count(JIGS, "<", p["gas"]), place("HwJig")]], placement=rules(buffer=2)),
             entry("Orbit Gate", "HwGate", 1007, crew, [[SOLID, count("Commander", "<", 1), count(GATES, "<", 1), place("HwGate")]], placement=rules(buffer=4)),
+            *([entry("Orbit Mine", "BasicMetalExtractor", 1005, crew, [[METAL_SPOT, count("Commander", "<", 1), count(EXTRACTORS, "<", p["orb_mine"])]], sort="FromBuilder",
+                     placement=rules("FromBaseCenter", 0))] if p["orb_mine"] else []),
             entry("Orbit Trip", None, 900, crew, [[SOLID, FREE_BODY] + may for may in (
                 [[count(ORBITAL_FABBERS, ">=", 2)], [enemy_ratio(">=", p["quiet"])]] + ([[SAFE_PLANET, count("Commander", ">=", 1)], [SAFE_PLANET, count(GATES, ">=", 1, False)]] if p["orb_lead"] else [])
                 if p["yard"] and p["yard_fab"] >= 2 else [[]])], task="OrbitalFabberMoveToSafePlanet"),
@@ -486,7 +499,9 @@ class Fabbers:
 
     def eyes_and_towers(self):
         p = self.p
-        return [
+        guard = [entry("Flak Guard", "HwFlakTower", 844, ANY, [[HERE, seen(BOMBERS), count(FLAK, "<", p["flak_com"]), place("HwFlakTower")]], n=2, helpers=(0, 2),
+                       placement=rules(near=("Commander", 60), apart=(FLAK, 12)))] if p["flak_com"] else []
+        return guard + [
             entry("Radar", "HwRadar", 800, BASIC + ADVANCED, [[count(RADARS, "<", 1), count(EXTRACTORS, ">=", 6), place("HwRadar")]], helpers=(0, 1),
                   placement=rules(buffer=2)),
             entry("Radar Field", "HwRadar", 500, BASIC + ADVANCED, [

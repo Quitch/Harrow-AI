@@ -8,6 +8,11 @@ NO_COMMANDER = count("Commander", "<", 1)
 ASKED = "OtherPlanetCanReceiveLandUnitAssistance"
 
 
+def commander_of(marks):
+    """The Commanders of the factions with these marks. The platoons are shared, so the Commander tells whose they are"""
+    return "Commander & (%s)" % marks
+
+
 def row(types, fewest, most, squad="General"):
     return {"unit_types": types, "min_count": fewest, "max_count": most, "squad": squad}
 
@@ -90,27 +95,39 @@ class Platoons:
         orbit = {"HarrowBeams": {"units": [row(self.beams, 1, 20)]},
                  "HarrowConvoy": {"units": [row(self.beams, p["laser_go"], 20), row(self.orbital_fighters, 0, 60)]}} if p["yard"] else {}
         return {
-            **orbit, "HarrowBand": self.host(p["band_max"]), "HarrowHost": self.host(70), "HarrowHorde": self.host(160),
+            **orbit, **{band: self.host(sizes["band_max"]) for _, band, sizes, _ in self.sizes()}, "HarrowHost": self.host(70), "HarrowHorde": self.host(160),
             "HarrowCrossing": {"units": [
                 row(self.crossers, self.p["cross_min"], 60), row(self.flak, 0, 6, "Escort"), *([row(self.seers, 0, 6, "Defense")] if self.p["seers"] else [])]},
             **{name: {"units": [squad]} for name, squad in one.items()}}
 
     # --- what they do
 
+    def sizes(self):
+        """Each set of group sizes: the end of its entries' names, its template for small groups, the sizes, and the test for whom it is.
+        The platoons are shared, so the Commander tells whose they are"""
+        own = {race: commander_of(RACES[race]["mark"]) for race in self.p["sizes_of"]}
+        others = [count_all(commander_of(" | ".join(RACES[race]["mark"] for race in own)), "<", 1)] if own else []
+        return [("", "HarrowBand", self.p, others)] + [
+            (" " + race.title(), "HarrowBand" + race.title(), self.p["sizes_of"][race], [count_all(mark, ">=", 1)]) for race, mark in own.items()]
+
     def entries(self):
         """Order matters only between entries of the same priority"""
         parts = (self.land, self.scouting, self.air, self.sea, self.orbit, self.sieges, self.recon, self.away, self.crossings, self.probes)
         return [e for part in parts for e in part()]
 
+    def attacks(self, end, small, sizes, whose):
+        """The three attack groups, for one set of sizes"""
+        def attack(name, template, priority, fewest, *more):
+            return form(name + end, template, priority, "LandAttack", [
+                [*whose, ENEMY_HERE, pool(self.army, ">=", fewest), *more, self.can_attack]], layers=[SURFACE])
+        weaker = enemy_ratio("<", sizes["beh_band"])
+        band = attack("Band", small, 280, sizes["att_min"] + sizes["keep"], weaker)
+        if self.p["lone"] or self.p["lone_of"]:
+            band["build_conditions"].append([*whose, ENEMY_HERE, pool(self.loners, ">=", 1), weaker, self.can_attack])
+        return [attack("Horde", "HarrowHorde", 300, sizes["att_big"]), attack("Host", "HarrowHost", 290, sizes["att_mid"], enemy_ratio("<", sizes["beh_host"])), band]
+
     def land(self):
         p = self.p
-
-        def attack(name, priority, fewest, *more):
-            return form(name, "Harrow" + name, priority, "LandAttack", [
-                [ENEMY_HERE, pool(self.army, ">=", fewest), *more, self.can_attack]], layers=[SURFACE])
-        band = attack("Band", 280, p["att_min"], enemy_ratio("<", p["beh_band"]))
-        if p["lone"] or p["lone_of"]:
-            band["build_conditions"].append([ENEMY_HERE, pool(self.loners, ">=", 1), enemy_ratio("<", p["beh_band"]), self.can_attack])
         # a hover tank crosses water, and the rest of the army can't follow it, so it raids alone
         rovers = [form("Rovers", "HarrowRovers", 310, "LandAttack", [
             [ENEMY_HERE, pool(self.rovers, ">=", p["rover_n"]), self.can_attack]], layers=[SURFACE])] if p["rovers"] or p["rovers_of"] else []
@@ -118,11 +135,7 @@ class Platoons:
         prowlers = [form("Prowl", "HarrowProwl", 325, "Scout", [[pool(self.prowlers, ">=", p["prowl_n"])]], n=p["prowl"])] if p["prowl"] else []
         # one or two units find what a whole army is too slow for, and a threat at home empties the pool before three have come together
         raiders = [form("Raid", "HarrowRaid", 312, "LandAttack", [[ENEMY_HERE, pool(self.army, ">=", 1), self.can_attack]], n=p["raid"], layers=[SURFACE])] if p["raid"] else []
-        return prowlers + raiders + rovers + [
-            attack("Horde", 300, p["att_big"]),
-            attack("Host", 290, p["att_mid"], enemy_ratio("<", p["beh_host"])),
-            band,
-        ]
+        return prowlers + raiders + rovers + [group for kind in self.sizes() for group in self.attacks(*kind)]
 
     def scouting(self):
         # the Bugs have no scout that swims or flies, and an army that has seen nothing doesn't attack
@@ -176,20 +189,20 @@ class Platoons:
 
     def away(self):
         """Where the Commander isn't, nothing may have scouted the enemy yet, so these don't ask whether one has been seen"""
-        p = self.p
-        return [
-            form("Away Host", "HarrowHost", 285, "LandAttack", [[NO_COMMANDER, pool(self.army, ">=", p["att_mid"]), self.can_attack]], layers=[SURFACE]),
-            form("Away Band", "HarrowBand", 284, "LandAttack", [
-                [NO_COMMANDER, NO_ENEMY_HERE, pool(self.army, ">=", p["away_n"]), self.can_attack]], n=3, layers=[SURFACE]),
-        ]
+        return [group for end, small, sizes, whose in self.sizes() for group in (
+            form("Away Host" + end, "HarrowHost", 285, "LandAttack", [[*whose, NO_COMMANDER, pool(self.army, ">=", sizes["att_mid"]), self.can_attack]], layers=[SURFACE]),
+            form("Away Band" + end, small, 284, "LandAttack", [
+                [*whose, NO_COMMANDER, NO_ENEMY_HERE, pool(self.army, ">=", self.p["away_n"]), self.can_attack]], n=3, layers=[SURFACE]))]
 
     def inward(self, *groups, quiet=False):
         """A planet with a request of its own sees only one from a planet that matters more: first where our Commander is outgunned, then where the enemy's is.
         Its request is open again a second after help was sent, and until then the planet would send what it has. quiet: the groups already ask for no enemy."""
         needed = yes("OtherPlanetNeedsLandUnitAssistance")
-        more = [[needed]] if quiet else [[needed, may] for may in (NO_ENEMY_HERE, enemy_ratio("<", self.p["cross_safe"]))]
+        # with cross_rest, what leaves a planet with a weaker enemy on it has an entry of its own
+        may_go = (NO_ENEMY_HERE,) if self.p["cross_rest"] and self.p["cross_go"] else (NO_ENEMY_HERE, enemy_ratio("<", self.p["cross_safe"]))
+        more = [[needed]] if quiet else [[needed, may] for may in may_go]
         if self.p["cross_in_of"]:   # the platoons are shared, so the Commander tells whose they are
-            ours = "Commander & (%s)" % self.p["cross_in_of"]
+            ours = commander_of(self.p["cross_in_of"])
             return [g + [count_all(ours, "<", 1)] for g in groups] + [g + [count_all(ours, ">=", 1)] + m for g in groups for m in more]
         return [g + m for g in groups for m in more] if self.p["cross_in"] else list(groups)
 
@@ -203,6 +216,10 @@ class Platoons:
             stays = [count(self.army, ">=", p["cross_go"], False)] + ([ratio(self.army, EXTRACTORS, ">=", p["cross_keep"])] if p["cross_keep"] else [])
             out.append(form("Crossing Now", "HarrowCrossing", 330, "TeleportLandToPlanet", self.inward([asked, gate, enemy_ratio("<", p["cross_r"])] + stays),
                             n=p["cross_n"]))
+            if p["cross_rest"] and (p["cross_in"] or p["cross_in_of"]):   # after the attack groups, because this entry would take every unit that comes free
+                ours = [count_all(commander_of(p["cross_in_of"]), ">=", 1)] if p["cross_in_of"] else []
+                out.append(form("Crossing Rest", "HarrowCrossing", 275, "TeleportLandToPlanet", [
+                    [asked, gate, yes("OtherPlanetNeedsLandUnitAssistance"), pool(self.army, ">=", p["cross_rest"]), enemy_ratio("<", p["cross_safe"]), *stays, *ours]], n=p["cross_n"]))
         surplus = [pool(self.army, ">=", 2 * p["cross"]), count(self.army, ">=", p["cross_home"], False)]
         out.append(form("Crossing", "HarrowCrossing", 310, "TeleportLandToPlanet",
                         self.inward([asked, gate, NO_ENEMY_HERE, pool(self.army, ">=", p["cross"])], quiet=True) + self.inward([asked, gate, *surplus]), n=p["cross_n"]))

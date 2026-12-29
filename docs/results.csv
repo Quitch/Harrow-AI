@@ -8783,10 +8783,13 @@ ms-a5-exiles-qUber-exiles,a5@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,
 ms-a5-exiles-qUber-exiles,a5@exiles,qUber@exiles,Fractured Islands,hybrid,1,loss,31.1,124761
 ms-a5-exiles-qUber-exiles,a5@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,13.9,124761
 ms-a5-exiles-qUber-exiles,a5@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,15.8,124761
+ms-a5-exiles-qUber-exiles,a5@exiles,qUber@exiles,Gargantuan,hybrid,0,win,16.8,124761
 ms-a5-exiles-qUber-exiles,a5@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,24.3,124761
 ms-a5-exiles-qUber-exiles,a5@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,25.8,124761
 ms-a5-exiles-qUber-exiles,a5@exiles,qUber@exiles,Kelvin,hybrid,0,loss,25.1,124761
+ms-a5-exiles-qUber-exiles,a5@exiles,qUber@exiles,Kelvin,hybrid,0,loss,32.1,124761
 ms-a5-exiles-qUber-exiles,a5@exiles,qUber@exiles,Kelvin,hybrid,1,win,20.1,124761
+ms-a5-exiles-qUber-exiles,a5@exiles,qUber@exiles,Kelvin,hybrid,1,win,20.0,124761
 ms-a5-exiles-qUber-exiles,a5@exiles,qUber@exiles,Meso,hybrid,0,win,19.8,124761
 ms-a5-exiles-qUber-exiles,a5@exiles,qUber@exiles,Meso,hybrid,0,win,31.4,124761
 ms-a5-exiles-qUber-exiles,a5@exiles,qUber@exiles,Meso,hybrid,1,win,13.3,124761
@@ -8859,3 +8862,2051 @@ ms-a5-exiles-qUber-exiles,a5@exiles,qUber@exiles,Turnpike,land,0,win,11.7,124761
 ms-a5-exiles-qUber-exiles,a5@exiles,qUber@exiles,Turnpike,land,1,win,16.5,124761
 ms-a5-exiles-qUber-exiles,a5@exiles,qUber@exiles,Undergrowth,land,0,win,28.8,124761
 ms-a5-exiles-qUber-exiles,a5@exiles,qUber@exiles,Undergrowth,land,1,win,17.6,124761
+fl10,fl10-x0000000000000000@legion,qUber@legion,Basilica,orbital,0,draw,25.0,124761
+fl10,fl10-x0000000000000000@legion,qUber@legion,EVAK,orbital,0,draw,25.0,124761
+fl10,fl10-x0000000000000000@legion,qUber@legion,Experiencia,orbital,1,win,22.6,124761
+fl10,fl10-x0000000000000000@legion,qUber@legion,Scarred Sands,orbital,0,win,17.1,124761
+fl10,fl10-x0000000000000000@legion,qUber@legion,Duelist System,orbital,1,loss,17.1,124761
+fl10,fl10-x0000000000000000@legion,qUber@legion,EVAK-TWO,orbital,1,loss,20.4,124761
+fl10,fl10-x0000000000000000@legion,qUber@legion,Hemlock,orbital,0,win,15.8,124761
+fl10,fl10-x0000000000000000@legion,qUber@legion,Roc,orbital,1,win,14.8,124761
+fl10,fl10-x0000100101101111@legion,qUber@legion,EVAK,orbital,0,draw,25.0,124761
+fl10,fl10-x0000100101101111@legion,qUber@legion,Experiencia,orbital,1,win,19.1,124761
+fl10,fl10-x0000100101101111@legion,qUber@legion,Scarred Sands,orbital,0,win,15.5,124761
+fl10,fl10-x0000100101101111@legion,qUber@legion,Basilica,orbital,0,draw,25.0,124761
+fl10,fl10-x0000100101101111@legion,qUber@legion,Duelist System,orbital,1,win,14.8,124761
+fl10,fl10-x0000100101101111@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl10,fl10-x0000100101101111@legion,qUber@legion,Hemlock,orbital,0,win,17.1,124761
+fl10,fl10-x0000100101101111@legion,qUber@legion,Roc,orbital,1,draw,25.0,124761
+fl10,fl10-x0001001010110111@legion,qUber@legion,EVAK,orbital,1,draw,25.0,124761
+fl10,fl10-x0001001010110111@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl10,fl10-x0001001010110111@legion,qUber@legion,Scarred Sands,orbital,1,draw,25.0,124761
+fl10,fl10-x0001001010110111@legion,qUber@legion,Duelist System,orbital,0,win,18.5,124761
+fl10,fl10-x0001001010110111@legion,qUber@legion,Basilica,orbital,1,draw,25.0,124761
+fl10,fl10-x0001001010110111@legion,qUber@legion,EVAK-TWO,orbital,0,loss,19.6,124761
+fl10,fl10-x0001001010110111@legion,qUber@legion,Hemlock,orbital,1,win,16.7,124761
+fl10,fl10-x0001001010110111@legion,qUber@legion,Roc,orbital,0,draw,25.0,124761
+fl10,fl10-x0001101111011000@legion,qUber@legion,EVAK,orbital,1,draw,25.0,124761
+fl10,fl10-x0001101111011000@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl10,fl10-x0001101111011000@legion,qUber@legion,Scarred Sands,orbital,1,draw,25.0,124761
+fl10,fl10-x0001101111011000@legion,qUber@legion,Duelist System,orbital,0,loss,11.3,124761
+fl10,fl10-x0001101111011000@legion,qUber@legion,EVAK-TWO,orbital,0,draw,25.0,124761
+fl10,fl10-x0001101111011000@legion,qUber@legion,Basilica,orbital,1,draw,25.0,124761
+fl10,fl10-x0001101111011000@legion,qUber@legion,Hemlock,orbital,1,win,19.0,124761
+fl10,fl10-x0001101111011000@legion,qUber@legion,Roc,orbital,0,win,18.4,124761
+fl10,fl10-x0010010011011011@legion,qUber@legion,Roc,orbital,0,win,14.3,124761
+fl10,fl10-x0010010011011011@legion,qUber@legion,EVAK,orbital,1,win,15.9,124761
+fl10,fl10-x0010010011011011@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl10,fl10-x0010010011011011@legion,qUber@legion,Scarred Sands,orbital,1,loss,24.6,124761
+fl10,fl10-x0010010011011011@legion,qUber@legion,Duelist System,orbital,0,win,12.9,124761
+fl10,fl10-x0010010011011011@legion,qUber@legion,EVAK-TWO,orbital,0,loss,21.3,124761
+fl10,fl10-x0010010011011011@legion,qUber@legion,Basilica,orbital,1,draw,25.0,124761
+fl10,fl10-x0010010011011011@legion,qUber@legion,Hemlock,orbital,1,draw,25.0,124761
+fl10,fl10-x0010110110110100@legion,qUber@legion,Roc,orbital,0,win,15.4,124761
+fl10,fl10-x0010110110110100@legion,qUber@legion,EVAK,orbital,1,win,18.9,124761
+fl10,fl10-x0010110110110100@legion,qUber@legion,Experiencia,orbital,0,win,19.6,124761
+fl10,fl10-x0010110110110100@legion,qUber@legion,Scarred Sands,orbital,1,draw,25.0,124761
+fl10,fl10-x0010110110110100@legion,qUber@legion,Duelist System,orbital,0,win,9.4,124761
+fl10,fl10-x0010110110110100@legion,qUber@legion,EVAK-TWO,orbital,0,draw,25.0,124761
+fl10,fl10-x0010110110110100@legion,qUber@legion,Basilica,orbital,1,win,15.9,124761
+fl10,fl10-x0010110110110100@legion,qUber@legion,Hemlock,orbital,1,loss,16.5,124761
+fl10,fl10-x0011011001101100@legion,qUber@legion,Roc,orbital,1,win,20.9,124761
+fl10,fl10-x0011011001101100@legion,qUber@legion,EVAK,orbital,0,loss,15.5,124761
+fl10,fl10-x0011011001101100@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl10,fl10-x0011011001101100@legion,qUber@legion,Scarred Sands,orbital,0,draw,25.0,124761
+fl10,fl10-x0011011001101100@legion,qUber@legion,Duelist System,orbital,1,loss,18.4,124761
+fl10,fl10-x0011011001101100@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl10,fl10-x0011011001101100@legion,qUber@legion,Basilica,orbital,0,draw,25.0,124761
+fl10,fl10-x0011011001101100@legion,qUber@legion,Hemlock,orbital,0,draw,25.0,124761
+fl10,fl10-x0011111100000011@legion,qUber@legion,Roc,orbital,1,win,20.7,124761
+fl10,fl10-x0011111100000011@legion,qUber@legion,EVAK,orbital,0,draw,25.0,124761
+fl10,fl10-x0011111100000011@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl10,fl10-x0011111100000011@legion,qUber@legion,Scarred Sands,orbital,0,loss,17.5,124761
+fl10,fl10-x0011111100000011@legion,qUber@legion,Duelist System,orbital,1,win,9.3,124761
+fl10,fl10-x0011111100000011@legion,qUber@legion,EVAK-TWO,orbital,1,loss,21.4,124761
+fl10,fl10-x0011111100000011@legion,qUber@legion,Hemlock,orbital,0,win,15.9,124761
+fl10,fl10-x0011111100000011@legion,qUber@legion,Basilica,orbital,0,draw,25.0,124761
+fl10,fl10-x0100011100011101@legion,qUber@legion,Roc,orbital,0,draw,25.0,124761
+fl10,fl10-x0100011100011101@legion,qUber@legion,EVAK,orbital,1,win,24.7,124761
+fl10,fl10-x0100011100011101@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl10,fl10-x0100011100011101@legion,qUber@legion,Scarred Sands,orbital,1,win,15.8,124761
+fl10,fl10-x0100011100011101@legion,qUber@legion,Duelist System,orbital,0,win,12.8,124761
+fl10,fl10-x0100011100011101@legion,qUber@legion,EVAK-TWO,orbital,0,draw,25.0,124761
+fl10,fl10-x0100011100011101@legion,qUber@legion,Hemlock,orbital,1,loss,19.4,124761
+fl10,fl10-x0100011100011101@legion,qUber@legion,Basilica,orbital,1,draw,25.0,124761
+fl10,fl10-x0100111001110010@legion,qUber@legion,Roc,orbital,0,win,20.7,124761
+fl10,fl10-x0100111001110010@legion,qUber@legion,EVAK,orbital,1,draw,25.0,124761
+fl10,fl10-x0100111001110010@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl10,fl10-x0100111001110010@legion,qUber@legion,Scarred Sands,orbital,1,draw,25.0,124761
+fl10,fl10-x0100111001110010@legion,qUber@legion,Duelist System,orbital,0,win,16.7,124761
+fl10,fl10-x0100111001110010@legion,qUber@legion,EVAK-TWO,orbital,0,draw,25.0,124761
+fl10,fl10-x0100111001110010@legion,qUber@legion,Hemlock,orbital,1,draw,25.0,124761
+fl10,fl10-x0100111001110010@legion,qUber@legion,Basilica,orbital,1,draw,25.0,124761
+fl10,fl10-x0101010110101010@legion,qUber@legion,Roc,orbital,1,win,20.0,124761
+fl10,fl10-x0101010110101010@legion,qUber@legion,Basilica,orbital,0,win,12.8,124761
+fl10,fl10-x0101010110101010@legion,qUber@legion,EVAK,orbital,0,win,13.6,124761
+fl10,fl10-x0101010110101010@legion,qUber@legion,Experiencia,orbital,1,win,16.8,124761
+fl10,fl10-x0101010110101010@legion,qUber@legion,Scarred Sands,orbital,0,win,22.2,124761
+fl10,fl10-x0101010110101010@legion,qUber@legion,Duelist System,orbital,1,win,12.9,124761
+fl10,fl10-x0101010110101010@legion,qUber@legion,EVAK-TWO,orbital,1,loss,13.7,124761
+fl10,fl10-x0101010110101010@legion,qUber@legion,Hemlock,orbital,0,draw,25.0,124761
+fl10,fl10-x0101110011000101@legion,qUber@legion,Roc,orbital,1,win,13.6,124761
+fl10,fl10-x0101110011000101@legion,qUber@legion,Basilica,orbital,0,draw,25.0,124761
+fl10,fl10-x0101110011000101@legion,qUber@legion,EVAK,orbital,0,draw,25.0,124761
+fl10,fl10-x0101110011000101@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl10,fl10-x0101110011000101@legion,qUber@legion,Scarred Sands,orbital,0,win,19.9,124761
+fl10,fl10-x0101110011000101@legion,qUber@legion,Duelist System,orbital,1,loss,18.5,124761
+fl10,fl10-x0101110011000101@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl10,fl10-x0101110011000101@legion,qUber@legion,Hemlock,orbital,0,draw,25.0,124761
+fl10,fl10-x0110001111000110@legion,qUber@legion,Roc,orbital,1,win,14.7,124761
+fl10,fl10-x0110001111000110@legion,qUber@legion,Basilica,orbital,0,draw,25.0,124761
+fl10,fl10-x0110001111000110@legion,qUber@legion,EVAK,orbital,0,draw,25.0,124761
+fl10,fl10-x0110001111000110@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl10,fl10-x0110001111000110@legion,qUber@legion,Scarred Sands,orbital,0,loss,14.9,124761
+fl10,fl10-x0110001111000110@legion,qUber@legion,Duelist System,orbital,1,loss,14.9,124761
+fl10,fl10-x0110001111000110@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl10,fl10-x0110001111000110@legion,qUber@legion,Hemlock,orbital,0,draw,25.0,124761
+fl10,fl10-x0110101010101001@legion,qUber@legion,Roc,orbital,1,win,16.6,124761
+fl10,fl10-x0110101010101001@legion,qUber@legion,Basilica,orbital,0,draw,25.0,124761
+fl10,fl10-x0110101010101001@legion,qUber@legion,EVAK,orbital,0,draw,25.0,124761
+fl10,fl10-x0110101010101001@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl10,fl10-x0110101010101001@legion,qUber@legion,Scarred Sands,orbital,0,draw,25.0,124761
+fl10,fl10-x0110101010101001@legion,qUber@legion,Duelist System,orbital,1,loss,23.2,124761
+fl10,fl10-x0110101010101001@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl10,fl10-x0110101010101001@legion,qUber@legion,Hemlock,orbital,0,draw,25.0,124761
+fl10,fl10-x0111000101110001@legion,qUber@legion,Roc,orbital,0,win,17.1,124761
+fl10,fl10-x0111000101110001@legion,qUber@legion,EVAK,orbital,1,draw,25.0,124761
+fl10,fl10-x0111000101110001@legion,qUber@legion,Basilica,orbital,1,win,13.2,124761
+fl10,fl10-x0111000101110001@legion,qUber@legion,Experiencia,orbital,0,loss,24.8,124761
+fl10,fl10-x0111000101110001@legion,qUber@legion,Scarred Sands,orbital,1,win,14.0,124761
+fl10,fl10-x0111000101110001@legion,qUber@legion,Duelist System,orbital,0,win,16.5,124761
+fl10,fl10-x0111000101110001@legion,qUber@legion,EVAK-TWO,orbital,0,win,24.0,124761
+fl10,fl10-x0111000101110001@legion,qUber@legion,Hemlock,orbital,1,draw,25.0,124761
+fl10,fl10-x0111100000011110@legion,qUber@legion,Roc,orbital,0,draw,25.0,124761
+fl10,fl10-x0111100000011110@legion,qUber@legion,EVAK,orbital,1,draw,25.0,124761
+fl10,fl10-x0111100000011110@legion,qUber@legion,Basilica,orbital,1,win,20.3,124761
+fl10,fl10-x0111100000011110@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl10,fl10-x0111100000011110@legion,qUber@legion,Scarred Sands,orbital,1,win,25.0,124761
+fl10,fl10-x0111100000011110@legion,qUber@legion,Duelist System,orbital,0,draw,25.1,124761
+fl10,fl10-x0111100000011110@legion,qUber@legion,EVAK-TWO,orbital,0,win,15.4,124761
+fl10,fl10-x0111100000011110@legion,qUber@legion,Hemlock,orbital,1,loss,24.0,124761
+fl10,fl10-x1000011111100001@legion,qUber@legion,Roc,orbital,0,win,13.7,124761
+fl10,fl10-x1000011111100001@legion,qUber@legion,EVAK,orbital,1,win,14.9,124761
+fl10,fl10-x1000011111100001@legion,qUber@legion,Basilica,orbital,1,draw,25.0,124761
+fl10,fl10-x1000011111100001@legion,qUber@legion,Experiencia,orbital,0,win,17.8,124761
+fl10,fl10-x1000011111100001@legion,qUber@legion,Scarred Sands,orbital,1,loss,16.6,124761
+fl10,fl10-x1000011111100001@legion,qUber@legion,Duelist System,orbital,0,loss,21.3,124761
+fl10,fl10-x1000011111100001@legion,qUber@legion,EVAK-TWO,orbital,0,win,15.6,124761
+fl10,fl10-x1000011111100001@legion,qUber@legion,Hemlock,orbital,1,draw,25.0,124761
+fl10,fl10-x1000111010001110@legion,qUber@legion,Roc,orbital,0,win,19.6,124761
+fl10,fl10-x1000111010001110@legion,qUber@legion,EVAK,orbital,1,loss,22.5,124761
+fl10,fl10-x1000111010001110@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl10,fl10-x1000111010001110@legion,qUber@legion,Basilica,orbital,1,draw,25.0,124761
+fl10,fl10-x1000111010001110@legion,qUber@legion,Scarred Sands,orbital,1,draw,25.0,124761
+fl10,fl10-x1000111010001110@legion,qUber@legion,Duelist System,orbital,0,loss,17.1,124761
+fl10,fl10-x1000111010001110@legion,qUber@legion,EVAK-TWO,orbital,0,draw,25.0,124761
+fl10,fl10-x1000111010001110@legion,qUber@legion,Hemlock,orbital,1,win,17.7,124761
+fl10,fl10-x1001010101010110@legion,qUber@legion,Roc,orbital,1,loss,13.8,124761
+fl10,fl10-x1001010101010110@legion,qUber@legion,EVAK,orbital,0,draw,25.0,124761
+fl10,fl10-x1001010101010110@legion,qUber@legion,Experiencia,orbital,1,win,22.4,124761
+fl10,fl10-x1001010101010110@legion,qUber@legion,Basilica,orbital,0,draw,25.0,124761
+fl10,fl10-x1001010101010110@legion,qUber@legion,Scarred Sands,orbital,0,win,19.6,124761
+fl10,fl10-x1001010101010110@legion,qUber@legion,Duelist System,orbital,1,draw,25.0,124761
+fl10,fl10-x1001010101010110@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl10,fl10-x1001010101010110@legion,qUber@legion,Hemlock,orbital,0,win,19.9,124761
+fl10,fl10-x1001110000111001@legion,qUber@legion,Roc,orbital,1,draw,25.0,124761
+fl10,fl10-x1001110000111001@legion,qUber@legion,EVAK,orbital,0,draw,25.0,124761
+fl10,fl10-x1001110000111001@legion,qUber@legion,Experiencia,orbital,1,win,21.0,124761
+fl10,fl10-x1001110000111001@legion,qUber@legion,Basilica,orbital,0,win,13.3,124761
+fl10,fl10-x1001110000111001@legion,qUber@legion,Scarred Sands,orbital,0,win,13.8,124761
+fl10,fl10-x1001110000111001@legion,qUber@legion,Duelist System,orbital,1,win,11.3,124761
+fl10,fl10-x1001110000111001@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl10,fl10-x1001110000111001@legion,qUber@legion,Hemlock,orbital,0,win,13.0,124761
+fl10,fl10-x1010001100111010@legion,qUber@legion,Roc,orbital,1,win,19.0,124761
+fl10,fl10-x1010001100111010@legion,qUber@legion,EVAK,orbital,0,win,22.1,124761
+fl10,fl10-x1010001100111010@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl10,fl10-x1010001100111010@legion,qUber@legion,Basilica,orbital,0,win,19.3,124761
+fl10,fl10-x1010001100111010@legion,qUber@legion,Scarred Sands,orbital,0,win,10.8,124761
+fl10,fl10-x1010001100111010@legion,qUber@legion,Duelist System,orbital,1,draw,25.0,124761
+fl10,fl10-x1010001100111010@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl10,fl10-x1010001100111010@legion,qUber@legion,Hemlock,orbital,0,draw,25.0,124761
+fl10,fl10-x1010101001010101@legion,qUber@legion,Roc,orbital,1,win,22.7,124761
+fl10,fl10-x1010101001010101@legion,qUber@legion,EVAK,orbital,0,win,25.0,124761
+fl10,fl10-x1010101001010101@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl10,fl10-x1010101001010101@legion,qUber@legion,Scarred Sands,orbital,0,win,14.1,124761
+fl10,fl10-x1010101001010101@legion,qUber@legion,Basilica,orbital,0,draw,25.0,124761
+fl10,fl10-x1010101001010101@legion,qUber@legion,Duelist System,orbital,1,draw,25.0,124761
+fl10,fl10-x1010101001010101@legion,qUber@legion,EVAK-TWO,orbital,1,loss,15.8,124761
+fl10,fl10-x1010101001010101@legion,qUber@legion,Hemlock,orbital,0,win,17.5,124761
+fl10,fl10-x1011000110001101@legion,qUber@legion,Roc,orbital,0,win,17.3,124761
+fl10,fl10-x1011000110001101@legion,qUber@legion,EVAK,orbital,1,loss,21.2,124761
+fl10,fl10-x1011000110001101@legion,qUber@legion,Experiencia,orbital,0,win,16.6,124761
+fl10,fl10-x1011000110001101@legion,qUber@legion,Scarred Sands,orbital,1,loss,24.2,124761
+fl10,fl10-x1011000110001101@legion,qUber@legion,Basilica,orbital,1,draw,25.0,124761
+fl10,fl10-x1011000110001101@legion,qUber@legion,Duelist System,orbital,0,loss,16.8,124761
+fl10,fl10-x1011000110001101@legion,qUber@legion,EVAK-TWO,orbital,0,win,19.4,124761
+fl10,fl10-x1011000110001101@legion,qUber@legion,Hemlock,orbital,1,win,17.6,124761
+fl10,fl10-x1011100011100010@legion,qUber@legion,Roc,orbital,0,win,15.6,124761
+fl10,fl10-x1011100011100010@legion,qUber@legion,EVAK,orbital,1,win,22.4,124761
+fl10,fl10-x1011100011100010@legion,qUber@legion,Experiencia,orbital,0,win,16.3,124761
+fl10,fl10-x1011100011100010@legion,qUber@legion,Scarred Sands,orbital,1,loss,22.9,124761
+fl10,fl10-x1011100011100010@legion,qUber@legion,Basilica,orbital,1,win,15.4,124761
+fl10,fl10-x1011100011100010@legion,qUber@legion,Duelist System,orbital,0,win,12.0,124761
+fl10,fl10-x1011100011100010@legion,qUber@legion,EVAK-TWO,orbital,0,win,10.1,124761
+fl10,fl10-x1011100011100010@legion,qUber@legion,Hemlock,orbital,1,win,13.1,124761
+fl10,fl10-x1100000011111100@legion,qUber@legion,Roc,orbital,1,draw,25.0,124761
+fl10,fl10-x1100000011111100@legion,qUber@legion,EVAK,orbital,0,draw,25.0,124761
+fl10,fl10-x1100000011111100@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl10,fl10-x1100000011111100@legion,qUber@legion,Scarred Sands,orbital,0,win,19.9,124761
+fl10,fl10-x1100000011111100@legion,qUber@legion,Duelist System,orbital,1,draw,25.0,124761
+fl10,fl10-x1100000011111100@legion,qUber@legion,Basilica,orbital,0,draw,25.0,124761
+fl10,fl10-x1100000011111100@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl10,fl10-x1100000011111100@legion,qUber@legion,Hemlock,orbital,0,draw,25.0,124761
+fl10,fl10-x1100100110010011@legion,qUber@legion,Roc,orbital,1,win,21.6,124761
+fl10,fl10-x1100100110010011@legion,qUber@legion,EVAK,orbital,0,loss,22.9,124761
+fl10,fl10-x1100100110010011@legion,qUber@legion,Experiencia,orbital,1,win,14.8,124761
+fl10,fl10-x1100100110010011@legion,qUber@legion,Scarred Sands,orbital,0,draw,25.0,124761
+fl10,fl10-x1100100110010011@legion,qUber@legion,Duelist System,orbital,1,win,18.1,124761
+fl10,fl10-x1100100110010011@legion,qUber@legion,Basilica,orbital,0,loss,18.1,124761
+fl10,fl10-x1100100110010011@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl10,fl10-x1100100110010011@legion,qUber@legion,Hemlock,orbital,0,draw,25.0,124761
+fl10,fl10-x1101001001001011@legion,qUber@legion,Roc,orbital,0,draw,25.0,124761
+fl10,fl10-x1101001001001011@legion,qUber@legion,EVAK,orbital,1,draw,25.0,124761
+fl10,fl10-x1101001001001011@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl10,fl10-x1101001001001011@legion,qUber@legion,Scarred Sands,orbital,1,win,19.1,124761
+fl10,fl10-x1101001001001011@legion,qUber@legion,Duelist System,orbital,0,win,14.0,124761
+fl10,fl10-x1101001001001011@legion,qUber@legion,Basilica,orbital,1,draw,25.0,124761
+fl10,fl10-x1101001001001011@legion,qUber@legion,EVAK-TWO,orbital,0,draw,25.0,124761
+fl10,fl10-x1101001001001011@legion,qUber@legion,Hemlock,orbital,1,win,19.1,124761
+fl10,fl10-x1101101100100100@legion,qUber@legion,Roc,orbital,0,draw,25.0,124761
+fl10,fl10-x1101101100100100@legion,qUber@legion,EVAK,orbital,1,loss,19.5,124761
+fl10,fl10-x1101101100100100@legion,qUber@legion,Experiencia,orbital,0,win,14.9,124761
+fl10,fl10-x1101101100100100@legion,qUber@legion,Scarred Sands,orbital,1,draw,25.0,124761
+fl10,fl10-x1101101100100100@legion,qUber@legion,Duelist System,orbital,0,win,10.4,124761
+fl10,fl10-x1101101100100100@legion,qUber@legion,Basilica,orbital,1,win,16.5,124761
+fl10,fl10-x1101101100100100@legion,qUber@legion,EVAK-TWO,orbital,0,draw,25.0,124761
+fl10,fl10-x1101101100100100@legion,qUber@legion,Hemlock,orbital,1,draw,25.0,124761
+fl10,fl10-x1110010000100111@legion,qUber@legion,Roc,orbital,0,win,22.1,124761
+fl10,fl10-x1110010000100111@legion,qUber@legion,EVAK,orbital,1,loss,18.1,124761
+fl10,fl10-x1110010000100111@legion,qUber@legion,Experiencia,orbital,0,win,23.1,124761
+fl10,fl10-x1110010000100111@legion,qUber@legion,Scarred Sands,orbital,1,draw,25.0,124761
+fl10,fl10-x1110010000100111@legion,qUber@legion,Duelist System,orbital,0,win,9.9,124761
+fl10,fl10-x1110010000100111@legion,qUber@legion,Basilica,orbital,1,draw,25.0,124761
+fl10,fl10-x1110010000100111@legion,qUber@legion,EVAK-TWO,orbital,0,draw,25.0,124761
+fl10,fl10-x1110010000100111@legion,qUber@legion,Hemlock,orbital,1,win,20.3,124761
+fl10,fl10-x1110110101001000@legion,qUber@legion,Roc,orbital,0,draw,25.0,124761
+fl10,fl10-x1110110101001000@legion,qUber@legion,EVAK,orbital,1,draw,25.0,124761
+fl10,fl10-x1110110101001000@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl10,fl10-x1110110101001000@legion,qUber@legion,Scarred Sands,orbital,1,draw,25.0,124761
+fl10,fl10-x1110110101001000@legion,qUber@legion,Duelist System,orbital,0,draw,25.0,124761
+fl10,fl10-x1110110101001000@legion,qUber@legion,Basilica,orbital,1,loss,21.1,124761
+fl10,fl10-x1110110101001000@legion,qUber@legion,EVAK-TWO,orbital,0,win,19.6,124761
+fl10,fl10-x1110110101001000@legion,qUber@legion,Hemlock,orbital,1,win,14.4,124761
+fl10,fl10-x1111011010010000@legion,qUber@legion,Roc,orbital,1,win,13.2,124761
+fl10,fl10-x1111011010010000@legion,qUber@legion,EVAK,orbital,0,win,15.0,124761
+fl10,fl10-x1111011010010000@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl10,fl10-x1111011010010000@legion,qUber@legion,Scarred Sands,orbital,0,win,15.7,124761
+fl10,fl10-x1111011010010000@legion,qUber@legion,Duelist System,orbital,1,draw,25.0,124761
+fl10,fl10-x1111011010010000@legion,qUber@legion,Basilica,orbital,0,win,20.1,124761
+fl10,fl10-x1111011010010000@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl10,fl10-x1111011010010000@legion,qUber@legion,Hemlock,orbital,0,draw,25.0,124761
+fl10,fl10-x1111111111111111@legion,qUber@legion,Roc,orbital,1,win,17.3,124761
+fl10,fl10-x1111111111111111@legion,qUber@legion,EVAK,orbital,0,draw,25.0,124761
+fl10,fl10-x1111111111111111@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl10,fl10-x1111111111111111@legion,qUber@legion,Scarred Sands,orbital,0,draw,25.0,124761
+fl10,fl10-x1111111111111111@legion,qUber@legion,Duelist System,orbital,1,draw,25.0,124761
+fl10,fl10-x1111111111111111@legion,qUber@legion,Basilica,orbital,0,draw,25.0,124761
+fl10,fl10-x1111111111111111@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl10,fl10-x1111111111111111@legion,qUber@legion,Hemlock,orbital,0,win,15.3,124761
+fl11,fl11-x000000000@legion,qUber@legion,Basilica,orbital,0,draw,25.0,124761
+fl11,fl11-x000000000@legion,qUber@legion,EVAK,orbital,0,draw,25.0,124761
+fl11,fl11-x000000000@legion,qUber@legion,Experiencia,orbital,1,win,16.8,124761
+fl11,fl11-x000000000@legion,qUber@legion,Scarred Sands,orbital,0,win,18.0,124761
+fl11,fl11-x000000000@legion,qUber@legion,Duelist System,orbital,1,draw,25.0,124761
+fl11,fl11-x000000000@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl11,fl11-x000000000@legion,qUber@legion,Hemlock,orbital,0,draw,25.0,124761
+fl11,fl11-x000000000@legion,qUber@legion,Roc,orbital,1,draw,25.0,124761
+fl11,fl11-x000010010@legion,qUber@legion,EVAK,orbital,0,loss,15.7,124761
+fl11,fl11-x000010010@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x000010010@legion,qUber@legion,Scarred Sands,orbital,0,win,23.9,124761
+fl11,fl11-x000010010@legion,qUber@legion,Basilica,orbital,0,draw,25.0,124761
+fl11,fl11-x000010010@legion,qUber@legion,Duelist System,orbital,1,win,16.6,124761
+fl11,fl11-x000010010@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl11,fl11-x000010010@legion,qUber@legion,Hemlock,orbital,0,draw,25.0,124761
+fl11,fl11-x000010010@legion,qUber@legion,Roc,orbital,1,win,23.3,124761
+fl11,fl11-x000100101@legion,qUber@legion,EVAK,orbital,1,draw,25.0,124761
+fl11,fl11-x000100101@legion,qUber@legion,Experiencia,orbital,0,win,20.2,124761
+fl11,fl11-x000100101@legion,qUber@legion,Scarred Sands,orbital,1,draw,25.0,124761
+fl11,fl11-x000100101@legion,qUber@legion,Duelist System,orbital,0,win,13.5,124761
+fl11,fl11-x000100101@legion,qUber@legion,Basilica,orbital,1,win,24.3,124761
+fl11,fl11-x000100101@legion,qUber@legion,EVAK-TWO,orbital,0,win,22.4,124761
+fl11,fl11-x000100101@legion,qUber@legion,Hemlock,orbital,1,loss,23.2,124761
+fl11,fl11-x000100101@legion,qUber@legion,Roc,orbital,0,win,18.8,124761
+fl11,fl11-x000110111@legion,qUber@legion,EVAK,orbital,1,draw,25.0,124761
+fl11,fl11-x000110111@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl11,fl11-x000110111@legion,qUber@legion,Scarred Sands,orbital,1,loss,24.7,124761
+fl11,fl11-x000110111@legion,qUber@legion,Duelist System,orbital,0,draw,25.0,124761
+fl11,fl11-x000110111@legion,qUber@legion,EVAK-TWO,orbital,0,draw,25.0,124761
+fl11,fl11-x000110111@legion,qUber@legion,Basilica,orbital,1,win,13.5,124761
+fl11,fl11-x000110111@legion,qUber@legion,Hemlock,orbital,1,draw,25.0,124761
+fl11,fl11-x000110111@legion,qUber@legion,Roc,orbital,0,win,14.1,124761
+fl11,fl11-x001001001@legion,qUber@legion,Roc,orbital,0,win,12.6,124761
+fl11,fl11-x001001001@legion,qUber@legion,EVAK,orbital,1,win,14.4,124761
+fl11,fl11-x001001001@legion,qUber@legion,Experiencia,orbital,0,win,24.3,124761
+fl11,fl11-x001001001@legion,qUber@legion,Scarred Sands,orbital,1,draw,25.0,124761
+fl11,fl11-x001001001@legion,qUber@legion,Duelist System,orbital,0,win,21.3,124761
+fl11,fl11-x001001001@legion,qUber@legion,EVAK-TWO,orbital,0,win,18.9,124761
+fl11,fl11-x001001001@legion,qUber@legion,Basilica,orbital,1,draw,25.0,124761
+fl11,fl11-x001001001@legion,qUber@legion,Hemlock,orbital,1,win,20.3,124761
+fl11,fl11-x001011011@legion,qUber@legion,Roc,orbital,0,loss,16.8,124761
+fl11,fl11-x001011011@legion,qUber@legion,EVAK,orbital,1,loss,16.5,124761
+fl11,fl11-x001011011@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl11,fl11-x001011011@legion,qUber@legion,Scarred Sands,orbital,1,win,21.2,124761
+fl11,fl11-x001011011@legion,qUber@legion,Duelist System,orbital,0,loss,12.9,124761
+fl11,fl11-x001011011@legion,qUber@legion,EVAK-TWO,orbital,0,win,18.1,124761
+fl11,fl11-x001011011@legion,qUber@legion,Basilica,orbital,1,win,21.4,124761
+fl11,fl11-x001011011@legion,qUber@legion,Hemlock,orbital,1,win,20.7,124761
+fl11,fl11-x001101100@legion,qUber@legion,Roc,orbital,1,win,13.2,124761
+fl11,fl11-x001101100@legion,qUber@legion,EVAK,orbital,0,win,22.9,124761
+fl11,fl11-x001101100@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x001101100@legion,qUber@legion,Scarred Sands,orbital,0,win,18.6,124761
+fl11,fl11-x001101100@legion,qUber@legion,Duelist System,orbital,1,win,22.4,124761
+fl11,fl11-x001101100@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl11,fl11-x001101100@legion,qUber@legion,Basilica,orbital,0,win,21.4,124761
+fl11,fl11-x001101100@legion,qUber@legion,Hemlock,orbital,0,draw,25.0,124761
+fl11,fl11-x001111110@legion,qUber@legion,Roc,orbital,1,draw,25.0,124761
+fl11,fl11-x001111110@legion,qUber@legion,EVAK,orbital,0,win,19.1,124761
+fl11,fl11-x001111110@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x001111110@legion,qUber@legion,Scarred Sands,orbital,0,draw,25.0,124761
+fl11,fl11-x001111110@legion,qUber@legion,Duelist System,orbital,1,draw,25.0,124761
+fl11,fl11-x001111110@legion,qUber@legion,EVAK-TWO,orbital,1,loss,17.9,124761
+fl11,fl11-x001111110@legion,qUber@legion,Hemlock,orbital,0,win,17.4,124761
+fl11,fl11-x001111110@legion,qUber@legion,Basilica,orbital,0,draw,25.0,124761
+fl11,fl11-x010001110@legion,qUber@legion,Roc,orbital,0,win,12.8,124761
+fl11,fl11-x010001110@legion,qUber@legion,EVAK,orbital,1,loss,18.8,124761
+fl11,fl11-x010001110@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl11,fl11-x010001110@legion,qUber@legion,Scarred Sands,orbital,1,draw,25.0,124761
+fl11,fl11-x010001110@legion,qUber@legion,Duelist System,orbital,0,win,14.8,124761
+fl11,fl11-x010001110@legion,qUber@legion,EVAK-TWO,orbital,0,win,10.4,124761
+fl11,fl11-x010001110@legion,qUber@legion,Hemlock,orbital,1,win,14.4,124761
+fl11,fl11-x010001110@legion,qUber@legion,Basilica,orbital,1,win,14.8,124761
+fl11,fl11-x010011100@legion,qUber@legion,Roc,orbital,0,draw,25.0,124761
+fl11,fl11-x010011100@legion,qUber@legion,EVAK,orbital,1,draw,25.0,124761
+fl11,fl11-x010011100@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl11,fl11-x010011100@legion,qUber@legion,Scarred Sands,orbital,1,win,14.9,124761
+fl11,fl11-x010011100@legion,qUber@legion,Duelist System,orbital,0,win,8.6,124761
+fl11,fl11-x010011100@legion,qUber@legion,EVAK-TWO,orbital,0,draw,25.0,124761
+fl11,fl11-x010011100@legion,qUber@legion,Hemlock,orbital,1,loss,20.7,124761
+fl11,fl11-x010011100@legion,qUber@legion,Basilica,orbital,1,win,13.0,124761
+fl11,fl11-x010101011@legion,qUber@legion,Roc,orbital,1,win,16.8,124761
+fl11,fl11-x010101011@legion,qUber@legion,Basilica,orbital,0,draw,25.0,124761
+fl11,fl11-x010101011@legion,qUber@legion,EVAK,orbital,0,draw,25.0,124761
+fl11,fl11-x010101011@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x010101011@legion,qUber@legion,Scarred Sands,orbital,0,draw,25.0,124761
+fl11,fl11-x010101011@legion,qUber@legion,Duelist System,orbital,1,loss,17.0,124761
+fl11,fl11-x010101011@legion,qUber@legion,EVAK-TWO,orbital,1,loss,18.7,124761
+fl11,fl11-x010101011@legion,qUber@legion,Hemlock,orbital,0,win,24.0,124761
+fl11,fl11-x010111001@legion,qUber@legion,Roc,orbital,1,win,18.9,124761
+fl11,fl11-x010111001@legion,qUber@legion,Basilica,orbital,0,win,11.7,124761
+fl11,fl11-x010111001@legion,qUber@legion,EVAK,orbital,0,win,12.4,124761
+fl11,fl11-x010111001@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x010111001@legion,qUber@legion,Scarred Sands,orbital,0,loss,22.7,124761
+fl11,fl11-x010111001@legion,qUber@legion,Duelist System,orbital,1,win,11.4,124761
+fl11,fl11-x010111001@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl11,fl11-x010111001@legion,qUber@legion,Hemlock,orbital,0,draw,25.0,124761
+fl11,fl11-x011000111@legion,qUber@legion,Roc,orbital,1,draw,25.0,124761
+fl11,fl11-x011000111@legion,qUber@legion,Basilica,orbital,0,win,16.0,124761
+fl11,fl11-x011000111@legion,qUber@legion,EVAK,orbital,0,win,16.5,124761
+fl11,fl11-x011000111@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x011000111@legion,qUber@legion,Scarred Sands,orbital,0,win,23.5,124761
+fl11,fl11-x011000111@legion,qUber@legion,Duelist System,orbital,1,win,15.5,124761
+fl11,fl11-x011000111@legion,qUber@legion,EVAK-TWO,orbital,1,loss,21.2,124761
+fl11,fl11-x011000111@legion,qUber@legion,Hemlock,orbital,0,draw,25.0,124761
+fl11,fl11-x011010101@legion,qUber@legion,Roc,orbital,1,loss,18.9,124761
+fl11,fl11-x011010101@legion,qUber@legion,Basilica,orbital,0,draw,25.0,124761
+fl11,fl11-x011010101@legion,qUber@legion,EVAK,orbital,0,win,18.1,124761
+fl11,fl11-x011010101@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x011010101@legion,qUber@legion,Scarred Sands,orbital,0,loss,19.5,124761
+fl11,fl11-x011010101@legion,qUber@legion,Duelist System,orbital,1,loss,19.8,124761
+fl11,fl11-x011010101@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl11,fl11-x011010101@legion,qUber@legion,Hemlock,orbital,0,win,18.9,124761
+fl11,fl11-x011100010@legion,qUber@legion,Roc,orbital,0,win,21.5,124761
+fl11,fl11-x011100010@legion,qUber@legion,EVAK,orbital,1,draw,25.0,124761
+fl11,fl11-x011100010@legion,qUber@legion,Basilica,orbital,1,win,13.4,124761
+fl11,fl11-x011100010@legion,qUber@legion,Experiencia,orbital,0,win,21.5,124761
+fl11,fl11-x011100010@legion,qUber@legion,Scarred Sands,orbital,1,draw,25.0,124761
+fl11,fl11-x011100010@legion,qUber@legion,Duelist System,orbital,0,draw,25.0,124761
+fl11,fl11-x011100010@legion,qUber@legion,EVAK-TWO,orbital,0,draw,25.0,124761
+fl11,fl11-x011100010@legion,qUber@legion,Hemlock,orbital,1,draw,25.0,124761
+fl11,fl11-x011110000@legion,qUber@legion,Roc,orbital,0,win,14.2,124761
+fl11,fl11-x011110000@legion,qUber@legion,EVAK,orbital,1,draw,25.0,124761
+fl11,fl11-x011110000@legion,qUber@legion,Basilica,orbital,1,draw,25.0,124761
+fl11,fl11-x011110000@legion,qUber@legion,Experiencia,orbital,0,win,21.9,124761
+fl11,fl11-x011110000@legion,qUber@legion,Scarred Sands,orbital,1,draw,25.0,124761
+fl11,fl11-x011110000@legion,qUber@legion,Duelist System,orbital,0,loss,19.1,124761
+fl11,fl11-x011110000@legion,qUber@legion,EVAK-TWO,orbital,0,loss,14.5,124761
+fl11,fl11-x011110000@legion,qUber@legion,Hemlock,orbital,1,draw,25.1,124761
+fl11,fl11-x100001111@legion,qUber@legion,Roc,orbital,0,win,19.3,124761
+fl11,fl11-x100001111@legion,qUber@legion,EVAK,orbital,1,draw,25.0,124761
+fl11,fl11-x100001111@legion,qUber@legion,Basilica,orbital,1,draw,25.0,124761
+fl11,fl11-x100001111@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl11,fl11-x100001111@legion,qUber@legion,Scarred Sands,orbital,1,win,22.2,124761
+fl11,fl11-x100001111@legion,qUber@legion,Duelist System,orbital,0,win,12.9,124761
+fl11,fl11-x100001111@legion,qUber@legion,EVAK-TWO,orbital,0,loss,17.2,124761
+fl11,fl11-x100001111@legion,qUber@legion,Hemlock,orbital,1,draw,25.0,124761
+fl11,fl11-x100011101@legion,qUber@legion,Roc,orbital,0,win,17.9,124761
+fl11,fl11-x100011101@legion,qUber@legion,EVAK,orbital,1,win,15.9,124761
+fl11,fl11-x100011101@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl11,fl11-x100011101@legion,qUber@legion,Basilica,orbital,1,draw,25.0,124761
+fl11,fl11-x100011101@legion,qUber@legion,Scarred Sands,orbital,1,win,16.2,124761
+fl11,fl11-x100011101@legion,qUber@legion,Duelist System,orbital,0,draw,25.0,124761
+fl11,fl11-x100011101@legion,qUber@legion,EVAK-TWO,orbital,0,draw,25.0,124761
+fl11,fl11-x100011101@legion,qUber@legion,Hemlock,orbital,1,loss,18.5,124761
+fl11,fl11-x100101010@legion,qUber@legion,Roc,orbital,1,draw,25.0,124761
+fl11,fl11-x100101010@legion,qUber@legion,EVAK,orbital,0,win,19.4,124761
+fl11,fl11-x100101010@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x100101010@legion,qUber@legion,Basilica,orbital,0,win,16.6,124761
+fl11,fl11-x100101010@legion,qUber@legion,Scarred Sands,orbital,0,draw,25.0,124761
+fl11,fl11-x100101010@legion,qUber@legion,Duelist System,orbital,1,draw,25.0,124761
+fl11,fl11-x100101010@legion,qUber@legion,EVAK-TWO,orbital,1,win,16.6,124761
+fl11,fl11-x100101010@legion,qUber@legion,Hemlock,orbital,0,win,19.0,124761
+fl11,fl11-x100111000@legion,qUber@legion,Roc,orbital,1,win,21.3,124761
+fl11,fl11-x100111000@legion,qUber@legion,EVAK,orbital,0,loss,13.4,124761
+fl11,fl11-x100111000@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x100111000@legion,qUber@legion,Basilica,orbital,0,win,17.1,124761
+fl11,fl11-x100111000@legion,qUber@legion,Scarred Sands,orbital,0,draw,25.0,124761
+fl11,fl11-x100111000@legion,qUber@legion,Duelist System,orbital,1,win,14.8,124761
+fl11,fl11-x100111000@legion,qUber@legion,EVAK-TWO,orbital,1,loss,22.4,124761
+fl11,fl11-x100111000@legion,qUber@legion,Hemlock,orbital,0,loss,20.0,124761
+fl11,fl11-x101000110@legion,qUber@legion,Roc,orbital,1,win,17.8,124761
+fl11,fl11-x101000110@legion,qUber@legion,EVAK,orbital,0,win,21.7,124761
+fl11,fl11-x101000110@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x101000110@legion,qUber@legion,Basilica,orbital,0,draw,25.0,124761
+fl11,fl11-x101000110@legion,qUber@legion,Scarred Sands,orbital,0,win,24.2,124761
+fl11,fl11-x101000110@legion,qUber@legion,Duelist System,orbital,1,loss,16.4,124761
+fl11,fl11-x101000110@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl11,fl11-x101000110@legion,qUber@legion,Hemlock,orbital,0,loss,15.8,124761
+fl11,fl11-x101010100@legion,qUber@legion,Roc,orbital,1,win,15.6,124761
+fl11,fl11-x101010100@legion,qUber@legion,EVAK,orbital,0,draw,25.0,124761
+fl11,fl11-x101010100@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x101010100@legion,qUber@legion,Scarred Sands,orbital,0,win,17.2,124761
+fl11,fl11-x101010100@legion,qUber@legion,Basilica,orbital,0,win,24.1,124761
+fl11,fl11-x101010100@legion,qUber@legion,Duelist System,orbital,1,loss,19.8,124761
+fl11,fl11-x101010100@legion,qUber@legion,EVAK-TWO,orbital,1,loss,17.4,124761
+fl11,fl11-x101010100@legion,qUber@legion,Hemlock,orbital,0,draw,25.0,124761
+fl11,fl11-x101100011@legion,qUber@legion,Roc,orbital,0,win,17.6,124761
+fl11,fl11-x101100011@legion,qUber@legion,EVAK,orbital,1,draw,25.0,124761
+fl11,fl11-x101100011@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl11,fl11-x101100011@legion,qUber@legion,Scarred Sands,orbital,1,win,17.4,124761
+fl11,fl11-x101100011@legion,qUber@legion,Basilica,orbital,1,draw,25.0,124761
+fl11,fl11-x101100011@legion,qUber@legion,Duelist System,orbital,0,loss,13.5,124761
+fl11,fl11-x101100011@legion,qUber@legion,EVAK-TWO,orbital,0,draw,25.0,124761
+fl11,fl11-x101100011@legion,qUber@legion,Hemlock,orbital,1,draw,25.0,124761
+fl11,fl11-x101110001@legion,qUber@legion,Roc,orbital,0,win,20.3,124761
+fl11,fl11-x101110001@legion,qUber@legion,EVAK,orbital,1,win,21.7,124761
+fl11,fl11-x101110001@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl11,fl11-x101110001@legion,qUber@legion,Scarred Sands,orbital,1,win,17.0,124761
+fl11,fl11-x101110001@legion,qUber@legion,Basilica,orbital,1,draw,25.0,124761
+fl11,fl11-x101110001@legion,qUber@legion,Duelist System,orbital,0,draw,25.0,124761
+fl11,fl11-x101110001@legion,qUber@legion,EVAK-TWO,orbital,0,loss,21.1,124761
+fl11,fl11-x101110001@legion,qUber@legion,Hemlock,orbital,1,loss,20.8,124761
+fl11,fl11-x110000001@legion,qUber@legion,Roc,orbital,1,win,12.6,124761
+fl11,fl11-x110000001@legion,qUber@legion,EVAK,orbital,0,draw,25.0,124761
+fl11,fl11-x110000001@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x110000001@legion,qUber@legion,Scarred Sands,orbital,0,loss,23.8,124761
+fl11,fl11-x110000001@legion,qUber@legion,Duelist System,orbital,1,win,24.3,124761
+fl11,fl11-x110000001@legion,qUber@legion,Basilica,orbital,0,win,15.9,124761
+fl11,fl11-x110000001@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl11,fl11-x110000001@legion,qUber@legion,Hemlock,orbital,0,draw,25.0,124761
+fl11,fl11-x110010011@legion,qUber@legion,Roc,orbital,1,win,14.8,124761
+fl11,fl11-x110010011@legion,qUber@legion,EVAK,orbital,0,loss,19.6,124761
+fl11,fl11-x110010011@legion,qUber@legion,Experiencia,orbital,1,win,14.4,124761
+fl11,fl11-x110010011@legion,qUber@legion,Scarred Sands,orbital,0,win,22.1,124761
+fl11,fl11-x110010011@legion,qUber@legion,Duelist System,orbital,1,draw,25.0,124761
+fl11,fl11-x110010011@legion,qUber@legion,Basilica,orbital,0,draw,25.0,124761
+fl11,fl11-x110010011@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl11,fl11-x110010011@legion,qUber@legion,Hemlock,orbital,0,loss,19.0,124761
+fl11,fl11-x110100100@legion,qUber@legion,Roc,orbital,0,win,15.9,124761
+fl11,fl11-x110100100@legion,qUber@legion,EVAK,orbital,1,draw,25.0,124761
+fl11,fl11-x110100100@legion,qUber@legion,Experiencia,orbital,0,win,16.5,124761
+fl11,fl11-x110100100@legion,qUber@legion,Scarred Sands,orbital,1,loss,23.5,124761
+fl11,fl11-x110100100@legion,qUber@legion,Duelist System,orbital,0,loss,15.8,124761
+fl11,fl11-x110100100@legion,qUber@legion,Basilica,orbital,1,draw,25.0,124761
+fl11,fl11-x110100100@legion,qUber@legion,EVAK-TWO,orbital,0,loss,22.1,124761
+fl11,fl11-x110100100@legion,qUber@legion,Hemlock,orbital,1,draw,25.0,124761
+fl11,fl11-x110110110@legion,qUber@legion,Roc,orbital,0,win,23.2,124761
+fl11,fl11-x110110110@legion,qUber@legion,EVAK,orbital,1,draw,25.0,124761
+fl11,fl11-x110110110@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl11,fl11-x110110110@legion,qUber@legion,Scarred Sands,orbital,1,win,21.8,124761
+fl11,fl11-x110110110@legion,qUber@legion,Duelist System,orbital,0,draw,25.0,124761
+fl11,fl11-x110110110@legion,qUber@legion,Basilica,orbital,1,win,18.8,124761
+fl11,fl11-x110110110@legion,qUber@legion,EVAK-TWO,orbital,0,win,21.4,124761
+fl11,fl11-x110110110@legion,qUber@legion,Hemlock,orbital,1,loss,19.5,124761
+fl11,fl11-x111001000@legion,qUber@legion,Roc,orbital,0,win,14.3,124761
+fl11,fl11-x111001000@legion,qUber@legion,EVAK,orbital,1,loss,22.9,124761
+fl11,fl11-x111001000@legion,qUber@legion,Experiencia,orbital,0,win,16.9,124761
+fl11,fl11-x111001000@legion,qUber@legion,Scarred Sands,orbital,1,win,19.3,124761
+fl11,fl11-x111001000@legion,qUber@legion,Duelist System,orbital,0,draw,25.0,124761
+fl11,fl11-x111001000@legion,qUber@legion,Basilica,orbital,1,win,19.7,124761
+fl11,fl11-x111001000@legion,qUber@legion,EVAK-TWO,orbital,0,draw,25.0,124761
+fl11,fl11-x111001000@legion,qUber@legion,Hemlock,orbital,1,draw,25.0,124761
+fl11,fl11-x111011010@legion,qUber@legion,Roc,orbital,0,win,11.8,124761
+fl11,fl11-x111011010@legion,qUber@legion,EVAK,orbital,1,win,14.6,124761
+fl11,fl11-x111011010@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl11,fl11-x111011010@legion,qUber@legion,Scarred Sands,orbital,1,draw,25.0,124761
+fl11,fl11-x111011010@legion,qUber@legion,Duelist System,orbital,0,draw,25.1,124761
+fl11,fl11-x111011010@legion,qUber@legion,Basilica,orbital,1,draw,25.0,124761
+fl11,fl11-x111011010@legion,qUber@legion,EVAK-TWO,orbital,0,loss,22.8,124761
+fl11,fl11-x111011010@legion,qUber@legion,Hemlock,orbital,1,loss,22.6,124761
+fl11,fl11-x111101101@legion,qUber@legion,Roc,orbital,1,draw,25.0,124761
+fl11,fl11-x111101101@legion,qUber@legion,EVAK,orbital,0,draw,25.0,124761
+fl11,fl11-x111101101@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x111101101@legion,qUber@legion,Scarred Sands,orbital,0,loss,23.0,124761
+fl11,fl11-x111101101@legion,qUber@legion,Duelist System,orbital,1,win,18.4,124761
+fl11,fl11-x111101101@legion,qUber@legion,Basilica,orbital,0,win,18.3,124761
+fl11,fl11-x111101101@legion,qUber@legion,EVAK-TWO,orbital,1,loss,23.6,124761
+fl11,fl11-x111101101@legion,qUber@legion,Hemlock,orbital,0,draw,25.0,124761
+fl11,fl11-x111111111@legion,qUber@legion,Roc,orbital,1,win,16.6,124761
+fl11,fl11-x111111111@legion,qUber@legion,EVAK,orbital,0,win,14.0,124761
+fl11,fl11-x111111111@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x111111111@legion,qUber@legion,Scarred Sands,orbital,0,win,10.8,124761
+fl11,fl11-x111111111@legion,qUber@legion,Duelist System,orbital,1,win,12.3,124761
+fl11,fl11-x111111111@legion,qUber@legion,Basilica,orbital,0,win,13.3,124761
+fl11,fl11-x111111111@legion,qUber@legion,EVAK-TWO,orbital,1,loss,21.9,124761
+fl11,fl11-x111111111@legion,qUber@legion,Hemlock,orbital,0,win,16.4,124761
+fe28,fe28-x0000000000000000@exiles,qUber@exiles,Gargantuan,hybrid,0,win,18.2,124761
+fe28,fe28-x0000000000000000@exiles,qUber@exiles,Outreach,hybrid,0,loss,19.1,124761
+fe28,fe28-x0000000000000000@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe28,fe28-x0000000000000000@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe28,fe28-x0000000000000000@exiles,qUber@exiles,Bayrange,hybrid,1,draw,25.0,124761
+fe28,fe28-x0000000000000000@exiles,qUber@exiles,Riptide,hybrid,1,draw,25.0,124761
+fe28,fe28-x0000000000000000@exiles,qUber@exiles,Shard,hybrid,0,win,19.8,124761
+fe28,fe28-x0000000000000000@exiles,qUber@exiles,Meso,hybrid,1,loss,22.2,124761
+fe28,fe28-x0000100101101111@exiles,qUber@exiles,Outreach,hybrid,0,draw,25.0,124761
+fe28,fe28-x0000100101101111@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe28,fe28-x0000100101101111@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe28,fe28-x0000100101101111@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,21.4,124761
+fe28,fe28-x0000100101101111@exiles,qUber@exiles,Bayrange,hybrid,1,draw,25.0,124761
+fe28,fe28-x0000100101101111@exiles,qUber@exiles,Riptide,hybrid,1,win,19.6,124761
+fe28,fe28-x0000100101101111@exiles,qUber@exiles,Shard,hybrid,0,win,16.7,124761
+fe28,fe28-x0000100101101111@exiles,qUber@exiles,Meso,hybrid,1,loss,12.6,124761
+fe28,fe28-x0001001010110111@exiles,qUber@exiles,Outreach,hybrid,1,win,13.6,124761
+fe28,fe28-x0001001010110111@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0,124761
+fe28,fe28-x0001001010110111@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe28,fe28-x0001001010110111@exiles,qUber@exiles,Bayrange,hybrid,0,loss,12.0,124761
+fe28,fe28-x0001001010110111@exiles,qUber@exiles,Gargantuan,hybrid,1,draw,25.0,124761
+fe28,fe28-x0001001010110111@exiles,qUber@exiles,Riptide,hybrid,0,loss,19.5,124761
+fe28,fe28-x0001001010110111@exiles,qUber@exiles,Shard,hybrid,1,win,16.1,124761
+fe28,fe28-x0001001010110111@exiles,qUber@exiles,Meso,hybrid,0,win,24.5,124761
+fe28,fe28-x0001101111011000@exiles,qUber@exiles,Outreach,hybrid,1,win,21.2,124761
+fe28,fe28-x0001101111011000@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0,124761
+fe28,fe28-x0001101111011000@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe28,fe28-x0001101111011000@exiles,qUber@exiles,Bayrange,hybrid,0,win,24.7,124761
+fe28,fe28-x0001101111011000@exiles,qUber@exiles,Riptide,hybrid,0,loss,21.3,124761
+fe28,fe28-x0001101111011000@exiles,qUber@exiles,Gargantuan,hybrid,1,draw,25.0,124761
+fe28,fe28-x0001101111011000@exiles,qUber@exiles,Shard,hybrid,1,win,16.8,124761
+fe28,fe28-x0001101111011000@exiles,qUber@exiles,Meso,hybrid,0,loss,18.6,124761
+fe28,fe28-x0010010011011011@exiles,qUber@exiles,Meso,hybrid,0,win,13.3,124761
+fe28,fe28-x0010010011011011@exiles,qUber@exiles,Outreach,hybrid,1,win,20.7,124761
+fe28,fe28-x0010010011011011@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0,124761
+fe28,fe28-x0010010011011011@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe28,fe28-x0010010011011011@exiles,qUber@exiles,Bayrange,hybrid,0,draw,25.0,124761
+fe28,fe28-x0010010011011011@exiles,qUber@exiles,Riptide,hybrid,0,win,16.3,124761
+fe28,fe28-x0010010011011011@exiles,qUber@exiles,Gargantuan,hybrid,1,win,14.8,124761
+fe28,fe28-x0010010011011011@exiles,qUber@exiles,Shard,hybrid,1,draw,25.0,124761
+fe28,fe28-x0010110110110100@exiles,qUber@exiles,Meso,hybrid,0,win,20.1,124761
+fe28,fe28-x0010110110110100@exiles,qUber@exiles,Outreach,hybrid,1,loss,22.9,124761
+fe28,fe28-x0010110110110100@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0,124761
+fe28,fe28-x0010110110110100@exiles,qUber@exiles,Amplus,hybrid,1,win,20.6,124761
+fe28,fe28-x0010110110110100@exiles,qUber@exiles,Bayrange,hybrid,0,draw,25.0,124761
+fe28,fe28-x0010110110110100@exiles,qUber@exiles,Riptide,hybrid,0,win,14.9,124761
+fe28,fe28-x0010110110110100@exiles,qUber@exiles,Gargantuan,hybrid,1,win,21.4,124761
+fe28,fe28-x0010110110110100@exiles,qUber@exiles,Shard,hybrid,1,win,14.8,124761
+fe28,fe28-x0011011001101100@exiles,qUber@exiles,Meso,hybrid,1,win,20.1,124761
+fe28,fe28-x0011011001101100@exiles,qUber@exiles,Outreach,hybrid,0,win,19.6,124761
+fe28,fe28-x0011011001101100@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe28,fe28-x0011011001101100@exiles,qUber@exiles,Amplus,hybrid,0,win,15.7,124761
+fe28,fe28-x0011011001101100@exiles,qUber@exiles,Bayrange,hybrid,1,loss,19.3,124761
+fe28,fe28-x0011011001101100@exiles,qUber@exiles,Riptide,hybrid,1,loss,21.2,124761
+fe28,fe28-x0011011001101100@exiles,qUber@exiles,Gargantuan,hybrid,0,draw,25.0,124761
+fe28,fe28-x0011011001101100@exiles,qUber@exiles,Shard,hybrid,0,win,16.6,124761
+fe28,fe28-x0011111100000011@exiles,qUber@exiles,Meso,hybrid,1,draw,25.0,124761
+fe28,fe28-x0011111100000011@exiles,qUber@exiles,Outreach,hybrid,0,win,21.1,124761
+fe28,fe28-x0011111100000011@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe28,fe28-x0011111100000011@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe28,fe28-x0011111100000011@exiles,qUber@exiles,Bayrange,hybrid,1,draw,25.0,124761
+fe28,fe28-x0011111100000011@exiles,qUber@exiles,Riptide,hybrid,1,win,9.9,124761
+fe28,fe28-x0011111100000011@exiles,qUber@exiles,Shard,hybrid,0,draw,25.0,124761
+fe28,fe28-x0011111100000011@exiles,qUber@exiles,Gargantuan,hybrid,0,win,21.3,124761
+fe28,fe28-x0100011100011101@exiles,qUber@exiles,Meso,hybrid,0,draw,25.0,124761
+fe28,fe28-x0100011100011101@exiles,qUber@exiles,Outreach,hybrid,1,win,20.4,124761
+fe28,fe28-x0100011100011101@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0,124761
+fe28,fe28-x0100011100011101@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe28,fe28-x0100011100011101@exiles,qUber@exiles,Bayrange,hybrid,0,draw,25.0,124761
+fe28,fe28-x0100011100011101@exiles,qUber@exiles,Riptide,hybrid,0,win,18.5,124761
+fe28,fe28-x0100011100011101@exiles,qUber@exiles,Shard,hybrid,1,draw,25.0,124761
+fe28,fe28-x0100011100011101@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,22.5,124761
+fe28,fe28-x0100111001110010@exiles,qUber@exiles,Meso,hybrid,0,draw,25.0,124761
+fe28,fe28-x0100111001110010@exiles,qUber@exiles,Outreach,hybrid,1,draw,25.0,124761
+fe28,fe28-x0100111001110010@exiles,qUber@exiles,Skaro,hybrid,0,win,23.8,124761
+fe28,fe28-x0100111001110010@exiles,qUber@exiles,Amplus,hybrid,1,win,23.1,124761
+fe28,fe28-x0100111001110010@exiles,qUber@exiles,Bayrange,hybrid,0,draw,25.0,124761
+fe28,fe28-x0100111001110010@exiles,qUber@exiles,Riptide,hybrid,0,loss,23.4,124761
+fe28,fe28-x0100111001110010@exiles,qUber@exiles,Shard,hybrid,1,win,18.7,124761
+fe28,fe28-x0100111001110010@exiles,qUber@exiles,Gargantuan,hybrid,1,draw,25.0,124761
+fe28,fe28-x0101010110101010@exiles,qUber@exiles,Meso,hybrid,1,loss,21.2,124761
+fe28,fe28-x0101010110101010@exiles,qUber@exiles,Gargantuan,hybrid,0,draw,25.0,124761
+fe28,fe28-x0101010110101010@exiles,qUber@exiles,Outreach,hybrid,0,win,19.2,124761
+fe28,fe28-x0101010110101010@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe28,fe28-x0101010110101010@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe28,fe28-x0101010110101010@exiles,qUber@exiles,Bayrange,hybrid,1,draw,25.0,124761
+fe28,fe28-x0101010110101010@exiles,qUber@exiles,Riptide,hybrid,1,win,23.3,124761
+fe28,fe28-x0101010110101010@exiles,qUber@exiles,Shard,hybrid,0,win,18.3,124761
+fe28,fe28-x0101110011000101@exiles,qUber@exiles,Meso,hybrid,1,loss,18.3,124761
+fe28,fe28-x0101110011000101@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,21.4,124761
+fe28,fe28-x0101110011000101@exiles,qUber@exiles,Outreach,hybrid,0,loss,20.5,124761
+fe28,fe28-x0101110011000101@exiles,qUber@exiles,Skaro,hybrid,1,win,23.9,124761
+fe28,fe28-x0101110011000101@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe28,fe28-x0101110011000101@exiles,qUber@exiles,Bayrange,hybrid,1,draw,25.0,124761
+fe28,fe28-x0101110011000101@exiles,qUber@exiles,Riptide,hybrid,1,loss,14.8,124761
+fe28,fe28-x0101110011000101@exiles,qUber@exiles,Shard,hybrid,0,win,14.1,124761
+fe28,fe28-x0110001111000110@exiles,qUber@exiles,Meso,hybrid,1,win,18.4,124761
+fe28,fe28-x0110001111000110@exiles,qUber@exiles,Gargantuan,hybrid,0,draw,25.0,124761
+fe28,fe28-x0110001111000110@exiles,qUber@exiles,Outreach,hybrid,0,win,19.3,124761
+fe28,fe28-x0110001111000110@exiles,qUber@exiles,Skaro,hybrid,1,loss,22.3,124761
+fe28,fe28-x0110001111000110@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe28,fe28-x0110001111000110@exiles,qUber@exiles,Bayrange,hybrid,1,draw,25.0,124761
+fe28,fe28-x0110001111000110@exiles,qUber@exiles,Riptide,hybrid,1,loss,18.4,124761
+fe28,fe28-x0110001111000110@exiles,qUber@exiles,Shard,hybrid,0,win,15.7,124761
+fe28,fe28-x0110101010101001@exiles,qUber@exiles,Meso,hybrid,1,loss,20.1,124761
+fe28,fe28-x0110101010101001@exiles,qUber@exiles,Gargantuan,hybrid,0,win,15.1,124761
+fe28,fe28-x0110101010101001@exiles,qUber@exiles,Outreach,hybrid,0,loss,22.5,124761
+fe28,fe28-x0110101010101001@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe28,fe28-x0110101010101001@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe28,fe28-x0110101010101001@exiles,qUber@exiles,Bayrange,hybrid,1,draw,25.0,124761
+fe28,fe28-x0110101010101001@exiles,qUber@exiles,Riptide,hybrid,1,win,19.9,124761
+fe28,fe28-x0110101010101001@exiles,qUber@exiles,Shard,hybrid,0,win,22.6,124761
+fe28,fe28-x0111000101110001@exiles,qUber@exiles,Meso,hybrid,0,draw,25.0,124761
+fe28,fe28-x0111000101110001@exiles,qUber@exiles,Outreach,hybrid,1,loss,21.1,124761
+fe28,fe28-x0111000101110001@exiles,qUber@exiles,Gargantuan,hybrid,1,draw,25.0,124761
+fe28,fe28-x0111000101110001@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0,124761
+fe28,fe28-x0111000101110001@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe28,fe28-x0111000101110001@exiles,qUber@exiles,Bayrange,hybrid,0,win,24.9,124761
+fe28,fe28-x0111000101110001@exiles,qUber@exiles,Riptide,hybrid,0,loss,16.6,124761
+fe28,fe28-x0111000101110001@exiles,qUber@exiles,Shard,hybrid,1,loss,23.1,124761
+fe28,fe28-x0111100000011110@exiles,qUber@exiles,Meso,hybrid,0,win,20.0,124761
+fe28,fe28-x0111100000011110@exiles,qUber@exiles,Outreach,hybrid,1,draw,25.0,124761
+fe28,fe28-x0111100000011110@exiles,qUber@exiles,Gargantuan,hybrid,1,win,15.1,124761
+fe28,fe28-x0111100000011110@exiles,qUber@exiles,Skaro,hybrid,0,loss,13.3,124761
+fe28,fe28-x0111100000011110@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe28,fe28-x0111100000011110@exiles,qUber@exiles,Bayrange,hybrid,0,loss,24.3,124761
+fe28,fe28-x0111100000011110@exiles,qUber@exiles,Riptide,hybrid,0,loss,13.5,124761
+fe28,fe28-x0111100000011110@exiles,qUber@exiles,Shard,hybrid,1,win,20.8,124761
+fe28,fe28-x1000011111100001@exiles,qUber@exiles,Meso,hybrid,0,loss,18.4,124761
+fe28,fe28-x1000011111100001@exiles,qUber@exiles,Outreach,hybrid,1,draw,25.0,124761
+fe28,fe28-x1000011111100001@exiles,qUber@exiles,Gargantuan,hybrid,1,draw,25.0,124761
+fe28,fe28-x1000011111100001@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0,124761
+fe28,fe28-x1000011111100001@exiles,qUber@exiles,Amplus,hybrid,1,win,16.3,124761
+fe28,fe28-x1000011111100001@exiles,qUber@exiles,Bayrange,hybrid,0,draw,25.0,124761
+fe28,fe28-x1000011111100001@exiles,qUber@exiles,Riptide,hybrid,0,loss,14.4,124761
+fe28,fe28-x1000011111100001@exiles,qUber@exiles,Shard,hybrid,1,win,18.3,124761
+fe28,fe28-x1000111010001110@exiles,qUber@exiles,Meso,hybrid,0,win,21.7,124761
+fe28,fe28-x1000111010001110@exiles,qUber@exiles,Outreach,hybrid,1,loss,15.8,124761
+fe28,fe28-x1000111010001110@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0,124761
+fe28,fe28-x1000111010001110@exiles,qUber@exiles,Gargantuan,hybrid,1,win,21.5,124761
+fe28,fe28-x1000111010001110@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe28,fe28-x1000111010001110@exiles,qUber@exiles,Bayrange,hybrid,0,loss,19.8,124761
+fe28,fe28-x1000111010001110@exiles,qUber@exiles,Riptide,hybrid,0,win,19.6,124761
+fe28,fe28-x1000111010001110@exiles,qUber@exiles,Shard,hybrid,1,win,14.9,124761
+fe28,fe28-x1001010101010110@exiles,qUber@exiles,Meso,hybrid,1,loss,15.5,124761
+fe28,fe28-x1001010101010110@exiles,qUber@exiles,Outreach,hybrid,0,win,16.9,124761
+fe28,fe28-x1001010101010110@exiles,qUber@exiles,Skaro,hybrid,1,win,21.6,124761
+fe28,fe28-x1001010101010110@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,17.7,124761
+fe28,fe28-x1001010101010110@exiles,qUber@exiles,Amplus,hybrid,0,win,16.6,124761
+fe28,fe28-x1001010101010110@exiles,qUber@exiles,Bayrange,hybrid,1,loss,23.0,124761
+fe28,fe28-x1001010101010110@exiles,qUber@exiles,Riptide,hybrid,1,loss,17.9,124761
+fe28,fe28-x1001010101010110@exiles,qUber@exiles,Shard,hybrid,0,win,12.0,124761
+fe28,fe28-x1001110000111001@exiles,qUber@exiles,Meso,hybrid,1,loss,18.7,124761
+fe28,fe28-x1001110000111001@exiles,qUber@exiles,Outreach,hybrid,0,win,19.2,124761
+fe28,fe28-x1001110000111001@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe28,fe28-x1001110000111001@exiles,qUber@exiles,Gargantuan,hybrid,0,win,14.1,124761
+fe28,fe28-x1001110000111001@exiles,qUber@exiles,Amplus,hybrid,0,win,19.9,124761
+fe28,fe28-x1001110000111001@exiles,qUber@exiles,Bayrange,hybrid,1,win,23.1,124761
+fe28,fe28-x1001110000111001@exiles,qUber@exiles,Riptide,hybrid,1,loss,24.6,124761
+fe28,fe28-x1001110000111001@exiles,qUber@exiles,Shard,hybrid,0,win,18.7,124761
+fe28,fe28-x1010001100111010@exiles,qUber@exiles,Meso,hybrid,1,loss,14.4,124761
+fe28,fe28-x1010001100111010@exiles,qUber@exiles,Outreach,hybrid,0,win,22.0,124761
+fe28,fe28-x1010001100111010@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe28,fe28-x1010001100111010@exiles,qUber@exiles,Gargantuan,hybrid,0,win,19.2,124761
+fe28,fe28-x1010001100111010@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe28,fe28-x1010001100111010@exiles,qUber@exiles,Bayrange,hybrid,1,loss,17.4,124761
+fe28,fe28-x1010001100111010@exiles,qUber@exiles,Riptide,hybrid,1,loss,19.1,124761
+fe28,fe28-x1010001100111010@exiles,qUber@exiles,Shard,hybrid,0,win,18.5,124761
+fe28,fe28-x1010101001010101@exiles,qUber@exiles,Meso,hybrid,1,loss,21.0,124761
+fe28,fe28-x1010101001010101@exiles,qUber@exiles,Outreach,hybrid,0,loss,23.4,124761
+fe28,fe28-x1010101001010101@exiles,qUber@exiles,Skaro,hybrid,1,loss,23.9,124761
+fe28,fe28-x1010101001010101@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe28,fe28-x1010101001010101@exiles,qUber@exiles,Gargantuan,hybrid,0,win,16.8,124761
+fe28,fe28-x1010101001010101@exiles,qUber@exiles,Bayrange,hybrid,1,win,24.0,124761
+fe28,fe28-x1010101001010101@exiles,qUber@exiles,Riptide,hybrid,1,draw,25.0,124761
+fe28,fe28-x1010101001010101@exiles,qUber@exiles,Shard,hybrid,0,win,11.3,124761
+fe28,fe28-x1011000110001101@exiles,qUber@exiles,Meso,hybrid,0,draw,25.0,124761
+fe28,fe28-x1011000110001101@exiles,qUber@exiles,Outreach,hybrid,1,loss,18.6,124761
+fe28,fe28-x1011000110001101@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0,124761
+fe28,fe28-x1011000110001101@exiles,qUber@exiles,Amplus,hybrid,1,loss,15.3,124761
+fe28,fe28-x1011000110001101@exiles,qUber@exiles,Gargantuan,hybrid,1,draw,25.0,124761
+fe28,fe28-x1011000110001101@exiles,qUber@exiles,Bayrange,hybrid,0,draw,25.0,124761
+fe28,fe28-x1011000110001101@exiles,qUber@exiles,Riptide,hybrid,0,draw,25.0,124761
+fe28,fe28-x1011000110001101@exiles,qUber@exiles,Shard,hybrid,1,draw,25.0,124761
+fe28,fe28-x1011100011100010@exiles,qUber@exiles,Meso,hybrid,0,win,20.8,124761
+fe28,fe28-x1011100011100010@exiles,qUber@exiles,Outreach,hybrid,1,loss,17.5,124761
+fe28,fe28-x1011100011100010@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0,124761
+fe28,fe28-x1011100011100010@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe28,fe28-x1011100011100010@exiles,qUber@exiles,Gargantuan,hybrid,1,win,16.2,124761
+fe28,fe28-x1011100011100010@exiles,qUber@exiles,Bayrange,hybrid,0,draw,25.0,124761
+fe28,fe28-x1011100011100010@exiles,qUber@exiles,Riptide,hybrid,0,win,13.8,124761
+fe28,fe28-x1011100011100010@exiles,qUber@exiles,Shard,hybrid,1,win,17.7,124761
+fe28,fe28-x1100000011111100@exiles,qUber@exiles,Meso,hybrid,1,loss,20.2,124761
+fe28,fe28-x1100000011111100@exiles,qUber@exiles,Outreach,hybrid,0,loss,22.5,124761
+fe28,fe28-x1100000011111100@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe28,fe28-x1100000011111100@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe28,fe28-x1100000011111100@exiles,qUber@exiles,Bayrange,hybrid,1,loss,21.2,124761
+fe28,fe28-x1100000011111100@exiles,qUber@exiles,Gargantuan,hybrid,0,draw,25.0,124761
+fe28,fe28-x1100000011111100@exiles,qUber@exiles,Riptide,hybrid,1,draw,25.0,124761
+fe28,fe28-x1100000011111100@exiles,qUber@exiles,Shard,hybrid,0,win,14.5,124761
+fe28,fe28-x1100100110010011@exiles,qUber@exiles,Meso,hybrid,1,loss,17.3,124761
+fe28,fe28-x1100100110010011@exiles,qUber@exiles,Outreach,hybrid,0,loss,17.9,124761
+fe28,fe28-x1100100110010011@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe28,fe28-x1100100110010011@exiles,qUber@exiles,Amplus,hybrid,0,loss,24.1,124761
+fe28,fe28-x1100100110010011@exiles,qUber@exiles,Bayrange,hybrid,1,draw,25.0,124761
+fe28,fe28-x1100100110010011@exiles,qUber@exiles,Gargantuan,hybrid,0,win,16.8,124761
+fe28,fe28-x1100100110010011@exiles,qUber@exiles,Riptide,hybrid,1,win,18.4,124761
+fe28,fe28-x1100100110010011@exiles,qUber@exiles,Shard,hybrid,0,loss,15.7,124761
+fe28,fe28-x1101001001001011@exiles,qUber@exiles,Meso,hybrid,0,loss,23.6,124761
+fe28,fe28-x1101001001001011@exiles,qUber@exiles,Outreach,hybrid,1,win,20.7,124761
+fe28,fe28-x1101001001001011@exiles,qUber@exiles,Skaro,hybrid,0,loss,19.8,124761
+fe28,fe28-x1101001001001011@exiles,qUber@exiles,Amplus,hybrid,1,loss,21.6,124761
+fe28,fe28-x1101001001001011@exiles,qUber@exiles,Bayrange,hybrid,0,loss,23.9,124761
+fe28,fe28-x1101001001001011@exiles,qUber@exiles,Gargantuan,hybrid,1,win,21.2,124761
+fe28,fe28-x1101001001001011@exiles,qUber@exiles,Riptide,hybrid,0,draw,25.0,124761
+fe28,fe28-x1101001001001011@exiles,qUber@exiles,Shard,hybrid,1,loss,20.1,124761
+fe28,fe28-x1101101100100100@exiles,qUber@exiles,Meso,hybrid,0,win,24.3,124761
+fe28,fe28-x1101101100100100@exiles,qUber@exiles,Outreach,hybrid,1,draw,25.0,124761
+fe28,fe28-x1101101100100100@exiles,qUber@exiles,Skaro,hybrid,0,win,19.7,124761
+fe28,fe28-x1101101100100100@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe28,fe28-x1101101100100100@exiles,qUber@exiles,Bayrange,hybrid,0,loss,23.0,124761
+fe28,fe28-x1101101100100100@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,21.6,124761
+fe28,fe28-x1101101100100100@exiles,qUber@exiles,Riptide,hybrid,0,win,17.2,124761
+fe28,fe28-x1101101100100100@exiles,qUber@exiles,Shard,hybrid,1,win,20.8,124761
+fe28,fe28-x1110010000100111@exiles,qUber@exiles,Meso,hybrid,0,draw,25.0,124761
+fe28,fe28-x1110010000100111@exiles,qUber@exiles,Outreach,hybrid,1,loss,14.7,124761
+fe28,fe28-x1110010000100111@exiles,qUber@exiles,Skaro,hybrid,0,win,23.9,124761
+fe28,fe28-x1110010000100111@exiles,qUber@exiles,Amplus,hybrid,1,win,17.0,124761
+fe28,fe28-x1110010000100111@exiles,qUber@exiles,Bayrange,hybrid,0,loss,24.0,124761
+fe28,fe28-x1110010000100111@exiles,qUber@exiles,Gargantuan,hybrid,1,draw,25.0,124761
+fe28,fe28-x1110010000100111@exiles,qUber@exiles,Riptide,hybrid,0,win,17.4,124761
+fe28,fe28-x1110010000100111@exiles,qUber@exiles,Shard,hybrid,1,loss,17.8,124761
+fe28,fe28-x1110110101001000@exiles,qUber@exiles,Meso,hybrid,0,loss,24.4,124761
+fe28,fe28-x1110110101001000@exiles,qUber@exiles,Outreach,hybrid,1,win,18.4,124761
+fe28,fe28-x1110110101001000@exiles,qUber@exiles,Skaro,hybrid,0,win,23.9,124761
+fe28,fe28-x1110110101001000@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe28,fe28-x1110110101001000@exiles,qUber@exiles,Bayrange,hybrid,0,draw,25.0,124761
+fe28,fe28-x1110110101001000@exiles,qUber@exiles,Gargantuan,hybrid,1,win,18.6,124761
+fe28,fe28-x1110110101001000@exiles,qUber@exiles,Riptide,hybrid,0,draw,25.0,124761
+fe28,fe28-x1110110101001000@exiles,qUber@exiles,Shard,hybrid,1,win,15.6,124761
+fe28,fe28-x1111011010010000@exiles,qUber@exiles,Meso,hybrid,1,draw,25.0,124761
+fe28,fe28-x1111011010010000@exiles,qUber@exiles,Outreach,hybrid,0,win,12.5,124761
+fe28,fe28-x1111011010010000@exiles,qUber@exiles,Skaro,hybrid,1,win,17.7,124761
+fe28,fe28-x1111011010010000@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe28,fe28-x1111011010010000@exiles,qUber@exiles,Bayrange,hybrid,1,draw,25.0,124761
+fe28,fe28-x1111011010010000@exiles,qUber@exiles,Gargantuan,hybrid,0,win,11.9,124761
+fe28,fe28-x1111011010010000@exiles,qUber@exiles,Riptide,hybrid,1,loss,17.2,124761
+fe28,fe28-x1111011010010000@exiles,qUber@exiles,Shard,hybrid,0,win,13.2,124761
+fe28,fe28-x1111111111111111@exiles,qUber@exiles,Meso,hybrid,1,loss,16.6,124761
+fe28,fe28-x1111111111111111@exiles,qUber@exiles,Outreach,hybrid,0,win,24.4,124761
+fe28,fe28-x1111111111111111@exiles,qUber@exiles,Skaro,hybrid,1,win,15.9,124761
+fe28,fe28-x1111111111111111@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe28,fe28-x1111111111111111@exiles,qUber@exiles,Bayrange,hybrid,1,win,23.2,124761
+fe28,fe28-x1111111111111111@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,16.6,124761
+fe28,fe28-x1111111111111111@exiles,qUber@exiles,Riptide,hybrid,1,win,15.8,124761
+fe28,fe28-x1111111111111111@exiles,qUber@exiles,Shard,hybrid,0,win,13.3,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Amplus,hybrid,0,draw,60.0,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Amplus,hybrid,0,loss,26.6,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Amplus,hybrid,1,draw,60.0,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Amplus,hybrid,1,loss,25.8,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Bayrange,hybrid,0,win,27.1,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Bayrange,hybrid,0,win,24.7,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Bayrange,hybrid,1,loss,18.8,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Bayrange,hybrid,1,win,43.6,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Clutch II,hybrid,0,win,13.3,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Clutch II,hybrid,0,win,14.6,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Clutch II,hybrid,1,loss,34.2,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Clutch II,hybrid,1,win,18.7,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,17.0,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,12.2,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,14.8,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,20.3,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,20.2,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,30.0,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,24.9,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Gargantuan,hybrid,1,win,27.3,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Kelvin,hybrid,0,win,19.3,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Kelvin,hybrid,0,win,23.5,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Kelvin,hybrid,1,win,23.8,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Kelvin,hybrid,1,win,16.7,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Meso,hybrid,0,win,17.3,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Meso,hybrid,0,loss,27.0,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Meso,hybrid,1,loss,21.5,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Meso,hybrid,1,loss,23.7,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Outreach,hybrid,0,win,15.4,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Outreach,hybrid,0,win,16.1,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Outreach,hybrid,1,loss,18.7,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Outreach,hybrid,1,loss,22.4,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Pacific,hybrid,0,win,14.1,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Pacific,hybrid,0,loss,22.0,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Pacific,hybrid,1,win,21.1,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Pacific,hybrid,1,win,24.9,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Riptide,hybrid,0,loss,12.4,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Riptide,hybrid,0,win,17.6,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Riptide,hybrid,1,win,33.9,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Riptide,hybrid,1,loss,27.5,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Shard,hybrid,0,win,15.4,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Shard,hybrid,0,win,27.3,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Shard,hybrid,1,win,20.1,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Shard,hybrid,1,win,31.2,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Skaro,hybrid,0,loss,51.5,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Skaro,hybrid,0,loss,32.1,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Skaro,hybrid,1,loss,21.9,124761
+ms-a8-exiles-qUber-exiles,a8@exiles,qUber@exiles,Skaro,hybrid,1,loss,39.2,124761
+fe29,fe29-x0000000000000000@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,22.2,124761
+fe29,fe29-x0000000000000000@exiles,qUber@exiles,Outreach,hybrid,0,draw,25.0,124761
+fe29,fe29-x0000000000000000@exiles,qUber@exiles,Skaro,hybrid,1,win,22.8,124761
+fe29,fe29-x0000000000000000@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe29,fe29-x0000000000000000@exiles,qUber@exiles,Bayrange,hybrid,1,win,19.4,124761
+fe29,fe29-x0000000000000000@exiles,qUber@exiles,Riptide,hybrid,1,draw,25.0,124761
+fe29,fe29-x0000000000000000@exiles,qUber@exiles,Shard,hybrid,0,win,12.4,124761
+fe29,fe29-x0000000000000000@exiles,qUber@exiles,Meso,hybrid,1,draw,25.0,124761
+fe29,fe29-x0000100101101111@exiles,qUber@exiles,Outreach,hybrid,0,draw,25.0,124761
+fe29,fe29-x0000100101101111@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe29,fe29-x0000100101101111@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe29,fe29-x0000100101101111@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,15.4,124761
+fe29,fe29-x0000100101101111@exiles,qUber@exiles,Bayrange,hybrid,1,loss,24.0,124761
+fe29,fe29-x0000100101101111@exiles,qUber@exiles,Riptide,hybrid,1,loss,14.4,124761
+fe29,fe29-x0000100101101111@exiles,qUber@exiles,Shard,hybrid,0,win,17.7,124761
+fe29,fe29-x0000100101101111@exiles,qUber@exiles,Meso,hybrid,1,loss,19.7,124761
+fe29,fe29-x0001001010110111@exiles,qUber@exiles,Outreach,hybrid,1,win,16.3,124761
+fe29,fe29-x0001001010110111@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0,124761
+fe29,fe29-x0001001010110111@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe29,fe29-x0001001010110111@exiles,qUber@exiles,Bayrange,hybrid,0,loss,21.8,124761
+fe29,fe29-x0001001010110111@exiles,qUber@exiles,Gargantuan,hybrid,1,win,25.0,124761
+fe29,fe29-x0001001010110111@exiles,qUber@exiles,Riptide,hybrid,0,win,13.9,124761
+fe29,fe29-x0001001010110111@exiles,qUber@exiles,Shard,hybrid,1,win,13.1,124761
+fe29,fe29-x0001001010110111@exiles,qUber@exiles,Meso,hybrid,0,draw,25.0,124761
+fe29,fe29-x0001101111011000@exiles,qUber@exiles,Outreach,hybrid,1,loss,19.9,124761
+fe29,fe29-x0001101111011000@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0,124761
+fe29,fe29-x0001101111011000@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe29,fe29-x0001101111011000@exiles,qUber@exiles,Bayrange,hybrid,0,loss,23.0,124761
+fe29,fe29-x0001101111011000@exiles,qUber@exiles,Riptide,hybrid,0,loss,21.7,124761
+fe29,fe29-x0001101111011000@exiles,qUber@exiles,Gargantuan,hybrid,1,win,23.0,124761
+fe29,fe29-x0001101111011000@exiles,qUber@exiles,Shard,hybrid,1,win,16.3,124761
+fe29,fe29-x0001101111011000@exiles,qUber@exiles,Meso,hybrid,0,win,18.3,124761
+fe29,fe29-x0010010011011011@exiles,qUber@exiles,Meso,hybrid,0,win,24.1,124761
+fe29,fe29-x0010010011011011@exiles,qUber@exiles,Outreach,hybrid,1,draw,25.0,124761
+fe29,fe29-x0010010011011011@exiles,qUber@exiles,Skaro,hybrid,0,win,22.1,124761
+fe29,fe29-x0010010011011011@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe29,fe29-x0010010011011011@exiles,qUber@exiles,Bayrange,hybrid,0,loss,17.5,124761
+fe29,fe29-x0010010011011011@exiles,qUber@exiles,Riptide,hybrid,0,win,15.9,124761
+fe29,fe29-x0010010011011011@exiles,qUber@exiles,Gargantuan,hybrid,1,win,11.8,124761
+fe29,fe29-x0010010011011011@exiles,qUber@exiles,Shard,hybrid,1,loss,21.7,124761
+fe29,fe29-x0010110110110100@exiles,qUber@exiles,Meso,hybrid,0,win,20.2,124761
+fe29,fe29-x0010110110110100@exiles,qUber@exiles,Outreach,hybrid,1,loss,16.9,124761
+fe29,fe29-x0010110110110100@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0,124761
+fe29,fe29-x0010110110110100@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe29,fe29-x0010110110110100@exiles,qUber@exiles,Bayrange,hybrid,0,win,20.4,124761
+fe29,fe29-x0010110110110100@exiles,qUber@exiles,Riptide,hybrid,0,win,21.6,124761
+fe29,fe29-x0010110110110100@exiles,qUber@exiles,Gargantuan,hybrid,1,win,20.6,124761
+fe29,fe29-x0010110110110100@exiles,qUber@exiles,Shard,hybrid,1,win,18.1,124761
+fe29,fe29-x0011011001101100@exiles,qUber@exiles,Meso,hybrid,1,draw,25.0,124761
+fe29,fe29-x0011011001101100@exiles,qUber@exiles,Outreach,hybrid,0,draw,25.0,124761
+fe29,fe29-x0011011001101100@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe29,fe29-x0011011001101100@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe29,fe29-x0011011001101100@exiles,qUber@exiles,Bayrange,hybrid,1,loss,23.9,124761
+fe29,fe29-x0011011001101100@exiles,qUber@exiles,Riptide,hybrid,1,win,10.3,124761
+fe29,fe29-x0011011001101100@exiles,qUber@exiles,Gargantuan,hybrid,0,win,24.7,124761
+fe29,fe29-x0011011001101100@exiles,qUber@exiles,Shard,hybrid,0,win,15.1,124761
+fe29,fe29-x0011111100000011@exiles,qUber@exiles,Meso,hybrid,1,loss,20.3,124761
+fe29,fe29-x0011111100000011@exiles,qUber@exiles,Outreach,hybrid,0,win,22.8,124761
+fe29,fe29-x0011111100000011@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe29,fe29-x0011111100000011@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe29,fe29-x0011111100000011@exiles,qUber@exiles,Bayrange,hybrid,1,loss,22.2,124761
+fe29,fe29-x0011111100000011@exiles,qUber@exiles,Riptide,hybrid,1,loss,11.3,124761
+fe29,fe29-x0011111100000011@exiles,qUber@exiles,Shard,hybrid,0,win,17.5,124761
+fe29,fe29-x0011111100000011@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,23.4,124761
+fe29,fe29-x0100011100011101@exiles,qUber@exiles,Meso,hybrid,0,loss,18.1,124761
+fe29,fe29-x0100011100011101@exiles,qUber@exiles,Outreach,hybrid,1,win,22.3,124761
+fe29,fe29-x0100011100011101@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0,124761
+fe29,fe29-x0100011100011101@exiles,qUber@exiles,Amplus,hybrid,1,win,22.3,124761
+fe29,fe29-x0100011100011101@exiles,qUber@exiles,Bayrange,hybrid,0,loss,20.8,124761
+fe29,fe29-x0100011100011101@exiles,qUber@exiles,Riptide,hybrid,0,loss,14.9,124761
+fe29,fe29-x0100011100011101@exiles,qUber@exiles,Shard,hybrid,1,win,16.7,124761
+fe29,fe29-x0100011100011101@exiles,qUber@exiles,Gargantuan,hybrid,1,win,20.8,124761
+fe29,fe29-x0100111001110010@exiles,qUber@exiles,Meso,hybrid,0,draw,25.0,124761
+fe29,fe29-x0100111001110010@exiles,qUber@exiles,Outreach,hybrid,1,win,17.0,124761
+fe29,fe29-x0100111001110010@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0,124761
+fe29,fe29-x0100111001110010@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe29,fe29-x0100111001110010@exiles,qUber@exiles,Bayrange,hybrid,0,win,15.2,124761
+fe29,fe29-x0100111001110010@exiles,qUber@exiles,Riptide,hybrid,0,loss,22.6,124761
+fe29,fe29-x0100111001110010@exiles,qUber@exiles,Shard,hybrid,1,loss,22.3,124761
+fe29,fe29-x0100111001110010@exiles,qUber@exiles,Gargantuan,hybrid,1,win,24.5,124761
+fe29,fe29-x0101010110101010@exiles,qUber@exiles,Meso,hybrid,1,loss,17.7,124761
+fe29,fe29-x0101010110101010@exiles,qUber@exiles,Gargantuan,hybrid,0,win,19.9,124761
+fe29,fe29-x0101010110101010@exiles,qUber@exiles,Outreach,hybrid,0,win,18.8,124761
+fe29,fe29-x0101010110101010@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe29,fe29-x0101010110101010@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe29,fe29-x0101010110101010@exiles,qUber@exiles,Bayrange,hybrid,1,draw,25.0,124761
+fe29,fe29-x0101010110101010@exiles,qUber@exiles,Riptide,hybrid,1,loss,23.1,124761
+fe29,fe29-x0101010110101010@exiles,qUber@exiles,Shard,hybrid,0,win,15.0,124761
+fe29,fe29-x0101110011000101@exiles,qUber@exiles,Meso,hybrid,1,loss,15.8,124761
+fe29,fe29-x0101110011000101@exiles,qUber@exiles,Gargantuan,hybrid,0,win,24.7,124761
+fe29,fe29-x0101110011000101@exiles,qUber@exiles,Outreach,hybrid,0,draw,25.0,124761
+fe29,fe29-x0101110011000101@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe29,fe29-x0101110011000101@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe29,fe29-x0101110011000101@exiles,qUber@exiles,Bayrange,hybrid,1,win,24.5,124761
+fe29,fe29-x0101110011000101@exiles,qUber@exiles,Riptide,hybrid,1,loss,20.0,124761
+fe29,fe29-x0101110011000101@exiles,qUber@exiles,Shard,hybrid,0,loss,24.2,124761
+fe29,fe29-x0110001111000110@exiles,qUber@exiles,Meso,hybrid,1,loss,15.9,124761
+fe29,fe29-x0110001111000110@exiles,qUber@exiles,Gargantuan,hybrid,0,draw,25.0,124761
+fe29,fe29-x0110001111000110@exiles,qUber@exiles,Outreach,hybrid,0,win,24.0,124761
+fe29,fe29-x0110001111000110@exiles,qUber@exiles,Skaro,hybrid,1,loss,24.6,124761
+fe29,fe29-x0110001111000110@exiles,qUber@exiles,Amplus,hybrid,0,loss,21.6,124761
+fe29,fe29-x0110001111000110@exiles,qUber@exiles,Bayrange,hybrid,1,draw,25.0,124761
+fe29,fe29-x0110001111000110@exiles,qUber@exiles,Riptide,hybrid,1,win,16.4,124761
+fe29,fe29-x0110001111000110@exiles,qUber@exiles,Shard,hybrid,0,win,14.9,124761
+fe29,fe29-x0110101010101001@exiles,qUber@exiles,Meso,hybrid,1,draw,25.0,124761
+fe29,fe29-x0110101010101001@exiles,qUber@exiles,Gargantuan,hybrid,0,draw,25.0,124761
+fe29,fe29-x0110101010101001@exiles,qUber@exiles,Outreach,hybrid,0,loss,16.6,124761
+fe29,fe29-x0110101010101001@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe29,fe29-x0110101010101001@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe29,fe29-x0110101010101001@exiles,qUber@exiles,Bayrange,hybrid,1,win,24.7,124761
+fe29,fe29-x0110101010101001@exiles,qUber@exiles,Riptide,hybrid,1,win,9.8,124761
+fe29,fe29-x0110101010101001@exiles,qUber@exiles,Shard,hybrid,0,win,19.9,124761
+fe29,fe29-x0111000101110001@exiles,qUber@exiles,Meso,hybrid,0,win,17.5,124761
+fe29,fe29-x0111000101110001@exiles,qUber@exiles,Outreach,hybrid,1,loss,20.2,124761
+fe29,fe29-x0111000101110001@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,20.6,124761
+fe29,fe29-x0111000101110001@exiles,qUber@exiles,Skaro,hybrid,0,loss,23.4,124761
+fe29,fe29-x0111000101110001@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe29,fe29-x0111000101110001@exiles,qUber@exiles,Bayrange,hybrid,0,loss,13.6,124761
+fe29,fe29-x0111000101110001@exiles,qUber@exiles,Riptide,hybrid,0,win,14.7,124761
+fe29,fe29-x0111000101110001@exiles,qUber@exiles,Shard,hybrid,1,loss,17.7,124761
+fe29,fe29-x0111100000011110@exiles,qUber@exiles,Meso,hybrid,0,draw,25.0,124761
+fe29,fe29-x0111100000011110@exiles,qUber@exiles,Outreach,hybrid,1,loss,23.9,124761
+fe29,fe29-x0111100000011110@exiles,qUber@exiles,Gargantuan,hybrid,1,draw,25.0,124761
+fe29,fe29-x0111100000011110@exiles,qUber@exiles,Skaro,hybrid,0,loss,15.2,124761
+fe29,fe29-x0111100000011110@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe29,fe29-x0111100000011110@exiles,qUber@exiles,Bayrange,hybrid,0,loss,16.4,124761
+fe29,fe29-x0111100000011110@exiles,qUber@exiles,Riptide,hybrid,0,draw,25.0,124761
+fe29,fe29-x0111100000011110@exiles,qUber@exiles,Shard,hybrid,1,loss,20.2,124761
+fe29,fe29-x1000011111100001@exiles,qUber@exiles,Meso,hybrid,0,loss,19.1,124761
+fe29,fe29-x1000011111100001@exiles,qUber@exiles,Outreach,hybrid,1,loss,19.9,124761
+fe29,fe29-x1000011111100001@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,16.4,124761
+fe29,fe29-x1000011111100001@exiles,qUber@exiles,Skaro,hybrid,0,loss,21.3,124761
+fe29,fe29-x1000011111100001@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe29,fe29-x1000011111100001@exiles,qUber@exiles,Bayrange,hybrid,0,loss,23.9,124761
+fe29,fe29-x1000011111100001@exiles,qUber@exiles,Riptide,hybrid,0,loss,24.3,124761
+fe29,fe29-x1000011111100001@exiles,qUber@exiles,Shard,hybrid,1,win,21.9,124761
+fe29,fe29-x1000111010001110@exiles,qUber@exiles,Meso,hybrid,0,win,20.8,124761
+fe29,fe29-x1000111010001110@exiles,qUber@exiles,Outreach,hybrid,1,win,19.8,124761
+fe29,fe29-x1000111010001110@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0,124761
+fe29,fe29-x1000111010001110@exiles,qUber@exiles,Gargantuan,hybrid,1,draw,25.0,124761
+fe29,fe29-x1000111010001110@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe29,fe29-x1000111010001110@exiles,qUber@exiles,Bayrange,hybrid,0,draw,25.0,124761
+fe29,fe29-x1000111010001110@exiles,qUber@exiles,Riptide,hybrid,0,win,15.3,124761
+fe29,fe29-x1000111010001110@exiles,qUber@exiles,Shard,hybrid,1,win,15.6,124761
+fe29,fe29-x1001010101010110@exiles,qUber@exiles,Meso,hybrid,1,draw,25.0,124761
+fe29,fe29-x1001010101010110@exiles,qUber@exiles,Outreach,hybrid,0,win,18.2,124761
+fe29,fe29-x1001010101010110@exiles,qUber@exiles,Skaro,hybrid,1,win,24.3,124761
+fe29,fe29-x1001010101010110@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,23.2,124761
+fe29,fe29-x1001010101010110@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe29,fe29-x1001010101010110@exiles,qUber@exiles,Bayrange,hybrid,1,draw,25.0,124761
+fe29,fe29-x1001010101010110@exiles,qUber@exiles,Riptide,hybrid,1,loss,24.6,124761
+fe29,fe29-x1001010101010110@exiles,qUber@exiles,Shard,hybrid,0,win,21.5,124761
+fe29,fe29-x1001110000111001@exiles,qUber@exiles,Meso,hybrid,1,draw,25.0,124761
+fe29,fe29-x1001110000111001@exiles,qUber@exiles,Outreach,hybrid,0,draw,25.0,124761
+fe29,fe29-x1001110000111001@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe29,fe29-x1001110000111001@exiles,qUber@exiles,Gargantuan,hybrid,0,draw,25.0,124761
+fe29,fe29-x1001110000111001@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe29,fe29-x1001110000111001@exiles,qUber@exiles,Bayrange,hybrid,1,win,14.7,124761
+fe29,fe29-x1001110000111001@exiles,qUber@exiles,Riptide,hybrid,1,loss,13.4,124761
+fe29,fe29-x1001110000111001@exiles,qUber@exiles,Shard,hybrid,0,draw,25.0,124761
+fe29,fe29-x1010001100111010@exiles,qUber@exiles,Meso,hybrid,1,draw,25.0,124761
+fe29,fe29-x1010001100111010@exiles,qUber@exiles,Outreach,hybrid,0,draw,25.0,124761
+fe29,fe29-x1010001100111010@exiles,qUber@exiles,Skaro,hybrid,1,win,12.4,124761
+fe29,fe29-x1010001100111010@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,21.6,124761
+fe29,fe29-x1010001100111010@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe29,fe29-x1010001100111010@exiles,qUber@exiles,Bayrange,hybrid,1,loss,23.7,124761
+fe29,fe29-x1010001100111010@exiles,qUber@exiles,Riptide,hybrid,1,win,16.6,124761
+fe29,fe29-x1010001100111010@exiles,qUber@exiles,Shard,hybrid,0,win,14.2,124761
+fe29,fe29-x1010101001010101@exiles,qUber@exiles,Meso,hybrid,1,loss,20.6,124761
+fe29,fe29-x1010101001010101@exiles,qUber@exiles,Outreach,hybrid,0,win,18.9,124761
+fe29,fe29-x1010101001010101@exiles,qUber@exiles,Skaro,hybrid,1,loss,24.9,124761
+fe29,fe29-x1010101001010101@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe29,fe29-x1010101001010101@exiles,qUber@exiles,Gargantuan,hybrid,0,win,23.1,124761
+fe29,fe29-x1010101001010101@exiles,qUber@exiles,Bayrange,hybrid,1,draw,25.0,124761
+fe29,fe29-x1010101001010101@exiles,qUber@exiles,Riptide,hybrid,1,win,18.8,124761
+fe29,fe29-x1010101001010101@exiles,qUber@exiles,Shard,hybrid,0,loss,20.8,124761
+fe29,fe29-x1011000110001101@exiles,qUber@exiles,Meso,hybrid,0,loss,20.6,124761
+fe29,fe29-x1011000110001101@exiles,qUber@exiles,Outreach,hybrid,1,win,21.8,124761
+fe29,fe29-x1011000110001101@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0,124761
+fe29,fe29-x1011000110001101@exiles,qUber@exiles,Amplus,hybrid,1,win,19.6,124761
+fe29,fe29-x1011000110001101@exiles,qUber@exiles,Gargantuan,hybrid,1,win,18.7,124761
+fe29,fe29-x1011000110001101@exiles,qUber@exiles,Bayrange,hybrid,0,draw,25.0,124761
+fe29,fe29-x1011000110001101@exiles,qUber@exiles,Riptide,hybrid,0,draw,25.0,124761
+fe29,fe29-x1011000110001101@exiles,qUber@exiles,Shard,hybrid,1,loss,19.3,124761
+fe29,fe29-x1011100011100010@exiles,qUber@exiles,Meso,hybrid,0,win,18.8,124761
+fe29,fe29-x1011100011100010@exiles,qUber@exiles,Outreach,hybrid,1,win,18.5,124761
+fe29,fe29-x1011100011100010@exiles,qUber@exiles,Skaro,hybrid,0,loss,17.4,124761
+fe29,fe29-x1011100011100010@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe29,fe29-x1011100011100010@exiles,qUber@exiles,Gargantuan,hybrid,1,win,21.4,124761
+fe29,fe29-x1011100011100010@exiles,qUber@exiles,Bayrange,hybrid,0,loss,20.1,124761
+fe29,fe29-x1011100011100010@exiles,qUber@exiles,Riptide,hybrid,0,win,14.0,124761
+fe29,fe29-x1011100011100010@exiles,qUber@exiles,Shard,hybrid,1,win,15.8,124761
+fe29,fe29-x1100000011111100@exiles,qUber@exiles,Meso,hybrid,1,loss,20.6,124761
+fe29,fe29-x1100000011111100@exiles,qUber@exiles,Outreach,hybrid,0,win,17.1,124761
+fe29,fe29-x1100000011111100@exiles,qUber@exiles,Skaro,hybrid,1,win,20.2,124761
+fe29,fe29-x1100000011111100@exiles,qUber@exiles,Amplus,hybrid,0,win,16.1,124761
+fe29,fe29-x1100000011111100@exiles,qUber@exiles,Bayrange,hybrid,1,win,24.8,124761
+fe29,fe29-x1100000011111100@exiles,qUber@exiles,Gargantuan,hybrid,0,draw,25.0,124761
+fe29,fe29-x1100000011111100@exiles,qUber@exiles,Riptide,hybrid,1,loss,22.3,124761
+fe29,fe29-x1100000011111100@exiles,qUber@exiles,Shard,hybrid,0,win,19.1,124761
+fe29,fe29-x1100100110010011@exiles,qUber@exiles,Meso,hybrid,1,loss,20.5,124761
+fe29,fe29-x1100100110010011@exiles,qUber@exiles,Outreach,hybrid,0,draw,25.1,124761
+fe29,fe29-x1100100110010011@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe29,fe29-x1100100110010011@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe29,fe29-x1100100110010011@exiles,qUber@exiles,Bayrange,hybrid,1,draw,25.0,124761
+fe29,fe29-x1100100110010011@exiles,qUber@exiles,Gargantuan,hybrid,0,draw,25.0,124761
+fe29,fe29-x1100100110010011@exiles,qUber@exiles,Riptide,hybrid,1,win,14.0,124761
+fe29,fe29-x1100100110010011@exiles,qUber@exiles,Shard,hybrid,0,win,22.4,124761
+fe29,fe29-x1101001001001011@exiles,qUber@exiles,Meso,hybrid,0,draw,25.0,124761
+fe29,fe29-x1101001001001011@exiles,qUber@exiles,Outreach,hybrid,1,win,17.4,124761
+fe29,fe29-x1101001001001011@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0,124761
+fe29,fe29-x1101001001001011@exiles,qUber@exiles,Amplus,hybrid,1,loss,23.3,124761
+fe29,fe29-x1101001001001011@exiles,qUber@exiles,Bayrange,hybrid,0,draw,25.0,124761
+fe29,fe29-x1101001001001011@exiles,qUber@exiles,Gargantuan,hybrid,1,draw,25.0,124761
+fe29,fe29-x1101001001001011@exiles,qUber@exiles,Riptide,hybrid,0,loss,20.0,124761
+fe29,fe29-x1101001001001011@exiles,qUber@exiles,Shard,hybrid,1,win,23.0,124761
+fe29,fe29-x1101101100100100@exiles,qUber@exiles,Meso,hybrid,0,win,24.0,124761
+fe29,fe29-x1101101100100100@exiles,qUber@exiles,Outreach,hybrid,1,draw,25.0,124761
+fe29,fe29-x1101101100100100@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0,124761
+fe29,fe29-x1101101100100100@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe29,fe29-x1101101100100100@exiles,qUber@exiles,Bayrange,hybrid,0,draw,25.0,124761
+fe29,fe29-x1101101100100100@exiles,qUber@exiles,Gargantuan,hybrid,1,win,18.6,124761
+fe29,fe29-x1101101100100100@exiles,qUber@exiles,Riptide,hybrid,0,win,16.0,124761
+fe29,fe29-x1101101100100100@exiles,qUber@exiles,Shard,hybrid,1,win,13.8,124761
+fe29,fe29-x1110010000100111@exiles,qUber@exiles,Meso,hybrid,0,draw,25.0,124761
+fe29,fe29-x1110010000100111@exiles,qUber@exiles,Outreach,hybrid,1,loss,20.9,124761
+fe29,fe29-x1110010000100111@exiles,qUber@exiles,Skaro,hybrid,0,win,22.0,124761
+fe29,fe29-x1110010000100111@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe29,fe29-x1110010000100111@exiles,qUber@exiles,Bayrange,hybrid,0,draw,25.0,124761
+fe29,fe29-x1110010000100111@exiles,qUber@exiles,Gargantuan,hybrid,1,win,17.0,124761
+fe29,fe29-x1110010000100111@exiles,qUber@exiles,Riptide,hybrid,0,draw,25.0,124761
+fe29,fe29-x1110010000100111@exiles,qUber@exiles,Shard,hybrid,1,win,17.9,124761
+fe29,fe29-x1110110101001000@exiles,qUber@exiles,Meso,hybrid,0,win,16.4,124761
+fe29,fe29-x1110110101001000@exiles,qUber@exiles,Outreach,hybrid,1,draw,25.0,124761
+fe29,fe29-x1110110101001000@exiles,qUber@exiles,Skaro,hybrid,0,win,19.1,124761
+fe29,fe29-x1110110101001000@exiles,qUber@exiles,Amplus,hybrid,1,loss,11.0,124761
+fe29,fe29-x1110110101001000@exiles,qUber@exiles,Bayrange,hybrid,0,draw,25.0,124761
+fe29,fe29-x1110110101001000@exiles,qUber@exiles,Gargantuan,hybrid,1,win,20.9,124761
+fe29,fe29-x1110110101001000@exiles,qUber@exiles,Riptide,hybrid,0,win,14.2,124761
+fe29,fe29-x1110110101001000@exiles,qUber@exiles,Shard,hybrid,1,loss,18.7,124761
+fe29,fe29-x1111011010010000@exiles,qUber@exiles,Meso,hybrid,1,loss,18.7,124761
+fe29,fe29-x1111011010010000@exiles,qUber@exiles,Outreach,hybrid,0,win,23.5,124761
+fe29,fe29-x1111011010010000@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe29,fe29-x1111011010010000@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe29,fe29-x1111011010010000@exiles,qUber@exiles,Bayrange,hybrid,1,draw,25.0,124761
+fe29,fe29-x1111011010010000@exiles,qUber@exiles,Gargantuan,hybrid,0,draw,25.0,124761
+fe29,fe29-x1111011010010000@exiles,qUber@exiles,Riptide,hybrid,1,win,14.4,124761
+fe29,fe29-x1111011010010000@exiles,qUber@exiles,Shard,hybrid,0,win,17.6,124761
+fe29,fe29-x1111111111111111@exiles,qUber@exiles,Meso,hybrid,1,loss,13.3,124761
+fe29,fe29-x1111111111111111@exiles,qUber@exiles,Outreach,hybrid,0,draw,25.0,124761
+fe29,fe29-x1111111111111111@exiles,qUber@exiles,Skaro,hybrid,1,win,16.6,124761
+fe29,fe29-x1111111111111111@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe29,fe29-x1111111111111111@exiles,qUber@exiles,Bayrange,hybrid,1,loss,22.6,124761
+fe29,fe29-x1111111111111111@exiles,qUber@exiles,Gargantuan,hybrid,0,win,22.5,124761
+fe29,fe29-x1111111111111111@exiles,qUber@exiles,Riptide,hybrid,1,win,20.3,124761
+fe29,fe29-x1111111111111111@exiles,qUber@exiles,Shard,hybrid,0,win,16.8,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Basilica,orbital,0,win,21.6,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Basilica,orbital,0,win,13.8,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Basilica,orbital,0,loss,39.8,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Basilica,orbital,0,win,26.2,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Basilica,orbital,0,win,20.6,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Basilica,orbital,0,win,11.3,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Basilica,orbital,0,win,16.1,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Basilica,orbital,0,loss,45.7,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Basilica,orbital,1,win,33.2,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Basilica,orbital,1,draw,60.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Basilica,orbital,1,win,23.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Basilica,orbital,1,win,15.1,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Basilica,orbital,1,win,25.1,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Basilica,orbital,1,loss,37.7,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Basilica,orbital,1,win,13.4,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Basilica,orbital,1,win,18.4,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Duelist System,orbital,0,draw,60.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Duelist System,orbital,0,draw,60.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Duelist System,orbital,0,loss,19.1,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Duelist System,orbital,0,win,23.9,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Duelist System,orbital,0,loss,22.8,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Duelist System,orbital,0,loss,17.4,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Duelist System,orbital,0,draw,60.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Duelist System,orbital,0,win,13.9,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Duelist System,orbital,1,win,19.9,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Duelist System,orbital,1,win,14.2,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Duelist System,orbital,1,win,13.8,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Duelist System,orbital,1,loss,26.6,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Duelist System,orbital,1,draw,60.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Duelist System,orbital,1,win,8.3,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Duelist System,orbital,1,win,25.1,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Duelist System,orbital,1,loss,31.5,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK,orbital,0,win,29.5,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK,orbital,0,win,21.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK,orbital,0,win,22.8,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK,orbital,0,win,14.9,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK,orbital,0,win,25.9,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK,orbital,0,win,38.2,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK,orbital,0,win,28.4,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK,orbital,0,win,22.1,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK,orbital,1,loss,39.8,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK,orbital,1,loss,41.2,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK,orbital,1,loss,45.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK,orbital,1,win,43.5,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK,orbital,1,loss,58.2,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK,orbital,1,loss,18.7,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK,orbital,1,win,16.9,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK,orbital,1,draw,60.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK-TWO,orbital,0,draw,60.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK-TWO,orbital,0,win,16.3,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK-TWO,orbital,0,loss,52.3,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK-TWO,orbital,0,loss,13.7,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK-TWO,orbital,0,win,12.1,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK-TWO,orbital,0,win,15.9,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK-TWO,orbital,0,win,15.2,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK-TWO,orbital,0,draw,60.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK-TWO,orbital,1,win,20.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK-TWO,orbital,1,loss,18.4,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK-TWO,orbital,1,win,24.9,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK-TWO,orbital,1,loss,41.1,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK-TWO,orbital,1,loss,22.6,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK-TWO,orbital,1,win,13.2,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK-TWO,orbital,1,loss,30.2,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,EVAK-TWO,orbital,1,loss,14.3,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Experiencia,orbital,0,draw,60.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Experiencia,orbital,0,draw,60.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Experiencia,orbital,0,win,19.1,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Experiencia,orbital,0,draw,60.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Experiencia,orbital,0,draw,60.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Experiencia,orbital,0,win,18.6,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Experiencia,orbital,0,draw,60.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Experiencia,orbital,0,win,18.9,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Experiencia,orbital,1,win,21.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Experiencia,orbital,1,draw,60.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Experiencia,orbital,1,draw,60.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Experiencia,orbital,1,draw,60.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Experiencia,orbital,1,draw,60.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Experiencia,orbital,1,win,18.4,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Experiencia,orbital,1,draw,60.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Experiencia,orbital,1,loss,22.6,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Hemlock,orbital,0,win,19.9,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Hemlock,orbital,0,win,30.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Hemlock,orbital,0,win,22.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Hemlock,orbital,0,win,15.4,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Hemlock,orbital,0,win,16.2,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Hemlock,orbital,0,loss,34.1,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Hemlock,orbital,0,win,23.2,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Hemlock,orbital,0,loss,28.2,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Hemlock,orbital,1,win,31.6,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Hemlock,orbital,1,loss,31.2,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Hemlock,orbital,1,loss,39.9,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Hemlock,orbital,1,win,16.2,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Hemlock,orbital,1,win,22.9,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Hemlock,orbital,1,loss,30.9,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Hemlock,orbital,1,loss,42.5,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Hemlock,orbital,1,loss,19.7,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Roc,orbital,0,loss,48.7,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Roc,orbital,0,win,15.4,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Roc,orbital,0,win,10.8,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Roc,orbital,0,loss,38.4,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Roc,orbital,0,win,16.8,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Roc,orbital,0,win,15.1,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Roc,orbital,0,win,23.8,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Roc,orbital,0,win,23.6,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Roc,orbital,1,win,19.9,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Roc,orbital,1,win,14.6,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Roc,orbital,1,win,17.1,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Roc,orbital,1,loss,29.4,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Roc,orbital,1,loss,53.9,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Roc,orbital,1,win,14.1,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Roc,orbital,1,win,14.8,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Roc,orbital,1,win,17.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Scarred Sands,orbital,0,win,19.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Scarred Sands,orbital,0,win,36.6,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Scarred Sands,orbital,0,win,25.1,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Scarred Sands,orbital,0,win,18.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Scarred Sands,orbital,0,win,36.7,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Scarred Sands,orbital,0,loss,41.5,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Scarred Sands,orbital,0,loss,22.7,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Scarred Sands,orbital,0,win,24.9,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Scarred Sands,orbital,1,loss,46.6,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Scarred Sands,orbital,1,win,11.9,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Scarred Sands,orbital,1,win,17.6,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Scarred Sands,orbital,1,win,31.6,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Scarred Sands,orbital,1,win,32.1,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Scarred Sands,orbital,1,loss,52.0,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Scarred Sands,orbital,1,win,42.6,124761
+ms-lb9-legion-qUber-legion,lb9@legion,qUber@legion,Scarred Sands,orbital,1,win,20.8,124761
+net1,net1-x00,qUber,Canyon,land,0,win,20.1,124761
+net1,net1-x00,qUber,Lost Temple,land,1,win,14.5,124761
+net1,net1-x00,qUber,Rotunda,land,0,win,18.9,124761
+net1,net1-x00,qUber,Maginot,land,1,win,12.1,124761
+net1,net1-x00,qUber,Threshold,land,0,loss,16.8,124761
+net1,net1-x00,qUber,Fluviaat,land,1,win,19.2,124761
+net1,net1-x00,qUber,Riptide,hybrid,0,win,12.1,124761
+net1,net1-x00,qUber,Fractured Islands,hybrid,1,win,22.2,124761
+net1,net1-x00,qUber,Bayrange,hybrid,0,draw,25.0,124761
+net1,net1-x00,qUber,Shard,hybrid,1,loss,23.6,124761
+net1,net1-x00,qUber,Skaro,hybrid,0,win,15.2,124761
+net1,net1-x00,qUber,Castle,land,1,loss,18.6,124761
+net1,net1-x00,qUber,Outreach,hybrid,1,draw,25.0,124761
+net1,net1-x00,qUber,Pacific,hybrid,0,win,12.8,124761
+net1,net1-x00,qUber,Meso,hybrid,1,loss,15.5,124761
+net1,net1-x00,qUber,Haze,land,0,win,13.1,124761
+net1,net1-x01,qUber,Lost Temple,land,0,win,15.5,124761
+net1,net1-x01,qUber,Rotunda,land,1,win,18.4,124761
+net1,net1-x01,qUber,Canyon,land,1,win,18.3,124761
+net1,net1-x01,qUber,Maginot,land,0,win,17.9,124761
+net1,net1-x01,qUber,Threshold,land,1,win,23.2,124761
+net1,net1-x01,qUber,Fluviaat,land,0,loss,24.8,124761
+net1,net1-x01,qUber,Riptide,hybrid,1,draw,25.1,124761
+net1,net1-x01,qUber,Fractured Islands,hybrid,0,draw,25.0,124761
+net1,net1-x01,qUber,Bayrange,hybrid,1,draw,25.0,124761
+net1,net1-x01,qUber,Shard,hybrid,0,win,13.5,124761
+net1,net1-x01,qUber,Skaro,hybrid,1,loss,20.0,124761
+net1,net1-x01,qUber,Outreach,hybrid,0,loss,24.0,124761
+net1,net1-x01,qUber,Pacific,hybrid,1,draw,25.0,124761
+net1,net1-x01,qUber,Castle,land,0,win,15.7,124761
+net1,net1-x01,qUber,Meso,hybrid,0,draw,25.0,124761
+net1,net1-x01,qUber,Haze,land,1,win,21.1,124761
+net1,net1-x10,qUber,Haze,land,1,win,13.1,124761
+net1,net1-x10,qUber,Lost Temple,land,0,win,15.2,124761
+net1,net1-x10,qUber,Rotunda,land,1,win,21.8,124761
+net1,net1-x10,qUber,Maginot,land,0,win,14.0,124761
+net1,net1-x10,qUber,Threshold,land,1,win,15.0,124761
+net1,net1-x10,qUber,Canyon,land,1,draw,25.0,124761
+net1,net1-x10,qUber,Fluviaat,land,0,win,17.8,124761
+net1,net1-x10,qUber,Riptide,hybrid,1,loss,17.9,124761
+net1,net1-x10,qUber,Fractured Islands,hybrid,0,win,10.5,124761
+net1,net1-x10,qUber,Bayrange,hybrid,1,win,21.3,124761
+net1,net1-x10,qUber,Shard,hybrid,0,win,16.7,124761
+net1,net1-x10,qUber,Skaro,hybrid,1,draw,25.0,124761
+net1,net1-x10,qUber,Outreach,hybrid,0,win,18.0,124761
+net1,net1-x10,qUber,Pacific,hybrid,1,loss,15.1,124761
+net1,net1-x10,qUber,Meso,hybrid,0,win,14.7,124761
+net1,net1-x10,qUber,Castle,land,0,win,16.7,124761
+net1,net1-x11,qUber,Haze,land,0,win,12.5,124761
+net1,net1-x11,qUber,Lost Temple,land,1,win,18.9,124761
+net1,net1-x11,qUber,Rotunda,land,0,win,17.6,124761
+net1,net1-x11,qUber,Maginot,land,1,win,13.4,124761
+net1,net1-x11,qUber,Threshold,land,0,loss,17.7,124761
+net1,net1-x11,qUber,Fluviaat,land,1,win,12.6,124761
+net1,net1-x11,qUber,Riptide,hybrid,0,win,11.3,124761
+net1,net1-x11,qUber,Fractured Islands,hybrid,1,loss,24.3,124761
+net1,net1-x11,qUber,Canyon,land,0,win,15.3,124761
+net1,net1-x11,qUber,Bayrange,hybrid,0,loss,23.5,124761
+net1,net1-x11,qUber,Shard,hybrid,1,win,18.7,124761
+net1,net1-x11,qUber,Skaro,hybrid,0,win,20.1,124761
+net1,net1-x11,qUber,Outreach,hybrid,1,loss,21.5,124761
+net1,net1-x11,qUber,Pacific,hybrid,0,win,8.3,124761
+net1,net1-x11,qUber,Meso,hybrid,1,loss,21.3,124761
+net1,net1-x11,qUber,Castle,land,1,win,13.2,124761
+fe30,fe30-x0000000000000000@exiles,qUber@exiles,Gargantuan,hybrid,0,draw,25.0,124761
+fe30,fe30-x0000000000000000@exiles,qUber@exiles,Outreach,hybrid,0,loss,16.0,124761
+fe30,fe30-x0000000000000000@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe30,fe30-x0000000000000000@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe30,fe30-x0000000000000000@exiles,qUber@exiles,Bayrange,hybrid,1,loss,22.7,124761
+fe30,fe30-x0000000000000000@exiles,qUber@exiles,Riptide,hybrid,1,loss,18.2,124761
+fe30,fe30-x0000000000000000@exiles,qUber@exiles,Shard,hybrid,0,win,13.8,124761
+fe30,fe30-x0000000000000000@exiles,qUber@exiles,Meso,hybrid,1,loss,15.9,124761
+fe30,fe30-x0000100101101111@exiles,qUber@exiles,Outreach,hybrid,0,draw,25.0,124761
+fe30,fe30-x0000100101101111@exiles,qUber@exiles,Skaro,hybrid,1,win,22.4,124761
+fe30,fe30-x0000100101101111@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe30,fe30-x0000100101101111@exiles,qUber@exiles,Gargantuan,hybrid,0,draw,25.0,124761
+fe30,fe30-x0000100101101111@exiles,qUber@exiles,Bayrange,hybrid,1,win,19.6,124761
+fe30,fe30-x0000100101101111@exiles,qUber@exiles,Riptide,hybrid,1,draw,25.0,124761
+fe30,fe30-x0000100101101111@exiles,qUber@exiles,Shard,hybrid,0,win,18.0,124761
+fe30,fe30-x0000100101101111@exiles,qUber@exiles,Meso,hybrid,1,loss,19.9,124761
+fe30,fe30-x0001001010110111@exiles,qUber@exiles,Outreach,hybrid,1,loss,18.9,124761
+fe30,fe30-x0001001010110111@exiles,qUber@exiles,Skaro,hybrid,0,loss,25.0,124761
+fe30,fe30-x0001001010110111@exiles,qUber@exiles,Amplus,hybrid,1,win,19.5,124761
+fe30,fe30-x0001001010110111@exiles,qUber@exiles,Bayrange,hybrid,0,loss,21.5,124761
+fe30,fe30-x0001001010110111@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,20.4,124761
+fe30,fe30-x0001001010110111@exiles,qUber@exiles,Riptide,hybrid,0,loss,20.4,124761
+fe30,fe30-x0001001010110111@exiles,qUber@exiles,Shard,hybrid,1,win,22.1,124761
+fe30,fe30-x0001001010110111@exiles,qUber@exiles,Meso,hybrid,0,loss,17.5,124761
+fe30,fe30-x0001101111011000@exiles,qUber@exiles,Outreach,hybrid,1,loss,17.8,124761
+fe30,fe30-x0001101111011000@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0,124761
+fe30,fe30-x0001101111011000@exiles,qUber@exiles,Amplus,hybrid,1,win,14.6,124761
+fe30,fe30-x0001101111011000@exiles,qUber@exiles,Bayrange,hybrid,0,loss,17.0,124761
+fe30,fe30-x0001101111011000@exiles,qUber@exiles,Riptide,hybrid,0,win,10.3,124761
+fe30,fe30-x0001101111011000@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,13.9,124761
+fe30,fe30-x0001101111011000@exiles,qUber@exiles,Shard,hybrid,1,win,15.8,124761
+fe30,fe30-x0001101111011000@exiles,qUber@exiles,Meso,hybrid,0,loss,20.1,124761
+fe30,fe30-x0010010011011011@exiles,qUber@exiles,Meso,hybrid,0,loss,16.4,124761
+fe30,fe30-x0010010011011011@exiles,qUber@exiles,Outreach,hybrid,1,draw,25.0,124761
+fe30,fe30-x0010010011011011@exiles,qUber@exiles,Skaro,hybrid,0,loss,23.6,124761
+fe30,fe30-x0010010011011011@exiles,qUber@exiles,Amplus,hybrid,1,loss,21.1,124761
+fe30,fe30-x0010010011011011@exiles,qUber@exiles,Bayrange,hybrid,0,loss,18.9,124761
+fe30,fe30-x0010010011011011@exiles,qUber@exiles,Riptide,hybrid,0,loss,14.7,124761
+fe30,fe30-x0010010011011011@exiles,qUber@exiles,Gargantuan,hybrid,1,draw,25.0,124761
+fe30,fe30-x0010010011011011@exiles,qUber@exiles,Shard,hybrid,1,loss,22.7,124761
+fe30,fe30-x0010110110110100@exiles,qUber@exiles,Meso,hybrid,0,draw,25.0,124761
+fe30,fe30-x0010110110110100@exiles,qUber@exiles,Outreach,hybrid,1,win,20.4,124761
+fe30,fe30-x0010110110110100@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0,124761
+fe30,fe30-x0010110110110100@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe30,fe30-x0010110110110100@exiles,qUber@exiles,Bayrange,hybrid,0,win,21.7,124761
+fe30,fe30-x0010110110110100@exiles,qUber@exiles,Riptide,hybrid,0,loss,20.2,124761
+fe30,fe30-x0010110110110100@exiles,qUber@exiles,Gargantuan,hybrid,1,win,20.8,124761
+fe30,fe30-x0010110110110100@exiles,qUber@exiles,Shard,hybrid,1,loss,14.6,124761
+fe30,fe30-x0011011001101100@exiles,qUber@exiles,Meso,hybrid,1,loss,15.7,124761
+fe30,fe30-x0011011001101100@exiles,qUber@exiles,Outreach,hybrid,0,draw,25.0,124761
+fe30,fe30-x0011011001101100@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe30,fe30-x0011011001101100@exiles,qUber@exiles,Amplus,hybrid,0,loss,21.9,124761
+fe30,fe30-x0011011001101100@exiles,qUber@exiles,Bayrange,hybrid,1,win,17.8,124761
+fe30,fe30-x0011011001101100@exiles,qUber@exiles,Riptide,hybrid,1,win,20.8,124761
+fe30,fe30-x0011011001101100@exiles,qUber@exiles,Gargantuan,hybrid,0,draw,25.0,124761
+fe30,fe30-x0011011001101100@exiles,qUber@exiles,Shard,hybrid,0,win,17.5,124761
+fe30,fe30-x0011111100000011@exiles,qUber@exiles,Meso,hybrid,1,loss,19.0,124761
+fe30,fe30-x0011111100000011@exiles,qUber@exiles,Outreach,hybrid,0,win,20.2,124761
+fe30,fe30-x0011111100000011@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe30,fe30-x0011111100000011@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe30,fe30-x0011111100000011@exiles,qUber@exiles,Bayrange,hybrid,1,draw,25.0,124761
+fe30,fe30-x0011111100000011@exiles,qUber@exiles,Riptide,hybrid,1,draw,25.0,124761
+fe30,fe30-x0011111100000011@exiles,qUber@exiles,Shard,hybrid,0,win,24.4,124761
+fe30,fe30-x0011111100000011@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,23.1,124761
+fe30,fe30-x0100011100011101@exiles,qUber@exiles,Meso,hybrid,0,draw,25.0,124761
+fe30,fe30-x0100011100011101@exiles,qUber@exiles,Outreach,hybrid,1,loss,24.4,124761
+fe30,fe30-x0100011100011101@exiles,qUber@exiles,Skaro,hybrid,0,loss,21.1,124761
+fe30,fe30-x0100011100011101@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe30,fe30-x0100011100011101@exiles,qUber@exiles,Bayrange,hybrid,0,loss,19.2,124761
+fe30,fe30-x0100011100011101@exiles,qUber@exiles,Riptide,hybrid,0,draw,25.1,124761
+fe30,fe30-x0100011100011101@exiles,qUber@exiles,Shard,hybrid,1,loss,16.6,124761
+fe30,fe30-x0100011100011101@exiles,qUber@exiles,Gargantuan,hybrid,1,win,21.4,124761
+fe30,fe30-x0100111001110010@exiles,qUber@exiles,Meso,hybrid,0,loss,16.0,124761
+fe30,fe30-x0100111001110010@exiles,qUber@exiles,Outreach,hybrid,1,loss,20.5,124761
+fe30,fe30-x0100111001110010@exiles,qUber@exiles,Skaro,hybrid,0,loss,23.6,124761
+fe30,fe30-x0100111001110010@exiles,qUber@exiles,Amplus,hybrid,1,win,23.5,124761
+fe30,fe30-x0100111001110010@exiles,qUber@exiles,Bayrange,hybrid,0,loss,18.8,124761
+fe30,fe30-x0100111001110010@exiles,qUber@exiles,Riptide,hybrid,0,win,15.8,124761
+fe30,fe30-x0100111001110010@exiles,qUber@exiles,Shard,hybrid,1,loss,16.5,124761
+fe30,fe30-x0100111001110010@exiles,qUber@exiles,Gargantuan,hybrid,1,win,17.6,124761
+fe30,fe30-x0101010110101010@exiles,qUber@exiles,Meso,hybrid,1,draw,25.0,124761
+fe30,fe30-x0101010110101010@exiles,qUber@exiles,Gargantuan,hybrid,0,draw,25.0,124761
+fe30,fe30-x0101010110101010@exiles,qUber@exiles,Outreach,hybrid,0,win,12.5,124761
+fe30,fe30-x0101010110101010@exiles,qUber@exiles,Skaro,hybrid,1,loss,21.8,124761
+fe30,fe30-x0101010110101010@exiles,qUber@exiles,Amplus,hybrid,0,win,21.8,124761
+fe30,fe30-x0101010110101010@exiles,qUber@exiles,Bayrange,hybrid,1,win,24.2,124761
+fe30,fe30-x0101010110101010@exiles,qUber@exiles,Riptide,hybrid,1,win,15.4,124761
+fe30,fe30-x0101010110101010@exiles,qUber@exiles,Shard,hybrid,0,loss,15.3,124761
+fe30,fe30-x0101110011000101@exiles,qUber@exiles,Meso,hybrid,1,loss,16.2,124761
+fe30,fe30-x0101110011000101@exiles,qUber@exiles,Gargantuan,hybrid,0,draw,25.0,124761
+fe30,fe30-x0101110011000101@exiles,qUber@exiles,Outreach,hybrid,0,loss,13.7,124761
+fe30,fe30-x0101110011000101@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe30,fe30-x0101110011000101@exiles,qUber@exiles,Amplus,hybrid,0,win,15.1,124761
+fe30,fe30-x0101110011000101@exiles,qUber@exiles,Bayrange,hybrid,1,draw,25.0,124761
+fe30,fe30-x0101110011000101@exiles,qUber@exiles,Riptide,hybrid,1,loss,19.1,124761
+fe30,fe30-x0101110011000101@exiles,qUber@exiles,Shard,hybrid,0,win,17.2,124761
+fe30,fe30-x0110001111000110@exiles,qUber@exiles,Meso,hybrid,1,loss,13.5,124761
+fe30,fe30-x0110001111000110@exiles,qUber@exiles,Gargantuan,hybrid,0,win,23.0,124761
+fe30,fe30-x0110001111000110@exiles,qUber@exiles,Outreach,hybrid,0,draw,25.0,124761
+fe30,fe30-x0110001111000110@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe30,fe30-x0110001111000110@exiles,qUber@exiles,Amplus,hybrid,0,win,15.9,124761
+fe30,fe30-x0110001111000110@exiles,qUber@exiles,Bayrange,hybrid,1,draw,25.0,124761
+fe30,fe30-x0110001111000110@exiles,qUber@exiles,Riptide,hybrid,1,win,16.6,124761
+fe30,fe30-x0110001111000110@exiles,qUber@exiles,Shard,hybrid,0,win,15.7,124761
+fe30,fe30-x0110101010101001@exiles,qUber@exiles,Meso,hybrid,1,draw,25.0,124761
+fe30,fe30-x0110101010101001@exiles,qUber@exiles,Gargantuan,hybrid,0,win,24.5,124761
+fe30,fe30-x0110101010101001@exiles,qUber@exiles,Outreach,hybrid,0,loss,17.2,124761
+fe30,fe30-x0110101010101001@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe30,fe30-x0110101010101001@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe30,fe30-x0110101010101001@exiles,qUber@exiles,Bayrange,hybrid,1,draw,25.0,124761
+fe30,fe30-x0110101010101001@exiles,qUber@exiles,Riptide,hybrid,1,loss,14.9,124761
+fe30,fe30-x0110101010101001@exiles,qUber@exiles,Shard,hybrid,0,draw,25.0,124761
+fe30,fe30-x0111000101110001@exiles,qUber@exiles,Meso,hybrid,0,loss,18.0,124761
+fe30,fe30-x0111000101110001@exiles,qUber@exiles,Outreach,hybrid,1,loss,16.4,124761
+fe30,fe30-x0111000101110001@exiles,qUber@exiles,Gargantuan,hybrid,1,win,17.2,124761
+fe30,fe30-x0111000101110001@exiles,qUber@exiles,Skaro,hybrid,0,loss,22.0,124761
+fe30,fe30-x0111000101110001@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe30,fe30-x0111000101110001@exiles,qUber@exiles,Bayrange,hybrid,0,loss,18.5,124761
+fe30,fe30-x0111000101110001@exiles,qUber@exiles,Riptide,hybrid,0,loss,15.3,124761
+fe30,fe30-x0111000101110001@exiles,qUber@exiles,Shard,hybrid,1,loss,19.9,124761
+fe30,fe30-x0111100000011110@exiles,qUber@exiles,Meso,hybrid,0,loss,24.8,124761
+fe30,fe30-x0111100000011110@exiles,qUber@exiles,Outreach,hybrid,1,loss,22.1,124761
+fe30,fe30-x0111100000011110@exiles,qUber@exiles,Gargantuan,hybrid,1,draw,25.0,124761
+fe30,fe30-x0111100000011110@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0,124761
+fe30,fe30-x0111100000011110@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe30,fe30-x0111100000011110@exiles,qUber@exiles,Bayrange,hybrid,0,loss,17.0,124761
+fe30,fe30-x0111100000011110@exiles,qUber@exiles,Riptide,hybrid,0,draw,25.0,124761
+fe30,fe30-x0111100000011110@exiles,qUber@exiles,Shard,hybrid,1,loss,17.0,124761
+fe30,fe30-x1000011111100001@exiles,qUber@exiles,Meso,hybrid,0,loss,19.3,124761
+fe30,fe30-x1000011111100001@exiles,qUber@exiles,Outreach,hybrid,1,win,22.8,124761
+fe30,fe30-x1000011111100001@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,11.9,124761
+fe30,fe30-x1000011111100001@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0,124761
+fe30,fe30-x1000011111100001@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe30,fe30-x1000011111100001@exiles,qUber@exiles,Bayrange,hybrid,0,loss,24.4,124761
+fe30,fe30-x1000011111100001@exiles,qUber@exiles,Riptide,hybrid,0,win,16.4,124761
+fe30,fe30-x1000011111100001@exiles,qUber@exiles,Shard,hybrid,1,loss,23.9,124761
+fe30,fe30-x1000111010001110@exiles,qUber@exiles,Meso,hybrid,0,win,22.2,124761
+fe30,fe30-x1000111010001110@exiles,qUber@exiles,Outreach,hybrid,1,win,23.9,124761
+fe30,fe30-x1000111010001110@exiles,qUber@exiles,Skaro,hybrid,0,win,20.5,124761
+fe30,fe30-x1000111010001110@exiles,qUber@exiles,Gargantuan,hybrid,1,draw,25.0,124761
+fe30,fe30-x1000111010001110@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe30,fe30-x1000111010001110@exiles,qUber@exiles,Bayrange,hybrid,0,draw,25.0,124761
+fe30,fe30-x1000111010001110@exiles,qUber@exiles,Riptide,hybrid,0,win,18.6,124761
+fe30,fe30-x1000111010001110@exiles,qUber@exiles,Shard,hybrid,1,win,16.4,124761
+fe30,fe30-x1001010101010110@exiles,qUber@exiles,Meso,hybrid,1,loss,18.1,124761
+fe30,fe30-x1001010101010110@exiles,qUber@exiles,Outreach,hybrid,0,loss,17.7,124761
+fe30,fe30-x1001010101010110@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe30,fe30-x1001010101010110@exiles,qUber@exiles,Gargantuan,hybrid,0,draw,25.0,124761
+fe30,fe30-x1001010101010110@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe30,fe30-x1001010101010110@exiles,qUber@exiles,Bayrange,hybrid,1,win,19.8,124761
+fe30,fe30-x1001010101010110@exiles,qUber@exiles,Riptide,hybrid,1,loss,16.0,124761
+fe30,fe30-x1001010101010110@exiles,qUber@exiles,Shard,hybrid,0,win,13.5,124761
+fe30,fe30-x1001110000111001@exiles,qUber@exiles,Meso,hybrid,1,loss,15.7,124761
+fe30,fe30-x1001110000111001@exiles,qUber@exiles,Outreach,hybrid,0,loss,15.1,124761
+fe30,fe30-x1001110000111001@exiles,qUber@exiles,Skaro,hybrid,1,loss,24.1,124761
+fe30,fe30-x1001110000111001@exiles,qUber@exiles,Gargantuan,hybrid,0,draw,25.0,124761
+fe30,fe30-x1001110000111001@exiles,qUber@exiles,Amplus,hybrid,0,loss,21.9,124761
+fe30,fe30-x1001110000111001@exiles,qUber@exiles,Bayrange,hybrid,1,loss,21.4,124761
+fe30,fe30-x1001110000111001@exiles,qUber@exiles,Riptide,hybrid,1,loss,16.7,124761
+fe30,fe30-x1001110000111001@exiles,qUber@exiles,Shard,hybrid,0,loss,15.6,124761
+fe30,fe30-x1010001100111010@exiles,qUber@exiles,Meso,hybrid,1,loss,13.2,124761
+fe30,fe30-x1010001100111010@exiles,qUber@exiles,Outreach,hybrid,0,win,18.2,124761
+fe30,fe30-x1010001100111010@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe30,fe30-x1010001100111010@exiles,qUber@exiles,Gargantuan,hybrid,0,draw,25.0,124761
+fe30,fe30-x1010001100111010@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe30,fe30-x1010001100111010@exiles,qUber@exiles,Bayrange,hybrid,1,draw,25.0,124761
+fe30,fe30-x1010001100111010@exiles,qUber@exiles,Riptide,hybrid,1,loss,16.0,124761
+fe30,fe30-x1010001100111010@exiles,qUber@exiles,Shard,hybrid,0,win,16.8,124761
+fe30,fe30-x1010101001010101@exiles,qUber@exiles,Meso,hybrid,1,loss,21.6,124761
+fe30,fe30-x1010101001010101@exiles,qUber@exiles,Outreach,hybrid,0,draw,25.0,124761
+fe30,fe30-x1010101001010101@exiles,qUber@exiles,Skaro,hybrid,1,loss,24.9,124761
+fe30,fe30-x1010101001010101@exiles,qUber@exiles,Amplus,hybrid,0,loss,22.9,124761
+fe30,fe30-x1010101001010101@exiles,qUber@exiles,Gargantuan,hybrid,0,win,19.1,124761
+fe30,fe30-x1010101001010101@exiles,qUber@exiles,Bayrange,hybrid,1,draw,25.0,124761
+fe30,fe30-x1010101001010101@exiles,qUber@exiles,Riptide,hybrid,1,loss,17.5,124761
+fe30,fe30-x1010101001010101@exiles,qUber@exiles,Shard,hybrid,0,draw,25.0,124761
+fe30,fe30-x1011000110001101@exiles,qUber@exiles,Meso,hybrid,0,loss,24.4,124761
+fe30,fe30-x1011000110001101@exiles,qUber@exiles,Outreach,hybrid,1,draw,25.0,124761
+fe30,fe30-x1011000110001101@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0,124761
+fe30,fe30-x1011000110001101@exiles,qUber@exiles,Amplus,hybrid,1,draw,25.0,124761
+fe30,fe30-x1011000110001101@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,24.5,124761
+fe30,fe30-x1011000110001101@exiles,qUber@exiles,Bayrange,hybrid,0,draw,25.0,124761
+fe30,fe30-x1011000110001101@exiles,qUber@exiles,Riptide,hybrid,0,loss,18.3,124761
+fe30,fe30-x1011000110001101@exiles,qUber@exiles,Shard,hybrid,1,win,17.7,124761
+fe30,fe30-x1011100011100010@exiles,qUber@exiles,Meso,hybrid,0,win,24.1,124761
+fe30,fe30-x1011100011100010@exiles,qUber@exiles,Outreach,hybrid,1,win,19.7,124761
+fe30,fe30-x1011100011100010@exiles,qUber@exiles,Skaro,hybrid,0,loss,23.0,124761
+fe30,fe30-x1011100011100010@exiles,qUber@exiles,Amplus,hybrid,1,win,22.7,124761
+fe30,fe30-x1011100011100010@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,22.0,124761
+fe30,fe30-x1011100011100010@exiles,qUber@exiles,Bayrange,hybrid,0,loss,22.8,124761
+fe30,fe30-x1011100011100010@exiles,qUber@exiles,Riptide,hybrid,0,win,12.8,124761
+fe30,fe30-x1011100011100010@exiles,qUber@exiles,Shard,hybrid,1,win,19.6,124761
+fe30,fe30-x1100000011111100@exiles,qUber@exiles,Meso,hybrid,1,loss,12.2,124761
+fe30,fe30-x1100000011111100@exiles,qUber@exiles,Outreach,hybrid,0,win,16.2,124761
+fe30,fe30-x1100000011111100@exiles,qUber@exiles,Skaro,hybrid,1,loss,20.1,124761
+fe30,fe30-x1100000011111100@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe30,fe30-x1100000011111100@exiles,qUber@exiles,Bayrange,hybrid,1,draw,25.0,124761
+fe30,fe30-x1100000011111100@exiles,qUber@exiles,Gargantuan,hybrid,0,win,23.7,124761
+fe30,fe30-x1100000011111100@exiles,qUber@exiles,Riptide,hybrid,1,loss,17.4,124761
+fe30,fe30-x1100000011111100@exiles,qUber@exiles,Shard,hybrid,0,win,16.4,124761
+fe30,fe30-x1100100110010011@exiles,qUber@exiles,Meso,hybrid,1,loss,17.9,124761
+fe30,fe30-x1100100110010011@exiles,qUber@exiles,Outreach,hybrid,0,loss,23.4,124761
+fe30,fe30-x1100100110010011@exiles,qUber@exiles,Skaro,hybrid,1,loss,24.6,124761
+fe30,fe30-x1100100110010011@exiles,qUber@exiles,Amplus,hybrid,0,win,13.6,124761
+fe30,fe30-x1100100110010011@exiles,qUber@exiles,Bayrange,hybrid,1,draw,25.0,124761
+fe30,fe30-x1100100110010011@exiles,qUber@exiles,Gargantuan,hybrid,0,draw,25.0,124761
+fe30,fe30-x1100100110010011@exiles,qUber@exiles,Riptide,hybrid,1,loss,13.0,124761
+fe30,fe30-x1100100110010011@exiles,qUber@exiles,Shard,hybrid,0,win,16.3,124761
+fe30,fe30-x1101001001001011@exiles,qUber@exiles,Meso,hybrid,0,draw,25.0,124761
+fe30,fe30-x1101001001001011@exiles,qUber@exiles,Outreach,hybrid,1,loss,24.9,124761
+fe30,fe30-x1101001001001011@exiles,qUber@exiles,Skaro,hybrid,0,loss,21.9,124761
+fe30,fe30-x1101001001001011@exiles,qUber@exiles,Amplus,hybrid,1,loss,14.7,124761
+fe30,fe30-x1101001001001011@exiles,qUber@exiles,Bayrange,hybrid,0,win,22.3,124761
+fe30,fe30-x1101001001001011@exiles,qUber@exiles,Gargantuan,hybrid,1,draw,25.0,124761
+fe30,fe30-x1101001001001011@exiles,qUber@exiles,Riptide,hybrid,0,draw,25.0,124761
+fe30,fe30-x1101001001001011@exiles,qUber@exiles,Shard,hybrid,1,win,21.5,124761
+fe30,fe30-x1101101100100100@exiles,qUber@exiles,Meso,hybrid,0,win,18.8,124761
+fe30,fe30-x1101101100100100@exiles,qUber@exiles,Outreach,hybrid,1,win,17.9,124761
+fe30,fe30-x1101101100100100@exiles,qUber@exiles,Skaro,hybrid,0,loss,23.4,124761
+fe30,fe30-x1101101100100100@exiles,qUber@exiles,Amplus,hybrid,1,win,24.1,124761
+fe30,fe30-x1101101100100100@exiles,qUber@exiles,Bayrange,hybrid,0,loss,21.6,124761
+fe30,fe30-x1101101100100100@exiles,qUber@exiles,Gargantuan,hybrid,1,win,14.9,124761
+fe30,fe30-x1101101100100100@exiles,qUber@exiles,Riptide,hybrid,0,draw,25.0,124761
+fe30,fe30-x1101101100100100@exiles,qUber@exiles,Shard,hybrid,1,loss,23.6,124761
+fe30,fe30-x1110010000100111@exiles,qUber@exiles,Meso,hybrid,0,win,17.3,124761
+fe30,fe30-x1110010000100111@exiles,qUber@exiles,Outreach,hybrid,1,win,24.6,124761
+fe30,fe30-x1110010000100111@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0,124761
+fe30,fe30-x1110010000100111@exiles,qUber@exiles,Amplus,hybrid,1,win,24.8,124761
+fe30,fe30-x1110010000100111@exiles,qUber@exiles,Bayrange,hybrid,0,win,19.3,124761
+fe30,fe30-x1110010000100111@exiles,qUber@exiles,Gargantuan,hybrid,1,draw,25.0,124761
+fe30,fe30-x1110010000100111@exiles,qUber@exiles,Riptide,hybrid,0,draw,25.0,124761
+fe30,fe30-x1110010000100111@exiles,qUber@exiles,Shard,hybrid,1,win,16.4,124761
+fe30,fe30-x1110110101001000@exiles,qUber@exiles,Meso,hybrid,0,win,20.0,124761
+fe30,fe30-x1110110101001000@exiles,qUber@exiles,Outreach,hybrid,1,loss,19.4,124761
+fe30,fe30-x1110110101001000@exiles,qUber@exiles,Skaro,hybrid,0,draw,25.0,124761
+fe30,fe30-x1110110101001000@exiles,qUber@exiles,Amplus,hybrid,1,win,15.8,124761
+fe30,fe30-x1110110101001000@exiles,qUber@exiles,Bayrange,hybrid,0,draw,25.0,124761
+fe30,fe30-x1110110101001000@exiles,qUber@exiles,Gargantuan,hybrid,1,win,22.2,124761
+fe30,fe30-x1110110101001000@exiles,qUber@exiles,Riptide,hybrid,0,win,15.4,124761
+fe30,fe30-x1110110101001000@exiles,qUber@exiles,Shard,hybrid,1,loss,14.8,124761
+fe30,fe30-x1111011010010000@exiles,qUber@exiles,Meso,hybrid,1,loss,23.3,124761
+fe30,fe30-x1111011010010000@exiles,qUber@exiles,Outreach,hybrid,0,win,17.1,124761
+fe30,fe30-x1111011010010000@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe30,fe30-x1111011010010000@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe30,fe30-x1111011010010000@exiles,qUber@exiles,Bayrange,hybrid,1,win,15.5,124761
+fe30,fe30-x1111011010010000@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,18.2,124761
+fe30,fe30-x1111011010010000@exiles,qUber@exiles,Riptide,hybrid,1,loss,21.1,124761
+fe30,fe30-x1111011010010000@exiles,qUber@exiles,Shard,hybrid,0,win,15.6,124761
+fe30,fe30-x1111111111111111@exiles,qUber@exiles,Meso,hybrid,1,loss,12.1,124761
+fe30,fe30-x1111111111111111@exiles,qUber@exiles,Outreach,hybrid,0,win,17.8,124761
+fe30,fe30-x1111111111111111@exiles,qUber@exiles,Skaro,hybrid,1,draw,25.0,124761
+fe30,fe30-x1111111111111111@exiles,qUber@exiles,Amplus,hybrid,0,draw,25.0,124761
+fe30,fe30-x1111111111111111@exiles,qUber@exiles,Bayrange,hybrid,1,win,17.7,124761
+fe30,fe30-x1111111111111111@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,18.6,124761
+fe30,fe30-x1111111111111111@exiles,qUber@exiles,Riptide,hybrid,1,loss,18.0,124761
+fe30,fe30-x1111111111111111@exiles,qUber@exiles,Shard,hybrid,0,win,14.9,124761
+net2,net2-x00000000000,qUber,Canyon,land,0,win,12.4,124761
+net2,net2-x00000000000,qUber,Meso,hybrid,0,win,14.6,124761
+net2,net2-x00000000000,qUber,Skaro,hybrid,1,win,13.0,124761
+net2,net2-x00000000000,qUber,Outreach,hybrid,0,win,15.0,124761
+net2,net2-x00000000000,qUber,Pacific,hybrid,1,loss,14.1,124761
+net2,net2-x00000000000,qUber,Haze,land,1,win,17.3,124761
+net2,net2-x00000000000,qUber,Lost Temple,land,0,win,16.6,124761
+net2,net2-x00000000000,qUber,Threshold,land,1,win,15.6,124761
+net2,net2-x00001001011,qUber,Meso,hybrid,0,win,13.2,124761
+net2,net2-x00001001011,qUber,Skaro,hybrid,1,draw,25.0,124761
+net2,net2-x00001001011,qUber,Outreach,hybrid,0,win,15.1,124761
+net2,net2-x00001001011,qUber,Canyon,land,0,win,17.1,124761
+net2,net2-x00001001011,qUber,Pacific,hybrid,1,win,9.5,124761
+net2,net2-x00001001011,qUber,Haze,land,1,win,12.2,124761
+net2,net2-x00001001011,qUber,Lost Temple,land,0,win,16.2,124761
+net2,net2-x00001001011,qUber,Threshold,land,1,win,18.0,124761
+net2,net2-x00010010101,qUber,Meso,hybrid,1,loss,17.5,124761
+net2,net2-x00010010101,qUber,Skaro,hybrid,0,win,16.8,124761
+net2,net2-x00010010101,qUber,Outreach,hybrid,1,win,21.0,124761
+net2,net2-x00010010101,qUber,Pacific,hybrid,0,win,9.8,124761
+net2,net2-x00010010101,qUber,Canyon,land,1,draw,25.0,124761
+net2,net2-x00010010101,qUber,Haze,land,0,win,12.4,124761
+net2,net2-x00010010101,qUber,Lost Temple,land,1,win,15.6,124761
+net2,net2-x00010010101,qUber,Threshold,land,0,win,17.5,124761
+net2,net2-x00011011110,qUber,Meso,hybrid,1,win,19.5,124761
+net2,net2-x00011011110,qUber,Skaro,hybrid,0,win,23.6,124761
+net2,net2-x00011011110,qUber,Outreach,hybrid,1,loss,16.3,124761
+net2,net2-x00011011110,qUber,Pacific,hybrid,0,loss,19.6,124761
+net2,net2-x00011011110,qUber,Haze,land,0,win,14.1,124761
+net2,net2-x00011011110,qUber,Canyon,land,1,win,23.3,124761
+net2,net2-x00011011110,qUber,Lost Temple,land,1,win,11.8,124761
+net2,net2-x00011011110,qUber,Threshold,land,0,draw,25.0,124761
+net2,net2-x00100100110,qUber,Threshold,land,0,win,16.3,124761
+net2,net2-x00100100110,qUber,Meso,hybrid,1,draw,25.0,124761
+net2,net2-x00100100110,qUber,Skaro,hybrid,0,loss,22.7,124761
+net2,net2-x00100100110,qUber,Outreach,hybrid,1,draw,25.0,124761
+net2,net2-x00100100110,qUber,Pacific,hybrid,0,win,16.2,124761
+net2,net2-x00100100110,qUber,Haze,land,0,win,14.7,124761
+net2,net2-x00100100110,qUber,Canyon,land,1,draw,25.0,124761
+net2,net2-x00100100110,qUber,Lost Temple,land,1,win,15.7,124761
+net2,net2-x00101101101,qUber,Threshold,land,0,win,15.9,124761
+net2,net2-x00101101101,qUber,Meso,hybrid,1,loss,16.0,124761
+net2,net2-x00101101101,qUber,Skaro,hybrid,0,win,22.8,124761
+net2,net2-x00101101101,qUber,Outreach,hybrid,1,loss,22.6,124761
+net2,net2-x00101101101,qUber,Pacific,hybrid,0,loss,22.3,124761
+net2,net2-x00101101101,qUber,Haze,land,0,win,12.6,124761
+net2,net2-x00101101101,qUber,Canyon,land,1,draw,25.0,124761
+net2,net2-x00101101101,qUber,Lost Temple,land,1,loss,23.9,124761
+net2,net2-x00110110011,qUber,Threshold,land,1,win,15.7,124761
+net2,net2-x00110110011,qUber,Meso,hybrid,0,draw,25.0,124761
+net2,net2-x00110110011,qUber,Skaro,hybrid,1,draw,25.0,124761
+net2,net2-x00110110011,qUber,Outreach,hybrid,0,draw,25.0,124761
+net2,net2-x00110110011,qUber,Pacific,hybrid,1,win,20.8,124761
+net2,net2-x00110110011,qUber,Haze,land,1,win,9.3,124761
+net2,net2-x00110110011,qUber,Canyon,land,0,win,15.1,124761
+net2,net2-x00110110011,qUber,Lost Temple,land,0,win,13.8,124761
+net2,net2-x00111111000,qUber,Threshold,land,1,win,16.4,124761
+net2,net2-x00111111000,qUber,Meso,hybrid,0,draw,25.0,124761
+net2,net2-x00111111000,qUber,Skaro,hybrid,1,draw,25.0,124761
+net2,net2-x00111111000,qUber,Outreach,hybrid,0,win,12.3,124761
+net2,net2-x00111111000,qUber,Pacific,hybrid,1,win,16.0,124761
+net2,net2-x00111111000,qUber,Haze,land,1,win,12.8,124761
+net2,net2-x00111111000,qUber,Lost Temple,land,0,win,13.2,124761
+net2,net2-x00111111000,qUber,Canyon,land,0,win,14.6,124761
+net2,net2-x01000111000,qUber,Threshold,land,0,win,21.3,124761
+net2,net2-x01000111000,qUber,Meso,hybrid,1,win,17.7,124761
+net2,net2-x01000111000,qUber,Skaro,hybrid,0,win,18.6,124761
+net2,net2-x01000111000,qUber,Outreach,hybrid,1,loss,22.5,124761
+net2,net2-x01000111000,qUber,Pacific,hybrid,0,win,8.6,124761
+net2,net2-x01000111000,qUber,Haze,land,0,win,14.1,124761
+net2,net2-x01000111000,qUber,Lost Temple,land,1,win,14.2,124761
+net2,net2-x01000111000,qUber,Canyon,land,1,draw,25.0,124761
+net2,net2-x01001110011,qUber,Threshold,land,0,win,15.0,124761
+net2,net2-x01001110011,qUber,Meso,hybrid,1,loss,13.9,124761
+net2,net2-x01001110011,qUber,Skaro,hybrid,0,draw,25.0,124761
+net2,net2-x01001110011,qUber,Outreach,hybrid,1,win,13.0,124761
+net2,net2-x01001110011,qUber,Pacific,hybrid,0,win,10.8,124761
+net2,net2-x01001110011,qUber,Haze,land,0,win,18.6,124761
+net2,net2-x01001110011,qUber,Lost Temple,land,1,win,12.6,124761
+net2,net2-x01001110011,qUber,Canyon,land,1,loss,20.1,124761
+net2,net2-x01010101101,qUber,Threshold,land,1,draw,25.0,124761
+net2,net2-x01010101101,qUber,Canyon,land,0,win,15.7,124761
+net2,net2-x01010101101,qUber,Meso,hybrid,0,win,12.6,124761
+net2,net2-x01010101101,qUber,Skaro,hybrid,1,loss,22.2,124761
+net2,net2-x01010101101,qUber,Outreach,hybrid,0,void,,124761
+net2,net2-x01010101101,qUber,Pacific,hybrid,1,win,14.4,124761
+net2,net2-x01010101101,qUber,Haze,land,1,win,18.5,124761
+net2,net2-x01010101101,qUber,Lost Temple,land,0,win,12.5,124761
+net2,net2-x01011100110,qUber,Threshold,land,1,win,13.9,124761
+net2,net2-x01011100110,qUber,Canyon,land,0,win,14.7,124761
+net2,net2-x01011100110,qUber,Meso,hybrid,0,win,24.4,124761
+net2,net2-x01011100110,qUber,Skaro,hybrid,1,win,22.1,124761
+net2,net2-x01011100110,qUber,Outreach,hybrid,0,win,22.3,124761
+net2,net2-x01011100110,qUber,Pacific,hybrid,1,loss,15.5,124761
+net2,net2-x01011100110,qUber,Haze,land,1,win,16.4,124761
+net2,net2-x01011100110,qUber,Lost Temple,land,0,win,17.9,124761
+net2,net2-x01100011110,qUber,Threshold,land,1,win,21.1,124761
+net2,net2-x01100011110,qUber,Canyon,land,0,win,20.0,124761
+net2,net2-x01100011110,qUber,Meso,hybrid,0,win,13.5,124761
+net2,net2-x01100011110,qUber,Skaro,hybrid,1,draw,25.0,124761
+net2,net2-x01100011110,qUber,Outreach,hybrid,0,win,15.1,124761
+net2,net2-x01100011110,qUber,Pacific,hybrid,1,win,8.6,124761
+net2,net2-x01100011110,qUber,Haze,land,1,win,11.7,124761
+net2,net2-x01100011110,qUber,Lost Temple,land,0,draw,25.0,124761
+net2,net2-x01101010101,qUber,Threshold,land,1,win,14.9,124761
+net2,net2-x01101010101,qUber,Canyon,land,0,win,17.1,124761
+net2,net2-x01101010101,qUber,Meso,hybrid,0,win,14.2,124761
+net2,net2-x01101010101,qUber,Skaro,hybrid,1,loss,22.5,124761
+net2,net2-x01101010101,qUber,Outreach,hybrid,0,win,17.3,124761
+net2,net2-x01101010101,qUber,Pacific,hybrid,1,loss,22.8,124761
+net2,net2-x01101010101,qUber,Haze,land,1,win,15.5,124761
+net2,net2-x01101010101,qUber,Lost Temple,land,0,win,18.4,124761
+net2,net2-x01110001011,qUber,Threshold,land,0,win,21.3,124761
+net2,net2-x01110001011,qUber,Meso,hybrid,1,draw,25.0,124761
+net2,net2-x01110001011,qUber,Canyon,land,1,win,16.6,124761
+net2,net2-x01110001011,qUber,Skaro,hybrid,0,win,13.2,124761
+net2,net2-x01110001011,qUber,Outreach,hybrid,1,loss,17.6,124761
+net2,net2-x01110001011,qUber,Pacific,hybrid,0,win,7.5,124761
+net2,net2-x01110001011,qUber,Haze,land,0,win,16.9,124761
+net2,net2-x01110001011,qUber,Lost Temple,land,1,win,12.8,124761
+net2,net2-x01111000000,qUber,Threshold,land,0,win,13.1,124761
+net2,net2-x01111000000,qUber,Meso,hybrid,1,loss,16.9,124761
+net2,net2-x01111000000,qUber,Canyon,land,1,win,15.2,124761
+net2,net2-x01111000000,qUber,Skaro,hybrid,0,win,25.0,124761
+net2,net2-x01111000000,qUber,Outreach,hybrid,1,draw,25.0,124761
+net2,net2-x01111000000,qUber,Pacific,hybrid,0,win,16.7,124761
+net2,net2-x01111000000,qUber,Haze,land,0,win,12.5,124761
+net2,net2-x01111000000,qUber,Lost Temple,land,1,win,16.5,124761
+net2,net2-x10000111111,qUber,Threshold,land,0,draw,25.0,124761
+net2,net2-x10000111111,qUber,Meso,hybrid,1,loss,11.4,124761
+net2,net2-x10000111111,qUber,Canyon,land,1,win,20.4,124761
+net2,net2-x10000111111,qUber,Skaro,hybrid,0,win,23.8,124761
+net2,net2-x10000111111,qUber,Outreach,hybrid,1,win,16.4,124761
+net2,net2-x10000111111,qUber,Pacific,hybrid,0,win,17.7,124761
+net2,net2-x10000111111,qUber,Haze,land,0,win,14.5,124761
+net2,net2-x10000111111,qUber,Lost Temple,land,1,win,13.9,124761
+net2,net2-x10001110100,qUber,Threshold,land,0,win,18.0,124761
+net2,net2-x10001110100,qUber,Meso,hybrid,1,loss,17.9,124761
+net2,net2-x10001110100,qUber,Skaro,hybrid,0,draw,25.0,124761
+net2,net2-x10001110100,qUber,Canyon,land,1,draw,25.0,124761
+net2,net2-x10001110100,qUber,Outreach,hybrid,1,win,15.8,124761
+net2,net2-x10001110100,qUber,Pacific,hybrid,0,win,10.3,124761
+net2,net2-x10001110100,qUber,Haze,land,0,win,12.8,124761
+net2,net2-x10001110100,qUber,Lost Temple,land,1,win,11.9,124761
+net2,net2-x10010101010,qUber,Threshold,land,1,loss,20.7,124761
+net2,net2-x10010101010,qUber,Meso,hybrid,0,win,13.2,124761
+net2,net2-x10010101010,qUber,Skaro,hybrid,1,win,18.7,124761
+net2,net2-x10010101010,qUber,Canyon,land,0,win,13.3,124761
+net2,net2-x10010101010,qUber,Outreach,hybrid,0,draw,25.0,124761
+net2,net2-x10010101010,qUber,Pacific,hybrid,1,win,10.2,124761
+net2,net2-x10010101010,qUber,Haze,land,1,win,13.5,124761
+net2,net2-x10010101010,qUber,Lost Temple,land,0,win,14.3,124761
+net2,net2-x10011100001,qUber,Threshold,land,1,win,16.2,124761
+net2,net2-x10011100001,qUber,Meso,hybrid,0,win,12.3,124761
+net2,net2-x10011100001,qUber,Skaro,hybrid,1,win,24.6,124761
+net2,net2-x10011100001,qUber,Canyon,land,0,draw,25.0,124761
+net2,net2-x10011100001,qUber,Outreach,hybrid,0,win,14.9,124761
+net2,net2-x10011100001,qUber,Pacific,hybrid,1,win,9.6,124761
+net2,net2-x10011100001,qUber,Haze,land,1,win,11.4,124761
+net2,net2-x10011100001,qUber,Lost Temple,land,0,win,15.6,124761
+net2,net2-x10100011001,qUber,Threshold,land,1,win,17.1,124761
+net2,net2-x10100011001,qUber,Meso,hybrid,0,win,25.0,124761
+net2,net2-x10100011001,qUber,Skaro,hybrid,1,win,12.2,124761
+net2,net2-x10100011001,qUber,Canyon,land,0,win,14.5,124761
+net2,net2-x10100011001,qUber,Outreach,hybrid,0,win,17.4,124761
+net2,net2-x10100011001,qUber,Pacific,hybrid,1,win,14.3,124761
+net2,net2-x10100011001,qUber,Haze,land,1,win,12.3,124761
+net2,net2-x10100011001,qUber,Lost Temple,land,0,win,10.3,124761
+net2,net2-x10101010010,qUber,Threshold,land,1,win,17.1,124761
+net2,net2-x10101010010,qUber,Meso,hybrid,0,win,12.9,124761
+net2,net2-x10101010010,qUber,Skaro,hybrid,1,draw,25.0,124761
+net2,net2-x10101010010,qUber,Outreach,hybrid,0,win,19.2,124761
+net2,net2-x10101010010,qUber,Canyon,land,0,win,18.4,124761
+net2,net2-x10101010010,qUber,Pacific,hybrid,1,win,7.2,124761
+net2,net2-x10101010010,qUber,Haze,land,1,loss,17.8,124761
+net2,net2-x10101010010,qUber,Lost Temple,land,0,win,14.3,124761
+net2,net2-x10110001100,qUber,Threshold,land,0,win,16.6,124761
+net2,net2-x10110001100,qUber,Meso,hybrid,1,draw,25.0,124761
+net2,net2-x10110001100,qUber,Skaro,hybrid,0,draw,25.0,124761
+net2,net2-x10110001100,qUber,Outreach,hybrid,1,draw,25.0,124761
+net2,net2-x10110001100,qUber,Canyon,land,1,win,17.0,124761
+net2,net2-x10110001100,qUber,Pacific,hybrid,0,loss,18.5,124761
+net2,net2-x10110001100,qUber,Haze,land,0,win,12.1,124761
+net2,net2-x10110001100,qUber,Lost Temple,land,1,draw,25.0,124761
+net2,net2-x10111000111,qUber,Threshold,land,0,win,16.7,124761
+net2,net2-x10111000111,qUber,Meso,hybrid,1,win,14.8,124761
+net2,net2-x10111000111,qUber,Skaro,hybrid,0,win,20.2,124761
+net2,net2-x10111000111,qUber,Outreach,hybrid,1,win,22.2,124761
+net2,net2-x10111000111,qUber,Canyon,land,1,win,18.8,124761
+net2,net2-x10111000111,qUber,Pacific,hybrid,0,draw,25.0,124761
+net2,net2-x10111000111,qUber,Haze,land,0,win,13.7,124761
+net2,net2-x10111000111,qUber,Lost Temple,land,1,win,16.3,124761
+net2,net2-x11000000111,qUber,Threshold,land,1,win,19.2,124761
+net2,net2-x11000000111,qUber,Meso,hybrid,0,win,12.5,124761
+net2,net2-x11000000111,qUber,Skaro,hybrid,1,win,23.7,124761
+net2,net2-x11000000111,qUber,Outreach,hybrid,0,win,16.5,124761
+net2,net2-x11000000111,qUber,Pacific,hybrid,1,win,7.0,124761
+net2,net2-x11000000111,qUber,Canyon,land,0,win,13.5,124761
+net2,net2-x11000000111,qUber,Haze,land,1,win,13.2,124761
+net2,net2-x11000000111,qUber,Lost Temple,land,0,win,19.3,124761
+net2,net2-x11001001100,qUber,Threshold,land,1,win,16.4,124761
+net2,net2-x11001001100,qUber,Meso,hybrid,0,win,19.1,124761
+net2,net2-x11001001100,qUber,Skaro,hybrid,1,draw,25.0,124761
+net2,net2-x11001001100,qUber,Outreach,hybrid,0,draw,25.0,124761
+net2,net2-x11001001100,qUber,Pacific,hybrid,1,win,11.7,124761
+net2,net2-x11001001100,qUber,Canyon,land,0,win,16.4,124761
+net2,net2-x11001001100,qUber,Haze,land,1,win,13.8,124761
+net2,net2-x11001001100,qUber,Lost Temple,land,0,win,15.0,124761
+net2,net2-x11010010010,qUber,Threshold,land,0,win,18.9,124761
+net2,net2-x11010010010,qUber,Meso,hybrid,1,loss,23.5,124761
+net2,net2-x11010010010,qUber,Skaro,hybrid,0,win,19.7,124761
+net2,net2-x11010010010,qUber,Outreach,hybrid,1,draw,25.0,124761
+net2,net2-x11010010010,qUber,Pacific,hybrid,0,loss,24.4,124761
+net2,net2-x11010010010,qUber,Canyon,land,1,win,19.9,124761
+net2,net2-x11010010010,qUber,Haze,land,0,win,12.1,124761
+net2,net2-x11010010010,qUber,Lost Temple,land,1,win,22.8,124761
+net2,net2-x11011011001,qUber,Threshold,land,0,draw,25.0,124761
+net2,net2-x11011011001,qUber,Meso,hybrid,1,loss,24.5,124761
+net2,net2-x11011011001,qUber,Skaro,hybrid,0,win,15.9,124761
+net2,net2-x11011011001,qUber,Outreach,hybrid,1,win,13.9,124761
+net2,net2-x11011011001,qUber,Pacific,hybrid,0,loss,18.3,124761
+net2,net2-x11011011001,qUber,Canyon,land,1,win,19.8,124761
+net2,net2-x11011011001,qUber,Haze,land,0,win,11.4,124761
+net2,net2-x11011011001,qUber,Lost Temple,land,1,win,17.3,124761
+net2,net2-x11100100001,qUber,Threshold,land,0,win,14.2,124761
+net2,net2-x11100100001,qUber,Meso,hybrid,1,loss,19.8,124761
+net2,net2-x11100100001,qUber,Skaro,hybrid,0,win,20.9,124761
+net2,net2-x11100100001,qUber,Outreach,hybrid,1,win,14.7,124761
+net2,net2-x11100100001,qUber,Pacific,hybrid,0,win,7.7,124761
+net2,net2-x11100100001,qUber,Canyon,land,1,win,20.9,124761
+net2,net2-x11100100001,qUber,Haze,land,0,win,19.6,124761
+net2,net2-x11100100001,qUber,Lost Temple,land,1,win,15.4,124761
+net2,net2-x11101101010,qUber,Threshold,land,0,win,15.8,124761
+net2,net2-x11101101010,qUber,Meso,hybrid,1,loss,20.8,124761
+net2,net2-x11101101010,qUber,Skaro,hybrid,0,draw,25.0,124761
+net2,net2-x11101101010,qUber,Outreach,hybrid,1,draw,25.0,124761
+net2,net2-x11101101010,qUber,Pacific,hybrid,0,win,15.3,124761
+net2,net2-x11101101010,qUber,Canyon,land,1,draw,25.0,124761
+net2,net2-x11101101010,qUber,Haze,land,0,win,15.9,124761
+net2,net2-x11101101010,qUber,Lost Temple,land,1,draw,25.0,124761
+net2,net2-x11110110100,qUber,Threshold,land,1,win,16.4,124761
+net2,net2-x11110110100,qUber,Meso,hybrid,0,win,13.7,124761
+net2,net2-x11110110100,qUber,Skaro,hybrid,1,win,20.8,124761
+net2,net2-x11110110100,qUber,Outreach,hybrid,0,draw,25.0,124761
+net2,net2-x11110110100,qUber,Pacific,hybrid,1,loss,16.9,124761
+net2,net2-x11110110100,qUber,Canyon,land,0,win,15.6,124761
+net2,net2-x11110110100,qUber,Haze,land,1,win,16.4,124761
+net2,net2-x11110110100,qUber,Lost Temple,land,0,win,15.9,124761
+net2,net2-x11111111111,qUber,Threshold,land,1,win,12.3,124761
+net2,net2-x11111111111,qUber,Meso,hybrid,0,win,15.9,124761
+net2,net2-x11111111111,qUber,Skaro,hybrid,1,loss,22.1,124761
+net2,net2-x11111111111,qUber,Outreach,hybrid,0,win,15.9,124761
+net2,net2-x11111111111,qUber,Pacific,hybrid,1,win,6.6,124761
+net2,net2-x11111111111,qUber,Canyon,land,0,win,14.0,124761
+net2,net2-x11111111111,qUber,Haze,land,1,win,22.7,124761
+net2,net2-x11111111111,qUber,Lost Temple,land,0,win,17.9,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Amplus,hybrid,0,win,27.6,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Amplus,hybrid,0,win,31.0,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Amplus,hybrid,1,loss,48.6,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Amplus,hybrid,1,loss,45.9,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Bayrange,hybrid,0,win,23.8,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Bayrange,hybrid,0,win,18.1,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Bayrange,hybrid,1,loss,29.0,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Bayrange,hybrid,1,win,16.2,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Clutch II,hybrid,0,win,17.0,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Clutch II,hybrid,0,win,22.6,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Clutch II,hybrid,1,loss,43.8,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Clutch II,hybrid,1,win,20.7,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,12.8,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Fractured Islands,hybrid,0,win,15.7,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Fractured Islands,hybrid,1,loss,34.4,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Fractured Islands,hybrid,1,win,20.6,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Gargantuan,hybrid,0,win,12.6,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,26.9,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Gargantuan,hybrid,1,loss,43.1,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Gargantuan,hybrid,1,win,20.4,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Kelvin,hybrid,0,win,26.2,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Kelvin,hybrid,0,win,20.1,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Kelvin,hybrid,1,win,19.9,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Kelvin,hybrid,1,win,31.6,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Meso,hybrid,0,win,18.5,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Meso,hybrid,0,win,35.2,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Meso,hybrid,1,loss,15.6,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Meso,hybrid,1,loss,29.2,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Outreach,hybrid,0,win,25.8,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Outreach,hybrid,0,loss,24.0,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Outreach,hybrid,1,win,18.3,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Outreach,hybrid,1,win,16.7,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Pacific,hybrid,0,win,18.9,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Pacific,hybrid,0,loss,33.8,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Pacific,hybrid,1,win,17.9,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Pacific,hybrid,1,win,14.4,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Riptide,hybrid,0,win,12.1,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Riptide,hybrid,0,win,14.2,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Riptide,hybrid,1,loss,18.7,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Riptide,hybrid,1,loss,18.5,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Shard,hybrid,0,win,16.9,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Shard,hybrid,0,win,17.4,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Shard,hybrid,1,loss,26.4,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Shard,hybrid,1,win,19.6,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Skaro,hybrid,0,win,28.0,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Skaro,hybrid,0,loss,17.4,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Skaro,hybrid,1,loss,43.4,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Skaro,hybrid,1,win,16.7,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Blitz,land,0,win,12.0,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Blitz,land,1,win,11.5,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Canyon,land,0,win,19.4,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Canyon,land,1,loss,58.2,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Castle,land,0,win,33.2,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Castle,land,1,win,18.5,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Centax-3,land,0,win,25.3,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Centax-3,land,1,win,19.9,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,City of Walkways,land,0,win,17.5,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,City of Walkways,land,1,win,13.0,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Complaint Department,land,0,win,18.0,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Complaint Department,land,1,win,14.2,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Demi-Mirum,land,0,win,12.4,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Demi-Mirum,land,1,win,9.0,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Devil's Causeway,land,0,loss,34.5,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Devil's Causeway,land,1,loss,31.6,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Fluviaat,land,0,win,18.9,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Fluviaat,land,1,win,19.3,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Fossil,land,0,loss,19.6,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Fossil,land,1,win,13.9,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Haze,land,0,win,13.5,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Haze,land,1,win,19.0,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Hyde,land,0,win,18.8,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Hyde,land,1,win,26.9,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Janus,land,0,win,15.0,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Janus,land,1,win,23.9,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Line,land,0,win,12.8,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Line,land,1,loss,34.6,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Lost Temple,land,0,win,15.8,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Lost Temple,land,1,win,18.3,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Maginot,land,0,win,19.6,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Maginot,land,1,win,17.7,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Moment,land,0,win,17.5,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Moment,land,1,win,15.6,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Rotunda,land,0,win,16.7,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Rotunda,land,1,win,30.8,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Spindel Range,land,0,win,19.4,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Spindel Range,land,1,win,16.6,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Tartarus,land,0,win,21.3,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Tartarus,land,1,win,22.6,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Threshold,land,0,win,15.0,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Threshold,land,1,win,16.1,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Tropics,land,0,win,21.9,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Tropics,land,1,win,26.8,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Turnpike,land,0,win,15.6,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Turnpike,land,1,loss,25.5,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Undergrowth,land,0,win,19.6,124761
+ms-a11-exiles-qUber-exiles,a11@exiles,qUber@exiles,Undergrowth,land,1,win,15.5,124761
+fl12,fl12-x000011@legion,qUber@legion,Basilica,orbital,0,loss,46.9,124761
+fl12,fl12-x000011@legion,qUber@legion,Duelist System,orbital,1,win,10.7,124761
+fl12,fl12-x000011@legion,qUber@legion,EVAK-TWO,orbital,1,draw,60.0,124761
+fl12,fl12-x000011@legion,qUber@legion,Hemlock,orbital,0,win,18.8,124761
+fl12,fl12-x000011@legion,qUber@legion,Roc,orbital,1,win,17.4,124761
+fl12,fl12-x000011@legion,qUber@legion,EVAK,orbital,0,win,17.5,124761
+fl12,fl12-x000011@legion,qUber@legion,Experiencia,orbital,1,loss,24.4,124761
+fl12,fl12-x000011@legion,qUber@legion,Scarred Sands,orbital,0,loss,50.2,124761
+fl12,fl12-x000110@legion,qUber@legion,Duelist System,orbital,0,loss,21.9,124761
+fl12,fl12-x000110@legion,qUber@legion,EVAK-TWO,orbital,0,loss,25.6,124761
+fl12,fl12-x000110@legion,qUber@legion,Basilica,orbital,1,win,14.0,124761
+fl12,fl12-x000110@legion,qUber@legion,Hemlock,orbital,1,win,20.6,124761
+fl12,fl12-x000110@legion,qUber@legion,Roc,orbital,0,loss,39.6,124761
+fl12,fl12-x000110@legion,qUber@legion,EVAK,orbital,1,win,14.9,124761
+fl12,fl12-x000110@legion,qUber@legion,Experiencia,orbital,0,win,22.8,124761
+fl12,fl12-x000110@legion,qUber@legion,Scarred Sands,orbital,1,win,12.9,124761
+fl12,fl12-x001000@legion,qUber@legion,Duelist System,orbital,0,win,19.9,124761
+fl12,fl12-x001000@legion,qUber@legion,EVAK-TWO,orbital,0,loss,38.2,124761
+fl12,fl12-x001000@legion,qUber@legion,Basilica,orbital,1,win,26.5,124761
+fl12,fl12-x001000@legion,qUber@legion,Hemlock,orbital,1,win,26.9,124761
+fl12,fl12-x001000@legion,qUber@legion,Roc,orbital,0,win,25.3,124761
+fl12,fl12-x001000@legion,qUber@legion,EVAK,orbital,1,win,25.1,124761
+fl12,fl12-x001000@legion,qUber@legion,Experiencia,orbital,0,win,17.5,124761
+fl12,fl12-x001000@legion,qUber@legion,Scarred Sands,orbital,1,win,19.1,124761
+fl12,fl12-x001101@legion,qUber@legion,Duelist System,orbital,1,win,17.3,124761
+fl12,fl12-x001101@legion,qUber@legion,EVAK-TWO,orbital,1,loss,39.7,124761
+fl12,fl12-x001101@legion,qUber@legion,Hemlock,orbital,0,win,16.7,124761
+fl12,fl12-x001101@legion,qUber@legion,Basilica,orbital,0,win,11.6,124761
+fl12,fl12-x001101@legion,qUber@legion,Roc,orbital,1,win,16.2,124761
+fl12,fl12-x001101@legion,qUber@legion,EVAK,orbital,0,win,44.5,124761
+fl12,fl12-x001101@legion,qUber@legion,Experiencia,orbital,1,win,40.0,124761
+fl12,fl12-x001101@legion,qUber@legion,Scarred Sands,orbital,0,win,17.8,124761
+fl12,fl12-x010000@legion,qUber@legion,Scarred Sands,orbital,1,win,18.6,124761
+fl12,fl12-x010000@legion,qUber@legion,Duelist System,orbital,0,win,19.0,124761
+fl12,fl12-x010000@legion,qUber@legion,EVAK-TWO,orbital,0,win,16.8,124761
+fl12,fl12-x010000@legion,qUber@legion,Hemlock,orbital,1,loss,53.6,124761
+fl12,fl12-x010000@legion,qUber@legion,Basilica,orbital,1,loss,51.2,124761
+fl12,fl12-x010000@legion,qUber@legion,Roc,orbital,0,win,16.6,124761
+fl12,fl12-x010000@legion,qUber@legion,EVAK,orbital,1,win,19.3,124761
+fl12,fl12-x010000@legion,qUber@legion,Experiencia,orbital,0,draw,60.0,124761
+fl12,fl12-x010101@legion,qUber@legion,Scarred Sands,orbital,0,win,18.4,124761
+fl12,fl12-x010101@legion,qUber@legion,Duelist System,orbital,1,win,12.9,124761
+fl12,fl12-x010101@legion,qUber@legion,EVAK-TWO,orbital,1,loss,23.7,124761
+fl12,fl12-x010101@legion,qUber@legion,Hemlock,orbital,0,loss,59.8,124761
+fl12,fl12-x010101@legion,qUber@legion,Roc,orbital,1,win,23.5,124761
+fl12,fl12-x010101@legion,qUber@legion,Basilica,orbital,0,win,22.3,124761
+fl12,fl12-x010101@legion,qUber@legion,EVAK,orbital,0,loss,53.5,124761
+fl12,fl12-x010101@legion,qUber@legion,Experiencia,orbital,1,loss,30.4,124761
+fl12,fl12-x011011@legion,qUber@legion,Scarred Sands,orbital,0,win,18.2,124761
+fl12,fl12-x011011@legion,qUber@legion,Duelist System,orbital,1,win,33.1,124761
+fl12,fl12-x011011@legion,qUber@legion,EVAK-TWO,orbital,1,win,59.7,124761
+fl12,fl12-x011011@legion,qUber@legion,Hemlock,orbital,0,win,20.9,124761
+fl12,fl12-x011011@legion,qUber@legion,Roc,orbital,1,win,26.9,124761
+fl12,fl12-x011011@legion,qUber@legion,Basilica,orbital,0,win,12.1,124761
+fl12,fl12-x011011@legion,qUber@legion,EVAK,orbital,0,draw,60.0,124761
+fl12,fl12-x011011@legion,qUber@legion,Experiencia,orbital,1,loss,43.0,124761
+fl12,fl12-x011110@legion,qUber@legion,Scarred Sands,orbital,1,win,16.9,124761
+fl12,fl12-x011110@legion,qUber@legion,Duelist System,orbital,0,win,20.1,124761
+fl12,fl12-x011110@legion,qUber@legion,EVAK-TWO,orbital,0,draw,60.0,124761
+fl12,fl12-x011110@legion,qUber@legion,Hemlock,orbital,1,win,18.3,124761
+fl12,fl12-x011110@legion,qUber@legion,Roc,orbital,0,win,12.1,124761
+fl12,fl12-x011110@legion,qUber@legion,EVAK,orbital,1,win,24.0,124761
+fl12,fl12-x011110@legion,qUber@legion,Basilica,orbital,1,loss,46.8,124761
+fl12,fl12-x011110@legion,qUber@legion,Experiencia,orbital,0,win,17.7,124761
+fl12,fl12-x100001@legion,qUber@legion,Scarred Sands,orbital,1,draw,60.0,124761
+fl12,fl12-x100001@legion,qUber@legion,Duelist System,orbital,0,loss,24.2,124761
+fl12,fl12-x100001@legion,qUber@legion,EVAK-TWO,orbital,0,draw,60.0,124761
+fl12,fl12-x100001@legion,qUber@legion,Hemlock,orbital,1,win,17.8,124761
+fl12,fl12-x100001@legion,qUber@legion,Roc,orbital,0,win,21.5,124761
+fl12,fl12-x100001@legion,qUber@legion,EVAK,orbital,1,loss,24.6,124761
+fl12,fl12-x100001@legion,qUber@legion,Experiencia,orbital,0,loss,32.8,124761
+fl12,fl12-x100001@legion,qUber@legion,Basilica,orbital,1,win,19.8,124761
+fl12,fl12-x100100@legion,qUber@legion,Scarred Sands,orbital,0,win,10.0,124761
+fl12,fl12-x100100@legion,qUber@legion,Duelist System,orbital,1,win,22.1,124761
+fl12,fl12-x100100@legion,qUber@legion,EVAK-TWO,orbital,1,win,31.8,124761
+fl12,fl12-x100100@legion,qUber@legion,Hemlock,orbital,0,win,16.2,124761
+fl12,fl12-x100100@legion,qUber@legion,Roc,orbital,1,win,20.0,124761
+fl12,fl12-x100100@legion,qUber@legion,EVAK,orbital,0,win,12.3,124761
+fl12,fl12-x100100@legion,qUber@legion,Experiencia,orbital,1,win,21.1,124761
+fl12,fl12-x100100@legion,qUber@legion,Basilica,orbital,0,win,47.4,124761
+fl12,fl12-x101010@legion,qUber@legion,Scarred Sands,orbital,0,win,28.4,124761
+fl12,fl12-x101010@legion,qUber@legion,Basilica,orbital,0,win,17.6,124761
+fl12,fl12-x101010@legion,qUber@legion,Duelist System,orbital,1,loss,21.4,124761
+fl12,fl12-x101010@legion,qUber@legion,EVAK-TWO,orbital,1,win,52.5,124761
+fl12,fl12-x101010@legion,qUber@legion,Hemlock,orbital,0,win,24.7,124761
+fl12,fl12-x101010@legion,qUber@legion,Roc,orbital,1,win,20.9,124761
+fl12,fl12-x101010@legion,qUber@legion,EVAK,orbital,0,win,16.9,124761
+fl12,fl12-x101010@legion,qUber@legion,Experiencia,orbital,1,loss,24.4,124761
+fl12,fl12-x101111@legion,qUber@legion,Scarred Sands,orbital,1,loss,48.5,124761
+fl12,fl12-x101111@legion,qUber@legion,Basilica,orbital,1,win,14.2,124761
+fl12,fl12-x101111@legion,qUber@legion,Duelist System,orbital,0,loss,18.5,124761
+fl12,fl12-x101111@legion,qUber@legion,EVAK-TWO,orbital,0,loss,28.1,124761
+fl12,fl12-x101111@legion,qUber@legion,Hemlock,orbital,1,win,14.6,124761
+fl12,fl12-x101111@legion,qUber@legion,Roc,orbital,0,win,39.4,124761
+fl12,fl12-x101111@legion,qUber@legion,EVAK,orbital,1,loss,23.4,124761
+fl12,fl12-x101111@legion,qUber@legion,Experiencia,orbital,0,win,18.8,124761
+fl12,fl12-x110010@legion,qUber@legion,Scarred Sands,orbital,0,win,17.9,124761
+fl12,fl12-x110010@legion,qUber@legion,Duelist System,orbital,1,win,16.9,124761
+fl12,fl12-x110010@legion,qUber@legion,Basilica,orbital,0,win,16.8,124761
+fl12,fl12-x110010@legion,qUber@legion,EVAK-TWO,orbital,1,draw,60.0,124761
+fl12,fl12-x110010@legion,qUber@legion,Hemlock,orbital,0,loss,24.4,124761
+fl12,fl12-x110010@legion,qUber@legion,Roc,orbital,1,win,14.1,124761
+fl12,fl12-x110010@legion,qUber@legion,EVAK,orbital,0,win,16.6,124761
+fl12,fl12-x110010@legion,qUber@legion,Experiencia,orbital,1,loss,54.5,124761
+fl12,fl12-x110111@legion,qUber@legion,Scarred Sands,orbital,1,draw,60.0,124761
+fl12,fl12-x110111@legion,qUber@legion,Duelist System,orbital,0,win,17.0,124761
+fl12,fl12-x110111@legion,qUber@legion,Basilica,orbital,1,win,11.8,124761
+fl12,fl12-x110111@legion,qUber@legion,EVAK-TWO,orbital,0,win,18.4,124761
+fl12,fl12-x110111@legion,qUber@legion,Hemlock,orbital,1,win,26.2,124761
+fl12,fl12-x110111@legion,qUber@legion,Roc,orbital,0,win,19.1,124761
+fl12,fl12-x110111@legion,qUber@legion,EVAK,orbital,1,win,17.5,124761
+fl12,fl12-x110111@legion,qUber@legion,Experiencia,orbital,0,loss,46.7,124761
+fl12,fl12-x111001@legion,qUber@legion,Scarred Sands,orbital,1,win,20.2,124761
+fl12,fl12-x111001@legion,qUber@legion,Duelist System,orbital,0,loss,15.3,124761
+fl12,fl12-x111001@legion,qUber@legion,Basilica,orbital,1,win,19.0,124761
+fl12,fl12-x111001@legion,qUber@legion,EVAK-TWO,orbital,0,win,25.4,124761
+fl12,fl12-x111001@legion,qUber@legion,Hemlock,orbital,1,win,19.4,124761
+fl12,fl12-x111001@legion,qUber@legion,Roc,orbital,0,win,15.8,124761
+fl12,fl12-x111001@legion,qUber@legion,EVAK,orbital,1,win,16.7,124761
+fl12,fl12-x111001@legion,qUber@legion,Experiencia,orbital,0,win,34.7,124761
+fl12,fl12-x111100@legion,qUber@legion,Scarred Sands,orbital,0,win,17.6,124761
+fl12,fl12-x111100@legion,qUber@legion,Duelist System,orbital,1,loss,31.3,124761
+fl12,fl12-x111100@legion,qUber@legion,Basilica,orbital,0,loss,23.2,124761
+fl12,fl12-x111100@legion,qUber@legion,EVAK-TWO,orbital,1,win,39.5,124761
+fl12,fl12-x111100@legion,qUber@legion,Hemlock,orbital,0,win,23.1,124761
+fl12,fl12-x111100@legion,qUber@legion,Roc,orbital,1,win,19.1,124761
+fl12,fl12-x111100@legion,qUber@legion,EVAK,orbital,0,draw,60.0,124761
+fl12,fl12-x111100@legion,qUber@legion,Experiencia,orbital,1,win,19.7,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Basilica,orbital,0,win,51.9,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Basilica,orbital,0,win,30.7,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Basilica,orbital,0,win,48.9,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Basilica,orbital,1,loss,30.0,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Basilica,orbital,1,loss,36.9,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Basilica,orbital,1,win,52.0,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Duelist System,orbital,0,loss,14.5,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Duelist System,orbital,0,loss,30.7,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Duelist System,orbital,0,win,32.9,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Duelist System,orbital,1,loss,17.6,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Duelist System,orbital,1,win,42.5,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Duelist System,orbital,1,win,36.3,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,EVAK,orbital,0,win,23.0,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,EVAK,orbital,0,win,18.2,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,EVAK,orbital,0,loss,16.2,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,EVAK,orbital,1,loss,38.8,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,EVAK,orbital,1,loss,30.5,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,EVAK,orbital,1,win,16.5,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,EVAK-TWO,orbital,0,win,33.5,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,EVAK-TWO,orbital,0,win,36.9,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,EVAK-TWO,orbital,0,win,18.1,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,EVAK-TWO,orbital,1,loss,32.5,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,EVAK-TWO,orbital,1,win,56.7,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,EVAK-TWO,orbital,1,win,19.4,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Experiencia,orbital,0,loss,42.0,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Experiencia,orbital,0,win,19.4,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Experiencia,orbital,0,loss,31.9,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Experiencia,orbital,1,loss,43.4,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Experiencia,orbital,1,loss,14.5,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Experiencia,orbital,1,win,24.5,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Hemlock,orbital,0,win,22.2,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Hemlock,orbital,0,win,26.7,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Hemlock,orbital,0,loss,31.2,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Hemlock,orbital,1,loss,22.4,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Hemlock,orbital,1,win,23.0,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Hemlock,orbital,1,win,30.9,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Roc,orbital,0,win,21.5,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Roc,orbital,0,win,17.7,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Roc,orbital,0,win,17.5,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Roc,orbital,1,draw,60.0,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Roc,orbital,1,loss,53.6,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Roc,orbital,1,draw,60.0,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Scarred Sands,orbital,0,loss,36.7,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Scarred Sands,orbital,0,win,23.7,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Scarred Sands,orbital,0,loss,52.7,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Scarred Sands,orbital,1,win,18.8,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Scarred Sands,orbital,1,win,30.5,124761
+ms-a12-exiles-qUber-exiles,a12@exiles,qUber@exiles,Scarred Sands,orbital,1,win,23.5,124761
