@@ -39,6 +39,11 @@ def won_room(params):
     return [[ONE_PLANET], [enemy_ratio(">=", params["won"])], [count(HOME_ARMY, "<", params["won_top"], False)]]
 
 
+def fighter_room(params):
+    """Both limits as condition groups. Any of them allows another land fighter"""
+    return [army_room(params) + room for room in won_room(params)]
+
+
 class Factories:
     def __init__(self, params):
         self.p = params
@@ -106,7 +111,7 @@ class Factories:
             make("Heavy Hands", key, 500, builders, [
                 [count(FABBERS_2, "<", hands)] + guns, [count(FABBERS_2, "<", 2 * hands), ratio(FABBERS_2, HEAVY_WORKS, "<", 1.5)] + guns], n=1),
             make("High Hands", "HwAirFab2", 500, AIR_2, [[count(FABBERS_2, "<", 2)]], n=1),
-            *([make("Beach Hands", "HwAirFab2", 510, AIR_2, [ruled(self.p) + [FREE_PLANET, count(AIR_FABBERS_2, "<", self.p["beach"])]], n=1)] if self.p["beach"] else []),
+            *([make("Beach Hands", "HwAirFab2", 510, AIR_2, [ruled(self.p) + [FREE_PLANET, count(AIR_FABBERS_2, "<", self.p["beach"])]], n=1)] if self.p["ferry"] and self.p["beach"] else []),
             make("Deep Hands", "HwShipFab2", 500, SHIP_2, [[count(FABBERS_2, "<", 2)]], n=1),
         ]
 
@@ -115,7 +120,7 @@ class Factories:
     def busy(self, groups):
         """At a quiet home land units stop at a guard, unless another planet can take them: their metal does more in orbit"""
         p = self.p
-        groups = [g + army_room(p) + room for g in groups for room in won_room(p)]
+        groups = [g + room for g in groups for room in fighter_room(p)]
         if not p["rest_army"]:
             return groups
         reasons = [[test] for test in (*awake(p), count(HOME_ARMY, "<", p["rest_army"], False), yes("OtherPlanetCanReceiveLandUnitAssistance"))]

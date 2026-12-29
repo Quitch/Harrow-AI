@@ -229,12 +229,14 @@ class Options(unittest.TestCase):
         for tag, faction in (("", ""), ("Lg", "Lg ")):
             self.assertEqual(["Hw%sAirFab2" % tag], fabbers[faction + "Beach"]["builders"])
             self.assertGreater(fabbers[faction + "Beach"]["priority"], fabbers[faction + "Ferry"]["priority"])
-            self.assertIn(enemy_ratio(">=", build.PARAMS["won"]), fabbers[faction + "Ferry"]["build_conditions"][0])
-            self.assertEqual(1, len(fabbers[faction + "Ferry"]["build_conditions"]))
+            unruled = [enemy_ratio(">=", build.PARAMS["won"]), count(HOME_ARMY.replace("Custom58", "Custom1") if tag else HOME_ARMY, "<", build.PARAMS["won_army"], False)]
+            self.assertEqual(unruled, [next(t for t in group if t in unruled) for group in fabbers[faction + "Ferry"]["build_conditions"]])
             self.assertIn(faction + "Beach Works", fabbers)
             self.assertIn(count("Fabber & Advanced & Mobile & Air", "<", 2), factories[faction + "Beach Hands"]["build_conditions"][0])
             self.assertNotIn(faction + "Tank Hands Crew", factories)
         self.assertNotIn("Beach", named(make()[1]))
+        grounded = make(beach="2", ferry="0")
+        self.assertFalse([name for part in grounded[1:3] for name in named(part) if "Beach" in name])
 
     def test_launchers_get_missiles_without_anti_nukes(self):
         rockets = [name for name in named(make(silo="8", anti="0", anti_all="0")[2]) if "Rocket" in name]
@@ -258,6 +260,10 @@ class Options(unittest.TestCase):
         plain, won = (named(make(quiet="0", **more)[2])["Leveler"]["build_conditions"] for more in ({}, {"won_top": "300"}))
         self.assertEqual(len(won), 3 * len(plain))
         self.assertEqual([group[-1] for group in won[:3]], [ONE_PLANET, enemy_ratio(">=", build.PARAMS["won"]), count(HOME_ARMY, "<", 300, False)])
+        own = named(make(races="bugs", won_top="300", army_top="700")[2])["Bg Belcher"]["build_conditions"]   # a unit that only the faction has
+        mine = HOME_ARMY.replace("Custom58", "Custom2")
+        self.assertTrue(all(count(mine, "<", 700, False) in group for group in own))
+        self.assertEqual([sum(test in group for group in own) for test in (ONE_PLANET, enemy_ratio(">=", build.PARAMS["won"]), count(mine, "<", 300, False))], [len(own) // 3] * 3)
 
     def test_launchers_wait_for_metal_and_for_each_other(self):
         tree = make(silo="3", silo_deep="20", salvo="3")
@@ -426,6 +432,10 @@ class Factions(unittest.TestCase):
         self.assertTrue(marked and all("EnemySurfacePresenceOnPlanet" in str(group) for group in marked))
         self.assertIn("Custom1", str(after["Crossing Rest"]["build_conditions"]))
         self.assertNotIn("Crossing Rest", named(make(races=ALL, cross_rest="12", **{**more, "legion.cross_in": "0"})[3]))
+        few = named(make(races=ALL, cross_rest="12", cross_n="2", **more)[3])
+        self.assertEqual({few[name]["instance_count"] for name in ("Crossing", "Crossing Now", "Crossing Rest")}, {2})
+        safe = {"cross_go": "0", **more}   # without the entry for help at once there's none to hold back
+        self.assertEqual(make(races=ALL, cross_rest="12", **safe)[3], make(races=ALL, **safe)[3])
 
     def test_early_raiders_leave_by_themselves(self):
         """Bombers in pairs, for one faction alone"""

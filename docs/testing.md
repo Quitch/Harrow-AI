@@ -327,7 +327,7 @@ With a faction, both sides play it:
 | e15 | Exiles | Q-Uber | Hybrid | 31-17 | 65% | Held |
 | a5 | Exiles | Q-Uber | Land | 36-9-1 of 46 | 79% | Held, on 124761. Two games had no result |
 | a5 | Exiles | Q-Uber | Hybrid | 25-22-1 | 53% | **Not held**, on 124761 |
-| a8 | Exiles | Q-Uber | Hybrid | 28-20 | 58% | **Not held**, on 124761 |
+| a8 | Exiles | Q-Uber | Hybrid | 27-19-2 | 58% | **Not held**, on 124761 |
 | a11 | Exiles | Q-Uber | Hybrid | 32-16 | 67% | Held, on 124761 |
 | a11 | Exiles | Q-Uber | Land | 42-6 | 88% | Held, on 124761 |
 | a12 | Exiles | Q-Uber | Orbital | 28-18-2 | 60% | Yes, 2026-12-29, by the exact minimum |
@@ -2381,7 +2381,7 @@ Harrow's lead in extractors at 360 s was 4.2 and 3.2, against 0.8 before, and at
 **Version e16** is e15 with its own trip for the orbital fabber. The review of [#28](https://github.com/Quitch/Harrow-AI/pull/28) found that the base game's trip waits for a second orbital fabber or an enemy army, and that the Exiles without a quiet home never build a second one. So their only orbital fabber would never have left a calm home.
 Since then a faction that borrows a builder gets its own entry wherever its settings differ, and the Commander's type marker tells which of the two applies (`part()` in `tools/races.py`). The tree with e16 is `a6`. Its only difference from `a5`, the tree with e15, is that trip and the test for the Commander in the base game's three entries, so on maps with one planet the two play alike, and `a5`'s Land and Hybrid games count for `a6`.
 
-**The Exiles on Hybrid maps, three milestones together** (e14, e15, and a5, 144 games against Q-Uber: 58%). The maps differ far more than the versions. What each side had built by 540 s, in thousands of metal (standing and lost):
+**The Exiles on Hybrid maps, three milestones together** (e14, e15, and a5, 144 games against Q-Uber: 60%). The maps differ far more than the versions. What each side had built by 540 s, in thousands of metal (standing and lost):
 
 | Map, 12 games each | Score | Land army | Ships | Fabbers lost |
 |---|---|---|---|---|
@@ -2451,7 +2451,7 @@ It gave **55%** over 256 games (none void), with Shard at 73%, Gargantuan 64%, M
 | **A tenth of submarines, not none** | `subs=0.1` | +6% | +0.12 | +11.7% |
 | Fewer power plants for each extractor | `pw_mex=0.7`, not 0.85 | +7% | +0.11 | +6.8% |
 | Fewer factories for each extractor | `fac_per_mex=0.25` | +5% | +0.03 | +5.1% |
-| Small groups leave a guard at home | `keep=4 att_min=4 band_max=6` | +3% | +0.08 | +6.4% |
+| Small groups of at most six, from eight units in the pool on, so that two or more stay | `keep=4 att_min=4 band_max=6` | +3% | +0.08 | +6.4% |
 | More naval factories from an enemy fleet of 0.4 of its own on, not 0.6 | `sea_r=0.4` | +2% | -0.03 | -0.7% |
 | More ships from an enemy fleet of 0.15 of its own on, not 0.3 | `lake_r=0.15` | +2% | +0.01 | -0.1% |
 | Fewer naval fabbers | `sea_fab=2` | +1% | +0.01 | -1.7% |
@@ -2884,6 +2884,8 @@ It gave **72%** over 128 games: 88 wins, 9 draws, and 31 losses, none void.
 - The landing party goes in if that score is at least one and a half standard errors above zero. The lead doesn't count for it.
 - Attack first stays in if that score is above zero.
 - The version that comes out plays the counted series if both series together put it at 70% or more.
+
+The review of [#33](https://github.com/Quitch/Harrow-AI/pull/33) changed `beach` in the generator while fl13 ran. As played, a transport with a tank fabber doesn't leave for an unsafe planet while the enemy is weak at home and fewer than 40 land fighters stand there. Now it does. The entry also asks for 80 extractors, so that hardly ever comes up, and the results count for both.
 
 ### Networks of Harrow's own
 

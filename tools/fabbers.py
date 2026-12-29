@@ -284,7 +284,7 @@ class Fabbers:
                 [RICH, NO_LAND, SEA, count(SEA_WORKS_2, "<", 1), count(SEA_WORKS, ">=", 1)],
                 [RICH, SEA, seen(SHIPS), self.sea_need(), count(SEA_WORKS_2, "<", 2), count(SEA_WORKS, ">=", 1)]]),
         ]
-        if p["beach"]:
+        if p["ferry"] and p["beach"]:
             works.append(entry("Beach Works", "HwAirWorks2", 905, MASTERS["HwAirWorks2"], [
                 self.ruling + [RICH, FREE_PLANET, count(PADS, ">=", 1), count(AIR_WORKS, ">=", 1), count(AIR_WORKS_2, "<", 1), place("HwAirWorks2")]], helpers=(2, 8),
                                shared="hw-works2-beach", placement=rules(buffer=5)))
@@ -371,7 +371,7 @@ class Fabbers:
             crew = ["HwAirFab"] if p["ferry_air"] == 1 else [*crew, "HwAirFab"]
         trips = [[FREE_PLANET] + ready + ([count_all(EXTRACTORS, ">=", p["ferry_safe"])] if p["ferry_safe"] else [])]
         if p["beach"]:   # while the land isn't won. One that hangs over an enemy's planet shuts it to the others
-            trips[0].append(enemy_ratio(">=", p["won"]))
+            trips = [trips[0] + [test] for test in (enemy_ratio(">=", p["won"]), count(HOME_ARMY, "<", p["won_army"], False))]
         elif p["ferry_won"]:   # the enemy has nowhere else to live, so it doesn't matter how many of them die there
             trips.append(self.ruling + [FREE_PLANET, count(ferry_crew(p), ">=", 1, False), pool(FERRIES, ">=", 1)])
         out = [entry("Ferry", None, 1000, crew, trips, n=p["ferry"], task="TransportToPlanet")]

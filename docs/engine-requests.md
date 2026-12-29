@@ -57,9 +57,9 @@ An entry about testing alone (R2) changes no AI's play, so the first and third r
 
 - **Limit:** a finished missile isn't counted by any unit test, and no platoon condition sees it (the developers' answer of 2026-12-25, [gap G45](documentation-gaps.md)).
 - **Cost:** an entry can't wait for a second missile, so one missile may go alone.
-- **Workaround:** the missile entry asks for two finished launchers. Both missiles then start and finish together, and the group fires both.
+- **Workaround:** the missile entry asks for two finished launchers. Both missiles then start and finish together, and the group fires both. It worked on the bench. Harrow has it as the option `salvo`, which is off, because launchers that wait for each other won no more games in series fl12.
 - **Request, if it's ever needed:** a test that counts loaded launchers.
-- **Place:** last, after the unit cap (#1499, #1774), because the workaround does the job.
+- **Place:** last, after the unit cap (#1499, #1774), because there is a workaround, and it won Harrow nothing.
 
 ### R4. No test for how long a game has run
 

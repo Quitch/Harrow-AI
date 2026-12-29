@@ -10,7 +10,7 @@ import shutil
 import sys
 
 from fabbers import HEAVY_LAND, Fabbers
-from factories import Factories, army_room, support
+from factories import Factories, fighter_room, support
 from nets import networks
 from platoons import Platoons
 from races import RACES, add
@@ -55,7 +55,7 @@ PARAMS = {
     "sky_sea": 0, "wing": 0,   # fighters to have before more air fabbers: where only aircraft and ships can expand, and anywhere
     "duel_n": 8, "duel": 1.0,   # against enemy aircraft: fighters to have first, and then for each bomber
     # attacks
-    # keep: small groups leave only while so many more fighters are in the pool, and band_max is the most that go together. Only units in the pool answer a threat at home
+    # keep: a small group forms only when so many more fighters than att_min are in the pool, and takes up to band_max of them. Only units in the pool answer a threat at home
     "keep": 0, "band_max": 30, "prowl": 0, "prowl_n": 2, "raid": 0, "raid_n": 2, "att_min": 3, "att_mid": 28, "att_big": 55, "beh_band": 1.2, "beh_host": 2.0, "close": "Close", "stand": 1, "flak_in": "Escort",
     # sizes_of is worked out: the group sizes (see SIZES) of the factions that have others than the base game's
     "sizes_of": {}, "rain": 20, "fleet_min": 2, "fleet_pool": 3, "lake": 0.1, "lake_r": 0.3,
@@ -211,7 +211,7 @@ def tree(params, factions):
             sys.exit("a setting for %s changes the platoons, and all factions share those" % race)
         if not (own["eyes"] and RACES[race]["units"].get("HwFirefly") or own["eyes_land"]):
             sys.exit("the %s would have no scouts, and an army that knows of no target never attacks" % race)
-        add(race, parts, units, fabbers, factories, shares(own["more"]), support(own), army_room(own))
+        add(race, parts, units, fabbers, factories, shares(own["more"]), support(own), fighter_room(own))
     return units, fabbers, factories, platoons, templates
 
 
