@@ -222,6 +222,20 @@ class Options(unittest.TestCase):
             self.assertFalse([t for t in new[-1] if t["test_type"] == "UnitCount"])
             self.assertIn("PlanetWithoutPresence", [t["test_type"] for t in new[-1]])
 
+    def test_a_landing_party_flies_and_no_land_fabber_goes_ahead_of_it(self):
+        """A transport with a land fabber may hang over the enemy's planet for good, and shut it"""
+        _, fabbers, factories, _, _ = make(beach="2", ferry_won="3", races="legion")
+        fabbers, factories = named(fabbers), named(factories)
+        for tag, faction in (("", ""), ("Lg", "Lg ")):
+            self.assertEqual(["Hw%sAirFab2" % tag], fabbers[faction + "Beach"]["builders"])
+            self.assertGreater(fabbers[faction + "Beach"]["priority"], fabbers[faction + "Ferry"]["priority"])
+            self.assertIn(enemy_ratio(">=", build.PARAMS["won"]), fabbers[faction + "Ferry"]["build_conditions"][0])
+            self.assertEqual(1, len(fabbers[faction + "Ferry"]["build_conditions"]))
+            self.assertIn(faction + "Beach Works", fabbers)
+            self.assertIn(count("Fabber & Advanced & Mobile & Air", "<", 2), factories[faction + "Beach Hands"]["build_conditions"][0])
+            self.assertNotIn(faction + "Tank Hands Crew", factories)
+        self.assertNotIn("Beach", named(make()[1]))
+
     def test_launchers_get_missiles_without_anti_nukes(self):
         rockets = [name for name in named(make(silo="8", anti="0", anti_all="0")[2]) if "Rocket" in name]
         self.assertEqual(rockets, ["Rocket"])

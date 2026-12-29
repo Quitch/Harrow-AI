@@ -1,6 +1,6 @@
 """What the factories build"""
 from conditions import (
-    AIR_FABBERS, BEAMS, BOMBERS, DEEP_EXTRACTORS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, HEAVY_WORKS, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, ONE_PLANET,
+    AIR_FABBERS, AIR_FABBERS_2, BEAMS, BOMBERS, DEEP_EXTRACTORS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, HEAVY_WORKS, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, ONE_PLANET,
     NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, PADS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, SILOS, UNREACHED_SPOT, WARSHIPS, always, awake, count, count_all, enemy_commander, enemy_ratio, entry, ferry_crew, quiet, ratio, ruled, sailing, seen, spare, yes)
 
 BOT, TANK, AIR, SHIP = ["BasicBotFactory"], ["BasicVehicleFactory"], ["BasicAirFactory"], ["BasicNavalFactory"]
@@ -63,7 +63,7 @@ class Factories:
             if p["quiet_fab"]:   # no raider kills them there, so more of them pay
                 out.append(make(kind + " Hands Quiet", key, 441, builders, [
                     quiet(p) + [count(FABBERS, "<", p["quiet_fab"]), ratio(FABBERS, EXTRACTORS, "<", p["quiet_fab_r"]), ROOM_LEFT]], n=p["quiet_hands"]))
-        if p["ferry_won"] and not p["ferry_air"]:   # aircraft fill the numbers above, and none of them boards a transport
+        if p["ferry_won"] and not p["ferry_air"] and not p["beach"]:   # aircraft fill the numbers above, and none of them boards a transport
             for builders, key, kind in ((TANK, "HwTankFab", "Tank"), (BOT, "HwBotFab", "Bot"))[:1 if p["ferry_tank"] else 2]:
                 out.append(make(kind + " Hands Crew", key, 506, builders, [ruled(p) + [FREE_PLANET, count(ferry_crew(p), "<", p["ferry_won"])]], n=1))
         if p["vfab"]:   # only the fabber of its own kind can raise the heavy works
@@ -106,6 +106,7 @@ class Factories:
             make("Heavy Hands", key, 500, builders, [
                 [count(FABBERS_2, "<", hands)] + guns, [count(FABBERS_2, "<", 2 * hands), ratio(FABBERS_2, HEAVY_WORKS, "<", 1.5)] + guns], n=1),
             make("High Hands", "HwAirFab2", 500, AIR_2, [[count(FABBERS_2, "<", 2)]], n=1),
+            *([make("Beach Hands", "HwAirFab2", 510, AIR_2, [ruled(self.p) + [FREE_PLANET, count(AIR_FABBERS_2, "<", self.p["beach"])]], n=1)] if self.p["beach"] else []),
             make("Deep Hands", "HwShipFab2", 500, SHIP_2, [[count(FABBERS_2, "<", 2)]], n=1),
         ]
 
@@ -217,7 +218,7 @@ class Factories:
         if p["ferry"]:
             trips = [[FREE_PLANET, count_all(EXTRACTORS, ">=", p["ferry_safe"])], [SAFE_PLANET]] if p["ferry_safe"] else [[FREE_PLANET]]
             boats = [[count_all(FERRIES, "<", p["ferry"], True)]]
-            won = [ruled(p) + [FREE_PLANET, count(FERRIES, "<", 2)]] if p["ferry_won"] else []   # an empty one stays where it unloaded, and counts there
+            won = [ruled(p) + [FREE_PLANET, count(FERRIES, "<", max(2, p["beach"]))]] if p["ferry_won"] or p["beach"] else []   # an empty one stays where it unloaded, and counts there
             if p["orb_lead"]:
                 boats = [boats[0] + [count_all(ORBITAL_FABBERS, ">=", 1)], boats[0] + [count_all(EXTRACTORS, ">=", p["orb_free"])]]
                 if p["orb_lead"] == 2:

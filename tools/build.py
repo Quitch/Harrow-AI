@@ -88,7 +88,9 @@ PARAMS = {
     # ferry_won: where the land is won, so many land fabbers are kept for the transports, and these go to an enemy's planet too
     # army_top: no more land fighters on a planet from so many on. At the engine's limit of 4,000 mobile units no fabbers or transports are built either
     # won_top: the same where the land is won, as those left idle there cost what launchers and extractors need
-    "ferry_won": 0, "army_top": 0, "won_top": 0,
+    # beach: where the land is won, so many advanced air fabbers for the transports in place of the land fabbers. One unloads over water too, and raises a teleporter
+    # in 17 s, where a tank fabber takes 91 and the enemy is there within a minute
+    "ferry_won": 0, "beach": 0, "army_top": 0, "won_top": 0,
     # net: Harrow's own networks in place of the game's (see nets.py). A land group attacks from net_go times the enemies' strength at a place on, and turns back below
     # net_run times. It counts as weaker where it has less than net_few of the units and buildings there. rain and kite are the same for bombers and fighters
     # net_com: so much more strength before it goes for a Commander in reach. net_mode: Range or Micro, for attacks of that kind

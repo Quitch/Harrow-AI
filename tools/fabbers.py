@@ -284,6 +284,10 @@ class Fabbers:
                 [RICH, NO_LAND, SEA, count(SEA_WORKS_2, "<", 1), count(SEA_WORKS, ">=", 1)],
                 [RICH, SEA, seen(SHIPS), self.sea_need(), count(SEA_WORKS_2, "<", 2), count(SEA_WORKS, ">=", 1)]]),
         ]
+        if p["beach"]:
+            works.append(entry("Beach Works", "HwAirWorks2", 905, MASTERS["HwAirWorks2"], [
+                self.ruling + [RICH, FREE_PLANET, count(PADS, ">=", 1), count(AIR_WORKS, ">=", 1), count(AIR_WORKS_2, "<", 1), place("HwAirWorks2")]], helpers=(2, 8),
+                               shared="hw-works2-beach", placement=rules(buffer=5)))
         if p["adv_per"]:   # an advanced factory for so many advanced extractors, without waiting for banked metal
             works.append(self.advanced(key, "Heavy Works Grown", 903, [[RICH, LAND, started, count(heavy, "<", p["adv_top"]), ratio(heavy, DEEP_EXTRACTORS, "<", p["adv_per"])]]))
         if p["sink"]:   # a flood of metal buys heavier works
@@ -366,9 +370,13 @@ class Fabbers:
         if p["ferry_air"]:
             crew = ["HwAirFab"] if p["ferry_air"] == 1 else [*crew, "HwAirFab"]
         trips = [[FREE_PLANET] + ready + ([count_all(EXTRACTORS, ">=", p["ferry_safe"])] if p["ferry_safe"] else [])]
-        if p["ferry_won"]:   # the enemy has nowhere else to live, so it doesn't matter how many of them die there
+        if p["beach"]:   # while the land isn't won. One that hangs over an enemy's planet shuts it to the others
+            trips[0].append(enemy_ratio(">=", p["won"]))
+        elif p["ferry_won"]:   # the enemy has nowhere else to live, so it doesn't matter how many of them die there
             trips.append(self.ruling + [FREE_PLANET, count(ferry_crew(p), ">=", 1, False), pool(FERRIES, ">=", 1)])
         out = [entry("Ferry", None, 1000, crew, trips, n=p["ferry"], task="TransportToPlanet")]
+        if p["beach"]:
+            out.append(entry("Beach", None, 1001, ["HwAirFab2"], [self.ruling + [FREE_PLANET, pool(FERRIES, ">=", 1)]], n=p["beach"], task="TransportToPlanet"))
         if p["ferry_safe"]:   # a planet that the enemy holds takes 40 to 50 of them in a game, and each lives for seconds
             out.append(entry("Ferry Safe", None, 1000, crew, [[SAFE_PLANET] + ready], n=p["ferry"], task="TransportToSafePlanet"))
         return out
