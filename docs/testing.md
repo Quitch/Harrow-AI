@@ -166,7 +166,7 @@ Absurd up to here were played without it, and those against Q-Uber with it. The 
 | 11 | `lb7`, MLA on both sides, build 124761 | Absurd with AI Bugfixes 3.1.4 | 51-8-1 over 60 games (86%). Land 20-0, Hybrid 16-3-1, Orbital 15-5. **Beaten**, 2026-12-28 |
 | 12 | `lb7`, Bugs on both sides, build 124761 | Q-Uber (Queller-AI `5f4c3607`) | 45-12-3 over 60 games (78%). Land 18-2, Hybrid 15-5, Orbital 12-5-3. **Beaten**, 2026-12-28 |
 | 13 | `lb7`, Bugs on both sides, build 124761 | Absurd with AI Bugfixes 3.1.4 | 52-8 over 60 games (87%). Land 20-0, Hybrid 16-4, Orbital 16-4. **Beaten**, 2026-12-28 |
-| 14 | `lb8`, Legion on both sides, build 124761 | Q-Uber (Queller-AI `5f4c3607`) | Orbital 9-9-2, 10 of 20. **Failed**, 2026-12-29: 12 were needed. Land and Hybrid weren't played |
+| 14 | `lb8`, Legion on both sides, build 124761 | Q-Uber (Queller-AI `5f4c3607`) | 43-15-2 over 60 games (73%). Land 18-2, Hybrid 16-4, Orbital 9-9-2. **Failed**, 2026-12-29: 60% on Orbital was needed, and it has 50% |
 | 15 | `lb8`, Legion on both sides, build 124761 | Absurd with AI Bugfixes 3.1.4 | Orbital 6-6-3 over 15 games. Stopped when series 14 had failed |
 
 **Series 10 to 15, on build 124761.** One frozen version, `lb7`, plays MLA, Legion, and Bugs against both opponents, 60 games each. Its opponents' files are the ones of series 8 and 9 (Queller v5.30.2 and AI Bugfixes 3.1.4), except that the Legion mod is now release 1.35.2, whose transfers need a teleporter. That is one file, and only stock's AI reads it. The two series of each faction decide for that faction alone, by the rule above. If Legion needs another change, its two series start again, and the others stand as long as the new tree differs in Legion's entries only.
