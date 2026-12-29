@@ -2424,7 +2424,7 @@ Both do what they were made for, and the land army doesn't pay for it. With `lak
 | 600 | 20 against 24 | 16 against 1.6 | 5.2 against 9.3 | 5.5 against 6.6 |
 | 900 | 20 against 34 | 30 against 4.6 | 6.5 against 15 | 10 against 15 |
 
-At 180 s Harrow has 8 to 9 fabbers against 4 from each of the four starts, and a third to a half of Q-Uber's land army. The fabbers go out first and alone, and by 600 s it has lost 8 to 16 of them against 2 to 3.
+At 180 s Harrow has 8 to 9 fabbers against 4 from each of the four starts, and a quarter to a half of Q-Uber's land army. The fabbers go out first and alone, and by 600 s it has lost 8 to 16 of them against 2 to 3.
 
 **Series fe29** (the Exiles as in `a8`; the same maps, limits, and number of games) looks again at four changes of fe28 that were above zero: `subs=0.1`, `lend=0.3`, `shore=3 shore_fac=1`, and `fab_free=9 fab_max=14`. The other twelve are new for the Exiles or go further: `lake=0.5`, `sea_r=0.4`, `lake_r=0.15`, `fleet_min=4 fleet_pool=6`, `pw_mex=0.7`, `core=0.4`,
 `keep=4 att_min=4 band_max=6`, `sea_fab=2`, `beh_band=1.5`, `fac_per_mex=0.25`, `lend_com=0.3`, and `fab_early=3` (fighters after three fabbers, not six). It's read as fl10, and for the four from fe28 both series count together (written before its first game).
