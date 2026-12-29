@@ -204,17 +204,21 @@ def take(lock):
 
 
 def may_start(wanted):
-    """Whether a game may start now. If so, it dates the last start, which all runners share, because a new server needs a minute before its memory shows.
-    With twice that much free, 15 seconds do. Only one thread of one runner looks at a time; the others get a no."""
-    last = os.path.join(WORK, "last-start")
-    with open(last + ".lock", "a", encoding="utf8") as lock:
+    """Whether a game may start now. If so, it goes into the list of starts that all runners share: a new server needs a minute before its memory shows,
+    so each start of the last minute asks for as much again. Only one thread of one runner looks at a time; the others get a no."""
+    starts = os.path.join(WORK, "last-start")
+    with open(starts + ".lock", "a", encoding="utf8") as lock:
         if not take(lock):
             return False
-        free = memory()[0]
-        if free < wanted or (os.path.exists(last) and time.time() - os.path.getmtime(last) < (15 if free >= 2 * wanted else 60)):
+        now = time.time()
+        with open(starts, "a+", encoding="utf8") as f:
+            f.seek(0)
+            recent = [start for start in map(float, f) if now - start < 60]
+        if memory()[0] < wanted * (1 + len(recent)):
             return False
-        with open(last, "w", encoding="utf8"):
-            return True
+        with open(starts, "w", encoding="utf8") as f:
+            f.writelines("%.0f\n" % start for start in [*recent, now])
+        return True
 
 
 def wait_for_memory(wanted):

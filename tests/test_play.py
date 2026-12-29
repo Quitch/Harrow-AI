@@ -118,16 +118,13 @@ class Matches(unittest.TestCase):
         run.assert_not_called()
 
     @contextlib.contextmanager
-    def memory(self, *free, total=32.0):
-        """The free memory at each look, with the last start long ago. Every wait makes it long ago again. Yields the mock of time.sleep."""
-        last = os.path.join(play.WORK, "last-start")
-
-        def long_ago(_=None):
-            with open(last, "w", encoding="utf8"):
-                pass
-            os.utime(last, (0, 0))
-        long_ago()
-        with mock.patch.object(play, "memory", side_effect=[(gb, total) for gb in free]), mock.patch.object(play.time, "sleep", side_effect=long_ago) as sleep:
+    def memory(self, *free, total=32.0, started=()):
+        """The free memory at each look, after games that started so many seconds ago. A wait lets a minute pass. Yields the mock of time.sleep."""
+        def write(*ago):
+            with open(os.path.join(play.WORK, "last-start"), "w", encoding="utf8") as f:
+                f.writelines("%.0f\n" % (time.time() - seconds) for seconds in ago)
+        write(*started)
+        with mock.patch.object(play, "memory", side_effect=[(gb, total) for gb in free]), mock.patch.object(play.time, "sleep", side_effect=lambda _: write()) as sleep:
             yield sleep
 
     def test_a_game_waits_for_free_memory(self):
@@ -144,12 +141,14 @@ class Matches(unittest.TestCase):
             play.wait_for_memory(6)
         sleep.assert_called_once()
 
-    def test_the_pause_is_short_with_plenty_of_memory(self):
-        """20 seconds after a start, twice as much memory as wanted is enough for the next one, and less isn't"""
-        for free, starts in ((13, True), (11, False)):
-            with self.memory(free):
-                os.utime(os.path.join(play.WORK, "last-start"), (time.time() - 20,) * 2)
+    def test_each_start_of_the_last_minute_asks_for_as_much_again(self):
+        for free, started, starts in ((13, (20,), True), (11, (20,), False), (13, (20, 40), False), (7, (70, 300), True)):
+            with self.subTest(free=free, started=started), self.memory(free, started=started):
                 self.assertEqual(play.may_start(6), starts)
+
+    def test_starts_add_up(self):
+        with self.memory(*[13] * 5):
+            self.assertEqual([play.may_start(6) for _ in range(5)], [True, True, False, False, False])
 
     def test_only_one_thread_starts_a_game(self):
         together, got = threading.Barrier(8), []
