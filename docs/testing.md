@@ -2749,6 +2749,34 @@ it had lost 15 without the guard in the recording before. That isn't enough from
 everywhere. In four recorded games to 16 minutes (Experiencia and EVAK-TWO, both seats) Harrow had both other planets by 314, 313, and 464 s, and in the fourth only by 681 s, because the first four pairs of transport and fabber never met. `ferry_air=2` lets both kinds board. With either, an air factory makes its first two fabbers before
 anything else once the launch pad stands. A series of whole games has to show what that is worth.
 
+**`lb9` gave 65%** (127 of its 128 games: 73 won, 18 drawn, 36 lost), so not the 70% that a counted series needs. Fourteen of the 18 draws are on two maps, Experiencia (10) and Duelist System (4). In 82 of the 127 games Harrow's land army is worth at least twice the enemy's from some moment to the end, and the median game then takes another
+583 s. In the counted games against Q-Uber that is 114 s for the base game (`lb7`), 361 s for the Bugs (`lb7`), and 342 s for Legion (`lb8`). In the longest draws Harrow has 4 to 80 times the army for 50 minutes, and Q-Uber goes from about 70 buildings to 200.
+
+**Launchers for a won game** (against Q-Uber, 2026-12-29, build 124761; whole games of the same faction). All are `lb9` with `army_top=1200 ferry_won=3` and nuclear launchers, for an enemy that sits on another planet:
+
+| Version | Settings on top | Experiencia: won, drawn, lost |
+|---|---|---|
+| `lb9` | without any of these | 5, 10, 1 (62%) |
+| `lb10` | `silo=8 silo_mex=90` | 6, 2, 4 (58%) |
+| `lb11` | `silo=3 silo_n=3 silo_mex=60` | not played as a series |
+| `lb12` | `lb11` and `silo_deep=15 salvo=3 won_top=300` | 7, 2, 3 (67%) |
+| `lb13` | `lb12` and `silo_eyes=4` | in play |
+
+- **Launchers wait for metal, not for power.** In a logged game of `lb11` Harrow made 500 to 780 metal a second and its builders asked for 1,450 to 1,820. From 60 basic extractors on, the launchers also took every advanced fabber, and no advanced extractor was built before 1,650 s. So `silo_deep` waits for 15 advanced extractors, a number
+  from Harrow's own games.
+- **Finished missiles are hardly fired.** In the longest logged game about 23 missiles were ordered from 1,590 s on, and hardly one flew before about 2,490 s. A strike needs a place that the AI knows of, and only the first place on its list is judged. In a recorded draw on Experiencia six launchers hit nothing on the enemy's planet for 1,000 s,
+  and Harrow's only scout satellite never stayed there. So `silo_eyes` keeps four satellites once there is a launcher.
+- **An army limit where the land is won** (`won_top`) works for each planet, and several planets together keep about 700 land units.
+
+**How the Commander dies** (eight recorded client games of `lb11`: four won, two drawn, two lost). Both losses were ground attacks, one with 21 drones on the Commander. No recording shows bombers doing it, so `flak_com` (anti-air towers round the Commander) stays off.
+
+**Where the army is** (the same recordings, and older ones of Legion and the Bugs): on both sides about half of its time is spent at home, 4 to 20% near the enemy, and the rest on the way. A clearly stronger group near an enemy building destroys it within 40 s in about half of 53 cases, and in the others it stays or leaves.
+
+**When an attack is refused** (the log of the attack entries, 2026-12-29). A group leaves when the game's network for land attacks rates some place high enough. On Haze it refused nearly every group from 421 to 540 s, with 3,600 to 11,000 metal of army against 3,600 to 6,900, and allowed all before and after. In a lost game on Experiencia Harrow had
+twice the enemy's army and more from 720 s on, and got no large group allowed until its Commander died at 1,101 s with 350 land units alive. So the networks are worth a try of their own: `net=1`, below.
+
+**And when there is nobody to attack.** In a logged draw on Basilica 657 land units stood idle from about 1,800 s on, without a loss, as Harrow knew of no enemy left on the ground of that planet, while Q-Uber still had 830 land units and 170 buildings at 2,400 s, so probably on the asteroids. No network helps there.
+
 ### The Bugs on Orbital maps
 
 b3's Orbital milestone against Q-Uber was stopped after 41 of 48 games, because 60% was out of reach: 19 wins, 16 losses, and 6 draws, **54%**. By map: Roc 5.5 of 6, Experiencia 3 of 4, Scarred Sands 3 of 4, EVAK-TWO and Hemlock 2.5 of 6, Basilica 2 of 5, EVAK 2 of 6,
