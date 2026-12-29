@@ -105,7 +105,9 @@ class Faction:
                 continue
             key = "Hw" + self.tag + unit["name"]
             units[key] = {"spec_id": unit["unit"]}
-            limits = [support] if unit.get("support") else full if "/units/land/" in unit["unit"] else [[]]
+            limits = full if "/units/land/" in unit["unit"] else [[]]
+            if unit.get("support"):
+                limits = [support]
             tests = [[ratio(unit["types"], unit["others"], "<", below)] + limit for limit in limits]
             like = [item for item in factories if item["name"] == "Harrow " + unit["like"]] if "like" in unit else []
             if "like" in unit and not like:
