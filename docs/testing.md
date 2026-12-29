@@ -2377,6 +2377,30 @@ Harrow's lead in extractors at 360 s was 4.2 and 3.2, against 0.8 before, and at
 **Version e16** is e15 with its own trip for the orbital fabber. The review of [#28](https://github.com/Quitch/Harrow-AI/pull/28) found that the base game's trip waits for a second orbital fabber or an enemy army, and that the Exiles without a quiet home never build a second one. So their only orbital fabber would never have left a calm home.
 Since then a faction that borrows a builder gets its own entry wherever its settings differ, and the Commander's type marker tells which of the two applies (`part()` in `tools/races.py`). The tree with e16 is `a6`. Its only difference from `a5`, the tree with e15, is that trip and the test for the Commander in the base game's three entries, so on maps with one planet the two play alike, and `a5`'s Land and Hybrid games count for `a6`.
 
+**The Exiles on Hybrid maps, three milestones together** (e14, e15, and a5, 144 games against Q-Uber: 58%). The maps differ far more than the versions. What each side had built by 540 s, in thousands of metal (standing and lost):
+
+| Map, 12 games each | Score | Land army | Ships | Fabbers lost |
+|---|---|---|---|---|
+| Gargantuan | 33% | 12 against 11 | 7 against 7 | 8 against 1 |
+| Riptide | 33% | 1 against 1 | 17 against 14 | 5 against 3 |
+| Shard | 33% | 13 against 12 | 6 against 8 | 10 against 2 |
+| Meso | 58% | 11 against 11 | 7 against 8 | 8 against 1 |
+| Outreach | 58% | 13 against 11 | 7 against 8 | 7 against 2 |
+| Skaro | 58% | 13 against 13 | 8 against 8 | 5 against 2 |
+| Amplus | 62% | 15 against 14 | 6 against 6 | 6 against 0 |
+| Bayrange | 67% | 13 against 14 | 8 against 7 | 7 against 1 |
+| Pacific | 67% | 1 against 1 | 17 against 15 | 4 against 3 |
+| Kelvin | 75% | 19 against 16 | 1 against 0 | 8 against 3 |
+| Clutch II | 83% | 18 against 17 | 1 against 0 | 10 against 2 |
+| Fractured Islands | 92% | 0 against 0 | 21 against 15 | 2 against 2 |
+
+- **The lost games are lost at sea.** In a5's 23 games without a win, Q-Uber's fleet grows from 5.8 to 12.4 thousand between 540 and 900 s, and Harrow's stays at 5. Harrow loses 19 thousand of ships by then, and Q-Uber 15. On land Harrow is ahead until 660 s.
+- **Q-Uber builds a larger navy with the Exiles than with the Bugs:** 6 to 8 thousand by 540 s on the maps with land and sea, where its Bugs have 1 to 4. The Bugs hold those maps with fewer ships than the Exiles have.
+- **Meerkats take a fifth of Harrow's power again.** At 900 s there are 21 of them, at 150 energy a second each, 3,100 of 16,600. Q-Uber has two. From 750 s on Harrow turns 95 to 98% of what its extractors bring into units and buildings, and Q-Uber 105 to 109%.
+
+**Series fe28** (Exiles as in `a7`, against Q-Uber on 124761; the eight Hybrid maps with land and sea where they score least, up to 1,500 s, 256 games, an undecided game as half a point) goes for these points. Its 16 changes: `more=Meerkat:0.06`, `pw_mex=1.0`, `sea_r=0.6`, `sea_max=4 sea_share=0.4`, `subs=0.1`, `lake=0.3`, `shore=3 shore_fac=1`, `adv_lo=5`,
+`fab_free=9 fab_max=14`, the old order in the air factory (`eyes_late=0 sting=4 sting_pri=501 air_fab=3 dive=5`), `lend=0.3`, `air_pri=872`, `heavy=0.75`, `spark=0`, `tower=0.1`, and `core=0.15`. It's read by the rule of fl10: score and lead above zero, one of them by one and a half standard errors.
+
 ### Legion on Orbital maps
 
 l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3
