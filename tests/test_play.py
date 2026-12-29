@@ -3,6 +3,8 @@ import contextlib
 import io
 import json
 import os
+import subprocess
+import sys
 import threading
 import time
 import unittest
@@ -164,16 +166,14 @@ class Matches(unittest.TestCase):
         self.assertEqual(sorted(got), [False] * 7 + [True])
 
     def test_the_lock_of_a_stopped_runner_goes(self):
-        lock = os.path.join(play.WORK, "last-start.lock")
-        with self.memory(9):
-            with open(lock, "w", encoding="utf8"):
-                pass
+        """The file stays, and nobody holds it any more"""
+        holds = "import os, play, sys\nlock = open(sys.argv[1], 'a')\nprint(play.take(lock), flush=True)\nsys.stdin.read()\nos._exit(1)"
+        with self.memory(9), subprocess.Popen([sys.executable, "-c", holds, os.path.join(play.WORK, "last-start.lock")], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
+                                              cwd=os.path.dirname(play.__file__)) as other:
+            self.assertEqual(other.stdout.readline().strip(), "True")
             self.assertFalse(play.may_start(6))
-            self.assertTrue(os.path.exists(lock))
-            os.utime(lock, (0, 0))
-            self.assertFalse(play.may_start(6))
+            other.communicate()   # it ends without giving the lock back
             self.assertTrue(play.may_start(6))
-        self.assertFalse(os.path.exists(lock))
 
     def test_memory_wanted(self):
         self.assertEqual(play.memory_wanted(), 0)

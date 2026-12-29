@@ -2,7 +2,6 @@
 A name can end in @legion, @bugs or @exiles, for example qUber@legion: that side then plays the faction. setup.py --factions gets the mods.
 Sides are swapped: every map is played with A in army 0 and again in army 1 (unless --half)."""
 import argparse
-import contextlib
 import ctypes
 import json
 import os
@@ -18,6 +17,11 @@ import zipfile
 from games import PLAYING, in_lanes, pools, tidy
 from paths import LOCAL, PA, WORK
 from stats import read_json, table, unit_list
+
+if os.name == "nt":
+    import msvcrt
+else:   # the tests run on Linux too
+    import fcntl
 
 SERVER = os.path.join(PA, "bin_x64", "server.exe")
 SYSTEMS = os.path.join(PA, "media", "ui", "main", "shared", "default_systems.json")
@@ -187,25 +191,30 @@ def memory_wanted():
     return wanted
 
 
+def take(lock):
+    """Whether this open file was free. The system frees it when it's closed, also when its runner is stopped."""
+    try:
+        if os.name == "nt":
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        return False
+    return True
+
+
 def may_start(wanted):
     """Whether a game may start now. If so, it dates the last start, which all runners share, because a new server needs a minute before its memory shows.
     With twice that much free, 15 seconds do. Only one thread of one runner looks at a time; the others get a no."""
-    last, lock = (os.path.join(WORK, name) for name in ("last-start", "last-start.lock"))
-    try:
-        os.close(os.open(lock, os.O_CREAT | os.O_EXCL))
-    except (FileExistsError, PermissionError):   # Windows denies access to a file that is just being deleted
-        with contextlib.suppress(OSError):
-            if time.time() - os.path.getmtime(lock) > 60:   # its runner was stopped while it held the lock
-                os.remove(lock)
-        return False
-    try:
+    last = os.path.join(WORK, "last-start")
+    with open(last + ".lock", "a", encoding="utf8") as lock:
+        if not take(lock):
+            return False
         free = memory()[0]
         if free < wanted or (os.path.exists(last) and time.time() - os.path.getmtime(last) < (15 if free >= 2 * wanted else 60)):
             return False
         with open(last, "w", encoding="utf8"):
             return True
-    finally:
-        os.remove(lock)
 
 
 def wait_for_memory(wanted):
