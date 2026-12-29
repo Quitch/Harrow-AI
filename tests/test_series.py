@@ -155,6 +155,16 @@ class Milestones(unittest.TestCase):
         self.play(lambda *_: "void", "v/void")
         self.assertEqual(self.play(lambda me, *_: me, "v/void")[0], 48)
 
+    def test_more_rounds_keep_the_games_of_the_milestone(self):
+        self.play(lambda me, *_: me, "v/more")
+        with mock.patch.object(milestone, "play_one", side_effect=lambda me, other, name, seat, folder, *_: write_result(folder, me, me, other, seat, name)) as played:
+            text = quiet(milestone.main, ["v/more", "--opp", "Easy", "--types", "hybrid", "--rounds", "4"])
+        self.assertEqual(played.call_count, 48)
+        self.assertIn("96.0 of 96 = 100%", text)
+        self.assertNotIn("MILESTONE", text)
+        with self.assertRaises(SystemExit):
+            quiet(milestone.main, ["v/more", "--counted", "--rounds", "4"])
+
     def counted(self, version, winner_of):
         def fake(me, other, name, seat, folder, *_):
             write_result(folder, winner_of(me, other, folder, seat), me, other, seat, name)
