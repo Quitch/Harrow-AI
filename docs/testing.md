@@ -2760,7 +2760,7 @@ anything else once the launch pad stands. A series of whole games has to show wh
 | `lb10` | `silo=8 silo_mex=90` | 6, 2, 4 (58%) |
 | `lb11` | `silo=3 silo_n=3 silo_mex=60` | not played as a series |
 | `lb12` | `lb11` and `silo_deep=15 salvo=3 won_top=300` | 7, 2, 3 (67%) |
-| `lb13` | `lb12` and `silo_eyes=4` | in play |
+| `lb13` | `lb12` and `silo_eyes=4` | 4, 2, 0 (83%, first seat only) |
 
 - **Launchers wait for metal, not for power.** In a logged game of `lb11` Harrow made 500 to 780 metal a second and its builders asked for 1,450 to 1,820. From 60 basic extractors on, the launchers also took every advanced fabber, and no advanced extractor was built before 1,650 s. So `silo_deep` waits for 15 advanced extractors, a number
   from Harrow's own games.
@@ -2786,6 +2786,31 @@ twice the enemy's army and more from 720 s on, and got no large group allowed un
 
 **A landing party** (`beach=3`): where the land is won, three *advanced air fabbers* take the transports and the tank fabbers stay at home. They get down everywhere, as the air fabbers of `ferry_air` did, and one spends about 57 metal a second, so a teleporter takes 17 s, and less with three. The price is an advanced air factory (4,800 metal) and 2,200 metal
 for each fabber, which an army that has won its planet can pay. `lb14` is `lb13` with `net=1` and `beach=3`.
+
+**The larger army is always on its way to another planet** (`ln1` in the client against Q-Uber, eight games: three won, two drawn, three lost; 2026-12-29). The table has the times at which Harrow had 60 land units or more on a planet, at least four times the enemy's, and Q-Uber still had a base there:
+
+| Game | Planet | For | Land units | Q-Uber's buildings | Near the enemy |
+|---|---|---|---|---|---|
+| Hemlock, lost | Macula | 1,320 s | 300 against 11 | 43, and its Commander | 2% of the units |
+| EVAK-TWO, drawn | the first | 720 s | 363 against 62 | 10 | 2% |
+| EVAK-TWO, drawn | the third | 520 s | 119 against 7 | 3 | 4% |
+| Experiencia, drawn | the first | 480 s | 148 against 15 | 39 | 13% |
+| Experiencia, drawn | the third | 400 s | 200 against 11 | 7 | 5% |
+| the three games won | four planets | 760 s in all | 80 to 173 against 0 to 24 | 3 to 40 | 8 to 24% |
+
+- **The pool is empty.** A logged game on Hemlock (`net=1`, lb12's other settings): on Macula the smallest attack group found its three units in the pool in 20 of 8,368 checks up to 1,080 s, and each time the other two tests passed too. The network wasn't asked.
+- **`Crossing Now` empties it.** This entry sends units to a planet that asks for help, and all its conditions passed on Macula in every check from about 900 s on. It comes before the attack groups and has no minimum, so it takes every unit that comes free, ten times a second.
+- **The units go round in circles.** In the recorded loss on Hemlock 1,074 units made 1,604 crossings, 58% of them by a unit that had crossed before. With `lb11` that was 36% in a game on Hemlock, 39% in one on Basilica, and 0 to 12% in the other six. For Q-Uber's units it's 0 to 2%. The Bugs had the same fault, and `cross_in=1` was made for it. Legion doesn't have it, because fl10 and fl11 saw no sure gain up to 1,500 s.
+- **`cross_in=1` isn't enough.** It still sends everything away from a planet with a weak enemy, and so leaves that enemy's base alone.
+
+**Attack first, then help** (`cross_in=1 cross_rest=12`): a planet that is rid of the enemy sends what it has, as before. One that still has a weaker enemy on it offers its units to the attack groups first, and sends only what they leave, once that is 12 units or more. Four logged games with Harrow from the second seat, up to 2,100 s: three won
+(Hemlock at 1,410 and 1,460 s, Experiencia at 1,080 s) and one undecided on Hemlock. In those games three units were free on Macula in 8 to 67% of the checks from 600 s on. The first form, which let one group at a time leave ahead of the attack groups, won one and lost one and was dropped: with attacks refused, 55 units or more stood free on Macula in 29% of the last checks, and the Commander died on Hemlock.
+
+`ln1`'s 128 whole games were stopped when this was found, and so were `lb13`'s and `lb14`'s.
+
+**Series fl12** (Legion against Q-Uber, whole games on the eight Orbital maps, 128 games; base `sting=4 adv_lo=5 army_top=1200 ferry_won=3 won_top=300`) has six changes: `cross_in=1 cross_rest=12`; `net=1`; `beach=3`; the launchers of `lb12` with four scout satellites; `lone=1` (single units may attack); and `core=0.25`.
+
+How it is read (written before its first result): a change goes into the candidate if score and lead are both above zero, one of them by at least one and a half standard errors. `cross_rest` also goes in if its score is above zero by any amount, because the mechanism was seen in the log and in the recordings. The candidate then plays 128 whole games of its own.
 
 ### Networks of Harrow's own
 
