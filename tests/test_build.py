@@ -402,15 +402,15 @@ class Factions(unittest.TestCase):
             if mark["compare0"] == "<":
                 self.assertIn([t for t in group if t is not mark], plain)
 
-    def test_few_groups_leave_a_planet_with_an_enemy_base(self):
+    def test_a_planet_with_an_enemy_base_attacks_before_it_sends_help(self):
         more = {"exiles.cross_in": "0", "bugs.cross_in": "0", "legion.cross_in": "1"}
-        before, after = (named(make(races=ALL, **more, **few)[3]) for few in ({}, {"cross_few": "2"}))
-        self.assertNotIn("Crossing Few", before)
-        self.assertEqual(after["Crossing Few"]["instance_count"], 2)
+        before, after = (named(make(races=ALL, **more, **few)[3]) for few in ({}, {"cross_rest": "12"}))
+        self.assertNotIn("Crossing Rest", before)
+        self.assertTrue(after["Crossing Rest"]["priority"] < after["Band"]["priority"] < after["Crossing Now"]["priority"])
         marked = [group for group in after["Crossing Now"]["build_conditions"] if "Custom1" in str(group) and "OtherPlanetNeedsLandUnitAssistance" in str(group)]
         self.assertTrue(marked and all("EnemySurfacePresenceOnPlanet" in str(group) for group in marked))
-        self.assertIn("Custom1", str(after["Crossing Few"]["build_conditions"]))
-        self.assertNotIn("Crossing Few", named(make(races=ALL, cross_few="2", **{**more, "legion.cross_in": "0"})[3]))
+        self.assertIn("Custom1", str(after["Crossing Rest"]["build_conditions"]))
+        self.assertNotIn("Crossing Rest", named(make(races=ALL, cross_rest="12", **{**more, "legion.cross_in": "0"})[3]))
 
     def test_early_raiders_leave_by_themselves(self):
         """Bombers in pairs, for one faction alone"""
