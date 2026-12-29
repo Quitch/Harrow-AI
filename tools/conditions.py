@@ -34,6 +34,7 @@ FERRIES = "Orbital & Transport & Mobile"
 
 HOME_ARMY = "(Tank | Bot) & Land & Offense & Mobile & Custom58 - AirDefense - Scout"
 RAIDERS_AIR = "Air & Mobile & Offense - Scout"
+BOMBERS = "Bomber & Air & Mobile"
 ORBITAL_FLEET = "Orbital & Mobile & Offense"
 ORBITAL_FIGHTERS = "Orbital & Fighter & Mobile"
 BEAMS = "Orbital & LaserPlatform & Mobile"

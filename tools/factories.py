@@ -1,7 +1,7 @@
 """What the factories build"""
 from conditions import (
-    AIR_FABBERS, BEAMS, DEEP_EXTRACTORS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, HEAVY_WORKS, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS,
-    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, PADS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, UNREACHED_SPOT, WARSHIPS, always, awake, count, count_all, enemy_commander, enemy_ratio, entry, ferry_crew, quiet, ratio, ruled, sailing, seen, spare, yes)
+    AIR_FABBERS, BEAMS, BOMBERS, DEEP_EXTRACTORS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, HEAVY_WORKS, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, ONE_PLANET,
+    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, PADS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, SILOS, UNREACHED_SPOT, WARSHIPS, always, awake, count, count_all, enemy_commander, enemy_ratio, entry, ferry_crew, quiet, ratio, ruled, sailing, seen, spare, yes)
 
 BOT, TANK, AIR, SHIP = ["BasicBotFactory"], ["BasicVehicleFactory"], ["BasicAirFactory"], ["BasicNavalFactory"]
 TANK_2, BOT_2, AIR_2, SHIP_2 = ["HwVehicleWorks2"], ["HwBotWorks2"], ["HwAirWorks2"], ["HwNavalWorks2"]
@@ -16,7 +16,6 @@ FLAK_UNITS = "Mobile & Land & AirDefense"
 LAND_UNITS = "Mobile & Land & Offense"
 SUPPORT = "Mobile & Land & Offense & Basic & (Hover | Artillery | Recon | AirDefense)"
 FIGHTERS = "Fighter & Air & Mobile"
-BOMBERS = "Bomber & Air & Mobile"
 
 
 def make(name, key, priority, builders, groups, n=-1, shared=None, helpers=(0, 0)):
@@ -31,6 +30,13 @@ def support(params):
 def army_room(params):
     """The limit on a planet's land army, or none. An army at the engine's limit of units gets no fabbers or transports either"""
     return [count(HOME_ARMY, "<", params["army_top"], False)] if params["army_top"] else []
+
+
+def won_room(params):
+    """Condition groups, any of which allows another land fighter: the land isn't won, or few enough stand on it"""
+    if not params["won_top"]:
+        return [[]]
+    return [[ONE_PLANET], [enemy_ratio(">=", params["won"])], [count(HOME_ARMY, "<", params["won_top"], False)]]
 
 
 class Factories:
@@ -108,7 +114,7 @@ class Factories:
     def busy(self, groups):
         """At a quiet home land units stop at a guard, unless another planet can take them: their metal does more in orbit"""
         p = self.p
-        groups = [g + army_room(p) for g in groups]
+        groups = [g + army_room(p) + room for g in groups for room in won_room(p)]
         if not p["rest_army"]:
             return groups
         reasons = [[test] for test in (*awake(p), count(HOME_ARMY, "<", p["rest_army"], False), yes("OtherPlanetCanReceiveLandUnitAssistance"))]
@@ -251,6 +257,7 @@ class Factories:
 
     def missiles(self):
         """Every kind of launcher needs a string of its own, or a full one of another kind answers for one that has room"""
-        rockets = [make("Rocket", "HwRocket", 500, ["HwSilo"], [[yes("FactoryHasOpenSlot", string0="harrow-silo")]], helpers=(0, 4))] if self.p["silo"] else []
+        salvo = [count(SILOS, ">=", self.p["salvo"], False)] if self.p["salvo"] else []
+        rockets = [make("Rocket", "HwRocket", 500, ["HwSilo"], [[yes("FactoryHasOpenSlot", string0="harrow-silo")] + salvo], helpers=(0, 4))] if self.p["silo"] else []
         shields = self.p["anti"] or self.p["anti_all"] or self.p["guard_all"]
         return rockets + ([make("Shield Rocket", "HwShieldRocket", 500, ["HwShield"], [[yes("FactoryHasOpenSlot", string0="harrow-shield")]])] if shields else [])

@@ -5,7 +5,8 @@ import unittest
 
 import build
 import races
-from conditions import EXTRACTORS, HEAVY_WORKS, HOME_ARMY, ORBITAL_FABBERS, WORKS, count, count_all, entry, metal_banked, ratio, rules
+from conditions import (
+    DEEP_EXTRACTORS, EXTRACTORS, FLAK, HEAVY_WORKS, HOME_ARMY, ONE_PLANET, ORBITAL_FABBERS, SILOS, WORKS, count, count_all, enemy_ratio, entry, metal_banked, ratio, rules)
 
 ALL = "legion+bugs+exiles"
 EVERY_OPTION = {"crowd": "2", "gate_any": "2", "probe": "2", "calm": "250", "com_near": "45", "lend_com": "0.1", "orb_lead": "2", "orb_mine": "6", "deep_first": "5", "adv_per": "0.35"}
@@ -237,6 +238,23 @@ class Options(unittest.TestCase):
             self.assertIn(count(HOME_ARMY.replace("Custom58", mark), "<", 700, False), factories[name]["build_conditions"][0], name)
         for name in ("Ex Meerkat", "Ex MortarBoat"):
             self.assertNotIn(count(HOME_ARMY.replace("Custom58", "Custom6"), "<", 700, False), factories[name]["build_conditions"][0], name)
+
+    def test_the_army_stops_growing_where_the_land_is_won(self):
+        """It goes on with one planet, against an army that can still fight, and up to the number"""
+        plain, won = (named(make(quiet="0", **more)[2])["Leveler"]["build_conditions"] for more in ({}, {"won_top": "300"}))
+        self.assertEqual(len(won), 3 * len(plain))
+        self.assertEqual([group[-1] for group in won[:3]], [ONE_PLANET, enemy_ratio(">=", build.PARAMS["won"]), count(HOME_ARMY, "<", 300, False)])
+
+    def test_launchers_wait_for_metal_and_for_each_other(self):
+        tree = make(silo="3", silo_deep="20", salvo="3")
+        self.assertIn(count_all(DEEP_EXTRACTORS, ">=", 20), named(tree[1])["Silo"]["build_conditions"][0])
+        self.assertIn(count(SILOS, ">=", 3, False), named(tree[2])["Rocket"]["build_conditions"][0])
+
+    def test_anti_air_towers_round_the_commander(self):
+        self.assertNotIn("Flak Guard", named(make()[1]))
+        guard = named(make(flak_com="8")[1])["Flak Guard"]
+        self.assertIn(count(FLAK, "<", 8), guard["build_conditions"][0])
+        self.assertIn("Commander", str(guard["placement_rules"]))
 
     def test_mine_tasks(self):
         entries = named(make()[1])

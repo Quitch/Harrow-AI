@@ -1,6 +1,6 @@
 """What the Commander and the fabbers build"""
 from conditions import (
-    ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BEAMS, BOT_WORKS, BOT_WORKS_2, CANNONS, ENEMY_HERE, DEEP_EXTRACTORS, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_BODY,
+    ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BEAMS, BOMBERS, BOT_WORKS, BOT_WORKS_2, CANNONS, ENEMY_HERE, DEEP_EXTRACTORS, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_BODY,
     FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, HEAVY_WORKS, HERE, HOME_ARMY, JIGS, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
     NO_LAND, NO_METAL_SPOT, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SAFE_PLANET, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS,
     SHIPS, SILOS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, check, count, count_all, enemy_ratio, energy_banked, energy_below, entry, ferry_crew, metal_banked, place, pool, quiet, raiders_near, ratio, ruled, rules, sailing, seen, spare, value, yes)
@@ -306,8 +306,9 @@ class Fabbers:
         out = [entry("Cannon Won", "HwCannon", 901, ADVANCED, [
             self.ruling + [RICH, count(CANNONS, "<", p["won_cannon"]), place("HwCannon")]], helpers=(1, 6), placement=rules(buffer=4))] if p["won_cannon"] else []
         if p["silo"]:
+            deep = [count_all(DEEP_EXTRACTORS, ">=", p["silo_deep"])] if p["silo_deep"] else []
             out.append(entry("Silo", "HwSilo", 901, ADVANCED, [
-                self.ruling + [RICH, count_all(EXTRACTORS, ">=", p["silo_mex"]), count(SILOS, "<", p["silo"]), place("HwSilo")]], n=p["silo_n"], helpers=(2, 6),
+                self.ruling + [RICH, count_all(EXTRACTORS, ">=", p["silo_mex"]), *deep, count(SILOS, "<", p["silo"]), place("HwSilo")]], n=p["silo_n"], helpers=(2, 6),
                              placement=rules(buffer=4)))
         if p["quiet_cannon"]:
             banked = self.calm_home + [RICH, *spare(p), count(CANNONS, "<", p["cannon_rich"]), place("HwCannon")]
@@ -490,7 +491,9 @@ class Fabbers:
 
     def eyes_and_towers(self):
         p = self.p
-        return [
+        guard = [entry("Flak Guard", "HwFlakTower", 844, ANY, [[HERE, seen(BOMBERS), count(FLAK, "<", p["flak_com"]), place("HwFlakTower")]], n=2, helpers=(0, 2),
+                       placement=rules(near=("Commander", 60), apart=(FLAK, 12)))] if p["flak_com"] else []
+        return guard + [
             entry("Radar", "HwRadar", 800, BASIC + ADVANCED, [[count(RADARS, "<", 1), count(EXTRACTORS, ">=", 6), place("HwRadar")]], helpers=(0, 1),
                   placement=rules(buffer=2)),
             entry("Radar Field", "HwRadar", 500, BASIC + ADVANCED, [
