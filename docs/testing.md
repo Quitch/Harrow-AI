@@ -2868,6 +2868,27 @@ Against the game's networks that is +8% ±9 in score, +0.18 ±0.16 in lead, and 
 
 How it is read (written before its first result): a change goes in if score and lead are both above zero, one of them by at least one and a half standard errors. Then the version plays 128 games against the same one with the game's networks.
 
+It gave **80%** over 255 games (one void), Land 91% and Hybrid 69%. No change passes:
+
+| Change | Settings | Score, ±4.1% | Lead, ±0.08 | Chance at ten minutes, ±3.3% |
+|---|---|---|---|---|
+| Small and middle groups go against better odds | `beh_band=2.0 beh_host=4` | +4% | +0.11 | +2.4% |
+| An attack from 0.8 times the strength on, not 0.6 | `net_go=0.8` | +4% | 0.00 | +1.5% |
+| Larger groups | `att_min=8 att_mid=40` | +1% | -0.07 | -0.1% |
+| Turning back sooner | `net_run=0.45` | 0% | -0.02 | -2.1% |
+| Fabbers and extractors first | `net_aim=mines` | 0% | -0.03 | -2.6% |
+| Bolder bombers | `rain_go=0.3 rain_run=0.1 rain_few=0.1` | -1% | -0.01 | -0.1% |
+| More units and buildings of its own before a place counts as even | `net_few=0.5` | -3% | -0.01 | -0.8% |
+| Careful fighters | `kite_go=0.8 kite_run=0.5` | -3% | -0.15 | -4.7% |
+| Attacks that keep their distance | `net_mode=Range` | -3% | -0.05 | -1.3% |
+| Bombers go for the Commander first | `rain_aim=com` | -4% | -0.03 | -0.7% |
+| More strength before a group goes for a Commander | `net_com=0.5` | -5% | -0.02 | -4.0% |
+
+So the first form of the networks stays. Its numbers were a guess, and none of the eleven changes moves the score by more than 5%.
+
+**Series nn1** compares it with the game's networks: `a11nb` (`a11` with `net=1`) against `a11`, both with the base game's army, on the 16 maps of `ground`, four times from each seat, undecided at 1,500 s. How it is read (written before its first result): Harrow's networks go into the tree if their score is above 50% by at least one and a half standard errors (about 56%),
+and no faction loses by them in a series of its own.
+
 ### The Bugs on Orbital maps
 
 b3's Orbital milestone against Q-Uber was stopped after 41 of 48 games, because 60% was out of reach: 19 wins, 16 losses, and 6 draws, **54%**. By map: Roc 5.5 of 6, Experiencia 3 of 4, Scarred Sands 3 of 4, EVAK-TWO and Hemlock 2.5 of 6, Basilica 2 of 5, EVAK 2 of 6,

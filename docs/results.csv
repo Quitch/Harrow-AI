@@ -10382,3 +10382,259 @@ fe30,fe30-x1111111111111111@exiles,qUber@exiles,Bayrange,hybrid,1,win,17.7,12476
 fe30,fe30-x1111111111111111@exiles,qUber@exiles,Gargantuan,hybrid,0,loss,18.6,124761
 fe30,fe30-x1111111111111111@exiles,qUber@exiles,Riptide,hybrid,1,loss,18.0,124761
 fe30,fe30-x1111111111111111@exiles,qUber@exiles,Shard,hybrid,0,win,14.9,124761
+net2,net2-x00000000000,qUber,Canyon,land,0,win,12.4,124761
+net2,net2-x00000000000,qUber,Meso,hybrid,0,win,14.6,124761
+net2,net2-x00000000000,qUber,Skaro,hybrid,1,win,13.0,124761
+net2,net2-x00000000000,qUber,Outreach,hybrid,0,win,15.0,124761
+net2,net2-x00000000000,qUber,Pacific,hybrid,1,loss,14.1,124761
+net2,net2-x00000000000,qUber,Haze,land,1,win,17.3,124761
+net2,net2-x00000000000,qUber,Lost Temple,land,0,win,16.6,124761
+net2,net2-x00000000000,qUber,Threshold,land,1,win,15.6,124761
+net2,net2-x00001001011,qUber,Meso,hybrid,0,win,13.2,124761
+net2,net2-x00001001011,qUber,Skaro,hybrid,1,draw,25.0,124761
+net2,net2-x00001001011,qUber,Outreach,hybrid,0,win,15.1,124761
+net2,net2-x00001001011,qUber,Canyon,land,0,win,17.1,124761
+net2,net2-x00001001011,qUber,Pacific,hybrid,1,win,9.5,124761
+net2,net2-x00001001011,qUber,Haze,land,1,win,12.2,124761
+net2,net2-x00001001011,qUber,Lost Temple,land,0,win,16.2,124761
+net2,net2-x00001001011,qUber,Threshold,land,1,win,18.0,124761
+net2,net2-x00010010101,qUber,Meso,hybrid,1,loss,17.5,124761
+net2,net2-x00010010101,qUber,Skaro,hybrid,0,win,16.8,124761
+net2,net2-x00010010101,qUber,Outreach,hybrid,1,win,21.0,124761
+net2,net2-x00010010101,qUber,Pacific,hybrid,0,win,9.8,124761
+net2,net2-x00010010101,qUber,Canyon,land,1,draw,25.0,124761
+net2,net2-x00010010101,qUber,Haze,land,0,win,12.4,124761
+net2,net2-x00010010101,qUber,Lost Temple,land,1,win,15.6,124761
+net2,net2-x00010010101,qUber,Threshold,land,0,win,17.5,124761
+net2,net2-x00011011110,qUber,Meso,hybrid,1,win,19.5,124761
+net2,net2-x00011011110,qUber,Skaro,hybrid,0,win,23.6,124761
+net2,net2-x00011011110,qUber,Outreach,hybrid,1,loss,16.3,124761
+net2,net2-x00011011110,qUber,Pacific,hybrid,0,loss,19.6,124761
+net2,net2-x00011011110,qUber,Haze,land,0,win,14.1,124761
+net2,net2-x00011011110,qUber,Canyon,land,1,win,23.3,124761
+net2,net2-x00011011110,qUber,Lost Temple,land,1,win,11.8,124761
+net2,net2-x00011011110,qUber,Threshold,land,0,draw,25.0,124761
+net2,net2-x00100100110,qUber,Threshold,land,0,win,16.3,124761
+net2,net2-x00100100110,qUber,Meso,hybrid,1,draw,25.0,124761
+net2,net2-x00100100110,qUber,Skaro,hybrid,0,loss,22.7,124761
+net2,net2-x00100100110,qUber,Outreach,hybrid,1,draw,25.0,124761
+net2,net2-x00100100110,qUber,Pacific,hybrid,0,win,16.2,124761
+net2,net2-x00100100110,qUber,Haze,land,0,win,14.7,124761
+net2,net2-x00100100110,qUber,Canyon,land,1,draw,25.0,124761
+net2,net2-x00100100110,qUber,Lost Temple,land,1,win,15.7,124761
+net2,net2-x00101101101,qUber,Threshold,land,0,win,15.9,124761
+net2,net2-x00101101101,qUber,Meso,hybrid,1,loss,16.0,124761
+net2,net2-x00101101101,qUber,Skaro,hybrid,0,win,22.8,124761
+net2,net2-x00101101101,qUber,Outreach,hybrid,1,loss,22.6,124761
+net2,net2-x00101101101,qUber,Pacific,hybrid,0,loss,22.3,124761
+net2,net2-x00101101101,qUber,Haze,land,0,win,12.6,124761
+net2,net2-x00101101101,qUber,Canyon,land,1,draw,25.0,124761
+net2,net2-x00101101101,qUber,Lost Temple,land,1,loss,23.9,124761
+net2,net2-x00110110011,qUber,Threshold,land,1,win,15.7,124761
+net2,net2-x00110110011,qUber,Meso,hybrid,0,draw,25.0,124761
+net2,net2-x00110110011,qUber,Skaro,hybrid,1,draw,25.0,124761
+net2,net2-x00110110011,qUber,Outreach,hybrid,0,draw,25.0,124761
+net2,net2-x00110110011,qUber,Pacific,hybrid,1,win,20.8,124761
+net2,net2-x00110110011,qUber,Haze,land,1,win,9.3,124761
+net2,net2-x00110110011,qUber,Canyon,land,0,win,15.1,124761
+net2,net2-x00110110011,qUber,Lost Temple,land,0,win,13.8,124761
+net2,net2-x00111111000,qUber,Threshold,land,1,win,16.4,124761
+net2,net2-x00111111000,qUber,Meso,hybrid,0,draw,25.0,124761
+net2,net2-x00111111000,qUber,Skaro,hybrid,1,draw,25.0,124761
+net2,net2-x00111111000,qUber,Outreach,hybrid,0,win,12.3,124761
+net2,net2-x00111111000,qUber,Pacific,hybrid,1,win,16.0,124761
+net2,net2-x00111111000,qUber,Haze,land,1,win,12.8,124761
+net2,net2-x00111111000,qUber,Lost Temple,land,0,win,13.2,124761
+net2,net2-x00111111000,qUber,Canyon,land,0,win,14.6,124761
+net2,net2-x01000111000,qUber,Threshold,land,0,win,21.3,124761
+net2,net2-x01000111000,qUber,Meso,hybrid,1,win,17.7,124761
+net2,net2-x01000111000,qUber,Skaro,hybrid,0,win,18.6,124761
+net2,net2-x01000111000,qUber,Outreach,hybrid,1,loss,22.5,124761
+net2,net2-x01000111000,qUber,Pacific,hybrid,0,win,8.6,124761
+net2,net2-x01000111000,qUber,Haze,land,0,win,14.1,124761
+net2,net2-x01000111000,qUber,Lost Temple,land,1,win,14.2,124761
+net2,net2-x01000111000,qUber,Canyon,land,1,draw,25.0,124761
+net2,net2-x01001110011,qUber,Threshold,land,0,win,15.0,124761
+net2,net2-x01001110011,qUber,Meso,hybrid,1,loss,13.9,124761
+net2,net2-x01001110011,qUber,Skaro,hybrid,0,draw,25.0,124761
+net2,net2-x01001110011,qUber,Outreach,hybrid,1,win,13.0,124761
+net2,net2-x01001110011,qUber,Pacific,hybrid,0,win,10.8,124761
+net2,net2-x01001110011,qUber,Haze,land,0,win,18.6,124761
+net2,net2-x01001110011,qUber,Lost Temple,land,1,win,12.6,124761
+net2,net2-x01001110011,qUber,Canyon,land,1,loss,20.1,124761
+net2,net2-x01010101101,qUber,Threshold,land,1,draw,25.0,124761
+net2,net2-x01010101101,qUber,Canyon,land,0,win,15.7,124761
+net2,net2-x01010101101,qUber,Meso,hybrid,0,win,12.6,124761
+net2,net2-x01010101101,qUber,Skaro,hybrid,1,loss,22.2,124761
+net2,net2-x01010101101,qUber,Outreach,hybrid,0,void,,124761
+net2,net2-x01010101101,qUber,Pacific,hybrid,1,win,14.4,124761
+net2,net2-x01010101101,qUber,Haze,land,1,win,18.5,124761
+net2,net2-x01010101101,qUber,Lost Temple,land,0,win,12.5,124761
+net2,net2-x01011100110,qUber,Threshold,land,1,win,13.9,124761
+net2,net2-x01011100110,qUber,Canyon,land,0,win,14.7,124761
+net2,net2-x01011100110,qUber,Meso,hybrid,0,win,24.4,124761
+net2,net2-x01011100110,qUber,Skaro,hybrid,1,win,22.1,124761
+net2,net2-x01011100110,qUber,Outreach,hybrid,0,win,22.3,124761
+net2,net2-x01011100110,qUber,Pacific,hybrid,1,loss,15.5,124761
+net2,net2-x01011100110,qUber,Haze,land,1,win,16.4,124761
+net2,net2-x01011100110,qUber,Lost Temple,land,0,win,17.9,124761
+net2,net2-x01100011110,qUber,Threshold,land,1,win,21.1,124761
+net2,net2-x01100011110,qUber,Canyon,land,0,win,20.0,124761
+net2,net2-x01100011110,qUber,Meso,hybrid,0,win,13.5,124761
+net2,net2-x01100011110,qUber,Skaro,hybrid,1,draw,25.0,124761
+net2,net2-x01100011110,qUber,Outreach,hybrid,0,win,15.1,124761
+net2,net2-x01100011110,qUber,Pacific,hybrid,1,win,8.6,124761
+net2,net2-x01100011110,qUber,Haze,land,1,win,11.7,124761
+net2,net2-x01100011110,qUber,Lost Temple,land,0,draw,25.0,124761
+net2,net2-x01101010101,qUber,Threshold,land,1,win,14.9,124761
+net2,net2-x01101010101,qUber,Canyon,land,0,win,17.1,124761
+net2,net2-x01101010101,qUber,Meso,hybrid,0,win,14.2,124761
+net2,net2-x01101010101,qUber,Skaro,hybrid,1,loss,22.5,124761
+net2,net2-x01101010101,qUber,Outreach,hybrid,0,win,17.3,124761
+net2,net2-x01101010101,qUber,Pacific,hybrid,1,loss,22.8,124761
+net2,net2-x01101010101,qUber,Haze,land,1,win,15.5,124761
+net2,net2-x01101010101,qUber,Lost Temple,land,0,win,18.4,124761
+net2,net2-x01110001011,qUber,Threshold,land,0,win,21.3,124761
+net2,net2-x01110001011,qUber,Meso,hybrid,1,draw,25.0,124761
+net2,net2-x01110001011,qUber,Canyon,land,1,win,16.6,124761
+net2,net2-x01110001011,qUber,Skaro,hybrid,0,win,13.2,124761
+net2,net2-x01110001011,qUber,Outreach,hybrid,1,loss,17.6,124761
+net2,net2-x01110001011,qUber,Pacific,hybrid,0,win,7.5,124761
+net2,net2-x01110001011,qUber,Haze,land,0,win,16.9,124761
+net2,net2-x01110001011,qUber,Lost Temple,land,1,win,12.8,124761
+net2,net2-x01111000000,qUber,Threshold,land,0,win,13.1,124761
+net2,net2-x01111000000,qUber,Meso,hybrid,1,loss,16.9,124761
+net2,net2-x01111000000,qUber,Canyon,land,1,win,15.2,124761
+net2,net2-x01111000000,qUber,Skaro,hybrid,0,win,25.0,124761
+net2,net2-x01111000000,qUber,Outreach,hybrid,1,draw,25.0,124761
+net2,net2-x01111000000,qUber,Pacific,hybrid,0,win,16.7,124761
+net2,net2-x01111000000,qUber,Haze,land,0,win,12.5,124761
+net2,net2-x01111000000,qUber,Lost Temple,land,1,win,16.5,124761
+net2,net2-x10000111111,qUber,Threshold,land,0,draw,25.0,124761
+net2,net2-x10000111111,qUber,Meso,hybrid,1,loss,11.4,124761
+net2,net2-x10000111111,qUber,Canyon,land,1,win,20.4,124761
+net2,net2-x10000111111,qUber,Skaro,hybrid,0,win,23.8,124761
+net2,net2-x10000111111,qUber,Outreach,hybrid,1,win,16.4,124761
+net2,net2-x10000111111,qUber,Pacific,hybrid,0,win,17.7,124761
+net2,net2-x10000111111,qUber,Haze,land,0,win,14.5,124761
+net2,net2-x10000111111,qUber,Lost Temple,land,1,win,13.9,124761
+net2,net2-x10001110100,qUber,Threshold,land,0,win,18.0,124761
+net2,net2-x10001110100,qUber,Meso,hybrid,1,loss,17.9,124761
+net2,net2-x10001110100,qUber,Skaro,hybrid,0,draw,25.0,124761
+net2,net2-x10001110100,qUber,Canyon,land,1,draw,25.0,124761
+net2,net2-x10001110100,qUber,Outreach,hybrid,1,win,15.8,124761
+net2,net2-x10001110100,qUber,Pacific,hybrid,0,win,10.3,124761
+net2,net2-x10001110100,qUber,Haze,land,0,win,12.8,124761
+net2,net2-x10001110100,qUber,Lost Temple,land,1,win,11.9,124761
+net2,net2-x10010101010,qUber,Threshold,land,1,loss,20.7,124761
+net2,net2-x10010101010,qUber,Meso,hybrid,0,win,13.2,124761
+net2,net2-x10010101010,qUber,Skaro,hybrid,1,win,18.7,124761
+net2,net2-x10010101010,qUber,Canyon,land,0,win,13.3,124761
+net2,net2-x10010101010,qUber,Outreach,hybrid,0,draw,25.0,124761
+net2,net2-x10010101010,qUber,Pacific,hybrid,1,win,10.2,124761
+net2,net2-x10010101010,qUber,Haze,land,1,win,13.5,124761
+net2,net2-x10010101010,qUber,Lost Temple,land,0,win,14.3,124761
+net2,net2-x10011100001,qUber,Threshold,land,1,win,16.2,124761
+net2,net2-x10011100001,qUber,Meso,hybrid,0,win,12.3,124761
+net2,net2-x10011100001,qUber,Skaro,hybrid,1,win,24.6,124761
+net2,net2-x10011100001,qUber,Canyon,land,0,draw,25.0,124761
+net2,net2-x10011100001,qUber,Outreach,hybrid,0,win,14.9,124761
+net2,net2-x10011100001,qUber,Pacific,hybrid,1,win,9.6,124761
+net2,net2-x10011100001,qUber,Haze,land,1,win,11.4,124761
+net2,net2-x10011100001,qUber,Lost Temple,land,0,win,15.6,124761
+net2,net2-x10100011001,qUber,Threshold,land,1,win,17.1,124761
+net2,net2-x10100011001,qUber,Meso,hybrid,0,win,25.0,124761
+net2,net2-x10100011001,qUber,Skaro,hybrid,1,win,12.2,124761
+net2,net2-x10100011001,qUber,Canyon,land,0,win,14.5,124761
+net2,net2-x10100011001,qUber,Outreach,hybrid,0,win,17.4,124761
+net2,net2-x10100011001,qUber,Pacific,hybrid,1,win,14.3,124761
+net2,net2-x10100011001,qUber,Haze,land,1,win,12.3,124761
+net2,net2-x10100011001,qUber,Lost Temple,land,0,win,10.3,124761
+net2,net2-x10101010010,qUber,Threshold,land,1,win,17.1,124761
+net2,net2-x10101010010,qUber,Meso,hybrid,0,win,12.9,124761
+net2,net2-x10101010010,qUber,Skaro,hybrid,1,draw,25.0,124761
+net2,net2-x10101010010,qUber,Outreach,hybrid,0,win,19.2,124761
+net2,net2-x10101010010,qUber,Canyon,land,0,win,18.4,124761
+net2,net2-x10101010010,qUber,Pacific,hybrid,1,win,7.2,124761
+net2,net2-x10101010010,qUber,Haze,land,1,loss,17.8,124761
+net2,net2-x10101010010,qUber,Lost Temple,land,0,win,14.3,124761
+net2,net2-x10110001100,qUber,Threshold,land,0,win,16.6,124761
+net2,net2-x10110001100,qUber,Meso,hybrid,1,draw,25.0,124761
+net2,net2-x10110001100,qUber,Skaro,hybrid,0,draw,25.0,124761
+net2,net2-x10110001100,qUber,Outreach,hybrid,1,draw,25.0,124761
+net2,net2-x10110001100,qUber,Canyon,land,1,win,17.0,124761
+net2,net2-x10110001100,qUber,Pacific,hybrid,0,loss,18.5,124761
+net2,net2-x10110001100,qUber,Haze,land,0,win,12.1,124761
+net2,net2-x10110001100,qUber,Lost Temple,land,1,draw,25.0,124761
+net2,net2-x10111000111,qUber,Threshold,land,0,win,16.7,124761
+net2,net2-x10111000111,qUber,Meso,hybrid,1,win,14.8,124761
+net2,net2-x10111000111,qUber,Skaro,hybrid,0,win,20.2,124761
+net2,net2-x10111000111,qUber,Outreach,hybrid,1,win,22.2,124761
+net2,net2-x10111000111,qUber,Canyon,land,1,win,18.8,124761
+net2,net2-x10111000111,qUber,Pacific,hybrid,0,draw,25.0,124761
+net2,net2-x10111000111,qUber,Haze,land,0,win,13.7,124761
+net2,net2-x10111000111,qUber,Lost Temple,land,1,win,16.3,124761
+net2,net2-x11000000111,qUber,Threshold,land,1,win,19.2,124761
+net2,net2-x11000000111,qUber,Meso,hybrid,0,win,12.5,124761
+net2,net2-x11000000111,qUber,Skaro,hybrid,1,win,23.7,124761
+net2,net2-x11000000111,qUber,Outreach,hybrid,0,win,16.5,124761
+net2,net2-x11000000111,qUber,Pacific,hybrid,1,win,7.0,124761
+net2,net2-x11000000111,qUber,Canyon,land,0,win,13.5,124761
+net2,net2-x11000000111,qUber,Haze,land,1,win,13.2,124761
+net2,net2-x11000000111,qUber,Lost Temple,land,0,win,19.3,124761
+net2,net2-x11001001100,qUber,Threshold,land,1,win,16.4,124761
+net2,net2-x11001001100,qUber,Meso,hybrid,0,win,19.1,124761
+net2,net2-x11001001100,qUber,Skaro,hybrid,1,draw,25.0,124761
+net2,net2-x11001001100,qUber,Outreach,hybrid,0,draw,25.0,124761
+net2,net2-x11001001100,qUber,Pacific,hybrid,1,win,11.7,124761
+net2,net2-x11001001100,qUber,Canyon,land,0,win,16.4,124761
+net2,net2-x11001001100,qUber,Haze,land,1,win,13.8,124761
+net2,net2-x11001001100,qUber,Lost Temple,land,0,win,15.0,124761
+net2,net2-x11010010010,qUber,Threshold,land,0,win,18.9,124761
+net2,net2-x11010010010,qUber,Meso,hybrid,1,loss,23.5,124761
+net2,net2-x11010010010,qUber,Skaro,hybrid,0,win,19.7,124761
+net2,net2-x11010010010,qUber,Outreach,hybrid,1,draw,25.0,124761
+net2,net2-x11010010010,qUber,Pacific,hybrid,0,loss,24.4,124761
+net2,net2-x11010010010,qUber,Canyon,land,1,win,19.9,124761
+net2,net2-x11010010010,qUber,Haze,land,0,win,12.1,124761
+net2,net2-x11010010010,qUber,Lost Temple,land,1,win,22.8,124761
+net2,net2-x11011011001,qUber,Threshold,land,0,draw,25.0,124761
+net2,net2-x11011011001,qUber,Meso,hybrid,1,loss,24.5,124761
+net2,net2-x11011011001,qUber,Skaro,hybrid,0,win,15.9,124761
+net2,net2-x11011011001,qUber,Outreach,hybrid,1,win,13.9,124761
+net2,net2-x11011011001,qUber,Pacific,hybrid,0,loss,18.3,124761
+net2,net2-x11011011001,qUber,Canyon,land,1,win,19.8,124761
+net2,net2-x11011011001,qUber,Haze,land,0,win,11.4,124761
+net2,net2-x11011011001,qUber,Lost Temple,land,1,win,17.3,124761
+net2,net2-x11100100001,qUber,Threshold,land,0,win,14.2,124761
+net2,net2-x11100100001,qUber,Meso,hybrid,1,loss,19.8,124761
+net2,net2-x11100100001,qUber,Skaro,hybrid,0,win,20.9,124761
+net2,net2-x11100100001,qUber,Outreach,hybrid,1,win,14.7,124761
+net2,net2-x11100100001,qUber,Pacific,hybrid,0,win,7.7,124761
+net2,net2-x11100100001,qUber,Canyon,land,1,win,20.9,124761
+net2,net2-x11100100001,qUber,Haze,land,0,win,19.6,124761
+net2,net2-x11100100001,qUber,Lost Temple,land,1,win,15.4,124761
+net2,net2-x11101101010,qUber,Threshold,land,0,win,15.8,124761
+net2,net2-x11101101010,qUber,Meso,hybrid,1,loss,20.8,124761
+net2,net2-x11101101010,qUber,Skaro,hybrid,0,draw,25.0,124761
+net2,net2-x11101101010,qUber,Outreach,hybrid,1,draw,25.0,124761
+net2,net2-x11101101010,qUber,Pacific,hybrid,0,win,15.3,124761
+net2,net2-x11101101010,qUber,Canyon,land,1,draw,25.0,124761
+net2,net2-x11101101010,qUber,Haze,land,0,win,15.9,124761
+net2,net2-x11101101010,qUber,Lost Temple,land,1,draw,25.0,124761
+net2,net2-x11110110100,qUber,Threshold,land,1,win,16.4,124761
+net2,net2-x11110110100,qUber,Meso,hybrid,0,win,13.7,124761
+net2,net2-x11110110100,qUber,Skaro,hybrid,1,win,20.8,124761
+net2,net2-x11110110100,qUber,Outreach,hybrid,0,draw,25.0,124761
+net2,net2-x11110110100,qUber,Pacific,hybrid,1,loss,16.9,124761
+net2,net2-x11110110100,qUber,Canyon,land,0,win,15.6,124761
+net2,net2-x11110110100,qUber,Haze,land,1,win,16.4,124761
+net2,net2-x11110110100,qUber,Lost Temple,land,0,win,15.9,124761
+net2,net2-x11111111111,qUber,Threshold,land,1,win,12.3,124761
+net2,net2-x11111111111,qUber,Meso,hybrid,0,win,15.9,124761
+net2,net2-x11111111111,qUber,Skaro,hybrid,1,loss,22.1,124761
+net2,net2-x11111111111,qUber,Outreach,hybrid,0,win,15.9,124761
+net2,net2-x11111111111,qUber,Pacific,hybrid,1,win,6.6,124761
+net2,net2-x11111111111,qUber,Canyon,land,0,win,14.0,124761
+net2,net2-x11111111111,qUber,Haze,land,1,win,22.7,124761
+net2,net2-x11111111111,qUber,Lost Temple,land,0,win,17.9,124761
