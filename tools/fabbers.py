@@ -1,6 +1,6 @@
 """What the Commander and the fabbers build"""
 from conditions import (
-    ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BEAMS, BOT_WORKS, BOT_WORKS_2, CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_BODY,
+    ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BEAMS, BOT_WORKS, BOT_WORKS_2, CANNONS, ENEMY_HERE, DEEP_EXTRACTORS, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_BODY,
     FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, HEAVY_WORKS, HERE, HOME_ARMY, JIGS, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
     NO_LAND, NO_METAL_SPOT, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SAFE_PLANET, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS,
     SHIPS, SILOS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, check, count, count_all, enemy_ratio, energy_banked, energy_below, entry, ferry_crew, metal_banked, place, pool, quiet, raiders_near, ratio, ruled, rules, sailing, seen, spare, value, yes)
@@ -190,7 +190,9 @@ class Fabbers:
                   placement=free),
             entry("Mine Veteran", "BasicMetalExtractor", 700, ADVANCED, [[METAL_SPOT]], shared="hw-mine", sort="FromBuilder", placement=free),
         ] + ([entry("Deep Mine", "AdvancedMetalExtractor", 900, ADVANCED, [[ADVANCED_SPOT, count(HEAVY_WORKS, ">=", 1)]], n=p["deep_n"],
-                    helpers=(0, p["deep_hi"]), sort="FromBuilder", placement=free, task="AreaBuild")] if p["deep_n"] else [])
+                    helpers=(0, p["deep_hi"]), sort="FromBuilder", placement=free, task="AreaBuild")] if p["deep_n"] else []) + ([
+                        entry("Deep Mine First", "AdvancedMetalExtractor", 946, ADVANCED, [[ADVANCED_SPOT, count(HEAVY_WORKS, ">=", 1), count(DEEP_EXTRACTORS, "<", p["deep_first"])]],
+                              n=2, helpers=(0, p["deep_hi"]), sort="FromBuilder", placement=free, task="AreaBuild")] if p["deep_first"] else [])
 
     def grid(self):
         """Power that follows storage: an advanced extractor pays as much as two basic ones, so the extractor count says too little"""
@@ -282,6 +284,8 @@ class Fabbers:
                 [RICH, NO_LAND, SEA, count(SEA_WORKS_2, "<", 1), count(SEA_WORKS, ">=", 1)],
                 [RICH, SEA, seen(SHIPS), self.sea_need(), count(SEA_WORKS_2, "<", 2), count(SEA_WORKS, ">=", 1)]]),
         ]
+        if p["adv_per"]:   # an advanced factory for so many advanced extractors, without waiting for banked metal
+            works.append(self.advanced(key, "Heavy Works Grown", 903, [[RICH, LAND, started, count(heavy, "<", p["adv_top"]), ratio(heavy, DEEP_EXTRACTORS, "<", p["adv_per"])]]))
         if p["sink"]:   # a flood of metal buys heavier works
             works.append(self.advanced(key, "Sink Heavy Works", 903, [
                 [RICH, LAND, metal_banked(p["sink_m"]), energy_banked(0.3), started, count(heavy, "<", p["sink_adv"])]], n=p["sink"],

@@ -122,6 +122,20 @@ Whatever the control says, a version that is really at 60% misses a mark of 60% 
 
 Until that series shows what they are worth on 124761, `guard_all=45` and `radar_mex=99` are out of Legion's settings again (`races.json`), because a version that loses a milestone isn't merged. They stay in the tag `lb7`, whose counted series for MLA and the Bugs don't depend on them. The control waits until the counted series of the Bugs leave it room, and it isn't needed to start the series.
 
+That series, fl9, is played: `guard_all=45` is back in Legion's settings, and `radar_mex=99` stays out ("Series fl9", below).
+
+**Do the Bugs' entries cost Legion games?** (written on 2026-12-28 at 20:10 UTC, before the first game of the test had ended). The series on 124761, fl9, has Legion at 72% on these eight maps after 118 games, and at 78% in the 29 games with both changes of `lb7`. So neither the build nor
+the two changes explain the 50% of `lb7`. What is left is chance (the gap is 2.7 standard errors), or the tree: `lb7` was built with the Bugs (`races=legion+bugs`), and fl9 and the series before it without them. By 900 s Legion had 36 extractors in `lb7`'s games and 43 in fl9's.
+No entry of Legion's reads differently in the two trees, but one with the Bugs has 105 more entries for fabbers and factories, one more for attacks, and 52 more unit names.
+
+So the next version is played twice on the eight Orbital maps, 48 games each at the same time: `lb8`, the tree with the Bugs, and `lb8l`, the same without them. Both have `guard_all=45` as the only change to the released Legion.
+
+- `lb8l` ahead by more than two standard errors, in extractors at 900 s or in the score: the Bugs' entries cost Legion something. No version is counted until the cause is found.
+- Otherwise the gap of `lb7` was chance, and the games of `lb8` are its milestone.
+
+**They don't.** `lb8` has 29 of 48 points (60%: 26 won, 16 lost, 6 drawn), and `lb8l` 29.5 (61%: 28, 17, 3). At 900 s Legion has 42.5 extractors with the Bugs' entries and 39.2 without them, ±2.6 each. So `lb8` holds the Orbital milestone, by the smallest margin there is: one draw less and it would have missed it.
+Six of the 96 games were stopped for memory at first and played again. With `lb7`'s 50% and fl9's 71%, Legion's level on these maps is about 62% ("All of Legion's Orbital games together", below).
+
 ## The runner
 
 `tools/play.py` runs `server.exe --headless` with the AI code, options and personalities of a real match. At 20x, Q-Uber beat Absurd 15-2 over
@@ -129,6 +143,8 @@ Until that series shows what they are worth on 124761, `guard_all=45` and `radar
 
 Don't run it unthrottled (`--speed 0`). In the one mirror match checked, the simulation outran the AI: 4 and 5 units after a minute, against 8 and 8
 at speeds 3, 10 and 20. That is one game on one map, so treat it as provisional.
+
+A server on an Orbital map can grow to 4.5 GB. With `HARROW_FREE=6` in the environment, `play.py` starts a game only while 6 GB of memory are free, and 6 more for each game that a runner with this variable started in the last minute. `duel.py` doesn't wait.
 
 ## Counted series
 
@@ -146,12 +162,28 @@ Absurd up to here were played without it, and those against Q-Uber with it. The 
 | 7 | `b4`, Bugs on both sides | Q-Uber (Queller-AI `5f4c3607`) | 41-13-5 over 59 games (74%). Land 16-4, Hybrid 17-3, Orbital 8-6-5. **Failed**, 2026-12-27: 60% on Orbital was needed, and it has 55% |
 | 8 | `b6`, Bugs on both sides | Q-Uber (Queller-AI `5f4c3607`) | 49-10-1 over 60 games (82%). Land 18-2, Hybrid 18-2, Orbital 13-6-1. **Beaten**, 2026-12-28 |
 | 9 | `b6`, Bugs on both sides | Absurd with AI Bugfixes 3.1.4 | 53-5-2 over 60 games (90%). Land 19-1, Hybrid 19-1, Orbital 15-3-2. **Beaten**, 2026-12-28 |
+| 10 | `lb7`, MLA on both sides, build 124761 | Q-Uber (Queller-AI `5f4c3607`) | 43-16-1 over 60 games (72%). Land 15-5, Hybrid 13-7, Orbital 15-4-1. **Beaten**, 2026-12-28 |
+| 11 | `lb7`, MLA on both sides, build 124761 | Absurd with AI Bugfixes 3.1.4 | 51-8-1 over 60 games (86%). Land 20-0, Hybrid 16-3-1, Orbital 15-5. **Beaten**, 2026-12-28 |
+| 12 | `lb7`, Bugs on both sides, build 124761 | Q-Uber (Queller-AI `5f4c3607`) | 45-12-3 over 60 games (78%). Land 18-2, Hybrid 15-5, Orbital 12-5-3. **Beaten**, 2026-12-28 |
+| 13 | `lb7`, Bugs on both sides, build 124761 | Absurd with AI Bugfixes 3.1.4 | 52-8 over 60 games (87%). Land 20-0, Hybrid 16-4, Orbital 16-4. **Beaten**, 2026-12-28 |
+| 14 | `lb8`, Legion on both sides, build 124761 | Q-Uber (Queller-AI `5f4c3607`) | 43-15-2 over 60 games (73%). Land 18-2, Hybrid 16-4, Orbital 9-9-2. **Failed**, 2026-12-29: 60% on Orbital was needed, and it has 50% |
+| 15 | `lb8`, Legion on both sides, build 124761 | Absurd with AI Bugfixes 3.1.4 | 42-15-3 over 60 games (72%). Land 18-2, Hybrid 15-5, Orbital 9-8-3. **Failed**, 2026-12-29: 60% on Orbital was needed, and it has 52% |
 
 **Series 10 to 15, on build 124761.** One frozen version, `lb7`, plays MLA, Legion, and Bugs against both opponents, 60 games each. Its opponents' files are the ones of series 8 and 9 (Queller v5.30.2 and AI Bugfixes 3.1.4), except that the Legion mod is now release 1.35.2, whose transfers need a teleporter. That is one file, and only stock's AI reads it. The two series of each faction decide for that faction alone, by the rule above. If Legion needs another change, its two series start again, and the others stand as long as the new tree differs in Legion's entries only.
 
 **How MLA's two series are read** (written on 2026-12-28 at 14:50 UTC, when MLA had 22 points from 32 games against Q-Uber and none against Absurd). No entry for MLA's own fabbers, Commander, or factories has changed since `m2d`, which beat both opponents. What differs are the lists of units that all armies share, and conditions of the attack groups that name the other factions' units (see "The base-game army in a version with Legion"). `l5` had most of that already and scored the same. So for MLA these series test the build and hardly the version. (This reason said "the same files" at first, which was wrong. The rule below is as it was written.) An AI that is really at 71% scores under 70% in four such series of ten.
 So MLA holds its level unless one of the two series is clearly worse, by more than two standard errors, than those versions scored before: 71% against Q-Uber (twice, with `m2d` and `l5`) and 92% against Absurd with AI Bugfixes (`lb6`). The scores that a release names are the ones of these new series, whatever they are, and if one is under 70% the release says so.
 Legion's files changed and the Bugs have no release yet, so both have to pass the full rule.
+MLA holds its level: 72% against Q-Uber, and 86% against Absurd, where the standard error is about 4.5 points. Both also meet the full rule for a level.
+**Series 14 and 15 are Legion's, with `lb8`** (written on 2026-12-28 at 23:10 UTC, before their first game). `lb7`'s Legion missed its Orbital milestone, so its counted series weren't played. `lb8` differs from `lb7` in one entry of Legion's, "Harrow Lg Radar Field", so series 10 to 13 stand for it. Both series have to meet the full rule: 70% overall and 60% on each map type.
+The Orbital games go first, because Legion's level there is close to the mark. If a series can't reach the mark any more, it stops there and counts as failed.
+**After series 14** (written on 2026-12-29 at 00:14 UTC). 10 of 20 is within one standard error of Legion's level of about 62%, so it says nothing new about `lb8`. It does say that the version was frozen too early: at 62% a series of 20 games reaches 12 points about six times in ten, and two of them in a row about one time in three.
+
+- **Both series are played to the end,** 60 games each, although 14 has failed and stays failed. The scores are needed for the release.
+- **`v1.2.0` doesn't wait for Legion any more.** The Bugs have passed, and holding them back protects nobody. `v1.1.0` already has this Legion, without the two entries for anti-nukes, and those are worth +14% ±4.5 over three series. The release says that Legion missed the mark on Orbital maps, with its scores. The condition is that `lb8` holds its Hybrid milestone, which is still being played.
+- **Legion's next counted series** need a version with about 70% on the eight Orbital development maps over at least 130 games (±4%). At a true 70% both series pass about three times in four.
+
+SHA-256 of `lb8` `2d562ee6ed53d970f356beb29886eb9e462c29b500958e61357cfa0e9ac3d6a6`, for `build.py races=legion+bugs` at the tag `lb8`.
 SHA-256 of `lb7` `a20425efb9434876b239a93149a2f0bcd9bf15a3c73e042393957f5581bf303d`, for `build.py races=legion+bugs` at the tag `lb7`.
 
 In series 1 Harrow was 11-6 from the first seat and 13-4 from the second. What a counted series shows map by map isn't used for tuning.
@@ -293,6 +325,8 @@ With a faction, both sides play it:
 | e14 | Exiles | Q-Uber | Hybrid | 30-18 | 62% | Yes, 2026-12-28 |
 | e14 | Exiles | Q-Uber | Land | 29-18-1 | 61% | Yes, 2026-12-28 |
 | e15 | Exiles | Q-Uber | Hybrid | 31-17 | 65% | Held |
+| a5 | Exiles | Q-Uber | Land | 36-9-1 of 46 | 79% | Held, on 124761. Two games had no result |
+| a5 | Exiles | Q-Uber | Hybrid | 21-20 of 41 | 51% | **Not held**, on 124761. 60% was out of reach |
 | l3 | Legion | Q-Uber | Land | 42-6 | 88% | Yes, 2026-12-26 |
 | l3 | Legion | Q-Uber | Hybrid | 34-14 | 71% | Yes, 2026-12-26 |
 | l5 | Legion | Q-Uber | Orbital | 28-16-4 | 62% | Yes, 2026-12-26 |
@@ -301,6 +335,9 @@ With a faction, both sides play it:
 | lb7 | Legion | Q-Uber | Land | 41-7 | 85% | Held, on 124761 |
 | lb7 | Legion | Q-Uber | Hybrid | 41-7 | 85% | Held, on 124761 |
 | lb7 | Legion | Q-Uber | Orbital | 23-23-2 | 50% | **Not held**, on 124761 |
+| lb8 | Legion | Q-Uber | Land | 43-5 | 90% | Held, on 124761 |
+| lb8 | Legion | Q-Uber | Hybrid | 36-12 | 75% | Held, on 124761 |
+| lb8 | Legion | Q-Uber | Orbital | 26-16-6 | 60% | Held by the exact minimum, on 124761 |
 
 - **b6** is b5 with the four changes for games that are won but don't end: a limit on the land army of a planet, transports to a planet that the enemy holds, nuclear launchers, and anti-nukes (`army_top=700 ferry_won=3 silo=8 silo_mex=40 guard_all=45`).
   It scores 81% over the 144 games. None is undecided, where b4 left three Orbital games open, and Orbital has 73% where b4 had 64%. Its weakest map is Riptide, where it lost all four: the Bugs open there with two air factories and hardly any ships, and Q-Uber has 10 to 18 thousand metal of ships at ten minutes.
@@ -2498,6 +2535,76 @@ no orbital fabber, and no launcher. Three Hybrid games were undecided too, all o
 Three games were undecided, all on EVAK-TWO. Legion gets the two changes that were above zero against both opponents in `lb7`: `guard_all=45`, and `radar_mex=99`, whose gain may still be chance. The launchers, which helped the Bugs, cost Legion points against both.
 
 **Version lb7** is `build.py races=legion+bugs` with those two. Against `lb6` it has two entries more ("Lg Shield Quiet" and "Lg Shield Quiet Wide") and two that differ: Legion's later radars, and the Bugs' Belcher in place of an entry that no unit name matched ([#24](https://github.com/Quitch/Harrow-AI/issues/24)).
+
+**Legion's long Orbital games** (224 games against Q-Uber: fl7, and the milestones of `l5` and `lb7`; unit counts, 2026-12-28). 113 of Harrow's 125 wins come before 1,900 s. The 79 games that last longer bring 12 wins, 12 draws, and 55 losses. Means of those 55, Harrow against Q-Uber:
+
+| Seconds | Extractors | Advanced ones | Advanced factories | Land army, thousands of metal | Its advanced part | Metal lost since the row before, thousands |
+|---|---|---|---|---|---|---|
+| 900 | 39 against 40 | 0 against 2.4 | 0.2 against 1.1 | 32 against 19 | 0 against 4 | |
+| 1,200 | 46 against 45 | 1.0 against 8.3 | 1.2 against 3.4 | 58 against 33 | 0 against 12 | 42 against 55 |
+| 1,500 | 46 against 49 | 7 against 17 | 1.8 against 6.2 | 79 against 59 | 3 against 26 | 53 against 64 |
+| 1,800 | 44 against 52 | 15 against 28 | 2.7 against 8.8 | 114 against 100 | 15 against 48 | 57 against 63 |
+| 2,100 | 42 against 56 | 19 against 37 | 4.0 against 11 | 164 against 143 | 35 against 72 | 100 against 87 |
+
+So Harrow has the larger army and the better exchange for half an hour, and doesn't end the game with it. Then the advanced army decides, and Harrow's comes late.
+
+- **Legion's advanced fabbers don't start with extractors.** From the first one to the first advanced extractor it takes a median of 120 s, and 0.1 to 1.2 other buildings of 2,500 to 15,600 metal come before it. A base-game army of Harrow's needs 31 s, the Exiles 60 s, and the Bugs 570 s. The entries for advanced power (945) and for anti-nukes (904) stand above the one for advanced extractors (900).
+- **The power isn't needed so badly then.** In three debug games the energy store is empty from about 300 to 500 s. From 960 s on, in two others, it is nearly always above 70%, which is where that entry stops.
+- **More advanced factories wait for banked metal,** a quarter of the store, and there is never that much.
+- Six of the 23 Orbital losses of `lb7` end with Harrow's land army still the larger one, up to 23 times. The enemy has one to five nuclear launchers in three of them, with up to five orbital lasers, and neither in the other three.
+
+**Series fl9** (the released Legion, `races=legion`, against Q-Uber on 124761; the eight Orbital maps, up to 60 minutes, 2026-12-28): **71%** over 128 games. 57 games were stopped for memory at first and played again. Games of up to 1,900 s brought 75 points of 88, the longer ones 15.5 of 40. By map:
+Roc 15 of 16, Hemlock 14.5, Scarred Sands 13.5, EVAK 12, Experiencia 10.5, Basilica and Duelist System 9.5 each, EVAK-TWO 6.
+
+| Change | Settings | Score, ±7% | In the 40 long games, ±12% |
+|---|---|---|---|
+| **Anti-nukes round the Commander** | `guard_all=45` | +9% | +16% |
+| More advanced fabbers from 5 extractors | `adv_lo=5` | +7% | +11% |
+| Crossing only towards planets that matter more | `cross_in=1` | +4% | -19% |
+| The first five advanced extractors before advanced power and anti-nukes | `deep_first=5` | +4% | +5% |
+| Advanced factories by the number of advanced extractors | `adv_per=0.35` | +1% | 0% |
+| Advanced tanks from two advanced extractors | `hold2=2` | +1% | +17% |
+| No radar but the first | `radar_mex=99` | -2% | 0% |
+| More fabbers for advanced extractors | `hands2=8` | -7% | -26% |
+
+- **`guard_all=45` is the only change with support:** +12%, +25%, and +9% in three series, together +14% ±4.5. It does what it should: 0.9 more anti-nuke launchers at 1,800 s (±0.25).
+- **`radar_mex=99` goes.** The three series together give +3% ±4.5, and it leaves Legion with 13 radars fewer at 1,800 s for nothing that can be shown.
+- **The two new settings don't do what they were made for.** `deep_first` and `adv_per` change neither the number of advanced extractors nor that of advanced factories at 900, 1,200, or 1,800 s by more than its standard error. So the order of those entries isn't what holds Legion's advanced economy back. Both stay in the generator, turned off.
+- Short and long games give 16 effects between them, so about one of two standard errors is expected by chance. Nothing is chosen by the last column.
+
+**All of Legion's Orbital games together** (440 games against Q-Uber on these eight maps: `l5`, fl7, `lb7`, fl9, `lb8`, and `lb8l`, with four games of each half of the last pair still missing): **62%**. EVAK-TWO is far below the rest:
+
+| Map | Score | Lost before 1,900 s | Lost later | Drawn |
+|---|---|---|---|---|
+| EVAK-TWO | 32% | 18 | 18 | 4 |
+| Basilica | 53% | 5 | 18 | 5 |
+| Experiencia | 60% | 2 | 15 | 10 |
+| EVAK | 62% | 7 | 10 | 6 |
+| Duelist System | 65% | 16 | 1 | 5 |
+| Scarred Sands | 69% | 7 | 9 | 3 |
+| Hemlock | 74% | 5 | 9 | 1 |
+| Roc | 82% | 4 | 6 | 0 |
+
+What each side buys in the 86 of them that Harrow loses after 1,900 s, in thousands of metal (what stands and what was lost, from the unit counts):
+
+| Seconds | All | Advanced extractors | Advanced factories | Land army, basic and advanced | Orbital units |
+|---|---|---|---|---|---|
+| 600 to 900 | 69 against 72 | 0.2 against 3.4 | 0.8 against 4.6 | 31 against 28 | 6 against 5 |
+| 900 to 1,200 | 94 against 112 | 2.1 against 9.8 | 4.3 against 11 | 48 against 46 | 6 against 8 |
+| 1,200 to 1,500 | 109 against 148 | 11 against 17 | 3.5 against 14 | 52 against 60 | 4 against 17 |
+| 1,500 to 1,800 | 138 against 192 | 18 against 20 | 6.5 against 14 | 69 against 77 | 4 against 32 |
+| 1,800 to 2,100 | 167 against 231 | 15 against 19 | 9.0 against 12 | 97 against 94 | 4 against 49 |
+
+- **Harrow wastes no metal.** Both sides spend 90 to 100% of what their extractors can bring, at any time, and Harrow has the higher income up to 1,800 s when all games are taken together. So it's about what is bought, not about power or idle builders.
+- **The five minutes from 600 s on make the difference.** Both spend the same. Q-Uber puts a ninth of it into advanced factories and extractors, and has the higher income from then on. Harrow's first advanced factory comes about 200 s later.
+- **In the 34 drawn games Harrow has the army and doesn't end the game:** from 1,500 to 2,400 s it buys land units for 126 to 220 thousand metal in every five minutes, and Q-Uber for 50 to 72. Q-Uber puts 20 to 32 thousand into orbital units instead, and Harrow 5.
+
+**Version lb8** is `lb7` with Legion's radars as released: `build.py races=legion+bugs guard_all=45`. It differs from `lb7` in one entry, "Harrow Lg Radar Field". It holds all three of Legion's milestones against Q-Uber: Land 90%, Hybrid 75%, and Orbital 60%, the last by the exact minimum.
+
+**Series fl10** (Legion as in `lb8`, against Q-Uber on 124761; the eight Orbital maps up to 1,500 s, 256 games, an undecided game as half a point) looks for a better first quarter of an hour, because Q-Uber's lead in advanced buildings starts at 600 s. Its 16 changes: `cross_in=1`, `adv_all=20`, `mine_pri=872`, `core=0.25`, `adv_lo=5`, `lone=1`,
+`duel=0.5 duel_n=4`, `pad_mex=12`, `pw_mex=0.85`, `air_fab=7 dive=8`, `sting=4`, `gate_mex=5`, `mine_n=6`, `mine_safe=10`, `van=0.1`, and `fac_hot=0.9`. Most of them helped another faction, and none was tested for Legion before except the first, `core`, and `adv_lo`.
+
+How it is read (written before its first game): a change goes into the candidate if score and lead are both above zero, one of them by at least one and a half standard errors. The candidate then plays whole games, at least 130 of them on these maps, and gets its counted series only at about 70%.
 
 ### The Bugs on Orbital maps
 

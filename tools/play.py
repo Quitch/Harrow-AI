@@ -5,6 +5,7 @@ import argparse
 import ctypes
 import json
 import os
+import random
 import re
 import shutil
 import subprocess
@@ -16,6 +17,11 @@ import zipfile
 from games import PLAYING, in_lanes, pools, tidy
 from paths import LOCAL, PA, WORK
 from stats import read_json, table, unit_list
+
+if os.name == "nt":
+    import msvcrt
+else:   # the tests run on Linux too
+    import fcntl
 
 SERVER = os.path.join(PA, "bin_x64", "server.exe")
 SYSTEMS = os.path.join(PA, "media", "ui", "main", "shared", "default_systems.json")
@@ -160,6 +166,67 @@ def cores():
     return int(os.environ.get("HARROW_CORES", "0xFFFF"), 0)
 
 
+class Memory(ctypes.Structure):
+    """MEMORYSTATUSEX, as Windows fills it"""
+    _fields_ = [("length", ctypes.c_uint32), ("load", ctypes.c_uint32)] + [(name, ctypes.c_uint64) for name in (
+        "total", "free", "total_page", "free_page", "total_virtual", "free_virtual", "extended")]
+
+
+def memory():
+    """GB of memory: what no program uses, and all of it"""
+    state = Memory(length=ctypes.sizeof(Memory))
+    ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(state))
+    return state.free / 2 ** 30, state.total / 2 ** 30
+
+
+def memory_wanted():
+    """HARROW_FREE: the GB that must be free before a game starts. 0 if it isn't set, and then no game waits"""
+    given = os.environ.get("HARROW_FREE", "0")
+    try:
+        wanted = float(given)
+    except ValueError:
+        wanted = -1
+    if not 0 <= wanted < (memory()[1] if wanted > 0 else 1):
+        sys.exit("HARROW_FREE isn't a number of GB that this computer has: " + given)
+    return wanted
+
+
+def take(lock):
+    """Whether this open file was free. The system frees it when it's closed, also when its runner is stopped."""
+    try:
+        if os.name == "nt":
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        return False
+    return True
+
+
+def may_start(wanted):
+    """Whether a game may start now. If so, it goes into the list of starts that all runners share: a new server needs a minute before its memory shows,
+    so each start of the last minute asks for as much again. Only one thread of one runner looks at a time; the others get a no."""
+    starts = os.path.join(WORK, "last-start")
+    with open(starts + ".lock", "a", encoding="utf8") as lock:
+        if not take(lock):
+            return False
+        now = time.time()
+        with open(starts, "a+", encoding="utf8") as f:
+            f.seek(0)
+            recent = [start for start in map(float, f) if now - start < 60]
+        if memory()[0] < wanted * (1 + len(recent)):
+            return False
+        with open(starts, "w", encoding="utf8") as f:
+            f.writelines("%.0f\n" % start for start in [*recent, now])
+        return True
+
+
+def wait_for_memory(wanted):
+    """Returns when so many GB are free. A server on an Orbital map can grow to 4.5 GB, and one stopped for want of memory is a void game."""
+    while wanted and not may_start(wanted):
+        time.sleep(random.uniform(5, 20))
+
+
 def play(game, folder, entrants, args, drops=None):
     """One game. game: number, name, both sides, and map"""
     number, gid, pair, map_name = game
@@ -172,6 +239,7 @@ def play(game, folder, entrants, args, drops=None):
         json.dump(match_config(armies, args.systems[map_name], args, drops), f)
     line = command(folder, downloads, entrants.mounts(pair, downloads), args.port + number, args)
     log = os.path.join(folder, "stdout.txt")
+    wait_for_memory(args.free)
     started = time.time()
     code = run_server(line, log, args.wall, args.cores)
     shutil.rmtree(downloads, ignore_errors=True)
@@ -223,7 +291,7 @@ def options(argv):
 def main(argv=None):
     args = options(argv)
     maps = pools().get(args.maps) or [name.strip() for name in args.maps.split("|")]
-    args.cores = cores()
+    args.cores, args.free = cores(), memory_wanted()
     args.costs = {path: unit[2] for path, unit in table().items() if "Commander" not in unit[13]}
     args.systems = {system["name"]: system for system in read_json(SYSTEMS)}
     unknown = [name for name in maps if name not in args.systems]
