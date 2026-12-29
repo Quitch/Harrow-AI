@@ -9118,3 +9118,259 @@ fl10,fl10-x1111111111111111@legion,qUber@legion,Duelist System,orbital,1,draw,25
 fl10,fl10-x1111111111111111@legion,qUber@legion,Basilica,orbital,0,draw,25.0,124761
 fl10,fl10-x1111111111111111@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
 fl10,fl10-x1111111111111111@legion,qUber@legion,Hemlock,orbital,0,win,15.3,124761
+fl11,fl11-x000000000@legion,qUber@legion,Basilica,orbital,0,draw,25.0,124761
+fl11,fl11-x000000000@legion,qUber@legion,EVAK,orbital,0,draw,25.0,124761
+fl11,fl11-x000000000@legion,qUber@legion,Experiencia,orbital,1,win,16.8,124761
+fl11,fl11-x000000000@legion,qUber@legion,Scarred Sands,orbital,0,win,18.0,124761
+fl11,fl11-x000000000@legion,qUber@legion,Duelist System,orbital,1,draw,25.0,124761
+fl11,fl11-x000000000@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl11,fl11-x000000000@legion,qUber@legion,Hemlock,orbital,0,draw,25.0,124761
+fl11,fl11-x000000000@legion,qUber@legion,Roc,orbital,1,draw,25.0,124761
+fl11,fl11-x000010010@legion,qUber@legion,EVAK,orbital,0,loss,15.7,124761
+fl11,fl11-x000010010@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x000010010@legion,qUber@legion,Scarred Sands,orbital,0,win,23.9,124761
+fl11,fl11-x000010010@legion,qUber@legion,Basilica,orbital,0,draw,25.0,124761
+fl11,fl11-x000010010@legion,qUber@legion,Duelist System,orbital,1,win,16.6,124761
+fl11,fl11-x000010010@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl11,fl11-x000010010@legion,qUber@legion,Hemlock,orbital,0,draw,25.0,124761
+fl11,fl11-x000010010@legion,qUber@legion,Roc,orbital,1,win,23.3,124761
+fl11,fl11-x000100101@legion,qUber@legion,EVAK,orbital,1,draw,25.0,124761
+fl11,fl11-x000100101@legion,qUber@legion,Experiencia,orbital,0,win,20.2,124761
+fl11,fl11-x000100101@legion,qUber@legion,Scarred Sands,orbital,1,draw,25.0,124761
+fl11,fl11-x000100101@legion,qUber@legion,Duelist System,orbital,0,win,13.5,124761
+fl11,fl11-x000100101@legion,qUber@legion,Basilica,orbital,1,win,24.3,124761
+fl11,fl11-x000100101@legion,qUber@legion,EVAK-TWO,orbital,0,win,22.4,124761
+fl11,fl11-x000100101@legion,qUber@legion,Hemlock,orbital,1,loss,23.2,124761
+fl11,fl11-x000100101@legion,qUber@legion,Roc,orbital,0,win,18.8,124761
+fl11,fl11-x000110111@legion,qUber@legion,EVAK,orbital,1,draw,25.0,124761
+fl11,fl11-x000110111@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl11,fl11-x000110111@legion,qUber@legion,Scarred Sands,orbital,1,loss,24.7,124761
+fl11,fl11-x000110111@legion,qUber@legion,Duelist System,orbital,0,draw,25.0,124761
+fl11,fl11-x000110111@legion,qUber@legion,EVAK-TWO,orbital,0,draw,25.0,124761
+fl11,fl11-x000110111@legion,qUber@legion,Basilica,orbital,1,win,13.5,124761
+fl11,fl11-x000110111@legion,qUber@legion,Hemlock,orbital,1,draw,25.0,124761
+fl11,fl11-x000110111@legion,qUber@legion,Roc,orbital,0,win,14.1,124761
+fl11,fl11-x001001001@legion,qUber@legion,Roc,orbital,0,win,12.6,124761
+fl11,fl11-x001001001@legion,qUber@legion,EVAK,orbital,1,win,14.4,124761
+fl11,fl11-x001001001@legion,qUber@legion,Experiencia,orbital,0,win,24.3,124761
+fl11,fl11-x001001001@legion,qUber@legion,Scarred Sands,orbital,1,draw,25.0,124761
+fl11,fl11-x001001001@legion,qUber@legion,Duelist System,orbital,0,win,21.3,124761
+fl11,fl11-x001001001@legion,qUber@legion,EVAK-TWO,orbital,0,win,18.9,124761
+fl11,fl11-x001001001@legion,qUber@legion,Basilica,orbital,1,draw,25.0,124761
+fl11,fl11-x001001001@legion,qUber@legion,Hemlock,orbital,1,win,20.3,124761
+fl11,fl11-x001011011@legion,qUber@legion,Roc,orbital,0,loss,16.8,124761
+fl11,fl11-x001011011@legion,qUber@legion,EVAK,orbital,1,loss,16.5,124761
+fl11,fl11-x001011011@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl11,fl11-x001011011@legion,qUber@legion,Scarred Sands,orbital,1,win,21.2,124761
+fl11,fl11-x001011011@legion,qUber@legion,Duelist System,orbital,0,loss,12.9,124761
+fl11,fl11-x001011011@legion,qUber@legion,EVAK-TWO,orbital,0,win,18.1,124761
+fl11,fl11-x001011011@legion,qUber@legion,Basilica,orbital,1,win,21.4,124761
+fl11,fl11-x001011011@legion,qUber@legion,Hemlock,orbital,1,win,20.7,124761
+fl11,fl11-x001101100@legion,qUber@legion,Roc,orbital,1,win,13.2,124761
+fl11,fl11-x001101100@legion,qUber@legion,EVAK,orbital,0,win,22.9,124761
+fl11,fl11-x001101100@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x001101100@legion,qUber@legion,Scarred Sands,orbital,0,win,18.6,124761
+fl11,fl11-x001101100@legion,qUber@legion,Duelist System,orbital,1,win,22.4,124761
+fl11,fl11-x001101100@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl11,fl11-x001101100@legion,qUber@legion,Basilica,orbital,0,win,21.4,124761
+fl11,fl11-x001101100@legion,qUber@legion,Hemlock,orbital,0,draw,25.0,124761
+fl11,fl11-x001111110@legion,qUber@legion,Roc,orbital,1,draw,25.0,124761
+fl11,fl11-x001111110@legion,qUber@legion,EVAK,orbital,0,win,19.1,124761
+fl11,fl11-x001111110@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x001111110@legion,qUber@legion,Scarred Sands,orbital,0,draw,25.0,124761
+fl11,fl11-x001111110@legion,qUber@legion,Duelist System,orbital,1,draw,25.0,124761
+fl11,fl11-x001111110@legion,qUber@legion,EVAK-TWO,orbital,1,loss,17.9,124761
+fl11,fl11-x001111110@legion,qUber@legion,Hemlock,orbital,0,win,17.4,124761
+fl11,fl11-x001111110@legion,qUber@legion,Basilica,orbital,0,draw,25.0,124761
+fl11,fl11-x010001110@legion,qUber@legion,Roc,orbital,0,win,12.8,124761
+fl11,fl11-x010001110@legion,qUber@legion,EVAK,orbital,1,loss,18.8,124761
+fl11,fl11-x010001110@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl11,fl11-x010001110@legion,qUber@legion,Scarred Sands,orbital,1,draw,25.0,124761
+fl11,fl11-x010001110@legion,qUber@legion,Duelist System,orbital,0,win,14.8,124761
+fl11,fl11-x010001110@legion,qUber@legion,EVAK-TWO,orbital,0,win,10.4,124761
+fl11,fl11-x010001110@legion,qUber@legion,Hemlock,orbital,1,win,14.4,124761
+fl11,fl11-x010001110@legion,qUber@legion,Basilica,orbital,1,win,14.8,124761
+fl11,fl11-x010011100@legion,qUber@legion,Roc,orbital,0,draw,25.0,124761
+fl11,fl11-x010011100@legion,qUber@legion,EVAK,orbital,1,draw,25.0,124761
+fl11,fl11-x010011100@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl11,fl11-x010011100@legion,qUber@legion,Scarred Sands,orbital,1,win,14.9,124761
+fl11,fl11-x010011100@legion,qUber@legion,Duelist System,orbital,0,win,8.6,124761
+fl11,fl11-x010011100@legion,qUber@legion,EVAK-TWO,orbital,0,draw,25.0,124761
+fl11,fl11-x010011100@legion,qUber@legion,Hemlock,orbital,1,loss,20.7,124761
+fl11,fl11-x010011100@legion,qUber@legion,Basilica,orbital,1,win,13.0,124761
+fl11,fl11-x010101011@legion,qUber@legion,Roc,orbital,1,win,16.8,124761
+fl11,fl11-x010101011@legion,qUber@legion,Basilica,orbital,0,draw,25.0,124761
+fl11,fl11-x010101011@legion,qUber@legion,EVAK,orbital,0,draw,25.0,124761
+fl11,fl11-x010101011@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x010101011@legion,qUber@legion,Scarred Sands,orbital,0,draw,25.0,124761
+fl11,fl11-x010101011@legion,qUber@legion,Duelist System,orbital,1,loss,17.0,124761
+fl11,fl11-x010101011@legion,qUber@legion,EVAK-TWO,orbital,1,loss,18.7,124761
+fl11,fl11-x010101011@legion,qUber@legion,Hemlock,orbital,0,win,24.0,124761
+fl11,fl11-x010111001@legion,qUber@legion,Roc,orbital,1,win,18.9,124761
+fl11,fl11-x010111001@legion,qUber@legion,Basilica,orbital,0,win,11.7,124761
+fl11,fl11-x010111001@legion,qUber@legion,EVAK,orbital,0,win,12.4,124761
+fl11,fl11-x010111001@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x010111001@legion,qUber@legion,Scarred Sands,orbital,0,loss,22.7,124761
+fl11,fl11-x010111001@legion,qUber@legion,Duelist System,orbital,1,win,11.4,124761
+fl11,fl11-x010111001@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl11,fl11-x010111001@legion,qUber@legion,Hemlock,orbital,0,draw,25.0,124761
+fl11,fl11-x011000111@legion,qUber@legion,Roc,orbital,1,draw,25.0,124761
+fl11,fl11-x011000111@legion,qUber@legion,Basilica,orbital,0,win,16.0,124761
+fl11,fl11-x011000111@legion,qUber@legion,EVAK,orbital,0,win,16.5,124761
+fl11,fl11-x011000111@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x011000111@legion,qUber@legion,Scarred Sands,orbital,0,win,23.5,124761
+fl11,fl11-x011000111@legion,qUber@legion,Duelist System,orbital,1,win,15.5,124761
+fl11,fl11-x011000111@legion,qUber@legion,EVAK-TWO,orbital,1,loss,21.2,124761
+fl11,fl11-x011000111@legion,qUber@legion,Hemlock,orbital,0,draw,25.0,124761
+fl11,fl11-x011010101@legion,qUber@legion,Roc,orbital,1,loss,18.9,124761
+fl11,fl11-x011010101@legion,qUber@legion,Basilica,orbital,0,draw,25.0,124761
+fl11,fl11-x011010101@legion,qUber@legion,EVAK,orbital,0,win,18.1,124761
+fl11,fl11-x011010101@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x011010101@legion,qUber@legion,Scarred Sands,orbital,0,loss,19.5,124761
+fl11,fl11-x011010101@legion,qUber@legion,Duelist System,orbital,1,loss,19.8,124761
+fl11,fl11-x011010101@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl11,fl11-x011010101@legion,qUber@legion,Hemlock,orbital,0,win,18.9,124761
+fl11,fl11-x011100010@legion,qUber@legion,Roc,orbital,0,win,21.5,124761
+fl11,fl11-x011100010@legion,qUber@legion,EVAK,orbital,1,draw,25.0,124761
+fl11,fl11-x011100010@legion,qUber@legion,Basilica,orbital,1,win,13.4,124761
+fl11,fl11-x011100010@legion,qUber@legion,Experiencia,orbital,0,win,21.5,124761
+fl11,fl11-x011100010@legion,qUber@legion,Scarred Sands,orbital,1,draw,25.0,124761
+fl11,fl11-x011100010@legion,qUber@legion,Duelist System,orbital,0,draw,25.0,124761
+fl11,fl11-x011100010@legion,qUber@legion,EVAK-TWO,orbital,0,draw,25.0,124761
+fl11,fl11-x011100010@legion,qUber@legion,Hemlock,orbital,1,draw,25.0,124761
+fl11,fl11-x011110000@legion,qUber@legion,Roc,orbital,0,win,14.2,124761
+fl11,fl11-x011110000@legion,qUber@legion,EVAK,orbital,1,draw,25.0,124761
+fl11,fl11-x011110000@legion,qUber@legion,Basilica,orbital,1,draw,25.0,124761
+fl11,fl11-x011110000@legion,qUber@legion,Experiencia,orbital,0,win,21.9,124761
+fl11,fl11-x011110000@legion,qUber@legion,Scarred Sands,orbital,1,draw,25.0,124761
+fl11,fl11-x011110000@legion,qUber@legion,Duelist System,orbital,0,loss,19.1,124761
+fl11,fl11-x011110000@legion,qUber@legion,EVAK-TWO,orbital,0,loss,14.5,124761
+fl11,fl11-x011110000@legion,qUber@legion,Hemlock,orbital,1,draw,25.1,124761
+fl11,fl11-x100001111@legion,qUber@legion,Roc,orbital,0,win,19.3,124761
+fl11,fl11-x100001111@legion,qUber@legion,EVAK,orbital,1,draw,25.0,124761
+fl11,fl11-x100001111@legion,qUber@legion,Basilica,orbital,1,draw,25.0,124761
+fl11,fl11-x100001111@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl11,fl11-x100001111@legion,qUber@legion,Scarred Sands,orbital,1,win,22.2,124761
+fl11,fl11-x100001111@legion,qUber@legion,Duelist System,orbital,0,win,12.9,124761
+fl11,fl11-x100001111@legion,qUber@legion,EVAK-TWO,orbital,0,loss,17.2,124761
+fl11,fl11-x100001111@legion,qUber@legion,Hemlock,orbital,1,draw,25.0,124761
+fl11,fl11-x100011101@legion,qUber@legion,Roc,orbital,0,win,17.9,124761
+fl11,fl11-x100011101@legion,qUber@legion,EVAK,orbital,1,win,15.9,124761
+fl11,fl11-x100011101@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl11,fl11-x100011101@legion,qUber@legion,Basilica,orbital,1,draw,25.0,124761
+fl11,fl11-x100011101@legion,qUber@legion,Scarred Sands,orbital,1,win,16.2,124761
+fl11,fl11-x100011101@legion,qUber@legion,Duelist System,orbital,0,draw,25.0,124761
+fl11,fl11-x100011101@legion,qUber@legion,EVAK-TWO,orbital,0,draw,25.0,124761
+fl11,fl11-x100011101@legion,qUber@legion,Hemlock,orbital,1,loss,18.5,124761
+fl11,fl11-x100101010@legion,qUber@legion,Roc,orbital,1,draw,25.0,124761
+fl11,fl11-x100101010@legion,qUber@legion,EVAK,orbital,0,win,19.4,124761
+fl11,fl11-x100101010@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x100101010@legion,qUber@legion,Basilica,orbital,0,win,16.6,124761
+fl11,fl11-x100101010@legion,qUber@legion,Scarred Sands,orbital,0,draw,25.0,124761
+fl11,fl11-x100101010@legion,qUber@legion,Duelist System,orbital,1,draw,25.0,124761
+fl11,fl11-x100101010@legion,qUber@legion,EVAK-TWO,orbital,1,win,16.6,124761
+fl11,fl11-x100101010@legion,qUber@legion,Hemlock,orbital,0,win,19.0,124761
+fl11,fl11-x100111000@legion,qUber@legion,Roc,orbital,1,win,21.3,124761
+fl11,fl11-x100111000@legion,qUber@legion,EVAK,orbital,0,loss,13.4,124761
+fl11,fl11-x100111000@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x100111000@legion,qUber@legion,Basilica,orbital,0,win,17.1,124761
+fl11,fl11-x100111000@legion,qUber@legion,Scarred Sands,orbital,0,draw,25.0,124761
+fl11,fl11-x100111000@legion,qUber@legion,Duelist System,orbital,1,win,14.8,124761
+fl11,fl11-x100111000@legion,qUber@legion,EVAK-TWO,orbital,1,loss,22.4,124761
+fl11,fl11-x100111000@legion,qUber@legion,Hemlock,orbital,0,loss,20.0,124761
+fl11,fl11-x101000110@legion,qUber@legion,Roc,orbital,1,win,17.8,124761
+fl11,fl11-x101000110@legion,qUber@legion,EVAK,orbital,0,win,21.7,124761
+fl11,fl11-x101000110@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x101000110@legion,qUber@legion,Basilica,orbital,0,draw,25.0,124761
+fl11,fl11-x101000110@legion,qUber@legion,Scarred Sands,orbital,0,win,24.2,124761
+fl11,fl11-x101000110@legion,qUber@legion,Duelist System,orbital,1,loss,16.4,124761
+fl11,fl11-x101000110@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl11,fl11-x101000110@legion,qUber@legion,Hemlock,orbital,0,loss,15.8,124761
+fl11,fl11-x101010100@legion,qUber@legion,Roc,orbital,1,win,15.6,124761
+fl11,fl11-x101010100@legion,qUber@legion,EVAK,orbital,0,draw,25.0,124761
+fl11,fl11-x101010100@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x101010100@legion,qUber@legion,Scarred Sands,orbital,0,win,17.2,124761
+fl11,fl11-x101010100@legion,qUber@legion,Basilica,orbital,0,win,24.1,124761
+fl11,fl11-x101010100@legion,qUber@legion,Duelist System,orbital,1,loss,19.8,124761
+fl11,fl11-x101010100@legion,qUber@legion,EVAK-TWO,orbital,1,loss,17.4,124761
+fl11,fl11-x101010100@legion,qUber@legion,Hemlock,orbital,0,draw,25.0,124761
+fl11,fl11-x101100011@legion,qUber@legion,Roc,orbital,0,win,17.6,124761
+fl11,fl11-x101100011@legion,qUber@legion,EVAK,orbital,1,draw,25.0,124761
+fl11,fl11-x101100011@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl11,fl11-x101100011@legion,qUber@legion,Scarred Sands,orbital,1,win,17.4,124761
+fl11,fl11-x101100011@legion,qUber@legion,Basilica,orbital,1,draw,25.0,124761
+fl11,fl11-x101100011@legion,qUber@legion,Duelist System,orbital,0,loss,13.5,124761
+fl11,fl11-x101100011@legion,qUber@legion,EVAK-TWO,orbital,0,draw,25.0,124761
+fl11,fl11-x101100011@legion,qUber@legion,Hemlock,orbital,1,draw,25.0,124761
+fl11,fl11-x101110001@legion,qUber@legion,Roc,orbital,0,win,20.3,124761
+fl11,fl11-x101110001@legion,qUber@legion,EVAK,orbital,1,win,21.7,124761
+fl11,fl11-x101110001@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl11,fl11-x101110001@legion,qUber@legion,Scarred Sands,orbital,1,win,17.0,124761
+fl11,fl11-x101110001@legion,qUber@legion,Basilica,orbital,1,draw,25.0,124761
+fl11,fl11-x101110001@legion,qUber@legion,Duelist System,orbital,0,draw,25.0,124761
+fl11,fl11-x101110001@legion,qUber@legion,EVAK-TWO,orbital,0,loss,21.1,124761
+fl11,fl11-x101110001@legion,qUber@legion,Hemlock,orbital,1,loss,20.8,124761
+fl11,fl11-x110000001@legion,qUber@legion,Roc,orbital,1,win,12.6,124761
+fl11,fl11-x110000001@legion,qUber@legion,EVAK,orbital,0,draw,25.0,124761
+fl11,fl11-x110000001@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x110000001@legion,qUber@legion,Scarred Sands,orbital,0,loss,23.8,124761
+fl11,fl11-x110000001@legion,qUber@legion,Duelist System,orbital,1,win,24.3,124761
+fl11,fl11-x110000001@legion,qUber@legion,Basilica,orbital,0,win,15.9,124761
+fl11,fl11-x110000001@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl11,fl11-x110000001@legion,qUber@legion,Hemlock,orbital,0,draw,25.0,124761
+fl11,fl11-x110010011@legion,qUber@legion,Roc,orbital,1,win,14.8,124761
+fl11,fl11-x110010011@legion,qUber@legion,EVAK,orbital,0,loss,19.6,124761
+fl11,fl11-x110010011@legion,qUber@legion,Experiencia,orbital,1,win,14.4,124761
+fl11,fl11-x110010011@legion,qUber@legion,Scarred Sands,orbital,0,win,22.1,124761
+fl11,fl11-x110010011@legion,qUber@legion,Duelist System,orbital,1,draw,25.0,124761
+fl11,fl11-x110010011@legion,qUber@legion,Basilica,orbital,0,draw,25.0,124761
+fl11,fl11-x110010011@legion,qUber@legion,EVAK-TWO,orbital,1,draw,25.0,124761
+fl11,fl11-x110010011@legion,qUber@legion,Hemlock,orbital,0,loss,19.0,124761
+fl11,fl11-x110100100@legion,qUber@legion,Roc,orbital,0,win,15.9,124761
+fl11,fl11-x110100100@legion,qUber@legion,EVAK,orbital,1,draw,25.0,124761
+fl11,fl11-x110100100@legion,qUber@legion,Experiencia,orbital,0,win,16.5,124761
+fl11,fl11-x110100100@legion,qUber@legion,Scarred Sands,orbital,1,loss,23.5,124761
+fl11,fl11-x110100100@legion,qUber@legion,Duelist System,orbital,0,loss,15.8,124761
+fl11,fl11-x110100100@legion,qUber@legion,Basilica,orbital,1,draw,25.0,124761
+fl11,fl11-x110100100@legion,qUber@legion,EVAK-TWO,orbital,0,loss,22.1,124761
+fl11,fl11-x110100100@legion,qUber@legion,Hemlock,orbital,1,draw,25.0,124761
+fl11,fl11-x110110110@legion,qUber@legion,Roc,orbital,0,win,23.2,124761
+fl11,fl11-x110110110@legion,qUber@legion,EVAK,orbital,1,draw,25.0,124761
+fl11,fl11-x110110110@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl11,fl11-x110110110@legion,qUber@legion,Scarred Sands,orbital,1,win,21.8,124761
+fl11,fl11-x110110110@legion,qUber@legion,Duelist System,orbital,0,draw,25.0,124761
+fl11,fl11-x110110110@legion,qUber@legion,Basilica,orbital,1,win,18.8,124761
+fl11,fl11-x110110110@legion,qUber@legion,EVAK-TWO,orbital,0,win,21.4,124761
+fl11,fl11-x110110110@legion,qUber@legion,Hemlock,orbital,1,loss,19.5,124761
+fl11,fl11-x111001000@legion,qUber@legion,Roc,orbital,0,win,14.3,124761
+fl11,fl11-x111001000@legion,qUber@legion,EVAK,orbital,1,loss,22.9,124761
+fl11,fl11-x111001000@legion,qUber@legion,Experiencia,orbital,0,win,16.9,124761
+fl11,fl11-x111001000@legion,qUber@legion,Scarred Sands,orbital,1,win,19.3,124761
+fl11,fl11-x111001000@legion,qUber@legion,Duelist System,orbital,0,draw,25.0,124761
+fl11,fl11-x111001000@legion,qUber@legion,Basilica,orbital,1,win,19.7,124761
+fl11,fl11-x111001000@legion,qUber@legion,EVAK-TWO,orbital,0,draw,25.0,124761
+fl11,fl11-x111001000@legion,qUber@legion,Hemlock,orbital,1,draw,25.0,124761
+fl11,fl11-x111011010@legion,qUber@legion,Roc,orbital,0,win,11.8,124761
+fl11,fl11-x111011010@legion,qUber@legion,EVAK,orbital,1,win,14.6,124761
+fl11,fl11-x111011010@legion,qUber@legion,Experiencia,orbital,0,draw,25.0,124761
+fl11,fl11-x111011010@legion,qUber@legion,Scarred Sands,orbital,1,draw,25.0,124761
+fl11,fl11-x111011010@legion,qUber@legion,Duelist System,orbital,0,draw,25.1,124761
+fl11,fl11-x111011010@legion,qUber@legion,Basilica,orbital,1,draw,25.0,124761
+fl11,fl11-x111011010@legion,qUber@legion,EVAK-TWO,orbital,0,loss,22.8,124761
+fl11,fl11-x111011010@legion,qUber@legion,Hemlock,orbital,1,loss,22.6,124761
+fl11,fl11-x111101101@legion,qUber@legion,Roc,orbital,1,draw,25.0,124761
+fl11,fl11-x111101101@legion,qUber@legion,EVAK,orbital,0,draw,25.0,124761
+fl11,fl11-x111101101@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x111101101@legion,qUber@legion,Scarred Sands,orbital,0,loss,23.0,124761
+fl11,fl11-x111101101@legion,qUber@legion,Duelist System,orbital,1,win,18.4,124761
+fl11,fl11-x111101101@legion,qUber@legion,Basilica,orbital,0,win,18.3,124761
+fl11,fl11-x111101101@legion,qUber@legion,EVAK-TWO,orbital,1,loss,23.6,124761
+fl11,fl11-x111101101@legion,qUber@legion,Hemlock,orbital,0,draw,25.0,124761
+fl11,fl11-x111111111@legion,qUber@legion,Roc,orbital,1,win,16.6,124761
+fl11,fl11-x111111111@legion,qUber@legion,EVAK,orbital,0,win,14.0,124761
+fl11,fl11-x111111111@legion,qUber@legion,Experiencia,orbital,1,draw,25.0,124761
+fl11,fl11-x111111111@legion,qUber@legion,Scarred Sands,orbital,0,win,10.8,124761
+fl11,fl11-x111111111@legion,qUber@legion,Duelist System,orbital,1,win,12.3,124761
+fl11,fl11-x111111111@legion,qUber@legion,Basilica,orbital,0,win,13.3,124761
+fl11,fl11-x111111111@legion,qUber@legion,EVAK-TWO,orbital,1,loss,21.9,124761
+fl11,fl11-x111111111@legion,qUber@legion,Hemlock,orbital,0,win,16.4,124761

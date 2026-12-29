@@ -2647,6 +2647,27 @@ fabbers and four extractors there.
 
 How it is read (written before its first result): as fl10. For the four changes that fl10 had too, both series count together.
 
+It gave **62%**. EVAK-TWO has 41% (31% from its second start), Hemlock 48%, and Roc 84%.
+
+| Change | Score, ±4.1% | Lead, ±0.11 | With fl10: score, ±2.9% | Lead, ±0.08 |
+|---|---|---|---|---|
+| **More advanced fabbers from 5 extractors** (`adv_lo=5`) | +6% | +0.26 | +3.5% | +0.18 |
+| `core=0.25` | 0% | -0.04 | +2.0% | +0.05 |
+| `cross_in=1` | 0% | -0.06 | +2.2% | +0.02 |
+| `gate_mex=5` | -7% | -0.14 | -1.4% | -0.03 |
+| `ferry_air=1` | -4% | -0.08 | | |
+| `keep=4 att_min=4 band_max=6` | -3% | +0.05 | | |
+| `sky=12` | +1% | +0.06 | | |
+| `adv_metal=0.1` | +1% | -0.03 | | |
+| `cross=5 cross_go=12 cross_keep=1.0` | 0% | -0.02 | | |
+
+By the rule only `adv_lo=5` goes in. It had +7% ±7 in the whole games of fl9 as well.
+
+**Version lb9**, the candidate, is `build.py races=legion+bugs legion.sting=4 legion.adv_lo=5`. Against `lb8` it has the bombers' template, attack group, and factory entry more, and six of Legion's entries for advanced extractors and factories differ. It plays 128 whole games on the eight Orbital maps (`milestone.py --rounds 8`).
+
+**Guard and air fabbers in the client** (`sting=4 ferry_air=1 keep=4 att_min=4 band_max=6`, EVAK-TWO, both seats, recorded to 700 s, 2026-12-29). Both do what they were made for. Both other planets have a base by 313 s, from either seat. By 400 s Harrow has lost 6 fabbers and extractors from the first seat and 11 from the second one, where
+it had lost 15 without the guard in the recording before. That isn't enough from the second seat: at 612 s Harrow has 18 extractors against 30, and an army of 23 against 62. The series above finds no gain in games for either, so both stay off.
+
 **Two long games of `lb8`, recorded in the client** (against Q-Uber, 2026-12-29, with the place of every unit) show where a won game stops.
 
 - *Experiencia, drawn at 60 minutes:* from about 20 minutes on Q-Uber has nothing left on the first planet, and on the second one its Commander, 32 extractors, 54 land units, 18 orbital fighters, and no Umbrella. Harrow has 84 thousand metal of army then. At the end it has 3,100 land units on the third planet, where no enemy is, and 760 on the
