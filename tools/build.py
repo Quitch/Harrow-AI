@@ -82,7 +82,8 @@ PARAMS = {
     # guard_all: anti-nukes round the Commander from so many extractors on, or as soon as the enemy has a launcher anywhere. A quiet home has anti_all for that
     # silo_deep: launchers only from so many advanced extractors on, in all, as one asks as many advanced fabbers to help as those need. salvo: no missile is started
     # before so many launchers stand on the planet. Missiles take the same time, so they are ready together, and an anti-nuke stops only one at a time
-    "silo": 0, "silo_mex": 60, "silo_n": 2, "silo_of": "", "silo_deep": 0, "salvo": 0, "guard_all": 0,
+    # silo_eyes: so many scout satellites once there is a launcher. It fires only at what the AI knows of, and one satellite never stays long where the enemy lives
+    "silo": 0, "silo_mex": 60, "silo_n": 2, "silo_of": "", "silo_deep": 0, "salvo": 0, "silo_eyes": 0, "guard_all": 0,
     # ferry_won: where the land is won, so many land fabbers are kept for the transports, and these go to an enemy's planet too
     # army_top: no more land fighters on a planet from so many on. At the engine's limit of 4,000 mobile units no fabbers or transports are built either
     # won_top: the same where the land is won, as those left idle there cost what launchers and extractors need

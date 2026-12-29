@@ -249,6 +249,9 @@ class Options(unittest.TestCase):
         tree = make(silo="3", silo_deep="20", salvo="3")
         self.assertIn(count_all(DEEP_EXTRACTORS, ">=", 20), named(tree[1])["Silo"]["build_conditions"][0])
         self.assertIn(count(SILOS, ">=", 3, False), named(tree[2])["Rocket"]["build_conditions"][0])
+        plain, more = (named(make(**given)[2])["Arkyd"]["build_conditions"] for given in ({}, {"silo_eyes": "4"}))
+        self.assertEqual(more[:-1], plain)
+        self.assertIn(count_all(SILOS, ">=", 1), more[-1])
 
     def test_anti_air_towers_round_the_commander(self):
         self.assertNotIn("Flak Guard", named(make()[1]))

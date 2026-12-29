@@ -245,7 +245,8 @@ class Factories:
             out.append(make("Avenger", "HwAvenger", 450, PAD, fleet + (
                     [[MANY_PLANETS, *spare(p), count(ORBITAL_FIGHTERS, "<", p["sky_rich"])]] if p["sky_rich"] else [])))
         if p["recon"]:
-            out.append(make("Arkyd", "HwArkyd", 470, PAD, [[MANY_PLANETS, count_all("Orbital & Recon & Mobile", "<", p["recon"], True)]], n=1))
+            aimed = [[MANY_PLANETS, count_all(SILOS, ">=", 1), count_all("Orbital & Recon & Mobile", "<", p["silo_eyes"], True)]] if p["silo_eyes"] else []
+            out.append(make("Arkyd", "HwArkyd", 470, PAD, [[MANY_PLANETS, count_all("Orbital & Recon & Mobile", "<", p["recon"], True)]] + aimed, n=1))
         return out
 
     def volley(self):
