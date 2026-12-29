@@ -12,22 +12,23 @@ APART = 0.02   # between one target and the next in the order
 ON_GROUND = "(Mobile & (Land | Naval)) | (Structure - Orbital) | (Structure & Land)"
 MOVES = "Mobile & (Land | Naval)"
 TOWERS = "Structure & Defense"
+WEAKEST, CLOSEST, AT_FABBERS = "Attack Weakest", "Attack Closest", "Attack Fabber"
 # what each output of the engine goes for. The land task takes them by place, three of a kind: plain, one that keeps its range, and one that dodges
 LAND = (
-    ("Attack Weakest", ON_GROUND), ("Attack Highest  DPS", ON_GROUND), ("Attack Closest", ON_GROUND), ("Attack Highest  Value", ON_GROUND),
+    (WEAKEST, ON_GROUND), ("Attack Highest  DPS", ON_GROUND), (CLOSEST, ON_GROUND), ("Attack Highest  Value", ON_GROUND),
     ("Attack Mobile Artillery", "Mobile & Land & Artillery"), ("Attack FastUnits", "Mobile & Bot"), ("Attack Mobile Units", MOVES),
-    ("Attack Combat Fab", "Mobile & Land & Construction - Fabber - Commander"), ("Attack Fabber", "Fabber & (Land | Naval)"),
+    ("Attack Combat Fab", "Mobile & Land & Construction - Fabber - Commander"), (AT_FABBERS, "Fabber & (Land | Naval)"),
     ("Attack Resource", "Structure & (MetalProduction | EnergyProduction) - Orbital"), ("Attack Factory", "Structure & Factory"), ("Attack Teleporter", "Structure & Teleporter"),
     ("Attack Anti Surface Defense", TOWERS + " & (SurfaceDefense | Artillery)"), ("Attack Other Defense", TOWERS + " - SurfaceDefense - Artillery - Orbital"), ("Attack Commander", "Commander"))
 BOMBER = (
-    ("Attack Weakest", ON_GROUND), ("Attack Highest DPS", ON_GROUND), ("Attack Closest", ON_GROUND), ("Attack Highest Value", ON_GROUND),
-    ("Attack Mobile Anti Air", "Mobile & AirDefense - Air"), ("Attack Fabber", "Fabber & (Land | Naval)"), ("Attack CombatFab", "Mobile & Land & Construction - Fabber - Commander"),
+    (WEAKEST, ON_GROUND), ("Attack Highest DPS", ON_GROUND), (CLOSEST, ON_GROUND), ("Attack Highest Value", ON_GROUND),
+    ("Attack Mobile Anti Air", "Mobile & AirDefense - Air"), (AT_FABBERS, "Fabber & (Land | Naval)"), ("Attack CombatFab", "Mobile & Land & Construction - Fabber - Commander"),
     ("Attack Resource", "Structure & (MetalProduction | EnergyProduction) - Orbital"), ("Attack Factory", "Structure & Factory"), ("Attack Teleporter", "Structure & Teleporter"),
     ("Attack Anti Air Defense", TOWERS + " & AirDefense"), ("Attack Other Defense", TOWERS + " - AirDefense - Orbital"), ("Attack Commander", "Commander"))
 FLYING = "Mobile & Air"
 FIGHTER = (
-    ("Attack Weakest", FLYING), ("Attack Highest DPS", FLYING), ("Attack Closest", FLYING), ("Attack Highest Value", FLYING), ("Attack Mobile Anti Air", "Air & Fighter"),
-    ("Attack Mobile Anti Surface", "Air & (Bomber | Gunship)"), ("Attack Mobile Missile Defense", "Air & MissileDefense"), ("Attack Fabber", "Air & Fabber"))
+    (WEAKEST, FLYING), ("Attack Highest DPS", FLYING), (CLOSEST, FLYING), ("Attack Highest Value", FLYING), ("Attack Mobile Anti Air", "Air & Fighter"),
+    ("Attack Mobile Anti Surface", "Air & (Bomber | Gunship)"), ("Attack Mobile Missile Defense", "Air & MissileDefense"), (AT_FABBERS, "Air & Fabber"))
 
 # orders of targets. The first one with a target in reach counts, and a land group goes for a Commander in reach before anything else
 AIMS = {

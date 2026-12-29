@@ -8,6 +8,11 @@ NO_COMMANDER = count("Commander", "<", 1)
 ASKED = "OtherPlanetCanReceiveLandUnitAssistance"
 
 
+def commander_of(marks):
+    """The Commanders of the factions with these marks. The platoons are shared, so the Commander tells whose they are"""
+    return "Commander & (%s)" % marks
+
+
 def row(types, fewest, most, squad="General"):
     return {"unit_types": types, "min_count": fewest, "max_count": most, "squad": squad}
 
@@ -100,8 +105,8 @@ class Platoons:
     def sizes(self):
         """Each set of group sizes: the end of its entries' names, its template for small groups, the sizes, and the test for whom it is.
         The platoons are shared, so the Commander tells whose they are"""
-        own = {race: "Commander & (%s)" % RACES[race]["mark"] for race in self.p["sizes_of"]}
-        others = [count_all("Commander & (%s)" % " | ".join(RACES[race]["mark"] for race in own), "<", 1)] if own else []
+        own = {race: commander_of(RACES[race]["mark"]) for race in self.p["sizes_of"]}
+        others = [count_all(commander_of(" | ".join(RACES[race]["mark"] for race in own)), "<", 1)] if own else []
         return [("", "HarrowBand", self.p, others)] + [
             (" " + race.title(), "HarrowBand" + race.title(), self.p["sizes_of"][race], [count_all(mark, ">=", 1)]) for race, mark in own.items()]
 
@@ -197,7 +202,7 @@ class Platoons:
         may_go = (NO_ENEMY_HERE,) if self.p["cross_rest"] and self.p["cross_go"] else (NO_ENEMY_HERE, enemy_ratio("<", self.p["cross_safe"]))
         more = [[needed]] if quiet else [[needed, may] for may in may_go]
         if self.p["cross_in_of"]:   # the platoons are shared, so the Commander tells whose they are
-            ours = "Commander & (%s)" % self.p["cross_in_of"]
+            ours = commander_of(self.p["cross_in_of"])
             return [g + [count_all(ours, "<", 1)] for g in groups] + [g + [count_all(ours, ">=", 1)] + m for g in groups for m in more]
         return [g + m for g in groups for m in more] if self.p["cross_in"] else list(groups)
 
@@ -212,7 +217,7 @@ class Platoons:
             out.append(form("Crossing Now", "HarrowCrossing", 330, "TeleportLandToPlanet", self.inward([asked, gate, enemy_ratio("<", p["cross_r"])] + stays),
                             n=p["cross_n"]))
             if p["cross_rest"] and (p["cross_in"] or p["cross_in_of"]):   # after the attack groups, because this entry would take every unit that comes free
-                ours = [count_all("Commander & (%s)" % p["cross_in_of"], ">=", 1)] if p["cross_in_of"] else []
+                ours = [count_all(commander_of(p["cross_in_of"]), ">=", 1)] if p["cross_in_of"] else []
                 out.append(form("Crossing Rest", "HarrowCrossing", 275, "TeleportLandToPlanet", [
                     [asked, gate, yes("OtherPlanetNeedsLandUnitAssistance"), pool(self.army, ">=", p["cross_rest"]), enemy_ratio("<", p["cross_safe"]), *stays, *ours]], n=p["cross_n"]))
         surplus = [pool(self.army, ">=", 2 * p["cross"]), count(self.army, ">=", p["cross_home"], False)]
