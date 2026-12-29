@@ -2407,13 +2407,27 @@ It gave **55%** (Shard 81%, Gargantuan 64%, Bayrange 42%, and Meso 39%, with 19%
 |---|---|---|---|---|
 | **Ships up to three for ten land fighters**, not one | `lake=0.3` | +12% | +0.14 | +7.9% |
 | **More naval factories and ships from an enemy fleet of 0.6 of its own**, not of the same size | `sea_r=0.6` | +7% | +0.15 | +8.0% |
-| Fewer submarines | `subs=0.1` | +7% | +0.08 | +4.4% |
+| A tenth of submarines, not none | `subs=0.1` | +7% | +0.08 | +4.4% |
 | A smaller share for helping | `lend=0.3` | +4% | +0.06 | +4.9% |
 | More power plants for each extractor | `pw_mex=1.0` | -5% | -0.10 | -5.6% |
 
 Both do what they were made for, and the land army doesn't pay for it. With `lake=0.3` Harrow has 7.6 thousand metal of ships at 600 s (6.0 without) and 10.5 at 900 s (8.2 without), and 16.7 of land army with and 16.6 without.
 
 **Version a8** has both, and Legion's two changes of `lb9`: `build.py races=legion+bugs+exiles seers=1 legion.sting=4 legion.adv_lo=5 exiles.sea_r=0.6 exiles.lake=0.3`. It plays the Hybrid milestone.
+
+**Where the Exiles still fall behind** (unit counts of fe28's 32 games on Meso and 32 on Bayrange, Harrow against Q-Uber). From Meso's second start, where Harrow wins 2 of 16:
+
+| Seconds | Extractors | Fabbers lost | Ships, thousands of metal | Land army, thousands of metal |
+|---|---|---|---|---|
+| 240 | 8.7 against 11.8 | 1.1 against 0 | 0.3 against 0.7 | 1.2 against 2.0 |
+| 420 | 16 against 20 | 7.2 against 0 | 3.8 against 4.6 | 3.2 against 3.9 |
+| 600 | 20 against 24 | 16 against 1.6 | 5.2 against 9.3 | 5.5 against 6.6 |
+| 900 | 20 against 34 | 30 against 4.6 | 6.5 against 15 | 10 against 15 |
+
+At 180 s Harrow has 8 to 9 fabbers against 4 from each of the four starts, and a third to a half of Q-Uber's land army. The fabbers go out first and alone, and by 600 s it has lost 8 to 16 of them against 2 to 3.
+
+**Series fe29** (the Exiles as in `a8`; the same maps, limits, and number of games) looks again at four changes of fe28 that were above zero: `subs=0.1`, `lend=0.3`, `shore=3 shore_fac=1`, and `fab_free=9 fab_max=14`. The other twelve are new for the Exiles or go further: `lake=0.5`, `sea_r=0.4`, `lake_r=0.15`, `fleet_min=4 fleet_pool=6`, `pw_mex=0.7`, `core=0.4`,
+`keep=4 att_min=4 band_max=6`, `sea_fab=2`, `beh_band=1.5`, `fac_per_mex=0.25`, `lend_com=0.3`, and `fab_early=3` (fighters after three fabbers, not six). It's read as fl10, and for the four from fe28 both series count together (written before its first game).
 
 ### Legion on Orbital maps
 
