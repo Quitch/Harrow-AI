@@ -27,7 +27,7 @@ An entry about testing alone (R2) changes no AI's play, so the first and third r
 | Entry | Limit | State | Proposed place |
 |---|---|---|---|
 | R1 | Home defence takes every free land unit | Needs a test with the stock AI | After PA #1623, before #2459 |
-| R2 | A match without a client can't tell where a unit stands | Sent to the developers on 2026-12-29, no answer yet | Outside the AI work, before the first test of #2420 |
+| R2 | A match without a client can't tell where a unit stands | Sent on 2026-12-29. Confirmed in the developers' code for 124761 and `main`, and to be filed as an issue. Not decided yet whether it gets built | Outside the AI work, before the first test of #2420 |
 | R3 | No test tells a loaded nuke launcher from an empty one | Recorded only: there is a workaround | Last, if at all |
 | R4 | No test for how long a game has run | Recorded only: no measured cost | None until a cost is measured |
 
@@ -48,6 +48,7 @@ An entry about testing alone (R2) changes no AI's play, so the first and third r
 - **Tried:** counts of units by type, taken every few seconds. They show what was lost, and not where.
 - **Request:** the planet and the position of a unit, for reading only. Health would help too.
 - **Place:** outside the order of the AI work, because it's the server's script and changes no AI. Best before the first test of groups that meet before they attack (#2420), since whether a group has met can only be seen from positions. After the fix for transports that never unload (#1493, #1775) if the same person would do both.
+- **The developers' answer (2026-12-29):** it looks like a small addition, because a script's effect objects already have a `position` that can be read. It wouldn't change the game or the AI. Whether and when it gets built is open.
 - **Would allow:** questions about place in whole series of games, for Harrow and for reports to the developers.
 
 ### R3. No test tells a loaded nuke launcher from an empty one
