@@ -2413,7 +2413,18 @@ It gave **55%** (Shard 81%, Gargantuan 64%, Bayrange 42%, and Meso 39%, with 19%
 
 Both do what they were made for, and the land army doesn't pay for it. With `lake=0.3` Harrow has 7.6 thousand metal of ships at 600 s (6.0 without) and 10.5 at 900 s (8.2 without), and 16.7 of land army with and 16.6 without.
 
-**Version a8** has both, and Legion's two changes of `lb9`: `build.py races=legion+bugs+exiles seers=1 legion.sting=4 legion.adv_lo=5 exiles.sea_r=0.6 exiles.lake=0.3`. It plays the Hybrid milestone.
+**Version a8** has both, and Legion's two changes of `lb9`: `build.py races=legion+bugs+exiles seers=1 legion.sting=4 legion.adv_lo=5 exiles.sea_r=0.6 exiles.lake=0.3`. Its Hybrid milestone against Q-Uber (build 124761, 2026-12-29) ended at 28 of 48, **58%**, one point short of the 29 it needs: not held. `a5` had 53%. Shard, Kelvin, and Fractured Islands gave 12 of 12, and Skaro 0 of 4.
+
+The 27 games won and the 21 lost or drawn, Harrow against Q-Uber:
+
+| Seconds | Won: extractors | Won: land army, thousands of metal | Lost: extractors | Lost: land army, thousands of metal | Lost: advanced extractors |
+|---|---|---|---|---|---|
+| 300 | 13.4 against 13.3 | 2.3 against 2.2 | 13.9 against 14.1 | 2.9 against 2.5 | 0 against 0 |
+| 600 | 23 against 17 | 8.5 against 4.4 | 22 against 23 | 8.0 against 7.4 | 0 against 1.2 |
+| 900 | 31 against 14 | 16 against 6.1 | 28 against 27 | 16 against 18 | 0.1 against 6.6 |
+| 1,200 | 34 against 15 | 22 against 8.6 | 26 against 31 | 22 against 37 | 1.6 against 13 |
+
+So the minutes from five to ten decide again, as in fe23: an even game at 600 s is lost later. fe23 has shown that an earlier advanced factory doesn't answer that, so the search stays with the first ten minutes.
 
 **Where the Exiles still fall behind** (unit counts of fe28's 32 games on Meso and 32 on Bayrange, Harrow against Q-Uber). From Meso's second start, where Harrow wins 2 of 16:
 
