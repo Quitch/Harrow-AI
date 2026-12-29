@@ -108,7 +108,7 @@ class Platoons:
         def attack(name, priority, fewest, *more):
             return form(name, "Harrow" + name, priority, "LandAttack", [
                 [ENEMY_HERE, pool(self.army, ">=", fewest), *more, self.can_attack]], layers=[SURFACE])
-        band = attack("Band", 280, p["att_min"], enemy_ratio("<", p["beh_band"]))
+        band = attack("Band", 280, p["att_min"] + p["keep"], enemy_ratio("<", p["beh_band"]))
         if p["lone"] or p["lone_of"]:
             band["build_conditions"].append([ENEMY_HERE, pool(self.loners, ">=", 1), enemy_ratio("<", p["beh_band"]), self.can_attack])
         # a hover tank crosses water, and the rest of the army can't follow it, so it raids alone

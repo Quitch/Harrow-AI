@@ -187,6 +187,11 @@ class Options(unittest.TestCase):
             self.assertGreater(gate["priority"], mine["priority"])
             self.assertGreater(mine["priority"], trip["priority"])
 
+    def test_small_groups_leave_a_guard_at_home(self):
+        guarded = make(keep="4", att_min="4", band_max="6")
+        self.assertIn(8, [test["value0"] for test in named(guarded[3])["Band"]["build_conditions"][0] if test["test_type"] == "UnitPoolCount"])
+        self.assertEqual(max(squad["max_count"] for squad in guarded[4]["HarrowBand"]["units"]), 6)
+
     def test_air_fabbers_board_the_transports(self):
         air = make(races=ALL, ferry_air="1", ferry_won="3")
         self.assertFalse([name for name in named(air[2]) if name.endswith(("Tank Hands Crew", "Bot Hands Crew"))])
