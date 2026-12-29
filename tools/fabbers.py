@@ -361,7 +361,7 @@ class Fabbers:
         if not p["ferry"]:
             return []
         ready = [count(FABBERS, ">=", p["ferry_fab"]), pool(FERRIES, ">=", 1)]
-        crew = ["HwTankFab"] if p["ferry_tank"] else ON_FOOT   # one fabber goes to each planet, and a tank fabber raises a teleporter in 91 s, a bot in 143
+        crew = ["HwAirFab"] if p["ferry_air"] else ["HwTankFab"] if p["ferry_tank"] else ON_FOOT   # one fabber goes to each planet, and a tank fabber raises a teleporter in 91 s, a bot in 143
         trips = [[FREE_PLANET] + ready + ([count_all(EXTRACTORS, ">=", p["ferry_safe"])] if p["ferry_safe"] else [])]
         if p["ferry_won"]:   # the enemy has nowhere else to live, so it doesn't matter how many of them die there
             trips.append(self.ruling + [FREE_PLANET, count(ferry_crew(p), ">=", 1, False), pool(FERRIES, ">=", 1)])
@@ -380,6 +380,8 @@ class Fabbers:
         return [
             entry("Jig", "HwJig", 940, crew, [[GAS_GIANT, count(JIGS, "<", p["gas"]), place("HwJig")]], placement=rules(buffer=2)),
             entry("Orbit Gate", "HwGate", 1007, crew, [[SOLID, count("Commander", "<", 1), count(GATES, "<", 1), place("HwGate")]], placement=rules(buffer=4)),
+            *([entry("Orbit Mine", "BasicMetalExtractor", 1005, crew, [[METAL_SPOT, count("Commander", "<", 1), count(EXTRACTORS, "<", p["orb_mine"])]], sort="FromBuilder",
+                     placement=rules("FromBaseCenter", 0))] if p["orb_mine"] else []),
             entry("Orbit Trip", None, 900, crew, [[SOLID, FREE_BODY] + may for may in (
                 [[count(ORBITAL_FABBERS, ">=", 2)], [enemy_ratio(">=", p["quiet"])]] + ([[SAFE_PLANET, count("Commander", ">=", 1)], [SAFE_PLANET, count(GATES, ">=", 1, False)]] if p["orb_lead"] else [])
                 if p["yard"] and p["yard_fab"] >= 2 else [[]])], task="OrbitalFabberMoveToSafePlanet"),

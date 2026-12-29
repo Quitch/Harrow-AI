@@ -157,6 +157,8 @@ def ruled(p):
 
 def ferry_crew(p):
     """The fabbers that may board a transport. ferry_types: what the unit is that a faction's tank factory makes as its fabber"""
+    if p["ferry_air"]:
+        return "Fabber & Basic & Mobile & Air"
     return "Fabber & Basic & Mobile & %s - Orbital" % (p["ferry_types"] if p["ferry_tank"] else "(Bot | Tank)")
 
 

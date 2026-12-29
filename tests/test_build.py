@@ -5,10 +5,10 @@ import unittest
 
 import build
 import races
-from conditions import HEAVY_WORKS, HOME_ARMY, ORBITAL_FABBERS, WORKS, count, count_all, entry, metal_banked, ratio, rules
+from conditions import EXTRACTORS, HEAVY_WORKS, HOME_ARMY, ORBITAL_FABBERS, WORKS, count, count_all, entry, metal_banked, ratio, rules
 
 ALL = "legion+bugs+exiles"
-EVERY_OPTION = {"crowd": "2", "gate_any": "2", "probe": "2", "calm": "250", "com_near": "45", "lend_com": "0.1", "orb_lead": "2", "deep_first": "5", "adv_per": "0.35"}
+EVERY_OPTION = {"crowd": "2", "gate_any": "2", "probe": "2", "calm": "250", "com_near": "45", "lend_com": "0.1", "orb_lead": "2", "orb_mine": "6", "deep_first": "5", "adv_per": "0.35"}
 NOTHING = dict.fromkeys(("fab_free", "vfab", "late", "fall", "sink", "shore", "won_cannon", "swim", "gate_any", "gate_first", "gate_mex", "crowd", "umb",
                          "anti", "sky", "recon", "grid", "adv_mex", "blue", "lake", "stand", "ferry", "pad_soon", "cross_go", "cross_keep", "hold2",
                          "mine_area", "fac_alone", "quiet"), "0")
@@ -174,6 +174,26 @@ class Options(unittest.TestCase):
             factories = named(make(orb_lead=lead)[2])
             self.assertEqual("Lead Hands" in factories, lead != "0")
             self.assertEqual(len(factories["Ferry Boat"]["build_conditions"]), groups)
+        alone = named(make(orb_lead="1", ferry="0", orb_n="2")[2])
+        self.assertNotIn("Ferry Boat", alone)
+        self.assertIn(count_all(ORBITAL_FABBERS, "<", 2, True), alone["Lead Hands"]["build_conditions"][0])
+
+    def test_an_orbital_fabber_mines_where_it_settles(self):
+        self.assertNotIn("Orbit Mine", named(make()[1]))
+        for faction in ("", "Lg "):
+            orbit = named(make(races=ALL, orb_mine="6")[1])
+            gate, mine, trip = (orbit[faction + name] for name in ("Orbit Gate", "Orbit Mine", "Orbit Trip"))
+            self.assertIn(count(EXTRACTORS, "<", 6), mine["build_conditions"][0])
+            self.assertGreater(gate["priority"], mine["priority"])
+            self.assertGreater(mine["priority"], trip["priority"])
+
+    def test_air_fabbers_board_the_transports(self):
+        air = make(races=ALL, ferry_air="1", ferry_won="3")
+        self.assertFalse([name for name in named(air[2]) if name.endswith("Hands Crew")])
+        for faction, tag in (("", ""), ("Lg ", "Lg"), ("Bg ", "Bg"), ("Ex ", "Ex")):
+            for name in ("Ferry", "Ferry Safe"):
+                self.assertEqual(named(air[1])[faction + name]["builders"], ["Hw%sAirFab" % tag])
+        self.assertIn(count("Fabber & Basic & Mobile & Air", ">=", 1, False), named(air[1])["Ferry"]["build_conditions"][1])
 
     def test_a_won_planet_sends_fabbers_to_the_enemy(self):
         """Aircraft don't count for the crew, empty transports elsewhere don't count as boats, and the number of extractors doesn't matter"""
