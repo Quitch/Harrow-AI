@@ -398,6 +398,162 @@
     },
     "HwLgFabs2": {
       "unit_types": "Fabber & Advanced & Mobile & Custom1 - Orbital - SupportCommander"
+    },
+    "BugBasicMetalExtractor": {
+      "spec_id": "/pa/units/structure/bug_basic_extractor/bug_basic_extractor.json"
+    },
+    "BugAdvancedMetalExtractor": {
+      "spec_id": "/pa/units/structure/bug_advanced_extractor/bug_advanced_extractor.json"
+    },
+    "HwBgControlModule": {
+      "spec_id": "/pa/units/structure/bug_catalyst/bug_catalyst.json"
+    },
+    "HwBgBasicVehicleFactory": {
+      "spec_id": "/pa/units/structure/basic_hive/basic_hive.json"
+    },
+    "HwBgBasicBotFactory": {
+      "spec_id": "/pa/units/structure/bug_swarm_hive/bug_swarm_hive.json"
+    },
+    "HwBgVehicleWorks2": {
+      "spec_id": "/pa/units/structure/advanced_hive/advanced_hive.json"
+    },
+    "HwBgPower": {
+      "spec_id": "/pa/units/structure/bug_basic_energy/bug_basic_energy.json"
+    },
+    "HwBgPower2": {
+      "spec_id": "/pa/units/structure/bug_advanced_energy/bug_advanced_energy.json"
+    },
+    "HwBgRadar": {
+      "spec_id": "/pa/units/structure/bug_radar/bug_radar.json"
+    },
+    "HwBgFlakTower": {
+      "spec_id": "/pa/units/structure/bug_aa_small/bug_aa_small.json"
+    },
+    "HwBgGunTower": {
+      "spec_id": "/pa/units/structure/bug_turret_small/bug_turret_small.json"
+    },
+    "HwBgSmallTower": {
+      "spec_id": "/pa/units/structure/bug_turret_needle/bug_turret_needle.json"
+    },
+    "HwBgTankFab": {
+      "spec_id": "/pa/units/land/bug_bot_fab/bug_bot_fab.json"
+    },
+    "HwBgTankFab2": {
+      "spec_id": "/pa/units/land/bug_bot_fab_advanced/bug_bot_fab_advanced.json"
+    },
+    "HwBgDox": {
+      "spec_id": "/pa/units/land/bug_ripper/bug_ripper.json"
+    },
+    "HwBgAnt": {
+      "spec_id": "/pa/units/land/bug_needler/bug_needler.json"
+    },
+    "HwBgInferno": {
+      "spec_id": "/pa/units/land/bug_grunt/bug_grunt.json"
+    },
+    "HwBgSpinner": {
+      "spec_id": "/pa/units/land/bug_aa/bug_aa.json"
+    },
+    "HwBgSkitter": {
+      "spec_id": "/pa/units/land/bug_runner/bug_runner.json"
+    },
+    "HwBgLeveler": {
+      "spec_id": "/pa/units/land/bug_scorcher/bug_scorcher.json"
+    },
+    "HwBgStorm": {
+      "spec_id": "/pa/units/land/bug_aa_big/bug_aa_big.json"
+    },
+    "HwBgGate": {
+      "spec_id": "/pa/units/structure/bug_teleporter/bug_teleporter.json"
+    },
+    "HwBgSilo": {
+      "spec_id": "/pa/units/structure/bug_nuke/bug_nuke.json"
+    },
+    "HwBgShield": {
+      "spec_id": "/pa/units/structure/bug_anti_nuke/bug_anti_nuke.json"
+    },
+    "HwBgBasicAirFactory": {
+      "spec_id": "/pa/units/structure/basic_air_hive/basic_air_hive.json"
+    },
+    "HwBgAirWorks2": {
+      "spec_id": "/pa/units/structure/advanced_air_hive/advanced_air_hive.json"
+    },
+    "HwBgAirFab": {
+      "spec_id": "/pa/units/air/bug_air_fab/bug_air_fab.json"
+    },
+    "HwBgAirFab2": {
+      "spec_id": "/pa/units/air/bug_air_fab_adv/bug_air_fab_adv.json"
+    },
+    "HwBgHummingbird": {
+      "spec_id": "/pa/units/air/bug_fighter/bug_fighter.json"
+    },
+    "HwBgBumblebee": {
+      "spec_id": "/pa/units/air/bug_bomber/bug_bomber.json"
+    },
+    "HwBgPhoenix": {
+      "spec_id": "/pa/units/air/bug_fighter_adv/bug_fighter_adv.json"
+    },
+    "HwBgKestrel": {
+      "spec_id": "/pa/units/air/bug_basilisk/bug_basilisk.json"
+    },
+    "HwBgBasicNavalFactory": {
+      "spec_id": "/pa/units/structure/basic_naval_hive/basic_naval_hive.json"
+    },
+    "HwBgNavalWorks2": {
+      "spec_id": "/pa/units/structure/advanced_naval_hive/advanced_naval_hive.json"
+    },
+    "HwBgShipFab": {
+      "spec_id": "/pa/units/sea/bug_ship_fab/bug_ship_fab.json"
+    },
+    "HwBgShipFab2": {
+      "spec_id": "/pa/units/sea/bug_ship_fab_adv/bug_ship_fab_adv.json"
+    },
+    "HwBgOrbitalLauncher": {
+      "spec_id": "/pa/units/structure/bug_orbital_launcher/bug_orbital_launcher.json"
+    },
+    "HwBgUmbrella": {
+      "spec_id": "/pa/units/structure/bug_anti_orbital/bug_anti_orbital.json"
+    },
+    "HwBgArkyd": {
+      "spec_id": "/pa/units/orbital/bug_orbital_radar/bug_orbital_radar.json"
+    },
+    "HwBgFerry": {
+      "spec_id": "/pa/units/orbital/bug_lander/bug_lander.json"
+    },
+    "HwBgAvenger": {
+      "spec_id": "/pa/units/orbital/bug_orbital_fighter/bug_orbital_fighter.json"
+    },
+    "HwBgOrbFab": {
+      "spec_id": "/pa/units/orbital/bug_orbital_fabricator/bug_orbital_fabricator.json"
+    },
+    "HwBgJig": {
+      "spec_id": "/pa/units/structure/bug_jig/bug_jig.json"
+    },
+    "HwBgAnchor": {
+      "spec_id": "/pa/units/structure/bug_anchor/bug_anchor.json"
+    },
+    "HwBgRocket": {
+      "spec_id": "/pa/units/structure/bug_nuke/ammo/bug_nuke_ammo.json"
+    },
+    "HwBgCommander": {
+      "unit_types": "Commander & Custom2"
+    },
+    "HwBgFabs": {
+      "unit_types": "Fabber & Basic & Mobile & Custom2 - Orbital"
+    },
+    "HwBgLandFabs": {
+      "unit_types": "Fabber & Basic & Mobile & Land & Custom2 - Orbital"
+    },
+    "HwBgLandFabs2": {
+      "unit_types": "Fabber & Advanced & Mobile & Land & Custom2 - Orbital - SupportCommander - Amphibious"
+    },
+    "HwBgOrbFabs": {
+      "unit_types": "Orbital & Fabber & Mobile & Custom2"
+    },
+    "HwBgFabs2": {
+      "unit_types": "Fabber & Advanced & Mobile & Custom2 - Orbital - SupportCommander - Amphibious"
+    },
+    "HwBgBelcher": {
+      "spec_id": "/pa/units/land/bug_belcher/bug_belcher.json"
     }
   }
 }

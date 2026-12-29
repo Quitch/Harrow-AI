@@ -244,6 +244,16 @@
         }
       ]
     },
+    "HarrowStrike": {
+      "units": [
+        {
+          "unit_types": "Structure & Nuke",
+          "min_count": 1,
+          "max_count": 12,
+          "squad": "General"
+        }
+      ]
+    },
     "HarrowEyeWing": {
       "units": [
         {
