@@ -2596,6 +2596,11 @@ What each side buys in the 86 of them that Harrow loses after 1,900 s, in thousa
 
 **Version lb8** is `lb7` with Legion's radars as released: `build.py races=legion+bugs guard_all=45`. It differs from `lb7` in one entry, "Harrow Lg Radar Field".
 
+**Series fl10** (Legion as in `lb8`, against Q-Uber on 124761; the eight Orbital maps up to 1,500 s, 256 games, an undecided game as half a point) looks for a better first quarter of an hour, because Q-Uber's lead in advanced buildings starts at 600 s. Its 16 changes: `cross_in=1`, `adv_all=20`, `mine_pri=872`, `core=0.25`, `adv_lo=5`, `lone=1`,
+`duel=0.5 duel_n=4`, `pad_mex=12`, `pw_mex=0.85`, `air_fab=7 dive=8`, `sting=4`, `gate_mex=5`, `mine_n=6`, `mine_safe=10`, `van=0.1`, and `fac_hot=0.9`. Most of them helped another faction, and none was tested for Legion before except the first, `core`, and `adv_lo`.
+
+How it is read (written before its first game): a change goes into the candidate if score and lead are both above zero, one of them by at least one and a half standard errors. The candidate then plays whole games, at least 130 of them on these maps, and gets its counted series only at about 70%.
+
 ### The Bugs on Orbital maps
 
 b3's Orbital milestone against Q-Uber was stopped after 41 of 48 games, because 60% was out of reach: 19 wins, 16 losses, and 6 draws, **54%**. By map: Roc 5.5 of 6, Experiencia 3 of 4, Scarred Sands 3 of 4, EVAK-TWO and Hemlock 2.5 of 6, Basilica 2 of 5, EVAK 2 of 6,
