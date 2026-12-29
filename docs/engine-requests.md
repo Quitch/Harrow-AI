@@ -18,16 +18,18 @@ What to keep in mind:
 - A change to the engine can mean that results on older builds no longer hold, and that series have to be played again.
 - One or two requests go out at a time, and known bugs come first.
 
+Every entry also says **where it belongs among the other work** that the developers have, against named issues, and why: how often the problem comes up, whether there is a way around it, and what else depends on it. The place is a proposal, and it's checked against their current order before a request goes out.
+
 An entry about testing alone (R2) changes no AI's play, so the first and third rule don't fit it. It says what can't be measured instead.
 
 ## Entries
 
-| Entry | Limit | State |
-|---|---|---|
-| R1 | Home defence takes every free land unit | Needs a test with the stock AI |
-| R2 | A match without a client can't tell where a unit stands | Can be sent |
-| R3 | No test tells a loaded nuke launcher from an empty one | Recorded only: there is a workaround |
-| R4 | No test for how long a game has run | Recorded only: no measured cost |
+| Entry | Limit | State | Proposed place |
+|---|---|---|---|
+| R1 | Home defence takes every free land unit | Needs a test with the stock AI | After PA #1623, before #2459 |
+| R2 | A match without a client can't tell where a unit stands | Can be sent | Outside the AI work, before the first test of #2420 |
+| R3 | No test tells a loaded nuke launcher from an empty one | Recorded only: there is a workaround | Last, if at all |
+| R4 | No test for how long a game has run | Recorded only: no measured cost | None until a cost is measured |
 
 ### R1. Home defence takes every free land unit
 
@@ -36,6 +38,7 @@ An entry about testing alone (R2) changes no AI's play, so the first and third r
 - **Tried:** more ships of its own, earlier (`sea_r=0.6` with +7% and `lake=0.3` with +12%, both ±5, in series fe28). It helps, and the Exiles' next version still missed its Hybrid milestone against Q-Uber with 58%.
 - **Request:** send what the threat needs and not the whole pool, and only units that can reach the enemy.
 - **Would allow:** attacks that go on while a base is under a small threat, and a land army that isn't held at home by a fleet.
+- **Place:** after orbital groups that don't attack (PA #1623) and before `AllMetalSpotsFull` (#2459). The transports that never unload, the builds that nobody finishes, the nukes, and #1623 are bugs that stop an AI outright, so they stay ahead. This one comes up wherever a land army has bases to guard, and what was tried only helps in part, so it goes before #2459 and the unit cap (#1499), which are rarer or can be avoided. It shouldn't come in the same build as groups that meet first (#2420): both change which units are free to attack, and each has to be measured alone.
 - **Before it's sent:** show it with the stock AI on both sides, on a map with land and sea. Not known yet: whether units that can't reach a ship are kept for good, or only until the AI forgets the ship.
 
 ### R2. A match without a client can't tell where a unit stands
@@ -44,6 +47,7 @@ An entry about testing alone (R2) changes no AI's play, so the first and third r
 - **Cost:** where an army stands, which way fabbers die, and whether a transport hangs over a planet can only be seen in recordings from the game client. Those run at five times the game's speed and need a client for each game, while headless games are set to twenty times and run side by side. So such a question gets a few games instead of a series.
 - **Tried:** counts of units by type, taken every few seconds. They show what was lost, and not where.
 - **Request:** the planet and the position of a unit, for reading only. Health would help too.
+- **Place:** outside the order of the AI work, because it's the server's script and changes no AI. Best before the first test of groups that meet before they attack (#2420), since whether a group has met can only be seen from positions. After the fix for transports that never unload (#1493, #1775) if the same person would do both.
 - **Would allow:** questions about place in whole series of games, for Harrow and for reports to the developers.
 
 ### R3. No test tells a loaded nuke launcher from an empty one
@@ -52,11 +56,13 @@ An entry about testing alone (R2) changes no AI's play, so the first and third r
 - **Cost:** an entry can't wait for a second missile, so one missile may go alone.
 - **Workaround:** the missile entry asks for two finished launchers. Both missiles then start and finish together, and the group fires both.
 - **Request, if it's ever needed:** a test that counts loaded launchers.
+- **Place:** last, after the unit cap (#1499, #1774), because the workaround does the job.
 
 ### R4. No test for how long a game has run
 
 - **Limit:** the documented build conditions have none for the game's time.
 - **Cost:** not measured. Harrow's entries use counts instead (extractors, factories, the army), which stand still when a game does.
+- **Place:** none until a cost is measured.
 - **To find out first:** whether an entry that opens after some minutes would win games that the counts lose. An earlier advanced factory for the Exiles, for example, cost points in long games as well (series fe23 in [testing](testing.md)).
 
 ## With the developers already
