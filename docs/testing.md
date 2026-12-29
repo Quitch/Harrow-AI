@@ -2862,7 +2862,7 @@ It gave **72%** over 128 games: 88 wins, 9 draws, and 31 losses, none void.
 | Fewer support units | `core=0.25` | -9% | -0.14 | -3.3% |
 
 - **Attack first goes in by its rule, and it's worth nothing that can be measured here.** After 27 games it stood at +34%, after 63 at +22%, and at the end at +1%. What the recordings showed is real, but curing it doesn't win more of Legion's games.
-- **The landing party doesn't pass, because of its lead.** But the lead is taken at 900 and 1,200 s, and by then the party has only cost metal. In the 61 games that lasted longer than 1,300 s it has 18 wins, 3 draws, and 10 losses, and without it Harrow has 7, 6, and 18. That was looked up after the series, so it's a reason to test it again and no proof.
+- **The landing party doesn't pass, because of its lead.** But the lead is taken at 900 and 1,200 s, and by then the party has only cost metal. In the 62 games that lasted longer than 1,300 s it has 18 wins, 3 draws, and 10 losses, and without it Harrow has 7, 6, and 18. That was looked up after the series, so it's a reason to test it again and no proof.
 - **The launchers bring nothing** in whole games, after two versions built round them (`lb12` and `lb13`). They stay out.
 
 **Series fl13** tests the two again, in every combination: `cross_in=1 cross_rest=12` and `beach=3`, on the same base and maps, both seats, 128 whole games. How it is read (written before its first game), with the score of fl12 and fl13 together (±5%):
