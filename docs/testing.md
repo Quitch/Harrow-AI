@@ -2401,6 +2401,20 @@ Since then a faction that borrows a builder gets its own entry wherever its sett
 **Series fe28** (Exiles as in `a7`, against Q-Uber on 124761; the eight Hybrid maps with land and sea where they score least, up to 1,500 s, 256 games, an undecided game as half a point) goes for these points. Its 16 changes: `more=Meerkat:0.06`, `pw_mex=1.0`, `sea_r=0.6`, `sea_max=4 sea_share=0.4`, `subs=0.1`, `lake=0.3`, `shore=3 shore_fac=1`, `adv_lo=5`,
 `fab_free=9 fab_max=14`, the old order in the air factory (`eyes_late=0 sting=4 sting_pri=501 air_fab=3 dive=5`), `lend=0.3`, `air_pri=872`, `heavy=0.75`, `spark=0`, `tower=0.1`, and `core=0.15`. It's read by the rule of fl10: score and lead above zero, one of them by one and a half standard errors.
 
+It gave **55%** (Shard 81%, Gargantuan 64%, Bayrange 42%, and Meso 39%, with 19% from Meso's second start). Two changes pass, both at sea. The other fourteen lie between -7% and +7%:
+
+| Change | Settings | Score, ±5% | Lead, ±0.07 | Chance at ten minutes, ±3.6% |
+|---|---|---|---|---|
+| **Ships up to three for ten land fighters**, not one | `lake=0.3` | +12% | +0.14 | +7.9% |
+| **More naval factories and ships from an enemy fleet of 0.6 of its own**, not of the same size | `sea_r=0.6` | +7% | +0.15 | +8.0% |
+| Fewer submarines | `subs=0.1` | +7% | +0.08 | +4.4% |
+| A smaller share for helping | `lend=0.3` | +4% | +0.06 | +4.9% |
+| No power before extractors need it | `pw_mex=1.0` | -5% | -0.10 | -5.6% |
+
+Both do what they were made for, and the land army doesn't pay for it. With `lake=0.3` Harrow has 7.6 thousand metal of ships at 600 s (6.0 without) and 10.5 at 900 s (8.2 without), and 16.7 of land army with and 16.6 without.
+
+**Version a8** has both, and Legion's two changes of `lb9`: `build.py races=legion+bugs+exiles seers=1 legion.sting=4 legion.adv_lo=5 exiles.sea_r=0.6 exiles.lake=0.3`. It plays the Hybrid milestone.
+
 ### Legion on Orbital maps
 
 l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3
@@ -2666,7 +2680,7 @@ By the rule only `adv_lo=5` goes in. It had +7% ±7 in the whole games of fl9 as
 **Version lb9**, the candidate, is `build.py races=legion+bugs legion.sting=4 legion.adv_lo=5`. Against `lb8` it has the bombers' template, attack group, and factory entry more, and six of Legion's entries for advanced extractors and factories differ. It plays 128 whole games on the eight Orbital maps (`milestone.py --rounds 8`).
 
 **Guard and air fabbers in the client** (`sting=4 ferry_air=1 keep=4 att_min=4 band_max=6`, EVAK-TWO, both seats, recorded to 700 s, 2026-12-29). Both do what they were made for. Both other planets have a base by 313 s, from either seat. By 400 s Harrow has lost 6 fabbers and extractors from the first seat and 11 from the second one, where
-it had lost 15 without the guard in the recording before. That isn't enough from the second seat: at 612 s Harrow has 18 extractors against 30, and an army of 23 against 62. The series above finds no gain in games for either, so both stay off.
+it had lost 15 without the guard in the recording before. That isn't enough from the second seat: at 612 s Harrow has 18 extractors against 30, and 23 land fighters against 62. The series above finds no gain in games for either, so both stay off.
 
 **Two long games of `lb8`, recorded in the client** (against Q-Uber, 2026-12-29, with the place of every unit) show where a won game stops.
 
