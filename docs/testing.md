@@ -2440,12 +2440,12 @@ At 180 s Harrow has 8 to 9 fabbers against 4 from each of the four starts, and a
 **Series fe29** (the Exiles as in `a8`; the same maps, limits, and number of games) looks again at four changes of fe28 that were above zero: `subs=0.1`, `lend=0.3`, `shore=3 shore_fac=1`, and `fab_free=9 fab_max=14`. The other twelve are new for the Exiles or go further: `lake=0.5`, `sea_r=0.4`, `lake_r=0.15`, `fleet_min=4 fleet_pool=6`, `pw_mex=0.7`, `core=0.4`,
 `keep=4 att_min=4 band_max=6`, `sea_fab=2`, `beh_band=1.5`, `fac_per_mex=0.25`, `lend_com=0.3`, and `fab_early=3` (fighters after three fabbers, not six). It's read as fl10, and for the four from fe28 both series count together (written before its first game).
 
-It gave **55%** over 256 games (none void), with Shard at 73%, Gargantuan 64%, Meso 42%, and Bayrange 41%. Meso's second start has 3 of 16 again. Two changes pass:
+It gave **55%** over 256 games (none void), with Shard at 73%, Gargantuan 64%, Meso 42%, and Bayrange 41%. Meso's second start has 3 of 16 again. One change passes:
 
 | Change | Settings | Score, ±5% | Lead, ±0.07 | Chance at ten minutes, ±3.8% |
 |---|---|---|---|---|
 | **A tenth of submarines, not none** | `subs=0.1` | +6% | +0.12 | +11.7% |
-| **Fewer power plants for each extractor** | `pw_mex=0.7`, not 0.85 | +7% | +0.11 | +6.8% |
+| Fewer power plants for each extractor | `pw_mex=0.7`, not 0.85 | +7% | +0.11 | +6.8% |
 | Fewer factories for each extractor | `fac_per_mex=0.25` | +5% | +0.03 | +5.1% |
 | Small groups leave a guard at home | `keep=4 att_min=4 band_max=6` | +3% | +0.08 | +6.4% |
 | More naval factories from an enemy fleet of 0.4 of its own on, not 0.6 | `sea_r=0.4` | +2% | -0.03 | -0.7% |
@@ -2462,10 +2462,10 @@ It gave **55%** over 256 games (none void), with Shard at 73%, Gargantuan 64%, M
 | Fighters after three fabbers, not six | `fab_early=3` | -10% | -0.12 | -2.8% |
 
 - **With fe28,** `subs=0.1` has +6.5% ±3.6 and +0.10 ±0.05, and more power (`pw_mex=1.0`) had -5% there. The other three from fe28 fall back to about nothing: `lend=0.3` +2%, `shore=3 shore_fac=1` +3%, and `fab_free=9 fab_max=14` 0%.
-- **On power an earlier series said the opposite:** in fe23, `pw_mex=0.85` had +6% ±6 and -0.03 ±0.13 against 0.7. Both together give 0.7 a score of +2% ±4 and a lead of +0.10 ±0.06, which still passes the rule, but only just.
+- **Power doesn't pass, because two earlier series said the opposite:** calculated the same way, 0.7 has +7% ±6 here, -6% ±7 against 0.85 in fe23, and -6% ±8 against 0.9 in fe24. Together that's -1% ±4. Those two series played for 50 and 40 minutes and this one for 25, so more power may pay only later. The Exiles keep `pw_mex=0.85`.
 - **More at sea than `a8` has brings nothing** (`lake=0.5`, `sea_r=0.4`, `lake_r=0.15`). By 600 s Harrow now makes 13.4 thousand metal of ships against Q-Uber's 10.8, and loses 5.7 against 5.3.
 
-**Version a9** is `a8` with both: `exiles.subs=0.1 exiles.pw_mex=0.7`. It plays the Hybrid milestone.
+**Version a9** was `a8` with both. Its Hybrid milestone was stopped after three games, when the two earlier series on power had been found, and doesn't count. The next series starts from `a8` with `subs=0.1` alone.
 
 ### Legion on Orbital maps
 
