@@ -35,7 +35,9 @@ Not asked yet: G18.
 - Trap worth documenting: with `--mount-zips` the last zip mounted wins a file that two of them ship. A Legion side played beside a Bug
   side never built anything while the Bug mod's unit list was mounted after the merged one.
 - Trap worth documenting: `sim.units` in a server script holds only the units the script made. Count with
-  `army.unitsOfAnyType(['Mobile', 'Structure'])`.
+  `army.unitsOfAnyType(['Mobile', 'Structure'])`. The call also adds what it returns to `sim.units`, each unit once, and dead units
+  stay there: 389 of 622 after twelve minutes of an Absurd mirror on Shard (build 124761, 2026-12-29). So check `dead`. The call is
+  in the LABS builds from 124757 on at least, and not on the developers' `main` yet (their answer of the same day).
 
 ### G3. No factory entry is shown, and `task_type` on one is not covered
 - Docs: worked examples cover a fabber entry and a platoon entry only.
