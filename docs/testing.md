@@ -2630,6 +2630,17 @@ What each side buys in the 86 of them that Harrow loses after 1,900 s, in thousa
 
 How it is read (written before its first game): a change goes into the candidate if score and lead are both above zero, one of them by at least one and a half standard errors. The candidate then plays whole games, at least 130 of them on these maps, and gets its counted series only at about 70%.
 
+**Two long games of `lb8`, recorded in the client** (against Q-Uber, 2026-12-29, with the place of every unit) show where a won game stops.
+
+- *Experiencia, drawn at 60 minutes:* from about 20 minutes on Q-Uber has nothing left on the first planet, and on the second one its Commander, 32 extractors, 54 land units, 18 orbital fighters, and no Umbrella. Harrow has 84 thousand metal of army then. At the end it has 3,100 land units on the third planet, where no enemy is, and 760 on the
+  first, 1.2 million metal in all, and is at the limit of units. It never got to the second planet: a transport of its own stood loaded above it from 314 to 1,401 s, and that shuts a planet to all others ([gap G54](documentation-gaps.md)).
+- *EVAK-TWO, lost:* both of its transports stood loaded above the second planet from 312 s on, and Q-Uber had that planet for itself.
+- In all recordings so far this happened to 6 of Harrow's 23 arrivals on Experiencia's second planet and to 3 of 5 on EVAK-TWO's, and to Q-Uber's as well. EVAK-TWO is also the map where Legion scores least.
+
+**What could settle other planets instead.** `orb_lead=1 ferry=0 orb_mine=6` (orbital fabbers alone, which build a teleporter and extractors) works and comes too late, at 400 and 615 s. Legion's flying teleporter can't be used by an AI at all ([gap G61](documentation-gaps.md)). `ferry_air=1` puts air fabbers on the transports: these get down
+everywhere. In four recorded games to 16 minutes (Experiencia and EVAK-TWO, both seats) Harrow had both other planets by 314, 313, and 464 s, and in the fourth only by 681 s, because the first four pairs of transport and fabber never met. `ferry_air=2` lets both kinds board. With either, an air factory makes its first two fabbers before
+anything else once the launch pad stands. A series of whole games has to show what that is worth.
+
 ### The Bugs on Orbital maps
 
 b3's Orbital milestone against Q-Uber was stopped after 41 of 48 games, because 60% was out of reach: 19 wins, 16 losses, and 6 draws, **54%**. By map: Roc 5.5 of 6, Experiencia 3 of 4, Scarred Sands 3 of 4, EVAK-TWO and Hemlock 2.5 of 6, Basilica 2 of 5, EVAK 2 of 6,
