@@ -2630,6 +2630,23 @@ What each side buys in the 86 of them that Harrow loses after 1,900 s, in thousa
 
 How it is read (written before its first game): a change goes into the candidate if score and lead are both above zero, one of them by at least one and a half standard errors. The candidate then plays whole games, at least 130 of them on these maps, and gets its counted series only at about 70%.
 
+It gave **63%** over 256 games (up to 1,500 s, an undecided game as half a point). EVAK-TWO is the weakest map again, with 50%, and only 38% from its second start. The two best and the two worst changes; the other twelve lie between -4% and +5% in score:
+
+| Change | Settings | Score, ±4.1% | Lead, ±0.11 | Chance at ten minutes, ±3.3% |
+|---|---|---|---|---|
+| **Four bombers early, which raid in pairs** | `sting=4` | +7.8% | +0.15 | +2.9% |
+| Few support units among basic land units | `core=0.25` | +3.9% | +0.15 | +4.0% |
+| Extractors only on spots without a threat of 10 or more | `mine_safe=10` | -6.3% | -0.16 | -4.6% |
+| Fewer fighters | `duel=0.5 duel_n=4` | -7.0% | -0.18 | -4.7% |
+
+By the rule only `sting=4` goes in. `cross_in=1` (+4.7%, +0.11), `core=0.25`, `gate_mex=5` (+3.9%, +0.09), and `adv_lo=5` (+0.8%, +0.10) are above zero twice, each by less than one and a half standard errors, and get a second look in the next series. A first advanced factory at 20 extractors in place of 28 changed nothing (-1.6%).
+
+**Series fl11** (Legion as in `lb8` with `sting=4`; the same maps, limits, and number of games) has these four again and five new ones: `ferry_air=1` (air fabbers on the transports); `keep=4 att_min=4 band_max=6`; `adv_metal=0.1` (more advanced factories from a tenth of the store, not a quarter); `sky=12` (half the Avengers); and
+`cross=5 cross_go=12 cross_keep=1.0` (help for other planets from a smaller army). `keep` is new: a small attack group leaves only while four more fighters are in the pool, because only the pool answers a threat at home. On EVAK-TWO, Harrow's whole first army is 600 to 900 from home at 250 to 380 s, and one to three enemy bots at a time kill seven
+fabbers and four extractors there.
+
+How it is read (written before its first result): as fl10. For the four changes that fl10 had too, both series count together.
+
 **Two long games of `lb8`, recorded in the client** (against Q-Uber, 2026-12-29, with the place of every unit) show where a won game stops.
 
 - *Experiencia, drawn at 60 minutes:* from about 20 minutes on Q-Uber has nothing left on the first planet, and on the second one its Commander, 32 extractors, 54 land units, 18 orbital fighters, and no Umbrella. Harrow has 84 thousand metal of army then. At the end it has 3,100 land units on the third planet, where no enemy is, and 760 on the
