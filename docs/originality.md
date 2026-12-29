@@ -106,16 +106,16 @@ The audit of a5 asked for notes on these. Nothing in them looks copied:
 
 - **"Lg Shield Quiet" and "Lg Shield Quiet Wide"** are the Bugs' entries of series fb7, given to Legion after series fl7 and fl8. The 45 extractors come from fb7.
 - **"Eye Land" and "Eye Air"** have the priority 190 only to stand apart from other entries. Nothing else takes scouts, so the number decides nothing.
-
-The audit of lb8 asked for two notes:
-
-- **The attack entry "Volley"** has one test, whether a unit cannon stands ready, and that test equals an opponent's. The task needs a cannon and nothing else, so there is nothing in it to choose.
-- **Eight fields of the personality equal an opponent's.** Seven are in the lists above. The eighth is `neural_data_mod` at 1.0, whose origin is told under "Harrow's personality".
 - **"Ex Firefly" and "Ex Firefly Late"**: one entry was split in two (`eyes_late`). The first scout keeps its place, and later ones have 497, just below the air fabbers' 500. Series fe27 tested that.
 - **"Ex Air Divers", "Ex Spark", and the bot and tank works**: `dive=8`, `spark=0.15`, and `heavy=0.55` come from series fe22 to fe27, in [testing](testing.md).
 - **"Ex Tank Hands Crew" and "Ex Ferry"** are the Bugs' entries for transports (`ferry_won`, series fb7 and b6), for tank fabbers because those are the Exiles' fabbers that a transport takes.
 
 One number has no setting of its own: on a system of many planets, the first advanced factory needs `adv_all` extractors in all and half as many on its own planet (14 with Legion's 28). The half is in `tools/fabbers.py`.
+
+The audit of lb8 asked for two notes:
+
+- **The attack entry "Volley"** has one test, whether a unit cannon stands ready, and that test equals an opponent's. The task needs a cannon and nothing else, so there is nothing in it to choose.
+- **Eight fields of the personality equal an opponent's.** Seven are in the lists above. The eighth is `neural_data_mod` at 1.0, whose origin is told under "Harrow's personality".
 
 ## What watching the opponents led to
 
