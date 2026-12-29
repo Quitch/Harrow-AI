@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Unreleased
+
+- Requires Mod Changelogs, which Community Mods installs with this mod
+
 ## v1.2.0-lb8 - 2026-12-29
 
 - Harrow plays Bugs armies too, with the Bug Faction mod. It still doesn't know the units of Exiles
