@@ -2,6 +2,7 @@
 A name can end in @legion, @bugs or @exiles, for example qUber@legion: that side then plays the faction. setup.py --factions gets the mods.
 Sides are swapped: every map is played with A in army 0 and again in army 1 (unless --half)."""
 import argparse
+import contextlib
 import ctypes
 import json
 import os
@@ -167,27 +168,50 @@ class Memory(ctypes.Structure):
         "total", "free", "total_page", "free_page", "total_virtual", "free_virtual", "extended")]
 
 
-def free_memory():
-    """GB of memory that no program uses"""
+def memory():
+    """GB of memory: what no program uses, and all of it"""
     state = Memory(length=ctypes.sizeof(Memory))
     ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(state))
-    return state.free / 2 ** 30
+    return state.free / 2 ** 30, state.total / 2 ** 30
 
 
-def wait_for_memory():
-    """Returns when HARROW_FREE GB are free, at once if it isn't set. A server on an Orbital map can grow to 4.5 GB, and one stopped for want of memory is a void game.
-    Runners share a file that dates the last start, because a new server needs a minute before its memory shows. With twice that much free, 15 seconds do."""
-    wanted = float(os.environ.get("HARROW_FREE", "0"))
-    if not wanted:
-        return
-    last = os.path.join(WORK, "last-start")
-    while True:
-        free = free_memory()
-        if free >= wanted and not (os.path.exists(last) and time.time() - os.path.getmtime(last) < (15 if free >= 2 * wanted else 60)):
-            break
-        time.sleep(random.uniform(5, 20))   # so that two runners don't look at the same moment
-    with open(last, "w", encoding="utf8"):
-        pass
+def memory_wanted():
+    """HARROW_FREE: the GB that must be free before a game starts. 0 if it isn't set, and then no game waits"""
+    given = os.environ.get("HARROW_FREE", "0")
+    try:
+        wanted = float(given)
+    except ValueError:
+        wanted = -1
+    if not 0 <= wanted < (memory()[1] if wanted > 0 else 1):
+        sys.exit("HARROW_FREE isn't a number of GB that this computer has: " + given)
+    return wanted
+
+
+def may_start(wanted):
+    """Whether a game may start now. If so, it dates the last start, which all runners share, because a new server needs a minute before its memory shows.
+    With twice that much free, 15 seconds do. Only one thread of one runner looks at a time; the others get a no."""
+    last, lock = (os.path.join(WORK, name) for name in ("last-start", "last-start.lock"))
+    try:
+        os.close(os.open(lock, os.O_CREAT | os.O_EXCL))
+    except (FileExistsError, PermissionError):   # Windows denies access to a file that is just being deleted
+        with contextlib.suppress(OSError):
+            if time.time() - os.path.getmtime(lock) > 60:   # its runner was stopped while it held the lock
+                os.remove(lock)
+        return False
+    try:
+        free = memory()[0]
+        if free < wanted or (os.path.exists(last) and time.time() - os.path.getmtime(last) < (15 if free >= 2 * wanted else 60)):
+            return False
+        with open(last, "w", encoding="utf8"):
+            return True
+    finally:
+        os.remove(lock)
+
+
+def wait_for_memory(wanted):
+    """Returns when so many GB are free. A server on an Orbital map can grow to 4.5 GB, and one stopped for want of memory is a void game."""
+    while wanted and not may_start(wanted):
+        time.sleep(random.uniform(5, 20))
 
 
 def play(game, folder, entrants, args, drops=None):
@@ -202,7 +226,7 @@ def play(game, folder, entrants, args, drops=None):
         json.dump(match_config(armies, args.systems[map_name], args, drops), f)
     line = command(folder, downloads, entrants.mounts(pair, downloads), args.port + number, args)
     log = os.path.join(folder, "stdout.txt")
-    wait_for_memory()
+    wait_for_memory(args.free)
     started = time.time()
     code = run_server(line, log, args.wall, args.cores)
     shutil.rmtree(downloads, ignore_errors=True)
@@ -254,7 +278,7 @@ def options(argv):
 def main(argv=None):
     args = options(argv)
     maps = pools().get(args.maps) or [name.strip() for name in args.maps.split("|")]
-    args.cores = cores()
+    args.cores, args.free = cores(), memory_wanted()
     args.costs = {path: unit[2] for path, unit in table().items() if "Commander" not in unit[13]}
     args.systems = {system["name"]: system for system in read_json(SYSTEMS)}
     unknown = [name for name in maps if name not in args.systems]

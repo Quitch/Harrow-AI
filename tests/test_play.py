@@ -3,6 +3,8 @@ import contextlib
 import io
 import json
 import os
+import threading
+import time
 import unittest
 import zipfile
 from unittest import mock
@@ -113,42 +115,74 @@ class Matches(unittest.TestCase):
             play.main(["--a", "v/mine", "--b", "Easy", "--maps", "Field", "--out", "never"])
         run.assert_not_called()
 
-    def fresh_start(self):
-        """No game has started before this one"""
-        with contextlib.suppress(FileNotFoundError):
-            os.remove(os.path.join(play.WORK, "last-start"))
+    @contextlib.contextmanager
+    def memory(self, *free, total=32.0):
+        """The free memory at each look, with the last start long ago. Every wait makes it long ago again. Yields the mock of time.sleep."""
+        last = os.path.join(play.WORK, "last-start")
+
+        def long_ago(_=None):
+            with open(last, "w", encoding="utf8"):
+                pass
+            os.utime(last, (0, 0))
+        long_ago()
+        with mock.patch.object(play, "memory", side_effect=[(gb, total) for gb in free]), mock.patch.object(play.time, "sleep", side_effect=long_ago) as sleep:
+            yield sleep
 
     def test_a_game_waits_for_free_memory(self):
-        self.fresh_start()
-        with mock.patch.object(play, "free_memory", side_effect=[2.5, 5.9, 6.1]) as free, mock.patch.object(play.time, "sleep") as sleep:
-            play.wait_for_memory()   # HARROW_FREE isn't set
-            free.assert_not_called()
-            with mock.patch.dict(os.environ, {"HARROW_FREE": "6"}):
-                play.wait_for_memory()
+        with self.memory(2.5, 5.9, 6.1) as sleep:
+            play.wait_for_memory(0)
+            sleep.assert_not_called()
+            play.wait_for_memory(6)
         self.assertEqual(sleep.call_count, 2)
 
     def test_two_games_dont_start_at_the_same_moment(self):
-        self.fresh_start()
-        with mock.patch.object(play, "free_memory", return_value=9), mock.patch.object(play.time, "sleep") as sleep, mock.patch.dict(os.environ, {"HARROW_FREE": "6"}):
-            play.wait_for_memory()
+        with self.memory(9, 9, 9) as sleep:
+            play.wait_for_memory(6)
             sleep.assert_not_called()
-            sleep.side_effect = lambda _: os.utime(os.path.join(play.WORK, "last-start"), (0, 0))
-            play.wait_for_memory()
+            play.wait_for_memory(6)
         sleep.assert_called_once()
 
     def test_the_pause_is_short_with_plenty_of_memory(self):
-        """20 seconds after a start, twice HARROW_FREE is enough for the next one, and less isn't"""
-        self.fresh_start()
-        for free, waits in ((13, 0), (11, 1)):
-            with (mock.patch.object(play, "free_memory", return_value=free), mock.patch.object(play.time, "sleep") as sleep,
-                  mock.patch.dict(os.environ, {"HARROW_FREE": "6"})):
-                last = os.path.join(play.WORK, "last-start")
-                with open(last, "w", encoding="utf8"):
-                    pass
-                os.utime(last, (play.time.time() - 20,) * 2)
-                sleep.side_effect = lambda _, last=last: os.utime(last, (0, 0))
-                play.wait_for_memory()
-                self.assertEqual(sleep.call_count, waits)
+        """20 seconds after a start, twice as much memory as wanted is enough for the next one, and less isn't"""
+        for free, starts in ((13, True), (11, False)):
+            with self.memory(free):
+                os.utime(os.path.join(play.WORK, "last-start"), (time.time() - 20,) * 2)
+                self.assertEqual(play.may_start(6), starts)
+
+    def test_only_one_thread_starts_a_game(self):
+        together, got = threading.Barrier(8), []
+
+        def look():
+            together.wait()
+            got.append(play.may_start(6))
+        with self.memory(*[9] * 8):
+            threads = [threading.Thread(target=look) for _ in range(8)]
+            for thread in threads:
+                thread.start()
+            for thread in threads:
+                thread.join()
+        self.assertEqual(sorted(got), [False] * 7 + [True])
+
+    def test_the_lock_of_a_stopped_runner_goes(self):
+        lock = os.path.join(play.WORK, "last-start.lock")
+        with self.memory(9):
+            with open(lock, "w", encoding="utf8"):
+                pass
+            self.assertFalse(play.may_start(6))
+            self.assertTrue(os.path.exists(lock))
+            os.utime(lock, (0, 0))
+            self.assertFalse(play.may_start(6))
+            self.assertTrue(play.may_start(6))
+        self.assertFalse(os.path.exists(lock))
+
+    def test_memory_wanted(self):
+        self.assertEqual(play.memory_wanted(), 0)
+        for given, wanted in (("6", 6), ("0", 0), ("6GB", None), ("6000", None), ("-1", None), ("nan", None)):
+            with self.subTest(given), self.memory(9), mock.patch.dict(os.environ, {"HARROW_FREE": given}):
+                if wanted is None:
+                    self.assertRaises(SystemExit, play.memory_wanted)
+                else:
+                    self.assertEqual(play.memory_wanted(), wanted)
 
     def bench(self, *args, unended=0):
         """duel.py with a server that lets half of the tanks win, and leaves the first few fights without an end"""
