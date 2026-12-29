@@ -198,13 +198,27 @@ class Platoons:
         """A planet with a request of its own sees only one from a planet that matters more: first where our Commander is outgunned, then where the enemy's is.
         Its request is open again a second after help was sent, and until then the planet would send what it has. quiet: the groups already ask for no enemy."""
         needed = yes("OtherPlanetNeedsLandUnitAssistance")
+        calm, ahead = [needed, NO_ENEMY_HERE], [needed, enemy_ratio("<", self.p["cross_safe"])]
         # with cross_rest, what leaves a planet with a weaker enemy on it has an entry of its own
-        may_go = (NO_ENEMY_HERE,) if self.p["cross_rest"] and self.p["cross_go"] else (NO_ENEMY_HERE, enemy_ratio("<", self.p["cross_safe"]))
-        more = [[needed]] if quiet else [[needed, may] for may in may_go]
+        rests, whose = self.resting()
+        if rests and not whose:
+            ahead = None
+        elif rests and not quiet:
+            ahead.append(count_all(whose, "<", 1))
+        more = [[needed]] if quiet else [m for m in (calm, ahead) if m]
         if self.p["cross_in_of"]:   # the platoons are shared, so the Commander tells whose they are
             ours = commander_of(self.p["cross_in_of"])
             return [g + [count_all(ours, "<", 1)] for g in groups] + [g + [count_all(ours, ">=", 1)] + m for g in groups for m in more]
         return [g + m for g in groups for m in more] if self.p["cross_in"] else list(groups)
+
+    def resting(self):
+        """How many units have to be left before a planet with a weaker enemy on it sends help (0 without that rule), and whose Commander it takes, or nothing for all"""
+        p = self.p
+        if not p["cross_go"] or not (p["cross_in"] or p["cross_in_of"]):
+            return 0, ""
+        if p["cross_rest_of"]:
+            return p["cross_rest_n"], commander_of(p["cross_rest_of"])
+        return p["cross_rest"], ""
 
     def crossings(self):
         p = self.p
@@ -216,10 +230,12 @@ class Platoons:
             stays = [count(self.army, ">=", p["cross_go"], False)] + ([ratio(self.army, EXTRACTORS, ">=", p["cross_keep"])] if p["cross_keep"] else [])
             out.append(form("Crossing Now", "HarrowCrossing", 330, "TeleportLandToPlanet", self.inward([asked, gate, enemy_ratio("<", p["cross_r"])] + stays),
                             n=p["cross_n"]))
-            if p["cross_rest"] and (p["cross_in"] or p["cross_in_of"]):   # after the attack groups, because this entry would take every unit that comes free
-                ours = [count_all(commander_of(p["cross_in_of"]), ">=", 1)] if p["cross_in_of"] else []
+            fewest, whose = self.resting()
+            if fewest:   # after the attack groups, because this entry would take every unit that comes free
+                whose = whose or p["cross_in_of"] and commander_of(p["cross_in_of"])
+                ours = [count_all(whose, ">=", 1)] if whose else []
                 out.append(form("Crossing Rest", "HarrowCrossing", 275, "TeleportLandToPlanet", [
-                    [asked, gate, yes("OtherPlanetNeedsLandUnitAssistance"), pool(self.army, ">=", p["cross_rest"]), enemy_ratio("<", p["cross_safe"]), *stays, *ours]], n=p["cross_n"]))
+                    [asked, gate, yes("OtherPlanetNeedsLandUnitAssistance"), pool(self.army, ">=", fewest), enemy_ratio("<", p["cross_safe"]), *stays, *ours]], n=p["cross_n"]))
         surplus = [pool(self.army, ">=", 2 * p["cross"]), count(self.army, ">=", p["cross_home"], False)]
         out.append(form("Crossing", "HarrowCrossing", 310, "TeleportLandToPlanet",
                         self.inward([asked, gate, NO_ENEMY_HERE, pool(self.army, ">=", p["cross"])], quiet=True) + self.inward([asked, gate, *surplus]), n=p["cross_n"]))

@@ -64,7 +64,7 @@ PARAMS = {
     # cross_in: units go only to a planet that matters more, and one with an enemy on it sends some only below the threat ratio cross_safe. Without it two
     # planets send each other the same units for ever. Their gates stay linked, and an army that stands idle on a third planet can't come through
     # cross_rest: a planet that still has a weaker enemy on it attacks first, and sends what the attack groups leave, at least so many. Without it, every unit that comes free leaves
-    "cross_in": 0, "cross_safe": 0.5, "cross_rest": 0, "cross_in_of": "",
+    "cross_in": 0, "cross_safe": 0.5, "cross_rest": 0, "cross_in_of": "", "cross_rest_of": "", "cross_rest_n": 0,
     # other planets and orbit. ferry_air: transports carry air fabbers (1), or these and the land fabbers (2). One with a land fabber aboard never unloads over water, and then no other
     # goes to that planet
     "ferry": 4, "ferry_safe": 80, "ferry_tank": 1, "ferry_types": "Tank", "ferry_air": 0, "ferry_fab": 3, "pad_soon": 6, "pad_pri": 871, "pad_sf": 2, "pad_mex": 20, "pad_fac": 4, "pad_back": 1, "crowd": 1, "crowd_fac": 3,
@@ -106,7 +106,7 @@ NEEDED = {
     "quiet": ("rest_army", "rest_fac", "rest_air", "rest_mex", "rest_bank", "quiet_adv", "quiet_fab", "quiet_bombs", "quiet_com", "quiet_mine", "quiet_cannon", "yard", "pads",
               "anti_all"),
     "rest_bank": ("umb_rich", "sky_rich", "cannon_rich", "cannon_crews")}
-FOR_THE_TREE = {"name", "path", "races", "seers", "dbg", "cross_rest", "net", "net_go", "net_run", "net_few", "net_aim", "net_mode", "net_com", "rain_aim", "rain_go", "rain_run", "rain_few", "kite_go", "kite_run",
+FOR_THE_TREE = {"name", "path", "races", "seers", "dbg", "net", "net_go", "net_run", "net_few", "net_aim", "net_mode", "net_com", "rain_aim", "rain_go", "rain_run", "rain_few", "kite_go", "kite_run",
                  "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay", "spots"}
 
 SIZES = ("keep", "band_max", "att_min", "att_mid", "att_big", "beh_band", "beh_host")
@@ -199,6 +199,12 @@ def tree(params, factions):
     for option in ("rovers", "lone", "sting", "spy", "silo", "cross_in"):   # the platoons are shared, so a rule that only some factions have is limited to their units
         if not params[option]:
             params = {**params, option + "_of": " | ".join(RACES[race]["mark"] for race in races if {**RACES[race]["params"], **factions[race]}.get(option))}
+    if not params["cross_rest"]:
+        rest = {race: {**RACES[race]["params"], **factions[race]}.get("cross_rest", 0) for race in races}
+        rest = {race: fewest for race, fewest in rest.items() if fewest}
+        if len(set(rest.values())) > 1:
+            sys.exit("cross_rest: one number for all factions that have it")
+        params = {**params, "cross_rest_of": " | ".join(RACES[race]["mark"] for race in rest), "cross_rest_n": max(rest.values(), default=0)}
     chosen = {race: {**{key: params[key] for key in SIZES}, **{key: value for key, value in {**RACES[race]["params"], **factions[race]}.items() if key in SIZES}} for race in races}
     params = {**params, "sizes_of": {race: sizes for race, sizes in chosen.items() if any(sizes[key] != params[key] for key in SIZES)}}
     units, fabbers, factories, platoons, templates = lists(params)

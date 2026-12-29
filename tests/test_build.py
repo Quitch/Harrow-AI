@@ -434,6 +434,14 @@ class Factions(unittest.TestCase):
         self.assertNotIn("Crossing Rest", named(make(races=ALL, cross_rest="12", **{**more, "legion.cross_in": "0"})[3]))
         few = named(make(races=ALL, cross_rest="12", cross_n="2", **more)[3])
         self.assertEqual({few[name]["instance_count"] for name in ("Crossing", "Crossing Now", "Crossing Rest")}, {2})
+        both = {"exiles.cross_in": "0", "bugs.cross_in": "1", "legion.cross_in": "1"}   # and one of two that cross inwards has the rule for itself
+        plain, own = (named(make(races=ALL, **both, **given)[3]) for given in ({}, {"legion.cross_rest": "12"}))
+        for name in ("Crossing", "Crossing Now"):
+            unlike = [(old, new) for old, new in zip(plain[name]["build_conditions"], own[name]["build_conditions"]) if old != new]
+            self.assertEqual([new[len(old):] for old, new in unlike], [[count_all("Commander & (Custom1)", "<", 1)]])
+        self.assertEqual([group[-1] for group in own["Crossing Rest"]["build_conditions"]], [count_all("Commander & (Custom1)", ">=", 1)])
+        with self.assertRaises(SystemExit):
+            make(races=ALL, **both, **{"legion.cross_rest": "12", "bugs.cross_rest": "20"})
         safe = {"cross_go": "0", **more}   # without the entry for help at once there's none to hold back
         self.assertEqual(make(races=ALL, cross_rest="12", **safe)[3], make(races=ALL, **safe)[3])
 
