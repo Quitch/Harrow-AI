@@ -2467,6 +2467,10 @@ It gave **55%** over 256 games (none void), with Shard at 73%, Gargantuan 64%, M
 
 **Version a9** was `a8` with both. Its Hybrid milestone was stopped after three games, when the two earlier series on power had been found, and doesn't count. The next series starts from `a8` with `subs=0.1` alone.
 
+**Series fe30** (the Exiles as in `a8` with `subs=0.1`; the same maps, limits, and number of games) looks a second time at three changes that were above zero: `keep=4 att_min=4 band_max=6` (fe29), `rover_n=3` (fe22), and `com_mine=8` (fe19). `subs=0.2` and `fab_early=8` go further in the direction that fe29 showed.
+The other eleven are new for the Exiles: `calm=400` (extractor crews stay away from raiders within 400, not 250), `mine_n=6` (six fabbers on new extractors at a time, not ten), `open_pw=2`, `late_m=0.2` (more factories from 20% of the metal store on, not 40%), `pw_em_st=0.5` (emergency power below 50% of energy stored, not 35%),
+`swim=4 swim_army=15`, `aa_ratio=2.5`, `neural=0.7`, `att_mid=40 att_big=80`, `frig=0.15`, and `more=MortarBoat:0.2`. It's read as fl10 (written before its first game).
+
 ### Legion on Orbital maps
 
 l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3
