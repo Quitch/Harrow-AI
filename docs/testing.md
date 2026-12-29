@@ -2917,6 +2917,8 @@ So the first form of the networks stays. Its numbers were a guess, and none of t
 **Series nn1** compares it with the game's networks: `a11nb` (`a11` with `net=1`) against `a11`, both with the base game's army, on the 16 maps of `ground`, four times from each seat, undecided at 1,500 s. How it is read (written before its first result): Harrow's networks go into the tree if their score is above 50% by at least one and a half standard errors (about 56%),
 and no faction loses by them in a series of its own.
 
+It gave **50%** ±4 over 128 games: 49 wins, 29 draws, and 50 losses for Harrow's networks. So they are as good as the game's trained ones and no better, and by the rule they **stay out**. The +8% ±9 of net1 was chance. The option `net=1` stays in the generator, because it's the only way to change what a group goes for.
+
 ### The Bugs on Orbital maps
 
 b3's Orbital milestone against Q-Uber was stopped after 41 of 48 games, because 60% was out of reach: 19 wins, 16 losses, and 6 draws, **54%**. By map: Roc 5.5 of 6, Experiencia 3 of 4, Scarred Sands 3 of 4, EVAK-TWO and Hemlock 2.5 of 6, Basilica 2 of 5, EVAK 2 of 6,
