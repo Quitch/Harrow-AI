@@ -2409,7 +2409,7 @@ It gave **55%** (Shard 81%, Gargantuan 64%, Bayrange 42%, and Meso 39%, with 19%
 | **More naval factories and ships from an enemy fleet of 0.6 of its own**, not of the same size | `sea_r=0.6` | +7% | +0.15 | +8.0% |
 | Fewer submarines | `subs=0.1` | +7% | +0.08 | +4.4% |
 | A smaller share for helping | `lend=0.3` | +4% | +0.06 | +4.9% |
-| No power before extractors need it | `pw_mex=1.0` | -5% | -0.10 | -5.6% |
+| More power plants for each extractor | `pw_mex=1.0` | -5% | -0.10 | -5.6% |
 
 Both do what they were made for, and the land army doesn't pay for it. With `lake=0.3` Harrow has 7.6 thousand metal of ships at 600 s (6.0 without) and 10.5 at 900 s (8.2 without), and 16.7 of land army with and 16.6 without.
 
