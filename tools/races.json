@@ -234,7 +234,7 @@
       "inferno": 0,
       "tower": 0,
       "frig": 0,
-      "subs": 0,
+      "subs": 0.1,
       "works2": "bot",
       "hands2": 3,
       "adv_mex": 34,
@@ -267,7 +267,12 @@
       "ferry_won": 3,
       "silo": 8,
       "silo_mex": 40,
-      "guard_all": 45
+      "guard_all": 45,
+      "sea_r": 0.6,
+      "lake": 0.3,
+      "band_max": 6,
+      "att_mid": 40,
+      "att_big": 80
     },
     "fights": "Tank & AirDefense & Advanced & Land & Mobile & Custom6",
     "extractors": {

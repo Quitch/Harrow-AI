@@ -404,8 +404,9 @@ class Factions(unittest.TestCase):
 
     def test_a_faction_has_group_sizes_of_its_own(self):
         """Its groups stand beside those of the others, and the Commander's mark tells them apart"""
-        plain = make(races=ALL)
-        own = make(races=ALL, **{"exiles.att_mid": "40", "exiles.keep": "4", "exiles.band_max": "6"})
+        same = {"exiles.att_mid": "28", "exiles.att_big": "55", "exiles.band_max": "30"}   # as every other faction has them
+        plain = make(races=ALL, **same)
+        own = make(races=ALL, **{**same, "exiles.att_mid": "40", "exiles.keep": "4", "exiles.band_max": "6"})
         before, after = named(plain[3]), named(own[3])
         self.assertEqual(set(after) - set(before), {name + " Exiles" for name in ("Horde", "Host", "Band", "Away Host", "Away Band")})
         for name in ("Horde", "Host", "Band", "Away Host", "Away Band"):

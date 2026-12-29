@@ -327,6 +327,10 @@ With a faction, both sides play it:
 | e15 | Exiles | Q-Uber | Hybrid | 31-17 | 65% | Held |
 | a5 | Exiles | Q-Uber | Land | 36-9-1 of 46 | 79% | Held, on 124761. Two games had no result |
 | a5 | Exiles | Q-Uber | Hybrid | 25-22-1 | 53% | **Not held**, on 124761 |
+| a8 | Exiles | Q-Uber | Hybrid | 28-20 | 58% | **Not held**, on 124761 |
+| a11 | Exiles | Q-Uber | Hybrid | 32-16 | 67% | Held, on 124761 |
+| a11 | Exiles | Q-Uber | Land | 42-6 | 88% | Held, on 124761 |
+| a12 | Exiles | Q-Uber | Orbital | 28-18-2 | 60% | Yes, 2026-12-29, by the exact minimum |
 | l3 | Legion | Q-Uber | Land | 42-6 | 88% | Yes, 2026-12-26 |
 | l3 | Legion | Q-Uber | Hybrid | 34-14 | 71% | Yes, 2026-12-26 |
 | l5 | Legion | Q-Uber | Orbital | 28-16-4 | 62% | Yes, 2026-12-26 |
@@ -2507,7 +2511,17 @@ The platoons are shared by all factions, so a faction couldn't have group sizes 
 - **Hybrid: reached, 32 of 48, 67%.** `a8` had 58%. No map is below half: Kelvin has 4 of 4, and Riptide, Skaro, Meso, Amplus, and Gargantuan have 2 of 4.
 - **Land: reached, 42 of 48, 88%.** `a5` had 79%. Harrow lost both games only on Devil's Causeway.
 
-**Version a12** is `a11` with `cross_rest=12` ("Attack first, then help", below). Only its platoon entries differ, and only in what they do where there is another planet, so `a11`'s two milestones hold for it. It plays the Orbital milestone.
+**Version a12** is `a11` with `cross_rest=12` ("Attack first, then help", below). Only its platoon entries differ, and only in what they do where there is another planet, so `a11`'s two milestones hold for it. The Exiles' settings are in `races.json`, and the rest is on the command line: `build.py races=legion+bugs+exiles seers=1 rover_n=3 cross_rest=12 legion.sting=4 legion.adv_lo=5`. SHA-256 `5b73d74739e8955e5aba9a439f637fff139a70c3fe2ddd71df8c8abb3734902c`.
+
+**a12's Orbital milestone against Q-Uber: reached, 29 of 48, 60%** (2026-12-29). That's 28 won, 18 lost, and 2 drawn, one point more than a miss. Two games were stopped for memory after about a minute and were played again. By map: EVAK-TWO 5 of 6; Basilica, Hemlock, Roc, and Scarred Sands 4; EVAK and Duelist System 3; Experiencia 2.
+So the Exiles have all three milestones, with 72% over the 144 games. But a score of 60% has a standard error of 7 points, and the counted series asks for 70% overall and 60% on Orbital maps, so Orbital needs more first.
+
+| Ended at | Won | Drawn | Lost |
+|---|---|---|---|
+| up to 1,300 s | 9 | 0 | 4 |
+| later | 19 | 2 | 14 |
+
+Fourteen of the 18 losses are in long games, where Legion and the Bugs lost theirs too.
 
 ### Legion on Orbital maps
 
