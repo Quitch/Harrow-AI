@@ -10,6 +10,7 @@ Harrow is generated. The mod's data comes from `tools/build.py`, and a match run
 | [testing](testing.md) | How a result is judged, and every result so far |
 | [originality](originality.md) | The rules for not copying, each AI file that was opened, and what watching the opponents led to |
 | [documentation gaps](documentation-gaps.md) | What the Queller documentation didn't answer |
+| [engine requests](engine-requests.md) | What the game's AI engine can't do yet, and what that costs Harrow |
 | `tools/` | The generator, a runner for AI v AI matches without a game client, and the scripts that score the results |
 | `tests/` | Tests of the tools. They need neither the game nor `tools/local/` |
 
