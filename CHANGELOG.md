@@ -7,7 +7,7 @@
 - Legion armies build anti-nuke launchers near their Commander, which wins them more games on multi-planet maps
 - Requires AI Bugfixes and Enhancements, which Community Mods installs with it
 - MLA and Legion played their test games again on the new game build: MLA scored 86% against Absurd and 72% against Q-Uber, and Legion 72% and 73%
-- Legion fell short of the goal of 60% on multi-planet maps this time, with 50% against Q-Uber and 52% against Absurd. In many more test games on other maps it does about as well there as version 1.1.0 did, and it will get more work
+- Legion fell short of the goal of 60% on multi-planet maps this time, with 50% against Q-Uber and 52% against Absurd. In 48 games for each version on other multi-planet maps against Q-Uber, it scored 60% and version 1.1.0 62%, so it plays about as well there as before. It will get more work
 - The lobby's "Random" AI can pick Harrow for a Bugs Commander
 - Tested on Planetary Annihilation build 124761 (labs)
 

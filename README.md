@@ -29,7 +29,7 @@ Results of version 1.2.0 on 30 ladder maps that were kept apart from the maps it
 | Bugs | Absurd | 100% | 80% | 80% | **87%** |
 | Bugs | Q-Uber | 90% | 75% | 68% | **78%** |
 
-The goal is 60% on every map type and 70% overall. Legion missed it on Orbital maps against Q-Uber and Absurd. Version 1.1.0 had 62% there against both, on an earlier build of the game. Its scores in many more test games, on other maps, are about the same for both versions, so expect a close opponent there.
+The goal is 60% on every map type and 70% overall. Legion missed it on Orbital maps against Q-Uber and Absurd. Version 1.1.0 had 62% there against both, on an earlier build of the game. On eight other Orbital maps, with 48 games against Q-Uber for each version, Legion scored 62% with 1.1.0 and 60% with 1.2.0. So expect it to be a close match for Q-Uber there.
 
 The rules and every result are in [testing](https://github.com/Quitch/Harrow-AI/blob/develop/docs/testing.md).
 
