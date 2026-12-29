@@ -1,7 +1,7 @@
 """What the factories build"""
 from conditions import (
     AIR_FABBERS, BEAMS, DEEP_EXTRACTORS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, HEAVY_WORKS, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS,
-    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, UNREACHED_SPOT, WARSHIPS, always, awake, count, count_all, enemy_commander, enemy_ratio, entry, ferry_crew, quiet, ratio, ruled, sailing, seen, spare, yes)
+    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, PADS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, UNREACHED_SPOT, WARSHIPS, always, awake, count, count_all, enemy_commander, enemy_ratio, entry, ferry_crew, quiet, ratio, ruled, sailing, seen, spare, yes)
 
 BOT, TANK, AIR, SHIP = ["BasicBotFactory"], ["BasicVehicleFactory"], ["BasicAirFactory"], ["BasicNavalFactory"]
 TANK_2, BOT_2, AIR_2, SHIP_2 = ["HwVehicleWorks2"], ["HwBotWorks2"], ["HwAirWorks2"], ["HwNavalWorks2"]
@@ -75,7 +75,8 @@ class Factories:
 
     def air_hands(self):
         p = self.p
-        return [
+        crew = [make("Air Hands Crew", "HwAirFab", 506, AIR, [[FREE_PLANET, count(PADS, ">=", 1), count(AIR_FABBERS, "<", 2)]], n=1)] if p["ferry"] and p["ferry_air"] else []
+        return crew + [
             make("Air Hands", "HwAirFab", 500, AIR, self.dry_or_few([
                 [count(AIR_FABBERS, "<", p["air_fab"])],
                 [count(LAND_WORKS, "<", 1), count(AIR_FABBERS, "<", p["wet_fab"]), count(EXTRACTORS, ">=", 6)]]), n=1),

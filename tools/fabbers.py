@@ -361,7 +361,9 @@ class Fabbers:
         if not p["ferry"]:
             return []
         ready = [count(FABBERS, ">=", p["ferry_fab"]), pool(FERRIES, ">=", 1)]
-        crew = ["HwAirFab"] if p["ferry_air"] else ["HwTankFab"] if p["ferry_tank"] else ON_FOOT   # one fabber goes to each planet, and a tank fabber raises a teleporter in 91 s, a bot in 143
+        crew = ["HwTankFab"] if p["ferry_tank"] else ON_FOOT   # one fabber goes to each planet, and a tank fabber raises a teleporter in 91 s, a bot in 143
+        if p["ferry_air"]:
+            crew = ["HwAirFab"] if p["ferry_air"] == 1 else [*crew, "HwAirFab"]
         trips = [[FREE_PLANET] + ready + ([count_all(EXTRACTORS, ">=", p["ferry_safe"])] if p["ferry_safe"] else [])]
         if p["ferry_won"]:   # the enemy has nowhere else to live, so it doesn't matter how many of them die there
             trips.append(self.ruling + [FREE_PLANET, count(ferry_crew(p), ">=", 1, False), pool(FERRIES, ">=", 1)])

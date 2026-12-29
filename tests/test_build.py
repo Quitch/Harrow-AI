@@ -189,11 +189,17 @@ class Options(unittest.TestCase):
 
     def test_air_fabbers_board_the_transports(self):
         air = make(races=ALL, ferry_air="1", ferry_won="3")
-        self.assertFalse([name for name in named(air[2]) if name.endswith("Hands Crew")])
+        self.assertFalse([name for name in named(air[2]) if name.endswith(("Tank Hands Crew", "Bot Hands Crew"))])
         for faction, tag in (("", ""), ("Lg ", "Lg"), ("Bg ", "Bg"), ("Ex ", "Ex")):
             for name in ("Ferry", "Ferry Safe"):
                 self.assertEqual(named(air[1])[faction + name]["builders"], ["Hw%sAirFab" % tag])
-        self.assertIn(count("Fabber & Basic & Mobile & Air", ">=", 1, False), named(air[1])["Ferry"]["build_conditions"][1])
+            self.assertIn(faction + "Air Hands Crew", named(air[2]))
+        self.assertIn(count("Fabber & Basic & Mobile & Air - Orbital", ">=", 1, False), named(air[1])["Ferry"]["build_conditions"][1])
+        self.assertNotIn("Air Hands Crew", named(make()[2]))
+        self.assertNotIn("Air Hands Crew", named(make(ferry_air="1", ferry="0")[2]))
+        both = named(make(ferry_air="2", ferry_won="3")[1])["Ferry"]
+        self.assertEqual(both["builders"], ["HwTankFab", "HwAirFab"])
+        self.assertIn(count("Fabber & Basic & Mobile & (Tank | Air) - Orbital", ">=", 1, False), both["build_conditions"][1])
 
     def test_a_won_planet_sends_fabbers_to_the_enemy(self):
         """Aircraft don't count for the crew, empty transports elsewhere don't count as boats, and the number of extractors doesn't matter"""

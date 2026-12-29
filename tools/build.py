@@ -60,7 +60,8 @@ PARAMS = {
     # cross_in: units go only to a planet that matters more, and one with an enemy on it sends some only below the threat ratio cross_safe. Without it two
     # planets send each other the same units for ever. Their gates stay linked, and an army that stands idle on a third planet can't come through
     "cross_in": 0, "cross_safe": 0.5, "cross_in_of": "",
-    # other planets and orbit. ferry_air: transports carry air fabbers. One with a land fabber aboard never unloads over water, and then no other goes to that planet
+    # other planets and orbit. ferry_air: transports carry air fabbers (1), or these and the land fabbers (2). One with a land fabber aboard never unloads over water, and then no other
+    # goes to that planet
     "ferry": 4, "ferry_safe": 80, "ferry_tank": 1, "ferry_types": "Tank", "ferry_air": 0, "ferry_fab": 3, "pad_soon": 6, "pad_pri": 871, "pad_sf": 2, "pad_mex": 20, "pad_fac": 4, "pad_back": 1, "crowd": 1, "crowd_fac": 3,
     "gas": 8, "gas_mex": 24, "gas_fac": 8, "gate_any": 2, "gate_mex": 8, "gate_first": 1, "gate_pri": 985, "gate_help": 4, "sky": 48,
     # orb_lead: an orbital fabber settles other planets, orb_n of them at a time, ahead of the transports (1), or after the first one (2). With ferry=0 there are
