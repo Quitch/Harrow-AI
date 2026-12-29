@@ -177,6 +177,12 @@ Legion's files changed and the Bugs have no release yet, so both have to pass th
 MLA holds its level: 72% against Q-Uber, and 86% against Absurd, where the standard error is about 4.5 points. Both also meet the full rule for a level.
 **Series 14 and 15 are Legion's, with `lb8`** (written on 2026-12-28 at 23:10 UTC, before their first game). `lb7`'s Legion missed its Orbital milestone, so its counted series weren't played. `lb8` differs from `lb7` in one entry of Legion's, "Harrow Lg Radar Field", so series 10 to 13 stand for it. Both series have to meet the full rule: 70% overall and 60% on each map type.
 The Orbital games go first, because Legion's level there is close to the mark. If a series can't reach the mark any more, it stops there and counts as failed.
+**After series 14** (written on 2026-12-29 at 00:14 UTC). 10 of 20 is within one standard error of Legion's level of about 62%, so it says nothing new about `lb8`. It does say that the version was frozen too early: at 62% a series of 20 games reaches 12 points about six times in ten, and two of them in a row about one time in three.
+
+- **Both series are played to the end,** 60 games each, although 14 has failed and stays failed. The scores are needed for the release.
+- **`v1.2.0` doesn't wait for Legion any more.** The Bugs have passed, and holding them back protects nobody. `v1.1.0` already has this Legion, without the two entries for anti-nukes, and those are worth +14% ±4.5 over three series. The release says that Legion missed the mark on Orbital maps, with its scores. The condition is that `lb8` holds its Hybrid milestone, which is still being played.
+- **Legion's next counted series** need a version with about 70% on the eight Orbital development maps over at least 130 games (±4%). At a true 70% both series pass about three times in four.
+
 SHA-256 of `lb8` `2d562ee6ed53d970f356beb29886eb9e462c29b500958e61357cfa0e9ac3d6a6`, for `build.py races=legion+bugs` at the tag `lb8`.
 SHA-256 of `lb7` `a20425efb9434876b239a93149a2f0bcd9bf15a3c73e042393957f5581bf303d`, for `build.py races=legion+bugs` at the tag `lb7`.
 
