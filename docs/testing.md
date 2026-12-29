@@ -2500,7 +2500,14 @@ It gave **45%** over 256 games (none void), with Shard at 66%, Gargantuan 58%, S
 
 The platoons are shared by all factions, so a faction couldn't have group sizes of its own until now. The generator now gives such a faction its own attack entries, and the Commander's mark tells them apart.
 
-**Version a11** is `a8` with `subs=0.1`, `band_max=6`, `att_mid=40`, `att_big=80`, and `rover_n=3`. Its Hybrid milestone against Q-Uber is next.
+**Version a11** is `a8` with `subs=0.1`, `band_max=6`, `att_mid=40`, `att_big=80`, and `rover_n=3`.
+
+**a11's milestones against Q-Uber** (48 whole games each, none void, 2026-12-29):
+
+- **Hybrid: reached, 32 of 48, 67%.** `a8` had 58%. No map is below half: Kelvin has 4 of 4, and Riptide, Skaro, Meso, Amplus, and Gargantuan have 2 of 4.
+- **Land: reached, 42 of 48, 88%.** `a5` had 79%. Harrow lost both games only on Devil's Causeway.
+
+**Version a12** is `a11` with `cross_rest=12` ("Attack first, then help", below). Only its platoon entries differ, and only in what they do where there is another planet, so `a11`'s two milestones hold for it. It plays the Orbital milestone.
 
 ### Legion on Orbital maps
 
