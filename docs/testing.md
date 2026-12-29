@@ -1958,7 +1958,7 @@ the change that does the most harm, so the average is lower than fe16's. Lead is
 |---|---|---|---|---|
 | **Three advanced fabbers first, instead of four advanced fighters and then one** | `guns2=0 hands2=3` | **+8%** | +0.25 | **+14.9%** |
 | More factories for each extractor | `fac_per_mex=0.4 fac_alone=0.55` | +3% | -0.03 | -1.2% |
-| Attacks at shorter odds | `beh_band=2.0` | +2% | +0.13 | +2.6% |
+| Small groups attack an enemy up to twice as strong | `beh_band=2.0` | +2% | +0.13 | +2.6% |
 | Defence towers | `tower=0.05` | 0% | +0.08 | -1.0% |
 | More flak | `flak=0.2` | 0% | -0.04 | -3.0% |
 | Eight Roamers for raids | `rovers=8` | -3% | -0.07 | +0.4% |
@@ -2042,7 +2042,7 @@ A radar costs 200 metal, and Legion's and the Bugs' use 300 energy a second. Ser
 | More power allowed for each extractor | `pw_cap=1.4 bal_cap=1.6` | -2% | -0.06 | -3.6% |
 | Flak in the defence squad | `flak_in=Defense` | -2% | -0.06 | -5.1% |
 | Extractors near the main base first | `mine_sort=FromMainBase` | -2% | -0.05 | -0.9% |
-| Attacks at shorter odds | `beh_band=2.0` | -9% | -0.15 | +0.2% |
+| Small groups attack an enemy up to twice as strong | `beh_band=2.0` | -9% | -0.15 | +0.2% |
 
 Without radars, Harrow turned hardly more metal into units (157 a second at 780 s, against 154 with them), so the energy that they use isn't what holds it back. `radar_mex=99` was above zero in fe11, fe15, and fe19 all the same, and near it in fe16.
 
@@ -2194,7 +2194,7 @@ On the bench (3,500 metal a side, six places, both seats) Harrow's fleet of Croc
 | Fewer fabbers | `fab_early=4 fab_free=4 fab_max=8` | +3% | +0.03 | -0.6% |
 | Roamers raid in threes | `rover_n=3` | +2% | +0.13 | +6.7% |
 | Early bombers, and pairs of bombers | `sting=4` | +2% | 0.00 | -0.4% |
-| Attack at worse odds | `beh_band=0.8` | -3% | -0.12 | -7.2% |
+| Small groups attack only an enemy at most 0.8 times as strong | `beh_band=0.8` | -3% | -0.12 | -7.2% |
 | Safe routes from the start | `mine_safe=1` | -4% | +0.03 | +1.1% |
 
 The bench was right about the support units. The first three gain more than anything has since `mine_pri`, and they make version **e13**. Raids in threes would hold for every faction in the tree, and their gain isn't clear, so they stay out. If the three add up, e13 gets about two thirds of its points here.
@@ -2343,7 +2343,7 @@ Harrow's lead in extractors at 360 s was 4.2 and 3.2, against 0.8 before, and at
 | Fewer Cubs | `spark=0.15` | +4% | -1% | +9% |
 | The Bugs' settings for orbit and long games | `cross_in=1 quiet=0 umb=0 umb_max=0 umb_mex=30 sky=6 army_top=700 ferry_won=3 silo=8 silo_mex=40 guard_all=45` | +3% | +2% | +4% |
 | More naval factories when far behind at sea | `surge=1.5` | +1% | +2% | -1% |
-| A smaller share for helping | `lend=0.3` | -2% | -12% | +7% |
+| Fabbers help from 30% of energy stored on, not 50% | `lend=0.3` | -2% | -12% | +7% |
 | Attacks with fewer units | `att_mid=18 att_big=36` | -7% | -12% | -2% |
 | **More basic factories** | `fac_per_mex=0.4 fac_hot=0.8` | **-11%** | -14% | -7% |
 | **A bot factory first** | `first=bot` | **-23%** | -23% | -23% |
@@ -2408,7 +2408,7 @@ It gave **55%** (Shard 81%, Gargantuan 64%, Bayrange 42%, and Meso 39%, with 19%
 | **Ships up to three for ten land fighters**, not one | `lake=0.3` | +12% | +0.14 | +7.9% |
 | **More naval factories and ships from an enemy fleet of 0.6 of its own**, not of the same size | `sea_r=0.6` | +7% | +0.15 | +8.0% |
 | A tenth of submarines, not none | `subs=0.1` | +7% | +0.08 | +4.4% |
-| A smaller share for helping | `lend=0.3` | +4% | +0.06 | +4.9% |
+| Fabbers help from 30% of energy stored on, not 50% | `lend=0.3` | +4% | +0.06 | +4.9% |
 | More power plants for each extractor | `pw_mex=1.0` | -5% | -0.10 | -5.6% |
 
 Both do what they were made for, and the land army doesn't pay for it. With `lake=0.3` Harrow has 7.6 thousand metal of ships at 600 s (6.0 without) and 10.5 at 900 s (8.2 without), and 16.7 of land army with and 16.6 without.
@@ -2439,6 +2439,33 @@ At 180 s Harrow has 8 to 9 fabbers against 4 from each of the four starts, and a
 
 **Series fe29** (the Exiles as in `a8`; the same maps, limits, and number of games) looks again at four changes of fe28 that were above zero: `subs=0.1`, `lend=0.3`, `shore=3 shore_fac=1`, and `fab_free=9 fab_max=14`. The other twelve are new for the Exiles or go further: `lake=0.5`, `sea_r=0.4`, `lake_r=0.15`, `fleet_min=4 fleet_pool=6`, `pw_mex=0.7`, `core=0.4`,
 `keep=4 att_min=4 band_max=6`, `sea_fab=2`, `beh_band=1.5`, `fac_per_mex=0.25`, `lend_com=0.3`, and `fab_early=3` (fighters after three fabbers, not six). It's read as fl10, and for the four from fe28 both series count together (written before its first game).
+
+It gave **55%** over 256 games (none void), with Shard at 73%, Gargantuan 64%, Meso 42%, and Bayrange 41%. Meso's second start has 3 of 16 again. Two changes pass:
+
+| Change | Settings | Score, ±5% | Lead, ±0.07 | Chance at ten minutes, ±3.8% |
+|---|---|---|---|---|
+| **A tenth of submarines, not none** | `subs=0.1` | +6% | +0.12 | +11.7% |
+| **Fewer power plants for each extractor** | `pw_mex=0.7`, not 0.85 | +7% | +0.11 | +6.8% |
+| Fewer factories for each extractor | `fac_per_mex=0.25` | +5% | +0.03 | +5.1% |
+| Small groups leave a guard at home | `keep=4 att_min=4 band_max=6` | +3% | +0.08 | +6.4% |
+| More naval factories from an enemy fleet of 0.4 of its own on, not 0.6 | `sea_r=0.4` | +2% | -0.03 | -0.7% |
+| More ships from an enemy fleet of 0.15 of its own on, not 0.3 | `lake_r=0.15` | +2% | +0.01 | -0.1% |
+| Fewer naval fabbers | `sea_fab=2` | +1% | +0.01 | -1.7% |
+| An earlier first naval factory | `shore=3 shore_fac=1` | +1% | -0.02 | -2.8% |
+| Small groups attack an enemy up to 1.5 times as strong, not 1.2 | `beh_band=1.5` | +1% | -0.03 | -5.0% |
+| Up to five ships for ten land fighters | `lake=0.5` | 0% | -0.01 | +2.7% |
+| Fabbers help from 30% of energy stored on, not 50% | `lend=0.3` | 0% | -0.11 | -6.2% |
+| The Commander helps from 30% of energy stored on, not 10% | `lend_com=0.3` | -1% | +0.01 | -1.4% |
+| More fabbers | `fab_free=9 fab_max=14` | -3% | -0.02 | -1.3% |
+| Ships wait for a larger fleet | `fleet_min=4 fleet_pool=6` | -6% | -0.20 | -10.2% |
+| More support units | `core=0.4` | -7% | -0.12 | -9.2% |
+| Fighters after three fabbers, not six | `fab_early=3` | -10% | -0.12 | -2.8% |
+
+- **With fe28,** `subs=0.1` has +6.5% ±3.6 and +0.10 ±0.05, and more power (`pw_mex=1.0`) had -5% there. The other three from fe28 fall back to about nothing: `lend=0.3` +2%, `shore=3 shore_fac=1` +3%, and `fab_free=9 fab_max=14` 0%.
+- **On power an earlier series said the opposite:** in fe23, `pw_mex=0.85` had +6% ±6 and -0.03 ±0.13 against 0.7. Both together give 0.7 a score of +2% ±4 and a lead of +0.10 ±0.06, which still passes the rule, but only just.
+- **More at sea than `a8` has brings nothing** (`lake=0.5`, `sea_r=0.4`, `lake_r=0.15`). By 600 s Harrow now makes 13.4 thousand metal of ships against Q-Uber's 10.8, and loses 5.7 against 5.3.
+
+**Version a9** is `a8` with both: `exiles.subs=0.1 exiles.pw_mex=0.7`. It plays the Hybrid milestone.
 
 ### Legion on Orbital maps
 
