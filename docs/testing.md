@@ -325,6 +325,8 @@ With a faction, both sides play it:
 | e14 | Exiles | Q-Uber | Hybrid | 30-18 | 62% | Yes, 2026-12-28 |
 | e14 | Exiles | Q-Uber | Land | 29-18-1 | 61% | Yes, 2026-12-28 |
 | e15 | Exiles | Q-Uber | Hybrid | 31-17 | 65% | Held |
+| a5 | Exiles | Q-Uber | Land | 36-9-1 of 46 | 79% | Held, on 124761. Two games had no result |
+| a5 | Exiles | Q-Uber | Hybrid | 21-20 of 41 | 51% | **Not held**, on 124761. 60% was out of reach |
 | l3 | Legion | Q-Uber | Land | 42-6 | 88% | Yes, 2026-12-26 |
 | l3 | Legion | Q-Uber | Hybrid | 34-14 | 71% | Yes, 2026-12-26 |
 | l5 | Legion | Q-Uber | Orbital | 28-16-4 | 62% | Yes, 2026-12-26 |
@@ -333,6 +335,8 @@ With a faction, both sides play it:
 | lb7 | Legion | Q-Uber | Land | 41-7 | 85% | Held, on 124761 |
 | lb7 | Legion | Q-Uber | Hybrid | 41-7 | 85% | Held, on 124761 |
 | lb7 | Legion | Q-Uber | Orbital | 23-23-2 | 50% | **Not held**, on 124761 |
+| lb8 | Legion | Q-Uber | Land | 43-5 | 90% | Held, on 124761 |
+| lb8 | Legion | Q-Uber | Orbital | 26-16-6 | 60% | Held by the exact minimum, on 124761 |
 
 - **b6** is b5 with the four changes for games that are won but don't end: a limit on the land army of a planet, transports to a planet that the enemy holds, nuclear launchers, and anti-nukes (`army_top=700 ferry_won=3 silo=8 silo_mex=40 guard_all=45`).
   It scores 81% over the 144 games. None is undecided, where b4 left three Orbital games open, and Orbital has 73% where b4 had 64%. Its weakest map is Riptide, where it lost all four: the Bugs open there with two air factories and hardly any ships, and Q-Uber has 10 to 18 thousand metal of ships at ten minutes.
