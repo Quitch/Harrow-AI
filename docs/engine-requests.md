@@ -27,7 +27,7 @@ An entry about testing alone (R2) changes no AI's play, so the first and third r
 | Entry | Limit | State | Proposed place |
 |---|---|---|---|
 | R1 | Home defence takes every free land unit | Needs a test with the stock AI | After PA #1623, before #2459 |
-| R2 | A match without a client can't tell where a unit stands | Can be sent | Outside the AI work, before the first test of #2420 |
+| R2 | A match without a client can't tell where a unit stands | Written up on 2026-12-29, not sent yet | Outside the AI work, before the first test of #2420 |
 | R3 | No test tells a loaded nuke launcher from an empty one | Recorded only: there is a workaround | Last, if at all |
 | R4 | No test for how long a game has run | Recorded only: no measured cost | None until a cost is measured |
 
