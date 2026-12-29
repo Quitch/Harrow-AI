@@ -2749,7 +2749,7 @@ it had lost 15 without the guard in the recording before. That isn't enough from
 everywhere. In four recorded games to 16 minutes (Experiencia and EVAK-TWO, both seats) Harrow had both other planets by 314, 313, and 464 s, and in the fourth only by 681 s, because the first four pairs of transport and fabber never met. `ferry_air=2` lets both kinds board. With either, an air factory makes its first two fabbers before
 anything else once the launch pad stands. A series of whole games has to show what that is worth.
 
-**`lb9` gave 65%** (127 of its 128 games: 73 won, 18 drawn, 36 lost), so not the 70% that a counted series needs. Fourteen of the 18 draws are on two maps, Experiencia (10) and Duelist System (4). In 82 of the 127 games Harrow's land army is worth at least twice the enemy's from some moment to the end, and the median game then takes another
+**`lb9` gave 65%** (128 games: 74 won, 18 drawn, 36 lost), so not the 70% that a counted series needs. Fourteen of the 18 draws are on two maps, Experiencia (10) and Duelist System (4). In 82 of the first 127 games Harrow's land army is worth at least twice the enemy's from some moment to the end, and the median game then takes another
 583 s. In the counted games against Q-Uber that is 114 s for the base game (`lb7`), 361 s for the Bugs (`lb7`), and 342 s for Legion (`lb8`). In the longest draws Harrow has 4 to 80 times the army for 50 minutes, and Q-Uber goes from about 70 buildings to 200.
 
 **Launchers for a won game** (against Q-Uber, 2026-12-29, build 124761; whole games of the same faction). All are `lb9` with `army_top=1200 ferry_won=3` and nuclear launchers, for an enemy that sits on another planet:
