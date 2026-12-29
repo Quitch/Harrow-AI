@@ -336,6 +336,7 @@ With a faction, both sides play it:
 | lb7 | Legion | Q-Uber | Hybrid | 41-7 | 85% | Held, on 124761 |
 | lb7 | Legion | Q-Uber | Orbital | 23-23-2 | 50% | **Not held**, on 124761 |
 | lb8 | Legion | Q-Uber | Land | 43-5 | 90% | Held, on 124761 |
+| lb8 | Legion | Q-Uber | Hybrid | 36-12 | 75% | Held, on 124761 |
 | lb8 | Legion | Q-Uber | Orbital | 26-16-6 | 60% | Held by the exact minimum, on 124761 |
 
 - **b6** is b5 with the four changes for games that are won but don't end: a limit on the land army of a planet, transports to a planet that the enemy holds, nuclear launchers, and anti-nukes (`army_top=700 ferry_won=3 silo=8 silo_mex=40 guard_all=45`).
@@ -2598,7 +2599,7 @@ What each side buys in the 86 of them that Harrow loses after 1,900 s, in thousa
 - **The five minutes from 600 s on make the difference.** Both spend the same. Q-Uber puts a ninth of it into advanced factories and extractors, and has the higher income from then on. Harrow's first advanced factory comes about 200 s later.
 - **In the 34 drawn games Harrow has the army and doesn't end the game:** from 1,500 to 2,400 s it buys land units for 126 to 220 thousand metal in every five minutes, and Q-Uber for 50 to 72. Q-Uber puts 20 to 32 thousand into orbital units instead, and Harrow 5.
 
-**Version lb8** is `lb7` with Legion's radars as released: `build.py races=legion+bugs guard_all=45`. It differs from `lb7` in one entry, "Harrow Lg Radar Field".
+**Version lb8** is `lb7` with Legion's radars as released: `build.py races=legion+bugs guard_all=45`. It differs from `lb7` in one entry, "Harrow Lg Radar Field". It holds all three of Legion's milestones against Q-Uber: Land 90%, Hybrid 75%, and Orbital 60%, the last by the exact minimum.
 
 **Series fl10** (Legion as in `lb8`, against Q-Uber on 124761; the eight Orbital maps up to 1,500 s, 256 games, an undecided game as half a point) looks for a better first quarter of an hour, because Q-Uber's lead in advanced buildings starts at 600 s. Its 16 changes: `cross_in=1`, `adv_all=20`, `mine_pri=872`, `core=0.25`, `adv_lo=5`, `lone=1`,
 `duel=0.5 duel_n=4`, `pad_mex=12`, `pw_mex=0.85`, `air_fab=7 dive=8`, `sting=4`, `gate_mex=5`, `mine_n=6`, `mine_safe=10`, `van=0.1`, and `fac_hot=0.9`. Most of them helped another faction, and none was tested for Legion before except the first, `core`, and `adv_lo`.
