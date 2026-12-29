@@ -2523,6 +2523,30 @@ So the Exiles have all three milestones, with 72% over the 144 games. But a scor
 
 Fourteen of the 18 losses are in long games, where Legion and the Bugs lost theirs too.
 
+**What holds the Exiles back in long Orbital games** (a12's 48 milestone games). In the 15 lost and drawn games that went past 1,500 s, Harrow has 0 or 1 advanced extractor at 1,500 s, but for one game with 3, and Q-Uber has 5 to 40. Harrow's first advanced factory stands at 1,500 s in the long games it won (median), and in the lost ones about half the time never, although it has 28 extractors by 540 to 630 s.
+The cause is a rule of Harrow's own: on a system of several planets the first one waits for 34 extractors on a *single* planet. Legion had the same (`adv_all`, series fl2). Three check games each to 1,500 s, on Basilica, Hemlock, and Roc from the first seat:
+
+| Version | Basilica: first advanced factory at | Hemlock | Roc |
+|---|---|---|---|
+| `a12` (three games each) | 1,290, 1,380, and 1,531 s | 1,260 and 1,471 s, and one won without | all won without |
+| with `adv_all=34` | 811 s | 1,142 s | won at 902 s |
+| with `adv_all=34 adv_up=65 adv_lo=5` | 780 s | 1,232 s | none, losing |
+
+So `adv_all` brings it 480 s or more sooner on Basilica, and does little on Hemlock, where the 34th extractor itself comes late.
+
+**Series fe31** (the Exiles as in `a12`; whole games on the eight Orbital maps, both seats, 128 games) has eight changes:
+
+- `adv_all=34`: the first advanced factory counts the extractors of all planets, and needs 17 on its own.
+- `adv_lo=5`: at least five fabbers on an advanced factory.
+- `deep_first=5`: the first five advanced extractors go before advanced power and anti-nukes.
+- `won_top=300`: no more land fighters from 300 on where the land is won. `army_top=700` stays the limit elsewhere.
+- `beach=3`: the landing party of advanced air fabbers, as in Legion's series fl12 and fl13.
+- `umb_com=2 umb=0.1 umb_max=4 umb_mex=0 sky=24`: Umbrellas and Avengers as Legion has them. The Exiles got the Bugs' smaller numbers with six other settings in one step, and Q-Uber has 1 to 98 orbital lasers at the end of most of the lost games.
+- `pw_mex=0.7`: fewer power plants. Series to 1,500 s and to 2,400 s said opposite things about it, so whole games decide.
+- `flak_com=4`: anti-air towers round the Commander. Harrow lost five games with the larger land army, and in four of them Q-Uber had 24 to 65 bombers.
+
+How it is read (written before its first game): a change goes in if score and lead (extractors and armies at 900 and 1,200 s) are both above zero, one of them by at least one and a half standard errors. For `beach`, `won_top`, and `flak_com`, which act later than that, the score alone counts, by the same margin. The version that comes out plays the Orbital milestone again, and then the counted series if it has 70% or more.
+
 ### Legion on Orbital maps
 
 l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3
