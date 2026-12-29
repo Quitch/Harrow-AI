@@ -133,7 +133,7 @@
       "name": "Harrow Eye Land",
       "to_build": "HarrowEyeLand",
       "instance_count": -1,
-      "priority": 200,
+      "priority": 190,
       "task_type": "Scout",
       "build_conditions": [
         [
@@ -151,7 +151,7 @@
       "name": "Harrow Eye Air",
       "to_build": "HarrowEyeAir",
       "instance_count": -1,
-      "priority": 200,
+      "priority": 190,
       "task_type": "Scout",
       "build_conditions": [
         [
@@ -431,6 +431,24 @@
       ]
     },
     {
+      "name": "Harrow Strike",
+      "to_build": "HarrowStrike",
+      "instance_count": -1,
+      "priority": 400,
+      "task_type": "Nuke",
+      "build_conditions": [
+        [
+          {
+            "test_type": "UnitPoolCount",
+            "unit_type_string0": "Structure & Nuke",
+            "compare0": ">=",
+            "value0": 1,
+            "boolean": false
+          }
+        ]
+      ]
+    },
+    {
       "name": "Harrow Volley",
       "to_build": "HarrowVolley",
       "instance_count": -1,
@@ -617,6 +635,114 @@
             "unit_type_string1": "Structure & MetalProduction",
             "compare0": ">=",
             "value0": 1.5
+          },
+          {
+            "test_type": "UnitCount",
+            "unit_type_string0": "Commander & (Custom2)",
+            "compare0": "<",
+            "value0": 1,
+            "boolean": false
+          }
+        ],
+        [
+          {
+            "test_type": "OtherPlanetCanReceiveLandUnitAssistance",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & Teleporter",
+            "compare0": ">=",
+            "value0": 1,
+            "boolean": false
+          },
+          {
+            "test_type": "PlanetHighestEnemyArmyThreatRatio",
+            "string0": "AntiSurface",
+            "string1": "AntiSurface",
+            "compare0": "<",
+            "value0": 1.0
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "(Tank | Bot) & Land & Offense & Mobile - AirDefense - Scout",
+            "compare0": ">=",
+            "value0": 20,
+            "boolean": false
+          },
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "(Tank | Bot) & Land & Offense & Mobile - AirDefense - Scout",
+            "unit_type_string1": "Structure & MetalProduction",
+            "compare0": ">=",
+            "value0": 1.5
+          },
+          {
+            "test_type": "UnitCount",
+            "unit_type_string0": "Commander & (Custom2)",
+            "compare0": ">=",
+            "value0": 1,
+            "boolean": false
+          },
+          {
+            "test_type": "OtherPlanetNeedsLandUnitAssistance",
+            "boolean": true
+          },
+          {
+            "test_type": "EnemySurfacePresenceOnPlanet",
+            "boolean": false
+          }
+        ],
+        [
+          {
+            "test_type": "OtherPlanetCanReceiveLandUnitAssistance",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & Teleporter",
+            "compare0": ">=",
+            "value0": 1,
+            "boolean": false
+          },
+          {
+            "test_type": "PlanetHighestEnemyArmyThreatRatio",
+            "string0": "AntiSurface",
+            "string1": "AntiSurface",
+            "compare0": "<",
+            "value0": 1.0
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "(Tank | Bot) & Land & Offense & Mobile - AirDefense - Scout",
+            "compare0": ">=",
+            "value0": 20,
+            "boolean": false
+          },
+          {
+            "test_type": "UnitRatioOnPlanet",
+            "unit_type_string0": "(Tank | Bot) & Land & Offense & Mobile - AirDefense - Scout",
+            "unit_type_string1": "Structure & MetalProduction",
+            "compare0": ">=",
+            "value0": 1.5
+          },
+          {
+            "test_type": "UnitCount",
+            "unit_type_string0": "Commander & (Custom2)",
+            "compare0": ">=",
+            "value0": 1,
+            "boolean": false
+          },
+          {
+            "test_type": "OtherPlanetNeedsLandUnitAssistance",
+            "boolean": true
+          },
+          {
+            "test_type": "PlanetHighestEnemyArmyThreatRatio",
+            "string0": "AntiSurface",
+            "string1": "AntiSurface",
+            "compare0": "<",
+            "value0": 0.5
           }
         ]
       ]
@@ -650,6 +776,48 @@
             "compare0": ">=",
             "value0": 8,
             "boolean": false
+          },
+          {
+            "test_type": "UnitCount",
+            "unit_type_string0": "Commander & (Custom2)",
+            "compare0": "<",
+            "value0": 1,
+            "boolean": false
+          }
+        ],
+        [
+          {
+            "test_type": "OtherPlanetCanReceiveLandUnitAssistance",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & Teleporter",
+            "compare0": ">=",
+            "value0": 1,
+            "boolean": false
+          },
+          {
+            "test_type": "EnemySurfacePresenceOnPlanet",
+            "boolean": false
+          },
+          {
+            "test_type": "UnitPoolCount",
+            "unit_type_string0": "(Tank | Bot) & Land & Offense & Mobile - AirDefense - Scout",
+            "compare0": ">=",
+            "value0": 8,
+            "boolean": false
+          },
+          {
+            "test_type": "UnitCount",
+            "unit_type_string0": "Commander & (Custom2)",
+            "compare0": ">=",
+            "value0": 1,
+            "boolean": false
+          },
+          {
+            "test_type": "OtherPlanetNeedsLandUnitAssistance",
+            "boolean": true
           }
         ],
         [
@@ -677,6 +845,100 @@
             "compare0": ">=",
             "value0": 60,
             "boolean": false
+          },
+          {
+            "test_type": "UnitCount",
+            "unit_type_string0": "Commander & (Custom2)",
+            "compare0": "<",
+            "value0": 1,
+            "boolean": false
+          }
+        ],
+        [
+          {
+            "test_type": "OtherPlanetCanReceiveLandUnitAssistance",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & Teleporter",
+            "compare0": ">=",
+            "value0": 1,
+            "boolean": false
+          },
+          {
+            "test_type": "UnitPoolCount",
+            "unit_type_string0": "(Tank | Bot) & Land & Offense & Mobile - AirDefense - Scout",
+            "compare0": ">=",
+            "value0": 16,
+            "boolean": false
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "(Tank | Bot) & Land & Offense & Mobile - AirDefense - Scout",
+            "compare0": ">=",
+            "value0": 60,
+            "boolean": false
+          },
+          {
+            "test_type": "UnitCount",
+            "unit_type_string0": "Commander & (Custom2)",
+            "compare0": ">=",
+            "value0": 1,
+            "boolean": false
+          },
+          {
+            "test_type": "OtherPlanetNeedsLandUnitAssistance",
+            "boolean": true
+          },
+          {
+            "test_type": "EnemySurfacePresenceOnPlanet",
+            "boolean": false
+          }
+        ],
+        [
+          {
+            "test_type": "OtherPlanetCanReceiveLandUnitAssistance",
+            "boolean": true
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & Teleporter",
+            "compare0": ">=",
+            "value0": 1,
+            "boolean": false
+          },
+          {
+            "test_type": "UnitPoolCount",
+            "unit_type_string0": "(Tank | Bot) & Land & Offense & Mobile - AirDefense - Scout",
+            "compare0": ">=",
+            "value0": 16,
+            "boolean": false
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "(Tank | Bot) & Land & Offense & Mobile - AirDefense - Scout",
+            "compare0": ">=",
+            "value0": 60,
+            "boolean": false
+          },
+          {
+            "test_type": "UnitCount",
+            "unit_type_string0": "Commander & (Custom2)",
+            "compare0": ">=",
+            "value0": 1,
+            "boolean": false
+          },
+          {
+            "test_type": "OtherPlanetNeedsLandUnitAssistance",
+            "boolean": true
+          },
+          {
+            "test_type": "PlanetHighestEnemyArmyThreatRatio",
+            "string0": "AntiSurface",
+            "string1": "AntiSurface",
+            "compare0": "<",
+            "value0": 0.5
           }
         ]
       ]

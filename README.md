@@ -7,26 +7,29 @@ A skirmish AI for Planetary Annihilation: TITANS that was itself designed, writt
 1. Install **Harrow AI** from Community Mods in the game. It needs [AI Bugfixes and Enhancements](https://github.com/Quitch/AI-Bugfixes), which Community Mods installs with it.
 2. Host a game, add an AI, and pick **Harrow** in its list of personalities.
 
-Harrow plays MLA and Legion armies so far. Legion needs the Legion Expansion mod. It doesn't know the units of Bugs or Exiles yet. It needs TITANS, and it doesn't change Galactic War or any other AI.
+Harrow plays MLA, Legion, and Bugs armies so far. Legion needs the Legion Expansion mod, and Bugs the Bug Faction mod. It doesn't know the units of Exiles yet. It needs TITANS, and it doesn't change Galactic War or any other AI.
 
 ## How it plays
 
 It expands quickly, stays with basic factories for a long time, and attacks with massed tanks and bots. In systems with several planets
 it raises a launch pad early, sends a fabber to another planet by transport, and then sends the army through teleporters. When the enemy lives
-on another planet, it keeps a smaller army at home and builds up its economy, and later sends Sparks over with unit cannons and orbital lasers with Avengers.
+on another planet, an MLA army keeps fewer units at home and builds up its economy, and later sends Sparks over with unit cannons and orbital lasers with Avengers.
+Legion and Bugs armies build anti-nuke launchers near their Commander, and Bugs armies also launch nuclear missiles in a long game.
 
 ## How strong it is
 
-Results on 30 ladder maps that were kept apart from the maps it was tuned on, though earlier versions had played them too. Both sides play the same faction. Each type is 10 maps from both seats, and a draw counts half:
+Results of version 1.2.0 on 30 ladder maps that were kept apart from the maps it was tuned on, though earlier versions had played them too. Both sides play the same faction. Each type is 10 maps from both seats, and a draw counts half:
 
 | Army | Opponent | Land | Hybrid (land and sea) | Orbital (more than one planet) | All 60 games |
 |---|---|---|---|---|---|
-| MLA (version 1.0.0) | Absurd | 100% | 90% | 62% | **84%** |
-| MLA (version 1.0.0) | Q-Uber | 85% | 65% | 62% | **71%** |
-| Legion (version 1.1.0) | Absurd | 100% | 65% | 62% | **76%** |
-| Legion (version 1.1.0) | Q-Uber | 90% | 80% | 62% | **78%** |
+| MLA | Absurd | 100% | 82% | 75% | **86%** |
+| MLA | Q-Uber | 75% | 65% | 78% | **72%** |
+| Legion | Absurd | 90% | 75% | 52% | **72%** |
+| Legion | Q-Uber | 90% | 80% | 50% | **73%** |
+| Bugs | Absurd | 100% | 80% | 80% | **87%** |
+| Bugs | Q-Uber | 90% | 75% | 68% | **78%** |
 
-MLA played its 60 games against Q-Uber again with version 1.1.0, and has 71% there too.
+The goal is 60% on every map type and 70% overall. Legion missed it on Orbital maps against Q-Uber and Absurd. Version 1.1.0 had 62% there against both, on an earlier build of the game. Its scores in many more test games, on other maps, are about the same for both versions, so expect a close opponent there.
 
 The rules and every result are in [testing](https://github.com/Quitch/Harrow-AI/blob/develop/docs/testing.md).
 
@@ -52,7 +55,7 @@ Version 1.0.0 took three days and about 11,800 test games, or 3,500 hours of gam
 |---|---|---|
 | Aim | A humanlike opponent for every level of player | To win |
 | Difficulties | Six, from Casual to Uber | One |
-| Armies | MLA, Legion, Bugs, and Exiles | MLA and Legion so far |
+| Armies | MLA, Legion, Bugs, and Exiles | MLA, Legion, and Bugs so far |
 | Galactic War | Yes, with Galactic War Overhaul | No |
 
 Pick Queller to learn the game, or for an opponent at your own level. Pick Harrow if Q-Uber no longer troubles you. All of Harrow's results are against other AIs, and it hasn't been measured against people.
