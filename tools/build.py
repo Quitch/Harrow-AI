@@ -57,7 +57,8 @@ PARAMS = {
     # attacks
     # keep: small groups leave only while so many more fighters are in the pool, and band_max is the most that go together. Only units in the pool answer a threat at home
     "keep": 0, "band_max": 30, "prowl": 0, "prowl_n": 2, "raid": 0, "raid_n": 2, "att_min": 3, "att_mid": 28, "att_big": 55, "beh_band": 1.2, "beh_host": 2.0, "close": "Close", "stand": 1, "flak_in": "Escort",
-    "rain": 20, "fleet_min": 2, "fleet_pool": 3, "lake": 0.1, "lake_r": 0.3,
+    # sizes_of is worked out: the group sizes (see SIZES) of the factions that have others than the base game's
+    "sizes_of": {}, "rain": 20, "fleet_min": 2, "fleet_pool": 3, "lake": 0.1, "lake_r": 0.3,
     # crossing to other planets
     "away_n": 12, "cross": 8, "cross_home": 60, "cross_go": 20, "cross_keep": 1.5, "cross_r": 1.0, "cross_min": 3, "cross_n": -1,
     # cross_in: units go only to a planet that matters more, and one with an enemy on it sends some only below the threat ratio cross_safe. Without it two
@@ -107,6 +108,8 @@ NEEDED = {
     "rest_bank": ("umb_rich", "sky_rich", "cannon_rich", "cannon_crews")}
 FOR_THE_TREE = {"name", "path", "races", "seers", "dbg", "cross_rest", "net", "net_go", "net_run", "net_few", "net_aim", "net_mode", "net_com", "rain_aim", "rain_go", "rain_run", "rain_few", "kite_go", "kite_run",
                  "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay", "spots"}
+
+SIZES = ("keep", "band_max", "att_min", "att_mid", "att_big", "beh_band", "beh_host")
 
 
 def drop_unused(params):
@@ -196,9 +199,11 @@ def tree(params, factions):
     for option in ("rovers", "lone", "sting", "spy", "silo", "cross_in"):   # the platoons are shared, so a rule that only some factions have is limited to their units
         if not params[option]:
             params = {**params, option + "_of": " | ".join(RACES[race]["mark"] for race in races if {**RACES[race]["params"], **factions[race]}.get(option))}
+    chosen = {race: {**{key: params[key] for key in SIZES}, **{key: value for key, value in {**RACES[race]["params"], **factions[race]}.items() if key in SIZES}} for race in races}
+    params = {**params, "sizes_of": {race: sizes for race, sizes in chosen.items() if any(sizes[key] != params[key] for key in SIZES)}}
     units, fabbers, factories, platoons, templates = lists(params)
     for race in races:
-        own = {**params, **RACES[race]["params"], **factions[race]}
+        own = {**params, **RACES[race]["params"], **factions[race], **{key: params[key] for key in SIZES}}
         if HEAVY_LAND[own["works2"]][0] not in RACES[race]["units"]:
             sys.exit("the %s have no factory for works2=%s" % (race, own["works2"]))
         parts = lists(own, params["quiet"])

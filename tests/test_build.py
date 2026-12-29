@@ -402,6 +402,20 @@ class Factions(unittest.TestCase):
             if mark["compare0"] == "<":
                 self.assertIn([t for t in group if t is not mark], plain)
 
+    def test_a_faction_has_group_sizes_of_its_own(self):
+        """Its groups stand beside those of the others, and the Commander's mark tells them apart"""
+        plain = make(races=ALL)
+        own = make(races=ALL, **{"exiles.att_mid": "40", "exiles.keep": "4", "exiles.band_max": "6"})
+        before, after = named(plain[3]), named(own[3])
+        self.assertEqual(set(after) - set(before), {name + " Exiles" for name in ("Horde", "Host", "Band", "Away Host", "Away Band")})
+        for name in ("Horde", "Host", "Band", "Away Host", "Away Band"):
+            for old, new, mine in zip(before[name]["build_conditions"], after[name]["build_conditions"], after[name + " Exiles"]["build_conditions"]):
+                self.assertEqual(new[1:], old)
+                self.assertEqual([(t["compare0"], "Custom6" in t["unit_type_string0"]) for t in (new[0], mine[0])], [("<", True), (">=", True)])
+        self.assertEqual([t["value0"] for t in after["Host Exiles"]["build_conditions"][0] if t["test_type"] == "UnitPoolCount"], [40])
+        self.assertEqual([own[4][name]["units"][0]["max_count"] for name in ("HarrowBand", "HarrowBandExiles")], [30, 6])
+        self.assertEqual(make(races=ALL, att_mid="40")[3], make(races=ALL, **{"att_mid": "40", "exiles.att_mid": "40"})[3])
+
     def test_a_planet_with_an_enemy_base_attacks_before_it_sends_help(self):
         more = {"exiles.cross_in": "0", "bugs.cross_in": "0", "legion.cross_in": "1"}
         before, after = (named(make(races=ALL, **more, **few)[3]) for few in ({}, {"cross_rest": "12"}))
@@ -634,7 +648,7 @@ class Command(unittest.TestCase):
     def test_faction_settings_that_would_change_nothing(self):
         for given in ({"bugs.first": "tank"}, {"races": "legion", "legoin.first": "tank"}, {"races": "legion+legion"},
                       {"races": "bees"}, {"races": "legion", "legion.neural": "2"},
-                      {"races": "legion", "legion.att_min": "9"}):
+                      {"races": "legion", "legion.away_n": "9"}):
             with self.subTest(given), tempfile.TemporaryDirectory() as out, self.assertRaises(SystemExit):
                 build.main(out, given)
 

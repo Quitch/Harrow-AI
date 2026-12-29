@@ -2471,6 +2471,37 @@ It gave **55%** over 256 games (none void), with Shard at 73%, Gargantuan 64%, M
 The other eleven are new for the Exiles: `calm=400` (extractor crews stay away from raiders within 400, not 250), `mine_n=6` (six fabbers on new extractors at a time, not ten), `open_pw=2`, `late_m=0.2` (more factories from 20% of the metal store on, not 40%), `pw_em_st=0.5` (emergency power below 50% of energy stored, not 35%),
 `swim=4 swim_army=15`, `aa_ratio=2.5`, `neural=0.7`, `att_mid=40 att_big=80`, `frig=0.15`, and `more=MortarBoat:0.2`. It's read as fl10 (written before its first game).
 
+It gave **45%** over 256 games (none void), with Shard at 66%, Gargantuan 58%, Skaro 41%, and Meso 31%. Meso's second start has no win in 16 games.
+
+| Change | Settings | Score, ±4.9% | Lead, ±0.069 | Chance at ten minutes, ±4.0% |
+|---|---|---|---|---|
+| Harrow's units count for 0.7 of their strength in the game's networks | `neural=0.7` | +9% | +0.029 | +4.0% |
+| **The middle and large attack groups wait for more units** | `att_mid=40 att_big=80`, not 28 and 55 | +9% | +0.107 | +8.7% |
+| **Small groups of at most six** | `band_max=6`, not 30 | +7% | +0.076 | +4.6% |
+| Two power plants in the opening, not three | `open_pw=2` | +5% | +0.080 | +2.7% |
+| The Commander stops at eight extractors | `com_mine=8` | +5% | +0.099 | +7.1% |
+| More mortar boats | `more=MortarBoat:0.2` | +5% | +0.068 | +2.9% |
+| More fabbers before the first fighters | `fab_early=8` | +5% | +0.031 | +4.5% |
+| **Roamers raid in threes** | `rover_n=3` | +4% | +0.084 | +5.0% |
+| Six fabbers on new extractors at a time, not ten | `mine_n=6` | +4% | +0.101 | +1.5% |
+| Emergency power below 50% of energy stored, not 35% | `pw_em_st=0.5` | +4% | +0.033 | +4.7% |
+| Extractor crews stay away from raiders within 400, not 250 | `calm=400` | +3% | +0.037 | +3.7% |
+| More factories from 20% of the metal store on, not 40% | `late_m=0.2` | 0% | +0.048 | +0.6% |
+| An answer to aircraft worth 2.5 times the anti-air, not 4 | `aa_ratio=2.5` | -1% | -0.044 | -1.0% |
+| A fifth of submarines | `subs=0.2` | -6% | -0.029 | -3.5% |
+| Frigates | `frig=0.15` | -14% | -0.140 | -10.1% |
+| More naval and air factories on maps with water, from an army of 15 on, not 30 | `swim=4 swim_army=15` | -20% | -0.118 | -7.0% |
+
+- **Larger groups pass by themselves:** the score is 1.7 standard errors above zero and the lead 1.6. Groups that attack with fewer units (`att_mid=18 att_big=36`) had -7% in fe26.
+- **Small groups of six pass with four earlier series** (fe8, fe9, fe10, and fe29): together +3.4% ±3.0 and +0.035 ±0.021. The other half of that change, `keep=4 att_min=4`, did nothing in fe29 and fe30, because the Exiles' units may attack one by one (`lone=1`). So it stays out.
+- **Raids in threes pass with fe22:** together +2.8% ±3.6 and +0.095 ±0.061. Only the Exiles have such raiders.
+- **The Commander's limit doesn't pass with fe19:** +3.4% ±3.5 and +0.080 ±0.060. Neither does `mine_n=6`, by itself at 1.45 standard errors.
+- **`neural=0.7` passes, but it's a setting for the whole tree,** and it cost the base game 5% in series s3. Harrow's own networks would replace it anyway (see "Networks of Harrow's own"). So it stays out too.
+
+The platoons are shared by all factions, so a faction couldn't have group sizes of its own until now. The generator now gives such a faction its own attack entries, and the Commander's mark tells them apart.
+
+**Version a11** is `a8` with `subs=0.1`, `band_max=6`, `att_mid=40`, `att_big=80`, and `rover_n=3`. Its Hybrid milestone against Q-Uber is next.
+
 ### Legion on Orbital maps
 
 l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3
