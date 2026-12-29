@@ -2777,6 +2777,16 @@ twice the enemy's army and more from 720 s on, and got no large group allowed un
 
 **And when there is nobody to attack.** In a logged draw on Basilica 657 land units stood idle from about 1,800 s on, without a loss, as Harrow knew of no enemy left on the ground of that planet, while Q-Uber still had 830 land units and 170 buildings at 2,400 s, so probably on the asteroids. No network helps there.
 
+**Why the larger army doesn't cross** (`ln1` on Experiencia, drawn, recorded in the client with the place of every unit, 2026-12-29):
+
+- From 307 to about 1,285 s two of Harrow's transports hung loaded with tank fabbers above the enemy's planet, which is mostly water, and shut it to every other transport. Q-Uber had 0 to 25 land units there in that time, and Harrow 256 to 337 in all.
+- Three teleporters were started there later, at 1,623, 1,743, and 1,873 s. Each was destroyed within 15 to 45 s. A teleporter is 1,000 metal and a tank fabber spends 11 to 13 metal a second, so it needs 80 to 90 s.
+- At home 100 to 280 land units stood within 200 of the teleporter all that time. One that stands for half a minute on the enemy's planet would bring hundreds of them over.
+- On EVAK-TWO, lost the same day, transports hung above the second planet from 306 to 1,114 s.
+
+**A landing party** (`beach=3`): where the land is won, three *advanced air fabbers* take the transports and the tank fabbers stay at home. They get down everywhere, as the air fabbers of `ferry_air` did, and one spends about 57 metal a second, so a teleporter takes 17 s, and less with three. The price is an advanced air factory (4,800 metal) and 2,200 metal
+for each fabber, which an army that has won its planet can pay. `lb14` is `lb13` with `net=1` and `beach=3`.
+
 ### Networks of Harrow's own
 
 The game asks a neural network when a group of land units, bombers, or fighters may attack, when it turns back, and what it goes for. A tree without a `neural_networks` folder gets the game's own three. `net=1` gives Harrow three of its own ([nets.py](../tools/nets.py)). They aren't trained: each is one comparison, how strong a group is
