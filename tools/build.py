@@ -1,7 +1,8 @@
 """Harrow generator. python build.py <out folder> [parameter=value ...]   writes personality.json and pa/ai_harrow/**
 Every number here is Harrow's own: chosen from unit specs and tuned in the rig's games. The defaults are version m2d.
 A parameter can start with a faction's name (bugs.first=tank), when races=legion+bugs+exiles or some of them. Such a parameter reaches the faction's
-fabbers and factories only: the platoons are the same for every faction."""
+fabbers and factories only: the platoons are the same for every faction. With near after the name (legion.near.lasers=40) it counts only where the enemy
+starts on the same planet, from the moment that the mark of flag_mark stands."""
 import copy
 import json
 import os
@@ -9,6 +10,7 @@ import re
 import shutil
 import sys
 
+from conditions import MARKS, count_all
 from fabbers import HEAVY_LAND, Fabbers
 from factories import Factories, fighter_room, support
 from nets import networks
@@ -40,8 +42,9 @@ PARAMS = {
     # towers, radar, and scouts
     "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "flak_com": 0, "umb": 0.25, "umb_max": 4, "umb_com": 4, "umb_sky": 1, "anti": 1, "anti_mex": 20, "anti_all": 45, "anti_n": 2, "anti_step": 0, "anti_wide": 1, "anti_pri": 904, "radar_mex": 14,
     # flak_com: so many anti-air towers on the Commander's planet, those round it first, once enemy bombers were seen. A mass of these kills it in one pass
+    # eyes_land: so many land scouts, from eyes_land_mex extractors on. They die and are built again, before the fighters of the same factory
     # eyes_late: the priority for air scouts after the first one. eye_wing: fighters that scout where there is no scout
-    "eyes": 1, "eyes_late": 0, "eyes_land": 0, "eye_wing": 2, "recon": 1,
+    "eyes": 1, "eyes_late": 0, "eyes_land": 0, "eyes_land_mex": 0, "eye_wing": 2, "recon": 1,
     # hover tanks: how many to keep where there is water, and how many go raiding together
     "rovers": 0, "rover_n": 1, "rovers_of": "",
     # lone: attacks from one unit on. rovers_of and lone_of are worked out: the factions that have such an option for themselves
@@ -85,9 +88,9 @@ PARAMS = {
     # titan_pair: so many titans leave without fighters too. flag: walls that say that the enemy lives on another planet
     # flag_mex: they're built from so many extractors here on too, where the AI knows of no enemy Commander and no extractor, power plant, or factory of the enemy's on this planet
     # flag_mark: the AI forgets these within minutes, so while the walls don't stand a storage remembers that an enemy economy worth so much was known here, or a Commander,
-    # and then flag_mex builds no walls. flag_won: with so many extractors in all, and no enemy army here that is a match for ours, it builds them all the same: both started here, and the enemy was driven off
+    # and then flag_mex builds no walls. mark_mex: it waits for so many extractors, as it costs as much as two tanks. flag_won: with so many extractors in all, and no enemy army here that is a match for ours, it builds them all the same: both started here, and the enemy was driven off
     # titan_roam: the attack from orbit hovers without a thing of ours on the ground, so the titan flies about as a scout while there is none (1), or always (2)
-    "sky_titan": 0, "titan_mex": 30, "titan_crew": 6, "titan_pads": 2, "titan_mines": 3, "titan_escort": 16, "titan_big": 90, "titan_wing": 0, "ferry_until": 0, "titan_pair": 0, "titan_roam": 0, "flag": 0, "flag_mex": 0, "flag_mark": 0, "flag_won": 0,
+    "sky_titan": 0, "titan_mex": 30, "titan_crew": 6, "titan_pads": 2, "titan_mines": 3, "titan_escort": 16, "titan_big": 90, "titan_wing": 0, "ferry_until": 0, "titan_pair": 0, "titan_roam": 0, "flag": 0, "flag_mex": 0, "flag_mark": 0, "mark_mex": 0, "flag_won": 0,
     # titan_fleet: from titan_big extractors on, titans leave only so many at a time, with titan_escort fighters each
     # flag_top: with flag, no more land fighters than that on a planet where the enemy doesn't live
     "titan_fleet": 0, "flag_top": 0,
@@ -146,8 +149,9 @@ NEEDED = {
     "quiet": ("rest_army", "rest_fac", "rest_air", "rest_mex", "rest_bank", "rest_out", "quiet_adv", "quiet_fab", "quiet_bombs", "quiet_com", "quiet_mine", "quiet_cannon", "yard", "pads",
               "anti_all"),
     "flag_mex": ("flag_mark",),
-    "flag_mark": ("flag_won",),
-    "flag": ("flag_mex", "flag_mark", "flag_won", "com_stay", "com_power", "fort_umb", "fort_gun", "fort_anti", "fort_match", "silo_fort", "halley", "cata"),
+    "flag_mark": ("mark_mex", "flag_won"),
+    "eyes_land": ("eyes_land_mex",),
+    "flag": ("flag_mex", "flag_mark", "mark_mex", "flag_won", "com_stay", "com_power", "fort_umb", "fort_gun", "fort_anti", "fort_match", "silo_fort", "halley", "cata"),
     "rest_bank": ("umb_rich", "sky_rich", "cannon_rich", "cannon_crews")}
 FOR_THE_TREE = {"name", "path", "races", "seers", "dbg", "net", "net_go", "net_run", "net_few", "net_aim", "net_mode", "net_com", "rain_aim", "rain_go", "rain_run", "rain_few", "kite_go", "kite_run",
                  "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay", "spots"}
@@ -172,13 +176,22 @@ def lists(params, quiet=0):
                     bool(params["flag_mark"])), Fabbers(params).entries(), Factories(params).entries(), groups.entries(), groups.templates()
 
 
+def whose(name):
+    """(faction, whether it's for games in which the enemy starts on the same planet, setting) for an argument such as lasers, legion.lasers, or legion.near.lasers"""
+    race, _, key = name.rpartition(".")
+    race, _, start = race.partition(".")
+    if start not in ("", "near"):
+        sys.exit(name + ": a faction's settings can only have near before them")
+    return race, start == "near", key
+
+
 def refuse_mistakes(given):
     """Stops on an argument that would change nothing"""
     races = given["races"].split("+") if given.get("races") else []
     if len(set(races)) < len(races) or not set(races) <= set(RACES):
         sys.exit("races: some of %s, each once, with + between them" % ", ".join(RACES))
     for name in given:
-        race, _, key = name.rpartition(".")
+        race, _, key = whose(name)
         if key not in PARAMS:
             sys.exit("unknown parameter " + name)
         if race and race not in races:
@@ -193,12 +206,14 @@ def settle(given):
     refuse_mistakes(given)
     everyone, factions = {}, {}
     for name, text in given.items():
-        race, _, key = name.rpartition(".")
+        race, near, key = whose(name)
         kind = type(PARAMS[key])
         found = kind(float(text)) if kind in (int, float) else text
         if kind is int and found != float(text):
             sys.exit("%s takes whole numbers, and got %s" % (name, text))
-        if race:
+        if near:
+            factions.setdefault(race, {}).setdefault("near", {})[key] = found
+        elif race:
             factions.setdefault(race, {})[key] = found
         else:
             everyone[key] = found
@@ -237,12 +252,44 @@ def shares(text):
     return {name: float(share) for name, share in (part.split(":") for part in text.split("/") if part)}
 
 
+def by_start(far, close):
+    """Joins two trees into one. An entry that both have alike stays single. Of the others the first tree's asks that no storage marks a shared start, and the second one's that one does"""
+    unmarked, marked = count_all(MARKS, "<", 1), count_all(MARKS, ">=", 1)
+
+    def only(item, test, other, end=""):
+        groups = [group if test in group else [test] + group for group in item["build_conditions"] if other not in group]
+        return [{**item, "name": item["name"] + end, "build_conditions": groups}] if groups else []
+
+    def join(ours, theirs):
+        rest = {item["name"]: item for item in theirs}
+        out = []
+        for item in ours:
+            other = rest.pop(item["name"], None)
+            out += [item] if item == other else only(item, unmarked, marked) + (only(other, marked, unmarked, " Near") if other else [])
+        return out + [item for left in rest.values() for item in only(left, marked, unmarked, " Near")]
+
+    if far[3:] != close[3:]:
+        sys.exit("a setting for shared starts changes the platoons, and those are the same for both")
+    return {**far[0], **close[0]}, join(far[1], close[1]), join(far[2], close[2]), *far[3:]
+
+
 def tree(params, factions):
-    """What lists() gives, with the factions' entries in it"""
+    """What lists() gives, with the factions' entries in it, and with a second set of them for a faction that has other settings where the enemy starts on the same planet"""
+    far = {race: {key: value for key, value in own.items() if key != "near"} for race, own in factions.items()}
+    close = {race: {**far[race], **own.get("near", {})} for race, own in factions.items()}
+    for race in far:
+        if far[race] != close[race] and not {**params, **RACES[race]["params"], **far[race]}["flag_mark"]:
+            sys.exit("%s.near: nothing tells the starts apart without flag, flag_mex, and flag_mark" % race)
+    found = one_tree(params, far, (far, close))
+    return found if far == close else by_start(found, one_tree(params, close, (far, close)))
+
+
+def one_tree(params, factions, starts):
+    """What lists() gives, with the factions' entries in it. The platoons serve every kind of start"""
     races = params["races"].split("+") if params["races"] else ()
     for option in ("rovers", "lone", "sting", "spy", "silo", "cross_in", "sky_titan", "flag"):   # the platoons are shared, so a rule that only some factions have is limited to their units
         if not params[option]:
-            params = {**params, option + "_of": " | ".join(RACES[race]["mark"] for race in races if {**RACES[race]["params"], **factions[race]}.get(option))}
+            params = {**params, option + "_of": " | ".join(RACES[race]["mark"] for race in races if any({**RACES[race]["params"], **each[race]}.get(option) for each in starts))}
     if not params["cross_rest"]:
         rest = {race: {**RACES[race]["params"], **factions[race]}.get("cross_rest", 0) for race in races}
         rest = {race: fewest for race, fewest in rest.items() if fewest}

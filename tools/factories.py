@@ -154,7 +154,7 @@ class Factories:
         def fight(name, key, priority, builders, tests):
             return make(name, key, priority, builders, self.busy([tests or [always()]]))
         return [
-            make("Skitter", "HwSkitter", 460, TANK, [[count("Scout & Land & Mobile", "<", p["eyes_land"])]], n=1),
+            make("Skitter", "HwSkitter", 460, TANK, [([count_all(EXTRACTORS, ">=", p["eyes_land_mex"])] if p["eyes_land_mex"] else []) + [count("Scout & Land & Mobile", "<", p["eyes_land"])]], n=1),
             *([make("Skitter First", "HwSpy", 503, TANK, [[count(FABBERS, ">=", p["spy_fab"]), count(SPIES, "<", p["spy"])]], n=1)] if p["spy"] else []),
             *([make("Stryker", "HwStryker", 455, TANK, [[SEA, count(ROVERS, "<", p["rovers"]), *few]], n=2)] if p["rovers"] else []),
             make("Spinner Sky", "HwSpinner", 435, TANK, [

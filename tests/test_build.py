@@ -877,6 +877,40 @@ class Factions(unittest.TestCase):
                 self.assertFalse(free(named(without[part])[name]))
                 self.assertTrue(free(named(with_it[part])[name]))
 
+    def test_shared_starts_have_settings_of_their_own(self):
+        """A storage marks a start that is shared with the enemy. Without the tests for it, each side is the tree that its own settings alone give"""
+        flag = {"races": "legion", "legion.flag": "3", "legion.flag_mex": "20", "legion.flag_mark": "900", "legion.silo": "8"}
+        both = make(**flag, **{"legion.near.silo": "0", "legion.near.lasers": "40", "legion.near.com_stay": "2"})
+        far, close = make(**flag), make(**{**flag, "legion.silo": "0", "legion.lasers": "40", "legion.com_stay": "2"})
+        unmarked, marked = count_all(MARKS, "<", 1), count_all(MARKS, ">=", 1)
+
+        def seen(entries, holds, fails):
+            """The groups that can be true where one of the two tests holds, by the entry's name"""
+            found = {}
+            for item in entries:
+                groups = [[test for test in group if test != holds] for group in item["build_conditions"] if fails not in group]
+                if groups:
+                    name = item["name"].removesuffix(" Near")
+                    self.assertNotIn(name, found)
+                    found[name] = {**item, "name": name, "build_conditions": groups}
+            return found
+
+        self.assertEqual(both[3:], far[3:])
+        for part in (1, 2):
+            self.assertEqual(seen(both[part], unmarked, marked), seen(far[part], unmarked, marked))
+            self.assertEqual(seen(both[part], marked, unmarked), seen(close[part], marked, unmarked))
+        self.assertNotIn("Lg Mine Near", named(both[1]))
+        self.assertNotIn("Lg Flag Mark Near", named(both[1]))
+        self.assertIn(unmarked, named(both[1])["Lg Silo"]["build_conditions"][0])
+
+    def test_scouts_and_the_mark_can_wait(self):
+        extractors = lambda entry: [test["value0"] for group in entry["build_conditions"] for test in group if test.get("unit_type_string0") == EXTRACTORS]
+        given = {"races": "legion", "eyes_land": "2", "flag": "3", "flag_mex": "20", "flag_mark": "900"}
+        soon, late = make(**given), make(**given, eyes_land_mex="24", mark_mex="12")
+        self.assertEqual((extractors(named(soon[2])["Lg Skitter"]), extractors(named(late[2])["Lg Skitter"])), ([], [24]))
+        self.assertFalse(extractors(named(soon[1])["Lg Flag Mark"]))
+        self.assertEqual(set(extractors(named(late[1])["Lg Flag Mark"])), {12})
+
 
 class Command(unittest.TestCase):
     def test_settings_take_the_default_type(self):
@@ -894,7 +928,8 @@ class Command(unittest.TestCase):
 
     def test_faction_settings_that_would_change_nothing(self):
         for given in ({"bugs.first": "tank"}, {"races": "legion", "legoin.first": "tank"}, {"races": "legion+legion"},
-                      {"races": "bees"}, {"races": "legion", "legion.neural": "2"},
+                      {"races": "bees"}, {"races": "legion", "legion.neural": "2"}, {"races": "legion", "legion.near.silo": "8"},
+                      {"races": "legion", "legion.far.silo": "8"}, {"races": "legion", "legion.near.neural": "2"},
                       {"races": "legion", "legion.away_n": "9"}):
             with self.subTest(given), tempfile.TemporaryDirectory() as out, self.assertRaises(SystemExit):
                 build.main(out, given)

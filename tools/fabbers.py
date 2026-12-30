@@ -562,7 +562,8 @@ class Fabbers:
             if p["flag_mark"]:
                 known = [enemy_commander(), check("PlanetThreat", string0="EconomyProduction", compare0=">=", value0=p["flag_mark"])]
                 out.append(entry("Flag Mark", "HwMark", 1006, ANY, [
-                    [HERE, MANY_PLANETS, count_all(FLAGS, "<", 1), count_all(MARKS, "<", 1), sign, place("HwMark")] for sign in known], placement=rules(buffer=4)))
+                    [HERE, MANY_PLANETS, count_all(FLAGS, "<", 1), count_all(MARKS, "<", 1), *([count(EXTRACTORS, ">=", p["mark_mex"])] if p["mark_mex"] else []), sign, place("HwMark")]
+                    for sign in known], placement=rules(buffer=4)))
             out.append(entry("Flag", "HwFlag", 1005, ANY, [[HERE, MANY_PLANETS, *signs, count(FLAGS, "<", 1), place("HwFlag")] for signs in alone],
                              placement=rules(near=("Commander", 60))))
             if p["flag"] > 1:   # every base with a wall in it is a fort, so the others stand beside the first

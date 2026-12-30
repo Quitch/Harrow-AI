@@ -3393,6 +3393,10 @@ From 850 to 1,050 s about 200 of Harrow's 530 metal a second went into the first
 **So the reading of fe33 changes** (written on 2026-12-30 while its first games ran, before a look at any result): each kind of start can have its own settings, by a test for the mark. The ones for shared starts come from shb and what follows it, and the ones for separate starts from fe33. `silo`, `anti`, `riot`, and `early` are no longer read with the weights of the gate.
 A setting that acts before the mark can stand has to be the same for both, or wait. fe33 runs with the land scouts in all of its versions, so its changes can be compared, but its score isn't the next version's.
 
+**The generator can do this now.** `legion.near.lasers=40` is a setting for games in which the enemy starts on the same planet. The faction's entries are built twice, those that are alike stay single, and the others ask whether the mark stands. The platoons are the same for both.
+As a check, `lb17` was built with every setting of `lb15` behind `near`. Without the tests for the mark, the marked side has the 347 entries of `lb15` and the other side the 432 of `lb17`, each of them alike.
+Two more settings let things wait that cost the opening: `eyes_land_mex` for the land scouts and `mark_mex` for the mark, both by the number of extractors.
+
 ### Networks of Harrow's own
 
 The game asks a neural network when a group of land units, bombers, or fighters may attack, when it turns back, and what it goes for. A tree without a `neural_networks` folder gets the game's own three. `net=1` gives Harrow three of its own ([nets.py](../tools/nets.py)). They aren't trained: each is one comparison, how strong a group is
