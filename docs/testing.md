@@ -3236,7 +3236,7 @@ reached: 300 land units at home, 120 fighters, six anti-nukes. Engines need a pl
 
 The missiles were ready at 353 s. One game each, so the times say little, but no case failed. With `salvo=8` no launcher starts a missile before eight stand on that planet: with four, none was fired in 700 s. So the next version builds eight launchers, four at a time, and starts them together.
 
-**What a lead is worth.** The 13 whole games of `lb16t` and `lb16u` (the same with `pw_first=20`) from the first seat, to 1,900 s: in six Harrow makes 1.5 to 3 times the metal at 1,500 s, and only one of these was won by 1,900 s. The others hold eight to twelve launchers that fire one by one. In two Q-Uber leads as clearly, and five are about even.
+**What a lead is worth.** The 13 whole games of `lb16t` and `lb16u` (the same with `pw_first=20`) from the first seat, to 1,900 s: in six Harrow makes 1.5 to 3 times the metal at 1,500 s, and only one of these was won by 1,900 s. Four of the others hold 8 to 12 launchers that fire one by one, and one has four engines. In two Q-Uber leads as clearly, and five are about even.
 The same map goes either way: on Pax 525 metal a second against 280 at 900 s in one game, and 336 against 658 in the other. In the recordings the side that has 50 land units on the planet in between by 600 s keeps it. So there are two questions: who wins that planet, which the next screen is about, and how a lead ends the game.
 
 ### Networks of Harrow's own
