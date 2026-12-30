@@ -7,7 +7,7 @@ import build
 import races
 from conditions import (
     BOMBERS, CATALYSTS, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS_2, FLAGS, FLAK, HEAVY_WORKS, HOME_ARMY, HOME_BASE, MARKS, ONE_PLANET, ORBITAL_FABBERS, SHIELDS, SILOS, UMBRELLAS, WORKS, count, count_all,
-    enemy_commander, enemy_ratio, entry, in_base, metal_banked, no, ratio, rules, yes)
+    enemy_commander, enemy_ratio, energy_below, entry, in_base, metal_banked, no, ratio, rules, yes)
 
 ALL = "legion+bugs+exiles"
 EVERY_OPTION = {"crowd": "2", "gate_any": "2", "probe": "2", "calm": "250", "com_near": "45", "lend_com": "0.1", "orb_lead": "2", "orb_mine": "6", "deep_first": "5", "adv_per": "0.35"}
@@ -247,6 +247,15 @@ class Options(unittest.TestCase):
         self.assertIn(count_all(FLAGS, ">=", 1), named(platoons)["Titan Convoy"]["build_conditions"][0])
         with self.assertRaises(SystemExit):
             make(races="legion+exiles", **{"exiles.flag": "3", "legion.sky_titan": "2"})
+
+    def test_advanced_power_goes_first_when_the_store_is_low(self):
+        fabbers = make(flag="3", halley="60", cata="60", silo="4", guard_all="40", pw_first="30", pw_first_n="3")[1]
+        first = named(fabbers)["Power First"]
+        self.assertEqual(3, first["instance_count"])
+        self.assertIn(count_all(EXTRACTORS, ">=", 30), first["build_conditions"][0])
+        self.assertIn(energy_below(0.5), first["build_conditions"][0])
+        self.assertFalse([e["name"] for e in fabbers if "Advanced" in str(e["builders"]) and e["priority"] > first["priority"]])
+        self.assertNotIn("Power First", named(make()[1]))
 
     def test_more_anti_nukes_with_a_larger_economy(self):
         many = named(make(anti_all="0", guard_all="40", anti_step="25", anti_n="4")[1])["Shield Quiet"]["build_conditions"]

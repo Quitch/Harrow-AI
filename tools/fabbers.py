@@ -172,6 +172,9 @@ class Fabbers:
                   sort="FromMainBase", placement=rules()),
             entry("Power Emergency 2", "HwPower2", 945, ADVANCED, [[energy_below(0.7), short, place("HwPower2")]], n=2, helpers=(2, 6),
                   shared="hw-power2", placement=rules()),
+            *([entry("Power First", "HwPower2", 1012, ADVANCED, [
+                [count_all(EXTRACTORS, ">=", p["pw_first"]), energy_below(p["pw_first_e"]), place("HwPower2")]], n=p["pw_first_n"], helpers=(2, 6),
+                     sort="FromMainBase", placement=rules())] if p["pw_first"] else []),
             entry("Power Balance", "HwPower", 941, ANY, [
                 [metal_banked(p["bal_m"]), energy_below(p["bal_e"]), ratio(POWER, EXTRACTORS, "<", p["bal_cap"]), place("HwPower")]], n=p["bal_n"],
                   helpers=(0, 3), shared="hw-power-bal", sort="FromMainBase", placement=rules()),
