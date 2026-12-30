@@ -3039,8 +3039,8 @@ follows by `TransferOrbitalToPlanet` and attacks by `OrbitalLaserAttack`, first 
 | t1, t2 | the titan alone | 3 won, 1 lost, 1 draw, 3 undecided | A Tyr can't hit anything in orbit. In four recorded games each one died to an Omega or to 9 to 34 fighters, with none of ours near |
 | t3 | and fighters in the titan's group | 0 won, 2 lost, stopped | The entry that lets idle fabbers help was gone, so one fabber built each titan alone, in 1,000 s |
 | t4 | helpers back | stopped | The titans waited at home: single groups of fighters had taken all fighters |
-| t5 | no such groups at home while a titan lives | 1 won, 4 lost, 3 undecided | Harrow's Commander dies at home |
-| t6 | and `quiet=0.15` without lasers | 1 won, 4 lost, 2 undecided, 1 void | see below |
+| t5 | no such groups at home while a titan lives | 1 won, 4 lost, 2 undecided | Harrow's Commander dies at home |
+| t6 | and `quiet=0.15` without lasers | 1 won, 3 lost, 2 undecided, 1 void | see below. Styx, where both start on one planet, was lost too |
 | t7 | and `titan_wing=12 ferry_until=30`, anti-nukes before titans | 3 won, 4 lost | see below |
 
 What the logs of t6 and t7 show:
