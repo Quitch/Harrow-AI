@@ -82,9 +82,9 @@ PARAMS = {
     # titan_pair: so many titans leave without fighters too. flag: walls that say that the enemy lives on another planet
     # flag_mex: they're built from so many extractors here on too, where the AI knows of no enemy Commander and no extractor, power plant, or factory of the enemy's on this planet
     # flag_mark: the AI forgets these within minutes, so while the walls don't stand a storage remembers that an enemy economy worth so much was known here, or a Commander,
-    # and then flag_mex builds no walls
+    # and then flag_mex builds no walls. flag_won: with so many extractors here and 40 land units it builds them all the same: both started here, and the enemy was driven off
     # titan_roam: the attack from orbit hovers without a thing of ours on the ground, so the titan flies about as a scout while there is none (1), or always (2)
-    "sky_titan": 0, "titan_mex": 30, "titan_crew": 6, "titan_pads": 2, "titan_mines": 3, "titan_escort": 16, "titan_big": 90, "titan_wing": 0, "ferry_until": 0, "titan_pair": 0, "titan_roam": 0, "flag": 0, "flag_mex": 0, "flag_mark": 0,
+    "sky_titan": 0, "titan_mex": 30, "titan_crew": 6, "titan_pads": 2, "titan_mines": 3, "titan_escort": 16, "titan_big": 90, "titan_wing": 0, "ferry_until": 0, "titan_pair": 0, "titan_roam": 0, "flag": 0, "flag_mex": 0, "flag_mark": 0, "flag_won": 0,
     # titan_fleet: from titan_big extractors on, titans leave only so many at a time, with titan_escort fighters each
     # flag_top: with flag, no more land fighters than that on a planet where the enemy doesn't live
     "titan_fleet": 0, "flag_top": 0,
@@ -141,7 +141,7 @@ NEEDED = {
     "quiet": ("rest_army", "rest_fac", "rest_air", "rest_mex", "rest_bank", "quiet_adv", "quiet_fab", "quiet_bombs", "quiet_com", "quiet_mine", "quiet_cannon", "yard", "pads",
               "anti_all"),
     "flag_mex": ("flag_mark",),
-    "flag": ("flag_mex", "flag_mark", "com_stay", "com_power", "fort_umb", "fort_gun", "fort_anti", "fort_match", "silo_fort", "halley", "cata"),
+    "flag": ("flag_mex", "flag_mark", "flag_won", "com_stay", "com_power", "fort_umb", "fort_gun", "fort_anti", "fort_match", "silo_fort", "halley", "cata"),
     "rest_bank": ("umb_rich", "sky_rich", "cannon_rich", "cannon_crews")}
 FOR_THE_TREE = {"name", "path", "races", "seers", "dbg", "net", "net_go", "net_run", "net_few", "net_aim", "net_mode", "net_com", "rain_aim", "rain_go", "rain_run", "rain_few", "kite_go", "kite_run",
                  "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay", "spots"}

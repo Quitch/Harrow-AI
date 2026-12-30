@@ -555,6 +555,9 @@ class Fabbers:
             if p["flag_mex"]:   # one enemy fabber in a transport that hangs over water is an army there for good
                 alone.append([count(EXTRACTORS, ">=", p["flag_mex"]), enemy_commander("<="), check("PlanetThreat", string0="EconomyProduction", compare0="<=", value0=0)]
                              + ([count_all(MARKS, "<", 1)] if p["flag_mark"] else []))
+            if p["flag_won"]:   # both started here, and the enemy has been driven off
+                alone.append([count(EXTRACTORS, ">=", p["flag_won"]), count(HOME_ARMY, ">=", 40, False), enemy_commander("<="),
+                              check("PlanetThreat", string0="EconomyProduction", compare0="<=", value0=0)])
             if p["flag_mark"]:
                 known = [enemy_commander(), check("PlanetThreat", string0="EconomyProduction", compare0=">=", value0=p["flag_mark"])]
                 out.append(entry("Flag Mark", "HwMark", 1006, ANY, [

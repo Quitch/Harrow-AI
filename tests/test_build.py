@@ -241,6 +241,9 @@ class Options(unittest.TestCase):
         self.assertTrue(all(count_all(FLAGS, "<", 1) in tests for tests in mark["build_conditions"]))
         self.assertIn(count_all(MARKS, "<", 1), named(fabbers_2)["Flag"]["build_conditions"][1])
         self.assertNotIn(count_all(MARKS, "<", 1), named(fabbers_2)["Flag"]["build_conditions"][0])
+        won = named(make(flag="3", flag_mex="20", flag_mark="900", flag_won="40")[1])["Flag"]["build_conditions"][2]
+        self.assertTrue(nobody in won and count(EXTRACTORS, ">=", 40) in won)
+        self.assertNotIn(count_all(MARKS, "<", 1), won)
         own = [e for e in fabbers + factories if e["name"].startswith("Harrow Lg ")]
         self.assertFalse([e["name"] for e in own for tests in e["build_conditions"] if nobody in tests or enemy_commander() in tests])
         self.assertTrue([e for e in fabbers for tests in e["build_conditions"] if nobody in tests])

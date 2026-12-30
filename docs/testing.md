@@ -3239,6 +3239,36 @@ The missiles were ready at 353 s. One game each, so the times say little, but no
 **What a lead is worth.** The 13 whole games of `lb16t` and `lb16u` (the same with `pw_first=20`) from the first seat, to 1,900 s: in six Harrow makes 1.5 to 3 times the metal at 1,500 s, and only one of these was won by 1,900 s. Four of the others hold 8 to 12 launchers that fire one by one, and one has four engines. In two Q-Uber leads as clearly, and five are about even.
 The same map goes either way: on Pax 525 metal a second against 280 at 900 s in one game, and 336 against 658 in the other. In the recordings the side that has 50 land units on the planet in between by 600 s keeps it. So there are two questions: who wins that planet, which the next screen is about, and how a lead ends the game.
 
+**Series sep3: eight changes to the first 17 minutes on separate starts** (2026-12-30; `lb16w`, the version with waves, as the base; the seven maps, 16 versions, 112 games to 1,020 s). None of them reaches 1.5 standard errors in the lead, so none goes in:
+
+| Change | Settings | Lead | Own income | Land army against Q-Uber's |
+|---|---|---|---|---|
+| Umbrellas at the walls later | `fort_mex=36` | +0.9 | +1.9 | +0.1 |
+| Advanced extractors first | `deep_first=5` | 0 | +0.1 | +0.5 |
+| Advanced factory earlier | `adv_up=60 quiet_adv=20` | -0.8 | -0.8 | -2.0 |
+| A larger guard at home | `rest_army=40 rest_mex=1.5` | +0.6 | +0.5 | +2.1 |
+| Crossing in larger groups, sooner | `cross=5 cross_min=2 cross_go=10 cross_keep=1.0` | +1.2 | +1.5 | +0.6 |
+| Launch pad sooner | `pad_soon=4 pad_sf=1` | +0.6 | 0 | -1.0 |
+| Fewer fabbers in a quiet home | `quiet_fab=24` | -1.1 | -0.7 | +1.3 |
+| Tank fabbers on the transports, not air fabbers | `ferry_air=0 ferry_land=0` | +0.3 | +1.1 | +0.8 |
+
+(In standard errors.) So the early game on separate starts is even against Q-Uber, and none of these eight moves it by much. What decides is the end.
+
+**Waves in whole games: they spend the metal, and engines win** (14 games of `lb16w`, the seven maps from both seats, a draw at 2,700 s): 3 won, 5 lost, 6 drawn, 43%.
+
+- **The metal is used.** From 1,200 s on Harrow spends all it makes (before, 60 to 80%), two fifths of it on missiles from 1,500 s on, if every launcher loads.
+- **The missiles don't pay.** In the six draws Harrow holds 8 to 18 launchers for 600 to 1,200 s. In four of them one wave gets through and takes 40 to 95 thousand of buildings, for about 240 thousand in missiles. No Commander died.
+- **Launchers that stand together die together.** Q-Uber's single missiles took three to six of them at once, eight times.
+- **All three wins came with two or three planet engines** (Demon's Den 1,318 s, Monday Night 1,473 s, Piratical 1,769 s), 80 to 120 thousand metal, and no launcher. No game with a launcher was won. Four of the five losses were the two on Zaphod, where Q-Uber had the larger army on the planet in between, and the two on Annihilator, where Q-Uber had its fifth Catalyst first.
+
+**Shared starts have the same gap, and count more.** Of the 20 Orbital games of a counted series four have separate starts. In the 128 games of series fl13 on `space`, where both armies start on one planet, Legion won 74, lost 39, and drew 15 at 3,600 s:
+
+- **The draws are won games that nobody ends.** In 12 of the 15 Harrow has more than 55% of the extractor income at 2,400 s, and in nine of them more than 65%. It holds the home planet, and Q-Uber lives on a moon with 300 to 900 thousand metal of land units that it can't bring down.
+- **Harrow stands still there too.** In the games that last, it spends 74% of its metal at 1,800 s, 45% at 2,500 s, and 23% at 3,200 s.
+- **Five of the eight maps have a planet that one or two engines can move** (Basilica, EVAK, EVAK-TWO, Experiencia, and Roc), and on EVAK the home is a metal planet, for Catalysts. The walls that allow either aren't built on a shared start, by design (`flag_mark`).
+
+So `flag_won=N` builds the walls after all, where Harrow has N extractors and 40 land units on the planet and knows of no enemy Commander and no enemy economy there.
+
 ### Networks of Harrow's own
 
 The game asks a neural network when a group of land units, bombers, or fighters may attack, when it turns back, and what it goes for. A tree without a `neural_networks` folder gets the game's own three. `net=1` gives Harrow three of its own ([nets.py](../tools/nets.py)). They aren't trained: each is one comparison, how strong a group is
