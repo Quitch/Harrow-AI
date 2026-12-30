@@ -108,7 +108,8 @@ PARAMS = {
     # before so many launchers stand on the planet. Missiles take the same time, so they are ready together, and an anti-nuke stops only one at a time
     # silo_eyes: so many scout satellites once there is a launcher. It fires only at what the AI knows of, and one satellite never stays long where the enemy lives
     # silo_step: two more launchers for so many extractors above silo_mex, five times at most. silo_fort: launchers in the base with the walls and nowhere else (flag)
-    "silo": 0, "silo_mex": 60, "silo_n": 2, "silo_of": "", "silo_deep": 0, "salvo": 0, "silo_eyes": 0, "silo_step": 0, "silo_fort": 0, "guard_all": 0,
+    # silo_help: so many fabbers help with a missile. Without them those that start together are ready together
+    "silo": 0, "silo_mex": 60, "silo_n": 2, "silo_of": "", "silo_deep": 0, "salvo": 0, "silo_eyes": 0, "silo_step": 0, "silo_fort": 0, "silo_help": 4, "guard_all": 0,
     # halley: from so many extractors on, planet engines on a planet that has neither Commander, where the enemy lives elsewhere. With enough of them the AI flies the
     # planet into the one where the enemy's Commander and economy are worth most. halley_crew: advanced fabbers there. halley_works: the advanced
     # factory there, and half of the crew, from so many extractors on. halley_guard: so many anti-nukes there once the first is under way

@@ -3172,6 +3172,9 @@ So all four versions have about half of the points (14 won, 10 lost, 2 drawn), o
 **The walls on shared starts** (sh1: seven maps of `space` to 1,500 s with t17's version). On Styx and Experiencia `flag_mex` built the walls at 722 and 810 s, with the enemy still on the planet: by then the AI remembered neither its Commander nor its economy. The seven older games on Styx with the walls
 but without `flag_mex` have none. So `flag_mex` tells the two kinds of start apart only in the first ten minutes, and it can't go into a version as it is.
 
+**A storage remembers a shared start** (`flag_mark=N`). In 14 debug games to 900 s the enemy economy that the AI knows of on Harrow's home planet, `EconomyProduction`, reached 923 or more by 400 s where both started there, and stayed at 350 or less on separate starts. So Harrow builds one metal storage when it reaches N
+or a Commander is known there, before any wall stands, and `flag_mex` builds no walls where the storage is. In four games to 1,000 s with `flag_mark=900` (sh2) the storage came at 217 s on Styx and 244 s on Experiencia, without walls, and the walls at 300 s on Annihilator and 391 s on Piratical, without a storage.
+
 **Series fe32: what ends a won game, written before its first game** (2026-12-30). Legion against Q-Uber, 16 versions of eight changes to t15's version, the seven maps, each version once per map, half from each seat, a draw at 60 minutes: 112 games.
 
 | Change | Settings |
@@ -3200,7 +3203,7 @@ How it is read:
   So anti-nukes in its base can't show what they are worth. `com_stay=2` ends the helping once the walls stand, and `com_power=N` gives it power plants to build there when it has nothing else to do.
 - **Umbrellas come before advanced extractors.** In the 16 games on Annihilator Harrow had spent 25 thousand of its 184 on Umbrellas by 900 s, and Q-Uber three of its 186. Advanced extractors were 7 to 16. On the other six maps (23 debug games) it was 20 to 4 for Umbrellas, and 21 to 25 for all extractors, with a third more metal spent in all.
 
-**Harrow's missiles don't get through one anti-nuke** (t18: Gaf with the missiles logged, a draw at 2,771 s with 344 extractors to 169). From 1,440 s on Harrow started about 45 missiles in 30 launchers on three planets, and three hits took 12 to 23 buildings each. Q-Uber had one to three anti-nukes.
+**Harrow's missiles don't get through one anti-nuke** (t18: Gaf with the missiles logged, a draw at 2,771 s with 344 extractors to 169). From 1,440 s on Harrow started about 50 missiles in 30 launchers on three planets, and three hits took 12 to 23 buildings each. Q-Uber had one to three anti-nukes.
 A nuclear launcher aims first at places where a Commander is known, and there the anti-nuke stands, which has four interceptors ready and makes one more every 83 s. Two missiles at a time, at other times on each planet, are no wave. At 30 thousand metal each these cost more than a million.
 
 ### Networks of Harrow's own
