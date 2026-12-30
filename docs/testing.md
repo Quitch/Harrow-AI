@@ -349,6 +349,8 @@ With a faction, both sides play it:
 | lb8 | Legion | Q-Uber | Land | 43-5 | 90% | Held, on 124761 |
 | lb8 | Legion | Q-Uber | Hybrid | 36-12 | 75% | Held, on 124761 |
 | lb8 | Legion | Q-Uber | Orbital | 26-16-6 | 60% | Held by the exact minimum, on 124761 |
+| lb15 | Legion | Q-Uber | Land | 45-3 | 94% | Held, on 124761 |
+| lb15 | Legion | Q-Uber | Hybrid | 38-10 | 79% | Held, on 124761 |
 
 - **b6** is b5 with the four changes for games that are won but don't end: a limit on the land army of a planet, transports to a planet that the enemy holds, nuclear launchers, and anti-nukes (`army_top=700 ferry_won=3 silo=8 silo_mex=40 guard_all=45`).
   It scores 81% over the 144 games. None is undecided, where b4 left three Orbital games open, and Orbital has 73% where b4 had 64%. Its weakest map is Riptide, where it lost all four: the Bugs open there with two air factories and hardly any ships, and Q-Uber has 10 to 18 thousand metal of ships at ten minutes.
