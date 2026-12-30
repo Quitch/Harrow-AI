@@ -6,7 +6,7 @@ import unittest
 import build
 import races
 from conditions import (
-    BOMBERS, DEEP_EXTRACTORS, EXTRACTORS, FLAK, HEAVY_WORKS, HOME_ARMY, ONE_PLANET, ORBITAL_FABBERS, SILOS, WORKS, count, count_all, enemy_commander, enemy_ratio, entry, metal_banked, ratio, rules)
+    BOMBERS, DEEP_EXTRACTORS, EXTRACTORS, FLAGS, FLAK, HEAVY_WORKS, HOME_ARMY, ONE_PLANET, ORBITAL_FABBERS, SILOS, WORKS, count, count_all, enemy_commander, enemy_ratio, entry, metal_banked, ratio, rules, yes)
 
 ALL = "legion+bugs+exiles"
 EVERY_OPTION = {"crowd": "2", "gate_any": "2", "probe": "2", "calm": "250", "com_near": "45", "lend_com": "0.1", "orb_lead": "2", "orb_mine": "6", "deep_first": "5", "adv_per": "0.35"}
@@ -213,6 +213,25 @@ class Options(unittest.TestCase):
         self.assertEqual(len(others), 1)
         self.assertIn(count_all("Commander & (Custom1)", ">=", 1), sky["Sky Wing"]["build_conditions"][0])
         self.assertNotIn("Sky Wing", named(make(races=ALL, titan_wing="12")[3]))
+
+    def test_a_wall_remembers_that_the_enemy_lives_elsewhere(self):
+        """Without the option the tests ask for a remembered Commander. With it no list of that faction does, and the platoons of a tree with both ask for the wall"""
+        self.assertNotIn("Flag", named(make()[1]))
+        units, fabbers, factories, platoons, _ = make(races=ALL, quiet="0.15", **{"legion.flag": "3", "legion.sky_titan": "2"})
+        flag = named(fabbers)["Lg Flag"]
+        self.assertIn(flag["to_build"], units)
+        self.assertIn(yes("AloneOnPlanet"), flag["build_conditions"][0])
+        nobody = enemy_commander("<=")
+        own = [e for e in fabbers + factories if e["name"].startswith("Harrow Lg ")]
+        self.assertFalse([e["name"] for e in own for tests in e["build_conditions"] if nobody in tests or enemy_commander() in tests])
+        self.assertTrue([e for e in fabbers for tests in e["build_conditions"] if nobody in tests])
+        self.assertIn(count_all(FLAGS, ">=", 1), named(platoons)["Titan Convoy"]["build_conditions"][0])
+        with self.assertRaises(SystemExit):
+            make(races="legion+exiles", **{"exiles.flag": "3", "legion.sky_titan": "2"})
+
+    def test_more_anti_nukes_with_a_larger_economy(self):
+        many = named(make(anti_all="0", guard_all="40", anti_step="25", anti_n="4")[1])["Shield Quiet"]["build_conditions"]
+        self.assertEqual([test["value0"] for tests in many for test in tests if test.get("unit_type_string0") == EXTRACTORS], [40, 65, 90, 115])
 
     def test_transports_stop_where_the_trip_needs_the_planet(self):
         made = make(races=ALL, **{"legion.ferry_until": "30"})

@@ -1,9 +1,9 @@
 """What the Commander and the fabbers build"""
 from conditions import (
-    ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BEAMS, BOMBERS, BOT_WORKS, BOT_WORKS_2, CANNONS, ENEMY_HERE, DEEP_EXTRACTORS, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_BODY,
+    ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BEAMS, BOMBERS, BOT_WORKS, BOT_WORKS_2, CANNONS, ENEMY_HERE, DEEP_EXTRACTORS, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAGS, FLAK, FREE_BODY,
     FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, HEAVY_WORKS, HERE, HOME_ARMY, JIGS, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
-    NO_LAND, NO_METAL_SPOT, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SAFE_PLANET, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS,
-    SHIPS, SILOS, SKY_TITANS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, check, count, count_all, enemy_commander, enemy_ratio, energy_banked, energy_below, entry, ferry_crew, in_transit, metal_banked, place, pool, quiet, raiders_near, ratio, ruled, rules, sailing, sailing_time, seen, spare, value, yes)
+    NO_LAND, NO_METAL_SPOT, NO_ORBITAL_FABBER_THERE, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SAFE_PLANET, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS,
+    SHIPS, SILOS, SKY_TITANS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, check, count, count_all, elsewhere, enemy_ratio, energy_banked, energy_below, entry, ferry_crew, in_transit, metal_banked, place, pool, quiet, raiders_near, ratio, ruled, rules, sailing, sailing_time, seen, spare, value, yes)
 
 COMMANDER, BASIC, ADVANCED = ["HwCommander"], ["HwFabs"], ["HwFabs2"]
 ANY = COMMANDER + BASIC + ADVANCED
@@ -428,6 +428,9 @@ class Fabbers:
         crew, rich, few = ["HwOrbFabs"], [HERE, count_all(EXTRACTORS, ">=", p["titan_mex"])], count_all(SKY_TITANS, "<", p["sky_titan"], True)
         size = p["titan_crew"]
         crews = [("Sky Titan", p["titan_mex"], size)] + ([("Sky Titan Too", p["titan_big"], 2 * size)] if p["titan_big"] else [])
+        spares = [[count(ORBITAL_FABBERS, ">", size, False)]]
+        if p["titan_big"]:   # the second crew's fabbers would all leave at once
+            spares = [spares[0] + [count_all(EXTRACTORS, "<", p["titan_big"])], [count(ORBITAL_FABBERS, ">", 2 * size, False)]]
         return [
             *([entry("Pad Titan", "OrbitalLauncher", 903, ANY, [rich + [few, count(PADS, ">=", 1, False), count(PADS, "<", p["titan_pads"]), place("OrbitalLauncher")]],
                      helpers=(0, 4), placement=rules(buffer=4))] if p["titan_pads"] > 1 else []),
@@ -436,7 +439,7 @@ class Fabbers:
             entry("Titan Mine", "BasicMetalExtractor", 1008, crew, [[METAL_SPOT, count("Commander", "<", 1), ENEMY_HERE, count(EXTRACTORS, "<", p["titan_mines"])]], sort="FromBuilder",
                   placement=rules("FromBaseCenter", 0, threat=False)),
             entry("Titan Trip", None, 1007, crew, [
-                [HERE, enemy_commander("<="), FREE_PLANET, count_all(SKY_TITANS, ">=", 1), few, count(ORBITAL_FABBERS, ">", size, False), in_transit(ORBITAL_FABBERS, "<", 1)]],
+                [HERE, elsewhere(p), FREE_PLANET, NO_ORBITAL_FABBER_THERE, count_all(SKY_TITANS, ">=", 1, True), in_transit(ORBITAL_FABBERS, "<", 1), *spare_hand] for spare_hand in spares],
                   task="OrbitalFabberMoveToPlanet"),
             entry("Titan Assist", None, 5, crew, [[HERE]], n=-1, task="BuilderAssist"),   # without one that they pass, the crew leaves the titan to its builder
         ]
@@ -487,6 +490,9 @@ class Fabbers:
     def shields(self):
         p = self.p
         out = []
+        if p["flag"]:
+            out.append(entry("Flag", "HwFlag", 1005, ANY, [[HERE, MANY_PLANETS, yes("AloneOnPlanet"), count(FLAGS, "<", p["flag"]), place("HwFlag")]],
+                             placement=rules(near=("Commander", 60), apart=(FLAGS, 15))))
         if p["umb_com"]:   # an orbital laser takes 50 s to kill a Commander, and two Umbrellas take 8 s to kill the laser
             out.append(entry("Umbrella Guard", "HwUmbrella", 902, ANY, [
                 [HERE, *sign, count(UMBRELLAS, "<", p["umb_com"]), place("HwUmbrella")] for sign in self.from_orbit(BEAMS)], n=2, helpers=(1, 3), shared="hw-umb",
@@ -510,9 +516,8 @@ class Fabbers:
             home = self.calm_home if p["anti_all"] else [MANY_PLANETS]
             few = home + [HERE, RICH, count(FABBERS_2, ">=", 2, False), count(SHIELDS, "<", 1), place("HwShield")]
             reasons = [[check("SystemThreat", string0="Nuke", compare0=">", value0=0)] + few, [count_all(EXTRACTORS, ">=", many)] + few]
-            if p["anti_n"] > 1:   # one launcher stops one missile at a time
-                reasons.append(home + [HERE, RICH, count(SHIELDS, ">=", 1, False), count(SHIELDS, "<", p["anti_n"]),
-                                                 count_all(EXTRACTORS, ">=", 2 * many), place("HwShield")])
+            for n in range(2, p["anti_n"] + 1):   # one launcher stops one missile at a time
+                reasons.append(home + [HERE, RICH, count(SHIELDS, ">=", n - 1, False), count(SHIELDS, "<", n), count_all(EXTRACTORS, ">=", many + (n - 1) * (p["anti_step"] or many)), place("HwShield")])
             out.append(entry("Shield Quiet", "HwShield", p["anti_pri"], ADVANCED, reasons, helpers=(2, 6), shared="hw-shield-quiet",
                              placement=rules(near=("Commander", 90), buffer=3)))
             if p["anti_wide"]:   # a crowded home has no room beside the Commander, and one reaches 300

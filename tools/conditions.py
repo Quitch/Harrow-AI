@@ -22,6 +22,7 @@ UMBRELLAS = "Structure & OrbitalDefense"
 FLAK = "Structure & AirDefense"
 RADARS = "Structure & Radar"
 PADS = "Orbital & Factory & Basic & Structure"
+FLAGS = "Structure & Wall"
 YARDS = "Orbital & Factory & Advanced & Structure"
 JIGS = "Orbital & Structure & MetalProduction"
 
@@ -142,20 +143,32 @@ HERE = count("Commander", ">=", 1)
 ENEMY_HERE, NO_ENEMY_HERE = yes("EnemySurfacePresenceOnPlanet"), no("EnemySurfacePresenceOnPlanet")
 FREE_PLANET, NO_FREE_PLANET = yes("PlanetWithoutPresence"), no("PlanetWithoutPresence")
 SAFE_PLANET = yes("SafePlanetWithoutPresence")   # not one where an army was seen and that we have not looked at for minutes
+NO_ORBITAL_FABBER_THERE = yes("PlanetOrGasGiantWithoutPresence")   # for this one an orbital fabber holds a planet
 FREE_BODY = yes("SafePlanetOrGasGiantWithoutPresence")   # an orbital fabber holds a planet for this one
 GAS_GIANT, SOLID = yes("PlanetIsGasGiant"), no("PlanetIsGasGiant")
 MANY_PLANETS = value("PlanetCount", ">=", 2)
 ONE_PLANET = value("PlanetCount", "<", 2)
 
 
+def elsewhere(p, shared=False):
+    """The enemy lives on another planet. The AI forgets a Commander that it doesn't see for some minutes, so with `flag` a wall stands for the memory: it's built when
+    the whole planet has been seen and nothing of the enemy was on it, which was never so where both start on one planet. shared: for the platoons"""
+    return count_all(FLAGS, ">=", 1) if p["flag"] or shared and p.get("flag_of") else enemy_commander("<=")
+
+
+def here(p, shared=False):
+    """The opposite of elsewhere"""
+    return count_all(FLAGS, "<", 1) if p["flag"] or shared and p.get("flag_of") else enemy_commander()
+
+
 def quiet(p):
     """Several planets, no enemy Commander known on this one, and next to no enemy army: the enemy lives elsewhere"""
-    return [MANY_PLANETS, enemy_commander("<="), enemy_ratio("<", p["quiet"]), count(HOME_ARMY, ">=", p["quiet_army"], False), count(EXTRACTORS, ">=", p["quiet_mex"])]
+    return [MANY_PLANETS, elsewhere(p), enemy_ratio("<", p["quiet"]), count(HOME_ARMY, ">=", p["quiet_army"], False), count(EXTRACTORS, ">=", p["quiet_mex"])]
 
 
 def awake(p):
     """The opposite of quiet, as tests of which any one is enough"""
-    return [ONE_PLANET, enemy_commander(), enemy_ratio(">=", p["quiet"])]
+    return [ONE_PLANET, here(p), enemy_ratio(">=", p["quiet"])]
 
 
 def ruled(p):
@@ -172,8 +185,8 @@ def ferry_crew(p):
 
 
 def sailing_time(p, trips):
-    """The groups of tests under which transports leave, and with ferry_until only for so long, or from the enemy Commander's own planet"""
-    ends = [[count_all(EXTRACTORS, "<", p["ferry_until"])], [enemy_commander()]] if p["ferry_until"] else [[]]
+    """The groups of tests under which transports leave, and with ferry_until only for so long, or where the enemy lives on this planet"""
+    ends = [[count_all(EXTRACTORS, "<", p["ferry_until"])], [here(p)]] if p["ferry_until"] else [[]]
     return [trip + end for trip in trips for end in ends]
 
 

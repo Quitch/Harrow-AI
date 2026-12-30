@@ -1,6 +1,6 @@
 """Which groups the units form, and what each group does"""
 from conditions import (
-    CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, GATES, HERE, MANY_PLANETS, NO_ENEMY_HERE, PADS, SILOS, WORKS, check, count, count_all, enemy_commander, enemy_ratio, no, pool, ratio, value, yes)
+    CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, GATES, HERE, MANY_PLANETS, NO_ENEMY_HERE, PADS, SILOS, WORKS, check, count, count_all, elsewhere, enemy_commander, enemy_ratio, no, pool, ratio, value, yes)
 from races import RACES
 
 SURFACE, SKY, ORBIT = "WL_AnySurface", "WL_Air", "WL_Orbital"
@@ -179,8 +179,10 @@ class Platoons:
                 [pool(self.beams, ">=", 1), NO_COMMANDER], [pool(self.beams, ">=", 1), ENEMY_HERE, enemy_ratio(">=", p["laser_home"])]])] if p["yard"] else []
         if p["sky_titan"] or p["sky_titan_of"]:
             some = pool(self.sky_titans, ">=", 1)
-            guard = [pool(self.orbital_fighters, ">=", p["titan_escort"])] if p["titan_escort"] else []
-            beams += [form("Titan Convoy", "HarrowTitanConvoy", 347, "TransferOrbitalToPlanet", [[enemy_commander("<="), yes("OtherPlanetNeedsOrbitalUnitAssistance"), some, *guard]]),
+            ready = [[some, pool(self.orbital_fighters, ">=", p["titan_escort"])] if p["titan_escort"] else [some]]
+            if p["titan_escort"] and p["titan_pair"]:   # without fighters to spare it would wait until the home is lost
+                ready.append([pool(self.sky_titans, ">=", p["titan_pair"])])
+            beams += [form("Titan Convoy", "HarrowTitanConvoy", 347, "TransferOrbitalToPlanet", [[elsewhere(p, True), yes("OtherPlanetNeedsOrbitalUnitAssistance"), *test] for test in ready]),
                       form("Sky Titan", "HarrowSkyTitan", 341, "OrbitalLaserAttack", [[some, NO_COMMANDER], [some, ENEMY_HERE]])]
         # the attack test passes for a few seconds a minute, even with the enemy's fighters over the planet all the time, and the group waits in the pool
         titans = p["sky_titan"] or p["sky_titan_of"]

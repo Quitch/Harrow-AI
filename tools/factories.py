@@ -1,7 +1,7 @@
 """What the factories build"""
 from conditions import (
     AIR_FABBERS, AIR_FABBERS_2, BEAMS, BOMBERS, DEEP_EXTRACTORS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, HEAVY_WORKS, HERE, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, ONE_PLANET,
-    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, PADS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, SILOS, SKY_TITANS, UNREACHED_SPOT, WARSHIPS, always, awake, count, count_all, enemy_commander, enemy_ratio, entry, ferry_crew, quiet, ratio, ruled, sailing, sailing_time, seen, spare, yes)
+    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, PADS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, SILOS, SKY_TITANS, UNREACHED_SPOT, WARSHIPS, always, awake, count, count_all, elsewhere, enemy_ratio, entry, ferry_crew, quiet, ratio, ruled, sailing, sailing_time, seen, spare, yes)
 
 BOT, TANK, AIR, SHIP = ["BasicBotFactory"], ["BasicVehicleFactory"], ["BasicAirFactory"], ["BasicNavalFactory"]
 TANK_2, BOT_2, AIR_2, SHIP_2 = ["HwVehicleWorks2"], ["HwBotWorks2"], ["HwAirWorks2"], ["HwNavalWorks2"]
@@ -188,7 +188,7 @@ class Factories:
         if not most:
             return []
         return [make("Bumblebee Guard", "HwBumblebee", 415, AIR, [
-            [MANY_PLANETS, enemy_commander("<="), count(EXTRACTORS, ">=", p["quiet_mex"] or 6), count(BOMBERS, "<", most)]])]
+            [MANY_PLANETS, elsewhere(p), count(EXTRACTORS, ">=", p["quiet_mex"] or 6), count(BOMBERS, "<", most)]])]
 
     def sea_units(self):
         p = self.p
@@ -263,7 +263,7 @@ class Factories:
             out.append(make("Arkyd", "HwArkyd", 470, PAD, [[MANY_PLANETS, count_all("Orbital & Recon & Mobile", "<", p["recon"], True)]] + aimed, n=1))
         if p["hold_eyes"]:
             out.append(make("Arkyd Home", "HwArkyd", 468, PAD, [
-                [MANY_PLANETS, enemy_commander("<="), count(EXTRACTORS, ">=", 16), count("Orbital & Recon & Mobile", "<", p["hold_eyes"])]], n=1))
+                [MANY_PLANETS, elsewhere(p), count(EXTRACTORS, ">=", 16), count("Orbital & Recon & Mobile", "<", p["hold_eyes"])]], n=1))
         return out
 
     def volley(self):
