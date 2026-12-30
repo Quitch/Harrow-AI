@@ -1,9 +1,9 @@
 """What the Commander and the fabbers build"""
 from conditions import (
-    ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BEAMS, BOMBERS, BOT_WORKS, BOT_WORKS_2, CANNONS, ENEMY_HERE, DEEP_EXTRACTORS, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAGS, FLAK, FREE_BODY,
+    ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BEAMS, BOMBERS, BOT_WORKS, BOT_WORKS_2, CANNONS, CATALYSTS, ENEMY_HERE, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAGS, FLAK, FREE_BODY,
     FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, HEAVY_WORKS, HERE, HOME_ARMY, HOME_BASE, JIGS, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
     NO_LAND, NO_METAL_SPOT, NO_ORBITAL_FABBER_THERE, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SAFE_PLANET, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS,
-    SHIPS, SILOS, SKY_TITANS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, check, count, count_all, elsewhere, enemy_ratio, energy_banked, energy_below, entry, ferry_crew, here, in_base, in_transit, metal_banked, place, pool, quiet, raiders_near, ratio, ruled, rules, sailing, sailing_time, seen, spare, value, yes)
+    SHIPS, SILOS, SKY_TITANS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, check, count, count_all, elsewhere, enemy_commander, enemy_ratio, energy_banked, energy_below, entry, ferry_crew, here, in_base, in_transit, launch_site, metal_banked, place, pool, quiet, raiders_near, ratio, ruled, rules, sailing, sailing_time, seen, spare, value, yes)
 
 COMMANDER, BASIC, ADVANCED = ["HwCommander"], ["HwFabs"], ["HwFabs2"]
 ANY = COMMANDER + BASIC + ADVANCED
@@ -33,7 +33,7 @@ class Fabbers:
     def entries(self):
         """Order matters only between entries of the same priority"""
         parts = (self.opening, self.blue_opening, self.power, self.metal, self.works, self.late_works, self.sea_answer, self.wet_works,
-                 self.diver_works, self.heavy_works, self.shore_works, self.won_works, self.swim_works, self.space, self.grid, self.shields,
+                 self.diver_works, self.heavy_works, self.shore_works, self.won_works, self.engines, self.swim_works, self.space, self.grid, self.shields,
                  self.eyes_and_towers, self.lend_a_hand)
         entries = [e for part in parts for e in part()]
         return self.tethered(entries) if self.p["com_stay"] else entries
@@ -330,8 +330,11 @@ class Fabbers:
             self.ruling + [RICH, count(CANNONS, "<", p["won_cannon"]), place("HwCannon")]], helpers=(1, 6), placement=rules(buffer=4))] if p["won_cannon"] else []
         if p["silo"]:
             deep = [count_all(DEEP_EXTRACTORS, ">=", p["silo_deep"])] if p["silo_deep"] else []
+            fort = [HOME_BASE] if p["silo_fort"] else []
+            fort += [count_all(doom, "<", 1, True) for option, doom in (("halley", ENGINES), ("cata", CATALYSTS)) if p[option]]
             out.append(entry("Silo", "HwSilo", 901, ADVANCED, [
-                self.ruling + [RICH, count_all(EXTRACTORS, ">=", p["silo_mex"]), *deep, count(SILOS, "<", p["silo"]), place("HwSilo")]], n=p["silo_n"], helpers=(2, 6),
+                self.ruling + fort + [RICH, count_all(EXTRACTORS, ">=", p["silo_mex"] + n * p["silo_step"]), *deep, count(SILOS, "<", p["silo"] + 2 * n), place("HwSilo")]
+                for n in range(6 if p["silo_step"] else 1)], n=p["silo_n"], helpers=(2, 6),
                              placement=rules(buffer=4)))
         if p["quiet_cannon"]:
             banked = self.calm_home + [RICH, *spare(p), count(CANNONS, "<", p["cannon_rich"]), place("HwCannon")]
@@ -340,6 +343,23 @@ class Fabbers:
                     [banked] if p["cannon_rich"] else []), helpers=(2, 6), placement=rules(buffer=4)))
             if p["cannon_crews"]:   # more at once from banked metal
                 out.append(entry("Cannon Crews", "HwCannon", p["cannon_pri"], ADVANCED, [banked], n=p["cannon_crews"], helpers=(1, 6), placement=rules(buffer=4)))
+        return out
+
+    def engines(self):
+        """Planet engines and Catalysts. The AI fires both by itself, at the planet where the enemy's Commander and economy are worth most, and waits only while its own
+        Commander is there"""
+        p = self.p
+        helpers, far = (4, 30), elsewhere(p)
+        out = []
+        if p["halley"]:
+            sites = [site + [far] + [count_all(EXTRACTORS, ">=", p["halley"])] for site in launch_site()]
+            out += [entry("Engine Works " + kind, key, 1004, [builder], [site + [count(HEAVY_WORKS, "<", 1), place(key)] for site in sites], shared="hw-engine-works",
+                          helpers=helpers, placement=rules(buffer=3)) for kind, key, builder in (("Tank", "HwVehicleWorks2", "HwTankFab"), ("Bot", "HwBotWorks2", "HwBotFab"))]
+            out.append(entry("Engine", "HwEngine", 1004, ADVANCED, [site + [place("HwEngine")] for site in sites], helpers=helpers, placement=rules(buffer=3)))
+        if p["cata"]:   # five of them cost more than the engines of most planets
+            out.append(entry("Catalyst", "ControlModule", 1003, ADVANCED, [
+                [yes("PlanetHasUseablePlanetWeapon"), yes("CanFindControlPointToBuild"), enemy_commander("<="), far, count_all(ENGINES, "<", 1, True),
+                 count_all(EXTRACTORS, ">=", p["cata"]), *([count_all(DEEP_EXTRACTORS, ">=", p["cata_deep"])] if p["cata_deep"] else [])]], helpers=helpers))
         return out
 
     def swim_works(self):

@@ -103,7 +103,13 @@ PARAMS = {
     # silo_deep: launchers only from so many advanced extractors on, in all, as one asks as many advanced fabbers to help as those need. salvo: no missile is started
     # before so many launchers stand on the planet. Missiles take the same time, so they are ready together, and an anti-nuke stops only one at a time
     # silo_eyes: so many scout satellites once there is a launcher. It fires only at what the AI knows of, and one satellite never stays long where the enemy lives
-    "silo": 0, "silo_mex": 60, "silo_n": 2, "silo_of": "", "silo_deep": 0, "salvo": 0, "silo_eyes": 0, "guard_all": 0,
+    # silo_step: two more launchers for so many extractors above silo_mex, five times at most. silo_fort: launchers in the base with the walls and nowhere else (flag)
+    "silo": 0, "silo_mex": 60, "silo_n": 2, "silo_of": "", "silo_deep": 0, "salvo": 0, "silo_eyes": 0, "silo_step": 0, "silo_fort": 0, "guard_all": 0,
+    # halley: from so many extractors on, planet engines on a planet that has neither Commander, where the enemy lives elsewhere. With enough of them the AI flies the
+    # planet into the one where the enemy's Commander and economy are worth most. halley_crew: advanced fabbers there. cata: from so many extractors on, Catalysts
+    # on a metal planet, whose weapon the AI fires in the same way, and cata_deep advanced ones, as Catalysts take every advanced fabber at home
+    # doom_eyes: scout satellites once either stands, as the AI has to know the target (flag). No launcher is started while either stands or is under way
+    "halley": 0, "halley_crew": 6, "cata": 0, "cata_deep": 0, "doom_eyes": 4,
     # ferry_won: where the land is won, so many land fabbers are kept for the transports, and these go to an enemy's planet too
     # army_top: no more land fighters on a planet from so many on. At the engine's limit of 4,000 mobile units no fabbers or transports are built either
     # won_top: the same where the land is won, as those left idle there cost what launchers and extractors need
@@ -122,7 +128,7 @@ NEEDED = {
     "races": ("eye_wing",),   # only the Bugs can have a base without scouts
     "quiet": ("rest_army", "rest_fac", "rest_air", "rest_mex", "rest_bank", "quiet_adv", "quiet_fab", "quiet_bombs", "quiet_com", "quiet_mine", "quiet_cannon", "yard", "pads",
               "anti_all"),
-    "flag": ("com_stay", "fort_umb", "fort_gun", "fort_anti"),
+    "flag": ("com_stay", "fort_umb", "fort_gun", "fort_anti", "silo_fort", "halley", "cata"),
     "rest_bank": ("umb_rich", "sky_rich", "cannon_rich", "cannon_crews")}
 FOR_THE_TREE = {"name", "path", "races", "seers", "dbg", "net", "net_go", "net_run", "net_few", "net_aim", "net_mode", "net_com", "rain_aim", "rain_go", "rain_run", "rain_few", "kite_go", "kite_run",
                  "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay", "spots"}
@@ -143,7 +149,7 @@ def lists(params, quiet=0):
     platoons get where the parameters have it off, for a faction without a quiet home in a tree whose platoons know one"""
     groups = Platoons(drop_unused({**params, "quiet": params["quiet"] or quiet}))
     params = drop_unused(params)
-    return unit_map(bool(params["races"]), bool(params["yard"]), bool(params["spy"]), bool(params["sky_titan"]), bool(params["flag"])), Fabbers(params).entries(), Factories(params).entries(), groups.entries(), groups.templates()
+    return unit_map(bool(params["races"]), bool(params["yard"]), bool(params["spy"]), bool(params["sky_titan"]), bool(params["flag"]), bool(params["halley"])), Fabbers(params).entries(), Factories(params).entries(), groups.entries(), groups.templates()
 
 
 def refuse_mistakes(given):

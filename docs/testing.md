@@ -2579,7 +2579,7 @@ So `adv_all` brings it 480 s or more sooner on Basilica, and does little on Heml
 
 How it is read (written before its first game): a change goes in if score and lead (extractors and armies at 900 and 1,200 s) are both above zero, one of them by at least one and a half standard errors. For `beach`, `won_top`, and `flak_com`, which act later than that, the score alone counts, by the same margin. The version that comes out plays the Orbital milestone again, and then the counted series if it has 70% or more.
 
-**Result of fe31** (256 games planned and played twice where void, 266 read, against Q-Uber with the same faction): **53%**. By its rule only `deep_first=5` goes in.
+**Result of fe31** (266 games, about twice the 128 planned, because the list of maps was given twice): **53%**. By its rule only `deep_first=5` goes in.
 
 | Change | Score | Lead, in standard errors |
 |---|---|---|

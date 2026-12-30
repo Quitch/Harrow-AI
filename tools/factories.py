@@ -1,7 +1,7 @@
 """What the factories build"""
 from conditions import (
-    AIR_FABBERS, AIR_FABBERS_2, BEAMS, BOMBERS, DEEP_EXTRACTORS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, HEAVY_WORKS, HERE, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, ONE_PLANET,
-    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, PADS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, SILOS, SKY_TITANS, UNREACHED_SPOT, WARSHIPS, always, awake, count, count_all, elsewhere, here, enemy_ratio, entry, ferry_crew, quiet, ratio, ruled, sailing, sailing_time, seen, spare, yes)
+    AIR_FABBERS, AIR_FABBERS_2, BEAMS, BOMBERS, CATALYSTS, DEEP_EXTRACTORS, ENEMY_HERE, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, HEAVY_WORKS, HERE, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, ONE_PLANET,
+    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, PADS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, SILOS, SKY_TITANS, UNREACHED_SPOT, WARSHIPS, always, awake, count, count_all, elsewhere, here, enemy_ratio, entry, ferry_crew, launch_site, quiet, ratio, ruled, sailing, sailing_time, seen, spare, yes)
 
 BOT, TANK, AIR, SHIP = ["BasicBotFactory"], ["BasicVehicleFactory"], ["BasicAirFactory"], ["BasicNavalFactory"]
 TANK_2, BOT_2, AIR_2, SHIP_2 = ["HwVehicleWorks2"], ["HwBotWorks2"], ["HwAirWorks2"], ["HwNavalWorks2"]
@@ -116,6 +116,9 @@ class Factories:
             make("High Hands", "HwAirFab2", 500, AIR_2, [[count(FABBERS_2, "<", 2)]], n=1),
             *([make("Beach Hands", "HwAirFab2", 510, AIR_2, [ruled(self.p) + [FREE_PLANET, count(AIR_FABBERS_2, "<", self.p["beach"])]], n=1)] if self.p["ferry"] and self.p["beach"] else []),
             make("Deep Hands", "HwShipFab2", 500, SHIP_2, [[count(FABBERS_2, "<", 2)]], n=1),
+            *([make("Engine Crew " + kind, unit, 530, works, [
+                [*site, elsewhere(self.p), count_all(EXTRACTORS, ">=", self.p["halley"]), count(FABBERS_2, "<", self.p["halley_crew"])] for site in launch_site()], n=2)
+               for kind, unit, works in (("Tank", "HwTankFab2", TANK_2), ("Bot", "HwBotFab2", BOT_2))] if self.p["halley"] else []),
         ]
 
     # --- units: the last entry of each works takes what the ones above leave
@@ -265,6 +268,8 @@ class Factories:
                     [[MANY_PLANETS, *spare(p), count(ORBITAL_FIGHTERS, "<", p["sky_rich"])]] if p["sky_rich"] else [])))
         if p["recon"]:
             aimed = [[MANY_PLANETS, count_all(SILOS, ">=", 1), count_all("Orbital & Recon & Mobile", "<", p["silo_eyes"], True)]] if p["silo_eyes"] else []
+            if p["halley"] or p["cata"]:
+                aimed += [[MANY_PLANETS, count_all(doom, ">=", 1, True), count_all("Orbital & Recon & Mobile", "<", p["doom_eyes"], True)] for doom in (ENGINES, CATALYSTS)]
             out.append(make("Arkyd", "HwArkyd", 470, PAD, [[MANY_PLANETS, count_all("Orbital & Recon & Mobile", "<", p["recon"], True)]] + aimed, n=1))
         if p["hold_eyes"]:
             out.append(make("Arkyd Home", "HwArkyd", 468, PAD, [

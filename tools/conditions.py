@@ -23,6 +23,8 @@ FLAK = "Structure & AirDefense"
 RADARS = "Structure & Radar"
 PADS = "Orbital & Factory & Basic & Structure"
 FLAGS = "Structure & Wall"
+ENGINES = "Structure & PlanetEngine"
+CATALYSTS = "Structure & ControlModule"
 YARDS = "Orbital & Factory & Advanced & Structure"
 JIGS = "Orbital & Structure & MetalProduction"
 
@@ -180,6 +182,12 @@ def awake(p):
 def ruled(p):
     """Several planets, and the enemy's army on this one is no match for ours"""
     return [MANY_PLANETS, enemy_ratio("<", p["won"]), count(HOME_ARMY, ">=", p["won_army"], False)]
+
+
+def launch_site():
+    """A planet that engines can move, with neither Commander on it, and still without the thrust"""
+    here = [yes("PlanetCanBeUsedAsKineticWeapon"), no("HaveThrustToMovePlanet"), enemy_commander("<="), count("Commander", "<", 1)]
+    return [here + [count_all(ENGINES, "<", 1, True)], here + [count(ENGINES, ">=", 1)]]   # one planet at a time
 
 
 def ferry_crew(p):
