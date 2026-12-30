@@ -3159,7 +3159,7 @@ So both versions have half of the points, on maps where `lb15` had 2 draws from 
 - **The movable planet stays empty.** Hell Raiser (Demon's Den) and Clew (Piratical) have no metal, and are 60% water or lava. In a recorded game a transport of each side stood over Clew's water with its fabber from 330 and 384 s to the end, and a planet with a loaded transport counts as held (the game's reports #1493 and #1775).
   `ferry_air=3` sends air fabbers instead, which get down everywhere, unless an enemy has been seen at home. In the next games Harrow had a base on both.
 - **An enemy fabber that hangs over the home planet** counts as an army there, so `AloneOnPlanet` never passed on Piratical, the walls weren't built, and with them no engine and no fort. In 60 debug games, what the AI knew at 400 s of the enemy's economy on Harrow's home planet was 1,800 and more where both started there, and 0 to 1,050 where not,
-  and its Commander was known in every shared game. So `flag_mex=20` also builds the walls from 20 extractors on where neither a Commander nor any extractor, plant, or factory of the enemy's is known.
+  and a Commander was known only where both started there. Only three of the 60 games had a shared start, all on Styx, so the shared side is thin. So `flag_mex=20` also builds the walls from 20 extractors on where neither a Commander nor any extractor, plant, or factory of the enemy's is known.
 - **One missile destroys the engines that stand.** `halley_guard=1` adds an anti-nuke there.
 - **Q-Uber has Catalysts too.** On Annihilator its fifth stood at 1,950 to 2,245 s in three games, and each time Harrow's planet was gone. In a fourth the game was over at 1,588 s, when it had four.
 
