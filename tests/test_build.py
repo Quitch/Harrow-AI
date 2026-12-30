@@ -6,7 +6,8 @@ import unittest
 import build
 import races
 from conditions import (
-    BOMBERS, DEEP_EXTRACTORS, EXTRACTORS, FLAGS, FLAK, HEAVY_WORKS, HOME_ARMY, ONE_PLANET, ORBITAL_FABBERS, SILOS, WORKS, count, count_all, enemy_commander, enemy_ratio, entry, metal_banked, ratio, rules, yes)
+    BOMBERS, CATALYSTS, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FLAGS, FLAK, HEAVY_WORKS, HOME_ARMY, HOME_BASE, ONE_PLANET, ORBITAL_FABBERS, SHIELDS, SILOS, UMBRELLAS, WORKS, count, count_all,
+    enemy_commander, enemy_ratio, entry, in_base, metal_banked, no, ratio, rules, yes)
 
 ALL = "legion+bugs+exiles"
 EVERY_OPTION = {"crowd": "2", "gate_any": "2", "probe": "2", "calm": "250", "com_near": "45", "lend_com": "0.1", "orb_lead": "2", "orb_mine": "6", "deep_first": "5", "adv_per": "0.35"}
@@ -240,6 +241,50 @@ class Options(unittest.TestCase):
     def test_more_anti_nukes_with_a_larger_economy(self):
         many = named(make(anti_all="0", guard_all="40", anti_step="25", anti_n="4")[1])["Shield Quiet"]["build_conditions"]
         self.assertEqual([test["value0"] for tests in many for test in tests if test.get("unit_type_string0") == EXTRACTORS], [40, 65, 90, 115])
+
+    def test_the_commander_and_its_defences_stay_in_one_base(self):
+        """The base with the walls. The numbers count within that base, where every other limit counts the planet"""
+        fort = {"flag": "3", "com_stay": "1", "fort_umb": "12", "fort_gun": "6", "fort_anti": "2", "guard_all": "30", "anti_step": "15"}
+        fabbers = named(make(**fort)[1])
+        for name in ("Fort Umbrella", "Fort Gun", "Fort Shield"):
+            self.assertTrue(all(HOME_BASE in tests for tests in fabbers[name]["build_conditions"]), name)
+        self.assertEqual(in_base(UMBRELLAS, "<", 12), fabbers["Fort Umbrella"]["build_conditions"][1][-2])
+        self.assertFalse([name for name in named(make()[1]) if name.startswith("Fort")])
+        for name, item in fabbers.items():
+            if item["builders"] == ["HwCommander"] and name not in ("Flag", "Flight"):
+                for tests in item["build_conditions"]:
+                    self.assertTrue(HOME_BASE in tests or count_all(FLAGS, "<", 1) in tests, name)
+
+    def test_the_commanders_base_has_an_anti_nuke_for_each_enemy_launcher(self):
+        """They count with the extractors too, whichever asks for more"""
+        def known(**more):
+            tests = named(make(flag="3", fort_anti="2", guard_all="30", anti_step="15", **more)[1])["Fort Shield"]["build_conditions"]
+            return [(t["value0"], in_base(SHIELDS, "<", t["value0"] + 1) in g) for g in tests for t in g if t["test_type"] == "SystemThreat"], len(tests)
+        self.assertEqual(known(), ([(0, True)], 3))
+        self.assertEqual(known(fort_match="4"), ([(0, True), (1, True), (2, True), (3, True)], 6))
+
+    def test_planet_engines_only_where_nobody_lives(self):
+        """One planet at a time, with the enemy on another, and without the thrust that the AI needs to launch it"""
+        self.assertFalse([name for name in named(make()[1]) if name.startswith(("Engine", "Catalyst"))])
+        units, fabbers, factories, _, _ = make(races=ALL, **{"legion.flag": "3", "legion.halley": "60", "legion.halley_crew": "8", "legion.cata": "60", "legion.cata_deep": "20", "legion.silo": "2"})
+        fabbers, factories = named(fabbers), named(factories)
+        self.assertTrue(units[fabbers["Lg Engine"]["to_build"]]["spec_id"].endswith("l_delta_v_engine.json"))
+        self.assertNotIn("Engine", fabbers)
+        for name in ("Lg Engine", "Lg Engine Works Tank", "Lg Engine Works Bot"):
+            for tests in fabbers[name]["build_conditions"]:
+                for needed in (yes("PlanetCanBeUsedAsKineticWeapon"), no("HaveThrustToMovePlanet"), count_all(EXTRACTORS, ">=", 60), count_all(FLAGS.replace("Custom58", "Custom1"), ">=", 1)):
+                    self.assertIn(needed, tests, name)
+                self.assertTrue(any(t["test_type"] == "UnitCountOnPlanet" and "Commander" in t["unit_type_string0"] for t in tests) or count("Commander & (Custom1)", "<", 1) in tests, name)
+        self.assertIn(count_all(DEEP_EXTRACTORS, ">=", 20), fabbers["Lg Catalyst"]["build_conditions"][0])
+        self.assertIn(yes("PlanetHasUseablePlanetWeapon"), fabbers["Lg Catalyst"]["build_conditions"][0])
+        self.assertIn("Lg Engine Crew Tank", factories)
+        for tests in fabbers["Lg Silo"]["build_conditions"]:   # its metal goes to the engines
+            self.assertEqual(len([t for t in tests if t in (count_all(ENGINES, "<", 1, True), count_all(CATALYSTS, "<", 1, True))]), 2)
+
+    def test_more_launchers_with_a_larger_economy(self):
+        many = named(make(silo="2", silo_mex="60", silo_step="40", quiet="0")[1])["Silo"]["build_conditions"]
+        self.assertEqual([t["value0"] for tests in many for t in tests if t.get("unit_type_string0") == EXTRACTORS], [60, 100, 140, 180, 220, 260])
+        self.assertEqual([t["value0"] for tests in many for t in tests if t.get("unit_type_string0") == SILOS], [2, 4, 6, 8, 10, 12])
 
     def test_transports_stop_where_the_trip_needs_the_planet(self):
         made = make(races=ALL, **{"legion.ferry_until": "30"})

@@ -547,9 +547,9 @@ class Fabbers:
                              placement=rules("FromBaseCenter", apart=(GUNS, 25))))
         if p["fort_anti"]:   # one launcher stops one missile at a time
             hands = [HOME_BASE, RICH, count(FABBERS_2, ">=", 2, False)]
-            first = [in_base(SHIELDS, "<", 1), place("HwShield")]
             out.append(entry("Fort Shield", "HwShield", p["anti_pri"], ADVANCED, [
-                hands + [check("SystemThreat", string0="Nuke", compare0=">", value0=0)] + first] + [
+                hands + [check("SystemThreat", string0="Nuke", compare0=">", value0=known), in_base(SHIELDS, "<", known + 1), place("HwShield")]
+                for known in range(max(1, p["fort_match"]))] + [
                     hands + [count_all(EXTRACTORS, ">=", p["guard_all"] + n * (p["anti_step"] or p["guard_all"])), in_base(SHIELDS, "<", n + 1), place("HwShield")]
                     for n in range(p["fort_anti"])], helpers=(2, 6), placement=rules("FromBaseCenter", buffer=1)))
         if p["anti_field"]:   # an anti-nuke reaches 300, and the enemy's missiles go to the extractors and power plants that none reaches
