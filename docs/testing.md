@@ -3242,22 +3242,26 @@ reached: 300 land units at home, 120 fighters, six anti-nukes. Engines need a pl
 - **The energy store is empty when it matters.** On Annihilator a debug game had it empty from 1,080 to 1,260 s with the metal store full. Plants made 54 thousand energy a second at 1,500 s, and builders, launchers, and radars could draw 104. Q-Uber had 83 for 109. Advanced fabbers build anti-nukes and Catalysts first, so no advanced power plant gets its turn. `pw_first=N` puts it before those while the store is below half.
 - **Six anti-nukes are 214 thousand metal** with their interceptors, more than five Catalysts. The next version has fewer by the number of extractors, and one for each launcher that the AI knows of.
 
-**Do missiles in one wave get through?** Not known. The bench below can't say, because every home of the enemy in it was in the south, and its anti-nukes landed on the other side of the planet (see the second mistake under "A bench for units").
-With the placement put right the Commander still died in all six cases, at 420 to 548 s, but a control shows that this bench doesn't test anti-nukes either: two missiles against four anti-nukes killed it in the one game, and against one anti-nuke in one of two. The opponent's Commander walks about to build, so it may be out of their reach.
-It's to be played again with a Commander that stays at home. Until then the launchers rest on whole games alone (`silo` in shb and fe33).
+**Missiles in one wave don't get through anti-nukes that are loaded and in reach** (bench of 2026-12-30, 20:20 UTC, Pax, one game for each case). All launchers start their missiles together. The defender's buildings and its Commander stand within reach of the anti-nukes, which have four interceptors each:
 
-The first form, which counts for nothing (bench of 2026-12-30: an opponent whose anti-nukes load, all launchers and anti-nukes dropped at 20 s, 20 times the income, Pax). Launchers that start together are ready together, if no fabber helps any of them (`silo_help=0`).
+| Launchers | No anti-nuke | One | Two | Four |
+|---|---|---|---|---|
+| 2 | Commander dead at 410 s | nothing lost | | nothing lost |
+| 4 | dead at 420 s | nothing lost, twice | nothing lost | nothing lost |
+| 8 | | dead at 480 s | nothing lost, twice | nothing lost, twice |
+| 16 | | dead at 489 s | nothing lost | nothing lost |
 
-| Anti-nukes, with four interceptors each | Launchers | The enemy Commander dies at |
-|---|---|---|
-| 0 | 4 | 426 s |
-| 1 | 4 | 414 s |
-| 1 | 8 | 426 s |
-| 2 | 8 | 494 s |
-| 4 | 8 | 498 s |
-| 4 | 16 | 528 s |
+So one anti-nuke stops as many missiles as it has interceptors, and two stopped sixteen. In the games whose attacker was logged (four or more launchers) every launcher ordered its next missile at 360 to 430 s, so the first wave had flown.
+**For the launchers** this means that they only hurt what no anti-nuke covers, and by the Queller docs the AI doesn't see the difference: its count of anti-nukes at a target is nearly always zero. **For the defence** two at the Commander's base are enough, and more of them only pay where they cover something else. That is what `anti` tests in shb and fe33.
 
-The missiles were ready at 353 s. One game each, so the times say little, but no case failed. With `salvo=8` no launcher starts a missile before eight stand on that planet: with four, none was fired in 700 s. So the next version builds eight launchers, four at a time, and starts them together.
+**Four mistakes were in this bench before it gave that answer.** Its first form had said the opposite, that eight missiles get through four anti-nukes, and `lb16w` got its eight launchers partly from that:
+
+1. The enemy's anti-nukes landed on the other side of the planet (the second mistake under "A bench for units").
+2. The attacker was a whole Harrow with 20 times the income, whose bombers and landings hit the same base. Now it does nothing but load and launch, and the defender builds nothing, so its Commander stays at home.
+3. Two of Legion's advanced radar satellites were put there so that the attacker sees the base. They carry a weapon, 90 damage a second against the ground within 150, and shot the anti-nukes and the Commander. The base game's satellite has none.
+4. The defender's power plants stood 350 from its home, out of the anti-nukes' reach, and the missiles went there.
+
+What stands from the first form: launchers that start together are ready together, if no fabber helps any of them (`silo_help=0`), and with `salvo=8` no launcher starts a missile before eight stand on that planet.
 
 **What a lead is worth.** The 13 whole games of `lb16t` and `lb16u` (the same with `pw_first=20`) from the first seat, to 1,900 s: in six Harrow makes 1.5 to 3 times the metal at 1,500 s, and only one of these was won by 1,900 s. Four of the others hold 8 to 12 launchers that fire one by one, and one has four engines. In two Q-Uber leads as clearly, and five are about even.
 The same map goes either way: on Pax 525 metal a second against 280 at 900 s in one game, and 336 against 658 in the other. In the recordings the side that has 50 land units on the planet in between by 600 s keeps it. So there are two questions: who wins that planet, which the next screen is about, and how a lead ends the game.

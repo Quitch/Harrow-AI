@@ -623,3 +623,10 @@ Q-Uber, with a cap of 3,000 by `tier-inventory.md`, stops the same way: 25 of it
 - Orbital fighters fly at a radius of about 650 there and reach 200, so they pass above it. Umbrellas (range 350) at 345 and more from it didn't shoot it down in 300 s and more. Whether a closer one does wasn't tried.
 - That planet's rally points stay (0,0,0) while it's on alert, so an orbital attack task doesn't start there.
 - What it means for an author: a base on a small moon that is needed late needs its defences before that, or an entry that a base on alert still builds. Which entries those are isn't known.
+
+### G66. How many missiles an anti-nuke stops
+
+- Docs: ai-engine.md says that the AI wants more ready missiles than the anti-nukes that it counts, and that this count is nearly always zero. What the anti-nukes then do to the missiles isn't there.
+- Found on a bench on 2026-12-30, build 124761, Legion's launchers and anti-nukes, one or two games for each case, everything of the defender's inside the range of 300: one anti-nuke with its four interceptors stopped waves of two and four and let the Commander die to eight. Two stopped eight and sixteen, and so did four.
+- The AI fired all the same: in the games that were logged, every launcher loaded again after the first wave. So launchers against a covered base cost 30,000 metal a missile for nothing, and the AI doesn't choose another target for that reason.
+- For a bench of this kind: a script has to give each unit an orientation that is upright at its place (the docs say so for structures), and Legion's advanced radar satellite shoots at the ground, so it can't be used just to see.
