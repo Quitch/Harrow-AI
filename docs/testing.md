@@ -3397,6 +3397,23 @@ A setting that acts before the mark can stand has to be the same for both, or wa
 As a check, `lb17` was built with every setting of `lb15` behind `near`. Without the tests for the mark, the marked side has the 347 entries of `lb15` and the other side the 432 of `lb17`, each of them alike.
 Two more settings let things wait that cost the opening: `eyes_land_mex` for the land scouts and `mark_mex` for the mark, both by the number of extractors.
 
+**The version `lb18a`** is `lb17` with `eyes_land_mex=14 mark_mex=12 near.eyes_land=0 near.flag_won=0`. Its opening is back: in 16 games of 640 s on `space` it has spent 57.3 thousand metal by 600 s, 15.8 of them on land fighters (fl13: 57.2 and 16.2, shb: 53.7 and 13.0).
+
+**Series sc1: whole games on shared starts, written before its first game** (2026-12-30). `lb18a` against Q-Uber, `space`, 16 versions, 128 games, a draw at 45 minutes. Its eight changes only count once the mark stands (`legion.near.`):
+
+| Change | Settings | Why |
+|---|---|---|
+| `laser` | `lasers=40 yard_max=6 yard_fab=3` | shb asked for a second look |
+| `guard` | `anti_pri=904 anti_all=45 guard_all=45 anti_step=0 anti_n=2 anti_field=0` | the anti-nukes of `lb15` |
+| `power` | `pw_first=0` | the advanced power of `lb15` |
+| `bank` | `bank=0.15 bank_n=2` | Legion leaves 20 to 49% of its metal unused from 1,200 s on |
+| `riot` | `works2=bot guns2=4 hold2=0` | nothing in shb, but the advanced factory comes late, so it's here together with `adv` |
+| `adv` | `adv_all=18` | nothing in fl10, with tanks |
+| `sting` | `sting=8` | `sting=4` was the best change of fl10 |
+| `core` | `core=0.25` | above zero in fl10 and nothing in fl11 |
+
+It's read as shb was: the score decides and the lead is reported; 1.5 standard errors or more above zero goes in, 0.5 to 1.5 is played again and read together, and anything below stays out. `laser` is read together with shb, 256 games. `riot` and `adv` go in together or not at all if only the games with both are better.
+
 ### Networks of Harrow's own
 
 The game asks a neural network when a group of land units, bombers, or fighters may attack, when it turns back, and what it goes for. A tree without a `neural_networks` folder gets the game's own three. `net=1` gives Harrow three of its own ([nets.py](../tools/nets.py)). They aren't trained: each is one comparison, how strong a group is
