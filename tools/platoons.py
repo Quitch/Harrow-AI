@@ -181,7 +181,9 @@ class Platoons:
             beams += [form("Titan Convoy", "HarrowTitanConvoy", 347, "TransferOrbitalToPlanet", [[enemy_commander("<="), yes("OtherPlanetNeedsOrbitalUnitAssistance"), some, *guard]]),
                       form("Sky Titan", "HarrowSkyTitan", 341, "OrbitalLaserAttack", [[some, NO_COMMANDER], [some, ENEMY_HERE]])]
         # the attack test passes for a few seconds a minute, even with the enemy's fighters over the planet all the time, and the group waits in the pool
-        return beams + [form("Sky", "HarrowSky", 230, "OrbitalFighterAttack", [[pool(self.orbital_fighters, ">=", 4), no("CanAttackWithPoolUnits", string0=ORBIT)]])]
+        apart = [[count_all(self.sky_titans, "<", 1, True)], [NO_COMMANDER]] if p["sky_titan"] or p["sky_titan_of"] else [[]]   # fighters in a group of their own don't go with a titan
+        return beams + [form("Sky", "HarrowSky", 230, "OrbitalFighterAttack", [
+            [pool(self.orbital_fighters, ">=", 4), *test, no("CanAttackWithPoolUnits", string0=ORBIT)] for test in apart])]
 
     def sieges(self):
         p = self.p

@@ -427,16 +427,18 @@ class Fabbers:
             return []
         crew, rich, few = ["HwOrbFabs"], [HERE, count_all(EXTRACTORS, ">=", p["titan_mex"])], count_all(SKY_TITANS, "<", p["sky_titan"], True)
         size = p["titan_crew"]
+        crews = [("Sky Titan", p["titan_mex"], size)] + ([("Sky Titan Too", p["titan_big"], 2 * size)] if p["titan_big"] else [])
         return [
             *([entry("Pad Titan", "OrbitalLauncher", 903, ANY, [rich + [few, count(PADS, ">=", 1, False), count(PADS, "<", p["titan_pads"]), place("OrbitalLauncher")]],
                      helpers=(0, 4), placement=rules(buffer=4))] if p["titan_pads"] > 1 else []),
-            entry("Sky Titan", "HwSkyTitan", 1009, crew, [rich + [few, count(ORBITAL_FABBERS, ">=", size, False), place("HwSkyTitan")]],
-                  helpers=(size - 1, size * (2 if p["titan_big"] else 1) - 1), placement=rules(buffer=2, threat=False)),
+            *(entry(name, "HwSkyTitan", 1009, crew, [[HERE, count_all(EXTRACTORS, ">=", mex), few, count(ORBITAL_FABBERS, ">=", hands, False), place("HwSkyTitan")]],
+                    helpers=(size - 1, size - 1), placement=rules(buffer=2, threat=False)) for name, mex, hands in crews),
             entry("Titan Mine", "BasicMetalExtractor", 1008, crew, [[METAL_SPOT, count("Commander", "<", 1), ENEMY_HERE, count(EXTRACTORS, "<", p["titan_mines"])]], sort="FromBuilder",
                   placement=rules("FromBaseCenter", 0, threat=False)),
             entry("Titan Trip", None, 1007, crew, [
                 [HERE, enemy_commander("<="), FREE_PLANET, count_all(SKY_TITANS, ">=", 1), few, count(ORBITAL_FABBERS, ">", size, False), in_transit(ORBITAL_FABBERS, "<", 1)]],
                   task="OrbitalFabberMoveToPlanet"),
+            entry("Titan Assist", None, 5, crew, [[HERE]], n=-1, task="BuilderAssist"),   # without one that they pass, the crew leaves the titan to its builder
         ]
 
     def pad(self):
