@@ -3370,6 +3370,29 @@ From 850 to 1,050 s about 200 of Harrow's 530 metal a second went into the first
   Series fl1 tried it on Land (+6% ±9) and Hybrid maps (-16% ±12), with fewer advanced fabbers and an earlier factory.
 - `silo`, `anti`, `riot`, and `early` are in both. They are read with the weights of the gate, 36 games with shared starts and 28 with separate ones.
 
+**shb** (128 games, none void, 2026-12-30): **52%** (67 of 128), far below the mark of 77%, and below fl13's 64% on the same maps.
+
+| Change | Score, ±8% | Lead, in standard errors | By the rule |
+|---|---|---|---|
+| `won`: `flag_won=0` | +14% | +2.5 | in |
+| `laser`: `lasers=40 yard_max=6 yard_fab=3` | +9% | +1.7 | played again from the other seats |
+| `ferry`: `ferry_air=0 ferry_land=0` | +3% | +0.9 | out |
+| `riot` | +2% | -0.2 | out |
+| `quiet=0` | 0% | 0.0 | out |
+| `anti`: `guard_all=150` | -2% | 0.0 | out |
+| `early` | -8% | -0.4 | out |
+| `silo=0` | -9% | -2.0 | out: the launchers stay |
+
+- Two of these are larger than what the settings can do. Launchers need 90 extractors, and yet the games without them have a third less income at 900 to 1,500 s. `flag_won` changes one entry, for the walls: they stood in 18 of 64 games with it and in 27 of 64 without. So part of both figures is luck.
+- **What costs the points wasn't among the eight changes.** Against fl13, on the same maps, all versions of shb open worse: 10.4 land fighters against 15.9 at 300 s and 30 against 41 at 600 s, and 22.6 extractors against 25.3 at 600 s. No change of shb moves these figures by more than one and a half standard errors.
+- **It's the land scouts.** `eyes_land=2`, in the settings since the versions for separate starts, keeps two scout bots alive, and the bot factory builds them before its fighters. They die and are built again: 2.7 of them by 200 s and 9.9 by 600 s, 1,490 metal, with 4.6 assault bots fewer at 200 s and 12.5 fewer at 600 s. The storage that marks a shared start is another 500 metal at 273 s (median).
+  By 600 s Harrow has spent 53.7 thousand metal against 57.2 in fl13.
+
+**The mark tells the two kinds of start apart.** With `flag_mark=900` a storage goes up where the enemy's Commander or its economy is seen on Harrow's own first planet. It stood in 128 of the 128 games with shared starts, at 273 s in the median and by 633 s at the latest, and in 2 of 238 games with separate ones (sep3, sep4, and the whole games of `lb16w`).
+
+**So the reading of fe33 changes** (written on 2026-12-30 while its first games ran, before a look at any result): each kind of start can have its own settings, by a test for the mark. The ones for shared starts come from shb and what follows it, and the ones for separate starts from fe33. `silo`, `anti`, `riot`, and `early` are no longer read with the weights of the gate.
+A setting that acts before the mark can stand has to be the same for both, or wait. fe33 runs with the land scouts in all of its versions, so its changes can be compared, but its score isn't the next version's.
+
 ### Networks of Harrow's own
 
 The game asks a neural network when a group of land units, bombers, or fighters may attack, when it turns back, and what it goes for. A tree without a `neural_networks` folder gets the game's own three. `net=1` gives Harrow three of its own ([nets.py](../tools/nets.py)). They aren't trained: each is one comparison, how strong a group is
