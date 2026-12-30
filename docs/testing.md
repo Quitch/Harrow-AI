@@ -3193,6 +3193,16 @@ How it is read:
 - `walls` can't go in by this series, whatever it says, as all seven maps have separate starts. It needs a way to remember a shared start first, and a series on `space`.
 - What goes in is played on `space` afterwards, where both start on one planet. There it may cost no more than one standard error.
 
+**fe32 was stopped after 16 of its 112 games** (2026-12-30, 14:46 UTC), for two faults that its base has and that decide what its changes are worth. The 16 were all on Annihilator, one won and 15 lost, and they aren't read for the changes.
+
+- **The Commander still leaves its walls.** Two recorded games of t17's version (Zaphod and Gaf). With `com_stay=1` it stayed until about 1,230 s, and then walked over the whole planet to the end, 300 to 900 from the walls and without an Umbrella near it. The base with the walls was still the strongest one, so the AI didn't call it home.
+  It was on its way to help: a `BuilderAssist` item has no base of its own, so the test for the base lets the Commander help with whatever is under construction anywhere. On Zaphod it was within 250 of an anti-nuke for 40% of the time after 900 s, with four standing, and met Q-Uber's landed army alone at 2,000 s.
+  So anti-nukes in its base can't show what they are worth. `com_stay=2` ends the helping once the walls stand, and `com_power=N` gives it power plants to build there when it has nothing else to do.
+- **Umbrellas come before advanced extractors.** In the 16 games on Annihilator Harrow had spent 25 thousand of its 184 on Umbrellas by 900 s, and Q-Uber three of its 186. Advanced extractors were 7 to 16. On the other six maps (23 debug games) it was 20 to 4 for Umbrellas, and 21 to 25 for all extractors, with a third more metal spent in all.
+
+**Harrow's missiles don't get through one anti-nuke** (t18: Gaf with the missiles logged, a draw at 2,771 s with 344 extractors to 169). From 1,440 s on Harrow started about 45 missiles in 30 launchers on three planets, and three hits took 12 to 23 buildings each. Q-Uber had one to three anti-nukes.
+A nuclear launcher aims first at places where a Commander is known, and there the anti-nuke stands, which has four interceptors ready and makes one more every 83 s. Two missiles at a time, at other times on each planet, are no wave. At 30 thousand metal each these cost more than a million.
+
 ### Networks of Harrow's own
 
 The game asks a neural network when a group of land units, bombers, or fighters may attack, when it turns back, and what it goes for. A tree without a `neural_networks` folder gets the game's own three. `net=1` gives Harrow three of its own ([nets.py](../tools/nets.py)). They aren't trained: each is one comparison, how strong a group is
