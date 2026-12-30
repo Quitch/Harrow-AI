@@ -214,6 +214,14 @@ class Options(unittest.TestCase):
         self.assertIn(count_all("Commander & (Custom1)", ">=", 1), sky["Sky Wing"]["build_conditions"][0])
         self.assertNotIn("Sky Wing", named(make(races=ALL, titan_wing="12")[3]))
 
+    def test_a_titan_roams_where_nothing_of_ours_stands(self):
+        """Ahead of the attack, or the attack would take the titan first and hover"""
+        self.assertNotIn("Titan Roam", named(make(sky_titan="2")[3]))
+        for roam, tests in (("1", 3), ("2", 2)):
+            sky = named(make(sky_titan="2", titan_roam=roam)[3])
+            self.assertEqual(len(sky["Titan Roam"]["build_conditions"][0]), tests)
+            self.assertGreater(sky["Titan Roam"]["priority"], sky["Sky Titan"]["priority"])
+
     def test_a_wall_remembers_that_the_enemy_lives_elsewhere(self):
         """Without the option the tests ask for a remembered Commander. With it no list of that faction does, and the platoons of a tree with both ask for the wall"""
         self.assertNotIn("Flag", named(make()[1]))

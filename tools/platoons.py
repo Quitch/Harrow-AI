@@ -5,6 +5,7 @@ from races import RACES
 
 SURFACE, SKY, ORBIT = "WL_AnySurface", "WL_Air", "WL_Orbital"
 NO_COMMANDER = count("Commander", "<", 1)
+ON_THE_GROUND = "Structure & (Economy | Factory | Teleporter) - Orbital | Fabber & Mobile - Orbital"   # what gives an attack from orbit its rally point
 ASKED = "OtherPlanetCanReceiveLandUnitAssistance"
 
 
@@ -184,6 +185,9 @@ class Platoons:
                 ready.append([pool(self.sky_titans, ">=", p["titan_pair"])])
             beams += [form("Titan Convoy", "HarrowTitanConvoy", 347, "TransferOrbitalToPlanet", [[elsewhere(p, True), yes("OtherPlanetNeedsOrbitalUnitAssistance"), *test] for test in ready]),
                       form("Sky Titan", "HarrowSkyTitan", 341, "OrbitalLaserAttack", [[some, NO_COMMANDER], [some, ENEMY_HERE]])]
+            if p["titan_roam"]:
+                alone = [count(ON_THE_GROUND, "<", 1, False)] if p["titan_roam"] == 1 else []
+                beams.append(form("Titan Roam", "HarrowSkyTitan", 342, "Scout", [[some, NO_COMMANDER] + alone]))
         # the attack test passes for a few seconds a minute, even with the enemy's fighters over the planet all the time, and the group waits in the pool
         titans = p["sky_titan"] or p["sky_titan_of"]
         apart = [[count_all(self.sky_titans, "<", 1, True)], [NO_COMMANDER]] if titans else [[]]   # fighters in a group of their own don't go with a titan

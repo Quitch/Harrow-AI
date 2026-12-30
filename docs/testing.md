@@ -3042,6 +3042,25 @@ follows by `TransferOrbitalToPlanet` and attacks by `OrbitalLaserAttack`, first 
 | t5 | no such groups at home while a titan lives | 1 won, 4 lost, 2 undecided | Harrow's Commander dies at home |
 | t6 | and `quiet=0.15` without lasers | 1 won, 3 lost, 2 undecided, 1 void | see below. Styx, where both start on one planet, was lost too |
 | t7 | and `titan_wing=12 ferry_until=30`, anti-nukes before titans | 3 won, 4 lost | see below |
+| t8 | and `flag=3 titan_pair=2`, up to six anti-nukes | **0 won, 6 lost, 1 undecided** | Titans over the enemy's planet that don't attack, or that never get there. Styx was lost to an early raid |
+
+Together that's 8 won, 20 lost, and 4 undecided at the end. Seven games can't tell t7's 3 from t8's 0, and each set changed several things, so no set is better than another by these numbers.
+
+**What the wins have in common** (all 32 decided games of t1 to t8 on separate starts, from their logs):
+
+| What became of the titans | Games | Won |
+|---|---|---|
+| None ever reached the enemy's planet | 6 | 0 |
+| One was there, and Harrow had no land rally point there at any pause in the 700 s after the first titan | 14 | 2, 14% |
+| One was there, and there was such a point at one pause or more | 12 | 6, 50% |
+
+- **The first titan decides.** All eight wins have it at 871 to 1,021 s, and seven of them end 225 to 640 s later. In most losses it stood as early, and hovered over the enemy's planet or stayed at home: on Pax in t8 there were four of them and none was lost.
+- **The crew's extractors never came.** `Titan Mine` never passed in t7 and t8. Its test for a metal spot failed 93 thousand to 820 thousand times a game, probably because Q-Uber holds them all by then. On the bench at 200 s it passed.
+- **Its teleporter doesn't get finished either.** The fabber has 100 health and needs 22 s. On Zaphod in t8 Harrow lost 13 orbital fabbers between 900 and 1,200 s, and no teleporter there was finished.
+- So the points that did exist came from land fabbers that a transport had brought, and that is chance.
+
+**What both sides pay for** (mean of the games on separate starts of t7 and t8 at 1,800 s, thousands of metal; 9 games): Harrow 895 and Q-Uber 837 in all. Harrow has 200 in land units, 80 in fabbers, and 175 in titans, and 5 in Omegas and none in nuclear launchers. Q-Uber has 115 in land units, 55 in fabbers, 94 in Omegas, 64 in lasers, and 91 in launchers.
+Q-Uber built an anti-nuke in one of these 14 games. That is no opening for Harrow's own launchers: in the 14 games of `lb15qs` on separate starts it had one to eight in 12, and Harrow won none.
 
 What the logs of t6 and t7 show:
 
