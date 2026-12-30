@@ -65,7 +65,7 @@ PARAMS = {
     # planets send each other the same units for ever. Their gates stay linked, and an army that stands idle on a third planet can't come through
     # cross_rest: a planet that still has a weaker enemy on it attacks first, and sends what the attack groups leave, at least so many. Without it, every unit that comes free leaves
     "cross_in": 0, "cross_safe": 0.5, "cross_rest": 0, "cross_in_of": "", "cross_rest_of": "", "cross_rest_n": 0,
-    # other planets and orbit. ferry_air: transports carry air fabbers (1), or these and the land fabbers (2). One with a land fabber aboard never unloads over water, and then no other
+    # other planets and orbit. ferry_air: transports carry air fabbers (1), these and the land fabbers (2), or land fabbers only where the enemy was seen on the home planet (3). One with a land fabber aboard never unloads over water, and then no other
     # goes to that planet
     "ferry": 4, "ferry_safe": 80, "ferry_tank": 1, "ferry_types": "Tank", "ferry_air": 0, "ferry_fab": 3, "pad_soon": 6, "pad_pri": 871, "pad_sf": 2, "pad_mex": 20, "pad_fac": 4, "pad_back": 1, "crowd": 1, "crowd_fac": 3,
     "gas": 8, "gas_mex": 24, "gas_fac": 8, "gate_any": 2, "gate_mex": 8, "gate_first": 1, "gate_pri": 985, "gate_help": 4, "sky": 48,
@@ -107,10 +107,11 @@ PARAMS = {
     # silo_step: two more launchers for so many extractors above silo_mex, five times at most. silo_fort: launchers in the base with the walls and nowhere else (flag)
     "silo": 0, "silo_mex": 60, "silo_n": 2, "silo_of": "", "silo_deep": 0, "salvo": 0, "silo_eyes": 0, "silo_step": 0, "silo_fort": 0, "guard_all": 0,
     # halley: from so many extractors on, planet engines on a planet that has neither Commander, where the enemy lives elsewhere. With enough of them the AI flies the
-    # planet into the one where the enemy's Commander and economy are worth most. halley_crew: advanced fabbers there. cata: from so many extractors on, Catalysts
+    # planet into the one where the enemy's Commander and economy are worth most. halley_crew: advanced fabbers there. halley_guard: so many anti-nukes there once the first is under way
+    # and the enemy has a launcher. cata: from so many extractors on, Catalysts
     # on a metal planet, whose weapon the AI fires in the same way, and cata_deep advanced ones, as Catalysts take every advanced fabber at home
     # doom_eyes: scout satellites once either stands, as the AI has to know the target (flag). No launcher is started while either stands or is under way
-    "halley": 0, "halley_crew": 6, "cata": 0, "cata_deep": 0, "doom_eyes": 4,
+    "halley": 0, "halley_crew": 6, "halley_guard": 0, "cata": 0, "cata_deep": 0, "doom_eyes": 4,
     # ferry_won: where the land is won, so many land fabbers are kept for the transports, and these go to an enemy's planet too
     # army_top: no more land fighters on a planet from so many on. At the engine's limit of 4,000 mobile units no fabbers or transports are built either
     # won_top: the same where the land is won, as those left idle there cost what launchers and extractors need

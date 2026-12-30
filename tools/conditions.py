@@ -169,6 +169,11 @@ def here(p, shared=False):
     return count_all(FLAGS, "<", 1) if p["flag"] or shared and p.get("flag_of") else enemy_commander()
 
 
+def calm_start(p):
+    """Any one is enough: no enemy has been seen on this planet, or it's known to live on another"""
+    return [NO_ENEMY_HERE, elsewhere(p)]
+
+
 def quiet(p):
     """Several planets, no enemy Commander known on this one, and next to no enemy army: the enemy lives elsewhere"""
     return [MANY_PLANETS, elsewhere(p), enemy_ratio("<", p["quiet"]), count(HOME_ARMY, ">=", p["quiet_army"], False), count(EXTRACTORS, ">=", p["quiet_mex"])]

@@ -266,7 +266,7 @@ class Options(unittest.TestCase):
     def test_planet_engines_only_where_nobody_lives(self):
         """One planet at a time, with the enemy on another, and without the thrust that the AI needs to launch it"""
         self.assertFalse([name for name in named(make()[1]) if name.startswith(("Engine", "Catalyst"))])
-        units, fabbers, factories, _, _ = make(races=ALL, **{"legion.flag": "3", "legion.halley": "60", "legion.halley_crew": "8", "legion.cata": "60", "legion.cata_deep": "20", "legion.silo": "2"})
+        units, fabbers, factories, _, _ = make(races=ALL, **{"legion.flag": "3", "legion.halley": "60", "legion.halley_crew": "8", "legion.halley_guard": "1", "legion.cata": "60", "legion.cata_deep": "20", "legion.silo": "2"})
         fabbers, factories = named(fabbers), named(factories)
         self.assertTrue(units[fabbers["Lg Engine"]["to_build"]]["spec_id"].endswith("l_delta_v_engine.json"))
         self.assertNotIn("Engine", fabbers)
@@ -275,6 +275,8 @@ class Options(unittest.TestCase):
                 for needed in (yes("PlanetCanBeUsedAsKineticWeapon"), no("HaveThrustToMovePlanet"), count_all(EXTRACTORS, ">=", 60), count_all(FLAGS.replace("Custom58", "Custom1"), ">=", 1)):
                     self.assertIn(needed, tests, name)
                 self.assertTrue(any(t["test_type"] == "UnitCountOnPlanet" and "Commander" in t["unit_type_string0"] for t in tests) or count("Commander & (Custom1)", "<", 1) in tests, name)
+        self.assertGreater(fabbers["Lg Engine Shield"]["priority"], fabbers["Lg Engine"]["priority"])
+        self.assertIn("SystemThreat", [t["test_type"] for t in fabbers["Lg Engine Shield"]["build_conditions"][0]])
         self.assertIn(count_all(DEEP_EXTRACTORS, ">=", 20), fabbers["Lg Catalyst"]["build_conditions"][0])
         self.assertIn(yes("PlanetHasUseablePlanetWeapon"), fabbers["Lg Catalyst"]["build_conditions"][0])
         self.assertIn("Lg Engine Crew Tank", factories)
@@ -320,6 +322,22 @@ class Options(unittest.TestCase):
         both = named(make(ferry_air="2", ferry_won="3")[1])["Ferry"]
         self.assertEqual(both["builders"], ["HwTankFab", "HwAirFab"])
         self.assertIn(count("Fabber & Basic & Mobile & (Tank | Air) - Orbital", ">=", 1, False), both["build_conditions"][1])
+
+    def test_a_land_fabber_flies_only_from_a_planet_with_the_enemy_on_it(self):
+        """Its transport hangs over water for good. An air fabber gets down everywhere, and raises works for more of its kind"""
+        _, fabbers, factories, _, _ = make(ferry_air="3", flag="3", halley="60")
+        fabbers, factories = named(fabbers), named(factories)
+        for name in ("Ferry", "Ferry Safe"):
+            land, air = fabbers[name], fabbers[name + " Air"]
+            self.assertEqual((land["builders"], air["builders"]), (["HwTankFab"], ["HwAirFab"]))
+            self.assertEqual(land["shared_instance_count"], air["shared_instance_count"])
+            for tests in land["build_conditions"]:
+                self.assertTrue(yes("EnemySurfacePresenceOnPlanet") in tests and count_all(FLAGS, "<", 1) in tests)
+            for tests in air["build_conditions"]:
+                self.assertTrue(no("EnemySurfacePresenceOnPlanet") in tests or count_all(FLAGS, ">=", 1) in tests)
+        self.assertEqual(fabbers["Engine Works Air"]["builders"], ["HwAirFab"])
+        self.assertEqual(factories["Engine Crew Air"]["builders"], ["HwAirWorks2"])
+        self.assertEqual(len(factories["Air Hands Crew"]["build_conditions"]), 2)
 
     def test_a_won_planet_sends_fabbers_to_the_enemy(self):
         """Aircraft don't count for the crew, empty transports elsewhere don't count as boats, and the number of extractors doesn't matter"""
