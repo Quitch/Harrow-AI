@@ -1521,7 +1521,7 @@ of single units below was not repeated.
 
 **A second mistake, found on 2026-12-30:** `ai_match.js` gave every unit that it placed the same turn, upright at the north pole. A new unit falls along its own "up", so one meant for the southern half landed at the mirrored place in the north. Four Ants put beside a spot in the south of Castle died there to towers that stood in the north;
 with the turn that is upright at the place all four lived. `upright()` works it out now. In this bench both groups were mirrored together, so they met, but on other ground. That is half of the fights, as every place used on Turnpike is in the south. It touches every bench before that day in which a script put units at a home or a spot in the south, and no game between two AIs.
-Two results that are still in use were played again, Legion's mixes and the missiles in one wave. Both say so below. The Exiles' and the Bugs' mixes weren't: what went in from them held in series of whole games. The other benches stand as they were measured, and none of them decides a setting by itself.
+Two results that are still in use were played again, Legion's mixes and the missiles in one wave. Both say so below. The Exiles' and the Bugs' mixes weren't: what went in from them held in series of whole games. The other benches weren't played again, so where they put units at a home in the south, their figures are in doubt.
 
 | Faction | Basic units, 3,000 metal a side | Advanced units against basic ones, 6,000 metal a side |
 |---|---|---|
