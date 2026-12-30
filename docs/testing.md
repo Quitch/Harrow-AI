@@ -95,6 +95,11 @@ would still reach 60% about one time in ten.
 
 `docs/results.csv` names the game build of every game. Up to 2026-12-25 that was 124757, and from 2026-12-26 until 14:00 UTC on 2026-12-28 it was 124758. Since then it has been 124761. All three come from Steam's `labs` branch.
 
+**Build 124762** came out on 2026-12-30 while series shb was running, and the counts stay on 124761, from a copy of it. No file in an AI folder differs between the two. The server program and the scripts for the end of a battle do, so a version plays a short check on the newer build before its release.
+In shb the 13 games that ended before the update stand. Eight others were under way or ended within a minute of it. They were set aside and played again. The time of the update decided which, not the score: two of the eight had ended, one won and one lost.
+
+**The build after 124762 needs a new baseline.** By the developers' notes it stops the endless loop in the aiming of Legion's Black Knight, which froze a game on Pax. It also lets units fire at targets that they wrongly took for out of reach.
+
 **Build 124761 is a new start for the counts.** By the developers' notes, an AI now starts where the metal is best within its Commander's reach, a base checks each metal spot against the building that would go there, a spot with the AI's own advanced extractor counts as taken, and units cross only to a planet with a teleporter.
 No unit figure changed. Both sides get those changes, but how much each gains is unknown, so no earlier count is carried over: every faction in a release plays both of its counted series on the build that the release is made for.
 A copy of 124758 is kept to play the same games on both builds.
@@ -1514,6 +1519,10 @@ a series.
 with the seat now. Every row of a table had the same bias, against the same opponents. The mixes that the Exiles' and Legion's settings come from were repeated with the fix, and their order is the same. The table
 of single units below was not repeated.
 
+**A second mistake, found on 2026-12-30:** `ai_match.js` gave every unit that it placed the same turn, upright at the north pole. A new unit falls along its own "up", so one meant for the southern half landed at the mirrored place in the north. Four Ants put beside a spot in the south of Castle died there to towers that stood in the north;
+with the turn that is upright at the place all four lived. `upright()` works it out now. In this bench both groups were mirrored together, so they met, but on other ground. That is half of the fights, as every place used on Turnpike is in the south. It touches every bench before that day in which a script put units at a home or a spot in the south, and no game between two AIs.
+Two results that are still in use were played again, Legion's mixes and the missiles in one wave. Both say so below. The Exiles' and the Bugs' mixes weren't: what went in from them held in series of whole games. The other benches stand as they were measured, and none of them decides a setting by itself.
+
 | Faction | Basic units, 3,000 metal a side | Advanced units against basic ones, 6,000 metal a side |
 |---|---|---|
 | Base game | Ant +0.49, Spark +0.46, Dox +0.27, Drifter +0.04, Grenadier -0.50, Inferno -0.75 | not tested |
@@ -1643,6 +1652,16 @@ So two scouts were worth about 60 percentage points. More Belchers stay, as the 
 | **Shanks and Riot Bots** | **+0.44 (+0.59)** | **+0.56 (+0.49)** |
 
 So the mortar and shotgun tanks go (`more=Mortar:0 inferno=0`), and series fl1 starts from there.
+
+Three of them again at four places in the south, with the placement put right (2026-12-30, eight fights for each number, less five of 48 without a result):
+
+| Mix | at ten minutes | at sixteen |
+|---|---|---|
+| Shanks | +0.15 | -0.11 |
+| Shanks and `l_assault_bot` (30%) | +0.18 | -0.14 |
+| **Shanks and Riot Bots** | **+0.48** | **+0.20** |
+
+Riot Bots stay first. Their lead over the other two is 0.30 to 0.34. Before it was 0.22 to 0.41 at ten minutes and 0.36 to 0.60 at sixteen.
 
 **Series fl1** (Legion without those two, Canyon, Hyde, Castle, Bayrange, Skaro, and Meso): 67 of 95 games, **71%** (Land 84%, Hybrid 56%).
 
@@ -3223,7 +3242,11 @@ reached: 300 land units at home, 120 fighters, six anti-nukes. Engines need a pl
 - **The energy store is empty when it matters.** On Annihilator a debug game had it empty from 1,080 to 1,260 s with the metal store full. Plants made 54 thousand energy a second at 1,500 s, and builders, launchers, and radars could draw 104. Q-Uber had 83 for 109. Advanced fabbers build anti-nukes and Catalysts first, so no advanced power plant gets its turn. `pw_first=N` puts it before those while the store is below half.
 - **Six anti-nukes are 214 thousand metal** with their interceptors, more than five Catalysts. The next version has fewer by the number of extractors, and one for each launcher that the AI knows of.
 
-**Missiles in one wave get through** (bench of 2026-12-30: an opponent whose anti-nukes load, all launchers and anti-nukes dropped at 20 s, 20 times the income, Pax). Launchers that start together are ready together, if no fabber helps any of them (`silo_help=0`).
+**Do missiles in one wave get through?** Not known. The bench below can't say, because every home of the enemy in it was in the south, and its anti-nukes landed on the other side of the planet (see the second mistake under "A bench for units").
+With the placement put right the Commander still died in all six cases, at 420 to 548 s, but a control shows that this bench doesn't test anti-nukes either: two missiles against four anti-nukes killed it in the one game, and against one anti-nuke in one of two. The opponent's Commander walks about to build, so it may be out of their reach.
+It's to be played again with a Commander that stays at home. Until then the launchers rest on whole games alone (`silo` in shb and fe33).
+
+The first form, which counts for nothing (bench of 2026-12-30: an opponent whose anti-nukes load, all launchers and anti-nukes dropped at 20 s, 20 times the income, Pax). Launchers that start together are ready together, if no fabber helps any of them (`silo_help=0`).
 
 | Anti-nukes, with four interceptors each | Launchers | The enemy Commander dies at |
 |---|---|---|
@@ -3339,7 +3362,7 @@ From 850 to 1,050 s about 200 of Harrow's 530 metal a second went into the first
 
 - shb takes `lb17` apart: five of its changes are what `lb17` has and `lb15` hasn't, turned back one by one. In fl12 and fl13 the games with `lb15`'s two changes stood at 77% (64 games, chosen afterwards), and that is the mark to hold.
 - The score decides, the lead is reported. 1.5 standard errors or more above zero: in. Between 0.5 and 1.5: played again from the other seats and read together. Below: out.
-- `riot` builds the advanced bot factory for Riot Bots. On the bench Shanks with Riot Bots kept 0.49 to 0.59 more of their metal than an equal army of Q-Uber's kind, and Shanks with assault bots, which is what Harrow has, 0.18 at best. In 114 games of fl13 Harrow had no advanced fighter by 900 s.
+- `riot` builds the advanced bot factory for Riot Bots. On the bench Shanks with Riot Bots kept 0.49 to 0.59 more of their metal than an equal army of Q-Uber's kind (0.20 to 0.48 when it was repeated), and Shanks with assault bots, which is what Harrow has, 0.18 at best. In 114 games of fl13 Harrow had no advanced fighter by 900 s.
   Series fl1 tried it on Land (+6% ±9) and Hybrid maps (-16% ±12), with fewer advanced fabbers and an earlier factory.
 - `silo`, `anti`, `riot`, and `early` are in both. They are read with the weights of the gate, 36 games with shared starts and 28 with separate ones.
 
