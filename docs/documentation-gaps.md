@@ -580,7 +580,9 @@ Q-Uber, with a cap of 3,000 by `tier-inventory.md`, stops the same way: 25 of it
   | after they built an Anchor together | 4 | one. The other two came free in later ticks |
 
 - The others kept the task and stood in orbit at home to the end of the game, up to 200 s in the tests and 1,300 s in a recorded game. An entry with this task counts them as busy, so its instances run out.
-- `PlanetWithoutPresence` stays true the whole time, as an orbital fabber never counts for it. So the test that the entries use doesn't prevent it. `SafePlanetOrGasGiantWithoutPresence` should, because an orbital fabber holds a planet for that one. That wasn't tested here.
+- The same day in whole games as Legion against Q-Uber: of six orbital fabbers that took the task within 2.4 s, none left. A second fabber also hangs when the first one goes to a third planet.
+- `PlanetWithoutPresence` stays true the whole time, as an orbital fabber never counts for it. So the test that the entries use doesn't prevent it. `PlanetOrGasGiantWithoutPresence` does, because an orbital fabber holds a planet for that one: the trip of Legion's titan asks for it (`v/lb16f` and later).
+- `PlanetWithoutPresence` turns false when one of our **transports with a land fabber** is on its way to the planet or hangs over it (G54). In whole games that shut the enemy's planet for the orbital fabber in 99% of the checks, up to 1.93 million times in one game, and it never left.
 - Not known: why. The first one's trip founds a base on the other planet, and that base is what's different for the next one.
 - What it means for an author: send one orbital fabber at a time, and test `SafePlanetOrGasGiantWithoutPresence` or `UnitCountInCelestialTransit` for it.
 
@@ -597,4 +599,18 @@ Q-Uber, with a cap of 3,000 by `tier-inventory.md`, stops the same way: 25 of it
 
 - So the fabber itself doesn't count, and an extractor and a teleporter do. An extractor stands within seconds, and a teleporter takes 22 s of the fabber's build arm.
 - With Q-Uber as Legion on that planet, two orbital fabbers beside 12 of Legion's lasers and 20 fighters gave a land rally point there in five of six games, at 12 of 30 pauses. Without them there was none at 26 pauses of six games.
+- What we have in orbit doesn't give the point: radar satellites in none of six bench games, orbital probes in one of six.
 - The point alone wasn't enough for Legion's lasers: the Commander lived to 520 s in all 12 games. In one they shot power plants and extractors, and in the others next to nothing. Why isn't known yet. The base game's lasers killed it in 5 of 6 games with fabbers and power plants on the ground.
+
+### G64. How an entry can tell that the enemy lives on another planet
+
+- Docs: `AloneOnPlanet` and the tests for a remembered Commander are listed. Nothing says which of them tells a shared starting planet from separate ones.
+- Tested on 2026-12-30, build 124761, in 14 games to 900 s against Q-Uber as Legion, with probe entries that were checked once a tick on the home planet:
+
+  | Test | Both start on one planet (9 maps) | Separate starts (5 maps) |
+  |---|---|---|
+  | no enemy Commander remembered here | true most of the time from 360 to 660 s on, on 6 maps, and for two minutes on EVAK-TWO | always true |
+  | `AloneOnPlanet` | never on 7 maps, in 1% of the checks of one minute on Basilica, and from 633 s on EVAK, when the enemy had nothing left there | first true at 247 to 426 s on all 5, and then on and off |
+
+- `AloneOnPlanet` can also be true before anything has been scouted (the developers, 2026-12-27). In these games it wasn't before 247 s.
+- What it means for an author: a missing Commander proves nothing after some minutes. `AloneOnPlanet` tells the two apart, but it goes off with every visitor. Harrow builds a wall when it's true, and its other entries count walls.

@@ -3030,6 +3030,38 @@ stopped with the series at about 400 s.
 So Legion gets `sky_titan=N`: from `titan_mex` extractors in all on, `titan_crew` orbital fabbers from `titan_pads` launch pads build one at home. Where the enemy lives on another planet, one of the crew goes ahead when it's ready and builds `titan_mines` extractors there. The titan
 follows by `TransferOrbitalToPlanet` and attacks by `OrbitalLaserAttack`, first of all orbital groups. Where the enemy lives on the same planet it attacks from home.
 
+**Later on the bench it's harder.** The same drop at 900 s killed the Commander in 1 of 3 games, and the Tyr died within 60 to 240 s. At 700 s by task: `OrbitalLaserAttack` 2 of 6, `Scout` 2 of 5, `OrbitalRecon` 0 of 3.
+
+**Whole games with a debug log** (against Q-Uber as Legion, 2026-12-30, the seven maps of `space2` with separate starts, Harrow in the first seat). `lb15` had 0-11-2 on these maps. These games are for finding faults, so they aren't counted anywhere:
+
+| Games | Version | Result | What went wrong |
+|---|---|---|---|
+| t1, t2 | the titan alone | 3 won, 1 lost, 1 draw, 3 undecided | A Tyr can't hit anything in orbit. In four recorded games each one died to an Omega or to 9 to 34 fighters, with none of ours near |
+| t3 | and fighters in the titan's group | 0 won, 2 lost, stopped | The entry that lets idle fabbers help was gone, so one fabber built each titan alone, in 1,000 s |
+| t4 | helpers back | stopped | The titans waited at home: single groups of fighters had taken all fighters |
+| t5 | no such groups at home while a titan lives | 1 won, 4 lost, 3 undecided | Harrow's Commander dies at home |
+| t6 | and `quiet=0.15` without lasers | 1 won, 4 lost, 2 undecided, 1 void | see below |
+| t7 | and `titan_wing=12 ferry_until=30`, anti-nukes before titans | 3 won, 4 lost | see below |
+
+What the logs of t6 and t7 show:
+
+- **Nuclear missiles take Harrow's home apart.** In 11 of the 13 finished games of `lb15` on separate starts, Harrow lost 14 or more buildings with 5 or more power plants within 30 s, once to four times a game. It never did that to Q-Uber. Q-Uber's first launcher stands at 720 to 1,050 s, and the first
+  missile hits 350 to 500 s later. Harrow has 0 to 2 anti-nukes, and at the end up to 20 launchers face them. Each stops one missile at a time. So `anti_n=6 anti_step=25` builds the first at `guard_all` extractors and one more for each 25 after that, before the next titan.
+- **Transports shut the enemy's planet to the trip.** The orbital fabber's trip needs a planet without a land fabber of ours on it or on its way, and Harrow's transports are on their way to the enemy's planet nearly all game. In t6 that test failed in 99% of the checks, there was no extractor of ours there,
+  no land rally point, and the titans hovered (PA #1623). So with `ferry_until=30` no transport leaves from 30 extractors on.
+- **The trip also stopped at the limit of titans,** by a test that belonged to the titan. On Demon's Den five of them waited for 500 s with 118 fighters beside them, and the game was lost with twice the enemy's extractors.
+- **Between two titans every fighter at home went into groups of its own,** and the next titan waited for 16 free ones in 93% of the checks. `titan_wing=12` forms groups of 12 at home only from what is over, and with `titan_pair=2` two titans leave without fighters.
+- **`quiet` didn't know who lives where.** It asked whether an enemy Commander is remembered on the planet, and the AI forgets one within minutes. So on maps where both start on one planet Harrow stopped its army there too: all five games on Styx with `quiet=0.15` were lost, and those without it went 2-2.
+
+**A wall as a memory.** In 14 short games a probe logged four tests on Harrow's home planet, once a tick, to 900 s:
+
+| Test | Both start on one planet (9 maps) | Separate starts (5 maps) |
+|---|---|---|
+| no enemy Commander remembered | true most of the time from 360 to 660 s on, on 6 maps, and for two minutes on EVAK-TWO | always true |
+| `AloneOnPlanet` | never on 7 maps. From 633 s on EVAK, when the enemy had nothing left there, and in 1% of the checks of one minute on Basilica | first true at 247 to 426 s on all 5, and then on and off |
+
+So `flag=3` builds up to three walls of 50 metal by the Commander when `AloneOnPlanet` is true, and every rule for an enemy who lives elsewhere asks for a wall. Harrow builds none for anything else.
+
 ### Networks of Harrow's own
 
 The game asks a neural network when a group of land units, bombers, or fighters may attack, when it turns back, and what it goes for. A tree without a `neural_networks` folder gets the game's own three. `net=1` gives Harrow three of its own ([nets.py](../tools/nets.py)). They aren't trained: each is one comparison, how strong a group is
