@@ -3,7 +3,7 @@ from conditions import (
     ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BEAMS, BOMBERS, BOT_WORKS, BOT_WORKS_2, CANNONS, CATALYSTS, ENEMY_HERE, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAGS, FLAK, FREE_BODY,
     FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, HEAVY_WORKS, HERE, HOME_ARMY, HOME_BASE, JIGS, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
     NO_LAND, NO_METAL_SPOT, NO_ORBITAL_FABBER_THERE, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SAFE_PLANET, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS,
-    SHIPS, SILOS, SKY_TITANS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, calm_start, check, count, count_all, elsewhere, enemy_commander, enemy_ratio, energy_banked, energy_below, entry, ferry_crew, here, in_base, in_transit, launch_site, metal_banked, place, pool, quiet, raiders_near, ratio, ruled, rules, sailing, sailing_time, seen, spare, value, yes)
+    SHIPS, SILOS, SKY_TITANS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, calm_start, check, count, count_all, elsewhere, enemy_commander, enemy_ratio, energy_banked, energy_below, entry, ferry_crew, here, in_base, in_transit, launch_site, metal_banked, place, pool, quiet, raiders_near, ratio, ruled, rules, sailing, sailing_time, seen, spare, value, weapon_site, yes)
 
 COMMANDER, BASIC, ADVANCED = ["HwCommander"], ["HwFabs"], ["HwFabs2"]
 ANY = COMMANDER + BASIC + ADVANCED
@@ -365,8 +365,7 @@ class Fabbers:
                                  helpers=helpers, placement=rules(near=(ENGINES, 100), buffer=3)))
         if p["cata"]:   # five of them cost more than the engines of most planets
             out.append(entry("Catalyst", "ControlModule", 1003, ADVANCED, [
-                [yes("PlanetHasUseablePlanetWeapon"), yes("CanFindControlPointToBuild"), enemy_commander("<="), far, count_all(ENGINES, "<", 1, True),
-                 count_all(EXTRACTORS, ">=", p["cata"]), *([count_all(DEEP_EXTRACTORS, ">=", p["cata_deep"])] if p["cata_deep"] else [])]], helpers=helpers))
+                [yes("CanFindControlPointToBuild"), *weapon_site(p)]], helpers=helpers))
         return out
 
     def swim_works(self):
@@ -425,7 +424,8 @@ class Fabbers:
             if p["ferry_air"] != 3:
                 return [entry(name, None, 1000, crew, sailing_time(p, trips), n=p["ferry"], task=task)]
             shared = "hw-" + name.lower().replace(" ", "-")
-            return [entry(name, None, 1000, crew, sailing_time(p, [trip + [ENEMY_HERE, here(p)] for trip in trips]), n=p["ferry"], shared=shared, task=task),
+            land = [[ENEMY_HERE, here(p)]] + ([[count_all(EXTRACTORS, "<", p["ferry_land"])]] if p["ferry_land"] else [])   # the first trips go to planets with metal
+            return [entry(name, None, 1000, crew, sailing_time(p, [trip + when for trip in trips for when in land]), n=p["ferry"], shared=shared, task=task),
                     entry(name + " Air", None, 1000, ["HwAirFab"], sailing_time(p, [trip + [alone] for trip in trips for alone in calm_start(p)]), n=p["ferry"], shared=shared, task=task)]
         out = boats("Ferry", trips, "TransportToPlanet")
         if p["beach"]:

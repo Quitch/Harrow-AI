@@ -200,6 +200,12 @@ def engine_crews(p):
     return ([(p["halley_works"], (p["halley_crew"] + 1) // 2)] if p["halley_works"] else []) + [(p["halley"], p["halley_crew"])]
 
 
+def weapon_site(p):
+    """A metal planet for Catalysts, with no engine under way anywhere"""
+    deep = [count_all(DEEP_EXTRACTORS, ">=", p["cata_deep"])] if p["cata_deep"] else []
+    return [yes("PlanetHasUseablePlanetWeapon"), enemy_commander("<="), elsewhere(p), count_all(ENGINES, "<", 1, True), count_all(EXTRACTORS, ">=", p["cata"]), *deep]
+
+
 def ferry_crew(p):
     """The fabbers that may board a transport. ferry_types: what the unit is that a faction's tank factory makes as its fabber"""
     kinds = [p["ferry_types"]] if p["ferry_tank"] else ["Bot", "Tank"]

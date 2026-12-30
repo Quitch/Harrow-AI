@@ -3136,6 +3136,33 @@ So `anti_field=N` builds up to N more over the other bases, each 200 or more fro
 
 All three maps of t10 were lost by 2,400 s in t8. A home that holds also lets the economy grow: by 1,500 s Harrow has spent 909 thousand metal on Pax, and Q-Uber 523.
 
+### Planets as weapons for Legion
+
+Until 2026-12-30 Harrow had nothing to end a game on separate starts with: of the 27 counted Orbital games of Legion on such maps it won none, lost 6, and drew 21. The [Queller docs](https://github.com/Quitch/Queller-AI/blob/develop/docs/ai-engine.md) say that the AI launches a planet by itself
+once enough planet engines stand on it, and fires a metal planet's weapon once it holds five Catalysts, and aims both at the planet where the enemy's Commander and economy are worth most. MLA had engines once (series s10), and lost them because they cost more than they won in an economy half the size of today's.
+
+- `halley=N`: from N extractors in all on, engines on a planet that has neither Commander. A fabber raises an advanced factory there first, and `halley_crew` advanced fabbers build the engines.
+- `cata=N cata_deep=N`: Catalysts on a metal planet, from N extractors and N advanced ones on. At 60 extractors without the second number they took every advanced fabber from the extractors (44 at the end in place of 127).
+
+**Debug games** (Legion against Q-Uber, the seven maps with separate starts, first seat, a draw at 3,000 s; for finding faults, not counted):
+
+| Games | Version | Won | Lost | Draw |
+|---|---|---|---|---|
+| t11 | titans by threes, no more than 150 land units at home; stopped early | | Annihilator (1,951 s), Demon's Den, Zaphod | |
+| t12 | no titans, nuclear launchers | | Annihilator (2,245 s), Demon's Den (2,694 s) | Monday Night (546 extractors to 78), Pax |
+| t14 | `halley=60 cata=60`, launchers from 150 extractors on | Zaphod (1,424 s), Pax (1,737 s), Monday Night (1,885 s) | Annihilator (2,102 s), Demon's Den (2,019 s), Piratical (2,324 s) | Gaf |
+| t15 | the same with transports in the whole game, `halley_crew=10 cata_deep=20` | Annihilator (2,162 s, by Catalysts), Pax (1,722 s), Monday Night (2,363 s) | Demon's Den (1,820 s), Piratical (1,854 s), Zaphod (2,458 s) | Gaf |
+
+So both versions have half of the points, on maps where `lb15` had 2 draws from 13 games. What the losses have in common:
+
+- **Q-Uber's nuclear missiles**, on Demon's Den and Piratical. In t14 the Commander died on Demon's Den with everything around it standing, 252 extractors to 134, one anti-nuke in its base, and 14 enemy launchers. `SystemThreat` with `Nuke` counts the launchers that the AI knows of, one each, so `fort_match=N` builds as many anti-nukes in that base, N at most.
+- **The movable planet stays empty.** Hell Raiser (Demon's Den) and Clew (Piratical) have no metal, and are 60% water or lava. In a recorded game a transport of each side stood over Clew's water with its fabber from 330 and 384 s to the end, and a planet with a loaded transport counts as held (the game's reports #1493 and #1775).
+  `ferry_air=3` sends air fabbers instead, which get down everywhere, unless an enemy has been seen at home. In the next games Harrow had a base on both.
+- **An enemy fabber that hangs over the home planet** counts as an army there, so `AloneOnPlanet` never passed on Piratical, the walls weren't built, and with them no engine and no fort. In 60 debug games, what the AI knew at 400 s of the enemy's economy on Harrow's home planet was 1,800 and more where both started there, and 0 to 1,050 where not,
+  and its Commander was known in every shared game. So `flag_mex=20` also builds the walls from 20 extractors on where neither a Commander nor any extractor, plant, or factory of the enemy's is known.
+- **One missile destroys the engines that stand.** `halley_guard=1` adds an anti-nuke there.
+- **Q-Uber has Catalysts too.** On Annihilator its fifth stood at 1,950 to 2,245 s in three games, and each time Harrow's planet was gone. In a fourth the game was over at 1,588 s, when it had four.
+
 ### Networks of Harrow's own
 
 The game asks a neural network when a group of land units, bombers, or fighters may attack, when it turns back, and what it goes for. A tree without a `neural_networks` folder gets the game's own three. `net=1` gives Harrow three of its own ([nets.py](../tools/nets.py)). They aren't trained: each is one comparison, how strong a group is

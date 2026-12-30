@@ -284,6 +284,9 @@ class Options(unittest.TestCase):
         self.assertIn(count_all(DEEP_EXTRACTORS, ">=", 20), fabbers["Lg Catalyst"]["build_conditions"][0])
         self.assertIn(yes("PlanetHasUseablePlanetWeapon"), fabbers["Lg Catalyst"]["build_conditions"][0])
         self.assertIn("Lg Engine Crew Tank", factories)
+        self.assertNotIn("Lg Catalyst Crew Tank", factories)
+        crew = named(make(flag="3", cata="60", cata_deep="20", cata_crew="12")[2])["Catalyst Crew Tank"]["build_conditions"][0]
+        self.assertTrue(yes("PlanetHasUseablePlanetWeapon") in crew and count(FABBERS_2, "<", 12) in crew)
         for tests in fabbers["Lg Silo"]["build_conditions"]:   # its metal goes to the engines
             self.assertEqual(len([t for t in tests if t in (count_all(ENGINES, "<", 1, True), count_all(CATALYSTS, "<", 1, True))]), 2)
 
@@ -348,6 +351,8 @@ class Options(unittest.TestCase):
                 self.assertTrue(yes("EnemySurfacePresenceOnPlanet") in tests and count_all(FLAGS, "<", 1) in tests)
             for tests in air["build_conditions"]:
                 self.assertTrue(no("EnemySurfacePresenceOnPlanet") in tests or count_all(FLAGS, ">=", 1) in tests)
+        early = named(make(ferry_air="3", flag="3", ferry_land="12")[1])
+        self.assertEqual(early["Ferry Safe"]["build_conditions"], [fabbers["Ferry Safe"]["build_conditions"][0], fabbers["Ferry Safe"]["build_conditions"][0][:-2] + [count_all(EXTRACTORS, "<", 12)]])
         self.assertEqual(fabbers["Engine Works Air"]["builders"], ["HwAirFab"])
         self.assertEqual(factories["Engine Crew Air"]["builders"], ["HwAirWorks2"])
         self.assertEqual(len(factories["Air Hands Crew"]["build_conditions"]), 2)
