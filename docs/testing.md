@@ -3324,22 +3324,24 @@ From 850 to 1,050 s about 200 of Harrow's 530 metal a second went into the first
 - `sky_go=N`: orbital fighters go to a planet that asks for them, N at a time, while as many stay. Without it 40 to 57 of them stood idle at home. On Demon's Den Harrow lost 71 with it, and Q-Uber 72.
 - `halley_hands=N`: so many basic fabbers where the engines go. One spends 10 to 13 metal a second for 150 to 225, an advanced one 50 to 70 for 2,000 to 2,400.
 
-**Series sha and fe33: whole games on both kinds of start, written before their first game** (2026-12-30). Legion against Q-Uber, 16 versions each, a draw at 45 minutes. The base of both is `lb17`: `lb16w` with `flag_won=80`.
+**Series shb and fe33: whole games on both kinds of start, written before their first game** (2026-12-30). Legion against Q-Uber, 16 versions each, a draw at 45 minutes. The base of both is `lb17`: `lb16w` with `flag_won=80`.
 
-| sha: `space`, shared starts, 128 games | fe33: the seven maps with separate starts, 112 games |
+| shb: `space`, shared starts, 128 games | fe33: the seven maps with separate starts, 112 games |
 |---|---|
 | `quiet`: `quiet=0` | `silo`: `silo=0` |
 | `ferry`: `ferry_air=0 ferry_land=0` | `anti`: `guard_all=150` |
-| `eyes`: `eyes_land=0` | `early`: `halley=28 halley_works=14 cata=35 cata_deep=4` |
+| `riot`: `works2=bot guns2=4 hold2=0` | `early`: `halley=28 halley_works=14 cata=35 cata_deep=4` |
 | `silo`: `silo=0` | `hands`: `halley_hands=14` |
 | `anti`: `guard_all=150` | `out`: `rest_out=1` |
-| `won`: `flag_won=0` | `sky`: `sky_go=4` |
+| `won`: `flag_won=0` | `riot`: as in shb |
 | `early`: as in fe33 | `off`: `cross_off=8` |
 | `laser`: `lasers=40 yard_max=6 yard_fab=3` | `army`: `rest_army=40 rest_mex=1.5 rest_fac=10` |
 
-- sha takes `lb17` apart: six of its changes are what `lb17` has and `lb15` hasn't, turned back one by one. In fl12 and fl13 the games with `lb15`'s two changes stood at 77% (64 games, chosen afterwards), and that is the mark to hold.
+- shb takes `lb17` apart: five of its changes are what `lb17` has and `lb15` hasn't, turned back one by one. In fl12 and fl13 the games with `lb15`'s two changes stood at 77% (64 games, chosen afterwards), and that is the mark to hold.
 - The score decides, the lead is reported. 1.5 standard errors or more above zero: in. Between 0.5 and 1.5: played again from the other seats and read together. Below: out.
-- `silo`, `anti`, and `early` are in both. They are read with the weights of the gate, 36 games with shared starts and 28 with separate ones.
+- `riot` builds the advanced bot factory for Riot Bots. On the bench Shanks with Riot Bots kept 0.49 to 0.59 more of their metal than an equal army of Q-Uber's kind, and Shanks with assault bots, which is what Harrow has, 0.18 at best. In 114 games of fl13 Harrow had no advanced fighter by 900 s.
+  Series fl1 tried it on Land (+6% ±9) and Hybrid maps (-16% ±12), with fewer advanced fabbers and an earlier factory.
+- `silo`, `anti`, `riot`, and `early` are in both. They are read with the weights of the gate, 36 games with shared starts and 28 with separate ones.
 
 ### Networks of Harrow's own
 
