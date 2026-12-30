@@ -3152,8 +3152,10 @@ once enough planet engines stand on it, and fires a metal planet's weapon once i
 | t12 | no titans, nuclear launchers | | Annihilator (2,245 s), Demon's Den (2,694 s) | Monday Night (546 extractors to 78), Pax |
 | t14 | `halley=60 cata=60`, launchers from 150 extractors on | Zaphod (1,424 s), Pax (1,737 s), Monday Night (1,885 s) | Annihilator (2,102 s), Demon's Den (2,019 s), Piratical (2,324 s) | Gaf |
 | t15 | the same with transports in the whole game, `halley_crew=10 cata_deep=20` | Annihilator (2,162 s, by Catalysts), Pax (1,722 s), Monday Night (2,363 s) | Demon's Den (1,820 s), Piratical (1,854 s), Zaphod (2,458 s) | Gaf |
+| t16 | and `ferry_air=3 halley_guard=1`, with more anti-nukes: `guard_all=30 anti_step=15 fort_anti=3 fort_match=5` | Zaphod (1,378 s), Monday Night (2,250 s), Piratical (2,306 s), Demon's Den (2,648 s) | Annihilator (1,588 s) | void: Gaf, and Pax, whose server froze at 2,587 s |
+| t17 | and the engines early: `halley=40 halley_works=20 flag_mex=20 cata=50 cata_deep=10 cata_crew=12 ferry_land=12` | Pax (1,476 s), Monday Night (1,877 s), Piratical (1,943 s), Demon's Den (2,147 s) | Annihilator (1,263 s), Zaphod (1,656 s), Gaf (2,063 s) | |
 
-So both versions have half of the points, on maps where `lb15` had 2 draws from 13 games. What the losses have in common:
+So all four versions have about half of the points (14 won, 10 lost, 2 drawn), on maps where `lb15` had 2 draws from 13 games. Four sets of seven can't tell the versions apart. What the losses have in common:
 
 - **Q-Uber's nuclear missiles**, on Demon's Den and Piratical. In t14 the Commander died on Demon's Den with everything around it standing, 252 extractors to 134, one anti-nuke in its base, and 14 enemy launchers. `SystemThreat` with `Nuke` counts the launchers that the AI knows of, one each, so `fort_match=N` builds as many anti-nukes in that base, N at most.
 - **The movable planet stays empty.** Hell Raiser (Demon's Den) and Clew (Piratical) have no metal, and are 60% water or lava. In a recorded game a transport of each side stood over Clew's water with its fabber from 330 and 384 s to the end, and a planet with a loaded transport counts as held (the game's reports #1493 and #1775).
@@ -3162,6 +3164,34 @@ So both versions have half of the points, on maps where `lb15` had 2 draws from 
   and a Commander was known only where both started there. Only three of the 60 games had a shared start, all on Styx, so the shared side is thin. So `flag_mex=20` also builds the walls from 20 extractors on where neither a Commander nor any extractor, plant, or factory of the enemy's is known.
 - **One missile destroys the engines that stand.** `halley_guard=1` adds an anti-nuke there.
 - **Q-Uber has Catalysts too.** On Annihilator its fifth stood at 1,950 to 2,245 s in three games, and each time Harrow's planet was gone. In a fourth the game was over at 1,588 s, when it had four.
+- **On Annihilator the land war comes first.** Both homes are metal planets, and each side lands on the other's from 150 s on. In t17 the extractors were level at 810 s (53 to 56), with 46 land units to 152: Harrow had spent 24 of its 164 thousand metal on Umbrellas, 15 on an anti-nuke,
+  and 20 on land units, and Q-Uber 43 of 201. The planet was lost from 900 s on.
+- **Many anti-nukes aren't enough by themselves.** Gaf in t17 was lost at 301 extractors to 117, with seven anti-nukes against eight launchers, and Zaphod with four against four. Where these stood isn't in a headless log.
+- **Harrow's own launchers may not fire.** On Gaf the first three stood at 1,440 s, and 18 at the end, against one anti-nuke, and nothing of Q-Uber's was hit until 2,063 s. One missile takes 333 s, 90 metal/s, and 6,000 energy/s.
+
+**The walls on shared starts** (sh1: seven maps of `space` to 1,500 s with t17's version). On Styx and Experiencia `flag_mex` built the walls at 722 and 810 s, with the enemy still on the planet: by then the AI remembered neither its Commander nor its economy. The seven older games on Styx with the walls
+but without `flag_mex` have none. So `flag_mex` tells the two kinds of start apart only in the first ten minutes, and it can't go into a version as it is.
+
+**Series fe32: what ends a won game, written before its first game** (2026-12-30). Legion against Q-Uber, 16 versions of eight changes to t15's version, the seven maps, each version once per map, half from each seat, a draw at 60 minutes: 112 games.
+
+| Change | Settings |
+|---|---|
+| `anti`: anti-nukes earlier | `guard_all=30 anti_step=15 fort_anti=3` |
+| `match`: an anti-nuke in the Commander's base for each launcher known | `fort_match=8` |
+| `air`: air fabbers on the transports | `ferry_air=3 ferry_land=12` |
+| `rush`: engines and Catalysts early | `halley=40 halley_works=20 cata=50 cata_deep=10 cata_crew=12` |
+| `guard`: an anti-nuke beside the engines | `halley_guard=1` |
+| `early`: launchers from 90 extractors on | `silo_mex=90 silo_deep=10` |
+| `walls` | `flag_mex=20` |
+| `army`: a larger guard at a quiet home | `rest_army=40` |
+
+How it is read:
+
+- The score decides, not the lead. The lead measures the economy, and Harrow loses these games with the larger one. It is reported only.
+- One standard error of a change is about 9 points, so one of eight clears 1.5 of them by chance. The series is a screen: the gate's 64 new games are the test.
+- 1.5 standard errors or more above zero: the change goes in. Between 0.5 and 1.5: it is played again from the other seats, and read from both halves together. Below that: out.
+- `walls` can't go in by this series, whatever it says, as all seven maps have separate starts. It needs a way to remember a shared start first, and a series on `space`.
+- What goes in is played on `space` afterwards, where both start on one planet. There it may cost no more than one standard error.
 
 ### Networks of Harrow's own
 
