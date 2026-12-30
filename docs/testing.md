@@ -3081,6 +3081,37 @@ What the logs of t6 and t7 show:
 
 So `flag=3` builds up to three walls of 50 metal by the Commander when `AloneOnPlanet` is true, and every rule for an enemy who lives elsewhere asks for a wall. Harrow builds none for anything else.
 
+**Scouting over the enemy's planet doesn't help.** Bench of 2026-12-30: one Tyr and 20 fighters, 1,000 from Q-Uber's Commander at 900 s, on the seven maps with separate starts, both ways round, to 1,500 s. With the attack task Q-Uber's Commander was dead in 3 of 14 games, and Harrow lost 2.
+With `Scout` in its place, which needs no land rally point (`titan_roam=2`), it was dead in 2 of 13, with one void game. So a titan that costs nothing wins one game in five from there, and the titan isn't the main plan any more. The next thing to look at is why Harrow loses.
+
+### The main base moves away from its defences
+
+**Harrow's Commander doesn't stand where its defences are.** 16 recorded games of Legion on separate starts, from 900 s on:
+
+| Measure | Result |
+|---|---|
+| Distance of the Commander from its start | median 120 to 775, by game. It's more than 400 away in 70% of the samples |
+| An anti-nuke within 250 of it | in 0 to 85% of the time, median 38% |
+| Four or more Umbrellas within 300 of it | in 0 to 99% of the time, and under 10% in half of the games |
+| When it dies | usually no Umbrella within 200, with 4 to 18 on the planet, and in about half of the games no anti-nuke within 300 |
+
+The entries for Umbrellas and anti-nukes ask how many stand on the planet. So once the number is reached, nothing is built beside a Commander that has moved.
+
+**Why it walks.** The [Queller docs](https://github.com/Quitch/Queller-AI/blob/develop/docs/ai-engine.md#which-base-an-item-is-measured-against) say that the AI holds a Commander to its main base only until it has seen the whole planet and knows of no enemy there. On a separate start that is from about 250 to 430 s on.
+Then the Commander takes work at every base on the planet, like a fabber: in the recordings it built vehicle factories, advanced extractors, and power plants 400 and more from its start. The main base itself moves too. In the eight games of t8 it changed 8 to 42 times on Harrow's home planet, and the first time
+at 64 to 260 s, before there can be an enemy.
+
+**What an Umbrella is worth.** Legion's costs 1,000 metal and does 200 damage a second to anything in orbit within 350. An Omega costs 14,000, has 5,500 health, and has to come within 120 to hit the ground. 14 Umbrellas beside the Commander kill one every two seconds, for the metal of one Omega.
+
+So four options, all for the base that has the walls of `flag`, which stand where the Commander was when the AI had seen the whole planet:
+
+- `com_stay=1`: the Commander works only in that base. Every entry that it shared with the fabbers has a second one for it alone, with that test.
+- `fort_umb=N`, `fort_gun=N`, `fort_anti=N`: so many Umbrellas, towers, and anti-nukes in that base, by `UnitCountInBase` in place of a count for the planet, from `fort_mex` extractors on.
+
+**Anti-nukes stood in the wrong places.** In 14 recorded games of Legion 48 nuclear hits (ten or more buildings gone within 150 of one place between two frames) landed on Harrow, with 1 to 13 enemy launchers standing. An anti-nuke reaches 300. For 42 of the 48 none of Harrow's stood within 300 of the place,
+and for 6 one did. So they work, and the enemy's missiles go to the extractors and power plants that none covers. An interceptor costs 5,000 metal and a missile 30,000, and one anti-nuke makes four interceptors in the time that a launcher needs for a missile.
+So `anti_field=N` builds up to N more over the other bases, each 200 or more from the next.
+
 ### Networks of Harrow's own
 
 The game asks a neural network when a group of land units, bombers, or fighters may attack, when it turns back, and what it goes for. A tree without a `neural_networks` folder gets the game's own three. `net=1` gives Harrow three of its own ([nets.py](../tools/nets.py)). They aren't trained: each is one comparison, how strong a group is

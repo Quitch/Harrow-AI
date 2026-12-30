@@ -85,6 +85,11 @@ def ratio(types, others, op, number):
     return check("UnitRatioOnPlanet", unit_type_string0=types, unit_type_string1=others, compare0=op, value0=number)
 
 
+def in_base(types, op, number):
+    """Units of ours within the base's outer radius, which is 140 to 280"""
+    return check("UnitCountInBase", unit_type_string0=types, compare0=op, value0=number)
+
+
 def raiders_near(op, number, reach):
     """Enemy land and air fighters that we can see within reach of the base's centre"""
     return check("UnitCountAroundBase", string0="Enemy", unit_type_string0="Mobile & Offense", compare0=op, value0=reach, value1=number)
@@ -148,6 +153,7 @@ FREE_BODY = yes("SafePlanetOrGasGiantWithoutPresence")   # an orbital fabber hol
 GAS_GIANT, SOLID = yes("PlanetIsGasGiant"), no("PlanetIsGasGiant")
 MANY_PLANETS = value("PlanetCount", ">=", 2)
 ONE_PLANET = value("PlanetCount", "<", 2)
+HOME_BASE = in_base(FLAGS, ">=", 1)   # the walls stand where the Commander was when the AI had seen the whole planet
 
 
 def elsewhere(p, shared=False):

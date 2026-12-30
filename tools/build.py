@@ -79,6 +79,14 @@ PARAMS = {
     # titan_pair: so many titans leave without fighters too. flag: walls that say that the enemy lives on another planet
     # titan_roam: the attack from orbit hovers without a thing of ours on the ground, so the titan flies about as a scout while there is none (1), or always (2)
     "sky_titan": 0, "titan_mex": 30, "titan_crew": 6, "titan_pads": 2, "titan_mines": 3, "titan_escort": 16, "titan_big": 90, "titan_wing": 0, "ferry_until": 0, "titan_pair": 0, "titan_roam": 0, "flag": 0,
+    # titan_fleet: from titan_big extractors on, titans leave only so many at a time, with titan_escort fighters each
+    # flag_top: with flag, no more land fighters than that on a planet where the enemy doesn't live
+    "titan_fleet": 0, "flag_top": 0,
+    # with flag, for the base that has the walls: com_stay: the Commander works only there. fort_umb, fort_gun, fort_anti: so many Umbrellas, towers, and anti-nukes there,
+    # from fort_mex extractors in all on, all the Umbrellas from twice as many. The anti-nukes go by guard_all and anti_step
+    "com_stay": 0, "fort_umb": 0, "fort_gun": 0, "fort_anti": 0, "fort_mex": 16,
+    # anti_field: so many more anti-nukes over the other bases of a planet where the enemy doesn't live, each 200 from the next, by guard_all and anti_step
+    "anti_field": 0,
     # hold_bombs: bombers to keep where no enemy Commander is known, without a quiet home. hold_eyes: scout satellites that stay over such a home
     "hold_bombs": 0, "hold_eyes": 0,
     # a quiet home, where the enemy lives on another planet: what the army leaves goes into orbit. Off while quiet is 0
@@ -114,6 +122,7 @@ NEEDED = {
     "races": ("eye_wing",),   # only the Bugs can have a base without scouts
     "quiet": ("rest_army", "rest_fac", "rest_air", "rest_mex", "rest_bank", "quiet_adv", "quiet_fab", "quiet_bombs", "quiet_com", "quiet_mine", "quiet_cannon", "yard", "pads",
               "anti_all"),
+    "flag": ("com_stay", "fort_umb", "fort_gun", "fort_anti"),
     "rest_bank": ("umb_rich", "sky_rich", "cannon_rich", "cannon_crews")}
 FOR_THE_TREE = {"name", "path", "races", "seers", "dbg", "net", "net_go", "net_run", "net_few", "net_aim", "net_mode", "net_com", "rain_aim", "rain_go", "rain_run", "rain_few", "kite_go", "kite_run",
                  "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay", "spots"}

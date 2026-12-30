@@ -1,7 +1,7 @@
 """What the factories build"""
 from conditions import (
     AIR_FABBERS, AIR_FABBERS_2, BEAMS, BOMBERS, DEEP_EXTRACTORS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, HEAVY_WORKS, HERE, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, ONE_PLANET,
-    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, PADS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, SILOS, SKY_TITANS, UNREACHED_SPOT, WARSHIPS, always, awake, count, count_all, elsewhere, enemy_ratio, entry, ferry_crew, quiet, ratio, ruled, sailing, sailing_time, seen, spare, yes)
+    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, PADS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, SILOS, SKY_TITANS, UNREACHED_SPOT, WARSHIPS, always, awake, count, count_all, elsewhere, here, enemy_ratio, entry, ferry_crew, quiet, ratio, ruled, sailing, sailing_time, seen, spare, yes)
 
 BOT, TANK, AIR, SHIP = ["BasicBotFactory"], ["BasicVehicleFactory"], ["BasicAirFactory"], ["BasicNavalFactory"]
 TANK_2, BOT_2, AIR_2, SHIP_2 = ["HwVehicleWorks2"], ["HwBotWorks2"], ["HwAirWorks2"], ["HwNavalWorks2"]
@@ -40,8 +40,11 @@ def won_room(params):
 
 
 def fighter_room(params):
-    """Both limits as condition groups. Any of them allows another land fighter"""
-    return [army_room(params) + room for room in won_room(params)]
+    """All the limits as condition groups. Any of them allows another land fighter"""
+    rooms = [army_room(params) + room for room in won_room(params)]
+    if params["flag_top"]:   # the enemy's fleet in orbit counts as an army here, and a thousand tanks would wait for it at home
+        rooms = [room + [test] for room in rooms for test in (here(params), count(HOME_ARMY, "<", params["flag_top"], False))]
+    return rooms
 
 
 class Factories:
@@ -244,7 +247,9 @@ class Factories:
                 [HERE, count_all(EXTRACTORS, ">=", mex), count(ORBITAL_FABBERS, "<=", crew)] for mex, crew in crews], n=p["titan_pads"]))
             if p["titan_escort"]:
                 out.append(make("Titan Escort", "HwAvenger", 460, PAD, [
-                    [HERE, MANY_PLANETS, count_all(SKY_TITANS, ">=", 1, True), count(ORBITAL_FIGHTERS, "<", 2 * p["titan_escort"])]]))
+                    [HERE, MANY_PLANETS, count_all(SKY_TITANS, ">=", 1, True), count(ORBITAL_FIGHTERS, "<", 2 * p["titan_escort"])]] + ([
+                        [HERE, MANY_PLANETS, count_all(EXTRACTORS, ">=", p["titan_big"]), count_all(SKY_TITANS, ">=", 1, True),
+                         count(ORBITAL_FIGHTERS, "<", (p["titan_fleet"] + 1) * p["titan_escort"])]] if p["titan_fleet"] else [])))
         if p["yard"]:
             fighters = count(ORBITAL_FIGHTERS, "<", 60)
             convoy = [count(BEAMS, ">=", 1), ratio(ORBITAL_FIGHTERS, BEAMS, "<", p["escort"]), fighters]

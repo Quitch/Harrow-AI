@@ -183,6 +183,9 @@ class Platoons:
             ready = [[some, pool(self.orbital_fighters, ">=", p["titan_escort"])] if p["titan_escort"] else [some]]
             if p["titan_escort"] and p["titan_pair"]:   # without fighters to spare it would wait until the home is lost
                 ready.append([pool(self.sky_titans, ">=", p["titan_pair"])])
+            if p["titan_fleet"]:   # titans that go one by one die one by one, and from titan_big extractors on there is metal for more
+                ready = [test + [count_all(EXTRACTORS, "<", p["titan_big"])] for test in ready] + [
+                    [pool(self.sky_titans, ">=", p["titan_fleet"]), pool(self.orbital_fighters, ">=", p["titan_fleet"] * p["titan_escort"])]]
             beams += [form("Titan Convoy", "HarrowTitanConvoy", 347, "TransferOrbitalToPlanet", [[elsewhere(p, True), yes("OtherPlanetNeedsOrbitalUnitAssistance"), *test] for test in ready]),
                       form("Sky Titan", "HarrowSkyTitan", 341, "OrbitalLaserAttack", [[some, NO_COMMANDER], [some, ENEMY_HERE]])]
             if p["titan_roam"]:
