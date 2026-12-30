@@ -15,6 +15,7 @@ Work happens on `develop`. `main` is what players get: Community Mods reads `mod
 | On `main` | Why |
 |---|---|
 | `modinfo.json` has the identifier `com.pa.quitch.harrow` and the name `Harrow AI` | `develop` has `-dev` and `DEV`, so that a working copy can stand beside the released mod |
+| The `icon` in `modinfo.json` is the copy on `main` | A change to the icon on `develop` reaches players with the next release, and not before |
 | Every JSON file in `pa/` is minified | Smaller files for players. On `develop` a change to the data can be read |
 
 `tools/release.py` makes every commit on `main`. Don't merge or commit there by hand, because the next release would drop it.

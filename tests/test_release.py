@@ -13,7 +13,8 @@ import release
 
 ENTRY = "# CHANGELOG\n\n## v1.0.0-m1 - 2026-12-26\n\n- First\n\n## v0.9.0-m0 - 2026-12-01\n\n- Older\n"
 DATA, SCRIPT = "pa/ai_harrow/x.json", "ui/mods/com.pa.quitch.harrow/new_game.js"
-INFO = {"identifier": "com.pa.x-dev", "display_name": "X DEV", "version": "0.1.0", "build": "1", "date": "2026-01-01"}
+INFO = {"identifier": "com.pa.x-dev", "display_name": "X DEV", "version": "0.1.0", "build": "1", "date": "2026-01-01",
+        "icon": "https://example.com/x/develop/images/icon.png"}
 
 
 def text(path, content):
@@ -100,7 +101,7 @@ class Release(unittest.TestCase):
             self.assertEqual(z.read(DATA).decode("utf8"), '{"share":0.1,"name":"é"}')
             self.assertNotIn(b"\r", z.read("README.md") + z.read("modinfo.json"))
             info = json.loads(z.read("modinfo.json"))
-        self.assertEqual((info["identifier"], info["display_name"], info["version"]), ("com.pa.x", "X", "1.0.0-m1"))
+        self.assertEqual((info["identifier"], info["display_name"], info["version"], info["icon"]), ("com.pa.x", "X", "1.0.0-m1", "https://example.com/x/main/images/icon.png"))
         self.assertEqual(self.git("diff", "--name-only", "develop", "main").split(), ["modinfo.json", DATA])
         self.assertEqual((self.git("rev-parse", "main"), self.git("status", "--short")), (commit, ""))
         self.assertIn("Co-Authored-By: A", self.git("log", "-1", "--format=%B", "main"))
@@ -134,6 +135,15 @@ class Release(unittest.TestCase):
             release.main(repo=self.repo, work=self.work)
         with self.assertRaisesRegex(SystemExit, "ends in -dev"):
             release.for_players({**INFO, "identifier": "com.pa.x"})
+        with self.assertRaisesRegex(SystemExit, "should have an icon in /develop/images/"):
+            release.for_players({**INFO, "icon": "https://example.com/x/main/images/icon.png"})
+
+    def test_the_icon_of_the_mod_is_in_the_repository(self):
+        with open(os.path.join(release.REPO, "modinfo.json"), encoding="utf8") as f:
+            icon = release.for_players(json.load(f))["icon"]
+        start = "https://raw.githubusercontent.com/Quitch/Harrow-AI/main/"
+        self.assertTrue(icon.startswith(start), icon)
+        self.assertTrue(os.path.exists(os.path.join(release.REPO, icon[len(start):])), icon)
 
 
 if __name__ == "__main__":

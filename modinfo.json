@@ -24,5 +24,6 @@
     "com.pa.quitch.AIBugfixEnhancement",
     "com.pa.quitch.mod-changelogs"
   ],
-  "github": "https://github.com/Quitch/Harrow-AI"
+  "github": "https://github.com/Quitch/Harrow-AI",
+  "icon": "https://raw.githubusercontent.com/Quitch/Harrow-AI/develop/images/icon.png"
 }
