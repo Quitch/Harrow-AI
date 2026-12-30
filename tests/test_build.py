@@ -248,6 +248,12 @@ class Options(unittest.TestCase):
         with self.assertRaises(SystemExit):
             make(races="legion+exiles", **{"exiles.flag": "3", "legion.sky_titan": "2"})
 
+    def test_launchers_from_banked_metal(self):
+        few, more = (named(make(flag="3", silo="8", silo_mex="90", **extra)[1])["Silo"]["build_conditions"] for extra in ({}, {"silo_bank": "1"}))
+        self.assertEqual(len(few) + 1, len(more))
+        self.assertIn(metal_banked(0.4), more[-1])
+        self.assertIn(count(SILOS, "<", 8), more[-1])
+
     def test_advanced_power_goes_first_when_the_store_is_low(self):
         fabbers = make(flag="3", halley="60", cata="60", silo="4", guard_all="40", pw_first="30", pw_first_n="3")[1]
         first = named(fabbers)["Power First"]

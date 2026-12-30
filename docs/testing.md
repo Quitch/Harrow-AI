@@ -3206,6 +3206,39 @@ How it is read:
 **Harrow's missiles don't get through one anti-nuke** (t18: Gaf with the missiles logged, a draw at 2,771 s with 344 extractors to 169). From 1,440 s on Harrow started about 50 missiles in 30 launchers on three planets, and three hits took 12 to 23 buildings each. Q-Uber had one to three anti-nukes.
 A nuclear launcher aims first at places where a Commander is known, and there the anti-nuke stands, which has four interceptors ready and makes one more every 83 s. Two missiles at a time, at other times on each planet, are no wave. At 30 thousand metal each these cost more than a million.
 
+**`com_stay=2` keeps the Commander at home.** Two recorded games of `lb16t`, which is t17's version with `com_stay=2 com_power=40 flag_mark=900`, on Zaphod and Gaf again. After 900 s the Commander was within 250 of an anti-nuke for 85 and 88% of the time (40 and 75% before), and had four Umbrellas within 300 for 90 and 95%.
+Zaphod was still lost, at 2,305 s, and Gaf was a draw at 3,000 s. The Commander left its walls once more in the last 100 s on Zaphod, when a missile had taken the economy there: the AI sends an idle Commander to the base with the strongest one.
+
+**Harrow stands still with full stores.** In that game on Zaphod nothing grew from 1,460 to 2,200 s: 40 vehicle factories, 11 advanced ones, and 37 fabbers had no work, with 96 extractors running. A debug game on the same map from the second seat showed the same: from about 1,690 to 1,980 s both stores were above 95% in every check. Every limit had been
+reached: 300 land units at home, 120 fighters, six anti-nukes. Engines need a planet that can move, Catalysts a metal one, and launchers waited for 150 extractors. The land that Harrow holds there has 96. So `silo_bank=1` builds launchers from metal that is banked, whatever the number of extractors.
+
+**Where the metal goes** (from the unit counts of whole games: what extractors make, against what is built and what launchers load; metal a second). An anti-nuke loads four interceptors by itself as soon as it stands. That is 20,000 metal on top of its own 15,600, at 60 metal and 4,000 energy a second for 333 s.
+
+| Annihilator, 15 games of fe32 | Harrow makes | builds | loads interceptors | uses | Q-Uber makes | builds | loads missiles | uses |
+|---|---|---|---|---|---|---|---|---|
+| 900 to 1,200 s | 644 | 515 | 88 | 93% | 735 | 615 | 78 | 94% |
+| 1,200 to 1,500 s | 780 | 464 | 127 | 76% | 991 | 783 | 176 | 97% |
+| 1,500 to 1,800 s | 962 | 530 | 94 | 66% | 1,226 | 934 | 290 | 100% |
+
+- **The energy store is empty when it matters.** On Annihilator a debug game had it empty from 1,080 to 1,260 s with the metal store full. Plants made 54 thousand energy a second at 1,500 s, and builders, launchers, and radars could draw 104. Q-Uber had 83 for 109. Advanced fabbers build anti-nukes and Catalysts first, so no advanced power plant gets its turn. `pw_first=N` puts it before those while the store is below half.
+- **Six anti-nukes are 214 thousand metal** with their interceptors, more than five Catalysts. The next version has fewer by the number of extractors, and one for each launcher that the AI knows of.
+
+**Missiles in one wave get through** (bench of 2026-12-30: an opponent whose anti-nukes load, all launchers and anti-nukes dropped at 20 s, 20 times the income, Pax). Launchers that start together are ready together, if no fabber helps any of them (`silo_help=0`).
+
+| Anti-nukes, with four interceptors each | Launchers | The enemy Commander dies at |
+|---|---|---|
+| 0 | 4 | 426 s |
+| 1 | 4 | 414 s |
+| 1 | 8 | 426 s |
+| 2 | 8 | 494 s |
+| 4 | 8 | 498 s |
+| 4 | 16 | 528 s |
+
+The missiles were ready at 353 s. One game each, so the times say little, but no case failed. With `salvo=8` no launcher starts a missile before eight stand on that planet: with four, none was fired in 700 s. So the next version builds eight launchers, four at a time, and starts them together.
+
+**What a lead is worth.** The 13 whole games of `lb16t` and `lb16u` (the same with `pw_first=20`) from the first seat, to 1,900 s: in six Harrow makes 1.5 to 3 times the metal at 1,500 s, and only one of these was won by 1,900 s. The others hold eight to twelve launchers that fire one by one. In two Q-Uber leads as clearly, and five are about even.
+The same map goes either way: on Pax 525 metal a second against 280 at 900 s in one game, and 336 against 658 in the other. In the recordings the side that has 50 land units on the planet in between by 600 s keeps it. So there are two questions: who wins that planet, which the next screen is about, and how a lead ends the game.
+
 ### Networks of Harrow's own
 
 The game asks a neural network when a group of land units, bombers, or fighters may attack, when it turns back, and what it goes for. A tree without a `neural_networks` folder gets the game's own three. `net=1` gives Harrow three of its own ([nets.py](../tools/nets.py)). They aren't trained: each is one comparison, how strong a group is

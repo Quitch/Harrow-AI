@@ -340,7 +340,8 @@ class Fabbers:
             fort += [count_all(doom, "<", 1, True) for option, doom in (("halley", ENGINES), ("cata", CATALYSTS)) if p[option]]
             out.append(entry("Silo", "HwSilo", 901, ADVANCED, [
                 self.ruling + fort + [RICH, count_all(EXTRACTORS, ">=", p["silo_mex"] + n * p["silo_step"]), *deep, count(SILOS, "<", p["silo"] + 2 * n), place("HwSilo")]
-                for n in range(6 if p["silo_step"] else 1)], n=p["silo_n"], helpers=(2, 6),
+                for n in range(6 if p["silo_step"] else 1)] + ([self.ruling + fort + [RICH, *spare(p), count(SILOS, "<", p["silo"]), place("HwSilo")]] if p["silo_bank"] else []),
+                             n=p["silo_n"], helpers=(2, 6),
                              placement=rules(buffer=4)))
         if p["quiet_cannon"]:
             banked = self.calm_home + [RICH, *spare(p), count(CANNONS, "<", p["cannon_rich"]), place("HwCannon")]
