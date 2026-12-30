@@ -2974,6 +2974,32 @@ the counted series. First it plays Land and Hybrid on the development maps: both
 - **Why `quiet` was off.** One series on `space` gave `quiet=0` +13% ±9, and it was taken as provisional. The maps of `space` have no separate starts, so it couldn't show what the rules are for.
 - **How it's read.** Each change by itself, over the 14 games of each version on the seven maps with separate starts. It goes on if its score is above zero by one and a half standard errors (about ±12%). What goes on then plays the maps of `space`, where it must not cost more than one standard error.
 
+**fl14 was stopped early** (2026-12-30, 05:09 UTC). `lb15qs` lost 15 of 16 and drew one. `lb15q` lost five of seven and drew two, so it could hardly reach the mark. `lb15s` wasn't played. The quiet home gives Legion Q-Uber's economy (398 thousand metal spent by 1,200 s against 380, in the same mix), and it still loses. So the money isn't what's missing.
+
+**What decides separate starts: who gets a teleporter to live on the other's planet.** Six games of `lb15qs` against Q-Uber recorded in the client (Zaphod twice, Annihilator twice, Monday Night, Pax; every unit's position each ten seconds) had 149 teleporters on the enemy Commander's planet:
+
+| | Harrow's | Q-Uber's |
+|---|---|---|
+| Teleporters raised there | 55 | 94 |
+| Median life | 31 s | 14 to 42 s |
+| Those that 20 or more land units came through | 4 | 6 |
+| Most units there at once after that | 34 to 94 | 52 to 324 |
+| Median distance of the army at home from its own teleporter then | 471 | 285 |
+
+- **A landing is a race.** One orbital fabber raises a teleporter in 22 s, a land fabber in 90. The enemy's bombers are over it after 18 to 32 s. The first soldiers arrive 30 to 55 s after it's begun, as they walk to the one at home first. A teleporter that let an army through stood for 43 s or more.
+- **Bombers kill it.** They were within 150 of 31 of Harrow's teleporters when these were last seen, land units of 5. For Q-Uber's it's 57 and 15.
+- **The side whose army comes through first wins.** Q-Uber's 100 to 270 units ended three of the games. Harrow's army of 100 to 340 stood at home all that time.
+- **Harrow tries less often, and one fabber at a time.** Its orbital fabbers fly there alone, whenever one is free.
+
+**Series fl15: the landing** (written on 2026-12-30 at 05:10 UTC, before its first result). Two versions on top of `lb15`, on `space2` from both seats against Q-Uber:
+
+| Version | Settings |
+|---|---|
+| `lb15st1` | `storm=40`: where no enemy Commander is known at home and 40 land units stand there, three orbital fabbers are built, leave together, and raise one teleporter in 7 to 8 s |
+| `lb15st2` | the same, with `hold_bombs=30 hold_eyes=3`: 30 bombers and three scout satellites stay over such a home, against the enemy's teleporters |
+
+How it's read: score over the 14 games on the seven maps with separate starts, against `lb15`'s own 14. A version goes on if it's at least 24 points better, one and a half standard errors. Then it plays `space`, where it must not cost more than one standard error.
+
 ### Networks of Harrow's own
 
 The game asks a neural network when a group of land units, bombers, or fighters may attack, when it turns back, and what it goes for. A tree without a `neural_networks` folder gets the game's own three. `net=1` gives Harrow three of its own ([nets.py](../tools/nets.py)). They aren't trained: each is one comparison, how strong a group is

@@ -6,7 +6,7 @@ import unittest
 import build
 import races
 from conditions import (
-    DEEP_EXTRACTORS, EXTRACTORS, FLAK, HEAVY_WORKS, HOME_ARMY, ONE_PLANET, ORBITAL_FABBERS, SILOS, WORKS, count, count_all, enemy_ratio, entry, metal_banked, ratio, rules)
+    BOMBERS, DEEP_EXTRACTORS, EXTRACTORS, FLAK, HEAVY_WORKS, HOME_ARMY, NO_FREE_PLANET, ONE_PLANET, ORBITAL_FABBERS, SILOS, WORKS, count, count_all, enemy_ratio, entry, metal_banked, ratio, rules)
 
 ALL = "legion+bugs+exiles"
 EVERY_OPTION = {"crowd": "2", "gate_any": "2", "probe": "2", "calm": "250", "com_near": "45", "lend_com": "0.1", "orb_lead": "2", "orb_mine": "6", "deep_first": "5", "adv_per": "0.35"}
@@ -178,6 +178,20 @@ class Options(unittest.TestCase):
         alone = named(make(orb_lead="1", ferry="0", orb_n="2")[2])
         self.assertNotIn("Ferry Boat", alone)
         self.assertIn(count_all(ORBITAL_FABBERS, "<", 2, True), alone["Lead Hands"]["build_conditions"][0])
+
+    def test_a_storm_flies_together(self):
+        """All of them wait at home until the last one is built, and no single one goes before"""
+        self.assertNotIn("Storm Trip", named(make()[1]))
+        _, fabbers, factories, *_ = make(storm="30", storm_n="3", storm_max="6", storm_sat="1", hold_bombs="25", hold_eyes="2")
+        orbit, made = named(fabbers), named(factories)
+        self.assertEqual(orbit["Storm Trip"]["instance_count"], 3)
+        self.assertIn(count(ORBITAL_FABBERS, ">=", 3), orbit["Storm Trip"]["build_conditions"][0])
+        self.assertIn(count(ORBITAL_FABBERS, "<", 3), made["Storm Hands"]["build_conditions"][0])
+        for group in orbit["Orbit Trip"]["build_conditions"]:
+            self.assertTrue(NO_FREE_PLANET in group or count(HOME_ARMY, "<", 30) in group)
+        self.assertGreater(orbit["Orbit Gate"]["priority"], orbit["Storm Anchor"]["priority"])
+        self.assertIn(count(BOMBERS, "<", 25), made["Bumblebee Guard"]["build_conditions"][0])
+        self.assertIn("Arkyd Home", made)
 
     def test_an_orbital_fabber_mines_where_it_settles(self):
         self.assertNotIn("Orbit Mine", named(make()[1]))

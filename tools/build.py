@@ -72,6 +72,11 @@ PARAMS = {
     # orb_lead: an orbital fabber settles other planets, orb_n of them at a time, ahead of the transports (1), or after the first one (2). With ferry=0 there are
     # no transports. orb_mine: it builds basic extractors there up to that number before it goes on
     "orb_lead": 0, "orb_n": 1, "orb_free": 40, "orb_mine": 0,
+    # storm: where no enemy Commander is known at home, so many orbital fabbers fly to the enemy's planet together, once the army at home is that large, and raise a
+    # teleporter. Alone, one takes 22 s for it, and the enemy's bombers are there within 20. storm_max: so many of them in all. storm_sat: Anchors over that teleporter
+    "storm": 0, "storm_n": 3, "storm_max": 6, "storm_sat": 0,
+    # hold_bombs: bombers to keep where no enemy Commander is known, without a quiet home. hold_eyes: scout satellites that stay over such a home
+    "hold_bombs": 0, "hold_eyes": 0,
     # a quiet home, where the enemy lives on another planet: what the army leaves goes into orbit. Off while quiet is 0
     "quiet": 0.15, "quiet_army": 6, "quiet_mex": 6, "rest_army": 15, "rest_fac": 5, "rest_air": 1, "quiet_adv": 12, "quiet_fab": 36,
     "rest_mex": 0.6, "rest_bank": 0.4, "mine_up": 60, "rest_top": 800, "umb_rich": 16, "sky_rich": 120, "cannon_rich": 40, "cannon_crews": 3, "rich_mex": 40, "umb_mex": 16, "quiet_fab_r": 0.8, "quiet_bombs": 14, "rain_home": 6, "quiet_hands": 4, "quiet_com": 10, "quiet_com_hi": 30, "quiet_mine": 14, "far_mine": 16,

@@ -16,6 +16,7 @@ AIR_WORKS_2 = "Factory & Advanced & Air & Structure"
 SEA_WORKS_2 = "Factory & Advanced & Naval & Structure"
 CANNONS = "Structure & Factory & Artillery & Advanced"
 GATES = "Structure & Teleporter"
+ANCHORS = "Orbital & Structure & OrbitalDefense & Advanced"
 SILOS = "Structure & Nuke"
 SHIELDS = "Structure & NukeDefense"
 UMBRELLAS = "Structure & OrbitalDefense"
@@ -155,6 +156,11 @@ def awake(p):
 def ruled(p):
     """Several planets, and the enemy's army on this one is no match for ours"""
     return [MANY_PLANETS, enemy_ratio("<", p["won"]), count(HOME_ARMY, ">=", p["won_army"], False)]
+
+
+def idle_home(p):
+    """Several planets, no enemy Commander known on this one, no enemy army to speak of, and an army that has nothing left to do here"""
+    return [MANY_PLANETS, enemy_commander("<="), enemy_ratio("<", p["won"]), count(HOME_ARMY, ">=", p["storm"], False)]
 
 
 def ferry_crew(p):
