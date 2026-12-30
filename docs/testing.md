@@ -2990,13 +2990,18 @@ the counted series. First it plays Land and Hybrid on the development maps: both
 - **Bombers kill it.** They were within 150 of 31 of Harrow's teleporters when these were last seen, land units of 5. For Q-Uber's it's 57 and 15.
 - **The side whose army comes through first wins.** Q-Uber's 100 to 270 units ended three of the games. Harrow's army of 100 to 340 stood at home all that time.
 - **Harrow tries less often, and one fabber at a time.** Its orbital fabbers fly there alone, whenever one is free.
+- **Legion hardly scouts its own planet.** It has one air scout there, and in one game none at all. Q-Uber has two or three land scouts at home all game. In that game Harrow had 180 to 325 land units at home and Q-Uber a foothold on the same planet, first 45 and later 180 units and buildings strong, 550 to 850 from Harrow's Commander.
+  The army went to and fro 300 to 550 away from it for eight minutes and lost. That's what an army without scouts did for the Bugs before `eyes_land=2`.
 
-**Series fl15: the landing** (written on 2026-12-30 at 05:10 UTC, before its first result). Two versions on top of `lb15`, on `space2` from both seats against Q-Uber:
+**Series fl15: the landing** (written on 2026-12-30 at 05:10 UTC, changed at 05:17 UTC, after one lost game of the first version and one lost recording). Three versions on top of `lb15`, on `space2` from both seats against Q-Uber:
 
 | Version | Settings |
 |---|---|
-| `lb15st1` | `storm=40`: where no enemy Commander is known at home and 40 land units stand there, three orbital fabbers are built, leave together, and raise one teleporter in 7 to 8 s |
-| `lb15st2` | the same, with `hold_bombs=30 hold_eyes=3`: 30 bombers and three scout satellites stay over such a home, against the enemy's teleporters |
+| `lb15e` | `eyes_land=2`: two land scouts, as the Bugs have |
+| `lb15st3` | and `storm=40`: where no enemy Commander is known at home and 40 land units stand there, three orbital fabbers are built, leave together, and raise one teleporter in 7 to 8 s. No transport goes there meanwhile, because a fabber on its way shuts the planet to the others |
+| `lb15st4` | and `hold_bombs=30 hold_eyes=3`: 30 bombers and three scout satellites stay over such a home, against the enemy's teleporters |
+
+The first version, `lb15st1`, had the landing without the scouts, and its orbital fabbers still left one by one.
 
 How it's read: score over the 14 games on the seven maps with separate starts, against `lb15`'s own 14. A version goes on if it's at least 24 points better, one and a half standard errors. Then it plays `space`, where it must not cost more than one standard error.
 

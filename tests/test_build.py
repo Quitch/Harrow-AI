@@ -6,7 +6,7 @@ import unittest
 import build
 import races
 from conditions import (
-    BOMBERS, DEEP_EXTRACTORS, EXTRACTORS, FLAK, HEAVY_WORKS, HOME_ARMY, NO_FREE_PLANET, ONE_PLANET, ORBITAL_FABBERS, SILOS, WORKS, count, count_all, enemy_ratio, entry, metal_banked, ratio, rules)
+    BOMBERS, DEEP_EXTRACTORS, EXTRACTORS, FLAK, HEAVY_WORKS, HOME_ARMY, ONE_PLANET, ORBITAL_FABBERS, SILOS, WORKS, count, count_all, enemy_ratio, entry, metal_banked, ratio, rules)
 
 ALL = "legion+bugs+exiles"
 EVERY_OPTION = {"crowd": "2", "gate_any": "2", "probe": "2", "calm": "250", "com_near": "45", "lend_com": "0.1", "orb_lead": "2", "orb_mine": "6", "deep_first": "5", "adv_per": "0.35"}
@@ -187,8 +187,13 @@ class Options(unittest.TestCase):
         self.assertEqual(orbit["Storm Trip"]["instance_count"], 3)
         self.assertIn(count(ORBITAL_FABBERS, ">=", 3), orbit["Storm Trip"]["build_conditions"][0])
         self.assertIn(count(ORBITAL_FABBERS, "<", 3), made["Storm Hands"]["build_conditions"][0])
-        for group in orbit["Orbit Trip"]["build_conditions"]:
-            self.assertTrue(NO_FREE_PLANET in group or count(HOME_ARMY, "<", 30) in group)
+        ready = orbit["Storm Trip"]["build_conditions"][0]
+        opposite = {json.dumps(test, sort_keys=True) for test in (count(HOME_ARMY, "<", 30, False), enemy_ratio(">=", 0.35))}
+        for name in ("Orbit Trip", "Ferry", "Ferry Safe"):
+            for group in orbit[name]["build_conditions"]:
+                threat = [test for test in group if test["test_type"] == "PlanetThreat" and test["compare0"] == ">"]
+                self.assertTrue(threat or opposite & {json.dumps(test, sort_keys=True) for test in group}, name)
+        self.assertIn(count(HOME_ARMY, ">=", 30, False), ready)
         self.assertGreater(orbit["Orbit Gate"]["priority"], orbit["Storm Anchor"]["priority"])
         self.assertIn(count(BOMBERS, "<", 25), made["Bumblebee Guard"]["build_conditions"][0])
         self.assertIn("Arkyd Home", made)

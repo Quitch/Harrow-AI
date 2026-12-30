@@ -163,6 +163,11 @@ def idle_home(p):
     return [MANY_PLANETS, enemy_commander("<="), enemy_ratio("<", p["won"]), count(HOME_ARMY, ">=", p["storm"], False)]
 
 
+def busy_home(p):
+    """The opposite of idle_home, as condition groups of which any one is enough. While the army waits, nothing else may settle on the enemy's planet, as that shuts it"""
+    return [[count(HOME_ARMY, "<", p["storm"], False)], [enemy_commander()], [enemy_ratio(">=", p["won"])]] if p["storm"] else [[]]
+
+
 def ferry_crew(p):
     """The fabbers that may board a transport. ferry_types: what the unit is that a faction's tank factory makes as its fabber"""
     kinds = [p["ferry_types"]] if p["ferry_tank"] else ["Bot", "Tank"]

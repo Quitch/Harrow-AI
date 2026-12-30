@@ -3,7 +3,7 @@ from conditions import (
     ADVANCED_SPOT, ANCHORS, AIR_WORKS, AIR_WORKS_2, BEAMS, BOMBERS, BOT_WORKS, BOT_WORKS_2, CANNONS, ENEMY_HERE, DEEP_EXTRACTORS, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_BODY,
     FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, HEAVY_WORKS, HERE, HOME_ARMY, JIGS, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
     NO_LAND, NO_METAL_SPOT, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SAFE_PLANET, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS,
-    SHIPS, SILOS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, check, count, count_all, enemy_ratio, energy_banked, energy_below, entry, ferry_crew, idle_home, metal_banked, place, pool, quiet, raiders_near, ratio, ruled, rules, sailing, seen, spare, value, yes)
+    SHIPS, SILOS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, busy_home, check, count, count_all, enemy_ratio, energy_banked, energy_below, entry, ferry_crew, idle_home, metal_banked, place, pool, quiet, raiders_near, ratio, ruled, rules, sailing, seen, spare, value, yes)
 
 COMMANDER, BASIC, ADVANCED = ["HwCommander"], ["HwFabs"], ["HwFabs2"]
 ANY = COMMANDER + BASIC + ADVANCED
@@ -374,11 +374,12 @@ class Fabbers:
             trips = [trips[0] + [test] for test in (enemy_ratio(">=", p["won"]), count(HOME_ARMY, "<", p["won_army"], False))]
         elif p["ferry_won"]:   # the enemy has nowhere else to live, so it doesn't matter how many of them die there
             trips.append(self.ruling + [FREE_PLANET, count(ferry_crew(p), ">=", 1, False), pool(FERRIES, ">=", 1)])
-        out = [entry("Ferry", None, 1000, crew, trips, n=p["ferry"], task="TransportToPlanet")]
+        busy = busy_home(p)
+        out = [entry("Ferry", None, 1000, crew, [trip + test for trip in trips for test in busy], n=p["ferry"], task="TransportToPlanet")]
         if p["beach"]:
-            out.append(entry("Beach", None, 1001, ["HwAirFab2"], [self.ruling + [FREE_PLANET, pool(FERRIES, ">=", 1)]], n=p["beach"], task="TransportToPlanet"))
+            out.append(entry("Beach", None, 1001, ["HwAirFab2"], [self.ruling + [FREE_PLANET, pool(FERRIES, ">=", 1)] + test for test in busy], n=p["beach"], task="TransportToPlanet"))
         if p["ferry_safe"]:   # a planet that the enemy holds takes 40 to 50 of them in a game, and each lives for seconds
-            out.append(entry("Ferry Safe", None, 1000, crew, [[SAFE_PLANET] + ready], n=p["ferry"], task="TransportToSafePlanet"))
+            out.append(entry("Ferry Safe", None, 1000, crew, [[SAFE_PLANET] + ready + test for test in busy], n=p["ferry"], task="TransportToSafePlanet"))
         return out
 
     def gas(self):
@@ -394,7 +395,7 @@ class Fabbers:
                   helpers=(0, p["storm_n"] - 1) if p["storm"] else (0, 0)),
             *([entry("Orbit Mine", "BasicMetalExtractor", 1005, crew, [[METAL_SPOT, count("Commander", "<", 1), count(EXTRACTORS, "<", p["orb_mine"])]], sort="FromBuilder",
                      placement=rules("FromBaseCenter", 0))] if p["orb_mine"] else []),
-            entry("Orbit Trip", None, 900, crew, [[SOLID, FREE_BODY] + rest + may for rest in self.not_storming() for may in (
+            entry("Orbit Trip", None, 900, crew, [[SOLID, FREE_BODY] + rest + may for rest in busy_home(p) for may in (
                 [[count(ORBITAL_FABBERS, ">=", 2)], [enemy_ratio(">=", p["quiet"])]] + ([[SAFE_PLANET, count("Commander", ">=", 1)], [SAFE_PLANET, count(GATES, ">=", 1, False)]] if p["orb_lead"] else [])
                 if p["yard"] and p["yard_fab"] >= 2 else [[]])], task="OrbitalFabberMoveToSafePlanet"),
         ]
@@ -418,10 +419,6 @@ class Fabbers:
             entry("Vanguard Trip", None, 1003, crew, [[SOLID, FREE_PLANET, count(BEAMS, ">=", p["laser_go"], False)]], task="OrbitalFabberMoveToPlanet"),
             entry("Orbit Assist", None, 5, crew, [[count(YARDS, ">=", 1)]], n=-1, task="BuilderAssist"),
         ]
-
-    def not_storming(self):
-        """While the army is ready, single orbital fabbers wait for the others, unless only a gas giant is left"""
-        return [[NO_FREE_PLANET], [count(HOME_ARMY, "<", self.p["storm"])]] if self.p["storm"] else [[]]
 
     def storm(self):
         """Several orbital fabbers fly together to the planet where the enemy lives, and raise a teleporter for the army that stands idle at home"""
