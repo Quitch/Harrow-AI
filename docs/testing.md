@@ -2579,6 +2579,21 @@ So `adv_all` brings it 480 s or more sooner on Basilica, and does little on Heml
 
 How it is read (written before its first game): a change goes in if score and lead (extractors and armies at 900 and 1,200 s) are both above zero, one of them by at least one and a half standard errors. For `beach`, `won_top`, and `flak_com`, which act later than that, the score alone counts, by the same margin. The version that comes out plays the Orbital milestone again, and then the counted series if it has 70% or more.
 
+**Result of fe31** (256 games planned and played twice where void, 266 read, against Q-Uber with the same faction): **53%**. By its rule only `deep_first=5` goes in.
+
+| Change | Score | Lead, in standard errors |
+|---|---|---|
+| `adv_all=34` | +1% | 0.0 |
+| `adv_lo=5` | -8% | -1.0 |
+| **`deep_first=5`** | **+11%** | +0.7 |
+| `won_top=300` | +4% | -1.6 |
+| `beach=3` | 0% | -0.5 |
+| Umbrellas and Avengers as Legion has them | **-19%** | **-4.2** |
+| `pw_mex=0.7` | +5% | +1.0 |
+| `flak_com=4` | -1% | -0.4 |
+
+The standard error of a score is 6%. More Umbrellas and Avengers cost the Exiles more than any other setting tried on them.
+
 ### Legion on Orbital maps
 
 l3's Orbital milestone against Q-Uber was stopped after 21 games, because 60% was out of reach: 7 wins and 2 draws, **38%**. At 900 s Harrow has 40 extractors against 32 and the larger land army. But it has 0.1 advanced extractors against 3.0, and 2.3
@@ -3111,6 +3126,15 @@ So four options, all for the base that has the walls of `flag`, which stand wher
 **Anti-nukes stood in the wrong places.** In 14 recorded games of Legion 48 nuclear hits (ten or more buildings gone within 150 of one place between two frames) landed on Harrow, with 1 to 13 enemy launchers standing. An anti-nuke reaches 300. For 42 of the 48 none of Harrow's stood within 300 of the place,
 and for 6 one did. So they work, and the enemy's missiles go to the extractors and power plants that none covers. An interceptor costs 5,000 metal and a missile 30,000, and one anti-nuke makes four interceptors in the time that a launcher needs for a missile.
 So `anti_field=N` builds up to N more over the other bases, each 200 or more from the next.
+
+**Debug games with these options** (Legion against Q-Uber, separate starts, Harrow in the first seat; for finding faults, not counted):
+
+| Games | Version | Result |
+|---|---|---|
+| t9 | `com_stay=1 fort_umb=14 fort_anti=3 fort_gun=6`, to 2,700 s | Lost Demon's Den (1,976 s) and Piratical (1,859 s). Monday Night, Pax, and Zaphod undecided and far ahead, for example 363 extractors to 129. Two void |
+| t10 | `fort_anti=1 anti_field=6 anti_step=15`, and titans by threes | Stopped at 2,200 to 2,400 s: Monday Night 489 extractors to 78, Pax 360 to 94, Gaf 282 to 153. Six titans and 200 to 317 fighters waited at home, because groups of 12 fighters left the pool before there were 48 for the fleet |
+
+All three maps of t10 were lost by 2,400 s in t8. A home that holds also lets the economy grow: by 1,500 s Harrow has spent 909 thousand metal on Pax, and Q-Uber 523.
 
 ### Networks of Harrow's own
 

@@ -97,11 +97,11 @@ class Platoons:
         orbit = {"HarrowBeams": {"units": [row(self.beams, 1, 20)]},
                  "HarrowConvoy": {"units": [row(self.beams, p["laser_go"], 20), row(self.orbital_fighters, 0, 60)]}} if p["yard"] else {}
         if p["sky_titan"] or p["sky_titan_of"]:
-            orbit["HarrowTitanConvoy"] = {"units": [row(self.sky_titans, 1, 4), row(self.beams + " - Titan", 0, 20), row(self.orbital_fighters, 0, 60)]}
+            orbit["HarrowTitanConvoy"] = {"units": [row(self.sky_titans, 1, 4), row(self.beams + " - Titan", 0, 20), row(self.orbital_fighters, 0, 60 if p["titan_fleet"] < 2 else 120)]}
             if p["titan_wing"]:
                 orbit["HarrowSkyWing"] = {"units": [row(self.orbital_fighters, 3, p["titan_wing"])]}
             # it can't shoot at anything in orbit, and one Omega kills it in under a minute. The fighters move with it only in its own group
-            orbit["HarrowSkyTitan"] = {"units": [row(self.sky_titans, 1, 4), *([row(self.orbital_fighters, 0, 60, "Defense")] if p["titan_escort"] else [])]}
+            orbit["HarrowSkyTitan"] = {"units": [row(self.sky_titans, 1, 4), *([row(self.orbital_fighters, 0, 60 if p["titan_fleet"] < 2 else 120, "Defense")] if p["titan_escort"] else [])]}
         return {
             **orbit, **{band: self.host(sizes["band_max"]) for _, band, sizes, _ in self.sizes()}, "HarrowHost": self.host(70), "HarrowHorde": self.host(160),
             "HarrowCrossing": {"units": [
@@ -199,7 +199,7 @@ class Platoons:
             before = [count_all(EXTRACTORS, "<", p["titan_mex"])] + ([count_all(whose, "<", 1)] if whose else [])
             apart = [apart[0] + [test] for test in before] + apart[1:]
             beams.append(form("Sky Wing", "HarrowSkyWing", 229, "OrbitalFighterAttack", [
-                [HERE, *([count_all(whose, ">=", 1)] if whose else []), count_all(EXTRACTORS, ">=", p["titan_mex"]), pool(self.orbital_fighters, ">=", p["titan_escort"] + p["titan_wing"]), no("CanAttackWithPoolUnits", string0=ORBIT)]]))
+                [HERE, *([count_all(whose, ">=", 1)] if whose else []), count_all(EXTRACTORS, ">=", p["titan_mex"]), pool(self.orbital_fighters, ">=", p["titan_escort"] * max(1, p["titan_fleet"]) + p["titan_wing"]), no("CanAttackWithPoolUnits", string0=ORBIT)]]))
         return beams + [form("Sky", "HarrowSky", 230, "OrbitalFighterAttack", [
             [pool(self.orbital_fighters, ">=", 4), *test, no("CanAttackWithPoolUnits", string0=ORBIT)] for test in apart])]
 
