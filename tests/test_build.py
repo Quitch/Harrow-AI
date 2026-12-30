@@ -265,6 +265,15 @@ class Options(unittest.TestCase):
                 for tests in item["build_conditions"]:
                     self.assertTrue(HOME_BASE in tests or count_all(FLAGS, "<", 1) in tests, name)
 
+    def test_the_commander_leaves_its_base_to_help_nobody(self):
+        """A BuilderAssist item has no base of its own, so the test for the base doesn't hold the Commander there"""
+        for stay in ("1", "2"):
+            fabbers = named(make(flag="3", com_stay=stay, com_power="40")[1])
+            helps = [tests for item in fabbers.values() if item.get("task_type") == "BuilderAssist" and "HwCommander" in item["builders"] for tests in item["build_conditions"]]
+            self.assertTrue(helps)
+            self.assertEqual(any(HOME_BASE in tests for tests in helps), stay == "1")
+            self.assertIn(HOME_BASE, fabbers["Flag Power"]["build_conditions"][0])
+
     def test_the_commanders_base_has_an_anti_nuke_for_each_enemy_launcher(self):
         """They count with the extractors too, whichever asks for more"""
         def known(**more):

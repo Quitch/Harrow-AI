@@ -45,7 +45,7 @@ class Fabbers:
         So once the walls stand it works only in the base that has them. The fabbers' part of an entry stays as it is."""
         out = []
         for e in entries:
-            if "HwCommander" not in e.get("builders", []) or e["name"] in ("Harrow Flag", "Harrow Flight"):
+            if "HwCommander" not in e.get("builders", []) or e["name"] in ("Harrow Flag", "Harrow Flag Power", "Harrow Flight"):
                 out.append(e)
                 continue
             fabbers = [b for b in e["builders"] if b != "HwCommander"]
@@ -53,7 +53,10 @@ class Fabbers:
                 e = {"shared_instance_count": "hw-both" + e["name"].replace("Harrow", "").replace(" ", "-").lower(), **e}
             if fabbers:
                 out.append({**e, "builders": fabbers})
-            groups = [g + [where] for g in e["build_conditions"] for where in (count_all(FLAGS, "<", 1), HOME_BASE)]
+            places = [count_all(FLAGS, "<", 1), HOME_BASE]
+            if self.p["com_stay"] > 1 and e.get("task_type") == "BuilderAssist":   # it walks to whatever is under construction anywhere on the planet
+                places.pop()
+            groups = [g + [where] for g in e["build_conditions"] for where in places]
             out.append({**e, "name": e["name"] + (" Self" if fabbers else ""), "builders": COMMANDER, "build_conditions": groups})
         return out
 
@@ -554,6 +557,8 @@ class Fabbers:
                     [HERE, MANY_PLANETS, count_all(FLAGS, "<", 1), count_all(MARKS, "<", 1), sign, place("HwMark")] for sign in known], placement=rules(buffer=4)))
             out.append(entry("Flag", "HwFlag", 1005, ANY, [[HERE, MANY_PLANETS, *signs, count(FLAGS, "<", p["flag"]), place("HwFlag")] for signs in alone],
                              placement=rules(near=("Commander", 60), apart=(FLAGS, 15))))
+            if p["com_power"]:   # below everything else. A Commander without work walks to the base with the most extractors
+                out.append(entry("Flag Power", "HwPower", 4, COMMANDER, [[HOME_BASE, in_base(POWER, "<", p["com_power"]), place("HwPower")]]))
         if p["umb_com"]:   # an orbital laser takes 50 s to kill a Commander, and two Umbrellas take 8 s to kill the laser
             out.append(entry("Umbrella Guard", "HwUmbrella", 902, ANY, [
                 [HERE, *sign, count(UMBRELLAS, "<", p["umb_com"]), place("HwUmbrella")] for sign in self.from_orbit(BEAMS)], n=2, helpers=(1, 3), shared="hw-umb",

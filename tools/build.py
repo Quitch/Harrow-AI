@@ -85,10 +85,10 @@ PARAMS = {
     # titan_fleet: from titan_big extractors on, titans leave only so many at a time, with titan_escort fighters each
     # flag_top: with flag, no more land fighters than that on a planet where the enemy doesn't live
     "titan_fleet": 0, "flag_top": 0,
-    # with flag, for the base that has the walls: com_stay: the Commander works only there. fort_umb, fort_gun, fort_anti: so many Umbrellas, towers, and anti-nukes there,
+    # with flag, for the base that has the walls: com_stay: the Commander works only there (1), and helps nobody either (2), as that has no base. com_power: with nothing else to do it builds power plants there, up to so many. fort_umb, fort_gun, fort_anti: so many Umbrellas, towers, and anti-nukes there,
     # from fort_mex extractors in all on, all the Umbrellas from twice as many. The anti-nukes go by guard_all and anti_step.
     # fort_match: as many anti-nukes there as the enemy has launchers that the AI knows of, this many at most, as its missiles come together
-    "com_stay": 0, "fort_umb": 0, "fort_gun": 0, "fort_anti": 0, "fort_match": 0, "fort_mex": 16,
+    "com_stay": 0, "com_power": 0, "fort_umb": 0, "fort_gun": 0, "fort_anti": 0, "fort_match": 0, "fort_mex": 16,
     # anti_field: so many more anti-nukes over the other bases of a planet where the enemy doesn't live, each 200 from the next, by guard_all and anti_step
     "anti_field": 0,
     # hold_bombs: bombers to keep where no enemy Commander is known, without a quiet home. hold_eyes: scout satellites that stay over such a home
@@ -136,7 +136,7 @@ NEEDED = {
     "quiet": ("rest_army", "rest_fac", "rest_air", "rest_mex", "rest_bank", "quiet_adv", "quiet_fab", "quiet_bombs", "quiet_com", "quiet_mine", "quiet_cannon", "yard", "pads",
               "anti_all"),
     "flag_mex": ("flag_mark",),
-    "flag": ("flag_mex", "flag_mark", "com_stay", "fort_umb", "fort_gun", "fort_anti", "fort_match", "silo_fort", "halley", "cata"),
+    "flag": ("flag_mex", "flag_mark", "com_stay", "com_power", "fort_umb", "fort_gun", "fort_anti", "fort_match", "silo_fort", "halley", "cata"),
     "rest_bank": ("umb_rich", "sky_rich", "cannon_rich", "cannon_crews")}
 FOR_THE_TREE = {"name", "path", "races", "seers", "dbg", "net", "net_go", "net_run", "net_few", "net_aim", "net_mode", "net_com", "rain_aim", "rain_go", "rain_run", "rain_few", "kite_go", "kite_run",
                  "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay", "spots"}
