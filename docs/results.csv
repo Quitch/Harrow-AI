@@ -11134,3 +11134,43 @@ ms-lb15-legion-qUber-legion,lb15@legion,qUber@legion,Turnpike,land,0,win,13.2,12
 ms-lb15-legion-qUber-legion,lb15@legion,qUber@legion,Turnpike,land,1,win,14.0,124761
 ms-lb15-legion-qUber-legion,lb15@legion,qUber@legion,Undergrowth,land,0,win,20.2,124761
 ms-lb15-legion-qUber-legion,lb15@legion,qUber@legion,Undergrowth,land,1,win,16.5,124761
+ct-lb15-legion-qUber-legion,lb15@legion,qUber@legion,Backbone,orbital,0,loss,17.8,124761
+ct-lb15-legion-qUber-legion,lb15@legion,qUber@legion,Backbone,orbital,1,loss,24.5,124761
+ct-lb15-legion-qUber-legion,lb15@legion,qUber@legion,Current,orbital,0,loss,34.4,124761
+ct-lb15-legion-qUber-legion,lb15@legion,qUber@legion,Current,orbital,1,loss,40.3,124761
+ct-lb15-legion-qUber-legion,lb15@legion,qUber@legion,Fulcrum,orbital,0,loss,55.5,124761
+ct-lb15-legion-qUber-legion,lb15@legion,qUber@legion,Fulcrum,orbital,1,draw,60.0,124761
+ct-lb15-legion-qUber-legion,lb15@legion,qUber@legion,PAX Frontier,orbital,0,win,15.7,124761
+ct-lb15-legion-qUber-legion,lb15@legion,qUber@legion,PAX Frontier,orbital,1,win,18.3,124761
+ct-lb15-legion-qUber-legion,lb15@legion,qUber@legion,Riddler,orbital,0,win,14.4,124761
+ct-lb15-legion-qUber-legion,lb15@legion,qUber@legion,Riddler,orbital,1,loss,21.1,124761
+ct-lb15-legion-qUber-legion,lb15@legion,qUber@legion,Shackle,orbital,0,loss,47.1,124761
+ct-lb15-legion-qUber-legion,lb15@legion,qUber@legion,Shackle,orbital,1,win,17.0,124761
+ct-lb15-legion-qUber-legion,lb15@legion,qUber@legion,Snowball,orbital,0,win,15.7,124761
+ct-lb15-legion-qUber-legion,lb15@legion,qUber@legion,Snowball,orbital,1,draw,60.0,124761
+ct-lb15-legion-qUber-legion,lb15@legion,qUber@legion,Tempo,orbital,0,draw,60.0,124761
+ct-lb15-legion-qUber-legion,lb15@legion,qUber@legion,Tempo,orbital,1,win,26.1,124761
+ct-lb15-legion-qUber-legion,lb15@legion,qUber@legion,Trench,orbital,0,loss,46.7,124761
+ct-lb15-legion-qUber-legion,lb15@legion,qUber@legion,Trench,orbital,1,draw,60.0,124761
+ct-lb15-legion-qUber-legion,lb15@legion,qUber@legion,Ulmost,orbital,0,draw,60.0,124761
+ct-lb15-legion-qUber-legion,lb15@legion,qUber@legion,Ulmost,orbital,1,draw,60.0,124761
+ct-lb15-legion-Absurd-legion,lb15@legion,Absurd@legion,Backbone,orbital,0,loss,15.2,124761
+ct-lb15-legion-Absurd-legion,lb15@legion,Absurd@legion,Backbone,orbital,1,loss,16.3,124761
+ct-lb15-legion-Absurd-legion,lb15@legion,Absurd@legion,Current,orbital,0,win,14.2,124761
+ct-lb15-legion-Absurd-legion,lb15@legion,Absurd@legion,Current,orbital,1,loss,30.7,124761
+ct-lb15-legion-Absurd-legion,lb15@legion,Absurd@legion,Fulcrum,orbital,0,void,,124761
+ct-lb15-legion-Absurd-legion,lb15@legion,Absurd@legion,Fulcrum,orbital,1,draw,60.0,124761
+ct-lb15-legion-Absurd-legion,lb15@legion,Absurd@legion,PAX Frontier,orbital,0,loss,17.3,124761
+ct-lb15-legion-Absurd-legion,lb15@legion,Absurd@legion,PAX Frontier,orbital,1,win,16.8,124761
+ct-lb15-legion-Absurd-legion,lb15@legion,Absurd@legion,Riddler,orbital,0,win,18.5,124761
+ct-lb15-legion-Absurd-legion,lb15@legion,Absurd@legion,Riddler,orbital,1,win,15.2,124761
+ct-lb15-legion-Absurd-legion,lb15@legion,Absurd@legion,Shackle,orbital,0,loss,55.4,124761
+ct-lb15-legion-Absurd-legion,lb15@legion,Absurd@legion,Shackle,orbital,1,loss,20.6,124761
+ct-lb15-legion-Absurd-legion,lb15@legion,Absurd@legion,Snowball,orbital,0,draw,60.0,124761
+ct-lb15-legion-Absurd-legion,lb15@legion,Absurd@legion,Snowball,orbital,1,draw,60.0,124761
+ct-lb15-legion-Absurd-legion,lb15@legion,Absurd@legion,Tempo,orbital,0,win,19.1,124761
+ct-lb15-legion-Absurd-legion,lb15@legion,Absurd@legion,Tempo,orbital,1,win,20.1,124761
+ct-lb15-legion-Absurd-legion,lb15@legion,Absurd@legion,Trench,orbital,0,win,16.5,124761
+ct-lb15-legion-Absurd-legion,lb15@legion,Absurd@legion,Trench,orbital,1,win,19.1,124761
+ct-lb15-legion-Absurd-legion,lb15@legion,Absurd@legion,Ulmost,orbital,0,draw,60.0,124761
+ct-lb15-legion-Absurd-legion,lb15@legion,Absurd@legion,Ulmost,orbital,1,draw,60.0,124761
