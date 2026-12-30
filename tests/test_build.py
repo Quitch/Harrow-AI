@@ -6,7 +6,7 @@ import unittest
 import build
 import races
 from conditions import (
-    BOMBERS, CATALYSTS, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS_2, FLAGS, FLAK, HEAVY_WORKS, HOME_ARMY, HOME_BASE, MARKS, ONE_PLANET, ORBITAL_FABBERS, SHIELDS, SILOS, UMBRELLAS, WORKS, count, count_all,
+    BOMBERS, CATALYSTS, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FLAGS, FLAK, HEAVY_WORKS, HOME_ARMY, HOME_BASE, MARKS, ONE_PLANET, ORBITAL_FABBERS, SHIELDS, SILOS, UMBRELLAS, WORKS, count, count_all,
     enemy_commander, enemy_ratio, energy_below, entry, in_base, metal_banked, no, ratio, rules, yes)
 
 ALL = "legion+bugs+exiles"
@@ -349,6 +349,13 @@ class Options(unittest.TestCase):
         self.assertEqual([numbers(fabbers, name, EXTRACTORS) for name in ("Engine Works Tank", "Engine")], [[20], [40]])
         self.assertEqual([numbers(factories, "Engine Crew Tank", types) for types in (EXTRACTORS, FABBERS_2)], [[20, 40], [4, 8]])
         self.assertEqual([numbers(made, name, EXTRACTORS) for made in (make(flag="3", halley="40")[1:3],) for made, name in zip(made, ("Engine Works Tank", "Engine Crew Tank"))], [[40], [40]])
+
+    def test_basic_fabbers_help_where_the_engines_go_up(self):
+        without, with_it = (named(make(flag="3", halley="40", halley_works="20", halley_hands=value)[2]) for value in ("0", "14"))
+        self.assertFalse([name for name in without if name.startswith("Engine Hands")])
+        for tests in with_it["Engine Hands Tank"]["build_conditions"]:
+            for needed in (yes("PlanetCanBeUsedAsKineticWeapon"), no("HaveThrustToMovePlanet"), count_all(EXTRACTORS, ">=", 20), count(FABBERS, "<", 14)):
+                self.assertIn(needed, tests)
 
     def test_more_launchers_with_a_larger_economy(self):
         many = named(make(silo="2", silo_mex="60", silo_step="40", quiet="0")[1])["Silo"]["build_conditions"]
@@ -850,6 +857,25 @@ class Factions(unittest.TestCase):
         self.assertIn("Lg Mine Quiet", named(with_it[1]))
         self.assertNotIn("Lg Mine Quiet", named(without[1]))
         self.assertIn("Bg Mine Quiet", named(without[1]))
+
+    def test_orbital_fighters_go_where_they_are_asked_for(self):
+        """A transport that hangs over a planet keeps the base there on alert. As many fighters stay as leave"""
+        platoons, templates = make(races=ALL, sky_go="4")[3:]
+        entry = named(platoons)["Sky Crossing"]
+        self.assertEqual(entry["task_type"], "TransferOrbitalToPlanet")
+        self.assertEqual([test.get("value0") for test in entry["build_conditions"][0]], [None, 4, 8])
+        self.assertEqual(templates["HarrowSkyBand"]["units"][0]["max_count"], 4)
+        self.assertNotIn("Sky Crossing", named(make(races=ALL)[3]))
+
+    def test_only_the_home_of_the_commander_rests(self):
+        """The enemy's whole army comes to the planet in between, so land units and their factories have no cap there"""
+        away = {"test_type": "UnitCountOnPlanet", "unit_type_string0": "Commander", "compare0": "<", "value0": 1}
+        free = lambda entry: [group for group in entry["build_conditions"] if any(away.items() <= test.items() for test in group)]
+        without, with_it = (make(races="legion", **{"legion.quiet": "0.15", "legion.rest_out": value}) for value in ("0", "1"))
+        for part, name in ((2, "Lg Ant"), (2, "Lg Leveler"), (1, "Lg Tank Works")):
+            with self.subTest(name):
+                self.assertFalse(free(named(without[part])[name]))
+                self.assertTrue(free(named(with_it[part])[name]))
 
 
 class Command(unittest.TestCase):

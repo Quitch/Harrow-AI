@@ -148,6 +148,7 @@ ADVANCED_SPOT = yes("CanFindMetalSpotToBuildAdvanced")
 UNREACHED_SPOT = yes("BaseHasEmptyMetalSpotForBasic")
 FULL_PLANET, ROOM_LEFT = yes("UnableToExpand"), no("UnableToExpand")
 HERE = count("Commander", ">=", 1)
+AWAY = count("Commander", "<", 1)
 ENEMY_HERE, NO_ENEMY_HERE = yes("EnemySurfacePresenceOnPlanet"), no("EnemySurfacePresenceOnPlanet")
 FREE_PLANET, NO_FREE_PLANET = yes("PlanetWithoutPresence"), no("PlanetWithoutPresence")
 SAFE_PLANET = yes("SafePlanetWithoutPresence")   # not one where an army was seen and that we have not looked at for minutes
@@ -192,7 +193,7 @@ def ruled(p):
 
 def launch_site():
     """A planet that engines can move, with neither Commander on it, and still without the thrust"""
-    here = [yes("PlanetCanBeUsedAsKineticWeapon"), no("HaveThrustToMovePlanet"), enemy_commander("<="), count("Commander", "<", 1)]
+    here = [yes("PlanetCanBeUsedAsKineticWeapon"), no("HaveThrustToMovePlanet"), enemy_commander("<="), AWAY]
     return [here + [count_all(ENGINES, "<", 1, True)], here + [count(ENGINES, ">=", 1)]]   # one planet at a time
 
 

@@ -3283,6 +3283,64 @@ The rule for crossing asks for 1.5 land units for each extractor at home (`cross
 - The walls came at 723 and 782 s on EVAK and at 931 and 1,231 s on Scarred Sands, by `AloneOnPlanet`, with Q-Uber still landing there. Both games on Scarred Sands were lost from a lead of 38 to 27 and 44 to 31 extractors: a home with walls builds fewer land units, and 36 Umbrellas.
 - So where the storage stands, `AloneOnPlanet` no longer counts, and `flag_won` asks for 80 extractors in all and an enemy army of less than 0.35 of ours. In fl13 the games that Legion won ended with a median of 53 extractors, and the draws had 92 at 1,500 s.
 
+**Series sep4: the first 17 minutes again, with the walls in one place** (2026-12-30; base `lb16w` with `flag_won=80`, the seven maps with separate starts, 16 versions, 112 games to 1,020 s, no game decided). Again none of the eight reaches 1.5 standard errors in the lead, so none goes in:
+
+| Change | Settings | Lead | sep3 | Both |
+|---|---|---|---|---|
+| The home army leaves in groups of eight | `cross_off=8` | +1.4 | | |
+| Fewer fighters in orbit | `sky=12` | +0.9 | | |
+| One radar less | `radar_mex=99` | +0.7 | | |
+| Umbrellas at the walls later | `fort_mex=36` | +0.5 | +1.1 | +1.1 |
+| A larger guard at home | `rest_army=40 rest_mex=1.5` | +0.3 | +0.5 | +0.6 |
+| Fewer Umbrellas at the walls | `fort_umb=6` | +0.1 | | |
+| Ten factories in a quiet home, not five | `rest_fac=10` | +0.1 | | |
+| Advanced extractors first | `deep_first=5` | -0.8 | +0.3 | -0.4 |
+
+(In standard errors.) In the 112 games Harrow has 0.96 times Q-Uber's extractor income at 1,000 s and 1.5 times its land army. So the first 17 minutes are even, 224 games have found nothing that changes it, and no more series are played on them. What is left are whole games.
+
+**Where the metal goes in whole games** (the 14 of `lb16w`, metal a second; missiles as if every launcher that stands loads):
+
+| | Harrow makes | builds | interceptors | missiles | Q-Uber makes | builds | missiles |
+|---|---|---|---|---|---|---|---|
+| 900 to 1,100 s | 658 | 599 | 21 | 0 | 734 | 639 | 70 |
+| 1,300 to 1,500 s | 1,228 | 1,056 | 150 | 267 | 1,114 | 940 | 170 |
+| 1,900 to 2,100 s | 1,870 | 912 | 72 | 894 | 1,637 | 1,254 | 478 |
+| 2,300 to 2,500 s | 2,078 | 1,081 | 101 | 846 | 1,653 | 1,254 | 604 |
+
+From 1,300 s on Harrow makes more, and from 1,500 s on it builds less than Q-Uber, because up to half of its metal goes into missiles that won none of these games.
+
+**An engine moon in detail** (`lb16za` on Piratical, recorded in the client on 2026-12-30). The transport lands on Clew at 341 s. The advanced air factory is begun at 429 s and has made the first advanced fabber by 615 s, and then one every 85 s, though its own arm needs 48 s for one. The three engines are begun at 847, 1,093, and 1,215 s.
+From 850 to 1,050 s about 200 of Harrow's 530 metal a second went into the first engine, and in the same time it began an anti-nuke at home, which takes 35,600 with its interceptors: nearly an engine. So a planet engine is slow because it has to share.
+
+**Harrow holds the planet in between and doesn't get to the enemy** (`lb16za` on Demon's Den, the same day). At 1,297 s it had 350 land units there against Q-Uber's 34, and 34 extractors against 8. No engine was begun on Hell Raiser, where nine fabbers stood without work from 760 s on.
+
+- **An enemy transport shuts a small moon.** One of Q-Uber's hung there from before 457 s to the end, close to the ground. Once Harrow's own base had grown towards it the base was on alert, and then the AI gives its ordinary fabbers nothing to build. In 24 recordings an enemy unit is in orbit over Harrow's other planets for 40 to 100% of the time.
+  On the small moons Harrow's fabbers have no work for 82 to 100% of that time, and on larger planets for about half of it, the same with and without an enemy above. Umbrellas at 345 and more from the transport didn't shoot it down, and orbital fighters reach only 200.
+- **The land units were too few before that.** Of `OtherPlanetCanReceiveLandUnitAssistance` nearly every check failed in the logged games, because Harrow's own threat on the other planet outweighs what it has seen of the enemy there. So `cross_off` sends little.
+
+**New settings.** All are off by default:
+
+- `rest_out=1`: only the planet of the Commander rests (`quiet`). On the other planets land units and factories have no cap, as the enemy's whole army comes to the one in between.
+- `sky_go=N`: orbital fighters go to a planet that asks for them, N at a time, while as many stay. Without it 40 to 57 of them stood idle at home. On Demon's Den Harrow lost 71 with it, and Q-Uber 72.
+- `halley_hands=N`: so many basic fabbers where the engines go. One spends 10 to 13 metal a second for 150 to 225, an advanced one 50 to 70 for 2,000 to 2,400.
+
+**Series sha and fe33: whole games on both kinds of start, written before their first game** (2026-12-30). Legion against Q-Uber, 16 versions each, a draw at 45 minutes. The base of both is `lb17`: `lb16w` with `flag_won=80`.
+
+| sha: `space`, shared starts, 128 games | fe33: the seven maps with separate starts, 112 games |
+|---|---|
+| `quiet`: `quiet=0` | `silo`: `silo=0` |
+| `ferry`: `ferry_air=0 ferry_land=0` | `anti`: `guard_all=150` |
+| `eyes`: `eyes_land=0` | `early`: `halley=28 halley_works=14 cata=35 cata_deep=4` |
+| `silo`: `silo=0` | `hands`: `halley_hands=14` |
+| `anti`: `guard_all=150` | `out`: `rest_out=1` |
+| `won`: `flag_won=0` | `sky`: `sky_go=4` |
+| `early`: as in fe33 | `off`: `cross_off=8` |
+| `laser`: `lasers=40 yard_max=6 yard_fab=3` | `army`: `rest_army=40 rest_mex=1.5 rest_fac=10` |
+
+- sha takes `lb17` apart: six of its changes are what `lb17` has and `lb15` hasn't, turned back one by one. In fl12 and fl13 the games with `lb15`'s two changes stood at 77% (64 games, chosen afterwards), and that is the mark to hold.
+- The score decides, the lead is reported. 1.5 standard errors or more above zero: in. Between 0.5 and 1.5: played again from the other seats and read together. Below: out.
+- `silo`, `anti`, and `early` are in both. They are read with the weights of the gate, 36 games with shared starts and 28 with separate ones.
+
 ### Networks of Harrow's own
 
 The game asks a neural network when a group of land units, bombers, or fighters may attack, when it turns back, and what it goes for. A tree without a `neural_networks` folder gets the game's own three. `net=1` gives Harrow three of its own ([nets.py](../tools/nets.py)). They aren't trained: each is one comparison, how strong a group is

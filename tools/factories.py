@@ -1,6 +1,6 @@
 """What the factories build"""
 from conditions import (
-    AIR_FABBERS, AIR_FABBERS_2, BEAMS, BOMBERS, CATALYSTS, DEEP_EXTRACTORS, ENEMY_HERE, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, HEAVY_WORKS, HERE, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, ONE_PLANET,
+    AIR_FABBERS, AIR_FABBERS_2, AWAY, BEAMS, BOMBERS, CATALYSTS, DEEP_EXTRACTORS, ENEMY_HERE, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, HEAVY_WORKS, HERE, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, ONE_PLANET,
     NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, PADS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, SILOS, SKY_TITANS, UNREACHED_SPOT, WARSHIPS, always, awake, calm_start, count, count_all, elsewhere, here, enemy_ratio, entry, ferry_crew, engine_crews, launch_site, quiet, ratio, ruled, sailing, sailing_time, seen, spare, weapon_site, yes)
 
 BOT, TANK, AIR, SHIP = ["BasicBotFactory"], ["BasicVehicleFactory"], ["BasicAirFactory"], ["BasicNavalFactory"]
@@ -121,6 +121,9 @@ class Factories:
             *([make("Engine Crew " + kind, unit, 530, works, [
                 [*site, elsewhere(self.p), count_all(EXTRACTORS, ">=", mex), count(FABBERS_2, "<", most)] for site in launch_site() for mex, most in engine_crews(self.p)], n=2)
                for kind, unit, works in [("Tank", "HwTankFab2", TANK_2), ("Bot", "HwBotFab2", BOT_2)] + ([("Air", "HwAirFab2", AIR_2)] if self.p["ferry_air"] else [])] if self.p["halley"] else []),
+            *([make("Engine Hands " + kind, unit, 530, works, [
+                [*site, elsewhere(self.p), count_all(EXTRACTORS, ">=", self.p["halley_works"] or self.p["halley"]), count(FABBERS, "<", self.p["halley_hands"])] for site in launch_site()], n=2)
+               for kind, unit, works in (("Tank", "HwTankFab", TANK), ("Bot", "HwBotFab", BOT), ("Air", "HwAirFab", AIR))] if self.p["halley"] and self.p["halley_hands"] else []),
             *([make("Catalyst Crew " + kind, unit, 530, works, [weapon_site(self.p) + [count(FABBERS_2, "<", self.p["cata_crew"])]], n=2)
                for kind, unit, works in (("Tank", "HwTankFab2", TANK_2), ("Bot", "HwBotFab2", BOT_2))] if self.p["cata"] and self.p["cata_crew"] else []),
         ]
@@ -136,6 +139,8 @@ class Factories:
         reasons = [[test] for test in (*awake(p), count(HOME_ARMY, "<", p["rest_army"], False), yes("OtherPlanetCanReceiveLandUnitAssistance"))]
         if p["rest_mex"]:   # the enemy's army comes through a gate or by unit cannon in the end, so the guard grows with what it guards
             reasons.append([ratio(HOME_ARMY, EXTRACTORS, "<", p["rest_mex"])])
+        if p["rest_out"]:   # the enemy's whole army comes to the planet in between, and only what stands there meets it
+            reasons.append([AWAY])
         if p["rest_bank"]:   # in a long game the caps would leave more than half of the metal unused
             groups = [g + [count(HOME_ARMY, "<", p["rest_top"], False)] for g in groups]   # thousands wait there and only slow the game
         reasons += [spare(p)] if p["rest_bank"] else []

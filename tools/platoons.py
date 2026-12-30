@@ -1,10 +1,9 @@
 """Which groups the units form, and what each group does"""
 from conditions import (
-    CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, GATES, HERE, MANY_PLANETS, NO_ENEMY_HERE, PADS, SILOS, WORKS, check, count, count_all, elsewhere, enemy_commander, enemy_ratio, no, pool, ratio, value, yes)
+    AWAY, CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, GATES, HERE, MANY_PLANETS, NO_ENEMY_HERE, PADS, SILOS, WORKS, check, count, count_all, elsewhere, enemy_commander, enemy_ratio, no, pool, ratio, value, yes)
 from races import RACES
 
 SURFACE, SKY, ORBIT = "WL_AnySurface", "WL_Air", "WL_Orbital"
-NO_COMMANDER = count("Commander", "<", 1)
 ON_THE_GROUND = "Structure & (Economy | Factory | Teleporter) - Orbital | Fabber & Mobile - Orbital"   # what gives an attack from orbit its rally point
 ASKED = "OtherPlanetCanReceiveLandUnitAssistance"
 
@@ -94,6 +93,8 @@ class Platoons:
             one["HarrowProwl"] = row(self.prowlers, p["prowl_n"], p["prowl_n"])
         if p["rovers"] or p["rovers_of"]:
             one["HarrowRovers"] = row(self.rovers, p["rover_n"], p["rover_n"] + 2)
+        if p["sky_go"]:
+            one["HarrowSkyBand"] = row(self.orbital_fighters, 1, p["sky_go"])
         orbit = {"HarrowBeams": {"units": [row(self.beams, 1, 20)]},
                  "HarrowConvoy": {"units": [row(self.beams, p["laser_go"], 20), row(self.orbital_fighters, 0, 60)]}} if p["yard"] else {}
         if p["sky_titan"] or p["sky_titan_of"]:
@@ -177,7 +178,7 @@ class Platoons:
             form("Convoy", "HarrowConvoy", 345, "TransferOrbitalToPlanet", [
                 [enemy_commander("<="), yes("OtherPlanetNeedsOrbitalUnitAssistance"), pool(self.beams, ">=", p["laser_go"])]]),
             form("Beams", "HarrowBeams", 340, "OrbitalLaserAttack", [
-                [pool(self.beams, ">=", 1), NO_COMMANDER], [pool(self.beams, ">=", 1), ENEMY_HERE, enemy_ratio(">=", p["laser_home"])]])] if p["yard"] else []
+                [pool(self.beams, ">=", 1), AWAY], [pool(self.beams, ">=", 1), ENEMY_HERE, enemy_ratio(">=", p["laser_home"])]])] if p["yard"] else []
         if p["sky_titan"] or p["sky_titan_of"]:
             some = pool(self.sky_titans, ">=", 1)
             ready = [[some, pool(self.orbital_fighters, ">=", p["titan_escort"])] if p["titan_escort"] else [some]]
@@ -187,13 +188,17 @@ class Platoons:
                 ready = [test + [count_all(EXTRACTORS, "<", p["titan_big"])] for test in ready] + [
                     [pool(self.sky_titans, ">=", p["titan_fleet"]), pool(self.orbital_fighters, ">=", p["titan_fleet"] * p["titan_escort"])]]
             beams += [form("Titan Convoy", "HarrowTitanConvoy", 347, "TransferOrbitalToPlanet", [[elsewhere(p, True), yes("OtherPlanetNeedsOrbitalUnitAssistance"), *test] for test in ready]),
-                      form("Sky Titan", "HarrowSkyTitan", 341, "OrbitalLaserAttack", [[some, NO_COMMANDER], [some, ENEMY_HERE]])]
+                      form("Sky Titan", "HarrowSkyTitan", 341, "OrbitalLaserAttack", [[some, AWAY], [some, ENEMY_HERE]])]
             if p["titan_roam"]:
                 alone = [count(ON_THE_GROUND, "<", 1, False)] if p["titan_roam"] == 1 else []
-                beams.append(form("Titan Roam", "HarrowSkyTitan", 342, "Scout", [[some, NO_COMMANDER] + alone]))
+                beams.append(form("Titan Roam", "HarrowSkyTitan", 342, "Scout", [[some, AWAY] + alone]))
+        if p["sky_go"]:   # one enemy transport that hangs over a planet keeps the base there on alert, and then its fabbers get no work
+            beams += [form("Sky Crossing", "HarrowSkyBand", 346, "TransferOrbitalToPlanet", [
+                          [yes("OtherPlanetNeedsOrbitalUnitAssistance"), pool(self.orbital_fighters, ">=", p["sky_go"]), count(self.orbital_fighters, ">=", 2 * p["sky_go"], False)]], n=1),
+                      form("Sky Away", "HarrowSkyBand", 231, "Scout", [[AWAY, pool(self.orbital_fighters, ">=", 1)]])]   # an attack needs a rally point, and a base on alert has none
         # the attack test passes for a few seconds a minute, even with the enemy's fighters over the planet all the time, and the group waits in the pool
         titans = p["sky_titan"] or p["sky_titan_of"]
-        apart = [[count_all(self.sky_titans, "<", 1, True)], [NO_COMMANDER]] if titans else [[]]   # fighters in a group of their own don't go with a titan
+        apart = [[count_all(self.sky_titans, "<", 1, True)], [AWAY]] if titans else [[]]   # fighters in a group of their own don't go with a titan
         if titans and p["titan_wing"]:   # between two titans such a group would take every fighter at home
             whose = commander_of(p["sky_titan_of"]) if p["sky_titan_of"] else None
             before = [count_all(EXTRACTORS, "<", p["titan_mex"])] + ([count_all(whose, "<", 1)] if whose else [])
@@ -214,15 +219,15 @@ class Platoons:
         one = pool(self.eyes, ">=", 1)
         return [
             form("Far Eye", "HarrowArkyd", 330, "TransferReconToPlanet", [[yes("OtherPlanetNeedsReconAssistance"), one]], n=1),
-            form("Sky Eye", "HarrowArkyd", 205, "OrbitalRecon", [[one, yes("ThisPlanetNeedsReconAssistance")], [one, NO_COMMANDER]]),
+            form("Sky Eye", "HarrowArkyd", 205, "OrbitalRecon", [[one, yes("ThisPlanetNeedsReconAssistance")], [one, AWAY]]),
         ]
 
     def away(self):
         """Where the Commander isn't, nothing may have scouted the enemy yet, so these don't ask whether one has been seen"""
         return [group for end, small, sizes, whose in self.sizes() for group in (
-            form("Away Host" + end, "HarrowHost", 285, "LandAttack", [[*whose, NO_COMMANDER, pool(self.army, ">=", sizes["att_mid"]), self.can_attack]], layers=[SURFACE]),
+            form("Away Host" + end, "HarrowHost", 285, "LandAttack", [[*whose, AWAY, pool(self.army, ">=", sizes["att_mid"]), self.can_attack]], layers=[SURFACE]),
             form("Away Band" + end, small, 284, "LandAttack", [
-                [*whose, NO_COMMANDER, NO_ENEMY_HERE, pool(self.army, ">=", self.p["away_n"]), self.can_attack]], n=3, layers=[SURFACE]))]
+                [*whose, AWAY, NO_ENEMY_HERE, pool(self.army, ">=", self.p["away_n"]), self.can_attack]], n=3, layers=[SURFACE]))]
 
     def inward(self, *groups, quiet=False):
         """A planet with a request of its own sees only one from a planet that matters more: first where our Commander is outgunned, then where the enemy's is.

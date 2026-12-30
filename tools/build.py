@@ -72,6 +72,8 @@ PARAMS = {
     # other planets and orbit. ferry_air: transports carry air fabbers (1), these and the land fabbers (2), or land fabbers only where the enemy was seen on the home planet (3). One with a land fabber aboard never unloads over water, and then no other
     # goes to that planet. ferry_land: with ferry_air=3, land fabbers may board anywhere up to so many extractors in all, as they are ready first
     "ferry": 4, "ferry_land": 0, "ferry_safe": 80, "ferry_tank": 1, "ferry_types": "Tank", "ferry_air": 0, "ferry_fab": 3, "pad_soon": 6, "pad_pri": 871, "pad_sf": 2, "pad_mex": 20, "pad_fac": 4, "pad_back": 1, "crowd": 1, "crowd_fac": 3,
+    # sky_go: orbital fighters go in groups of so many to a planet that asks for them, while as many stay
+    "sky_go": 0,
     "gas": 8, "gas_mex": 24, "gas_fac": 8, "gate_any": 2, "gate_mex": 8, "gate_first": 1, "gate_pri": 985, "gate_help": 4, "sky": 48,
     # orb_lead: an orbital fabber settles other planets, orb_n of them at a time, ahead of the transports (1), or after the first one (2). With ferry=0 there are
     # no transports. orb_mine: it builds basic extractors there up to that number before it goes on
@@ -100,6 +102,8 @@ PARAMS = {
     # a quiet home, where the enemy lives on another planet: what the army leaves goes into orbit. Off while quiet is 0
     "quiet": 0.15, "quiet_army": 6, "quiet_mex": 6, "rest_army": 15, "rest_fac": 5, "rest_air": 1, "quiet_adv": 12, "quiet_fab": 36,
     "rest_mex": 0.6, "rest_bank": 0.4, "mine_up": 60, "rest_top": 800, "umb_rich": 16, "sky_rich": 120, "cannon_rich": 40, "cannon_crews": 3, "rich_mex": 40, "umb_mex": 16, "quiet_fab_r": 0.8, "quiet_bombs": 14, "rain_home": 6, "quiet_hands": 4, "quiet_com": 10, "quiet_com_hi": 30, "quiet_mine": 14, "far_mine": 16,
+    # rest_out: only the Commander's own planet rests
+    "rest_out": 0,
     "yard": 1, "yard_mex": 40, "yard_fab": 3, "lasers": 40, "laser_go": 10, "laser_home": 1.0, "escort": 3.0,
     "yard_max": 6, "yard_bank": 0.2, "pads": 3,
     # unit cannons at a quiet home, and what they fire: slam, spark, or dox
@@ -117,12 +121,12 @@ PARAMS = {
     "silo": 0, "silo_mex": 60, "silo_n": 2, "silo_of": "", "silo_deep": 0, "salvo": 0, "silo_eyes": 0, "silo_step": 0, "silo_fort": 0, "silo_help": 4, "silo_bank": 0, "guard_all": 0,
     # halley: from so many extractors on, planet engines on a planet that has neither Commander, where the enemy lives elsewhere. With enough of them the AI flies the
     # planet into the one where the enemy's Commander and economy are worth most. halley_crew: advanced fabbers there. halley_works: the advanced
-    # factory there, and half of the crew, from so many extractors on. halley_guard: so many anti-nukes there once the first is under way
+    # factory there, and half of the crew, from so many extractors on. halley_hands: so many basic fabbers there from then on, which help. halley_guard: so many anti-nukes there once the first is under way
     # and the enemy has a launcher. cata: from so many extractors on, Catalysts
     # on a metal planet, whose weapon the AI fires in the same way, and cata_deep advanced ones, as Catalysts take every advanced fabber at home.
     # cata_crew: so many advanced fabbers there
     # doom_eyes: scout satellites once either stands, as the AI has to know the target (flag). No launcher is started while either stands or is under way
-    "halley": 0, "halley_crew": 6, "halley_works": 0, "halley_guard": 0, "cata": 0, "cata_deep": 0, "cata_crew": 0, "doom_eyes": 4,
+    "halley": 0, "halley_crew": 6, "halley_works": 0, "halley_hands": 0, "halley_guard": 0, "cata": 0, "cata_deep": 0, "cata_crew": 0, "doom_eyes": 4,
     # ferry_won: where the land is won, so many land fabbers are kept for the transports, and these go to an enemy's planet too
     # army_top: no more land fighters on a planet from so many on. At the engine's limit of 4,000 mobile units no fabbers or transports are built either
     # won_top: the same where the land is won, as those left idle there cost what launchers and extractors need
@@ -139,7 +143,7 @@ PARAMS = {
 # an option, and those that are off without it. The order matters: quiet turns rest_bank off, and that turns off what spends the banked metal
 NEEDED = {
     "races": ("eye_wing",),   # only the Bugs can have a base without scouts
-    "quiet": ("rest_army", "rest_fac", "rest_air", "rest_mex", "rest_bank", "quiet_adv", "quiet_fab", "quiet_bombs", "quiet_com", "quiet_mine", "quiet_cannon", "yard", "pads",
+    "quiet": ("rest_army", "rest_fac", "rest_air", "rest_mex", "rest_bank", "rest_out", "quiet_adv", "quiet_fab", "quiet_bombs", "quiet_com", "quiet_mine", "quiet_cannon", "yard", "pads",
               "anti_all"),
     "flag_mex": ("flag_mark",),
     "flag_mark": ("flag_won",),

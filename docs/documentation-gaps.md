@@ -614,3 +614,12 @@ Q-Uber, with a cap of 3,000 by `tier-inventory.md`, stops the same way: 25 of it
 
 - `AloneOnPlanet` can also be true before anything has been scouted (the developers, 2026-12-27). In these games it wasn't before 247 s.
 - What it means for an author: a missing Commander proves nothing after some minutes. `AloneOnPlanet` tells the two apart, but it goes off with every visitor. Harrow builds a wall when it's true, and its other entries count walls.
+
+### G65. An enemy transport that hangs over a small planet keeps the base there on alert
+
+- Docs: a transport can stop above water or lava with its fabber aboard, and shuts the planet to its own side. What it does to the other side isn't there.
+- Seen on 2026-12-30, build 124761, in a recorded game on Demon's Den (Harrow against Q-Uber as Legion): one of Q-Uber's hung over Hell Raiser at a radius of about 279, near the ground, from before 457 s to the end at 1,297 s. The AI's `AntiSurface` threat for it is 1, and 5 with a second unit there.
+- Any `AntiSurface` above zero inside a base's outer radius puts the base on alert, and a base on alert gives ordinary fabbers no builds. On that moon nine of Harrow's fabbers had no work from 760 s on, once the base had grown to about 343 from the transport.
+- Orbital fighters fly at a radius of about 650 there and reach 200, so they pass above it. Umbrellas (range 350) at 345 and more from it didn't shoot it down in 300 s and more. Whether a closer one does wasn't tried.
+- That planet's rally points stay (0,0,0) while it's on alert, so an orbital attack task doesn't start there.
+- What it means for an author: a base on a small moon that is needed late needs its defences before that, or an entry that a base on alert still builds. Which entries those are isn't known.
