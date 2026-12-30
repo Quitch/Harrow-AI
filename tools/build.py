@@ -77,8 +77,9 @@ PARAMS = {
     # orbital fighters at least, in one group. From titan_big extractors on, two crews build. titan_wing: fighters in each group that guards the home from titan_mex extractors on, where the rest wait for the titan.
     # ferry_until: with so many extractors no more transports leave a planet without the enemy Commander. One that hangs over the enemy's planet holds it, and the trip needs a free one.
     # titan_pair: so many titans leave without fighters too. flag: walls that say that the enemy lives on another planet
+    # flag_mex: they're built from so many extractors here on too, where the AI knows of no enemy Commander and no extractor, power plant, or factory of the enemy's on this planet
     # titan_roam: the attack from orbit hovers without a thing of ours on the ground, so the titan flies about as a scout while there is none (1), or always (2)
-    "sky_titan": 0, "titan_mex": 30, "titan_crew": 6, "titan_pads": 2, "titan_mines": 3, "titan_escort": 16, "titan_big": 90, "titan_wing": 0, "ferry_until": 0, "titan_pair": 0, "titan_roam": 0, "flag": 0,
+    "sky_titan": 0, "titan_mex": 30, "titan_crew": 6, "titan_pads": 2, "titan_mines": 3, "titan_escort": 16, "titan_big": 90, "titan_wing": 0, "ferry_until": 0, "titan_pair": 0, "titan_roam": 0, "flag": 0, "flag_mex": 0,
     # titan_fleet: from titan_big extractors on, titans leave only so many at a time, with titan_escort fighters each
     # flag_top: with flag, no more land fighters than that on a planet where the enemy doesn't live
     "titan_fleet": 0, "flag_top": 0,
@@ -107,11 +108,12 @@ PARAMS = {
     # silo_step: two more launchers for so many extractors above silo_mex, five times at most. silo_fort: launchers in the base with the walls and nowhere else (flag)
     "silo": 0, "silo_mex": 60, "silo_n": 2, "silo_of": "", "silo_deep": 0, "salvo": 0, "silo_eyes": 0, "silo_step": 0, "silo_fort": 0, "guard_all": 0,
     # halley: from so many extractors on, planet engines on a planet that has neither Commander, where the enemy lives elsewhere. With enough of them the AI flies the
-    # planet into the one where the enemy's Commander and economy are worth most. halley_crew: advanced fabbers there. halley_guard: so many anti-nukes there once the first is under way
+    # planet into the one where the enemy's Commander and economy are worth most. halley_crew: advanced fabbers there. halley_works: the advanced
+    # factory there, and half of the crew, from so many extractors on. halley_guard: so many anti-nukes there once the first is under way
     # and the enemy has a launcher. cata: from so many extractors on, Catalysts
     # on a metal planet, whose weapon the AI fires in the same way, and cata_deep advanced ones, as Catalysts take every advanced fabber at home
     # doom_eyes: scout satellites once either stands, as the AI has to know the target (flag). No launcher is started while either stands or is under way
-    "halley": 0, "halley_crew": 6, "halley_guard": 0, "cata": 0, "cata_deep": 0, "doom_eyes": 4,
+    "halley": 0, "halley_crew": 6, "halley_works": 0, "halley_guard": 0, "cata": 0, "cata_deep": 0, "doom_eyes": 4,
     # ferry_won: where the land is won, so many land fabbers are kept for the transports, and these go to an enemy's planet too
     # army_top: no more land fighters on a planet from so many on. At the engine's limit of 4,000 mobile units no fabbers or transports are built either
     # won_top: the same where the land is won, as those left idle there cost what launchers and extractors need
@@ -130,7 +132,7 @@ NEEDED = {
     "races": ("eye_wing",),   # only the Bugs can have a base without scouts
     "quiet": ("rest_army", "rest_fac", "rest_air", "rest_mex", "rest_bank", "quiet_adv", "quiet_fab", "quiet_bombs", "quiet_com", "quiet_mine", "quiet_cannon", "yard", "pads",
               "anti_all"),
-    "flag": ("com_stay", "fort_umb", "fort_gun", "fort_anti", "fort_match", "silo_fort", "halley", "cata"),
+    "flag": ("flag_mex", "com_stay", "fort_umb", "fort_gun", "fort_anti", "fort_match", "silo_fort", "halley", "cata"),
     "rest_bank": ("umb_rich", "sky_rich", "cannon_rich", "cannon_crews")}
 FOR_THE_TREE = {"name", "path", "races", "seers", "dbg", "net", "net_go", "net_run", "net_few", "net_aim", "net_mode", "net_com", "rain_aim", "rain_go", "rain_run", "rain_few", "kite_go", "kite_run",
                  "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay", "spots"}

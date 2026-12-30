@@ -6,7 +6,7 @@ import unittest
 import build
 import races
 from conditions import (
-    BOMBERS, CATALYSTS, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FLAGS, FLAK, HEAVY_WORKS, HOME_ARMY, HOME_BASE, ONE_PLANET, ORBITAL_FABBERS, SHIELDS, SILOS, UMBRELLAS, WORKS, count, count_all,
+    BOMBERS, CATALYSTS, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS_2, FLAGS, FLAK, HEAVY_WORKS, HOME_ARMY, HOME_BASE, ONE_PLANET, ORBITAL_FABBERS, SHIELDS, SILOS, UMBRELLAS, WORKS, count, count_all,
     enemy_commander, enemy_ratio, entry, in_base, metal_banked, no, ratio, rules, yes)
 
 ALL = "legion+bugs+exiles"
@@ -231,6 +231,10 @@ class Options(unittest.TestCase):
         self.assertIn(flag["to_build"], units)
         self.assertIn(yes("AloneOnPlanet"), flag["build_conditions"][0])
         nobody = enemy_commander("<=")
+        self.assertEqual(len(flag["build_conditions"]), 1)
+        late = named(make(flag="3", flag_mex="20")[1])["Flag"]["build_conditions"][1]
+        self.assertTrue(nobody in late and count(EXTRACTORS, ">=", 20) in late)
+        self.assertIn("EconomyProduction", [t.get("string0") for t in late])
         own = [e for e in fabbers + factories if e["name"].startswith("Harrow Lg ")]
         self.assertFalse([e["name"] for e in own for tests in e["build_conditions"] if nobody in tests or enemy_commander() in tests])
         self.assertTrue([e for e in fabbers for tests in e["build_conditions"] if nobody in tests])
@@ -282,6 +286,15 @@ class Options(unittest.TestCase):
         self.assertIn("Lg Engine Crew Tank", factories)
         for tests in fabbers["Lg Silo"]["build_conditions"]:   # its metal goes to the engines
             self.assertEqual(len([t for t in tests if t in (count_all(ENGINES, "<", 1, True), count_all(CATALYSTS, "<", 1, True))]), 2)
+
+    def test_the_works_for_the_engines_can_come_before_the_engines(self):
+        """With half of the crew"""
+        def numbers(entries, name, types):
+            return sorted({t["value0"] for tests in named(entries)[name]["build_conditions"] for t in tests if t.get("unit_type_string0") == types})
+        _, fabbers, factories, _, _ = make(flag="3", halley="40", halley_works="20", halley_crew="8")
+        self.assertEqual([numbers(fabbers, name, EXTRACTORS) for name in ("Engine Works Tank", "Engine")], [[20], [40]])
+        self.assertEqual([numbers(factories, "Engine Crew Tank", types) for types in (EXTRACTORS, FABBERS_2)], [[20, 40], [4, 8]])
+        self.assertEqual([numbers(made, name, EXTRACTORS) for made in (make(flag="3", halley="40")[1:3],) for made, name in zip(made, ("Engine Works Tank", "Engine Crew Tank"))], [[40], [40]])
 
     def test_more_launchers_with_a_larger_economy(self):
         many = named(make(silo="2", silo_mex="60", silo_step="40", quiet="0")[1])["Silo"]["build_conditions"]

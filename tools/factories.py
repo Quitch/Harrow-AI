@@ -1,7 +1,7 @@
 """What the factories build"""
 from conditions import (
     AIR_FABBERS, AIR_FABBERS_2, BEAMS, BOMBERS, CATALYSTS, DEEP_EXTRACTORS, ENEMY_HERE, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, HEAVY_WORKS, HERE, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, ONE_PLANET,
-    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, PADS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, SILOS, SKY_TITANS, UNREACHED_SPOT, WARSHIPS, always, awake, calm_start, count, count_all, elsewhere, here, enemy_ratio, entry, ferry_crew, launch_site, quiet, ratio, ruled, sailing, sailing_time, seen, spare, yes)
+    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, PADS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, SILOS, SKY_TITANS, UNREACHED_SPOT, WARSHIPS, always, awake, calm_start, count, count_all, elsewhere, here, enemy_ratio, entry, ferry_crew, engine_crews, launch_site, quiet, ratio, ruled, sailing, sailing_time, seen, spare, yes)
 
 BOT, TANK, AIR, SHIP = ["BasicBotFactory"], ["BasicVehicleFactory"], ["BasicAirFactory"], ["BasicNavalFactory"]
 TANK_2, BOT_2, AIR_2, SHIP_2 = ["HwVehicleWorks2"], ["HwBotWorks2"], ["HwAirWorks2"], ["HwNavalWorks2"]
@@ -119,7 +119,7 @@ class Factories:
             *([make("Beach Hands", "HwAirFab2", 510, AIR_2, [ruled(self.p) + [FREE_PLANET, count(AIR_FABBERS_2, "<", self.p["beach"])]], n=1)] if self.p["ferry"] and self.p["beach"] else []),
             make("Deep Hands", "HwShipFab2", 500, SHIP_2, [[count(FABBERS_2, "<", 2)]], n=1),
             *([make("Engine Crew " + kind, unit, 530, works, [
-                [*site, elsewhere(self.p), count_all(EXTRACTORS, ">=", self.p["halley"]), count(FABBERS_2, "<", self.p["halley_crew"])] for site in launch_site()], n=2)
+                [*site, elsewhere(self.p), count_all(EXTRACTORS, ">=", mex), count(FABBERS_2, "<", most)] for site in launch_site() for mex, most in engine_crews(self.p)], n=2)
                for kind, unit, works in [("Tank", "HwTankFab2", TANK_2), ("Bot", "HwBotFab2", BOT_2)] + ([("Air", "HwAirFab2", AIR_2)] if self.p["ferry_air"] else [])] if self.p["halley"] else []),
         ]
 

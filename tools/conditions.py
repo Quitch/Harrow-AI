@@ -195,6 +195,11 @@ def launch_site():
     return [here + [count_all(ENGINES, "<", 1, True)], here + [count(ENGINES, ">=", 1)]]   # one planet at a time
 
 
+def engine_crews(p):
+    """From so many extractors in all on, so many advanced fabbers where the engines go"""
+    return ([(p["halley_works"], (p["halley_crew"] + 1) // 2)] if p["halley_works"] else []) + [(p["halley"], p["halley_crew"])]
+
+
 def ferry_crew(p):
     """The fabbers that may board a transport. ferry_types: what the unit is that a faction's tank factory makes as its fabber"""
     kinds = [p["ferry_types"]] if p["ferry_tank"] else ["Bot", "Tank"]

@@ -355,7 +355,8 @@ class Fabbers:
             sites = [site + [far] + [count_all(EXTRACTORS, ">=", p["halley"])] for site in launch_site()]
             kinds = [("Tank", "HwVehicleWorks2", "HwTankFab"), ("Bot", "HwBotWorks2", "HwBotFab")] + ([("Air", "HwAirWorks2", "HwAirFab")] if p["ferry_air"] else [])
             works = [count(HEAVY_WORKS, "<", 1)] + ([count(AIR_WORKS_2, "<", 1)] if p["ferry_air"] else [])
-            out += [entry("Engine Works " + kind, key, 1004, [builder], [site + works + [place(key)] for site in sites], shared="hw-engine-works",
+            early = [site + [far] + [count_all(EXTRACTORS, ">=", p["halley_works"] or p["halley"])] for site in launch_site()]
+            out += [entry("Engine Works " + kind, key, 1004, [builder], [site + works + [place(key)] for site in early], shared="hw-engine-works",
                           helpers=helpers, placement=rules(buffer=3)) for kind, key, builder in kinds]
             out.append(entry("Engine", "HwEngine", 1004, ADVANCED, [site + [place("HwEngine")] for site in sites], helpers=helpers, placement=rules(buffer=3)))
             if p["halley_guard"]:   # one missile destroys the engines that stand
@@ -543,7 +544,10 @@ class Fabbers:
         p = self.p
         out = []
         if p["flag"]:
-            out.append(entry("Flag", "HwFlag", 1005, ANY, [[HERE, MANY_PLANETS, yes("AloneOnPlanet"), count(FLAGS, "<", p["flag"]), place("HwFlag")]],
+            alone = [[yes("AloneOnPlanet")]]
+            if p["flag_mex"]:   # one enemy fabber in a transport that hangs over water is an army there for good
+                alone.append([count(EXTRACTORS, ">=", p["flag_mex"]), enemy_commander("<="), check("PlanetThreat", string0="EconomyProduction", compare0="<=", value0=0)])
+            out.append(entry("Flag", "HwFlag", 1005, ANY, [[HERE, MANY_PLANETS, *signs, count(FLAGS, "<", p["flag"]), place("HwFlag")] for signs in alone],
                              placement=rules(near=("Commander", 60), apart=(FLAGS, 15))))
         if p["umb_com"]:   # an orbital laser takes 50 s to kill a Commander, and two Umbrellas take 8 s to kill the laser
             out.append(entry("Umbrella Guard", "HwUmbrella", 902, ANY, [
