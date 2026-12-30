@@ -399,7 +399,8 @@ class Factions(unittest.TestCase):
 
     def test_one_faction_crosses_inwards_only(self):
         """The platoons are shared, so each group stands there twice: as it was for the others, and stricter for the one whose Commander has the mark"""
-        plain, own = (named(make(races=ALL, **more)[3])["Crossing Now"]["build_conditions"] for more in ({"bugs.cross_in": "0", "exiles.cross_in": "0"}, {"exiles.cross_in": "0"}))
+        none = {race + ".cross_in": "0" for race in ("legion", "bugs", "exiles")}
+        plain, own = (named(make(races=ALL, **{**none, **more, "legion.cross_rest": "0"})[3])["Crossing Now"]["build_conditions"] for more in ({}, {"bugs.cross_in": "1"}))
         self.assertNotIn("OtherPlanetNeedsLandUnitAssistance", str(plain))
         marks = [[t for t in group if "Custom2" in t.get("unit_type_string0", "")] for group in own]
         self.assertTrue(all(len(mark) == 1 for mark in marks))
@@ -425,7 +426,7 @@ class Factions(unittest.TestCase):
 
     def test_a_planet_with_an_enemy_base_attacks_before_it_sends_help(self):
         more = {"exiles.cross_in": "0", "bugs.cross_in": "0", "legion.cross_in": "1"}
-        before, after = (named(make(races=ALL, **more, **few)[3]) for few in ({}, {"cross_rest": "12"}))
+        before, after = (named(make(races=ALL, **more, **few)[3]) for few in ({"legion.cross_rest": "0"}, {"cross_rest": "12"}))
         self.assertNotIn("Crossing Rest", before)
         self.assertTrue(after["Crossing Rest"]["priority"] < after["Band"]["priority"] < after["Crossing Now"]["priority"])
         marked = [group for group in after["Crossing Now"]["build_conditions"] if "Custom1" in str(group) and "OtherPlanetNeedsLandUnitAssistance" in str(group)]
@@ -435,7 +436,7 @@ class Factions(unittest.TestCase):
         few = named(make(races=ALL, cross_rest="12", cross_n="2", **more)[3])
         self.assertEqual({few[name]["instance_count"] for name in ("Crossing", "Crossing Now", "Crossing Rest")}, {2})
         both = {"exiles.cross_in": "0", "bugs.cross_in": "1", "legion.cross_in": "1"}   # and one of two that cross inwards has the rule for itself
-        plain, own = (named(make(races=ALL, **both, **given)[3]) for given in ({}, {"legion.cross_rest": "12"}))
+        plain, own = (named(make(races=ALL, **both, **given)[3]) for given in ({"legion.cross_rest": "0"}, {"legion.cross_rest": "12"}))
         for name in ("Crossing", "Crossing Now"):
             unlike = [(old, new) for old, new in zip(plain[name]["build_conditions"], own[name]["build_conditions"]) if old != new]
             self.assertEqual([new[len(old):] for old, new in unlike], [[count_all("Commander & (Custom1)", "<", 1)]])
@@ -443,18 +444,18 @@ class Factions(unittest.TestCase):
         with self.assertRaises(SystemExit):
             make(races=ALL, **both, **{"legion.cross_rest": "12", "bugs.cross_rest": "20"})
         safe = {"cross_go": "0", **more}   # without the entry for help at once there's none to hold back
-        self.assertEqual(make(races=ALL, cross_rest="12", **safe)[3], make(races=ALL, **safe)[3])
+        self.assertEqual(make(races=ALL, cross_rest="12", **safe)[3], make(races=ALL, **safe, **{"legion.cross_rest": "0"})[3])
 
     def test_early_raiders_leave_by_themselves(self):
         """Bombers in pairs, for one faction alone"""
-        _, _, factories, platoons, templates = make(races=ALL, **{"exiles.sting": "4"})
+        _, _, factories, platoons, templates = make(races=ALL, **{"exiles.sting": "4", "legion.sting": "0"})
         self.assertIn("Ex Bumblebee Early", named(factories))
         self.assertFalse({"Lg Bumblebee Early", "Bumblebee Early"} & set(named(factories)))
         squad = templates["HarrowSting"]["units"][0]
         self.assertEqual(squad["min_count"], 2)
         self.assertTrue(squad["unit_types"].endswith("& (Custom6)"), squad["unit_types"])
         self.assertNotIn("PlanetHighestEnemyArmyThreatRatio", [t["test_type"] for t in named(platoons)["Sting"]["build_conditions"][0]])
-        self.assertNotIn("HarrowSting", make(races=ALL)[4])
+        self.assertNotIn("HarrowSting", make(races=ALL, **{"legion.sting": "0"})[4])
 
     def test_far_behind_at_sea(self):
         """Off unless asked for, before the land factories, and below the 2 that the engine gives a side without ships"""

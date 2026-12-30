@@ -13,7 +13,15 @@
       "air_fab": 5,
       "pw_mex": 0.7,
       "quiet": 0,
-      "guard_all": 45
+      "guard_all": 45,
+      "sting": 4,
+      "adv_lo": 5,
+      "army_top": 1200,
+      "ferry_won": 3,
+      "won_top": 300,
+      "cross_in": 1,
+      "cross_rest": 12,
+      "beach": 3
     },
     "extractors": {
       "BasicMetalExtractor": "LegionEcoBasicMetalExtractor",

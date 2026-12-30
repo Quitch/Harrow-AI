@@ -2911,6 +2911,25 @@ It gave **72%** over 128 games: 88 wins, 9 draws, and 31 losses, none void.
 
 The review of [#33](https://github.com/Quitch/Harrow-AI/pull/33) changed `beach` in the generator while fl13 ran. As played, a transport with a tank fabber doesn't leave for an unsafe planet while the enemy is weak at home and fewer than 40 land fighters stand there. Now it does. The entry also asks for 80 extractors, so that hardly ever comes up, and the results count for both.
 
+It gave **64%** over 128 games: 74 wins, 15 draws, and 39 losses, none void (finished 2026-12-30).
+
+| Change | fl12's score, ±7.6% | fl13's score, ±7.8% | Both, 256 games, ±5.5% |
+|---|---|---|---|
+| **Attack first, then help** (`cross_in=1 cross_rest=12`) | +1% | +23% | **+11.7%** |
+| **The landing party** (`beach=3`) | +10% | +12% | **+10.9%** |
+
+| fl13, 32 games each | Without the landing party | With it |
+|---|---|---|
+| Without attack first | 48% | 56% |
+| With attack first | 67% | 83% |
+
+- **Both go in**, each by its rule. In the two series together the games with both stand at 49 of 64, **77%**, and those with neither at 34.5 of 64, 54%.
+- **The gain is in the long games.** Past 1,300 s, Harrow with attack first has 18 wins, 8 draws, and 10 losses, and without it 5, 7, and 23. With the landing party it's 15, 7, and 14, and without it 8, 8, and 19.
+- fl12's reading that attack first is worth nothing doesn't stand. One series of 128 games has an error of about 7.5 points, so a gain of ten can go unseen in it.
+
+**Version lb15** is `python tools/build.py <folder> races=legion+bugs` with Legion's settings from `tools/races.json`, which now hold `sting=4 adv_lo=5 army_top=1200 ferry_won=3 won_top=300 cross_in=1 cross_rest=12 beach=3`. Against `lb8` only entries that Legion uses differ, so the base game's and the Bugs' counted series (10 to 13) hold for it. By the rule above it plays
+the counted series. First it plays Land and Hybrid on the development maps: both milestones must hold, 60% each.
+
 ### Networks of Harrow's own
 
 The game asks a neural network when a group of land units, bombers, or fighters may attack, when it turns back, and what it goes for. A tree without a `neural_networks` folder gets the game's own three. `net=1` gives Harrow three of its own ([nets.py](../tools/nets.py)). They aren't trained: each is one comparison, how strong a group is

@@ -48,6 +48,8 @@ commit `0687483`, before both reads. The `AreaBuild` task in "Deep Mine" was an 
 - **"Crossing", in m2a:** groups from three units instead of six (`cross_min`), and a second entry, "Crossing Now", that sends the army while enough of it stays at
   home (`cross_go`). Series sh1 kept both: without them the lead fell by 0.15 ±0.09. In series orb2 they made no difference to the score (1% ±12). What stays at
   home grew to 1.5 units for each extractor (`cross_keep`) with series orb4 (+10% ±8).
+- **"Crossing" and "Crossing Now" for Legion, and the new "Crossing Rest", in lb15:** a planet with a weak enemy on it offers its units to the attack first, and
+  sends only what's left (`cross_in`, `cross_rest`). This came out of series fl12 and fl13 together (+12% ±5.5). The Exiles have the first two since a11, and all three since a12.
 
 **Harrow's personality** has only values that it had in the generator's call of 2026-12-23, 08:15 UTC, before any of these reads. `neural_data_mod` was 1.5 for a time, and the series that brought back 1.0 started on 2026-12-24 at 06:18, before the read of 07:43.
 
