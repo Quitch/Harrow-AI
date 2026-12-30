@@ -85,8 +85,6 @@ class Platoons:
             one["HarrowSpy"] = row(self.spies, 1, 1)
         if p["silo"] or p["silo_of"]:
             one["HarrowStrike"] = row(SILOS, 1, 12)
-        if p["sky_titan"] or p["sky_titan_of"]:
-            one["HarrowSkyTitan"] = row(self.sky_titans, 1, 4)
         if p["eye_wing"]:
             one["HarrowEyeWing"] = row(self.fighters, 1, 1)
         if p["raid"]:
@@ -98,7 +96,9 @@ class Platoons:
         orbit = {"HarrowBeams": {"units": [row(self.beams, 1, 20)]},
                  "HarrowConvoy": {"units": [row(self.beams, p["laser_go"], 20), row(self.orbital_fighters, 0, 60)]}} if p["yard"] else {}
         if p["sky_titan"] or p["sky_titan_of"]:
-            orbit["HarrowTitanConvoy"] = {"units": [row(self.sky_titans, 1, 4), row(self.beams + " - Titan", 0, 20), row(self.orbital_fighters, 0, 40)]}
+            orbit["HarrowTitanConvoy"] = {"units": [row(self.sky_titans, 1, 4), row(self.beams + " - Titan", 0, 20), row(self.orbital_fighters, 0, 60)]}
+            # it can't shoot at anything in orbit, and one Omega kills it in under a minute. The fighters move with it only in its own group
+            orbit["HarrowSkyTitan"] = {"units": [row(self.sky_titans, 1, 4), *([row(self.orbital_fighters, 0, 60, "Defense")] if p["titan_escort"] else [])]}
         return {
             **orbit, **{band: self.host(sizes["band_max"]) for _, band, sizes, _ in self.sizes()}, "HarrowHost": self.host(70), "HarrowHorde": self.host(160),
             "HarrowCrossing": {"units": [
@@ -177,7 +177,8 @@ class Platoons:
                 [pool(self.beams, ">=", 1), NO_COMMANDER], [pool(self.beams, ">=", 1), ENEMY_HERE, enemy_ratio(">=", p["laser_home"])]])] if p["yard"] else []
         if p["sky_titan"] or p["sky_titan_of"]:
             some = pool(self.sky_titans, ">=", 1)
-            beams += [form("Titan Convoy", "HarrowTitanConvoy", 347, "TransferOrbitalToPlanet", [[enemy_commander("<="), yes("OtherPlanetNeedsOrbitalUnitAssistance"), some]]),
+            guard = [pool(self.orbital_fighters, ">=", p["titan_escort"])] if p["titan_escort"] else []
+            beams += [form("Titan Convoy", "HarrowTitanConvoy", 347, "TransferOrbitalToPlanet", [[enemy_commander("<="), yes("OtherPlanetNeedsOrbitalUnitAssistance"), some, *guard]]),
                       form("Sky Titan", "HarrowSkyTitan", 341, "OrbitalLaserAttack", [[some, NO_COMMANDER], [some, ENEMY_HERE]])]
         # the attack test passes for a few seconds a minute, even with the enemy's fighters over the planet all the time, and the group waits in the pool
         return beams + [form("Sky", "HarrowSky", 230, "OrbitalFighterAttack", [[pool(self.orbital_fighters, ">=", 4), no("CanAttackWithPoolUnits", string0=ORBIT)]])]

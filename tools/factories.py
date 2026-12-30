@@ -1,7 +1,7 @@
 """What the factories build"""
 from conditions import (
     AIR_FABBERS, AIR_FABBERS_2, BEAMS, BOMBERS, DEEP_EXTRACTORS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, HEAVY_WORKS, HERE, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, ONE_PLANET,
-    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, PADS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, SILOS, UNREACHED_SPOT, WARSHIPS, always, awake, count, count_all, enemy_commander, enemy_ratio, entry, ferry_crew, quiet, ratio, ruled, sailing, seen, spare, yes)
+    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, PADS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, SILOS, SKY_TITANS, UNREACHED_SPOT, WARSHIPS, always, awake, count, count_all, enemy_commander, enemy_ratio, entry, ferry_crew, quiet, ratio, ruled, sailing, seen, spare, yes)
 
 BOT, TANK, AIR, SHIP = ["BasicBotFactory"], ["BasicVehicleFactory"], ["BasicAirFactory"], ["BasicNavalFactory"]
 TANK_2, BOT_2, AIR_2, SHIP_2 = ["HwVehicleWorks2"], ["HwBotWorks2"], ["HwAirWorks2"], ["HwNavalWorks2"]
@@ -239,8 +239,12 @@ class Factories:
             out.append(make("Orbital Hands", "HwOrbFab", 512, PAD, [
                 [FREE_BODY, count_all(ORBITAL_FABBERS, "<", 1, True), NO_FREE_PLANET]], n=1))
         if p["sky_titan"]:
+            crews = [(p["titan_mex"], p["titan_crew"])] + ([(p["titan_big"], 2 * p["titan_crew"])] if p["titan_big"] else [])
             out.append(make("Titan Hands", "HwOrbFab", 515, PAD, [
-                [HERE, count_all(EXTRACTORS, ">=", p["titan_mex"]), count(ORBITAL_FABBERS, "<", p["titan_crew"])]], n=p["titan_pads"]))
+                [HERE, count_all(EXTRACTORS, ">=", mex), count(ORBITAL_FABBERS, "<=", crew)] for mex, crew in crews], n=p["titan_pads"]))
+            if p["titan_escort"]:
+                out.append(make("Titan Escort", "HwAvenger", 460, PAD, [
+                    [HERE, MANY_PLANETS, count_all(SKY_TITANS, ">=", 1, True), count(ORBITAL_FIGHTERS, "<", 2 * p["titan_escort"])]]))
         if p["yard"]:
             fighters = count(ORBITAL_FIGHTERS, "<", 60)
             convoy = [count(BEAMS, ">=", 1), ratio(ORBITAL_FIGHTERS, BEAMS, "<", p["escort"]), fighters]

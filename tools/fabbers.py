@@ -419,22 +419,24 @@ class Fabbers:
         ]
 
     def titans(self):
-        """An orbital titan, built at home by a crew of orbital fabbers. Where the enemy lives elsewhere, one of them goes ahead: units fly only to a planet with a base of
-        ours, and an attack from orbit needs an extractor or the like there. A second one that sets off while the first is under way never leaves, so the test looks for it"""
+        """An orbital titan, built at home by a crew of orbital fabbers. Where the enemy lives elsewhere, one more of them goes ahead: units fly only to a planet with a
+        base of ours, and an attack from orbit needs an extractor or the like there. Fabbers that set off within seconds of each other hang at home for good, so only the
+        one that the crew has no work for may go: the next titan comes first, and the crew takes it as one"""
         p = self.p
         if not p["sky_titan"]:
             return []
         crew, rich, few = ["HwOrbFabs"], [HERE, count_all(EXTRACTORS, ">=", p["titan_mex"])], count_all(SKY_TITANS, "<", p["sky_titan"], True)
+        size = p["titan_crew"]
         return [
             *([entry("Pad Titan", "OrbitalLauncher", 903, ANY, [rich + [few, count(PADS, ">=", 1, False), count(PADS, "<", p["titan_pads"]), place("OrbitalLauncher")]],
                      helpers=(0, 4), placement=rules(buffer=4))] if p["titan_pads"] > 1 else []),
-            entry("Sky Titan", "HwSkyTitan", 1006, crew, [rich + [few, count(ORBITAL_FABBERS, ">=", p["titan_crew"], False), place("HwSkyTitan")]],
-                  helpers=(p["titan_crew"] // 2, p["titan_crew"] + 2), placement=rules(buffer=2, threat=False)),
+            entry("Sky Titan", "HwSkyTitan", 1009, crew, [rich + [few, count(ORBITAL_FABBERS, ">=", size, False), place("HwSkyTitan")]],
+                  helpers=(size - 1, size * (2 if p["titan_big"] else 1) - 1), placement=rules(buffer=2, threat=False)),
             entry("Titan Mine", "BasicMetalExtractor", 1008, crew, [[METAL_SPOT, count("Commander", "<", 1), ENEMY_HERE, count(EXTRACTORS, "<", p["titan_mines"])]], sort="FromBuilder",
                   placement=rules("FromBaseCenter", 0, threat=False)),
-            entry("Titan Trip", None, 1007, crew, [[HERE, enemy_commander("<="), FREE_PLANET, count(SKY_TITANS, ">=", 1, False), in_transit(ORBITAL_FABBERS, "<", 1)]],
+            entry("Titan Trip", None, 1007, crew, [
+                [HERE, enemy_commander("<="), FREE_PLANET, count_all(SKY_TITANS, ">=", 1), few, count(ORBITAL_FABBERS, ">", size, False), in_transit(ORBITAL_FABBERS, "<", 1)]],
                   task="OrbitalFabberMoveToPlanet"),
-            entry("Titan Assist", None, 5, crew, [[HERE]], n=-1, task="BuilderAssist"),
         ]
 
     def pad(self):

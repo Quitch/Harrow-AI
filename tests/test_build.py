@@ -186,7 +186,7 @@ class Options(unittest.TestCase):
         self.assertIn("Arkyd Home", made)
 
     def test_a_crew_builds_an_orbital_titan(self):
-        """Only for a faction that has one. One fabber of the crew goes ahead, and mines before it raises a gate"""
+        """Only for a faction that has one. A fabber that the crew has no work for goes ahead, and mines before it raises a gate"""
         self.assertNotIn("Sky Titan", named(make()[1]))
         with self.assertRaises(SystemExit):
             make(races=ALL, **{"bugs.sky_titan": "1"})
@@ -196,10 +196,13 @@ class Options(unittest.TestCase):
         titan = orbit["Lg Sky Titan"]
         self.assertIn(titan["to_build"], units)
         self.assertIn(count(ORBITAL_FABBERS, ">=", 5, False), titan["build_conditions"][0])
-        self.assertIn(count(ORBITAL_FABBERS, "<", 5), named(factories)["Lg Titan Hands"]["build_conditions"][0])
+        self.assertIn(count(ORBITAL_FABBERS, "<=", 5), named(factories)["Lg Titan Hands"]["build_conditions"][0])
+        self.assertGreater(titan["priority"], orbit["Lg Titan Trip"]["priority"])
+        self.assertIn(count(ORBITAL_FABBERS, ">", 5, False), orbit["Lg Titan Trip"]["build_conditions"][0])
         self.assertGreater(orbit["Lg Titan Mine"]["priority"], orbit["Lg Orbit Gate"]["priority"])
         self.assertEqual(orbit["Lg Titan Trip"]["instance_count"], 1)
         self.assertEqual({named(platoons)[name]["to_build"] for name in ("Sky Titan", "Titan Convoy")} - set(templates), set())
+        self.assertEqual([squad["squad"] for squad in templates["HarrowSkyTitan"]["units"]], ["General", "Defense"])
 
     def test_an_orbital_fabber_mines_where_it_settles(self):
         self.assertNotIn("Orbit Mine", named(make()[1]))
