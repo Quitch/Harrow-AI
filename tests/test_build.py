@@ -6,7 +6,7 @@ import unittest
 import build
 import races
 from conditions import (
-    BOMBERS, DEEP_EXTRACTORS, EXTRACTORS, FLAK, HEAVY_WORKS, HOME_ARMY, ONE_PLANET, ORBITAL_FABBERS, SILOS, WORKS, count, count_all, enemy_ratio, entry, metal_banked, ratio, rules)
+    BOMBERS, DEEP_EXTRACTORS, EXTRACTORS, FLAK, HEAVY_WORKS, HOME_ARMY, ONE_PLANET, ORBITAL_FABBERS, SILOS, WORKS, count, count_all, enemy_commander, enemy_ratio, entry, metal_banked, ratio, rules)
 
 ALL = "legion+bugs+exiles"
 EVERY_OPTION = {"crowd": "2", "gate_any": "2", "probe": "2", "calm": "250", "com_near": "45", "lend_com": "0.1", "orb_lead": "2", "orb_mine": "6", "deep_first": "5", "adv_per": "0.35"}
@@ -203,6 +203,23 @@ class Options(unittest.TestCase):
         self.assertEqual(orbit["Lg Titan Trip"]["instance_count"], 1)
         self.assertEqual({named(platoons)[name]["to_build"] for name in ("Sky Titan", "Titan Convoy")} - set(templates), set())
         self.assertEqual([squad["squad"] for squad in templates["HarrowSkyTitan"]["units"]], ["General", "Defense"])
+
+    def test_fighters_wait_for_the_titan_only_where_one_can_come(self):
+        """The Bugs have no such titan, and the platoons are shared, so their fighters go on forming groups at home"""
+        platoons, templates = make(races=ALL, titan_wing="12", **{"legion.sky_titan": "2"})[3:]
+        sky = named(platoons)
+        self.assertEqual(templates["HarrowSkyWing"]["units"][0]["max_count"], 12)
+        others = [tests for tests in sky["Sky"]["build_conditions"] if count_all("Commander & (Custom1)", "<", 1) in tests]
+        self.assertEqual(len(others), 1)
+        self.assertIn(count_all("Commander & (Custom1)", ">=", 1), sky["Sky Wing"]["build_conditions"][0])
+        self.assertNotIn("Sky Wing", named(make(races=ALL, titan_wing="12")[3]))
+
+    def test_transports_stop_where_the_trip_needs_the_planet(self):
+        made = make(races=ALL, **{"legion.ferry_until": "30"})
+        for entries, name in ((made[1], "Ferry"), (made[2], "Ferry Boat")):
+            for tests in named(entries)["Lg " + name]["build_conditions"]:
+                self.assertTrue(count_all(EXTRACTORS, "<", 30) in tests or enemy_commander() in tests)
+            self.assertFalse(any(enemy_commander() in tests for tests in named(entries)["Bg " + name]["build_conditions"]))
 
     def test_an_orbital_fabber_mines_where_it_settles(self):
         self.assertNotIn("Orbit Mine", named(make()[1]))

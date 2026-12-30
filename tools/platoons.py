@@ -1,6 +1,6 @@
 """Which groups the units form, and what each group does"""
 from conditions import (
-    CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, GATES, MANY_PLANETS, NO_ENEMY_HERE, PADS, SILOS, WORKS, check, count, count_all, enemy_commander, enemy_ratio, no, pool, ratio, value, yes)
+    CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, GATES, HERE, MANY_PLANETS, NO_ENEMY_HERE, PADS, SILOS, WORKS, check, count, count_all, enemy_commander, enemy_ratio, no, pool, ratio, value, yes)
 from races import RACES
 
 SURFACE, SKY, ORBIT = "WL_AnySurface", "WL_Air", "WL_Orbital"
@@ -97,6 +97,8 @@ class Platoons:
                  "HarrowConvoy": {"units": [row(self.beams, p["laser_go"], 20), row(self.orbital_fighters, 0, 60)]}} if p["yard"] else {}
         if p["sky_titan"] or p["sky_titan_of"]:
             orbit["HarrowTitanConvoy"] = {"units": [row(self.sky_titans, 1, 4), row(self.beams + " - Titan", 0, 20), row(self.orbital_fighters, 0, 60)]}
+            if p["titan_wing"]:
+                orbit["HarrowSkyWing"] = {"units": [row(self.orbital_fighters, 3, p["titan_wing"])]}
             # it can't shoot at anything in orbit, and one Omega kills it in under a minute. The fighters move with it only in its own group
             orbit["HarrowSkyTitan"] = {"units": [row(self.sky_titans, 1, 4), *([row(self.orbital_fighters, 0, 60, "Defense")] if p["titan_escort"] else [])]}
         return {
@@ -181,7 +183,14 @@ class Platoons:
             beams += [form("Titan Convoy", "HarrowTitanConvoy", 347, "TransferOrbitalToPlanet", [[enemy_commander("<="), yes("OtherPlanetNeedsOrbitalUnitAssistance"), some, *guard]]),
                       form("Sky Titan", "HarrowSkyTitan", 341, "OrbitalLaserAttack", [[some, NO_COMMANDER], [some, ENEMY_HERE]])]
         # the attack test passes for a few seconds a minute, even with the enemy's fighters over the planet all the time, and the group waits in the pool
-        apart = [[count_all(self.sky_titans, "<", 1, True)], [NO_COMMANDER]] if p["sky_titan"] or p["sky_titan_of"] else [[]]   # fighters in a group of their own don't go with a titan
+        titans = p["sky_titan"] or p["sky_titan_of"]
+        apart = [[count_all(self.sky_titans, "<", 1, True)], [NO_COMMANDER]] if titans else [[]]   # fighters in a group of their own don't go with a titan
+        if titans and p["titan_wing"]:   # between two titans such a group would take every fighter at home
+            whose = commander_of(p["sky_titan_of"]) if p["sky_titan_of"] else None
+            before = [count_all(EXTRACTORS, "<", p["titan_mex"])] + ([count_all(whose, "<", 1)] if whose else [])
+            apart = [apart[0] + [test] for test in before] + apart[1:]
+            beams.append(form("Sky Wing", "HarrowSkyWing", 229, "OrbitalFighterAttack", [
+                [HERE, *([count_all(whose, ">=", 1)] if whose else []), count_all(EXTRACTORS, ">=", p["titan_mex"]), pool(self.orbital_fighters, ">=", p["titan_escort"] + p["titan_wing"]), no("CanAttackWithPoolUnits", string0=ORBIT)]]))
         return beams + [form("Sky", "HarrowSky", 230, "OrbitalFighterAttack", [
             [pool(self.orbital_fighters, ">=", 4), *test, no("CanAttackWithPoolUnits", string0=ORBIT)] for test in apart])]
 

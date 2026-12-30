@@ -1,7 +1,7 @@
 """What the factories build"""
 from conditions import (
     AIR_FABBERS, AIR_FABBERS_2, BEAMS, BOMBERS, DEEP_EXTRACTORS, ENEMY_HERE, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, HEAVY_WORKS, HERE, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, ONE_PLANET,
-    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, PADS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, SILOS, SKY_TITANS, UNREACHED_SPOT, WARSHIPS, always, awake, count, count_all, enemy_commander, enemy_ratio, entry, ferry_crew, quiet, ratio, ruled, sailing, seen, spare, yes)
+    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, PADS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, SILOS, SKY_TITANS, UNREACHED_SPOT, WARSHIPS, always, awake, count, count_all, enemy_commander, enemy_ratio, entry, ferry_crew, quiet, ratio, ruled, sailing, sailing_time, seen, spare, yes)
 
 BOT, TANK, AIR, SHIP = ["BasicBotFactory"], ["BasicVehicleFactory"], ["BasicAirFactory"], ["BasicNavalFactory"]
 TANK_2, BOT_2, AIR_2, SHIP_2 = ["HwVehicleWorks2"], ["HwBotWorks2"], ["HwAirWorks2"], ["HwNavalWorks2"]
@@ -229,7 +229,7 @@ class Factories:
                 boats = [boats[0] + [count_all(ORBITAL_FABBERS, ">=", 1)], boats[0] + [count_all(EXTRACTORS, ">=", p["orb_free"])]]
                 if p["orb_lead"] == 2:
                     boats.append([count_all(FERRIES, "<", 1, True)])
-            out.append(make("Ferry Boat", "HwFerry", 510, PAD, [trip + boat for trip in trips for boat in boats] + won, n=1))
+            out.append(make("Ferry Boat", "HwFerry", 510, PAD, sailing_time(p, [trip + boat for trip in trips for boat in boats] + won), n=1))
         return out
 
     def orbital(self):

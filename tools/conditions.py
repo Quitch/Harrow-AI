@@ -171,6 +171,12 @@ def ferry_crew(p):
     return "Fabber & Basic & Mobile & %s - Orbital" % (kinds[0] if len(kinds) == 1 else "(%s)" % " | ".join(kinds))
 
 
+def sailing_time(p, trips):
+    """The groups of tests under which transports leave, and with ferry_until only for so long, or from the enemy Commander's own planet"""
+    ends = [[count_all(EXTRACTORS, "<", p["ferry_until"])], [enemy_commander()]] if p["ferry_until"] else [[]]
+    return [trip + end for trip in trips for end in ends]
+
+
 def spare(p):
     """Metal that the caps of a quiet home leave unused. With few extractors a full store only means that the fabbers are busy, and the metal is theirs."""
     return [metal_banked(p["rest_bank"])] + ([count_all(EXTRACTORS, ">=", p["rich_mex"])] if p["rich_mex"] else [])

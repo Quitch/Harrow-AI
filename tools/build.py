@@ -74,8 +74,9 @@ PARAMS = {
     "orb_lead": 0, "orb_n": 1, "orb_free": 40, "orb_mine": 0,
     # sky_titan: so many orbital titans at once, from titan_mex extractors in all on, built by titan_crew orbital fabbers from titan_pads launch pads. One more goes ahead
     # and builds titan_mines extractors where the enemy Commander lives, as an orbital attack needs a thing of ours on the ground there. The titan leaves with titan_escort
-    # orbital fighters at least, in one group. From titan_big extractors on, two crews build
-    "sky_titan": 0, "titan_mex": 30, "titan_crew": 6, "titan_pads": 2, "titan_mines": 3, "titan_escort": 16, "titan_big": 90,
+    # orbital fighters at least, in one group. From titan_big extractors on, two crews build. titan_wing: fighters in each group that guards the home from titan_mex extractors on, where the rest wait for the titan.
+    # ferry_until: with so many extractors no more transports leave a planet without the enemy Commander. One that hangs over the enemy's planet holds it, and the trip needs a free one
+    "sky_titan": 0, "titan_mex": 30, "titan_crew": 6, "titan_pads": 2, "titan_mines": 3, "titan_escort": 16, "titan_big": 90, "titan_wing": 0, "ferry_until": 0,
     # hold_bombs: bombers to keep where no enemy Commander is known, without a quiet home. hold_eyes: scout satellites that stay over such a home
     "hold_bombs": 0, "hold_eyes": 0,
     # a quiet home, where the enemy lives on another planet: what the army leaves goes into orbit. Off while quiet is 0
