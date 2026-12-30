@@ -191,6 +191,27 @@ The Orbital games go first, because Legion's level there is close to the mark. I
 - The Orbital games of both go first. If a series can't reach the mark any more, it stops there and counts as failed.
 - The condition of series 14 for a new try, about 70% over at least 130 Orbital games, isn't met to the letter: the games with both changes are 64, at 77% ±5.5. The rule of series fl13 was written later and decides.
 
+**Series 16 and 17: `lb15` fails on Orbital maps against both.** 45% against Q-Uber and 55% against Absurd, with 11 of the 39 games undecided after an hour. One Orbital game against Absurd was stopped for memory and not replayed, because 60% was out of reach.
+
+**Where the armies start decides Legion's Orbital games.** All counted Orbital games so far, by whether both armies start on the same planet (won-lost-drawn, both opponents and all versions together; read from the logs by a script that prints totals only):
+
+| Army | On the same planet | On different planets |
+|---|---|---|
+| Legion | 61-42-9, 58% | **0-6-21, 39%** |
+| Bugs | 54-21-4, 71% | 10-3-7, 68% |
+| MLA | 69-25-2, 73% | 14-6-4, 67% |
+
+- **Legion has never won a counted game from a planet of its own.** MLA and the Bugs win more than half of theirs. In a counted series four of the 20 Orbital games are of that kind.
+- **Legion's development games couldn't show it.** On the eight maps of `space` both armies start on one planet: in all 128 games of fl13, and in all 48 of the Exiles' milestone. It's the lesson of [series 2](#separate-starting-planets) again. MLA learned it on `space2`, and Legion, the Bugs, and the Exiles never played there before today.
+- **It isn't the whole gap.** With both armies on one planet, `lb8` and `lb15` have 32-27-5 (54%) in counted games, where `lb15`'s settings had 77% in fl13. That 77% was the best of four cells of the series that chose the settings, so it was partly luck.
+
+**The conditions for the next counted series of any faction** (written on 2026-12-30 at 03:15 UTC, before there is a version for it):
+
+- The Orbital milestone is played on `space` and `space2`, 16 maps, twice from both seats: 64 games, 60% or more, and at least 50% in the games with separate starts.
+- It's a fresh run of the frozen version. Games of the series that chose its settings don't count for it.
+- For Legion, which has now failed twice, the mark is 65%, so that a version that is only just at 60% doesn't go again.
+- None of these is waived later.
+
 SHA-256 of `lb15` `06d56e2bed6106fe3a6cea0e8e447512155f3bf8bca11dfdf76a72a90f49b519`, for `build.py races=legion+bugs` at the tag `lb15`.
 SHA-256 of `lb8` `2d562ee6ed53d970f356beb29886eb9e462c29b500958e61357cfa0e9ac3d6a6`, for `build.py races=legion+bugs` at the tag `lb8`.
 SHA-256 of `lb7` `a20425efb9434876b239a93149a2f0bcd9bf15a3c73e042393957f5581bf303d`, for `build.py races=legion+bugs` at the tag `lb7`.
@@ -2940,6 +2961,18 @@ It gave **64%** over 128 games: 74 wins, 15 draws, and 39 losses, none void (fin
 
 **Version lb15** is `python tools/build.py <folder> races=legion+bugs` with Legion's settings from `tools/races.json`, which now hold `sting=4 adv_lo=5 army_top=1200 ferry_won=3 won_top=300 cross_in=1 cross_rest=12 beach=3`. Against `lb8` only entries that Legion uses differ, so the base game's and the Bugs' counted series (10 to 13) hold for it. By the rule above it plays
 the counted series. First it plays Land and Hybrid on the development maps: both milestones must hold, 60% each.
+
+**Series fl14: Legion on separate starts** (written on 2026-12-30 at 03:20 UTC; `lb15`'s own games had begun, with one win and three losses, and none of the others). `lb15` and three versions of it play the eight maps of `space2` from both seats against Q-Uber, 16 games each, up to 3,600 s:
+
+| Version | Settings on top of `lb15` |
+|---|---|
+| `lb15q` | `quiet=0.15`: the quiet home that MLA has had since `m2d`, without the unit cannons, which Legion doesn't have. An army with no enemy on its planet stops growing at a guard, and the metal goes into fabbers, extractors, an orbital factory, and orbital lasers |
+| `lb15s` | `silo=8 silo_mex=40`: the Bugs' nuclear launchers |
+| `lb15qs` | Both |
+
+- **Why.** The first two games on Annihilator System were lost at 30 and 37 minutes. Harrow had 314 land units at 900 s, with nobody to fight, and 12 fabbers against Q-Uber's 26 to 30. Q-Uber had 12 to 14 advanced extractors by then against 0 to 2, and won with 16 orbital railguns and 22 lasers against 4 fighters.
+- **Why `quiet` was off.** One series on `space` gave `quiet=0` +13% ±9, and it was taken as provisional. The maps of `space` have no separate starts, so it couldn't show what the rules are for.
+- **How it's read.** Each change by itself, over the 14 games of each version on the seven maps with separate starts. It goes on if its score is above zero by one and a half standard errors (about ±12%). What goes on then plays the maps of `space`, where it must not cost more than one standard error.
 
 ### Networks of Harrow's own
 
