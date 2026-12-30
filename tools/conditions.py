@@ -16,7 +16,6 @@ AIR_WORKS_2 = "Factory & Advanced & Air & Structure"
 SEA_WORKS_2 = "Factory & Advanced & Naval & Structure"
 CANNONS = "Structure & Factory & Artillery & Advanced"
 GATES = "Structure & Teleporter"
-ANCHORS = "Orbital & Structure & OrbitalDefense & Advanced"
 SILOS = "Structure & Nuke"
 SHIELDS = "Structure & NukeDefense"
 UMBRELLAS = "Structure & OrbitalDefense"
@@ -40,6 +39,7 @@ BOMBERS = "Bomber & Air & Mobile"
 ORBITAL_FLEET = "Orbital & Mobile & Offense"
 ORBITAL_FIGHTERS = "Orbital & Fighter & Mobile"
 BEAMS = "Orbital & LaserPlatform & Mobile"
+SKY_TITANS = "Orbital & Titan & Mobile"
 SHIPS = "Naval & Mobile"
 WARSHIPS = "Naval & Mobile & Offense"
 
@@ -68,6 +68,11 @@ def count(types, op, number, unfinished=True):
 def count_all(types, op, number, unfinished=False):
     """Units on every planet"""
     return check("UnitCount", unit_type_string0=types, compare0=op, value0=number, boolean=unfinished)
+
+
+def in_transit(types, op, number):
+    """Units in groups under way to another planet"""
+    return check("UnitCountInCelestialTransit", unit_type_string0=types, compare0=op, value0=number)
 
 
 def pool(types, op, number):
@@ -156,16 +161,6 @@ def awake(p):
 def ruled(p):
     """Several planets, and the enemy's army on this one is no match for ours"""
     return [MANY_PLANETS, enemy_ratio("<", p["won"]), count(HOME_ARMY, ">=", p["won_army"], False)]
-
-
-def idle_home(p):
-    """Several planets, no enemy Commander known on this one, no enemy army to speak of, and an army that has nothing left to do here"""
-    return [MANY_PLANETS, enemy_commander("<="), enemy_ratio("<", p["won"]), count(HOME_ARMY, ">=", p["storm"], False)]
-
-
-def busy_home(p):
-    """The opposite of idle_home, as condition groups of which any one is enough. While the army waits, nothing else may settle on the enemy's planet, as that shuts it"""
-    return [[count(HOME_ARMY, "<", p["storm"], False)], [enemy_commander()], [enemy_ratio(">=", p["won"])]] if p["storm"] else [[]]
 
 
 def ferry_crew(p):

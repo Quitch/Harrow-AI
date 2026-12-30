@@ -72,9 +72,9 @@ PARAMS = {
     # orb_lead: an orbital fabber settles other planets, orb_n of them at a time, ahead of the transports (1), or after the first one (2). With ferry=0 there are
     # no transports. orb_mine: it builds basic extractors there up to that number before it goes on
     "orb_lead": 0, "orb_n": 1, "orb_free": 40, "orb_mine": 0,
-    # storm: where no enemy Commander is known at home, so many orbital fabbers fly to the enemy's planet together, once the army at home is that large, and raise a
-    # teleporter. Alone, one takes 22 s for it, and the enemy's bombers are there within 20. storm_max: so many of them in all. storm_sat: Anchors over that teleporter
-    "storm": 0, "storm_n": 3, "storm_max": 6, "storm_sat": 0,
+    # sky_titan: so many orbital titans at once, from titan_mex extractors in all on, built by titan_crew orbital fabbers from titan_pads launch pads. One of the crew goes ahead
+    # and builds titan_mines extractors where the enemy Commander lives, as an orbital attack needs a thing of ours on the ground there
+    "sky_titan": 0, "titan_mex": 30, "titan_crew": 6, "titan_pads": 2, "titan_mines": 3,
     # hold_bombs: bombers to keep where no enemy Commander is known, without a quiet home. hold_eyes: scout satellites that stay over such a home
     "hold_bombs": 0, "hold_eyes": 0,
     # a quiet home, where the enemy lives on another planet: what the army leaves goes into orbit. Off while quiet is 0
@@ -130,7 +130,7 @@ def lists(params, quiet=0):
     platoons get where the parameters have it off, for a faction without a quiet home in a tree whose platoons know one"""
     groups = Platoons(drop_unused({**params, "quiet": params["quiet"] or quiet}))
     params = drop_unused(params)
-    return unit_map(bool(params["races"]), bool(params["yard"]), bool(params["spy"])), Fabbers(params).entries(), Factories(params).entries(), groups.entries(), groups.templates()
+    return unit_map(bool(params["races"]), bool(params["yard"]), bool(params["spy"]), bool(params["sky_titan"])), Fabbers(params).entries(), Factories(params).entries(), groups.entries(), groups.templates()
 
 
 def refuse_mistakes(given):
@@ -201,7 +201,7 @@ def shares(text):
 def tree(params, factions):
     """What lists() gives, with the factions' entries in it"""
     races = params["races"].split("+") if params["races"] else ()
-    for option in ("rovers", "lone", "sting", "spy", "silo", "cross_in"):   # the platoons are shared, so a rule that only some factions have is limited to their units
+    for option in ("rovers", "lone", "sting", "spy", "silo", "cross_in", "sky_titan"):   # the platoons are shared, so a rule that only some factions have is limited to their units
         if not params[option]:
             params = {**params, option + "_of": " | ".join(RACES[race]["mark"] for race in races if {**RACES[race]["params"], **factions[race]}.get(option))}
     if not params["cross_rest"]:
@@ -217,6 +217,8 @@ def tree(params, factions):
         own = {**params, **RACES[race]["params"], **factions[race], **{key: params[key] for key in SIZES}}
         if HEAVY_LAND[own["works2"]][0] not in RACES[race]["units"]:
             sys.exit("the %s have no factory for works2=%s" % (race, own["works2"]))
+        if own["sky_titan"] and "HwSkyTitan" not in RACES[race]["units"]:
+            sys.exit("the %s have no orbital titan" % race)
         parts = lists(own, params["quiet"])
         if parts[3:] != (platoons, templates):
             sys.exit("a setting for %s changes the platoons, and all factions share those" % race)

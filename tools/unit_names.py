@@ -20,16 +20,16 @@ FOLDERS = {
     "orbital": {
         "OrbitalLauncher": "orbital_launcher", "HwUmbrella": "ion_defense", "HwArkyd": "radar_satellite", "HwFerry": "orbital_lander",
         "HwAvenger": "orbital_fighter", "HwOrbFab": "orbital_fabrication_bot", "HwJig": "mining_platform", "HwAnchor": "defense_satellite",
-        "HwOrbitYard": "orbital_factory", "HwBeam": "orbital_laser"},
+        "HwOrbitYard": "orbital_factory", "HwBeam": "orbital_laser", "HwSkyTitan": "titan_orbital"},
 }
 MISSILES = {"HwRocket": "nuke_launcher/nuke_launcher_ammo", "HwShieldRocket": "anti_nuke_launcher/anti_nuke_launcher_ammo"}
 
 
-def unit_map(factions=False, orbital_factory=False, early_scout=False):
+def unit_map(factions=False, orbital_factory=False, early_scout=False, sky_titan=False):
     """factions: the tree also serves other factions, so the Commander set must name the base game's own"""
     units = {key: {"spec_id": "/pa/units/%s/%s/%s.json" % (folder, unit, unit)} for folder, names in FOLDERS.items() for key, unit in names.items()}
     units.update({key: {"spec_id": "/pa/units/land/%s.json" % path} for key, path in MISSILES.items()})
-    for key in () if orbital_factory else ("HwOrbitYard", "HwBeam"):
+    for key in (() if orbital_factory else ("HwOrbitYard", "HwBeam")) + (() if sky_titan else ("HwSkyTitan",)):
         del units[key]
     if early_scout:
         units["HwSpy"] = units["HwSkitter"]

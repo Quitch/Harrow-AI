@@ -179,24 +179,27 @@ class Options(unittest.TestCase):
         self.assertNotIn("Ferry Boat", alone)
         self.assertIn(count_all(ORBITAL_FABBERS, "<", 2, True), alone["Lead Hands"]["build_conditions"][0])
 
-    def test_a_storm_flies_together(self):
-        """All of them wait at home until the last one is built, and no single one goes before"""
-        self.assertNotIn("Storm Trip", named(make()[1]))
-        _, fabbers, factories, *_ = make(storm="30", storm_n="3", storm_max="6", storm_sat="1", hold_bombs="25", hold_eyes="2")
-        orbit, made = named(fabbers), named(factories)
-        self.assertEqual(orbit["Storm Trip"]["instance_count"], 3)
-        self.assertIn(count(ORBITAL_FABBERS, ">=", 3), orbit["Storm Trip"]["build_conditions"][0])
-        self.assertIn(count(ORBITAL_FABBERS, "<", 3), made["Storm Hands"]["build_conditions"][0])
-        ready = orbit["Storm Trip"]["build_conditions"][0]
-        opposite = {json.dumps(test, sort_keys=True) for test in (count(HOME_ARMY, "<", 30, False), enemy_ratio(">=", 0.35))}
-        for name in ("Orbit Trip", "Ferry", "Ferry Safe"):
-            for group in orbit[name]["build_conditions"]:
-                threat = [test for test in group if test["test_type"] == "PlanetThreat" and test["compare0"] == ">"]
-                self.assertTrue(threat or opposite & {json.dumps(test, sort_keys=True) for test in group}, name)
-        self.assertIn(count(HOME_ARMY, ">=", 30, False), ready)
-        self.assertGreater(orbit["Orbit Gate"]["priority"], orbit["Storm Anchor"]["priority"])
+    def test_a_guard_waits_at_home_for_an_enemy_from_space(self):
+        self.assertNotIn("Arkyd Home", named(make()[2]))
+        made = named(make(hold_bombs="25", hold_eyes="2")[2])
         self.assertIn(count(BOMBERS, "<", 25), made["Bumblebee Guard"]["build_conditions"][0])
         self.assertIn("Arkyd Home", made)
+
+    def test_a_crew_builds_an_orbital_titan(self):
+        """Only for a faction that has one. One fabber of the crew goes ahead, and mines before it raises a gate"""
+        self.assertNotIn("Sky Titan", named(make()[1]))
+        with self.assertRaises(SystemExit):
+            make(races=ALL, **{"bugs.sky_titan": "1"})
+        units, fabbers, factories, platoons, templates = make(races=ALL, **{"legion.sky_titan": "2", "legion.titan_crew": "5"})
+        orbit = named(fabbers)
+        self.assertNotIn("Sky Titan", orbit)
+        titan = orbit["Lg Sky Titan"]
+        self.assertIn(titan["to_build"], units)
+        self.assertIn(count(ORBITAL_FABBERS, ">=", 5, False), titan["build_conditions"][0])
+        self.assertIn(count(ORBITAL_FABBERS, "<", 5), named(factories)["Lg Titan Hands"]["build_conditions"][0])
+        self.assertGreater(orbit["Lg Titan Mine"]["priority"], orbit["Lg Orbit Gate"]["priority"])
+        self.assertEqual(orbit["Lg Titan Trip"]["instance_count"], 1)
+        self.assertEqual({named(platoons)[name]["to_build"] for name in ("Sky Titan", "Titan Convoy")} - set(templates), set())
 
     def test_an_orbital_fabber_mines_where_it_settles(self):
         self.assertNotIn("Orbit Mine", named(make()[1]))

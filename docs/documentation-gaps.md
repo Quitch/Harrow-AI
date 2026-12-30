@@ -565,3 +565,36 @@ Q-Uber, with a cap of 3,000 by `tier-inventory.md`, stops the same way: 25 of it
 - Docs: `ai-engine.md` says that teleporters are kept out of the pool that platoons draw from, and transports aren't. Legion's Comet (`l_flying_teleporter`: `Transport`, `Teleporter`, `Air`, `Mobile`, `Interplanetary`) is both.
 - Tested on 2026-12-29, build 124761: a script put two Comets and an orbital transport beside Harrow's Commander at 30 s. `UnitPoolCount` never counted a Comet in 170 to 470 s of checks, neither on the planet nor in all, and an entry that asks for a transport in the pool passed. So no platoon can take a Comet anywhere.
 - What it means for an author: leave it out of the build lists. An AI can only build it and let it stand.
+
+### G62. A second orbital fabber on its way to another planet never leaves
+
+- Docs: `ai-engine.md` says that `OrbitalFabberMoveToPlanet` sent two orbital fabbers to other planets, "one at a time". Nothing says what happens to one that takes the task while another is under way or already there.
+- Tested on 2026-12-30, build 124761, on Annihilator System (two planets) against an Idle AI and Q-Uber. A script put three orbital fabbers over Harrow's Commander, and probe entries logged where they were.
+
+  | The three are made | Games | What left |
+  |---|---|---|
+  | in the same tick, so that all three take the task in it | 5 | all three |
+  | 20 to 30 s apart, each takes the task at once (`instance_count` 3 or 1, `OrbitalFabberMoveToPlanet` or `…ToSafePlanet`) | 3 | the first |
+  | 20 to 30 s apart, and none may go before all three stand | 1 | one. The three took the task in three ticks, 4 to 33 ms of the log apart |
+  | as one item with two helpers (`min_num_assisters` 2) | 1 | the builder, not its helpers |
+  | after they built an Anchor together | 4 | one. The other two came free in later ticks |
+
+- The others kept the task and stood in orbit at home to the end of the game, up to 200 s in the tests and 1,300 s in a recorded game. An entry with this task counts them as busy, so its instances run out.
+- `PlanetWithoutPresence` stays true the whole time, as an orbital fabber never counts for it. So the test that the entries use doesn't prevent it. `SafePlanetOrGasGiantWithoutPresence` should, because an orbital fabber holds a planet for that one. That wasn't tested here.
+- Not known: why. The first one's trip founds a base on the other planet, and that base is what's different for the next one.
+- What it means for an author: send one orbital fabber at a time, and test `SafePlanetOrGasGiantWithoutPresence` or `UnitCountInCelestialTransit` for it.
+
+### G63. Extractors from an orbital fabber give orbital attacks their land rally point
+
+- Docs: an orbital attack needs a land rally point on the target planet, which needs something of the AI's with economic value there, and the advice is to send land fabbers with the group (PA #1623). Whether an orbital fabber counts is open.
+- Tested on 2026-12-30, build 124761, with one orbital fabber sent to an Idle AI's planet and the game paused four or five times, so that the log showed the rally points:
+
+  | What the orbital fabber builds there | Games | Land rally point |
+  |---|---|---|
+  | nothing yet | 7 | none |
+  | extractors only | 3 | at the first pause (130 to 140 s, 70 to 80 s after the fabber was made) in two games, from the second one (180 s) on in all three |
+  | a teleporter only, or before the extractors | 6 | in the four games in which it got finished, from the next pause on. Never before |
+
+- So the fabber itself doesn't count, and an extractor and a teleporter do. An extractor stands within seconds, and a teleporter takes 22 s of the fabber's build arm.
+- With Q-Uber as Legion on that planet, two orbital fabbers beside 12 of Legion's lasers and 20 fighters gave a land rally point there in five of six games, at 12 of 30 pauses. Without them there was none at 26 pauses of six games.
+- The point alone wasn't enough for Legion's lasers: the Commander lived to 520 s in all 12 games. In one they shot power plants and extractors, and in the others next to nothing. Why isn't known yet. The base game's lasers killed it in 5 of 6 games with fabbers and power plants on the ground.

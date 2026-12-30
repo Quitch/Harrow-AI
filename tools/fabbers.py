@@ -1,9 +1,9 @@
 """What the Commander and the fabbers build"""
 from conditions import (
-    ADVANCED_SPOT, ANCHORS, AIR_WORKS, AIR_WORKS_2, BEAMS, BOMBERS, BOT_WORKS, BOT_WORKS_2, CANNONS, ENEMY_HERE, DEEP_EXTRACTORS, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_BODY,
+    ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BEAMS, BOMBERS, BOT_WORKS, BOT_WORKS_2, CANNONS, ENEMY_HERE, DEEP_EXTRACTORS, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAK, FREE_BODY,
     FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, HEAVY_WORKS, HERE, HOME_ARMY, JIGS, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
     NO_LAND, NO_METAL_SPOT, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SAFE_PLANET, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS,
-    SHIPS, SILOS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, busy_home, check, count, count_all, enemy_ratio, energy_banked, energy_below, entry, ferry_crew, idle_home, metal_banked, place, pool, quiet, raiders_near, ratio, ruled, rules, sailing, seen, spare, value, yes)
+    SHIPS, SILOS, SKY_TITANS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, check, count, count_all, enemy_commander, enemy_ratio, energy_banked, energy_below, entry, ferry_crew, in_transit, metal_banked, place, pool, quiet, raiders_near, ratio, ruled, rules, sailing, seen, spare, value, yes)
 
 COMMANDER, BASIC, ADVANCED = ["HwCommander"], ["HwFabs"], ["HwFabs2"]
 ANY = COMMANDER + BASIC + ADVANCED
@@ -348,7 +348,7 @@ class Fabbers:
                   placement=rules(buffer=4)),
             entry("Step Through", None, 995, ON_FOOT, [
                 [yes("PlanetWithoutFabberWithTeleporter"), count(GATES, ">=", 1, False), count(FABBERS, ">=", 4)]], n=2, task="TeleportFabberToPlanet"),
-            *self.gates(), *self.ferries(), *self.flight(), *self.gas(), *self.yard(), *self.storm(),
+            *self.gates(), *self.ferries(), *self.flight(), *self.gas(), *self.yard(), *self.titans(),
         ]
 
     def flight(self):
@@ -374,12 +374,11 @@ class Fabbers:
             trips = [trips[0] + [test] for test in (enemy_ratio(">=", p["won"]), count(HOME_ARMY, "<", p["won_army"], False))]
         elif p["ferry_won"]:   # the enemy has nowhere else to live, so it doesn't matter how many of them die there
             trips.append(self.ruling + [FREE_PLANET, count(ferry_crew(p), ">=", 1, False), pool(FERRIES, ">=", 1)])
-        busy = busy_home(p)
-        out = [entry("Ferry", None, 1000, crew, [trip + test for trip in trips for test in busy], n=p["ferry"], task="TransportToPlanet")]
+        out = [entry("Ferry", None, 1000, crew, trips, n=p["ferry"], task="TransportToPlanet")]
         if p["beach"]:
-            out.append(entry("Beach", None, 1001, ["HwAirFab2"], [self.ruling + [FREE_PLANET, pool(FERRIES, ">=", 1)] + test for test in busy], n=p["beach"], task="TransportToPlanet"))
+            out.append(entry("Beach", None, 1001, ["HwAirFab2"], [self.ruling + [FREE_PLANET, pool(FERRIES, ">=", 1)]], n=p["beach"], task="TransportToPlanet"))
         if p["ferry_safe"]:   # a planet that the enemy holds takes 40 to 50 of them in a game, and each lives for seconds
-            out.append(entry("Ferry Safe", None, 1000, crew, [[SAFE_PLANET] + ready + test for test in busy], n=p["ferry"], task="TransportToSafePlanet"))
+            out.append(entry("Ferry Safe", None, 1000, crew, [[SAFE_PLANET] + ready], n=p["ferry"], task="TransportToSafePlanet"))
         return out
 
     def gas(self):
@@ -391,11 +390,10 @@ class Fabbers:
         crew = ["HwOrbFabs"]
         return [
             entry("Jig", "HwJig", 940, crew, [[GAS_GIANT, count(JIGS, "<", p["gas"]), place("HwJig")]], placement=rules(buffer=2)),
-            entry("Orbit Gate", "HwGate", 1007, crew, [[SOLID, count("Commander", "<", 1), count(GATES, "<", 1), place("HwGate")]], placement=rules(buffer=4),
-                  helpers=(0, p["storm_n"] - 1) if p["storm"] else (0, 0)),
+            entry("Orbit Gate", "HwGate", 1007, crew, [[SOLID, count("Commander", "<", 1), count(GATES, "<", 1), place("HwGate")]], placement=rules(buffer=4)),
             *([entry("Orbit Mine", "BasicMetalExtractor", 1005, crew, [[METAL_SPOT, count("Commander", "<", 1), count(EXTRACTORS, "<", p["orb_mine"])]], sort="FromBuilder",
                      placement=rules("FromBaseCenter", 0))] if p["orb_mine"] else []),
-            entry("Orbit Trip", None, 900, crew, [[SOLID, FREE_BODY] + rest + may for rest in busy_home(p) for may in (
+            entry("Orbit Trip", None, 900, crew, [[SOLID, FREE_BODY] + may for may in (
                 [[count(ORBITAL_FABBERS, ">=", 2)], [enemy_ratio(">=", p["quiet"])]] + ([[SAFE_PLANET, count("Commander", ">=", 1)], [SAFE_PLANET, count(GATES, ">=", 1, False)]] if p["orb_lead"] else [])
                 if p["yard"] and p["yard_fab"] >= 2 else [[]])], task="OrbitalFabberMoveToSafePlanet"),
         ]
@@ -420,18 +418,23 @@ class Fabbers:
             entry("Orbit Assist", None, 5, crew, [[count(YARDS, ">=", 1)]], n=-1, task="BuilderAssist"),
         ]
 
-    def storm(self):
-        """Several orbital fabbers fly together to the planet where the enemy lives, and raise a teleporter for the army that stands idle at home"""
+    def titans(self):
+        """An orbital titan, built at home by a crew of orbital fabbers. Where the enemy lives elsewhere, one of them goes ahead: units fly only to a planet with a base of
+        ours, and an attack from orbit needs an extractor or the like there. A second one that sets off while the first is under way never leaves, so the test looks for it"""
         p = self.p
-        if not p["storm"]:
+        if not p["sky_titan"]:
             return []
-        crew, landed = ["HwOrbFabs"], [SOLID, count("Commander", "<", 1)]
+        crew, rich, few = ["HwOrbFabs"], [HERE, count_all(EXTRACTORS, ">=", p["titan_mex"])], count_all(SKY_TITANS, "<", p["sky_titan"], True)
         return [
-            entry("Storm Trip", None, 1004, crew, [[SOLID, *idle_home(p), FREE_PLANET, count(ORBITAL_FABBERS, ">=", p["storm_n"]), count(GATES, ">=", 1, False)]],
-                  n=p["storm_n"], task="OrbitalFabberMoveToPlanet"),
-            *([entry("Storm Anchor", "HwAnchor", 1002, crew, [landed + [ENEMY_HERE, count(GATES, ">=", 1), count(ANCHORS, "<", p["storm_sat"]), place("HwAnchor")]],
-                     helpers=(0, p["storm_n"] - 1), placement=rules(near=(GATES, 60), threat=False))] if p["storm_sat"] else []),
-            entry("Storm Assist", None, 4, crew, [landed], n=-1, task="BuilderAssist"),
+            *([entry("Pad Titan", "OrbitalLauncher", 903, ANY, [rich + [few, count(PADS, ">=", 1, False), count(PADS, "<", p["titan_pads"]), place("OrbitalLauncher")]],
+                     helpers=(0, 4), placement=rules(buffer=4))] if p["titan_pads"] > 1 else []),
+            entry("Sky Titan", "HwSkyTitan", 1006, crew, [rich + [few, count(ORBITAL_FABBERS, ">=", p["titan_crew"], False), place("HwSkyTitan")]],
+                  helpers=(p["titan_crew"] // 2, p["titan_crew"] + 2), placement=rules(buffer=2, threat=False)),
+            entry("Titan Mine", "BasicMetalExtractor", 1008, crew, [[METAL_SPOT, count("Commander", "<", 1), ENEMY_HERE, count(EXTRACTORS, "<", p["titan_mines"])]], sort="FromBuilder",
+                  placement=rules("FromBaseCenter", 0, threat=False)),
+            entry("Titan Trip", None, 1007, crew, [[HERE, enemy_commander("<="), FREE_PLANET, count(SKY_TITANS, ">=", 1, False), in_transit(ORBITAL_FABBERS, "<", 1)]],
+                  task="OrbitalFabberMoveToPlanet"),
+            entry("Titan Assist", None, 5, crew, [[HERE]], n=-1, task="BuilderAssist"),
         ]
 
     def pad(self):

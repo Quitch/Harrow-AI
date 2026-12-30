@@ -2991,7 +2991,8 @@ the counted series. First it plays Land and Hybrid on the development maps: both
 - **The side whose army comes through first wins.** Q-Uber's 100 to 270 units ended three of the games. Harrow's army of 100 to 340 stood at home all that time.
 - **Harrow tries less often, and one fabber at a time.** Its orbital fabbers fly there alone, whenever one is free.
 - **Legion hardly scouts its own planet.** It has one air scout there, and in one game none at all. Q-Uber has two or three land scouts at home all game. In that game Harrow had 180 to 325 land units at home and Q-Uber a foothold on the same planet, first 45 and later 180 units and buildings strong, 550 to 850 from Harrow's Commander.
-  The army went to and fro 300 to 550 away from it for eight minutes and lost. That's what an army without scouts did for the Bugs before `eyes_land=2`.
+  The army went to and fro 300 to 550 away from it for eight minutes and lost. Whether more scouts would have sent it isn't known: in debug games of Legion with two land scouts the attack test failed in most checks
+  too, but there was no enemy foothold at home in them.
 
 **Series fl15: the landing** (written on 2026-12-30 at 05:10 UTC, changed at 05:17 UTC, after one lost game of the first version and one lost recording). Three versions on top of `lb15`, on `space2` from both seats against Q-Uber:
 
@@ -3003,7 +3004,31 @@ the counted series. First it plays Land and Hybrid on the development maps: both
 
 The first version, `lb15st1`, had the landing without the scouts, and its orbital fabbers still left one by one.
 
-How it's read: score over the 14 games on the seven maps with separate starts, against `lb15`'s own 14. A version goes on if it's at least 24 points better, one and a half standard errors. Then it plays `space`, where it must not cost more than one standard error.
+**fl15 was given up the same day** (2026-12-30, 06:20 UTC). `lb15e` had one win, four losses, and a draw. The landing (`storm`) can't work, and `lb15st3` and `lb15st4` were not played:
+
+- **Only one orbital fabber can go at a time.** In 14 short bench games, fabbers that took the trip in the same tick all left. Taken in different ticks, only the first one left, and the others kept the task and stood at home for good
+  ([gap G62](documentation-gaps.md)). In a recorded game three of them stood there from 759 s to the end. No way was found to make three take it in one tick. The option is gone from the generator again (it was in commits 98c9199 and 21ace0a).
+- **Orbital lasers hover over the enemy's planet and don't attack,** because the AI has no land rally point there (PA #1623). An extractor or a teleporter that an orbital fabber builds there gives one within a minute or two
+  ([gap G63](documentation-gaps.md)).
+- **But Legion's lasers don't kill the Commander even then:** 12 of them with 20 fighters, 500 from Q-Uber's Commander at 200 s, none of 12 games to 520 s, with or without the point. One costs 5,000 metal, has 900 health, and a range of 40.
+
+**Harrow's Legion wins the economy and can't use it.** Three debug games of `lb15e`'s settings, stopped at 1,840 to 2,040 s with nobody beaten (basic and advanced extractors, and land units):
+
+| Map | Time | Harrow | Q-Uber |
+|---|---|---|---|
+| Pax | 2,040 s | 166 and 126, army 1,297 | 51 and 41, army 91 |
+| Gaf System | 1,801 s | 118 and 53, army 753 | 95 and 59, army 579 |
+| Annihilator System | 1,801 s | 73 and 23, army 321 | 77 and 55, army 939 |
+
+### An orbital titan for Legion
+
+The Tyr costs 40,000 metal, as much as eight orbital lasers. It has 21,000 health, does 2,400 damage a second over a radius of 160, and hits everything but orbital units. Orbital fabbers build it. Harrow has built no titan of any kind so far.
+
+**On the bench** (2026-12-30, 06:21 UTC, build 124761): one Tyr 400 from Q-Uber's Commander at 200 s, with 20 fighters and two orbital fabbers that build extractors there. The Commander was dead in **five of five** games, at 385 to 506 s. The sixth game was
+stopped with the series at about 400 s.
+
+So Legion gets `sky_titan=N`: from `titan_mex` extractors in all on, `titan_crew` orbital fabbers from `titan_pads` launch pads build one at home. Where the enemy lives on another planet, one of the crew goes ahead when it's ready and builds `titan_mines` extractors there. The titan
+follows by `TransferOrbitalToPlanet` and attacks by `OrbitalLaserAttack`, first of all orbital groups. Where the enemy lives on the same planet it attacks from home.
 
 ### Networks of Harrow's own
 

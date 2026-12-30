@@ -96,7 +96,8 @@
       "HwJig": "/pa/units/orbital/l_mining_platform/l_mining_platform.json",
       "HwAnchor": "/pa/units/orbital/l_defense_satellite/l_defense_satellite.json",
       "HwOrbitYard": "/pa/units/orbital/l_orbital_factory/l_orbital_factory.json",
-      "HwBeam": "/pa/units/orbital/l_orbital_laser/l_orbital_laser.json"
+      "HwBeam": "/pa/units/orbital/l_orbital_laser/l_orbital_laser.json",
+      "HwSkyTitan": "/pa/units/orbital/l_titan_orbital/l_titan_orbital.json"
     },
     "more": [
       {
