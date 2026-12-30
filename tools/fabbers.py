@@ -551,19 +551,23 @@ class Fabbers:
         p = self.p
         out = []
         if p["flag"]:
-            alone = [[yes("AloneOnPlanet")]]
+            unmarked = [count_all(MARKS, "<", 1)] if p["flag_mark"] else []
+            alone = [[yes("AloneOnPlanet")] + (unmarked if p["flag_won"] else [])]   # it passes too while the enemy lands again and again
             if p["flag_mex"]:   # one enemy fabber in a transport that hangs over water is an army there for good
                 alone.append([count(EXTRACTORS, ">=", p["flag_mex"]), enemy_commander("<="), check("PlanetThreat", string0="EconomyProduction", compare0="<=", value0=0)]
-                             + ([count_all(MARKS, "<", 1)] if p["flag_mark"] else []))
+                             + unmarked)
             if p["flag_won"]:   # both started here, and the enemy has been driven off
-                alone.append([count(EXTRACTORS, ">=", p["flag_won"]), count(HOME_ARMY, ">=", 40, False), enemy_commander("<="),
+                alone.append([count_all(EXTRACTORS, ">=", p["flag_won"]), *self.ruling[1:], enemy_commander("<="),
                               check("PlanetThreat", string0="EconomyProduction", compare0="<=", value0=0)])
             if p["flag_mark"]:
                 known = [enemy_commander(), check("PlanetThreat", string0="EconomyProduction", compare0=">=", value0=p["flag_mark"])]
                 out.append(entry("Flag Mark", "HwMark", 1006, ANY, [
                     [HERE, MANY_PLANETS, count_all(FLAGS, "<", 1), count_all(MARKS, "<", 1), sign, place("HwMark")] for sign in known], placement=rules(buffer=4)))
-            out.append(entry("Flag", "HwFlag", 1005, ANY, [[HERE, MANY_PLANETS, *signs, count(FLAGS, "<", p["flag"]), place("HwFlag")] for signs in alone],
-                             placement=rules(near=("Commander", 60), apart=(FLAGS, 15))))
+            out.append(entry("Flag", "HwFlag", 1005, ANY, [[HERE, MANY_PLANETS, *signs, count(FLAGS, "<", 1), place("HwFlag")] for signs in alone],
+                             placement=rules(near=("Commander", 60))))
+            if p["flag"] > 1:   # every base with a wall in it is a fort, so the others stand beside the first
+                out.append(entry("Flag Spare", "HwFlag", 1005, ANY, [[HERE, count(FLAGS, ">=", 1), count(FLAGS, "<", p["flag"]), place("HwFlag")]],
+                                 placement=rules(near=(FLAGS, 25))))
             if p["com_power"]:   # below everything else. A Commander without work walks to the base with the most extractors
                 out.append(entry("Flag Power", "HwPower", 4, COMMANDER, [[HOME_BASE, in_base(POWER, "<", p["com_power"]), place("HwPower")]]))
         if p["umb_com"]:   # an orbital laser takes 50 s to kill a Commander, and two Umbrellas take 8 s to kill the laser
@@ -572,7 +576,7 @@ class Fabbers:
                              placement=rules(near=("Commander", 60), apart=(UMBRELLAS, 15))))
         if p["fort_umb"]:   # the numbers above are for the whole planet, and the towers of a home that the Commander has left count too
             out.append(entry("Fort Umbrella", "HwUmbrella", 905, ANY, [
-                [HOME_BASE, count_all(EXTRACTORS, ">=", mex), in_base(UMBRELLAS, "<", most), place("HwUmbrella")]
+                [HOME_BASE, count_all(EXTRACTORS, ">=", mex), in_base(UMBRELLAS, "<", most), count(UMBRELLAS, "<", most + p["fort_umb"] // 2), place("HwUmbrella")]
                 for mex, most in ((p["fort_mex"], -(-p["fort_umb"] // 3)), (2 * p["fort_mex"], p["fort_umb"]))], n=3, helpers=(1, 3), shared="hw-umb-fort",
                              placement=rules("FromBaseCenter", apart=(UMBRELLAS, 12))))
         if p["fort_gun"]:

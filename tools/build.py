@@ -67,7 +67,8 @@ PARAMS = {
     # cross_in: units go only to a planet that matters more, and one with an enemy on it sends some only below the threat ratio cross_safe. Without it two
     # planets send each other the same units for ever. Their gates stay linked, and an army that stands idle on a third planet can't come through
     # cross_rest: a planet that still has a weaker enemy on it attacks first, and sends what the attack groups leave, at least so many. Without it, every unit that comes free leaves
-    "cross_in": 0, "cross_safe": 0.5, "cross_rest": 0, "cross_in_of": "", "cross_rest_of": "", "cross_rest_n": 0,
+    # cross_off: with flag, groups of so many leave the home planet as soon as they stand in the pool, unless an enemy army is near the base. One number for all factions with flag
+    "cross_in": 0, "cross_safe": 0.5, "cross_rest": 0, "cross_in_of": "", "cross_rest_of": "", "cross_rest_n": 0, "cross_off": 0, "cross_off_n": 0,
     # other planets and orbit. ferry_air: transports carry air fabbers (1), these and the land fabbers (2), or land fabbers only where the enemy was seen on the home planet (3). One with a land fabber aboard never unloads over water, and then no other
     # goes to that planet. ferry_land: with ferry_air=3, land fabbers may board anywhere up to so many extractors in all, as they are ready first
     "ferry": 4, "ferry_land": 0, "ferry_safe": 80, "ferry_tank": 1, "ferry_types": "Tank", "ferry_air": 0, "ferry_fab": 3, "pad_soon": 6, "pad_pri": 871, "pad_sf": 2, "pad_mex": 20, "pad_fac": 4, "pad_back": 1, "crowd": 1, "crowd_fac": 3,
@@ -82,7 +83,7 @@ PARAMS = {
     # titan_pair: so many titans leave without fighters too. flag: walls that say that the enemy lives on another planet
     # flag_mex: they're built from so many extractors here on too, where the AI knows of no enemy Commander and no extractor, power plant, or factory of the enemy's on this planet
     # flag_mark: the AI forgets these within minutes, so while the walls don't stand a storage remembers that an enemy economy worth so much was known here, or a Commander,
-    # and then flag_mex builds no walls. flag_won: with so many extractors here and 40 land units it builds them all the same: both started here, and the enemy was driven off
+    # and then flag_mex builds no walls. flag_won: with so many extractors in all, and no enemy army here that is a match for ours, it builds them all the same: both started here, and the enemy was driven off
     # titan_roam: the attack from orbit hovers without a thing of ours on the ground, so the titan flies about as a scout while there is none (1), or always (2)
     "sky_titan": 0, "titan_mex": 30, "titan_crew": 6, "titan_pads": 2, "titan_mines": 3, "titan_escort": 16, "titan_big": 90, "titan_wing": 0, "ferry_until": 0, "titan_pair": 0, "titan_roam": 0, "flag": 0, "flag_mex": 0, "flag_mark": 0, "flag_won": 0,
     # titan_fleet: from titan_big extractors on, titans leave only so many at a time, with titan_escort fighters each
@@ -141,6 +142,7 @@ NEEDED = {
     "quiet": ("rest_army", "rest_fac", "rest_air", "rest_mex", "rest_bank", "quiet_adv", "quiet_fab", "quiet_bombs", "quiet_com", "quiet_mine", "quiet_cannon", "yard", "pads",
               "anti_all"),
     "flag_mex": ("flag_mark",),
+    "flag_mark": ("flag_won",),
     "flag": ("flag_mex", "flag_mark", "flag_won", "com_stay", "com_power", "fort_umb", "fort_gun", "fort_anti", "fort_match", "silo_fort", "halley", "cata"),
     "rest_bank": ("umb_rich", "sky_rich", "cannon_rich", "cannon_crews")}
 FOR_THE_TREE = {"name", "path", "races", "seers", "dbg", "net", "net_go", "net_run", "net_few", "net_aim", "net_mode", "net_com", "rain_aim", "rain_go", "rain_run", "rain_few", "kite_go", "kite_run",
@@ -243,6 +245,11 @@ def tree(params, factions):
         if len(set(rest.values())) > 1:
             sys.exit("cross_rest: one number for all factions that have it")
         params = {**params, "cross_rest_of": " | ".join(RACES[race]["mark"] for race in rest), "cross_rest_n": max(rest.values(), default=0)}
+    if not params["cross_off"]:
+        off = {all_of.get("cross_off", 0) for all_of in ({**RACES[race]["params"], **factions[race]} for race in races) if all_of.get("flag")}
+        if len(off) > 1:
+            sys.exit("cross_off: one number for all factions that have the flag")
+        params = {**params, "cross_off_n": max(off, default=0)}
     chosen = {race: {**{key: params[key] for key in SIZES}, **{key: value for key, value in {**RACES[race]["params"], **factions[race]}.items() if key in SIZES}} for race in races}
     params = {**params, "sizes_of": {race: sizes for race, sizes in chosen.items() if any(sizes[key] != params[key] for key in SIZES)}}
     units, fabbers, factories, platoons, templates = lists(params)

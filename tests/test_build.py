@@ -241,8 +241,10 @@ class Options(unittest.TestCase):
         self.assertTrue(all(count_all(FLAGS, "<", 1) in tests for tests in mark["build_conditions"]))
         self.assertIn(count_all(MARKS, "<", 1), named(fabbers_2)["Flag"]["build_conditions"][1])
         self.assertNotIn(count_all(MARKS, "<", 1), named(fabbers_2)["Flag"]["build_conditions"][0])
-        won = named(make(flag="3", flag_mex="20", flag_mark="900", flag_won="40")[1])["Flag"]["build_conditions"][2]
-        self.assertTrue(nobody in won and count(EXTRACTORS, ">=", 40) in won)
+        won = named(make(flag="3", flag_mex="20", flag_mark="900", flag_won="80")[1])["Flag"]["build_conditions"][2]
+        self.assertTrue(nobody in won and count_all(EXTRACTORS, ">=", 80) in won)
+        self.assertIn("PlanetHighestEnemyArmyThreatRatio", [t["test_type"] for t in won])
+        self.assertIn(count_all(MARKS, "<", 1), named(make(flag="3", flag_mex="20", flag_mark="900", flag_won="80")[1])["Flag"]["build_conditions"][0])
         self.assertNotIn(count_all(MARKS, "<", 1), won)
         own = [e for e in fabbers + factories if e["name"].startswith("Harrow Lg ")]
         self.assertFalse([e["name"] for e in own for tests in e["build_conditions"] if nobody in tests or enemy_commander() in tests])
@@ -250,6 +252,22 @@ class Options(unittest.TestCase):
         self.assertIn(count_all(FLAGS, ">=", 1), named(platoons)["Titan Convoy"]["build_conditions"][0])
         with self.assertRaises(SystemExit):
             make(races="legion+exiles", **{"exiles.flag": "3", "legion.sky_titan": "2"})
+
+    def test_the_walls_stand_together(self):
+        fabbers = named(make(flag="3", fort_umb="12")[1])
+        self.assertIn(count(FLAGS, "<", 1), fabbers["Flag"]["build_conditions"][0])
+        self.assertEqual(FLAGS, fabbers["Flag Spare"]["placement_rules"]["unit_count_rules"][0]["unit_type_string"])
+        self.assertIn(count(UMBRELLAS, "<", 18), fabbers["Fort Umbrella"]["build_conditions"][1])
+        self.assertNotIn("Flag Spare", named(make(flag="1")[1]))
+
+    def test_the_army_leaves_a_home_without_enemies(self):
+        self.assertNotIn("Crossing Off", named(make(flag="3")[3]))
+        off = named(make(flag="3", cross_off="8")[3])["Crossing Off"]["build_conditions"][0]
+        self.assertIn(count_all(FLAGS, ">=", 1), off)
+        shared = named(make(races="legion", **{"legion.flag": "3", "legion.cross_off": "8"})[3])
+        self.assertIn("Crossing Off", shared)
+        with self.assertRaises(SystemExit):
+            make(races="legion+bugs", **{"legion.flag": "3", "legion.cross_off": "8", "bugs.flag": "3"})
 
     def test_launchers_from_banked_metal(self):
         few, more = (named(make(flag="3", silo="8", silo_mex="90", **extra)[1])["Silo"]["build_conditions"] for extra in ({}, {"silo_bank": "1"}))
@@ -276,7 +294,7 @@ class Options(unittest.TestCase):
         fabbers = named(make(**fort)[1])
         for name in ("Fort Umbrella", "Fort Gun", "Fort Shield"):
             self.assertTrue(all(HOME_BASE in tests for tests in fabbers[name]["build_conditions"]), name)
-        self.assertEqual(in_base(UMBRELLAS, "<", 12), fabbers["Fort Umbrella"]["build_conditions"][1][-2])
+        self.assertIn(in_base(UMBRELLAS, "<", 12), fabbers["Fort Umbrella"]["build_conditions"][1])
         self.assertFalse([name for name in named(make()[1]) if name.startswith("Fort")])
         for name, item in fabbers.items():
             if item["builders"] == ["HwCommander"] and name not in ("Flag", "Flight"):

@@ -266,6 +266,10 @@ class Platoons:
                 ours = [count_all(whose, ">=", 1)] if whose else []
                 out.append(form("Crossing Rest", "HarrowCrossing", 275, "TeleportLandToPlanet", [
                     [asked, gate, yes("OtherPlanetNeedsLandUnitAssistance"), pool(self.army, ">=", fewest), enemy_ratio("<", p["cross_safe"]), *stays, *ours]], n=p["cross_n"]))
+        off = p["cross_off"] or p.get("cross_off_n")
+        if off:   # nothing of the enemy's lives here, so the army belongs on the planet in between
+            few = check("UnitCountAroundBase", string0="Enemy", unit_type_string0="Mobile & Land & Offense", compare0="<", value0=620, value1=8)
+            out.append(form("Crossing Off", "HarrowCrossing", 331, "TeleportLandToPlanet", [[asked, gate, HERE, elsewhere(p, True), few, pool(self.army, ">=", off)]], n=p["cross_n"]))
         surplus = [pool(self.army, ">=", 2 * p["cross"]), count(self.army, ">=", p["cross_home"], False)]
         out.append(form("Crossing", "HarrowCrossing", 310, "TeleportLandToPlanet",
                         self.inward([asked, gate, NO_ENEMY_HERE, pool(self.army, ">=", p["cross"])], quiet=True) + self.inward([asked, gate, *surplus]), n=p["cross_n"]))

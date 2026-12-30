@@ -3243,31 +3243,45 @@ The same map goes either way: on Pax 525 metal a second against 280 at 900 s in 
 
 | Change | Settings | Lead | Own income | Land army against Q-Uber's |
 |---|---|---|---|---|
-| Umbrellas at the walls later | `fort_mex=36` | +0.9 | +1.9 | +0.1 |
-| Advanced extractors first | `deep_first=5` | 0 | +0.1 | +0.5 |
-| Advanced factory earlier | `adv_up=60 quiet_adv=20` | -0.8 | -0.8 | -2.0 |
-| A larger guard at home | `rest_army=40 rest_mex=1.5` | +0.6 | +0.5 | +2.1 |
-| Crossing in larger groups, sooner | `cross=5 cross_min=2 cross_go=10 cross_keep=1.0` | +1.2 | +1.5 | +0.6 |
-| Launch pad sooner | `pad_soon=4 pad_sf=1` | +0.6 | 0 | -1.0 |
-| Fewer fabbers in a quiet home | `quiet_fab=24` | -1.1 | -0.7 | +1.3 |
-| Tank fabbers on the transports, not air fabbers | `ferry_air=0 ferry_land=0` | +0.3 | +1.1 | +0.8 |
+| Umbrellas at the walls later | `fort_mex=36` | +1.1 | +1.9 | +0.5 |
+| Advanced extractors first | `deep_first=5` | +0.3 | +0.6 | +0.4 |
+| Advanced factory earlier | `adv_up=60 quiet_adv=20` | -0.6 | -0.6 | -1.8 |
+| A larger guard at home | `rest_army=40 rest_mex=1.5` | +0.5 | +0.6 | +2.0 |
+| Crossing in larger groups, sooner | `cross=5 cross_min=2 cross_go=10 cross_keep=1.0` | +1.2 | +1.5 | +0.8 |
+| Launch pad sooner | `pad_soon=4 pad_sf=1` | 0 | -0.5 | -1.3 |
+| Fewer fabbers in a quiet home | `quiet_fab=24` | -0.6 | -0.3 | +1.6 |
+| Tank fabbers on the transports, not air fabbers | `ferry_air=0 ferry_land=0` | +0.1 | +1.1 | +0.7 |
 
 (In standard errors.) So the early game on separate starts is even against Q-Uber, and none of these eight moves it by much. What decides is the end.
 
 **Waves in whole games: they spend the metal, and engines win** (14 games of `lb16w`, the seven maps from both seats, a draw at 2,700 s): 3 won, 5 lost, 6 drawn, 43%.
 
-- **The metal is used.** From 1,200 s on Harrow spends all it makes (before, 60 to 80%), two fifths of it on missiles from 1,500 s on, if every launcher loads.
+- **Most of the metal goes into launchers and, it seems, missiles.** The samples count units, and a missile isn't one. If every launcher that stands loads, Harrow uses all it makes from 1,200 s on (before, 60 to 80%). That is an upper limit: with `salvo=8` launchers wait empty until eight stand.
 - **The missiles don't pay.** In the six draws Harrow holds 8 to 18 launchers for 600 to 1,200 s. In four of them one wave gets through and takes 40 to 95 thousand of buildings, for about 240 thousand in missiles. No Commander died.
 - **Launchers that stand together die together.** Q-Uber's single missiles took three to six of them at once, eight times.
 - **All three wins came with two or three planet engines** (Demon's Den 1,318 s, Monday Night 1,473 s, Piratical 1,769 s), 80 to 120 thousand metal, and no launcher. No game with a launcher was won. Four of the five losses were the two on Zaphod, where Q-Uber had the larger army on the planet in between, and the two on Annihilator, where Q-Uber had its fifth Catalyst first.
 
 **Shared starts have the same gap, and count more.** Of the 20 Orbital games of a counted series four have separate starts. In the 128 games of series fl13 on `space`, where both armies start on one planet, Legion won 74, lost 39, and drew 15 at 3,600 s:
 
-- **The draws are won games that nobody ends.** In 12 of the 15 Harrow has more than 55% of the extractor income at 2,400 s, and in nine of them more than 65%. It holds the home planet, and Q-Uber lives on a moon with 300 to 900 thousand metal of land units that it can't bring down.
+- **Most of the draws are won games that nobody ends.** In 12 of the 15 Harrow has more than 55% of the extractor income at 2,400 s, and in nine of them more than 65%. In eight of the 15 Q-Uber founds five bases or fewer on the home planet in the last 1,200 s: it lives on a moon, with 200 to 900 thousand metal of land units. In the other seven it goes on landing there.
 - **Harrow stands still there too.** In the games that last, it spends 74% of its metal at 1,800 s, 45% at 2,500 s, and 23% at 3,200 s.
 - **Five of the eight maps have a planet that one or two engines can move** (Basilica, EVAK, EVAK-TWO, Experiencia, and Roc), and on EVAK the home is a metal planet, for Catalysts. The walls that allow either aren't built on a shared start, by design (`flag_mark`).
 
-So `flag_won=N` builds the walls after all, where Harrow has N extractors and 40 land units on the planet and knows of no enemy Commander and no enemy economy there.
+So `flag_won=N` builds the walls after all, once the enemy has been driven off the home planet.
+
+- **It can't add much more than 5 points.** That is what fl13 would gain if every draw with a clear lead were won.
+- **The larger part of the losses is decided early.** With less than 45% of the extractor income at 900 s Legion won 3, lost 30, and drew 3 of these games.
+
+**One fort became three** (recorded game of `lb16w` on Piratical, 2026-12-30). Harrow had 24 Umbrellas at 750 s, 41 at 900 s, and 49 at 1,050 s, with a limit of 14. Its three walls stood up to 207 apart, because each was built beside the Commander wherever it was then. So three bases had a wall in them, and each got a fort of its own: Umbrellas, towers, and anti-nukes.
+In the 14 whole games of `lb16w` it had 9 to 32 Umbrellas at 900 s, a mean of 23, and Q-Uber 5. In the 112 games of sep3 Umbrellas took 17 of 182 thousand metal by 900 s, against 4 of 177. Every version since t9 has this fault, so the results of `fort_umb`, `fort_anti`, and `fort_match` up to here are worth little. Now the other walls stand within 25 of the first, and the whole planet has a limit of 1.5 times the fort's.
+
+**The army stays at home while the planet in between is lost** (the same game). Harrow had an extractor and a teleporter on Port Royal at 454 s, before Q-Uber's teleporter (487 s), and 18 to 29 land units at home until 571 s. None of them ever went there. Q-Uber sent 34 at 571 s, and had 86 extractors there at 1,290 s.
+The rule for crossing asks for 1.5 land units for each extractor at home (`cross_keep`), so for 51 there. A quiet home stops at 5 factories and at 0.6 land units for each extractor when no teleporter stands elsewhere, so it doesn't get there. `cross_off=N` sends groups of N as soon as they stand in the pool, where the walls stand and no enemy army of 8 is near.
+
+**The first 16 games with `flag_won`** (`lb16x`, the eight maps of `space` from both seats, to 3,600 s): 10 won, 6 lost, none drawn. There is no control, so this says little about the score. What it shows:
+
+- The walls came at 723 and 782 s on EVAK and at 931 and 1,231 s on Scarred Sands, by `AloneOnPlanet`, with Q-Uber still landing there. Both games on Scarred Sands were lost from a lead of 38 to 27 and 44 to 31 extractors: a home with walls builds fewer land units, and 36 Umbrellas.
+- So where the storage stands, `AloneOnPlanet` no longer counts, and `flag_won` asks for 80 extractors in all and an enemy army of less than 0.35 of ours. In fl13 the games that Legion won ended with a median of 53 extractors, and the draws had 92 at 1,500 s.
 
 ### Networks of Harrow's own
 
