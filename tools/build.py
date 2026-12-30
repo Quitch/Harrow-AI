@@ -78,8 +78,10 @@ PARAMS = {
     # ferry_until: with so many extractors no more transports leave a planet without the enemy Commander. One that hangs over the enemy's planet holds it, and the trip needs a free one.
     # titan_pair: so many titans leave without fighters too. flag: walls that say that the enemy lives on another planet
     # flag_mex: they're built from so many extractors here on too, where the AI knows of no enemy Commander and no extractor, power plant, or factory of the enemy's on this planet
+    # flag_mark: the AI forgets these within minutes, so while the walls don't stand a storage remembers that an enemy economy worth so much was known here, or a Commander,
+    # and then flag_mex builds no walls
     # titan_roam: the attack from orbit hovers without a thing of ours on the ground, so the titan flies about as a scout while there is none (1), or always (2)
-    "sky_titan": 0, "titan_mex": 30, "titan_crew": 6, "titan_pads": 2, "titan_mines": 3, "titan_escort": 16, "titan_big": 90, "titan_wing": 0, "ferry_until": 0, "titan_pair": 0, "titan_roam": 0, "flag": 0, "flag_mex": 0,
+    "sky_titan": 0, "titan_mex": 30, "titan_crew": 6, "titan_pads": 2, "titan_mines": 3, "titan_escort": 16, "titan_big": 90, "titan_wing": 0, "ferry_until": 0, "titan_pair": 0, "titan_roam": 0, "flag": 0, "flag_mex": 0, "flag_mark": 0,
     # titan_fleet: from titan_big extractors on, titans leave only so many at a time, with titan_escort fighters each
     # flag_top: with flag, no more land fighters than that on a planet where the enemy doesn't live
     "titan_fleet": 0, "flag_top": 0,
@@ -133,7 +135,8 @@ NEEDED = {
     "races": ("eye_wing",),   # only the Bugs can have a base without scouts
     "quiet": ("rest_army", "rest_fac", "rest_air", "rest_mex", "rest_bank", "quiet_adv", "quiet_fab", "quiet_bombs", "quiet_com", "quiet_mine", "quiet_cannon", "yard", "pads",
               "anti_all"),
-    "flag": ("flag_mex", "com_stay", "fort_umb", "fort_gun", "fort_anti", "fort_match", "silo_fort", "halley", "cata"),
+    "flag_mex": ("flag_mark",),
+    "flag": ("flag_mex", "flag_mark", "com_stay", "fort_umb", "fort_gun", "fort_anti", "fort_match", "silo_fort", "halley", "cata"),
     "rest_bank": ("umb_rich", "sky_rich", "cannon_rich", "cannon_crews")}
 FOR_THE_TREE = {"name", "path", "races", "seers", "dbg", "net", "net_go", "net_run", "net_few", "net_aim", "net_mode", "net_com", "rain_aim", "rain_go", "rain_run", "rain_few", "kite_go", "kite_run",
                  "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay", "spots"}
@@ -154,7 +157,8 @@ def lists(params, quiet=0):
     platoons get where the parameters have it off, for a faction without a quiet home in a tree whose platoons know one"""
     groups = Platoons(drop_unused({**params, "quiet": params["quiet"] or quiet}))
     params = drop_unused(params)
-    return unit_map(bool(params["races"]), bool(params["yard"]), bool(params["spy"]), bool(params["sky_titan"]), bool(params["flag"]), bool(params["halley"])), Fabbers(params).entries(), Factories(params).entries(), groups.entries(), groups.templates()
+    return unit_map(bool(params["races"]), bool(params["yard"]), bool(params["spy"]), bool(params["sky_titan"]), bool(params["flag"]), bool(params["halley"]),
+                    bool(params["flag_mark"])), Fabbers(params).entries(), Factories(params).entries(), groups.entries(), groups.templates()
 
 
 def refuse_mistakes(given):

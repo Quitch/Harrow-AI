@@ -6,7 +6,7 @@ import unittest
 import build
 import races
 from conditions import (
-    BOMBERS, CATALYSTS, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS_2, FLAGS, FLAK, HEAVY_WORKS, HOME_ARMY, HOME_BASE, ONE_PLANET, ORBITAL_FABBERS, SHIELDS, SILOS, UMBRELLAS, WORKS, count, count_all,
+    BOMBERS, CATALYSTS, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS_2, FLAGS, FLAK, HEAVY_WORKS, HOME_ARMY, HOME_BASE, MARKS, ONE_PLANET, ORBITAL_FABBERS, SHIELDS, SILOS, UMBRELLAS, WORKS, count, count_all,
     enemy_commander, enemy_ratio, entry, in_base, metal_banked, no, ratio, rules, yes)
 
 ALL = "legion+bugs+exiles"
@@ -235,6 +235,12 @@ class Options(unittest.TestCase):
         late = named(make(flag="3", flag_mex="20")[1])["Flag"]["build_conditions"][1]
         self.assertTrue(nobody in late and count(EXTRACTORS, ">=", 20) in late)
         self.assertIn("EconomyProduction", [t.get("string0") for t in late])
+        units, fabbers_2 = make(flag="3", flag_mex="20", flag_mark="900")[:2]
+        mark = named(fabbers_2)["Flag Mark"]
+        self.assertIn(mark["to_build"], units)
+        self.assertTrue(all(count_all(FLAGS, "<", 1) in tests for tests in mark["build_conditions"]))
+        self.assertIn(count_all(MARKS, "<", 1), named(fabbers_2)["Flag"]["build_conditions"][1])
+        self.assertNotIn(count_all(MARKS, "<", 1), named(fabbers_2)["Flag"]["build_conditions"][0])
         own = [e for e in fabbers + factories if e["name"].startswith("Harrow Lg ")]
         self.assertFalse([e["name"] for e in own for tests in e["build_conditions"] if nobody in tests or enemy_commander() in tests])
         self.assertTrue([e for e in fabbers for tests in e["build_conditions"] if nobody in tests])

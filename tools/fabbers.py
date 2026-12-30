@@ -1,7 +1,7 @@
 """What the Commander and the fabbers build"""
 from conditions import (
     ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, BEAMS, BOMBERS, BOT_WORKS, BOT_WORKS_2, CANNONS, CATALYSTS, ENEMY_HERE, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAGS, FLAK, FREE_BODY,
-    FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, HEAVY_WORKS, HERE, HOME_ARMY, HOME_BASE, JIGS, LAND, LAND_WORKS, MANY_PLANETS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
+    FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, HEAVY_WORKS, HERE, HOME_ARMY, HOME_BASE, JIGS, LAND, LAND_WORKS, MANY_PLANETS, MARKS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
     NO_LAND, NO_METAL_SPOT, NO_ORBITAL_FABBER_THERE, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SAFE_PLANET, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS,
     SHIPS, SILOS, SKY_TITANS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, calm_start, check, count, count_all, elsewhere, enemy_commander, enemy_ratio, energy_banked, energy_below, entry, ferry_crew, here, in_base, in_transit, launch_site, metal_banked, place, pool, quiet, raiders_near, ratio, ruled, rules, sailing, sailing_time, seen, spare, value, weapon_site, yes)
 
@@ -546,7 +546,12 @@ class Fabbers:
         if p["flag"]:
             alone = [[yes("AloneOnPlanet")]]
             if p["flag_mex"]:   # one enemy fabber in a transport that hangs over water is an army there for good
-                alone.append([count(EXTRACTORS, ">=", p["flag_mex"]), enemy_commander("<="), check("PlanetThreat", string0="EconomyProduction", compare0="<=", value0=0)])
+                alone.append([count(EXTRACTORS, ">=", p["flag_mex"]), enemy_commander("<="), check("PlanetThreat", string0="EconomyProduction", compare0="<=", value0=0)]
+                             + ([count_all(MARKS, "<", 1)] if p["flag_mark"] else []))
+            if p["flag_mark"]:
+                known = [enemy_commander(), check("PlanetThreat", string0="EconomyProduction", compare0=">=", value0=p["flag_mark"])]
+                out.append(entry("Flag Mark", "HwMark", 1006, ANY, [
+                    [HERE, MANY_PLANETS, count_all(FLAGS, "<", 1), count_all(MARKS, "<", 1), sign, place("HwMark")] for sign in known], placement=rules(buffer=4)))
             out.append(entry("Flag", "HwFlag", 1005, ANY, [[HERE, MANY_PLANETS, *signs, count(FLAGS, "<", p["flag"]), place("HwFlag")] for signs in alone],
                              placement=rules(near=("Commander", 60), apart=(FLAGS, 15))))
         if p["umb_com"]:   # an orbital laser takes 50 s to kill a Commander, and two Umbrellas take 8 s to kill the laser

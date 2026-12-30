@@ -23,6 +23,7 @@ FLAK = "Structure & AirDefense"
 RADARS = "Structure & Radar"
 PADS = "Orbital & Factory & Basic & Structure"
 FLAGS = "Structure & Wall"
+MARKS = "Structure & Economy - MetalProduction - EnergyProduction"   # storages, which Harrow has no other use for
 ENGINES = "Structure & PlanetEngine"
 CATALYSTS = "Structure & ControlModule"
 YARDS = "Orbital & Factory & Advanced & Structure"
