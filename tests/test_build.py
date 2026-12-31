@@ -7,7 +7,7 @@ import unittest
 import build
 import races
 from conditions import (
-    BOMBERS, CATALYSTS, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FLAGS, FLAK, HEAVY_WORKS, HOME_ARMY, HOME_BASE, MARKS, ONE_PLANET, ORBITAL_FABBERS, SHIELDS, SILOS, UMBRELLAS, WORKS, count, count_all,
+    BOARDERS_2, BOMBERS, CATALYSTS, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FLAGS, FLAK, HEAVY_WORKS, HERE, HOME_ARMY, HOME_BASE, MARKS, ONE_PLANET, ORBITAL_FABBERS, SHIELDS, SILOS, UMBRELLAS, WORKS, count, count_all,
     enemy_commander, enemy_ratio, energy_below, entry, in_base, metal_banked, no, ratio, rules, yes)
 
 ALL = "legion+bugs+exiles"
@@ -495,9 +495,11 @@ class Options(unittest.TestCase):
         sooner = named(make(flag="3", ferry_air="3", ferry_adv="3", ferry_adv_mex="45")[1])["Ferry Advanced"]
         self.assertIn('"value0": 45', json.dumps(sooner["build_conditions"]))
         for name in ("Ferry", "Ferry Air", "Ferry Safe", "Ferry Safe Air"):
-            self.assertEqual(len(given[name]["build_conditions"]), 3 * len(plain[name]["build_conditions"]))
-        for tests in given["Ferry Air"]["build_conditions"]:   # they go on unless each test of the advanced ones' trip can pass
-            self.assertTrue(count(FABBERS_2, "<", 3, False) in tests or count_all(EXTRACTORS, "<", build.PARAMS["ferry_safe"]) in tests or tests not in plain["Ferry Air"]["build_conditions"])
+            self.assertEqual(len(given[name]["build_conditions"]), 4 * len(plain[name]["build_conditions"]))
+        few, few_here, small = count_all(BOARDERS_2, "<", 3, False), [HERE, count(BOARDERS_2, "<", 3, False)], count_all(EXTRACTORS, "<", build.PARAMS["ferry_safe"])
+        groups = given["Ferry Air"]["build_conditions"]   # basic fabbers go on until the advanced ones can: from home until so many stand there, and from a moon until they stand anywhere
+        self.assertEqual([sum(few in tests for tests in groups), sum(all(t in tests for t in few_here) for tests in groups), sum(small in tests for tests in groups)], [len(groups) // 4] * 3)
+        self.assertIn("- Naval", BOARDERS_2)
 
     def test_an_engine_is_no_factory(self):
         self.assertIn("- PlanetEngine", HEAVY_WORKS)
@@ -522,6 +524,17 @@ class Options(unittest.TestCase):
         rows = [test["value0"] for name in ("Fort Shield", "Shield Field") for tests in made[name]["build_conditions"] for test in tests if test.get("unit_type_string0") == EXTRACTORS]
         first = build.PARAMS["fort_mex"]
         self.assertEqual(rows, [first, 2 * first, 3 * first, 2 * first, 3 * first])
+
+    def test_a_launcher_against_nukes_gets_its_missile(self):
+        for given in ({"fort_anti": "3"}, {"anti_field": "2"}):
+            with self.subTest(given):
+                self.assertIn("Shield Rocket", named(make(flag="3", quiet="0", anti="0", **given)[2]))
+
+    def test_mixes_that_work_are_let_through(self):
+        for given in ({"flag": "3", "gate_crew": "2", "yard": "0"}, {"flag": "3", "gate_crew": "2", "quiet": "0"}, {"races": "legion", "legion.flag": "3", "legion.gate_crew": "2"},
+                      {"quiet": "0", "hold_bombs": "30"}, {"quiet": "0", "hold_bombs": "8", "rain": "6"}, {"moon_bombs": "8"}):
+            with self.subTest(given):
+                make(**given)
 
     def test_mixes_that_would_do_nothing_stop_the_build(self):
         for given, why in (({"flag": "3", "gate_crew": "2"}, "gate_crew"), ({"flag": "3", "sky_titan": "1", "titan_fleet": "3"}, "titan_fleet"),

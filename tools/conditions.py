@@ -31,6 +31,7 @@ JIGS = "Orbital & Structure & MetalProduction"
 
 FABBERS = "Fabber & Basic & Mobile - Orbital"
 FABBERS_2 = "Fabber & Advanced & Mobile - Orbital"
+BOARDERS_2 = "Fabber & Advanced & Mobile - Orbital - Naval"
 AIR_FABBERS = "Fabber & Basic & Mobile & Air"
 AIR_FABBERS_2 = "Fabber & Advanced & Mobile & Air"
 SEA_FABBERS = "Fabber & Naval & Mobile"

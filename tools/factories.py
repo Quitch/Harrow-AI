@@ -318,5 +318,5 @@ class Factories:
         """Every kind of launcher needs a string of its own, or a full one of another kind answers for one that has room"""
         salvo = [count(SILOS, ">=", self.p["salvo"], False)] if self.p["salvo"] else []
         rockets = [make("Rocket", "HwRocket", 500, ["HwSilo"], [[yes("FactoryHasOpenSlot", string0="harrow-silo")] + salvo], helpers=(0, self.p["silo_help"]))] if self.p["silo"] else []
-        shields = self.p["anti"] or self.p["anti_all"] or self.p["guard_all"]
+        shields = any(self.p[key] for key in ("anti", "anti_all", "guard_all", "fort_anti", "anti_field"))
         return rockets + ([make("Shield Rocket", "HwShieldRocket", 500, ["HwShield"], [[yes("FactoryHasOpenSlot", string0="harrow-shield")]])] if shields else [])

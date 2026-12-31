@@ -207,11 +207,11 @@ def drop_unused(params):
 def refuse(params, platoons, whose):
     """Stops at a mix of options in which one keeps another from ever doing anything"""
     p = drop_unused(params)
-    if p["gate_crew"] and (p["yard_fab"] or p["sky_titan"]):
+    if p["gate_crew"] and (p["yard"] and p["yard_fab"] or p["sky_titan"]):
         sys.exit("gate_crew: the orbital fabbers of the yard and the titans' crew stay at home, and the transports of %s would wait for them. Set yard_fab and sky_titan to 0" % whose)
     if p["sky_titan"] and p["titan_fleet"] > p["sky_titan"]:
         sys.exit("titan_fleet: the crew of %s builds no more than sky_titan titans, so the fleet would never leave" % whose)
-    if (p["moon_bombs"] or p["hold_bombs"]) and "Harrow Rain Guard" not in {group["name"] for group in platoons}:
+    if any(0 < p[key] < p["rain"] for key in ("moon_bombs", "hold_bombs")) and "Harrow Rain Guard" not in {group["name"] for group in platoons}:
         sys.exit("moon_bombs, hold_bombs: without quiet_bombs in the tree, no group takes the few bombers that %s would keep" % whose)
 
 

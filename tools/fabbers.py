@@ -1,6 +1,6 @@
 """What the Commander and the fabbers build"""
 from conditions import (
-    ADVANCED_SPOT, AIR_FABBERS_2, AIR_WORKS, AIR_WORKS_2, AWAY, BEAMS, BOMBERS, BOT_WORKS, BOT_WORKS_2, CANNONS, CATALYSTS, ENEMY_HERE, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAGS, FLAK, FREE_BODY,
+    ADVANCED_SPOT, AIR_FABBERS_2, AIR_WORKS, AIR_WORKS_2, AWAY, BEAMS, BOARDERS_2, BOMBERS, BOT_WORKS, BOT_WORKS_2, CANNONS, CATALYSTS, ENEMY_HERE, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAGS, FLAK, FREE_BODY,
     FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, HEAVY_WORKS, HELD, HERE, HOME_ARMY, HOME_BASE, JIGS, LAND, LAND_WORKS, MANY_PLANETS, MARKS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
     NO_LAND, NO_METAL_SPOT, NO_ORBITAL_FABBER_THERE, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SAFE_PLANET, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS,
     SHIPS, SILOS, SKY_TITANS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, calm_start, check, count, count_all, elsewhere, enemy_commander, enemy_ratio, energy_banked, energy_below, entry, ferry_crew, here, in_base, in_transit, launch_site, metal_banked, no, place, pool, quiet, raiders_near, ratio, ruled, rules, sailing, sailing_time, seen, spare, unmet, value, weapon_site, weapon_wings, yes)
@@ -457,9 +457,10 @@ class Fabbers:
             shared = "hw-" + name.lower().replace(" ", "-")
             extra = []
             if p["ferry_adv"]:   # an advanced one raises a teleporter in 14 to 20 s, and a basic one in 77 to 111. The enemy's home counts as safe while nothing of it is in sight
-                adv = [count(FABBERS_2, ">=", p["ferry_adv"], False), pool(FERRIES, ">=", 1)]
+                adv = [count(BOARDERS_2, ">=", p["ferry_adv"], False), pool(FERRIES, ">=", 1)]
                 extra = [] if "Safe" in task else [entry(name + " Advanced", None, 1008, ["HwTankFab2", "HwBotFab2", "HwAirFab2"], sailing_time(p, [[HERE, elsewhere(p), FREE_PLANET, count_all(EXTRACTORS, ">=", p["ferry_adv_mex"] or p["ferry_safe"])] + adv]), n=p["ferry"], shared=shared, task=task)]
-                trips = [trip + may for trip in trips for may in ([here(p)], [count(FABBERS_2, "<", p["ferry_adv"], False)], [count_all(EXTRACTORS, "<", p["ferry_adv_mex"] or p["ferry_safe"])])]
+                trips = [trip + may for trip in trips for may in ([here(p)], [count_all(BOARDERS_2, "<", p["ferry_adv"], False)], [HERE, count(BOARDERS_2, "<", p["ferry_adv"], False)],
+                                                                  [count_all(EXTRACTORS, "<", p["ferry_adv_mex"] or p["ferry_safe"])])]   # a moon waits for those at home
             marked = p["ferry_air"] == 4 and p["flag_mark"]
             land = [[count_all(MARKS, ">=", 1, True)] if marked else [ENEMY_HERE, here(p)]] + ([[count_all(EXTRACTORS, "<", p["ferry_land"])]] if p["ferry_land"] else [])   # the first trips go to planets with metal
             return [*extra, entry(name, None, 1000, crew, sailing_time(p, [trip + when for trip in trips for when in land]), n=p["ferry"], shared=shared, task=task),
