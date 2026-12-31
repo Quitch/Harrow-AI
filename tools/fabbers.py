@@ -1,6 +1,6 @@
 """What the Commander and the fabbers build"""
 from conditions import (
-    ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, AWAY, BEAMS, BOMBERS, BOT_WORKS, BOT_WORKS_2, CANNONS, CATALYSTS, ENEMY_HERE, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAGS, FLAK, FREE_BODY,
+    ADVANCED_SPOT, AIR_FABBERS_2, AIR_WORKS, AIR_WORKS_2, AWAY, BEAMS, BOMBERS, BOT_WORKS, BOT_WORKS_2, CANNONS, CATALYSTS, ENEMY_HERE, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAGS, FLAK, FREE_BODY,
     FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, HEAVY_WORKS, HERE, HOME_ARMY, HOME_BASE, JIGS, LAND, LAND_WORKS, MANY_PLANETS, MARKS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
     NO_LAND, NO_METAL_SPOT, NO_ORBITAL_FABBER_THERE, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SAFE_PLANET, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS,
     SHIPS, SILOS, SKY_TITANS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, calm_start, check, count, count_all, elsewhere, enemy_commander, enemy_ratio, energy_banked, energy_below, entry, ferry_crew, here, in_base, in_transit, launch_site, metal_banked, no, place, pool, quiet, raiders_near, ratio, ruled, rules, sailing, sailing_time, seen, spare, unmet, value, weapon_site, yes)
@@ -338,6 +338,7 @@ class Fabbers:
             deep = [count_all(DEEP_EXTRACTORS, ">=", p["silo_deep"])] if p["silo_deep"] else []
             fort = [HOME_BASE] if p["silo_fort"] else []
             fort += [count_all(doom, "<", 1, True) for option, doom in (("halley", ENGINES), ("cata", CATALYSTS)) if p[option]]
+            fort += [count_all(AIR_FABBERS_2, "<", p["silo_wait"])] if p["silo_wait"] else []
             out.append(entry("Silo", "HwSilo", 901, ADVANCED, [
                 self.ruling + fort + [RICH, count_all(EXTRACTORS, ">=", p["silo_mex"] + n * p["silo_step"]), *deep, count(SILOS, "<", p["silo"] + 2 * n), place("HwSilo")]
                 for n in range(6 if p["silo_step"] else 1)] + ([self.ruling + fort + [RICH, *spare(p), count(SILOS, "<", p["silo"]), place("HwSilo")]] if p["silo_bank"] else []),

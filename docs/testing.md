@@ -3446,6 +3446,25 @@ It's read as shb was: the score decides and the lead is reported; 1.5 standard e
 
 **Annihilator: full stores and slow Catalysts** (two debug games with `doom_help=16 doom_lend=1`, both lost). In one of them metal and energy were at 95% or more from 1,000 to 1,600 s, and still a Catalyst (40,000 metal) took 210 to 270 s. Q-Uber's took 120 to 270 s. So hands are the limit, and the two settings didn't bring them.
 
+**What fe33 says about full thrust** (its 64 games on Pax, Monday Night, Zaphod, and Piratical, read afterwards, on 2026-12-31). A planet had all of its engines by 1,500 s in 25% of them. In standard errors:
+
+- `rest_out=1`: +19 points (+1.8), and the first advanced air fabber, the one that builds engines, comes 200 s earlier (+3.5). So the rule for a quiet home had kept the factories on the other planets idle, those for fabbers too.
+- `silo=0`: +25 points (+2.5). A launcher with its missile takes 44,400 metal, more than an engine, and it's begun just before them. Over all seven maps the launchers were worth their metal. So they shouldn't go, but wait where a crew for engines is at work: `silo_wait=N` holds them back while N advanced air fabbers live.
+- `halley=28 halley_works=14` with the earlier Catalysts: -12 points (-1.2).
+
+**Series ch1: the way to the engines, a screen, written before its first game** (2026-12-31). Legion against Q-Uber on the four maps with separate starts whose moon has room for its engines (Pax, Monday Night, Zaphod, Piratical), every combination of four changes, 64 games, ended at 1,500 s. The base is `lb18a` with `rest_out=1`.
+
+| Change | Settings | Why |
+|---|---|---|
+| `early` | `halley=28 halley_works=14` | the engines and the works for their crew are asked for from fewer extractors on |
+| `hands` | `halley_hands=14 halley_first=4` | a basic factory first, and the advanced one waits for four basic fabbers |
+| `push` | `doom_push=8 doom_help=8 doom_lend=1` | those fabbers help the works and the engines at any energy level |
+| `wait` | `silo_wait=2` | the launchers' metal goes into the engines |
+
+- **What is read first:** in how many games a planet has all of its engines by 1,500 s. Then the engines that stand at 1,500 s, over those that the planet needs.
+- **What goes into the next version:** a change that is 1.5 standard errors or more above zero in the first or the second of these, and not more than one below zero in the lead (standing metal at 1,300 and 1,500 s, engines and Catalysts left out). If only two changes together do it, both go in.
+- A screen decides nothing about the score. The version with its changes plays whole games against Q-Uber before the gate, and there the score decides.
+
 ### Networks of Harrow's own
 
 The game asks a neural network when a group of land units, bombers, or fighters may attack, when it turns back, and what it goes for. A tree without a `neural_networks` folder gets the game's own three. `net=1` gives Harrow three of its own ([nets.py](../tools/nets.py)). They aren't trained: each is one comparison, how strong a group is

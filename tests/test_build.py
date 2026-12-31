@@ -398,6 +398,11 @@ class Options(unittest.TestCase):
         self.assertNotIn("HwCommander", entry["builders"])
         self.assertFalse([t for tests in entry["build_conditions"] for t in tests if t["test_type"] == "EnergyStorageFrac"])
 
+    def test_fabbers_may_help_the_works_of_the_engine_crew(self):
+        for asked, most in (({}, None), ({"doom_push": "8"}, 8)):
+            made = named(make(flag="3", halley="40", cata="50", cata_crew="12", **asked)[2])
+            self.assertEqual({made[name].get("max_num_assisters") for name in ("Engine Crew Tank", "Engine Crew Bot", "Catalyst Crew Tank")}, {most})
+
     def test_the_probes_of_a_moon_never_pass(self):
         def probes(entries):
             return [e for name, e in named(entries).items() if name.startswith("Probe ")]
@@ -409,6 +414,12 @@ class Options(unittest.TestCase):
         self.assertEqual(len({json.dumps(test, sort_keys=True) for test in logged}), len(logged))   # one that is like another logs nothing
         self.assertTrue(all(tests[1] == never and tests[0]["debug"] for e in probes(fabbers) + probes(factories) for tests in e["build_conditions"]))
         self.assertFalse(probes(make()[1]) + probes(make()[2]))
+
+    def test_launchers_wait_for_the_engine_crew(self):
+        waits = {"test_type": "UnitCount", "unit_type_string0": "Fabber & Advanced & Mobile & Air", "compare0": "<", "value0": 3}
+        for asked, held in (({}, False), ({"silo_wait": "3"}, True)):
+            for tests in named(make(silo="2", silo_mex="60", silo_bank="1", quiet="0", **asked)[1])["Silo"]["build_conditions"]:
+                self.assertEqual(any(waits.items() <= t.items() for t in tests), held)
 
     def test_more_launchers_with_a_larger_economy(self):
         many = named(make(silo="2", silo_mex="60", silo_step="40", quiet="0")[1])["Silo"]["build_conditions"]

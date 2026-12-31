@@ -129,14 +129,14 @@ class Factories:
             *([make("Beach Hands", "HwAirFab2", 510, AIR_2, [ruled(self.p) + [FREE_PLANET, count(AIR_FABBERS_2, "<", self.p["beach"])]], n=1)] if self.p["ferry"] and self.p["beach"] else []),
             make("Deep Hands", "HwShipFab2", 500, SHIP_2, [[count(FABBERS_2, "<", 2)]], n=1),
             *([make("Engine Crew " + kind, unit, 530, works, [
-                [*site, elsewhere(self.p), count_all(EXTRACTORS, ">=", mex), count(FABBERS_2, "<", most)] for site in launch_site() for mex, most in engine_crews(self.p)], n=2)
+                [*site, elsewhere(self.p), count_all(EXTRACTORS, ">=", mex), count(FABBERS_2, "<", most)] for site in launch_site() for mex, most in engine_crews(self.p)], n=2, helpers=(0, self.p["doom_push"]))
                for kind, unit, works in [("Tank", "HwTankFab2", TANK_2), ("Bot", "HwBotFab2", BOT_2)] + ([("Air", "HwAirFab2", AIR_2)] if self.p["ferry_air"] else [])] if self.p["halley"] else []),
             *([make("Engine Hands " + kind, unit, 530, works, [
                 [*site, elsewhere(self.p), count_all(EXTRACTORS, ">=", self.p["halley_works"] or self.p["halley"]), count(FABBERS, "<", self.p["halley_hands"])] for site in launch_site()], n=2)
                for kind, unit, works in (("Tank", "HwTankFab", TANK), ("Bot", "HwBotFab", BOT), ("Air", "HwAirFab", AIR))] if self.p["halley"] and self.p["halley_hands"] else []),
             *([make("Engine Guard", "HwHummingbird", 535, AIR, [[*site, elsewhere(self.p), count(FIGHTERS, "<", self.p["halley_air"])] for site in launch_site()], n=2)]
               if self.p["halley"] and self.p["halley_air"] else []),
-            *([make("Catalyst Crew " + kind, unit, 530, works, [weapon_site(self.p) + [count(FABBERS_2, "<", self.p["cata_crew"])]], n=2)
+            *([make("Catalyst Crew " + kind, unit, 530, works, [weapon_site(self.p) + [count(FABBERS_2, "<", self.p["cata_crew"])]], n=2, helpers=(0, self.p["doom_push"]))
                for kind, unit, works in (("Tank", "HwTankFab2", TANK_2), ("Bot", "HwBotFab2", BOT_2))] if self.p["cata"] and self.p["cata_crew"] else []),
         ]
 

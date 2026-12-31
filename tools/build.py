@@ -118,10 +118,11 @@ PARAMS = {
     # silo_deep: launchers only from so many advanced extractors on, in all, as one asks as many advanced fabbers to help as those need. salvo: no missile is started
     # before so many launchers stand on the planet. Missiles take the same time, so they are ready together, and an anti-nuke stops four at a time
     # silo_eyes: so many scout satellites once there is a launcher. It fires only at what the AI knows of, and one satellite never stays long where the enemy lives
+    # silo_wait: no launcher is started while so many advanced air fabbers live, which only the engines ask for in numbers
     # silo_step: two more launchers for so many extractors above silo_mex, five times at most. silo_fort: launchers in the base with the walls and nowhere else (flag)
     # silo_help: so many fabbers help with a missile. Without them those that start together are ready together
     # silo_bank: launchers also from metal that is banked, whatever the number of extractors (flag)
-    "silo": 0, "silo_mex": 60, "silo_n": 2, "silo_of": "", "silo_deep": 0, "salvo": 0, "silo_eyes": 0, "silo_step": 0, "silo_fort": 0, "silo_help": 4, "silo_bank": 0, "guard_all": 0,
+    "silo": 0, "silo_mex": 60, "silo_n": 2, "silo_of": "", "silo_deep": 0, "salvo": 0, "silo_eyes": 0, "silo_step": 0, "silo_fort": 0, "silo_help": 4, "silo_bank": 0, "silo_wait": 0, "guard_all": 0,
     # halley: from so many extractors on, planet engines on a planet that has neither Commander, where the enemy lives elsewhere. With enough of them the AI flies the
     # planet into the one where the enemy's Commander and economy are worth most. halley_crew: advanced fabbers there. halley_works: the advanced
     # factory there, and half of the crew, from so many extractors on. halley_hands: so many basic fabbers there from then on, which help. halley_guard: so many anti-nukes there once the first is under way
@@ -133,9 +134,10 @@ PARAMS = {
     # halley_air: so many fighters there, which also bring down a transport that hangs over the planet and keeps the base on alert
     # doom_help: while so many fabbers don't help with an engine or a Catalyst, no other fabber there starts anything below it
     # doom_lend: they help whatever the energy store holds. A fabber that may neither help nor start anything stands idle
+    # doom_push: so many fabbers may help the works there with an advanced fabber
     # doom_fits: so many more clearances for the engines and the advanced factory of their crew. Each has places of its own, and a small planet with lava has few
     # doom_eyes: scout satellites once either stands, as the AI has to know the target (flag). No launcher is started while either stands or is under way
-    "halley": 0, "halley_crew": 6, "halley_works": 0, "halley_hands": 0, "halley_first": 0, "halley_air": 0, "halley_guard": 0, "cata": 0, "cata_deep": 0, "cata_crew": 0, "doom_help": 4, "doom_lend": 0, "doom_fits": 0, "doom_eyes": 4,
+    "halley": 0, "halley_crew": 6, "halley_works": 0, "halley_hands": 0, "halley_first": 0, "halley_air": 0, "halley_guard": 0, "cata": 0, "cata_deep": 0, "cata_crew": 0, "doom_help": 4, "doom_lend": 0, "doom_push": 0, "doom_fits": 0, "doom_eyes": 4,
     # ferry_won: where the land is won, so many land fabbers are kept for the transports, and these go to an enemy's planet too
     # army_top: no more land fighters on a planet from so many on. At the engine's limit of 4,000 mobile units no fabbers or transports are built either
     # won_top: the same where the land is won, as those left idle there cost what launchers and extractors need
