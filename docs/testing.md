@@ -3614,6 +3614,12 @@ Five things to change came out of these games:
 
 One idea was wrong. An enemy transport that hangs over Harrow's home could have held the army and the bombers there, because its fabber counts as a threat to the base. But 220 enemy teleporters begun on such a home lived as long as 305 begun on others (10 and 20 s at the median, 6% and 7% of them over 120 s).
 
+**Recordings of `tg15`** (2026-12-31, up to 1,900 s). It has the settings of `tg14` and `quiet_kites=8 gate_flak=1 ferry_air=4`. Eight games on Pax, Piratical, Monday Night, and Zaphod, from both seats: three lost (1,456 s, 1,461 s, and 1,787 s) and five undecided. One of the two on Pax has no positions.
+
+- **Harrow is far behind in most of them.** At about 1,500 s on Monday Night it had 75 extractors and Q-Uber 190, and on Piratical 87 and 168. See "Extractors on separate starts" below.
+- **Bombers on a held moon** came in four of the seven games with positions, at 683 to 1,275 s, two to 28 of them at the most. Where five or more were there, Q-Uber's teleporters lived 16, 20, 76, 109, and 273 s, and one that was begun at 1,200 s stood to the end 246 s later. Six cases aren't enough to say what the bombers are worth.
+- **On Zaphod's free planet** an army of Harrow's took ten teleporters of Q-Uber's in 15 to 169 s each, without bombers.
+
 **Extractors on separate starts** (2026-12-31). In the 112 games of fe33 Harrow had 71 extractors at 900 s and Q-Uber 69. In the 15 recordings of `tg5` to `tg15` it had 31 to 69, 50 at the median, and Q-Uber 53 to 108. On Monday Night it had 50 and 53, against 97 to 118 in recordings of older versions. So something that came since then holds the economy back, and no recording was read for it before.
 
 - **Land fabbers stand idle.** From 400 to 1,000 s Harrow has 19 to 26 land fabbers on its home and Q-Uber 11 to 16. 23 to 35% of Harrow's are at work at any time, and 38 to 53% of Q-Uber's.
@@ -3648,7 +3654,7 @@ One idea was wrong. An enemy transport that hangs over Harrow's home could have 
 
 **What comes before the first advanced factory on separate starts** (176 whole games of fe33 and ch1, 2026-12-31). Harrow begins it at 693 s at the median and Q-Uber at 543 s, though Harrow has more extractors by then on every map. By that time Harrow has 11,400 metal in Umbrellas, 7,500 in basic factories, and 8,700 in fabbers. Q-Uber has 2,500, 3,500, and 5,000. The Umbrellas are the largest part of the gap, and they come from Harrow's own numbers: `fort_umb=14` wants five of them from 16 extractors on and 14 from 32 on, at priority 905, and the first advanced factory waits at 865. With `adv_up=47` it comes before them, and with `fort_umb_early=N` only N Umbrellas come before it stands. Neither has played yet.
 
-- **Power plants:** Harrow's Commander builds a third of them up to 600 s and Q-Uber's three quarters, in nine recordings of `tg14` and `tg15`. The rest is work of Harrow's fabbers.
+- **Power plants:** up to 600 s Harrow's Commander builds 31% of them (73 of 236) and Q-Uber's 69% (143 of 206), in nine recordings of `tg14` and `tg15`. Fabbers build the rest.
 
 **Where the first trips go** (37 recorded games on seven maps, up to 600 s, 2026-12-31). On Zaphod, Gaf, Annihilator, and Piratical, 26 of Harrow's 27 first trips went to the enemy's home, though a free planet was there on three of these maps. Q-Uber did the same in 21 of 27. The engine gives each planet points for the enemies known there, and at that time nothing is known. No test in an entry names the target planet, so Harrow can't choose. The next trip sets off for a free planet, usually within 30 s, so the order is left as it is. Whether that fabber gets out is another matter: see the reading of op19.
 
