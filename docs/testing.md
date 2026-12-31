@@ -3539,6 +3539,22 @@ What the same number would cover when each stands beside an extractor or a power
 
 - `umb_wide=N`: so many more Umbrellas over the home planet, from `umb_wide_mex` extractors on, one in each base and 200 from the next. Those around the Commander come all the same.
 
+**Reading of ch1** (64 games, 2026-12-31): nothing goes in by its rule. A planet had all of its engines by 1,500 s in 7 games, and 0.15 of the needed engines stood on average.
+
+| Change | All engines by 1,500 s | Engines over those needed | Lead | Score |
+|---|---|---|---|---|
+| `early` | +3 points (+0.4) | +0.07 (+0.9) | +0.23 (+1.6) | +11 points (+2.4) |
+| `hands` | +3 (+0.4) | -0.04 (-0.5) | +0.18 (+1.2) | +8 (+1.7) |
+| `push` | -3 (-0.4) | -0.06 (-0.8) | 0.00 | +5 (+1.0) |
+| `wait` | -9 (-1.2) | -0.09 (-1.2) | +0.17 (+1.2) | +2 (+0.3) |
+| `early` and `hands` together | +10 (+1.0) | +0.06 (+0.5) | +0.49 (+2.8) | +14 (+2.5) |
+
+`early` and `hands` were due again after series fe33, and the score and the lead of this screen are a second reason to play them. They go into the next series of whole games as one change.
+
+**On the planets in between** (12 recorded games on Zaphod, Monday Night, Pax, Piratical, and Demon's Den): the one who holds a moon at 900 s holds it to the end in nearly every game, and the other side goes on beginning teleporters there. An Umbrella reaches over most of a moon with a radius of 250 to 300, and most of these had none by 900 s.
+
+- `umb_moon=N`: so many Umbrellas on a planet where neither side lives, once a teleporter stands there.
+
 ### Networks of Harrow's own
 
 The game asks a neural network when a group of land units, bombers, or fighters may attack, when it turns back, and what it goes for. A tree without a `neural_networks` folder gets the game's own three. `net=1` gives Harrow three of its own ([nets.py](../tools/nets.py)). They aren't trained: each is one comparison, how strong a group is

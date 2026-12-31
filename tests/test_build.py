@@ -403,6 +403,12 @@ class Options(unittest.TestCase):
         most = [[t["value0"] for t in fabbers["Fort Umbrella"]["build_conditions"][-1] if t["test_type"] == "UnitCountOnPlanet"] for fabbers in (plain, wide)]
         self.assertEqual(most, [[21], [33]])   # those around the Commander come all the same
 
+    def test_umbrellas_can_close_a_moon(self):
+        plain, closed = (named(make(umb_moon=number)[1]) for number in ("0", "2"))
+        self.assertNotIn("Umbrella Moon", plain)
+        self.assertIn(count("Structure & Teleporter", ">=", 1, False), closed["Umbrella Moon"]["build_conditions"][0])
+        self.assertLess(closed["Umbrella Moon"]["priority"], closed["Opening Mine"]["priority"])
+
     def test_more_fabbers_can_be_asked_for_engines_and_catalysts(self):
         for asked, least in (({}, 4), ({"doom_help": "12"}, 12)):
             made = named(make(flag="3", halley="40", halley_works="20", cata="50", **asked)[1])

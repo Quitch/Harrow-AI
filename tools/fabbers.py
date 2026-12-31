@@ -623,6 +623,10 @@ class Fabbers:
             out.append(entry("Umbrella Wide", "HwUmbrella", 903, BASIC + ADVANCED, [
                 [HERE, MANY_PLANETS, elsewhere(p), count_all(EXTRACTORS, ">=", p["umb_wide_mex"]), in_base(UMBRELLAS, "<", 1), count(UMBRELLAS, "<", p["umb_wide"] + p["fort_umb"]), place("HwUmbrella")]],
                              n=3, helpers=(1, 3), shared="hw-umb-wide", placement=rules("FromBaseCenter", near=("Structure & Economy", 60), apart=(UMBRELLAS, 200))))
+        if p["umb_moon"]:   # two of them reach over all of a small moon
+            out.append(entry("Umbrella Moon", "HwUmbrella", 986, BASIC + ADVANCED, [
+                [AWAY, enemy_commander("<="), count(GATES, ">=", 1, False), count(UMBRELLAS, "<", p["umb_moon"]), place("HwUmbrella")]],
+                             helpers=(1, 3), placement=rules("FromBaseCenter", apart=(UMBRELLAS, 200))))
         if p["umb_rich"]:   # a long game brings 20 lasers and a dozen Omegas, and the metal to stop them lies unused
             out.append(entry("Umbrella Rich", "HwUmbrella", 904, ANY, [
                 [HERE, MANY_PLANETS, *spare(p), count(UMBRELLAS, "<", p["umb_rich"]), place("HwUmbrella")]], n=3, helpers=(1, 3),

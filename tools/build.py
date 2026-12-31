@@ -105,7 +105,8 @@ PARAMS = {
     # anti_field: so many more anti-nukes over the other bases of a planet where the enemy doesn't live, each 200 from the next, by guard_all and anti_step
     "anti_field": 0,
     # umb_wide: so many more Umbrellas over a home planet without the enemy, one in each base and 200 from the next, from umb_wide_mex extractors on
-    "umb_wide": 0, "umb_wide_mex": 30,
+    # umb_moon: so many on a planet where neither side lives, once a teleporter stands there
+    "umb_wide": 0, "umb_wide_mex": 30, "umb_moon": 0,
     # hold_bombs: bombers to keep where no enemy Commander is known, without a quiet home. hold_eyes: scout satellites that stay over such a home
     "hold_bombs": 0, "hold_eyes": 0,
     # a quiet home, where the enemy lives on another planet: what the army leaves goes into orbit. Off while quiet is 0
