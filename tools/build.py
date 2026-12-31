@@ -204,14 +204,14 @@ def drop_unused(params):
     return params
 
 
-def refuse(params, platoons, whose):
+def refuse(params, platoons, whose, mark=None):
     """Stops at a mix of options in which one keeps another from ever doing anything"""
     p = drop_unused(params)
     if p["gate_crew"] and (p["yard"] and p["yard_fab"] or p["sky_titan"]):
         sys.exit("gate_crew: the orbital fabbers of the yard and the titans' crew stay at home, and the transports of %s would wait for them. Set yard_fab and sky_titan to 0" % whose)
     if p["sky_titan"] and p["titan_fleet"] > p["sky_titan"]:
         sys.exit("titan_fleet: the crew of %s builds no more than sky_titan titans, so the fleet would never leave" % whose)
-    groups = {"Harrow Rain": p["rain"], "Harrow Rain Guard": p["rain_home"], **({"Harrow Sting": p["sting_n"]} if p["sting"] else {})}
+    groups = {"Harrow Rain": p["rain"], "Harrow Rain Guard": p["rain_home"], **({"Harrow Sting": p["sting_n"]} if p["sting"] or mark in p["sting_of"].split(" | ") else {})}
     fewest = min(groups[group["name"]] for group in platoons if group["name"] in groups)
     if any(0 < p[key] < fewest for key in ("moon_bombs", "hold_bombs")):
         sys.exit("moon_bombs, hold_bombs: no group takes fewer than %d of the bombers that %s would keep" % (fewest, whose))
@@ -370,7 +370,7 @@ def one_tree(params, factions, starts):
         parts = lists(own, params["quiet"])
         if parts[3:] != (platoons, templates):
             sys.exit("a setting for %s changes the platoons, and all factions share those" % race)
-        refuse(own, platoons, "the " + race)
+        refuse(own, platoons, "the " + race, RACES[race]["mark"])
         if not (own["eyes"] and RACES[race]["units"].get("HwFirefly") or own["eyes_land"]):
             sys.exit("the %s would have no scouts, and an army that knows of no target never attacks" % race)
         add(race, parts, units, fabbers, factories, shares(own["more"]), support(own), fighter_room(own))

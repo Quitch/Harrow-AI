@@ -496,8 +496,13 @@ class Options(unittest.TestCase):
         self.assertIn('"value0": 45', json.dumps(sooner["build_conditions"]))
         for name in ("Ferry", "Ferry Air", "Ferry Safe", "Ferry Safe Air"):
             self.assertEqual(len(given[name]["build_conditions"]), 4 * len(plain[name]["build_conditions"]))
-        boats = [named(make(flag="3", ferry_air="3", ferry_adv=number)[2])["Ferry Boat"]["build_conditions"][0] for number in ("0", "3")]
-        self.assertEqual([any(t.get("unit_type_string0") == FERRIES and t["test_type"] == "UnitCountOnPlanet" for t in tests) for tests in boats], [False, True])
+        def boats(**more):
+            return named(make(flag="3", **more)[2])["Ferry Boat"]["build_conditions"]
+        for more in ({}, {"orb_lead": "1"}):
+            old, new = boats(ferry_air="3", **more), boats(ferry_air="3", ferry_adv="3", **more)
+            self.assertEqual((len(new), [tests for tests in new if tests in old]), (2 * len(old), old))
+            self.assertTrue(all(HERE in tests and count(FERRIES, "<", 4) in tests for tests in new if tests not in old))
+        self.assertEqual(boats(ferry_adv="3"), boats())
         few, few_here, small = count_all(BOARDERS_2, "<", 3, False), [HERE, count(BOARDERS_2, "<", 3, False)], count_all(EXTRACTORS, "<", build.PARAMS["ferry_safe"])
         groups = given["Ferry Air"]["build_conditions"]   # basic fabbers go on until the advanced ones can: from home until so many stand there, and from a moon until they stand anywhere
         self.assertEqual([sum(few in tests for tests in groups), sum(all(t in tests for t in few_here) for tests in groups), sum(small in tests for tests in groups)], [len(groups) // 4] * 3)
@@ -535,7 +540,8 @@ class Options(unittest.TestCase):
     def test_mixes_that_work_are_let_through(self):
         for given in ({"flag": "3", "gate_crew": "2", "yard": "0"}, {"flag": "3", "gate_crew": "2", "quiet": "0"}, {"races": "legion", "legion.flag": "3", "legion.gate_crew": "2"},
                       {"quiet": "0", "hold_bombs": "30"}, {"quiet": "0", "hold_bombs": "8", "rain": "6"}, {"moon_bombs": "8"},
-                      {"races": "legion", "quiet": "0", "legion.hold_bombs": "8"}):
+                      {"races": "legion", "quiet": "0", "legion.hold_bombs": "8"},
+                      {"races": "bugs", "flag": "3", "flag_mex": "20", "flag_mark": "5", "bugs.near.sting": "4", "bugs.moon_bombs": "4"}):
             with self.subTest(given):
                 make(**given)
 

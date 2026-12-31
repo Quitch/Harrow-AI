@@ -257,10 +257,12 @@ class Factories:
             out.append(make("Lead Hands", "HwOrbFab", 511, PAD, [[SAFE_PLANET, count_all(ORBITAL_FABBERS, "<", p["orb_n"], True)] + before], n=1))
         if p["ferry"]:
             trips = [[FREE_PLANET, count_all(EXTRACTORS, ">=", p["ferry_safe"])], [SAFE_PLANET]] if p["ferry_safe"] else [[FREE_PLANET]]
-            boats = [[(count if p["ferry_adv"] else count_all)(FERRIES, "<", p["ferry"], True)]]   # with ferry_adv only the home sends them, so an empty one elsewhere mustn't count
+            boats = [[count_all(FERRIES, "<", p["ferry"], True)]]
+            if p["ferry_adv"] and p["ferry_air"] in (3, 4):   # then the home sends them, and an empty one elsewhere mustn't keep it from building another
+                boats.append([HERE, count(FERRIES, "<", p["ferry"], True)])
             won = [ruled(p) + [FREE_PLANET, count(FERRIES, "<", max(2, p["beach"]))]] if p["ferry_won"] or p["beach"] else []   # an empty one stays where it unloaded, and counts there
             if p["orb_lead"]:
-                boats = [boats[0] + [count_all(ORBITAL_FABBERS, ">=", 1)], boats[0] + [count_all(EXTRACTORS, ">=", p["orb_free"])]]
+                boats = [boat + [test] for boat in boats for test in (count_all(ORBITAL_FABBERS, ">=", 1), count_all(EXTRACTORS, ">=", p["orb_free"]))]
                 if p["orb_lead"] == 2:
                     boats.append([count_all(FERRIES, "<", 1, True)])
             out.append(make("Ferry Boat", "HwFerry", 510, PAD, sailing_time(p, [trip + boat for trip in trips for boat in boats] + won), n=1))
