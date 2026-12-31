@@ -38,7 +38,7 @@ function upright(at) {
 
 function drop(units) {   // [army, spec, position], all on the first planet
     _.forEach(units, function (u) {
-        // from PA #2494 on, a refused unit throws, and the rest should still land
+        // a later build throws on a refused unit, and the rest should still land
         try { sim.units.push({ army: sim.armies[u[0]], spec: u[1], planet: sim.planets[0], position: u[2], orientation: upright(u[2]) }); }
         catch (e) { say('refused', { spec: u[1], reason: String(e) }); }
     });

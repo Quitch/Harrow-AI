@@ -555,8 +555,8 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 
 `ai-engine.md` says that `unit_cap` caps how many units the army keeps alive, and no more. In Harrow's games the number of **mobile** units stops at the cap (4,000, 4,001, and 4,001 with a cap of 4,000, for 1,000 seconds and more), and structures don't count (134 to 453 on top).
 A direct test with a cap of 300 (Bugs against themselves, one side at the cap from 720 to 2,400 s) shows the same for mobile units and structures, and that the cap isn't sharp: 290 to 404 mobile units with up to 173 factories, and land and air fabbers together still rose from 20 to 58. Why it goes over isn't known; units that are still being built may not count.
-At the cap the factories make little more than what replaces the losses, and that goes for fabbers and transports too. **Answered by the developers on 2026-12-28**, from the code: only factories that build units stop, the Orbital Launcher and the Unit Cannon among them. Nuclear launchers go on, and each stored missile counts as a unit (PA #1774).
-Scouts and orbital fabbers are among what stops, so AIs on separate planets may never find each other (PA #1499).
+At the cap the factories make little more than what replaces the losses, and that goes for fabbers and transports too. **Answered by the developers on 2026-12-28**, from the code: only factories that build units stop, the Orbital Launcher and the Unit Cannon among them. Nuclear launchers go on, and each stored missile counts as a unit.
+Scouts and orbital fabbers are among what stops, so AIs on separate planets may never find each other.
 This entry first said that missiles stop too. That was inferred from hit rates and is wrong: in a test with a cap of 150, launchers were loaded at the cap, about as fast as without it, and the hit rates come from the enemy's size ([testing.md](testing.md)).
 Q-Uber, with a cap of 3,000 by `tier-inventory.md`, stops the same way: 25 of its games of 20 minutes and more got there, and it won 10 and left 15 undecided ([Queller-AI #468](https://github.com/Quitch/Queller-AI/issues/468)). How much of that the cap causes isn't known. For the docs: what counts, what stops, and the advice to give every entry that builds army units without end a limit below the cap.
 
@@ -596,7 +596,7 @@ Q-Uber, with a cap of 3,000 by `tier-inventory.md`, stops the same way: 25 of it
 
 ### G63. Extractors from an orbital fabber give orbital attacks their land rally point
 
-- Docs: an orbital attack needs a land rally point on the target planet, which needs something of the AI's with economic value there, and the advice is to send land fabbers with the group (PA #1623). Whether an orbital fabber counts is open.
+- Docs: an orbital attack needs a land rally point on the target planet, which needs something of the AI's with economic value there, and the advice is to send land fabbers with the group. Whether an orbital fabber counts is open.
 - Tested on 2026-12-30, build 124761, with one orbital fabber sent to an Idle AI's planet and the game paused four or five times, so that the log showed the rally points:
 
   | What the orbital fabber builds there | Games | Land rally point |

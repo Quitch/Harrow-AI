@@ -2680,7 +2680,7 @@ So some Umbrellas are worth their price, and the orbital fabber isn't. The two v
 **How Legion loses there.** Every loss is a lost land war on the planet where Harrow started: in the last minutes the army is five to ten times smaller. Orbital lasers and nuclear missiles come after that. At 300 s both sides are equal. At 600 s, in the games that it loses, Harrow
 has 18 or 19 extractors against 27 or 28, although it has more fabbers, and about 2,400 metal in Umbrellas, a third of what its army is worth.
 
-On EVAK-TWO, Q-Uber settles the free third planet with an orbital fabber. Harrow founded a base there, but nothing was built: probably its transport stood still above water, as in the game's reports #1493 and #1775. `orb_lead=1` sends an orbital
+On EVAK-TWO, Q-Uber settles the free third planet with an orbital fabber. Harrow founded a base there, but nothing was built: probably its transport stood still above water, a fault that the game's developers know. `orb_lead=1` sends an orbital
 fabber first, and didn't help there either (no win in four games).
 
 **Legion's opening is weaker than the base game's.** Harrow's lead over Q-Uber at 600 s on these eight maps, as means:
@@ -3048,7 +3048,7 @@ The first version, `lb15st1`, had the landing without the scouts, and its orbita
 
 - **Only one orbital fabber can go at a time.** In 14 short bench games, fabbers that took the trip in the same tick all left. Taken in different ticks, only the first one left, and the others kept the task and stood at home for good
   ([gap G62](documentation-gaps.md)). In a recorded game three of them stood there from 759 s to the end. No way was found to make three take it in one tick. The option is gone from the generator again (it was in commits 98c9199 and 21ace0a).
-- **Orbital lasers hover over the enemy's planet and don't attack,** because the AI has no land rally point there (PA #1623). An extractor or a teleporter that an orbital fabber builds there gives one within a minute or two
+- **Orbital lasers hover over the enemy's planet and don't attack,** because the AI has no land rally point there. An extractor or a teleporter that an orbital fabber builds there gives one within a minute or two
   ([gap G63](documentation-gaps.md)).
 - **But Legion's lasers don't kill the Commander even then:** 12 of them with 20 fighters, 500 from Q-Uber's Commander at 200 s, none of 12 games to 520 s, with or without the point. One costs 5,000 metal, has 900 health, and a range of 40.
 
@@ -3107,7 +3107,7 @@ What the logs of t6 and t7 show:
 - **Nuclear missiles take Harrow's home apart.** In 11 of the 13 finished games of `lb15` on separate starts, Harrow lost 14 or more buildings with 5 or more power plants within 30 s, once to four times a game. It never did that to Q-Uber. Q-Uber's first launcher stands at 720 to 1,050 s, and the first
   missile hits 350 to 500 s later. Harrow has 0 to 2 anti-nukes, and at the end up to 20 launchers face them. Each stops one missile at a time. So `anti_n=6 anti_step=25` builds the first at `guard_all` extractors and one more for each 25 after that, before the next titan.
 - **Transports shut the enemy's planet to the trip.** The orbital fabber's trip needs a planet without a land fabber of ours on it or on its way, and Harrow's transports are on their way to the enemy's planet nearly all game. In t6 that test failed in 99% of the checks, there was no extractor of ours there,
-  no land rally point, and the titans hovered (PA #1623). So with `ferry_until=30` no transport leaves from 30 extractors on.
+  no land rally point, and the titans hovered. So with `ferry_until=30` no transport leaves from 30 extractors on.
 - **The trip also stopped at the limit of titans,** by a test that belonged to the titan. On Demon's Den five of them waited for 500 s with 118 fighters beside them, and the game was lost with twice the enemy's extractors.
 - **Between two titans every fighter at home went into groups of its own,** and the next titan waited for 16 free ones in 93% of the checks. `titan_wing=12` forms groups of 12 at home only from what is over, and with `titan_pair=2` two titans leave without fighters.
 - **`quiet` didn't know who lives where.** It asked whether an enemy Commander is remembered on the planet, and the AI forgets one within minutes. So on maps where both start on one planet Harrow stopped its army there too: all five games on Styx with `quiet=0.15` were lost, and those without it went 2-2.
@@ -3183,7 +3183,7 @@ once enough planet engines stand on it, and fires a metal planet's weapon once i
 So all four versions have about half of the points (14 won, 10 lost, 2 drawn), on maps where `lb15` had 2 draws from 13 games. Four sets of seven can't tell the versions apart. What the losses have in common:
 
 - **Q-Uber's nuclear missiles**, on Demon's Den and Piratical. In t14 the Commander died on Demon's Den with everything around it standing, 252 extractors to 134, one anti-nuke in its base, and 14 enemy launchers. `SystemThreat` with `Nuke` counts the launchers that the AI knows of, one each, so `fort_match=N` builds as many anti-nukes in that base, N at most.
-- **The movable planet stays empty.** Hell Raiser (Demon's Den) and Clew (Piratical) have no metal, and are 60% water or lava. In a recorded game a transport of each side stood over Clew's water with its fabber from 330 and 384 s to the end, and a planet with a loaded transport counts as held (the game's reports #1493 and #1775).
+- **The movable planet stays empty.** Hell Raiser (Demon's Den) and Clew (Piratical) have no metal, and are 60% water or lava. In a recorded game a transport of each side stood over Clew's water with its fabber from 330 and 384 s to the end, and a planet with a loaded transport counts as held.
   `ferry_air=3` sends air fabbers instead, which get down everywhere, unless an enemy has been seen at home. In the next games Harrow had a base on both.
 - **An enemy fabber that hangs over the home planet** counts as an army there, so `AloneOnPlanet` never passed on Piratical, the walls weren't built, and with them no engine and no fort. In 60 debug games, what the AI knew at 400 s of the enemy's economy on Harrow's home planet was 1,800 and more where both started there, and 0 to 1,050 where not,
   and a Commander was known only where both started there. Only three of the 60 games had a shared start, all on Styx, so the shared side is thin. So `flag_mex=20` also builds the walls from 20 extractors on where neither a Commander nor any extractor, plant, or factory of the enemy's is known.
@@ -4146,7 +4146,7 @@ The recordings also show what the first transports do. Harrow makes two to four 
 
 **The unit limit by itself.** Four games of b5 against itself with `unit_cap` set to 300 (Duelist System and Experiencia, up to 40 minutes). On Duelist System one side just reached it. On Experiencia both sides did in both games, and in the longer one a side stayed there from about 720 s to the end at 2,400 s: its mobile units moved between 290 and 404, while its structures grew from 178 to 481 and its extractors from 72 to 172. So the limit holds mobile units only, and isn't sharp.
 
-**Missiles are built at the limit.** This page first said that they aren't, from hit rates: Q-Uber's Bugs hit 2.8 times an hour for each launcher below their limit and 0.3 times at it. The developers then said that by the code only factories that build units stop, and nuclear launchers go on, with each stored missile counted as a unit (PA #1774). A test on 2026-12-28 agrees with them.
+**Missiles are built at the limit.** This page first said that they aren't, from hit rates: Q-Uber's Bugs hit 2.8 times an hour for each launcher below their limit and 0.3 times at it. The developers then said that by the code only factories that build units stop, and nuclear launchers go on, with each stored missile counted as a unit. A test on 2026-12-28 agrees with them.
 Two copies of Harrow without attacks played an idle enemy on Haze with four times the economy (build 124758), one with a limit of 150 and one with 4,000, and the log showed when a launcher had a free slot. The first stood at 165 to 167 mobile units from 607 to 1,502 s and lost two of them, a scout and a fabber. Its first two launchers were loaded about 340 s after their orders, against about 300 s in the other game.
 
 The hit rates come from the enemy's size. In the same games of the Bugs, counting a launcher from 400 s after it stands:
@@ -4157,7 +4157,7 @@ The hit rates come from the enemy's size. In the same games of the Bugs, countin
 | Enemy with 150 to 599 | 2.5 | 5.2 | 1.9 | 0 |
 | Enemy with fewer than 150 | 0.7 | 0 | 8.8 | 0 |
 
-Most of the time at the limit is against an enemy with hardly anything left. A launch needs a known enemy building with economy value, so that is one likely reason, and scouts, which stop at the limit too (PA #1499), are another. Neither was tested.
+Most of the time at the limit is against an enemy with hardly anything left. A launch needs a known enemy building with economy value, so that is one likely reason, and scouts, which stop at the limit too, are another. Neither was tested.
 
 **Version b6** is b5 with all four changes: `army_top=700 ferry_won=3 silo=8 silo_mex=40 guard_all=45`. Before it plays its milestone, eight games tried whether the parts work together (against Q-Uber, both seats): six headless ones on Duelist System, Experiencia, and Basilica, and two recorded ones on the first two maps. Harrow won all eight, after 684 to 2,144 s.
 In both recordings the whole chain works. On Duelist System the first transport lands at 164 s, a teleporter stands on the second planet from 730 s on, up to 8 thousand of metal in army crosses, and Q-Uber's Commander, which moved there at about 660 s, dies at 1,273 s, with its army at home as strong as Harrow's. On Experiencia Harrow holds all three planets from 360 s on.
