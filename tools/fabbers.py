@@ -447,8 +447,14 @@ class Fabbers:
             if p["ferry_air"] != 3:
                 return [entry(name, None, 1000, crew, sailing_time(p, trips), n=p["ferry"], task=task)]
             shared = "hw-" + name.lower().replace(" ", "-")
+            if p["ferry_adv"] and task == "TransportToPlanet":   # an advanced one raises a teleporter in 14 to 20 s, and a basic one in 77 to 111
+                adv = [count(FABBERS_2, ">=", p["ferry_adv"], False), pool(FERRIES, ">=", 1)]
+                extra = [entry(name + " Advanced", None, 1008, ["HwTankFab2", "HwBotFab2", "HwAirFab2"], sailing_time(p, [[HERE, elsewhere(p), FREE_PLANET, count_all(EXTRACTORS, ">=", p["ferry_safe"])] + adv]), n=p["ferry"], shared=shared, task=task)]
+                trips = [trip + may for trip in trips for may in ([here(p)], [count(FABBERS_2, "<", p["ferry_adv"], False)])]
+            else:
+                extra = []
             land = [[ENEMY_HERE, here(p)]] + ([[count_all(EXTRACTORS, "<", p["ferry_land"])]] if p["ferry_land"] else [])   # the first trips go to planets with metal
-            return [entry(name, None, 1000, crew, sailing_time(p, [trip + when for trip in trips for when in land]), n=p["ferry"], shared=shared, task=task),
+            return [*extra, entry(name, None, 1000, crew, sailing_time(p, [trip + when for trip in trips for when in land]), n=p["ferry"], shared=shared, task=task),
                     entry(name + " Air", None, 1000, ["HwAirFab"], sailing_time(p, [trip + [alone] for trip in trips for alone in calm_start(p)]), n=p["ferry"], shared=shared, task=task)]
         out = boats("Ferry", trips, "TransportToPlanet")
         if p["beach"]:
@@ -619,10 +625,10 @@ class Fabbers:
             out.append(entry("Shield Field", "HwShield", p["anti_pri"] - 2, ADVANCED, [
                 [HERE, MANY_PLANETS, elsewhere(p), RICH, count(FABBERS_2, ">=", 2, False), count(SHIELDS, ">=", 1), count(SHIELDS, "<", n + 1), count_all(EXTRACTORS, ">=", mex),
                  place("HwShield")] for n, mex in steps], helpers=(2, 6), placement=rules("FromBaseCenter", near=("Structure & Economy", 60), apart=(SHIELDS, 200))))
-        if p["umb_wide"]:   # nothing lands where an Umbrella is near, and those around the Commander cover a quarter of the planet
+        if p["umb_wide"]:   # nothing lands where an Umbrella is near, and those around the Commander cover a quarter of the planet. Three begun at once stand side by side
             out.append(entry("Umbrella Wide", "HwUmbrella", 903, BASIC + ADVANCED, [
-                [HERE, MANY_PLANETS, elsewhere(p), count_all(EXTRACTORS, ">=", p["umb_wide_mex"]), in_base(UMBRELLAS, "<", 1), count(UMBRELLAS, "<", p["umb_wide"] + p["fort_umb"]), place("HwUmbrella")]],
-                             n=3, helpers=(1, 3), shared="hw-umb-wide", placement=rules("FromBaseCenter", near=("Structure & Economy", 60), apart=(UMBRELLAS, 200))))
+                [HERE, MANY_PLANETS, elsewhere(p), count_all(EXTRACTORS, ">=", p["umb_wide_mex"]), in_base(UMBRELLAS, "<", 1), count(UMBRELLAS, "<", p["umb_wide"]), place("HwUmbrella")]],
+                             helpers=(2, 4), placement=rules("FromBaseCenter", near=("Structure & Economy", 60), apart=(UMBRELLAS, 200))))
         if p["umb_moon"]:   # two of them reach over all of a small moon
             out.append(entry("Umbrella Moon", "HwUmbrella", 986, BASIC + ADVANCED, [
                 [AWAY, enemy_commander("<="), count(GATES, ">=", 1, False), count(UMBRELLAS, "<", p["umb_moon"]), place("HwUmbrella")]],

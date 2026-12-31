@@ -3537,7 +3537,9 @@ What the same number would cover when each stands beside an extractor or a power
 | 12 | 76% | 81% | 83% |
 | 16 | 77% | 85% | 89% |
 
-- `umb_wide=N`: so many more Umbrellas over the home planet, from `umb_wide_mex` extractors on, one in each base and 200 from the next. Those around the Commander come all the same.
+- `umb_wide=N`: Umbrellas over the whole home planet until N stand there in all, those around the Commander included. They come from `umb_wide_mex` extractors on, one in each base and 200 from the next.
+
+The first version had two faults that recorded games showed. It counted 14 in all, and the rules for the Commander, the works, and the forts had used up that number, so 28 stood in groups and covered 41% of the planet. And three were begun at the same moment, which then stood side by side, as the game doesn't count a building that is ordered but not begun when it measures the distance to the next. Now N is 45, and one is begun at a time with two to four helpers.
 
 **Reading of ch1** (64 games, 2026-12-31): nothing goes in by its rule. A planet had all of its engines by 1,500 s in 7 games, and 0.15 of the needed engines stood on average.
 
@@ -3554,6 +3556,10 @@ What the same number would cover when each stands beside an extractor or a power
 **On the planets in between** (12 recorded games on Zaphod, Monday Night, Pax, Piratical, and Demon's Den): the one who holds a moon at 900 s holds it to the end in nearly every game, and the other side goes on beginning teleporters there. An Umbrella reaches over most of a moon with a radius of 250 to 300. At 600 s only two of these planets had any.
 
 - `umb_moon=N`: so many Umbrellas on a planet where neither side lives, once a teleporter stands there.
+
+**Orbital fabbers don't do it either** (four recorded games with `gate_crew=2`, two maps, and four games with a log, 2026-12-31). The log says that the order for the teleporter passes at once where the fabber arrives. But it arrives on the near side of the planet, flies at a speed of 20 for up to 100 s to the place it was given, and is shot by fighters in orbit on the way, 210 away at the median. Eight arrived in two games, and six of them began nothing. One planet takes one trip at a time, so a fabber that can't finish holds up the next. An advanced fabber from a transport needs 14 to 20 s for a teleporter:
+
+- `ferry_adv=N`: where the enemy lives on another planet, transports take only advanced fabbers as soon as N of them stand at home. Until then the basic ones go. Harrow has none of them at 600 s, 4 to 9 at 900 s, and 6 to 22 at 1,200 s, but on Gaf the first come at 1,050 s.
 
 **Reading of sc1** (128 whole games on shared starts, base `lb18a`, 2026-12-31): 72 won, 40 lost, and 16 undecided, 62% of the points. Nothing goes in yet.
 

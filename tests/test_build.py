@@ -409,6 +409,14 @@ class Options(unittest.TestCase):
         self.assertIn(count("Structure & Teleporter", ">=", 1, False), closed["Umbrella Moon"]["build_conditions"][0])
         self.assertLess(closed["Umbrella Moon"]["priority"], closed["Opening Mine"]["priority"])
 
+    def test_advanced_fabbers_can_take_the_transports_to_the_enemy(self):
+        plain, given = (named(make(flag="3", ferry_air="3", ferry_adv=number)[1]) for number in ("0", "3"))
+        self.assertNotIn("Ferry Advanced", plain)
+        self.assertEqual(given["Ferry Advanced"]["builders"], ["HwTankFab2", "HwBotFab2", "HwAirFab2"])
+        self.assertEqual({given[name]["shared_instance_count"] for name in ("Ferry", "Ferry Air", "Ferry Advanced")}, {"hw-ferry"})
+        self.assertNotIn("Ferry Safe Advanced", given)
+        self.assertEqual(len(given["Ferry"]["build_conditions"]), 2 * len(plain["Ferry"]["build_conditions"]))
+
     def test_more_fabbers_can_be_asked_for_engines_and_catalysts(self):
         for asked, least in (({}, 4), ({"doom_help": "12"}, 12)):
             made = named(make(flag="3", halley="40", halley_works="20", cata="50", **asked)[1])
