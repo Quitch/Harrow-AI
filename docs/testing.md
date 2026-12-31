@@ -3482,6 +3482,16 @@ It's read as shb was: the score decides and the lead is reported; 1.5 standard e
 - **What is read first:** the Catalysts that stand at 1,500 s, and the time of the fifth.
 - **What goes into the next version:** a change that is 1.5 standard errors or more above zero in one of these two, and not more than one below zero in the score. One map can't say more. The version then plays whole games on all the maps with separate starts.
 
+**Reading of cw1** (32 games, 2026-12-31): 1.5 Catalysts stood at 1,500 s on average, the fifth was seen in 4 games, and the score is 31%.
+
+| Change | Catalysts at 1,500 s | Time of the fifth | Score | In? |
+|---|---|---|---|---|
+| `air` | +1.62 (+4.0) | -204 s (-2.2) | +38 points (+2.7) | yes |
+| `push` | +0.75 (+1.6) | -122 s (-1.3) | +12 (+0.8) | yes, by its Catalysts |
+| `early` | -0.62 (-1.3) | +92 s (+0.9) | -31 (-2.1) | no |
+
+A fifth that wasn't seen counts as 2,400 s. `air` and `push` without `early` won 6 of 8 games, and Harrow won 2 of 16 on this map in series fe33. Beginning sooner takes the metal from the army: Harrow lost 7 of the 8 games with `early` alone or with `push`. So `cata_air=10`, `cata_works=36`, `doom_push=8`, `doom_help=8`, and `doom_lend=1` go into the next version, and `cata=50` and `cata_deep=10` stay.
+
 **Teleporters on the enemy's home** (33 to 35 recorded games with separate starts, several versions, read 2026-12-31). Armies of 100 land units and more came through a teleporter onto Harrow's home in 13 of 33 games, and Harrow lost 8 of these and won 1. These are 8 of its 11 recorded losses. So the question was why Harrow's own army seldom gets through.
 
 - Economies are no reason: extractors bring 287, 521, 826, and 1,134 metal a second at 600, 900, 1,200, and 1,500 s for Harrow, and 273, 535, 819, and 1,099 for Q-Uber.
