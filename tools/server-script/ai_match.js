@@ -30,9 +30,9 @@ function counts() {
 
 // a new unit falls to the ground along its own "up", so with no turn one meant for the south lands at the mirrored place in the north
 function upright(at) {
-    var height = Math.sqrt(at[0] * at[0] + at[1] * at[1] + at[2] * at[2]);
+    var height = Math.hypot(at[0], at[1], at[2]);
     var x = -at[1] / height, y = at[0] / height, w = 1 + at[2] / height;
-    var size = Math.sqrt(x * x + y * y + w * w);
+    var size = Math.hypot(x, y, w);
     return size < 1e-6 ? [1, 0, 0, 0] : [x / size, y / size, 0, w / size];
 }
 
