@@ -98,7 +98,7 @@ would still reach 60% about one time in ten.
 **Build 124762** came out on 2026-12-30 while series shb was running, and the counts stay on 124761, from a copy of it. No file in an AI folder differs between the two. The server program and the scripts for the end of a battle do, so a version plays a short check on the newer build before its release.
 In shb the 13 games that ended before the update stand. Eight others were under way or ended within a minute of it. They were set aside and played again. The time of the update decided which, not the score: two of the eight had ended, one won and one lost.
 
-**The build after 124762 needs a new baseline.** By the developers' notes it stops the endless loop in the aiming of Legion's Black Knight, which froze a game on Pax. It also lets units fire at targets that they wrongly took for out of reach.
+**The build after 124762 needs a new baseline.** By the developers' notes it changes how units aim, and they can then fire at targets that they wrongly took for out of reach.
 
 **Build 124761 is a new start for the counts.** By the developers' notes, an AI now starts where the metal is best within its Commander's reach, a base checks each metal spot against the building that would go there, a spot with the AI's own advanced extractor counts as taken, and units cross only to a planet with a teleporter.
 No unit figure changed. Both sides get those changes, but how much each gains is unknown, so no earlier count is carried over: every faction in a release plays both of its counted series on the build that the release is made for.
@@ -3171,7 +3171,7 @@ once enough planet engines stand on it, and fires a metal planet's weapon once i
 | t12 | no titans, nuclear launchers | | Annihilator (2,245 s), Demon's Den (2,694 s) | Monday Night (546 extractors to 78), Pax |
 | t14 | `halley=60 cata=60`, launchers from 150 extractors on | Zaphod (1,424 s), Pax (1,737 s), Monday Night (1,885 s) | Annihilator (2,102 s), Demon's Den (2,019 s), Piratical (2,324 s) | Gaf |
 | t15 | the same with transports in the whole game, `halley_crew=10 cata_deep=20` | Annihilator (2,162 s, by Catalysts), Pax (1,722 s), Monday Night (2,363 s) | Demon's Den (1,820 s), Piratical (1,854 s), Zaphod (2,458 s) | Gaf |
-| t16 | and `ferry_air=3 halley_guard=1`, with more anti-nukes: `guard_all=30 anti_step=15 fort_anti=3 fort_match=5` | Zaphod (1,378 s), Monday Night (2,250 s), Piratical (2,306 s), Demon's Den (2,648 s) | Annihilator (1,588 s) | void: Gaf, and Pax, whose server froze at 2,587 s |
+| t16 | and `ferry_air=3 halley_guard=1`, with more anti-nukes: `guard_all=30 anti_step=15 fort_anti=3 fort_match=5` | Zaphod (1,378 s), Monday Night (2,250 s), Piratical (2,306 s), Demon's Den (2,648 s) | Annihilator (1,588 s) | void: Gaf and Pax |
 | t17 | and the engines early: `halley=40 halley_works=20 flag_mex=20 cata=50 cata_deep=10 cata_crew=12 ferry_land=12` | Pax (1,476 s), Monday Night (1,877 s), Piratical (1,943 s), Demon's Den (2,147 s) | Annihilator (1,263 s), Zaphod (1,656 s), Gaf (2,063 s) | |
 
 So all four versions have about half of the points (14 won, 10 lost, 2 drawn), on maps where `lb15` had 2 draws from 13 games. Four sets of seven can't tell the versions apart. What the losses have in common:
@@ -3697,7 +3697,7 @@ One idea was wrong. An enemy transport that hangs over Harrow's home could have 
 - **`ahead`, `flak`, `near`:** a part that costs 1.5 or more is out. The others play whole games.
 - **The last five save on protection, and what it protects against comes after 1,000 s.** This screen can only see what they save. So 1.5 or more gives such a change a place as a factor in the whole games and never one in their base.
 
-**A limit for Legion on Orbital maps** (written on 2026-12-31 at 09:10 UTC, while ec2 played and before any look at it). Whole games against Q-Uber, with a draw as half a point, say where the work stands:
+**A limit for Legion on Orbital maps** (written on 2026-12-31 at 09:04 UTC, while ec2 played and before any look at it). Whole games against Q-Uber, with a draw as half a point, say where the work stands:
 
 | Games | Separate starts | Shared starts |
 |---|---|---|

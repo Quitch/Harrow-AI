@@ -1,4 +1,4 @@
-"""python lint.py <folder> ...: refuses a tree that the Queller AI documentation says would misbehave or could crash the server."""
+"""python lint.py <folder> ...: refuses a tree that the Queller AI documentation says would misbehave."""
 import json
 import os
 import re
@@ -45,7 +45,7 @@ class Vocabulary:
 
 
 def malformed(expression):
-    """Whether a type expression has a stray character, a missing or doubled term, or an open bracket. Since build 124761 the game's server stops at such a mistake."""
+    """Whether a type expression has a stray character, a missing or doubled term, or an open bracket."""
     text = "".join(re.sub(r"\w+", "x", expression).split())
     while text != "x":
         shorter = re.sub(r"\(x\)|x[&|-]x", "x", text)
