@@ -3714,6 +3714,49 @@ Engines and Catalysts brought separate starts forward once. Since then nothing h
 3. From both, the score of the version with the changes that go in: the mean of the series and half of each such change's effect. Weighted as in the gate, 28 games on separate and 36 on shared starts, it must reach 65%, and 50% on separate starts. This number is on the high side, as the changes are picked by the same games. So a version that misses it isn't worth the gate.
 4. If it reaches both, the gate is played once. If it misses either, or the gate does, Legion's Orbital level is parked, and the work goes on with the Exiles, who hold all three milestones. Legion comes back in the improvement rounds, with what these series found.
 
+**Reading of ec2** (224 games, 2026-12-31; 24 were void at first and played again). At 1,000 s the average version has 682 metal/s against Q-Uber's 652, with 85 extractors against 79 and 13 advanced ones against 15. In ec1 it was 535 against 675, so what ec1 put into the base closed the gap at that time.
+
+| Change | Metal income | Advanced extractors | By the rule |
+|---|---|---|---|
+| `tech` | +10% (+2.7) | +23% (+3.0) | goes into the base |
+| `comp` | +5% (+1.2) | +15% (+1.9) | out |
+| `per` | +3% (+0.9) | -4% (-0.4) | out |
+| `deep2` | 0% (+0.1) | +15% (+1.9) | out |
+| `lo` | -4% (-1.0) | +3% (+0.4) | out |
+| `crew` | -7% (-1.8) | -2% (-0.3) | out |
+| `ahead` | -1% (-0.2) | +23% (+3.0) | whole games |
+| `flak` | -5.5% (-1.48) | 0% (+0.1) | whole games, by a hair |
+| `near` | -6% (-1.6) | -8% (-1.0) | out |
+| `gun` | +5.6% (+1.50) | +7% (+0.9) | a factor in the whole games, by a hair |
+| `rich` | +5.5% (+1.48) | +4% (+0.5) | out, by a hair |
+| `yard`, `sky`, `umbe` | +5, +2, and -1% (+1.3, +0.6, -0.2) | +7, -14, and +11% | out |
+
+**Series gt1 and sc2: the whole games of the limit, written before their first game** (2026-12-31). Legion against Q-Uber, 16 versions each, a draw at 45 minutes. gt1 plays the seven maps with separate starts, 112 games. sc2 plays the eight of `space`, 128 games.
+
+One tree plays both kinds of start, so both have the same base: `lb18a` with `rest_out=1 cata_air=10 cata_works=36 quiet_air=12 mine_air=8 deep_first=5 adv_up=47`. `deep_first`, `adv_up`, and `fort_gun` keep their old values on shared starts (`near.`), where nobody has tried the new ones.
+
+| Change | Settings | Plays in | Earlier |
+|---|---|---|---|
+| `orb` | `orb_lead=2 orb_mine=6` | both | op19 +2.9 standard errors |
+| `sting` | `sting=8` | both | op19 +2.1, sc1 +0.6 |
+| `late` | `pad_soon=9 pad_sf=3` | both | op20 +2.3 |
+| `camp` | `gate_camp=20` | gt1 | ec1 +2.4 |
+| `hold` | `quiet_kites=8 quiet_bombs=30` | gt1 | ec1 +1.6 |
+| `eng` | `halley=28 halley_works=14 halley_hands=14 halley_first=4` | gt1 | fe33 +0.5 and +1.0 for its two halves, ec1 -1.2 |
+| `army` | `rest_army=40 rest_mex=1.5 rest_fac=10` | gt1 | fe33 +0.6 |
+| `gun` | `fort_gun=2` | gt1 | ec2 +1.5 |
+| `ahead` | `near.gate_ahead=1` | sc2 | op19 -0.7, op20 +0.2 |
+| `bank` | `near.bank=0.15 near.bank_n=2` | sc2 | sc1 +1.0 |
+| `deep` | `near.deep_first=5` | sc2 | ec1 +2.7, on separate starts |
+| `tech` | `near.adv_up=47` | sc2 | ec2 +2.7, on separate starts |
+
+`camp`, `hold`, `eng`, and `army` can't act on a shared start: every new condition of theirs asks for the wall, or sits beside one that is true without it. There is no room for `flak`, for `ahead` on separate starts, or for `moon_bombs`, `ferry_air=4`, and `ferry_adv`. They wait for the improvement rounds.
+
+- **What goes in, by the score:** 1.5 standard errors or more above zero. `orb`, `sting`, `late`, `camp`, and `hold` have passed a screen, so for them 0.5 is enough if the lead isn't below zero.
+- **`orb`, `sting`, and `late`** act before the mark can stand, so each gets one effect from both series, weighted by the inverse square of its error. That effect counts for both kinds of start. `army` is read in the same way with fe33, and `bank` with sc1.
+- **The fitted score, corrected.** The limit added half of the effect of each change that goes in. That is wrong in two ways. A change that stays out needs its half taken away. And the sixteen effects of fe33 and sc1 have a spread of 6.3%, no more than their errors of 7.7% give by chance, so an effect counts at full size far too much. So: the mean of the series, plus half the effect of each change that goes in, minus half the effect of each that stays out. Each effect counts at a third of its size, or at half where two series are read together. That is what a true spread of 5% would give, about the most that the sixteen allow.
+- The marks stay: 65% weighted as in the gate, and 50% on separate starts.
+
 **Where the first trips go** (37 recorded games on seven maps, up to 600 s, 2026-12-31). On Zaphod, Gaf, Annihilator, and Piratical, 26 of Harrow's 27 first trips went to the enemy's home, though a free planet was there on three of these maps. Q-Uber did the same in 21 of 27. The engine gives each planet points for the enemies known there, and at that time nothing is known. No test in an entry names the target planet, so Harrow can't choose. The next trip sets off for a free planet, usually within 30 s, so the order is left as it is. Whether that fabber gets out is another matter: see the reading of op19.
 
 **What kills an enemy's teleporter on a moon** (116 recorded games on nine maps, all factions and versions, 2026-12-31). In the recording of `tg8` on Pax Harrow had 65 to 75 land units on the moon and the first of its two engines finished at about 1,260 s. Q-Uber had begun a third teleporter there at 1,235 s, 280 away from the army. A single basic fabber finished it, and from 1,361 s on 296 units came through. The second engine was some 100 s short.
