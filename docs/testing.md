@@ -3656,6 +3656,47 @@ One idea was wrong. An enemy transport that hangs over Harrow's home could have 
 
 - **Power plants:** up to 600 s Harrow's Commander builds 31% of them (73 of 236) and Q-Uber's 69% (143 of 206), in nine recordings of `tg14` and `tg15`. Fabbers build the rest.
 
+**Reading of ec1** (224 games, one of them over before 1,000 s, 2026-12-31). At 1,000 s Harrow has 70 extractors, 6 of them advanced, and Q-Uber 81 with 15: 535 metal/s against 675. The basic ones are nearly even, so the gap is the advanced economy. fe33's games had 604 against 642 at that time.
+
+| Change | Metal income | Advanced extractors | What follows |
+|---|---|---|---|
+| `deep` | +11% (+2.7) | +47% (+3.7) | goes into the base |
+| `wings` | +10% (+2.2) | +21% (+1.6) | goes into the base |
+| `camp` | +10% (+2.4) | +6% (+0.4) | not a change of the economy: whole games |
+| `kites` | +7% (+1.6) | +24% (+1.8) | the same |
+| `umb` | -9% (-2.2) | -37% (-2.8) | out |
+| `gate` | -9% (-2.0) | +11% (+0.8) | split into its three parts in ec2 |
+| `push` | -7% (-1.7) | -20% (-1.5) | out of the base. It may come back for Catalysts only |
+| `hands` | -5% (-1.2) | -56% (-4.4) | out: with fewer fabbers the advanced factory waits longer |
+| `late`, `eng`, `air4`, `sting` | -4 to -5% (-0.8 to -1.2) | -14 to +10% | whole games. `late` acts before the mark can stand, so it's read together with shared starts |
+| `adv`, `orb`, `advs`, `bank` | -1 to +2% | -21 to +10% | nothing |
+
+- **The first advanced factory doesn't wait for extractors:** `advs` lowered its threshold and changed nothing. It waits behind the fifteen entries above it.
+- **What the metal stands in at 1,000 s:** 27,000 in Shanks, 20,000 in Umbrellas, and 15,000 in Avengers for Harrow. Q-Uber has 24,000 in advanced extractors.
+- **`gate`** costs three basic factories and two and a half bombers, and its towers near the teleporters are shot down as fast as they are built.
+
+**Series ec2: a second screen of the economy, written before its first game** (2026-12-31). As ec1, with `quiet_air=12 mine_air=8 deep_first=5` in the base, 224 games, 14 changes.
+
+| Change | Settings |
+|---|---|
+| `tech` | `adv_up=47`, the first advanced factory comes before the Umbrellas, the launcher, and the basic factories |
+| `lo` | `adv_lo=3`, it needs three helpers and not five |
+| `per` | `adv_per=0.35`, more advanced factories by the number of advanced extractors |
+| `crew` | `hands2=6`, six advanced fabbers early, from four |
+| `deep2` | `deep_first=12 deep_n=8` |
+| `comp` | `com_pw=0.7`, power plants for the Commander alone |
+| `ahead`, `flak`, `near` | `gate_ahead=1`, `gate_flak=1`, `gate_near=1`: ec1's `gate` in three parts |
+| `umbe` | `fort_umb_early=2`, two Umbrellas until the first advanced factory stands |
+| `rich` | `umb_rich=6`, from 16: Umbrellas from a full metal store |
+| `gun` | `fort_gun=2`, from 6 |
+| `yard` | `rest_fac=3`, from 5: basic land factories on a quiet home |
+| `sky` | `sky_rich=30`, from 120: Avengers from a full metal store |
+
+- **What is read:** the same as in ec1, metal income at 1,000 s first.
+- **The first six** are changes of the economy. With 1.5 standard errors or more above zero they go into the base of the next whole games.
+- **`ahead`, `flak`, `near`:** a part that costs 1.5 or more is out. The others play whole games.
+- **The last five save on protection, and what it protects against comes after 1,000 s.** This screen can only see what they save. So 1.5 or more gives such a change a place as a factor in the whole games and never one in their base.
+
 **Where the first trips go** (37 recorded games on seven maps, up to 600 s, 2026-12-31). On Zaphod, Gaf, Annihilator, and Piratical, 26 of Harrow's 27 first trips went to the enemy's home, though a free planet was there on three of these maps. Q-Uber did the same in 21 of 27. The engine gives each planet points for the enemies known there, and at that time nothing is known. No test in an entry names the target planet, so Harrow can't choose. The next trip sets off for a free planet, usually within 30 s, so the order is left as it is. Whether that fabber gets out is another matter: see the reading of op19.
 
 **What kills an enemy's teleporter on a moon** (116 recorded games on nine maps, all factions and versions, 2026-12-31). In the recording of `tg8` on Pax Harrow had 65 to 75 land units on the moon and the first of its two engines finished at about 1,260 s. Q-Uber had begun a third teleporter there at 1,235 s, 280 away from the army. A single basic fabber finished it, and from 1,361 s on 296 units came through. The second engine was some 100 s short.
