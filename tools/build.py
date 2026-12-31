@@ -177,7 +177,7 @@ NEEDED = {
               "anti_all"),
     "flag": ("flag_mex", "flag_mark", "flag_top", "cross_off", "com_stay", "com_power", "fort_umb", "fort_umb_early", "fort_gun", "fort_anti", "fort_match", "silo_fort", "halley", "cata"),
     "flag_mex": ("flag_mark",),
-    "halley": ("halley_hands", "halley_air"),
+    "halley": ("halley_hands", "halley_air", "halley_guard"),
     "halley_hands": ("halley_first",),
     "gate_crew": ("gate_crew_mex",),
     "gate_homes": ("gate_homes_mex",),
@@ -211,8 +211,12 @@ def refuse(params, platoons, whose):
         sys.exit("gate_crew: the orbital fabbers of the yard and the titans' crew stay at home, and the transports of %s would wait for them. Set yard_fab and sky_titan to 0" % whose)
     if p["sky_titan"] and p["titan_fleet"] > p["sky_titan"]:
         sys.exit("titan_fleet: the crew of %s builds no more than sky_titan titans, so the fleet would never leave" % whose)
-    if any(0 < p[key] < p["rain"] for key in ("moon_bombs", "hold_bombs")) and "Harrow Rain Guard" not in {group["name"] for group in platoons}:
-        sys.exit("moon_bombs, hold_bombs: without quiet_bombs in the tree, no group takes the few bombers that %s would keep" % whose)
+    groups = {"Harrow Rain": p["rain"], "Harrow Rain Guard": p["rain_home"], **({"Harrow Sting": p["sting_n"]} if p["sting"] else {})}
+    fewest = min(groups[group["name"]] for group in platoons if group["name"] in groups)
+    if any(0 < p[key] < fewest for key in ("moon_bombs", "hold_bombs")):
+        sys.exit("moon_bombs, hold_bombs: no group takes fewer than %d of the bombers that %s would keep" % (fewest, whose))
+    if p["anti_field"] and not any(p[key] for key in ("anti", "anti_all", "guard_all", "fort_anti")):
+        sys.exit("anti_field: it adds to the anti-nukes of %s, so another option has to build the first one" % whose)
 
 
 def lists(params, quiet=0):

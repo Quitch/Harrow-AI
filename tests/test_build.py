@@ -7,7 +7,7 @@ import unittest
 import build
 import races
 from conditions import (
-    BOARDERS_2, BOMBERS, CATALYSTS, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FLAGS, FLAK, HEAVY_WORKS, HERE, HOME_ARMY, HOME_BASE, MARKS, ONE_PLANET, ORBITAL_FABBERS, SHIELDS, SILOS, UMBRELLAS, WORKS, count, count_all,
+    BOARDERS_2, BOMBERS, CATALYSTS, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAGS, FLAK, HEAVY_WORKS, HERE, HOME_ARMY, HOME_BASE, MARKS, ONE_PLANET, ORBITAL_FABBERS, SHIELDS, SILOS, UMBRELLAS, WORKS, count, count_all,
     enemy_commander, enemy_ratio, energy_below, entry, in_base, metal_banked, no, ratio, rules, yes)
 
 ALL = "legion+bugs+exiles"
@@ -496,6 +496,8 @@ class Options(unittest.TestCase):
         self.assertIn('"value0": 45', json.dumps(sooner["build_conditions"]))
         for name in ("Ferry", "Ferry Air", "Ferry Safe", "Ferry Safe Air"):
             self.assertEqual(len(given[name]["build_conditions"]), 4 * len(plain[name]["build_conditions"]))
+        boats = [named(make(flag="3", ferry_air="3", ferry_adv=number)[2])["Ferry Boat"]["build_conditions"][0] for number in ("0", "3")]
+        self.assertEqual([any(t.get("unit_type_string0") == FERRIES and t["test_type"] == "UnitCountOnPlanet" for t in tests) for tests in boats], [False, True])
         few, few_here, small = count_all(BOARDERS_2, "<", 3, False), [HERE, count(BOARDERS_2, "<", 3, False)], count_all(EXTRACTORS, "<", build.PARAMS["ferry_safe"])
         groups = given["Ferry Air"]["build_conditions"]   # basic fabbers go on until the advanced ones can: from home until so many stand there, and from a moon until they stand anywhere
         self.assertEqual([sum(few in tests for tests in groups), sum(all(t in tests for t in few_here) for tests in groups), sum(small in tests for tests in groups)], [len(groups) // 4] * 3)
@@ -526,19 +528,21 @@ class Options(unittest.TestCase):
         self.assertEqual(rows, [first, 2 * first, 3 * first, 2 * first, 3 * first])
 
     def test_a_launcher_against_nukes_gets_its_missile(self):
-        for given in ({"fort_anti": "3"}, {"anti_field": "2"}):
+        for given in ({"fort_anti": "3"}, {"halley": "40", "halley_guard": "2"}):
             with self.subTest(given):
                 self.assertIn("Shield Rocket", named(make(flag="3", quiet="0", anti="0", **given)[2]))
 
     def test_mixes_that_work_are_let_through(self):
         for given in ({"flag": "3", "gate_crew": "2", "yard": "0"}, {"flag": "3", "gate_crew": "2", "quiet": "0"}, {"races": "legion", "legion.flag": "3", "legion.gate_crew": "2"},
-                      {"quiet": "0", "hold_bombs": "30"}, {"quiet": "0", "hold_bombs": "8", "rain": "6"}, {"moon_bombs": "8"}):
+                      {"quiet": "0", "hold_bombs": "30"}, {"quiet": "0", "hold_bombs": "8", "rain": "6"}, {"moon_bombs": "8"},
+                      {"races": "legion", "quiet": "0", "legion.hold_bombs": "8"}):
             with self.subTest(given):
                 make(**given)
 
     def test_mixes_that_would_do_nothing_stop_the_build(self):
         for given, why in (({"flag": "3", "gate_crew": "2"}, "gate_crew"), ({"flag": "3", "sky_titan": "1", "titan_fleet": "3"}, "titan_fleet"),
-                           ({"quiet": "0", "moon_bombs": "8"}, "moon_bombs"), ({"quiet": "0", "hold_bombs": "8"}, "moon_bombs"),
+                           ({"quiet": "0", "moon_bombs": "8"}, "moon_bombs"), ({"quiet": "0", "hold_bombs": "8"}, "moon_bombs"), ({"moon_bombs": "4"}, "moon_bombs"),
+                           ({"flag": "3", "quiet": "0", "anti": "0", "anti_field": "2"}, "anti_field"),
                            ({"races": "legion", "sky_titan": "1", "legion.flag": "1"}, "sky_titan needs the flag"),
                            ({"races": "legion", "legion.flag_mark": "5", "legion.near.fab_max": "3"}, "nothing tells the starts apart")):
             with self.subTest(given), self.assertRaisesRegex(SystemExit, why):

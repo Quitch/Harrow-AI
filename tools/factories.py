@@ -257,7 +257,7 @@ class Factories:
             out.append(make("Lead Hands", "HwOrbFab", 511, PAD, [[SAFE_PLANET, count_all(ORBITAL_FABBERS, "<", p["orb_n"], True)] + before], n=1))
         if p["ferry"]:
             trips = [[FREE_PLANET, count_all(EXTRACTORS, ">=", p["ferry_safe"])], [SAFE_PLANET]] if p["ferry_safe"] else [[FREE_PLANET]]
-            boats = [[count_all(FERRIES, "<", p["ferry"], True)]]
+            boats = [[(count if p["ferry_adv"] else count_all)(FERRIES, "<", p["ferry"], True)]]   # with ferry_adv only the home sends them, so an empty one elsewhere mustn't count
             won = [ruled(p) + [FREE_PLANET, count(FERRIES, "<", max(2, p["beach"]))]] if p["ferry_won"] or p["beach"] else []   # an empty one stays where it unloaded, and counts there
             if p["orb_lead"]:
                 boats = [boats[0] + [count_all(ORBITAL_FABBERS, ">=", 1)], boats[0] + [count_all(EXTRACTORS, ">=", p["orb_free"])]]
@@ -318,5 +318,5 @@ class Factories:
         """Every kind of launcher needs a string of its own, or a full one of another kind answers for one that has room"""
         salvo = [count(SILOS, ">=", self.p["salvo"], False)] if self.p["salvo"] else []
         rockets = [make("Rocket", "HwRocket", 500, ["HwSilo"], [[yes("FactoryHasOpenSlot", string0="harrow-silo")] + salvo], helpers=(0, self.p["silo_help"]))] if self.p["silo"] else []
-        shields = any(self.p[key] for key in ("anti", "anti_all", "guard_all", "fort_anti", "anti_field"))
+        shields = any(self.p[key] for key in ("anti", "anti_all", "guard_all", "fort_anti", "halley_guard"))
         return rockets + ([make("Shield Rocket", "HwShieldRocket", 500, ["HwShield"], [[yes("FactoryHasOpenSlot", string0="harrow-shield")]])] if shields else [])
