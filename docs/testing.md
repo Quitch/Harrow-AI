@@ -3414,6 +3414,38 @@ Two more settings let things wait that cost the opening: `eyes_land_mex` for the
 
 It's read as shb was: the score decides and the lead is reported; 1.5 standard errors or more above zero goes in, 0.5 to 1.5 is played again and read together, and anything below stays out. `laser` is read together with shb, 256 games. `riot` and `adv` go in together or not at all if only the games with both are better.
 
+**fe33** (112 games on separate starts, ten void ones played again, read on 2026-12-31): **41%**, 29 won, 50 lost, 33 drawn. The gate asks for 50% here.
+
+| Change | Score, ±7.5% | In standard errors | By the rule |
+|---|---|---|---|
+| `out`: `rest_out=1` | +11.6% | +1.56 | in |
+| `hands`: `halley_hands=14` | +8.0% | +1.07 | played again |
+| `early` | +4.5% | +0.59 | played again |
+| `army` | +4.5% | +0.59 | played again |
+| `off`: `cross_off=8` | +0.9% | +0.12 | out |
+| `riot` | -0.9% | -0.12 | out |
+| `anti`: `guard_all=150` | -6.3% | -0.83 | out |
+| `silo`: `silo=0` | -11.6% | -1.56 | out: the launchers stay |
+
+`out` is just over the line, and it's the best of eight. So the next series has it in all of its versions, and the next version answers for it.
+
+- **What ends these games is a planet at full thrust.** On the five maps with a moon that can be moved Harrow got there in 22 of 80 games: 17 won, 2 drawn, 3 lost. The other 58: 10 won, 18 drawn, 30 lost. The three losses are planets that hit Harrow's own home (gap G52).
+- **Few games get that far.** Of 16 games a map, with one engine and with all of them: Pax 10 and 9, Monday Night 8 and 6, Piratical 7 and 4, Zaphod 6 and 3, Demon's Den 1 and 0.
+- **On Annihilator, where Catalysts move the homes, it's a race that Harrow loses**: it had a Catalyst in 14 of 16 games and all five in one. It won 2, drew 2, and lost 12.
+
+**Why so few engines** (probe games with `probe=3`, which logs why a base on another planet takes no builds, and a bench where 18 advanced fabbers are put down on the moon; 2026-12-31):
+
+- **Hell Raiser has no room for them where the AI lands.** Harrow's base there was in order the whole game, and advanced fabbers asked for an engine thousands of times from 900 s on. No clearance from 0 to 8 had a site. Of twelve places on that moon five have room at the usual clearances, all on the side away from the landing, and in six recordings the base was always on the near side.
+  Even at a good place the bench got one engine in 260 s and never a second, and the moon needs three. So no setting brings Demon's Den its engines, and the way there isn't worth its metal.
+  This corrects what was written above: the fabbers on Hell Raiser stood idle for want of room. The enemy's transport explains the other seat, where the base was on alert from 700 s on.
+- **A negative clearance doesn't help.** The test for room passes at -25 to -35, and nothing was built in 240 s, not even at places that have room.
+- **Clew has room at every clearance. There it's a lone fabber.** The first one to land begins the advanced air factory, 4,800 metal, at 10 metal a second. When it dies the next one begins again: at 400, 1,100, 1,300, and 1,400 s in one game.
+
+**The new settings for this** (all off by default): `halley_first=N` puts a basic factory on that planet first, and the advanced one waits for N basic fabbers and for a site that an engine fits on. `doom_help=N` is the fewest helpers for engines and Catalysts (4 so far). `doom_lend=1` lets fabbers help there at any energy level.
+`halley_air=N` (fighters over the moon) and `doom_fits=N` (more clearances) answer causes that the logs don't show, so they stay off.
+
+**Annihilator: full stores and slow Catalysts** (two debug games with `doom_help=16 doom_lend=1`, both lost). In one of them metal and energy were at 95% or more from 1,000 to 1,600 s, and still a Catalyst (40,000 metal) took 210 to 270 s. Q-Uber's took 120 to 270 s. So hands are the limit, and the two settings didn't bring them.
+
 ### Networks of Harrow's own
 
 The game asks a neural network when a group of land units, bombers, or fighters may attack, when it turns back, and what it goes for. A tree without a `neural_networks` folder gets the game's own three. `net=1` gives Harrow three of its own ([nets.py](../tools/nets.py)). They aren't trained: each is one comparison, how strong a group is
