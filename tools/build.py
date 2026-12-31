@@ -128,9 +128,14 @@ PARAMS = {
     # and the enemy has a launcher. cata: from so many extractors on, Catalysts
     # on a metal planet, whose weapon the AI fires in the same way, and cata_deep advanced ones, as Catalysts take every advanced fabber at home.
     # cata_crew: so many advanced fabbers there
-    # doom_help: an engine or a Catalyst goes before everything else until so many fabbers help with it
+    # halley_first: a basic factory there first, and the advanced one waits for so many of those hands. One basic air fabber alone needs eight minutes for it.
+    # Neither is built where no engine finds room: on a small planet with much lava that depends on where the base is
+    # halley_air: so many fighters there, which also bring down a transport that hangs over the planet and keeps the base on alert
+    # doom_help: while so many fabbers don't help with an engine or a Catalyst, no other fabber there starts anything below it
+    # doom_lend: they help whatever the energy store holds. A fabber that may neither help nor start anything stands idle
+    # doom_fits: so many more clearances for the engines and the advanced factory of their crew. Each has places of its own, and a small planet with lava has few
     # doom_eyes: scout satellites once either stands, as the AI has to know the target (flag). No launcher is started while either stands or is under way
-    "halley": 0, "halley_crew": 6, "halley_works": 0, "halley_hands": 0, "halley_guard": 0, "cata": 0, "cata_deep": 0, "cata_crew": 0, "doom_help": 4, "doom_eyes": 4,
+    "halley": 0, "halley_crew": 6, "halley_works": 0, "halley_hands": 0, "halley_first": 0, "halley_air": 0, "halley_guard": 0, "cata": 0, "cata_deep": 0, "cata_crew": 0, "doom_help": 4, "doom_lend": 0, "doom_fits": 0, "doom_eyes": 4,
     # ferry_won: where the land is won, so many land fabbers are kept for the transports, and these go to an enemy's planet too
     # army_top: no more land fighters on a planet from so many on. At the engine's limit of 4,000 mobile units no fabbers or transports are built either
     # won_top: the same where the land is won, as those left idle there cost what launchers and extractors need
@@ -150,6 +155,8 @@ NEEDED = {
     "quiet": ("rest_army", "rest_fac", "rest_air", "rest_mex", "rest_bank", "rest_out", "quiet_adv", "quiet_fab", "quiet_bombs", "quiet_com", "quiet_mine", "quiet_cannon", "yard", "pads",
               "anti_all"),
     "flag_mex": ("flag_mark",),
+    "halley": ("halley_hands", "halley_air"),
+    "halley_hands": ("halley_first",),
     "flag_mark": ("mark_mex", "flag_won"),
     "eyes_land": ("eyes_land_mex",),
     "flag": ("flag_mex", "flag_mark", "mark_mex", "flag_won", "com_stay", "com_power", "fort_umb", "fort_gun", "fort_anti", "fort_match", "silo_fort", "halley", "cata"),

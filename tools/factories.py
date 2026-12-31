@@ -134,6 +134,8 @@ class Factories:
             *([make("Engine Hands " + kind, unit, 530, works, [
                 [*site, elsewhere(self.p), count_all(EXTRACTORS, ">=", self.p["halley_works"] or self.p["halley"]), count(FABBERS, "<", self.p["halley_hands"])] for site in launch_site()], n=2)
                for kind, unit, works in (("Tank", "HwTankFab", TANK), ("Bot", "HwBotFab", BOT), ("Air", "HwAirFab", AIR))] if self.p["halley"] and self.p["halley_hands"] else []),
+            *([make("Engine Guard", "HwHummingbird", 535, AIR, [[*site, elsewhere(self.p), count(FIGHTERS, "<", self.p["halley_air"])] for site in launch_site()], n=2)]
+              if self.p["halley"] and self.p["halley_air"] else []),
             *([make("Catalyst Crew " + kind, unit, 530, works, [weapon_site(self.p) + [count(FABBERS_2, "<", self.p["cata_crew"])]], n=2)
                for kind, unit, works in (("Tank", "HwTankFab2", TANK_2), ("Bot", "HwBotFab2", BOT_2))] if self.p["cata"] and self.p["cata_crew"] else []),
         ]

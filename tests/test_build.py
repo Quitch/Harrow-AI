@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import tempfile
 import unittest
 
@@ -361,6 +362,41 @@ class Options(unittest.TestCase):
         for asked, least in (({}, 4), ({"doom_help": "12"}, 12)):
             made = named(make(flag="3", halley="40", halley_works="20", cata="50", **asked)[1])
             self.assertEqual({made[name]["min_num_assisters"] for name in ("Engine", "Engine Works Tank", "Catalyst")}, {least})
+
+    def test_hands_come_before_the_advanced_factory_of_the_engines(self):
+        _, fabbers, factories, _, _ = make(flag="3", halley="40", halley_works="20", halley_hands="14", halley_first="4", halley_air="6")
+        fabbers, factories = named(fabbers), named(factories)
+        for tests in fabbers["Engine Works Tank"]["build_conditions"]:
+            self.assertIn(count(FABBERS, ">=", 4, False), tests)
+        works = [e for name, e in fabbers.items() if name.startswith("Engine Hands Works")]
+        self.assertEqual({(e["priority"], e["shared_instance_count"], e["instance_count"]) for e in works}, {(1007, "hw-engine-hands", 1)})
+        for tests in (tests for e in works for tests in e["build_conditions"]):
+            self.assertEqual([t for t in tests if t.get("unit_type_string0") == WORKS], [count(WORKS, "<", 1, False)])
+        for tests in factories["Engine Guard"]["build_conditions"]:
+            self.assertIn(yes("PlanetCanBeUsedAsKineticWeapon"), tests)
+        without = make(flag="3", halley="40", halley_works="20", halley_first="4")   # nobody would come
+        self.assertFalse([e for e in without[1] if "Hands Works" in e["name"]])
+
+    def test_engines_with_other_clearances_look_for_places_of_their_own(self):
+        def engines(**more):
+            return [e for e in make(flag="3", halley="40", halley_works="20", **more)[1] if re.match(r"Harrow Engine($| Fit| Works)", e["name"])]
+        plain, fits = engines(), engines(doom_fits="3")
+        self.assertEqual([len(plain), len(fits)], [3, 12])
+        for key, budget in (("HwEngine", "hw-engine"), ("HwVehicleWorks2", "hw-engine-works"), ("HwBotWorks2", "hw-engine-works")):
+            of_key = [e for e in fits if e["to_build"] == key]
+            self.assertEqual({(e["shared_instance_count"], e["instance_count"]) for e in of_key}, {(budget, 1)})
+            self.assertEqual({e["placement_rules"]["buffer"] for e in of_key}, {0, 1, 2, 3})
+            rooms = [json.dumps(t, sort_keys=True) for e in of_key for t in e["build_conditions"][0] if t["test_type"] == "CanFindPlaceToBuild"]
+            self.assertEqual(len(set(rooms)), 4)
+
+    def test_fabbers_help_with_engines_whatever_the_energy_store_holds(self):
+        def helps(**more):
+            return named(make(flag="3", halley="40", cata="50", **more)[1]).get("Lend a Hand Doom")
+        self.assertIsNone(helps())
+        entry = helps(doom_lend="1")
+        self.assertEqual((entry["task_type"], entry["instance_count"]), ("BuilderAssist", -1))
+        self.assertNotIn("HwCommander", entry["builders"])
+        self.assertFalse([t for tests in entry["build_conditions"] for t in tests if t["test_type"] == "EnergyStorageFrac"])
 
     def test_the_probes_of_a_moon_never_pass(self):
         def probes(entries):

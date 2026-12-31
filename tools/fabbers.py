@@ -3,7 +3,7 @@ from conditions import (
     ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, AWAY, BEAMS, BOMBERS, BOT_WORKS, BOT_WORKS_2, CANNONS, CATALYSTS, ENEMY_HERE, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAGS, FLAK, FREE_BODY,
     FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, HEAVY_WORKS, HERE, HOME_ARMY, HOME_BASE, JIGS, LAND, LAND_WORKS, MANY_PLANETS, MARKS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
     NO_LAND, NO_METAL_SPOT, NO_ORBITAL_FABBER_THERE, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SAFE_PLANET, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS,
-    SHIPS, SILOS, SKY_TITANS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, calm_start, check, count, count_all, elsewhere, enemy_commander, enemy_ratio, energy_banked, energy_below, entry, ferry_crew, here, in_base, in_transit, launch_site, metal_banked, place, pool, quiet, raiders_near, ratio, ruled, rules, sailing, sailing_time, seen, spare, unmet, value, weapon_site, yes)
+    SHIPS, SILOS, SKY_TITANS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, calm_start, check, count, count_all, elsewhere, enemy_commander, enemy_ratio, energy_banked, energy_below, entry, ferry_crew, here, in_base, in_transit, launch_site, metal_banked, no, place, pool, quiet, raiders_near, ratio, ruled, rules, sailing, sailing_time, seen, spare, unmet, value, weapon_site, yes)
 
 COMMANDER, BASIC, ADVANCED = ["HwCommander"], ["HwFabs"], ["HwFabs2"]
 ANY = COMMANDER + BASIC + ADVANCED
@@ -363,9 +363,17 @@ class Fabbers:
             kinds = [("Tank", "HwVehicleWorks2", "HwTankFab"), ("Bot", "HwBotWorks2", "HwBotFab")] + ([("Air", "HwAirWorks2", "HwAirFab")] if p["ferry_air"] else [])
             works = [count(HEAVY_WORKS, "<", 1)] + ([count(AIR_WORKS_2, "<", 1)] if p["ferry_air"] else [])
             early = [site + [far] + [count_all(EXTRACTORS, ">=", p["halley_works"] or p["halley"])] for site in launch_site()]
-            out += [entry("Engine Works " + kind, key, 1004, [builder], [site + works + [place(key)] for site in early], shared="hw-engine-works",
-                          helpers=helpers, placement=rules(buffer=3)) for kind, key, builder in kinds]
-            out.append(entry("Engine", "HwEngine", 1004, ADVANCED, [site + [place("HwEngine")] for site in sites], helpers=helpers, placement=rules(buffer=3)))
+            if p["halley_first"]:
+                out += [entry("Engine Hands Works " + kind.capitalize(), FACTORY[kind], 1007, BASIC, [site + [far, count(WORKS, "<", 1, False), place(FACTORY[kind]), dict(place("HwEngine"), value0=20)] for site in launch_site()],
+                              shared="hw-engine-hands", helpers=(0, 3), placement=rules(buffer=1)) for kind in (("air", "tank") if p["ferry_air"] else ("tank", "bot"))]
+                early = [site + [count(FABBERS, ">=", min(p["halley_first"], p["halley_hands"]), False)] for site in early]
+            engine_too = [dict(place("HwEngine"), value0=10)] if p["halley_first"] else []
+            for buffer in (3, 0, 1, 2, 5)[:1 + p["doom_fits"]]:   # the same test for another clearance would share its result, so each has a value of its own
+                name, room = (" Fit %d" % buffer, {"value0": buffer + 1}) if buffer != 3 else ("", {})
+                out += [entry("Engine Works " + kind + name, key, 1004, [builder], [site + works + [dict(place(key), **room)] + [dict(t, value0=t["value0"] + buffer) for t in engine_too] for site in early], shared="hw-engine-works",
+                              helpers=helpers, placement=rules(buffer=buffer)) for kind, key, builder in kinds]
+                out.append(entry("Engine" + name, "HwEngine", 1004, ADVANCED, [site + [dict(place("HwEngine"), **room)] for site in sites],
+                                 shared="hw-engine" if p["doom_fits"] else None, helpers=helpers, placement=rules(buffer=buffer)))
             if p["halley_guard"]:   # one missile destroys the engines that stand
                 out.append(entry("Engine Shield", "HwShield", 1005, ADVANCED, [
                     sites[1] + [check("SystemThreat", string0="Nuke", compare0=">", value0=0), count(SHIELDS, "<", p["halley_guard"]), place("HwShield")]],
@@ -661,6 +669,9 @@ class Fabbers:
     def lend_a_hand(self):
         p = self.p
         out = [entry("Lend a Hand", None, 5, ANY, [[energy_banked(p["lend"])]], n=-1, task="BuilderAssist")]   # it holds a fabber until the building stands
+        if p["doom_lend"] and (p["halley"] or p["cata"]):
+            out.append(entry("Lend a Hand Doom", None, 6, BASIC + ADVANCED, [[yes("PlanetCanBeUsedAsKineticWeapon"), no("HaveThrustToMovePlanet"), AWAY, elsewhere(p)],
+                                                                            [yes("PlanetHasUseablePlanetWeapon"), count(CATALYSTS, ">=", 1)]], n=-1, task="BuilderAssist"))
         if p["lend_com"]:   # the Commander draws less energy for its metal than a fabber
             out.append(entry("Lend a Hand Commander", None, 6, COMMANDER, [[energy_banked(p["lend_com"])]], n=-1, task="BuilderAssist"))
         if p["com_adv"]:   # its build arm is worth two to five fabbers, and it can't raise an advanced factory itself
