@@ -3,7 +3,7 @@ from conditions import (
     ADVANCED_SPOT, AIR_FABBERS_2, AIR_WORKS, AIR_WORKS_2, AWAY, BEAMS, BOMBERS, BOT_WORKS, BOT_WORKS_2, CANNONS, CATALYSTS, ENEMY_HERE, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAGS, FLAK, FREE_BODY,
     FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, HEAVY_WORKS, HERE, HOME_ARMY, HOME_BASE, JIGS, LAND, LAND_WORKS, MANY_PLANETS, MARKS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
     NO_LAND, NO_METAL_SPOT, NO_ORBITAL_FABBER_THERE, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SAFE_PLANET, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS,
-    SHIPS, SILOS, SKY_TITANS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, calm_start, check, count, count_all, elsewhere, enemy_commander, enemy_ratio, energy_banked, energy_below, entry, ferry_crew, here, in_base, in_transit, launch_site, metal_banked, no, place, pool, quiet, raiders_near, ratio, ruled, rules, sailing, sailing_time, seen, spare, unmet, value, weapon_site, yes)
+    SHIPS, SILOS, SKY_TITANS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, calm_start, check, count, count_all, elsewhere, enemy_commander, enemy_ratio, energy_banked, energy_below, entry, ferry_crew, here, in_base, in_transit, launch_site, metal_banked, no, place, pool, quiet, raiders_near, ratio, ruled, rules, sailing, sailing_time, seen, spare, unmet, value, weapon_site, weapon_wings, yes)
 
 COMMANDER, BASIC, ADVANCED = ["HwCommander"], ["HwFabs"], ["HwFabs2"]
 ANY = COMMANDER + BASIC + ADVANCED
@@ -380,6 +380,9 @@ class Fabbers:
                     sites[1] + [check("SystemThreat", string0="Nuke", compare0=">", value0=0), count(SHIELDS, "<", p["halley_guard"]), place("HwShield")]],
                                  helpers=helpers, placement=rules(near=(ENGINES, 100), buffer=3)))
         if p["cata"]:   # five of them cost more than the engines of most planets
+            if p["cata_air"]:
+                out.append(entry("Catalyst Works", "HwAirWorks2", 1004, ["HwAirFab"], [weapon_wings(p) + [count(AIR_WORKS_2, "<", 1), place("HwAirWorks2")]], shared="hw-engine-works",
+                                 helpers=helpers, placement=rules(buffer=3)))
             out.append(entry("Catalyst", "ControlModule", 1003, ADVANCED, [
                 [yes("CanFindControlPointToBuild"), *weapon_site(p)]], helpers=helpers))
         return out

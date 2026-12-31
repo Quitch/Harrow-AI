@@ -358,6 +358,16 @@ class Options(unittest.TestCase):
             for needed in (yes("PlanetCanBeUsedAsKineticWeapon"), no("HaveThrustToMovePlanet"), count_all(EXTRACTORS, ">=", 20), count(FABBERS, "<", 14)):
                 self.assertIn(needed, tests)
 
+    def test_an_air_crew_comes_for_the_catalysts_with_a_factory_of_its_own(self):
+        _, fabbers, factories, _, _ = make(flag="3", cata="50", cata_deep="10", cata_air="9", cata_works="36", doom_push="8")
+        works, crew = named(fabbers)["Catalyst Works"], named(factories)["Catalyst Crew Air"]
+        self.assertEqual((works["to_build"], works["builders"]), ("HwAirWorks2", ["HwAirFab"]))
+        self.assertEqual(crew["max_num_assisters"], 8)
+        for entry in (works, crew):   # sooner than the Catalysts, and whatever the advanced extractors are
+            mines = [t for t in entry["build_conditions"][0] if "MetalProduction" in t.get("unit_type_string0", "")]
+            self.assertEqual([t["value0"] for t in mines], [36])
+        self.assertNotIn("Catalyst Works", named(make(flag="3", cata="50")[1]))
+
     def test_more_fabbers_can_be_asked_for_engines_and_catalysts(self):
         for asked, least in (({}, 4), ({"doom_help": "12"}, 12)):
             made = named(make(flag="3", halley="40", halley_works="20", cata="50", **asked)[1])

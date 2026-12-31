@@ -213,6 +213,11 @@ def weapon_site(p):
     return [yes("PlanetHasUseablePlanetWeapon"), enemy_commander("<="), elsewhere(p), count_all(ENGINES, "<", 1, True), count_all(EXTRACTORS, ">=", p["cata"]), *deep]
 
 
+def weapon_wings(p):
+    """The same planet, as soon as the air crew for the Catalysts may come"""
+    return weapon_site({**p, "cata": p["cata_works"] or p["cata"], "cata_deep": 0})
+
+
 def ferry_crew(p):
     """The fabbers that may board a transport. ferry_types: what the unit is that a faction's tank factory makes as its fabber"""
     kinds = [p["ferry_types"]] if p["ferry_tank"] else ["Bot", "Tank"]

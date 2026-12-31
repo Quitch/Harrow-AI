@@ -3465,6 +3465,23 @@ It's read as shb was: the score decides and the lead is reported; 1.5 standard e
 - **What goes into the next version:** a change that is 1.5 standard errors or more above zero in the first or the second of these, and not more than one below zero in the lead (standing metal at 1,300 and 1,500 s, engines and Catalysts left out). If only two changes together do it, both go in.
 - A screen decides nothing about the score. The version with its changes plays whole games against Q-Uber before the gate, and there the score decides.
 
+**What a recording of Annihilator adds** (two games of `lb18a` with `rest_out=1 doom_help=16 doom_lend=1`, 2026-12-31, one drawn and one lost). Both sides began their first Catalyst at 1,090 to 1,100 s in the second game, and Harrow began its third sooner than Q-Uber (1,414 and 1,536 s). Q-Uber had its fifth at 1,789 s.
+
+- **Harrow's crew walks.** The five sites lie round the whole planet. The advanced fabbers that Harrow makes for the Catalysts are tank fabbers, which cover about 10 a second, and in the second game they were under way or standing in 726 of 1,016 readings. The two or three that fly, at 30 a second, were at work in nearly all of theirs.
+- **So the crew should fly:** `cata_air=N` makes N advanced air fabbers for the Catalysts, and an advanced air factory for them, both from `cata_works` extractors on. Ten of them add 600 metal a second, half of what Harrow earns at 1,200 s.
+- In the 16 games of fe33 on this map Harrow had 0 to 3 advanced fabbers that fly at 1,200 s, and 6 to 12 others.
+
+**Series cw1: the air crew, a screen, written before its first game** (2026-12-31). Annihilator only, whole games against Q-Uber, undecided at 2,400 s, every combination of three changes, four games each, 32 in all. The base is `lb18a` with `rest_out=1`.
+
+| Change | Settings |
+|---|---|
+| `air` | `cata_air=10 cata_works=36` |
+| `early` | `cata=36 cata_deep=4`, from 50 and 10 |
+| `push` | `doom_push=8 doom_help=8 doom_lend=1`, as in ch1 |
+
+- **What is read first:** the Catalysts that stand at 1,500 s, and the time of the fifth.
+- **What goes into the next version:** a change that is 1.5 standard errors or more above zero in one of these two, and not more than one below zero in the score. One map can't say more. The version then plays whole games on all the maps with separate starts.
+
 ### Networks of Harrow's own
 
 The game asks a neural network when a group of land units, bombers, or fighters may attack, when it turns back, and what it goes for. A tree without a `neural_networks` folder gets the game's own three. `net=1` gives Harrow three of its own ([nets.py](../tools/nets.py)). They aren't trained: each is one comparison, how strong a group is
