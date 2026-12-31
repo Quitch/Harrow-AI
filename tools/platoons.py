@@ -71,43 +71,43 @@ class Platoons:
             *([row(self.seers, 0, max(2, most // 10), "Defense")] if self.p["seers"] else [])]}
 
     def templates(self):
+        return {
+            **self.orbital_hosts(), **{band: self.host(sizes["band_max"]) for _, band, sizes, _ in self.sizes()}, "HarrowHost": self.host(70), "HarrowHorde": self.host(160),
+            "HarrowCrossing": {"units": [
+                row(self.crossers, self.p["cross_min"], 60), row(self.flak, 0, 6, "Escort"), *([row(self.seers, 0, 6, "Defense")] if self.p["seers"] else [])]},
+            **{name: {"units": [squad]} for name, squad in self.squads().items()}}
+
+    def squads(self):
+        """The templates with one kind of unit"""
         p = self.p
-        one = {
+        out = {
             "HarrowEyeLand": row(self.scouts["Land"], 1, 1), "HarrowEyeAir": row(self.scouts["Air"], 1, 1),
             "HarrowKites": row(self.fighters, 4, 60), "HarrowWatch": row(self.fighters, 2, 4), "HarrowRain": row(self.bombers, 6, 60),
             "HarrowHail": row(self.gunships, 4, 60), "HarrowFleet": row(self.ships, p["fleet_min"], 60),
             "HarrowSky": row(self.orbital_fighters, 3, 40)}
-        options = (("won_cannon" if p["won_cannon"] else "quiet_cannon", "HarrowVolley", row(CANNONS, 1, 1)), ("recon", "HarrowArkyd", row(self.eyes, 1, 1)))
-        one.update({name: squad for option, name, squad in options if p[option]})
-        if p["sting"] or p["sting_of"]:
-            one["HarrowSting"] = row(self.stingers, p["sting_n"], p["sting_n"] + 2)
-        if p["spy"] or p["spy_of"]:
-            one["HarrowSpy"] = row(self.spies, 1, 1)
-        if p["silo"] or p["silo_of"]:
-            one["HarrowStrike"] = row(SILOS, 1, 12)
-        if p["eye_wing"]:
-            one["HarrowEyeWing"] = row(self.fighters, 1, 1)
-        if p["raid"]:
-            one["HarrowRaid"] = row(self.army + " - Heavy - Artillery - SelfDestruct", 1, p["raid_n"])
-        if p["prowl"]:
-            one["HarrowProwl"] = row(self.prowlers, p["prowl_n"], p["prowl_n"])
-        if p["rovers"] or p["rovers_of"]:
-            one["HarrowRovers"] = row(self.rovers, p["rover_n"], p["rover_n"] + 2)
-        if p["sky_go"]:
-            one["HarrowSkyBand"] = row(self.orbital_fighters, 1, p["sky_go"])
-        orbit = {"HarrowBeams": {"units": [row(self.beams, 1, 20)]},
-                 "HarrowConvoy": {"units": [row(self.beams, p["laser_go"], 20), row(self.orbital_fighters, 0, 60)]}} if p["yard"] else {}
+        optional = (   # any one of the options is enough
+            ("HarrowVolley", ("won_cannon", "quiet_cannon"), row(CANNONS, 1, 1)), ("HarrowArkyd", ("recon",), row(self.eyes, 1, 1)),
+            ("HarrowSting", ("sting", "sting_of"), row(self.stingers, p["sting_n"], p["sting_n"] + 2)), ("HarrowSpy", ("spy", "spy_of"), row(self.spies, 1, 1)),
+            ("HarrowStrike", ("silo", "silo_of"), row(SILOS, 1, 12)), ("HarrowEyeWing", ("eye_wing",), row(self.fighters, 1, 1)),
+            ("HarrowRaid", ("raid",), row(self.army + " - Heavy - Artillery - SelfDestruct", 1, p["raid_n"])),
+            ("HarrowProwl", ("prowl",), row(self.prowlers, p["prowl_n"], p["prowl_n"])),
+            ("HarrowRovers", ("rovers", "rovers_of"), row(self.rovers, p["rover_n"], p["rover_n"] + 2)), ("HarrowSkyBand", ("sky_go",), row(self.orbital_fighters, 1, p["sky_go"])))
+        out.update({name: squad for name, options, squad in optional if any(p[option] for option in options)})
+        return out
+
+    def orbital_hosts(self):
+        """The templates of the groups that lasers and titans go in"""
+        p = self.p
+        out = {"HarrowBeams": {"units": [row(self.beams, 1, 20)]},
+               "HarrowConvoy": {"units": [row(self.beams, p["laser_go"], 20), row(self.orbital_fighters, 0, 60)]}} if p["yard"] else {}
         if p["sky_titan"] or p["sky_titan_of"]:
-            orbit["HarrowTitanConvoy"] = {"units": [row(self.sky_titans, 1, 4), row(self.beams + " - Titan", 0, 20), row(self.orbital_fighters, 0, 60 if p["titan_fleet"] < 2 else 120)]}
+            most = 60 if p["titan_fleet"] < 2 else 120
+            out["HarrowTitanConvoy"] = {"units": [row(self.sky_titans, 1, 4), row(self.beams + " - Titan", 0, 20), row(self.orbital_fighters, 0, most)]}
             if p["titan_wing"]:
-                orbit["HarrowSkyWing"] = {"units": [row(self.orbital_fighters, 3, p["titan_wing"])]}
+                out["HarrowSkyWing"] = {"units": [row(self.orbital_fighters, 3, p["titan_wing"])]}
             # it can't shoot at anything in orbit, and one Omega kills it in under a minute. The fighters move with it only in its own group
-            orbit["HarrowSkyTitan"] = {"units": [row(self.sky_titans, 1, 4), *([row(self.orbital_fighters, 0, 60 if p["titan_fleet"] < 2 else 120, "Defense")] if p["titan_escort"] else [])]}
-        return {
-            **orbit, **{band: self.host(sizes["band_max"]) for _, band, sizes, _ in self.sizes()}, "HarrowHost": self.host(70), "HarrowHorde": self.host(160),
-            "HarrowCrossing": {"units": [
-                row(self.crossers, self.p["cross_min"], 60), row(self.flak, 0, 6, "Escort"), *([row(self.seers, 0, 6, "Defense")] if self.p["seers"] else [])]},
-            **{name: {"units": [squad]} for name, squad in one.items()}}
+            out["HarrowSkyTitan"] = {"units": [row(self.sky_titans, 1, 4), *([row(self.orbital_fighters, 0, most, "Defense")] if p["titan_escort"] else [])]}
+        return out
 
     # --- what they do
 
@@ -121,7 +121,7 @@ class Platoons:
 
     def entries(self):
         """Order matters only between entries of the same priority"""
-        parts = (self.land, self.scouting, self.air, self.sea, self.orbit, self.sieges, self.recon, self.away, self.crossings, self.probes)
+        parts = (self.land, self.scouting, self.air, self.sea, self.lasers, self.titans, self.sky, self.sieges, self.recon, self.away, self.crossings, self.probes)
         return [e for part in parts for e in part()]
 
     def attacks(self, end, small, sizes, whose):
@@ -172,40 +172,52 @@ class Platoons:
         return [form("Fleet", "HarrowFleet", 240, "NavalAttack", [
             [pool(self.ships, ">=", self.p["fleet_pool"]), yes("CanAttackWithPoolUnits", string0=SURFACE)]])]
 
-    def orbit(self):
+    def lasers(self):
         p = self.p
-        beams = [
+        return [
             form("Convoy", "HarrowConvoy", 345, "TransferOrbitalToPlanet", [
                 [enemy_commander("<="), yes("OtherPlanetNeedsOrbitalUnitAssistance"), pool(self.beams, ">=", p["laser_go"])]]),
             form("Beams", "HarrowBeams", 340, "OrbitalLaserAttack", [
                 [pool(self.beams, ">=", 1), AWAY], [pool(self.beams, ">=", 1), ENEMY_HERE, enemy_ratio(">=", p["laser_home"])]])] if p["yard"] else []
-        if p["sky_titan"] or p["sky_titan_of"]:
-            some = pool(self.sky_titans, ">=", 1)
-            ready = [[some, pool(self.orbital_fighters, ">=", p["titan_escort"])] if p["titan_escort"] else [some]]
-            if p["titan_escort"] and p["titan_pair"]:   # without fighters to spare it would wait until the home is lost
-                ready.append([pool(self.sky_titans, ">=", p["titan_pair"])])
-            if p["titan_fleet"]:   # titans that go one by one die one by one, and from titan_big extractors on there is metal for more
-                ready = [test + [count_all(EXTRACTORS, "<", p["titan_big"])] for test in ready] + [
-                    [pool(self.sky_titans, ">=", p["titan_fleet"]), pool(self.orbital_fighters, ">=", p["titan_fleet"] * p["titan_escort"])]]
-            beams += [form("Titan Convoy", "HarrowTitanConvoy", 347, "TransferOrbitalToPlanet", [[elsewhere(p, True), yes("OtherPlanetNeedsOrbitalUnitAssistance"), *test] for test in ready]),
-                      form("Sky Titan", "HarrowSkyTitan", 341, "OrbitalLaserAttack", [[some, AWAY], [some, ENEMY_HERE]])]
-            if p["titan_roam"]:
-                alone = [count(ON_THE_GROUND, "<", 1, False)] if p["titan_roam"] == 1 else []
-                beams.append(form("Titan Roam", "HarrowSkyTitan", 342, "Scout", [[some, AWAY] + alone]))
+
+    def titans(self):
+        p = self.p
+        if not (p["sky_titan"] or p["sky_titan_of"]):
+            return []
+        some = pool(self.sky_titans, ">=", 1)
+        ready = [[some, pool(self.orbital_fighters, ">=", p["titan_escort"])] if p["titan_escort"] else [some]]
+        if p["titan_escort"] and p["titan_pair"]:   # without fighters to spare it would wait until the home is lost
+            ready.append([pool(self.sky_titans, ">=", p["titan_pair"])])
+        if p["titan_fleet"]:   # titans that go one by one die one by one, and from titan_big extractors on there is metal for more
+            ready = [test + [count_all(EXTRACTORS, "<", p["titan_big"])] for test in ready] + [
+                [pool(self.sky_titans, ">=", p["titan_fleet"]), pool(self.orbital_fighters, ">=", p["titan_fleet"] * p["titan_escort"])]]
+        out = [form("Titan Convoy", "HarrowTitanConvoy", 347, "TransferOrbitalToPlanet", [[elsewhere(p, True), yes("OtherPlanetNeedsOrbitalUnitAssistance"), *test] for test in ready]),
+               form("Sky Titan", "HarrowSkyTitan", 341, "OrbitalLaserAttack", [[some, AWAY], [some, ENEMY_HERE]])]
+        if p["titan_roam"]:
+            alone = [count(ON_THE_GROUND, "<", 1, False)] if p["titan_roam"] == 1 else []
+            out.append(form("Titan Roam", "HarrowSkyTitan", 342, "Scout", [[some, AWAY] + alone]))
+        return out
+
+    def sky(self):
+        """The groups of orbital fighters"""
+        p = self.p
+        out = []
         if p["sky_go"]:   # one enemy transport that hangs over a planet keeps the base there on alert, and then its fabbers get no work
-            beams += [form("Sky Crossing", "HarrowSkyBand", 346, "TransferOrbitalToPlanet", [
-                          [yes("OtherPlanetNeedsOrbitalUnitAssistance"), pool(self.orbital_fighters, ">=", p["sky_go"]), count(self.orbital_fighters, ">=", 2 * p["sky_go"], False)]], n=1),
-                      form("Sky Away", "HarrowSkyBand", 231, "Scout", [[AWAY, pool(self.orbital_fighters, ">=", 1)]])]   # an attack needs a rally point, and a base on alert has none
+            out += [form("Sky Crossing", "HarrowSkyBand", 346, "TransferOrbitalToPlanet", [
+                        [yes("OtherPlanetNeedsOrbitalUnitAssistance"), pool(self.orbital_fighters, ">=", p["sky_go"]), count(self.orbital_fighters, ">=", 2 * p["sky_go"], False)]], n=1),
+                    form("Sky Away", "HarrowSkyBand", 231, "Scout", [[AWAY, pool(self.orbital_fighters, ">=", 1)]])]   # an attack needs a rally point, and a base on alert has none
         # the attack test passes for a few seconds a minute, even with the enemy's fighters over the planet all the time, and the group waits in the pool
         titans = p["sky_titan"] or p["sky_titan_of"]
         apart = [[count_all(self.sky_titans, "<", 1, True)], [AWAY]] if titans else [[]]   # fighters in a group of their own don't go with a titan
         if titans and p["titan_wing"]:   # between two titans such a group would take every fighter at home
-            whose = commander_of(p["sky_titan_of"]) if p["sky_titan_of"] else None
-            before = [count_all(EXTRACTORS, "<", p["titan_mex"])] + ([count_all(whose, "<", 1)] if whose else [])
+            whose, before = [], [count_all(EXTRACTORS, "<", p["titan_mex"])]
+            if p["sky_titan_of"]:
+                owner = commander_of(p["sky_titan_of"])
+                whose, before = [count_all(owner, ">=", 1)], before + [count_all(owner, "<", 1)]
             apart = [apart[0] + [test] for test in before] + apart[1:]
-            beams.append(form("Sky Wing", "HarrowSkyWing", 229, "OrbitalFighterAttack", [
-                [HERE, *([count_all(whose, ">=", 1)] if whose else []), count_all(EXTRACTORS, ">=", p["titan_mex"]), pool(self.orbital_fighters, ">=", p["titan_escort"] * max(1, p["titan_fleet"]) + p["titan_wing"]), no("CanAttackWithPoolUnits", string0=ORBIT)]]))
-        return beams + [form("Sky", "HarrowSky", 230, "OrbitalFighterAttack", [
+            out.append(form("Sky Wing", "HarrowSkyWing", 229, "OrbitalFighterAttack", [
+                [HERE, *whose, count_all(EXTRACTORS, ">=", p["titan_mex"]), pool(self.orbital_fighters, ">=", p["titan_escort"] * max(1, p["titan_fleet"]) + p["titan_wing"]), no("CanAttackWithPoolUnits", string0=ORBIT)]]))
+        return out + [form("Sky", "HarrowSky", 230, "OrbitalFighterAttack", [
             [pool(self.orbital_fighters, ">=", 4), *test, no("CanAttackWithPoolUnits", string0=ORBIT)] for test in apart])]
 
     def sieges(self):
