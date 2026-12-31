@@ -3593,6 +3593,22 @@ On Pax this still left half of the planet open (45 Umbrellas at 1,500 s, 51%), a
 
 **Where the first trips go** (37 recorded games on seven maps, up to 600 s, 2026-12-31). On Zaphod, Gaf, Annihilator, and Piratical, 26 of Harrow's 27 first trips went to the enemy's home, though a free planet was there on three of these maps. Q-Uber did the same in 21 of 27. The engine gives each planet points for the enemies known there, and at that time nothing is known. No test in an entry names the target planet, so Harrow can't choose. The next trip goes to a free planet, usually within 30 s, so the order is left as it is.
 
+**What kills an enemy's teleporter on a moon** (116 recorded games on nine maps, all factions and versions, 2026-12-31). In the recording of `tg8` on Pax Harrow had 65 to 75 land units on the moon and both of its engines begun, the first of them finished. Q-Uber began a third teleporter there, 280 away from the army, and it stood for 140 s and let 296 units through.
+In these games a side began a teleporter 377 times on a planet where neither lives and where the other had 15 land units or more. 115 of them lived longer than 100 s, and through 67 an army of 20 or more came. A logistic regression on what stood there about 15 s after the start says, in standard errors:
+
+| What the holder has | Teleporter lives over 100 s | An army comes through |
+|---|---|---|
+| its nearest land unit is farther away | +5.1 | +2.4 |
+| more bombers there | -4.6 | -4.2 |
+| more land units there | -2.4 | +1.0 |
+| a radar satellite within 300 | -1.7 | -0.6 |
+| a unit or building that sees it | -1.2 | +0.2 |
+| a radar tower within 500 | -0.2 | +0.6 |
+
+The median number of bombers was 4 where a teleporter lived up to 60 s, and 1 where it lived over 150 s. This is what goes together, not a proof of a cause: a planet with many bombers is also one with many buildings.
+
+- `moon_bombs=N`: so many bombers on a planet where neither side lives and one of Harrow's teleporters stands, and an air factory there for them, from `moon_bombs_mex` (20) extractors in all on. They attack from six on, as those at home do.
+
 **Reading of sc1** (128 whole games on shared starts, base `lb18a`, 2026-12-31): 72 won, 40 lost, and 16 undecided, 62% of the points. Nothing goes in yet.
 
 | Change | Score | Standard errors | What follows |

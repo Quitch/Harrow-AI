@@ -110,7 +110,8 @@ PARAMS = {
     "anti_field": 0,
     # umb_wide: Umbrellas over a home planet without the enemy, one in each base and 200 from the next, from umb_wide_mex extractors on, up to so many of all kinds there
     # umb_moon: so many on a planet where neither side lives, once a teleporter stands there
-    "umb_wide": 0, "umb_wide_mex": 30, "umb_moon": 0,
+    # moon_bombs: so many bombers there, and an air factory for them, from moon_bombs_mex extractors in all on
+    "umb_wide": 0, "umb_wide_mex": 30, "umb_moon": 0, "moon_bombs": 0, "moon_bombs_mex": 20,
     # hold_bombs: bombers to keep where no enemy Commander is known, without a quiet home. hold_eyes: scout satellites that stay over such a home
     "hold_bombs": 0, "hold_eyes": 0,
     # a quiet home, where the enemy lives on another planet: what the army leaves goes into orbit. Off while quiet is 0
@@ -177,6 +178,7 @@ NEEDED = {
     "gate_camp": ("gate_camps",),
     "ferry_adv": ("ferry_adv_mex",),
     "umb_wide": ("umb_wide_mex",),
+    "moon_bombs": ("moon_bombs_mex",),
     "cata": ("cata_air",),
     "cata_air": ("cata_works",),
     "flag_mark": ("mark_mex", "flag_won"),

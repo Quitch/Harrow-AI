@@ -636,6 +636,10 @@ class Fabbers:
             out.append(entry("Umbrella Moon", "HwUmbrella", 986, BASIC + ADVANCED, [
                 [AWAY, enemy_commander("<="), count(GATES, ">=", 1, False), count(UMBRELLAS, "<", p["umb_moon"]), place("HwUmbrella")]],
                              helpers=(1, 3), placement=rules("FromBaseCenter", apart=(UMBRELLAS, 200))))
+        if p["moon_bombs"]:   # an enemy teleporter lives long where the holder of a moon has no bombers
+            out.append(entry("Moon Air Works", "BasicAirFactory", 984, ANY, [
+                [AWAY, enemy_commander("<="), count(GATES, ">=", 1, False), count(AIR_WORKS, "<", 1), count_all(EXTRACTORS, ">=", p["moon_bombs_mex"]), place("BasicAirFactory")]],
+                             helpers=(1, 3), shared="hw-works", placement=rules(buffer=5)))
         if p["umb_rich"] and not p["umb_wide"]:   # a long game brings 20 lasers and a dozen Omegas, and the metal to stop them lies unused
             out.append(entry("Umbrella Rich", "HwUmbrella", 904, ANY, [
                 [HERE, MANY_PLANETS, *spare(p), count(UMBRELLAS, "<", p["umb_rich"]), place("HwUmbrella")]], n=3, helpers=(1, 3),

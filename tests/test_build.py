@@ -417,6 +417,14 @@ class Options(unittest.TestCase):
         self.assertIn(count("Structure & Teleporter", ">=", 1, False), closed["Umbrella Moon"]["build_conditions"][0])
         self.assertLess(closed["Umbrella Moon"]["priority"], closed["Opening Mine"]["priority"])
 
+    def test_bombers_can_guard_a_moon(self):
+        (plain, _), (closed, made) = ([named(part) for part in make(moon_bombs=number, moon_bombs_mex="25")[1:3]] for number in ("0", "8"))
+        self.assertNotIn("Moon Air Works", plain)
+        self.assertIn('"value0": 25', json.dumps(closed["Moon Air Works"]["build_conditions"]))
+        for test in closed["Moon Air Works"], made["Bumblebee Moon"]:
+            self.assertIn(count("Structure & Teleporter", ">=", 1, False), test["build_conditions"][0])
+        self.assertLess(closed["Moon Air Works"]["priority"], closed["Opening Mine"]["priority"])
+
     def test_advanced_fabbers_can_take_the_transports_to_the_enemy(self):
         plain, given = (named(make(flag="3", ferry_air="3", ferry_adv=number)[1]) for number in ("0", "3"))
         self.assertNotIn("Ferry Advanced", plain)
