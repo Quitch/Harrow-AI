@@ -104,6 +104,7 @@ In shb the 13 games that ended before the update stand. Eight others were under 
 - Everything after them is played on 124763: Legion's gate and its counted series, or the Exiles if Legion is parked. The gate is there to say how the counted series will go, so both need the same build.
 - No score from 124761 is put together with one from 124763. That includes a gate: it's 64 games on 124763, or it isn't played.
 - A fitted score from 124761 may not hold on 124763, and the gate is where that would show. It's still played once.
+- By a comparison of the two copies, no file in an AI folder and no map differs. The terrain files lose some lighting values. One unit figure differs: the side guns of the Ares can pitch 45 degrees instead of 15. `server.exe` and three server scripts differ too, so the runner needs the scripts of 124763 (see the slip below).
 
 **Build 124761 is a new start for the counts.** By the developers' notes, an AI now starts where the metal is best within its Commander's reach, a base checks each metal spot against the building that would go there, a spot with the AI's own advanced extractor counts as taken, and units cross only to a planet with a teleporter.
 No unit figure changed. Both sides get those changes, but how much each gains is unknown, so no earlier count is carried over: every faction in a release plays both of its counted series on the build that the release is made for.
