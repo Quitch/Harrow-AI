@@ -272,6 +272,7 @@ the series after m2b at the tag `m2d`. `hounds`, `near_pw`, and `near_fac` are a
 | Harrow's own first buildings on other planets in the same games, and its own land fabbers in transports over water | `gate_ahead` for the works of the engines, and `ferry_air=4` | to be tested |
 | Harrow's own first building on other planets in 28 recorded games with shared starts (2026-12-31): a factory in 41 of 52 landings. Q-Uber's landings in the same games were counted for comparison, 5 of 52 | `gate_ahead` on shared starts too | to be tested |
 | What stood beside the extractors and fabbers that Harrow lost before 330 s in the same games: a single sniper bot of Q-Uber's | nothing so far. Earlier series with patrols and towers brought nothing | - |
+| How much of its time the Commander of each side works, is under way, or stands, in 12 recorded games on separate starts (2026-12-31). Harrow's works 56% of the first five minutes, Q-Uber's 86% | nothing so far. For the improvement rounds: where Harrow's Commander is sent first | - |
 
 The opponents' extractor, factory and fabber counts were also used as yardsticks for the economy.
 
