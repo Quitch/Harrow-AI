@@ -116,7 +116,7 @@ PARAMS = {
     # silo: so many nuclear launchers where the land is won, from silo_mex extractors in all on, for an enemy that lives on another planet
     # guard_all: anti-nukes round the Commander from so many extractors on, or as soon as the enemy has a launcher anywhere. A quiet home has anti_all for that
     # silo_deep: launchers only from so many advanced extractors on, in all, as one asks as many advanced fabbers to help as those need. salvo: no missile is started
-    # before so many launchers stand on the planet. Missiles take the same time, so they are ready together, and an anti-nuke stops only one at a time
+    # before so many launchers stand on the planet. Missiles take the same time, so they are ready together, and an anti-nuke stops four at a time
     # silo_eyes: so many scout satellites once there is a launcher. It fires only at what the AI knows of, and one satellite never stays long where the enemy lives
     # silo_step: two more launchers for so many extractors above silo_mex, five times at most. silo_fort: launchers in the base with the walls and nowhere else (flag)
     # silo_help: so many fabbers help with a missile. Without them those that start together are ready together
@@ -128,8 +128,9 @@ PARAMS = {
     # and the enemy has a launcher. cata: from so many extractors on, Catalysts
     # on a metal planet, whose weapon the AI fires in the same way, and cata_deep advanced ones, as Catalysts take every advanced fabber at home.
     # cata_crew: so many advanced fabbers there
+    # doom_help: an engine or a Catalyst goes before everything else until so many fabbers help with it
     # doom_eyes: scout satellites once either stands, as the AI has to know the target (flag). No launcher is started while either stands or is under way
-    "halley": 0, "halley_crew": 6, "halley_works": 0, "halley_hands": 0, "halley_guard": 0, "cata": 0, "cata_deep": 0, "cata_crew": 0, "doom_eyes": 4,
+    "halley": 0, "halley_crew": 6, "halley_works": 0, "halley_hands": 0, "halley_guard": 0, "cata": 0, "cata_deep": 0, "cata_crew": 0, "doom_help": 4, "doom_eyes": 4,
     # ferry_won: where the land is won, so many land fabbers are kept for the transports, and these go to an enemy's planet too
     # army_top: no more land fighters on a planet from so many on. At the engine's limit of 4,000 mobile units no fabbers or transports are built either
     # won_top: the same where the land is won, as those left idle there cost what launchers and extractors need

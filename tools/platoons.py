@@ -282,7 +282,7 @@ class Platoons:
 
     def probes(self):
         """Debug entries that never form. Each logs what this AI has on each planet: a letter and "at least" a number."""
-        if not self.p["probe"]:
+        if self.p["probe"] not in (1, 2):
             return []
         steps = (
             ("X", EXTRACTORS, (1, 4, 8, 12, 16, 24, 32)), ("F", FABBERS, (1, 2, 4, 8)), ("W", WORKS, (1, 2, 4, 8, 16)), ("N", self.army, (1, 10, 40, 100)),

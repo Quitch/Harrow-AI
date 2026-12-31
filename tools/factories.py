@@ -1,7 +1,7 @@
 """What the factories build"""
 from conditions import (
     AIR_FABBERS, AIR_FABBERS_2, AWAY, BEAMS, BOMBERS, CATALYSTS, DEEP_EXTRACTORS, ENEMY_HERE, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, HEAVY_WORKS, HERE, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, ONE_PLANET,
-    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, PADS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, SILOS, SKY_TITANS, UNREACHED_SPOT, WARSHIPS, always, awake, calm_start, count, count_all, elsewhere, here, enemy_ratio, entry, ferry_crew, engine_crews, launch_site, quiet, ratio, ruled, sailing, sailing_time, seen, spare, weapon_site, yes)
+    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, PADS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, SILOS, SKY_TITANS, UNREACHED_SPOT, WARSHIPS, always, awake, calm_start, check, count, count_all, elsewhere, here, enemy_ratio, entry, ferry_crew, engine_crews, launch_site, quiet, ratio, ruled, sailing, sailing_time, seen, spare, unmet, weapon_site, yes)
 
 BOT, TANK, AIR, SHIP = ["BasicBotFactory"], ["BasicVehicleFactory"], ["BasicAirFactory"], ["BasicNavalFactory"]
 TANK_2, BOT_2, AIR_2, SHIP_2 = ["HwVehicleWorks2"], ["HwBotWorks2"], ["HwAirWorks2"], ["HwNavalWorks2"]
@@ -54,8 +54,18 @@ class Factories:
     def entries(self):
         """Order matters only between entries of the same priority"""
         parts = (self.land_hands, self.air_hands, self.sea_hands, self.land_units, self.air_units, self.sea_units, self.heavy_hands, self.heavy_units,
-                 self.orbital, self.volley, self.missiles)
+                 self.orbital, self.volley, self.missiles, self.probes)
         return [e for part in parts for e in part()]
+
+    def probes(self):
+        """probe=3: debug entries that never pass. A factory's list is read whatever the state of its base, so they log that state and what threatens the base"""
+        if self.p["probe"] != 3:
+            return []
+        steps = {"AntiSurface": (0, 50, 200, 800, 3000), "Air": (0, 200), "Orbital": (0, 200), "Land": (0, 200), "AntiOrbital": (0,), "AntiAir": (0,)}
+        found = [("Status", yes("BaseThreatened", value0=9001))]
+        found += [("%s%d" % (kind, n), check("BaseThreat", string0=kind, compare0=">", value0=n + 0.01)) for kind, numbers in steps.items() for n in numbers]
+        return [make("Probe Base %s %s" % (kind, tag), key, 3000, builders, [unmet(dict(test, value1=9000 + n))])
+                for n, (kind, key, builders) in enumerate((("Bot", "HwBotFab", BOT + BOT_2), ("Tank", "HwTankFab", TANK + TANK_2), ("Air", "HwAirFab", AIR + AIR_2))) for tag, test in found]
 
     # --- fabbers
 

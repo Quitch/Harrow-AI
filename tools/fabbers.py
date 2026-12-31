@@ -3,7 +3,7 @@ from conditions import (
     ADVANCED_SPOT, AIR_WORKS, AIR_WORKS_2, AWAY, BEAMS, BOMBERS, BOT_WORKS, BOT_WORKS_2, CANNONS, CATALYSTS, ENEMY_HERE, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAGS, FLAK, FREE_BODY,
     FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, HEAVY_WORKS, HERE, HOME_ARMY, HOME_BASE, JIGS, LAND, LAND_WORKS, MANY_PLANETS, MARKS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
     NO_LAND, NO_METAL_SPOT, NO_ORBITAL_FABBER_THERE, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SAFE_PLANET, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS,
-    SHIPS, SILOS, SKY_TITANS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, calm_start, check, count, count_all, elsewhere, enemy_commander, enemy_ratio, energy_banked, energy_below, entry, ferry_crew, here, in_base, in_transit, launch_site, metal_banked, place, pool, quiet, raiders_near, ratio, ruled, rules, sailing, sailing_time, seen, spare, value, weapon_site, yes)
+    SHIPS, SILOS, SKY_TITANS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, calm_start, check, count, count_all, elsewhere, enemy_commander, enemy_ratio, energy_banked, energy_below, entry, ferry_crew, here, in_base, in_transit, launch_site, metal_banked, place, pool, quiet, raiders_near, ratio, ruled, rules, sailing, sailing_time, seen, spare, unmet, value, weapon_site, yes)
 
 COMMANDER, BASIC, ADVANCED = ["HwCommander"], ["HwFabs"], ["HwFabs2"]
 ANY = COMMANDER + BASIC + ADVANCED
@@ -34,7 +34,7 @@ class Fabbers:
         """Order matters only between entries of the same priority"""
         parts = (self.opening, self.blue_opening, self.power, self.metal, self.works, self.late_works, self.sea_answer, self.wet_works,
                  self.diver_works, self.heavy_works, self.shore_works, self.won_works, self.engines, self.swim_works, self.space, self.grid, self.shields,
-                 self.eyes_and_towers, self.lend_a_hand)
+                 self.eyes_and_towers, self.lend_a_hand, self.probes)
         entries = [e for part in parts for e in part()]
         return self.tethered(entries) if self.p["com_stay"] else entries
 
@@ -356,7 +356,7 @@ class Fabbers:
         """Planet engines and Catalysts. The AI fires both by itself, at the planet where the enemy's Commander and economy are worth most, and waits only while its own
         Commander is there"""
         p = self.p
-        helpers, far = (4, 30), elsewhere(p)
+        helpers, far = (p["doom_help"], 30), elsewhere(p)
         out = []
         if p["halley"]:
             sites = [site + [far] + [count_all(EXTRACTORS, ">=", p["halley"])] for site in launch_site()]
@@ -645,6 +645,18 @@ class Fabbers:
                 [*sign, count(UMBRELLAS, "<", 4), place("HwUmbrella")] for sign in self.from_orbit(ORBITAL_FLEET)], helpers=(0, 2),
                   placement=rules(apart=(UMBRELLAS, 60))),
         ]
+
+    def probes(self):
+        """probe=3: debug entries that never pass. Each logs whether a fabber's base came up for it: without a footprint, with a small one, and with those of the engine's way"""
+        if self.p["probe"] != 3:
+            return []
+        out = [entry("Probe Asked", None, 3000, ["HwFabs", "HwFabs2"], [unmet(yes("BaseThreatened", value0=9002))], task="BuilderAssist"),
+               entry("Probe Wall", "HwFlag", 3000, ["HwFabs", "HwFabs2"], [unmet(yes("BaseThreatened", value0=9003))], placement=rules(buffer=1))][:2 if self.p["flag"] else 1]
+        for n, buffer in enumerate((0, 1, 3)):
+            for m, (kind, key, builders) in enumerate((("Tank", "HwVehicleWorks2", ["HwTankFab"]), ("Bot", "HwBotWorks2", ["HwBotFab"]), ("Air", "HwAirWorks2", ["HwAirFab"]), ("Engine", "HwEngine", ADVANCED))[:4 if self.p["halley"] else 3]):
+                out += [entry("Probe Room %s%d" % (kind, buffer), key, 3000, builders, [unmet(yes("BaseThreatened", value0=9010 + 10 * n + m))], placement=rules(buffer=buffer)),
+                        entry("Probe Place %s%d" % (kind, buffer), key, 3000, builders, [unmet(dict(place(key), value0=9110 + 10 * n + m))], placement=rules(buffer=buffer))]
+        return out
 
     def lend_a_hand(self):
         p = self.p

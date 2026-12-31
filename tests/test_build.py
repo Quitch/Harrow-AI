@@ -357,6 +357,23 @@ class Options(unittest.TestCase):
             for needed in (yes("PlanetCanBeUsedAsKineticWeapon"), no("HaveThrustToMovePlanet"), count_all(EXTRACTORS, ">=", 20), count(FABBERS, "<", 14)):
                 self.assertIn(needed, tests)
 
+    def test_more_fabbers_can_be_asked_for_engines_and_catalysts(self):
+        for asked, least in (({}, 4), ({"doom_help": "12"}, 12)):
+            made = named(make(flag="3", halley="40", halley_works="20", cata="50", **asked)[1])
+            self.assertEqual({made[name]["min_num_assisters"] for name in ("Engine", "Engine Works Tank", "Catalyst")}, {least})
+
+    def test_the_probes_of_a_moon_never_pass(self):
+        def probes(entries):
+            return [e for name, e in named(entries).items() if name.startswith("Probe ")]
+        never = {"test_type": "PlanetCount", "compare0": ">=", "value0": 50000}
+        _, fabbers, factories, platoons, _ = make(probe="3", flag="3", halley="40")
+        self.assertTrue(probes(fabbers) and probes(factories))
+        self.assertFalse(probes(platoons))
+        logged = [tests[0] for e in probes(fabbers) + probes(factories) for tests in e["build_conditions"]]
+        self.assertEqual(len({json.dumps(test, sort_keys=True) for test in logged}), len(logged))   # one that is like another logs nothing
+        self.assertTrue(all(tests[1] == never and tests[0]["debug"] for e in probes(fabbers) + probes(factories) for tests in e["build_conditions"]))
+        self.assertFalse(probes(make()[1]) + probes(make()[2]))
+
     def test_more_launchers_with_a_larger_economy(self):
         many = named(make(silo="2", silo_mex="60", silo_step="40", quiet="0")[1])["Silo"]["build_conditions"]
         self.assertEqual([t["value0"] for tests in many for t in tests if t.get("unit_type_string0") == EXTRACTORS], [60, 100, 140, 180, 220, 260])

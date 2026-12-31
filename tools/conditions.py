@@ -124,6 +124,11 @@ def sailing(share, ratio_from):
     return [[count(WARSHIPS, "<", 6)], [count(LAND_WORKS, "<", 2)], [ratio(WARSHIPS, HOME_ARMY, "<", share)], [enemy_ratio(">", ratio_from, "Naval", "Naval")]]
 
 
+def unmet(test):
+    """A group that logs its first test and never passes. A test identical to a real one shares its result and logs nothing, so give it a value that no real one has."""
+    return [dict(test, debug=True), value("PlanetCount", ">=", 50000)]
+
+
 def always():
     return count("Commander", ">=", 0)
 
