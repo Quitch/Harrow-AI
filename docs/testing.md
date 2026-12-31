@@ -3720,6 +3720,23 @@ It's a screen, read by the chance to win that the state at ten minutes gives. A 
 
 It's read as op19 was. The two changes of its base play whole games on both kinds of start whatever it says.
 
+**Reading of op20** (256 games, none void, 2026-12-31). The state at ten minutes gives a 47% chance to win on average, against 40% in op19, whose best two changes are in this base.
+
+| Change | Chance, ±3.2% | In standard errors | By the rule |
+|---|---|---|---|
+| `late` | +7.2% | +2.3 | whole games |
+| `more` | +4.6% | +1.4 | out |
+| `wing` | +1.5% | +0.5 | out |
+| `ahead` | +0.5% | +0.2 | whole games in any case |
+| `mine` | -1.6% | -0.5 | out |
+| `tower` | -2.3% | -0.7 | out |
+| `vfab` | -2.6% | -0.8 | out |
+| `air` | -2.8% | -0.9 | out |
+
+- **A later launcher pays** on five of the eight maps: Hemlock +23%, Basilica +21%, Duelist System +14%, Experiencia +7%, Scarred Sands +2%. On EVAK, EVAK-TWO, and Roc it's -3 to -4%. It's the other side of the loss in op19, where a sooner one cost 15%.
+- `tower` had +1.2 standard errors in op19 and has -0.7 here: together nothing.
+- `ahead` had -0.7 in op19 and has +0.2 here. It costs the opening nothing that can be seen, with an orbital fabber or without.
+
 **A transport with a land fabber shuts Piratical's two free planets to its own side** (2026-12-31). In the recording of `tg12` there Harrow sent its first two transports, each with a vehicle fabber, to planets 2 and 3 at 339 and 360 s. Both stopped over water, and stood there to the end at 1,754 s. No other trip went to these planets, Harrow stayed at 31 extractors at 900 s against 57, and lost.
 In 70 recorded games none of 1,984 air fabbers hung on another planet for 90 s or more. Of the land fabbers these did:
 
