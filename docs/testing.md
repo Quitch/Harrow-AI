@@ -3599,15 +3599,18 @@ On Pax this still left half of the planet open (45 Umbrellas at 1,500 s, 51%), a
 | `tg12` | Piratical | lost, 1,760 s | transports shut both free planets, see below |
 | `tg12` | Gaf | undecided | |
 | `tg14` | Zaphod | lost, 1,702 s | one air fabber of Q-Uber's began 18 teleporters on Harrow's home, and 188 units came through one of them |
+| `tg14` | Zaphod, other seat | undecided at 1,904 s | 94 extractors against 74, one of two engines nearly done |
 | `tg14` | Monday Night | lost, 1,646 s | 47 extractors at 938 s against 103: Harrow's landings on all three free planets began with an advanced factory |
 | `tg14` | Piratical | lost, 1,041 s | a missile from a launcher begun at 703 s. Harrow's first anti-nuke was begun at 893 s |
 
-Four things to change came out of these games:
+Five things to change came out of these games:
 
-- **An advanced factory was the first building on a new planet,** in 11 landings of 9 versions, 149 recordings searched. It's the works for engines or Catalysts: the room for a factory is known sooner than the room for a teleporter. A lone air fabber needs eight minutes for it. On Monday Night one of them worked on it from 500 to 1,050 s, beside four free metal spots. With `gate_ahead=1` these works now wait for a finished teleporter too.
+- **An advanced factory was the first building on a new planet,** in 11 landings of 149 recorded games. It's the works for engines or Catalysts: the room for a factory is known sooner than the room for a teleporter. A lone air fabber needs eight minutes for it. On Monday Night one of them worked on it from 500 to 1,050 s, beside four free metal spots. With `gate_ahead=1` these works now wait for a finished teleporter too.
 - **A lone air fabber goes on for as long as it lives.** In 26 recorded games Q-Uber's air fabbers came to Harrow's home 25 times. Half of them lived 108 s or less. The 11 that lived over 150 s began 119 of the 187 teleporters that Q-Uber began there. Harrow had two or three fighters at home. Its own air fabbers live 26 s on Q-Uber's home. `quiet_kites=N` keeps N fighters at a home without the enemy.
 - **Bombers destroy teleporters on free planets.** Of 134 that Harrow began there on separate starts before 900 s, 106 fell in that time: land units were beside 57 of them, and bombers over 21. After 500 s, with enemy bombers on the planet, 24% of Harrow's and Q-Uber's teleporters stood for 100 s without anything against aircraft beside them, and 8 of 10 with it. On Zaphod three bombers kept Harrow's air fabber from finishing a teleporter for ten minutes. `gate_flak=N` builds N anti-air towers (225 metal) beside the teleporter, and the first of them before the teleporter where enemy aircraft are known.
 - **`ferry_land=0` doesn't keep land fabbers off the transports.** `ferry_air=3` lets them board where the enemy was seen on the home planet, and before the walls stand a single fabber of his that lands there is enough. With `ferry_air=4` they wait for the storage that marks a shared home (`flag_mark`).
+
+- **Many fabbers leave their landing place before they build anything.** In 70 recorded games with separate starts, 832 of Harrow's fabbers landed on the enemy's home. 375 never worked on anything. 162 of those lived for 20 s or more and travelled 354 at the median, measured along the ground. 80 of the 233 first teleporters stood 300 or more from the landing place. For Q-Uber it's 53 of 252. The item sorted the bases from the main one and drew the site towards it, and a new base has no known room for the first seconds. An advanced fabber finishes a teleporter in 11 to 19 s, so the walk decides. With `gate_near=1` the item takes the base nearest to the fabber, and only a base with a fabber in it.
 
 One idea was wrong. An enemy transport that hangs over Harrow's home could have held the army and the bombers there, because its fabber counts as a threat to the base. But 220 enemy teleporters begun on such a home lived as long as 305 begun on others (10 and 20 s at the median, 6% and 7% of them over 120 s).
 

@@ -476,7 +476,7 @@ class Fabbers:
         crew = ["HwOrbFabs"]
         return [
             entry("Jig", "HwJig", 940, crew, [[GAS_GIANT, count(JIGS, "<", p["gas"]), place("HwJig")]], placement=rules(buffer=2)),
-            entry("Orbit Gate", "HwGate", 1007, crew, [[SOLID, AWAY, count(GATES, "<", 1), place("HwGate")]], placement=rules(buffer=4)),
+            entry("Orbit Gate", "HwGate", 1007, crew, [[SOLID, AWAY, count(GATES, "<", 1), place("HwGate")]], **self.gate_site()),
             *([entry("Orbit Mine", "BasicMetalExtractor", 1005, crew, [[METAL_SPOT, AWAY, count(EXTRACTORS, "<", p["orb_mine"])]], sort="FromBuilder",
                      placement=rules("FromBaseCenter", 0))] if p["orb_mine"] else []),
             entry("Orbit Trip", None, 900, crew, [[SOLID, FREE_BODY] + may for may in (
@@ -549,12 +549,16 @@ class Fabbers:
                            place("OrbitalLauncher")])
         return entry("Pad", "OrbitalLauncher", p["pad_pri"], ANY, groups, helpers=(0, 4), placement=rules(buffer=4))
 
+    def gate_site(self):
+        return {"sort": "FromBuilder", "placement": rules("FromBaseCenter", buffer=4)} if self.p["gate_near"] else {"placement": rules(buffer=4)}
+
     def gates(self):
         p = self.p
         out = []
+        beside = [in_base("Fabber & Mobile", ">=", 1)] if p["gate_near"] else []   # a new base has no known room for seconds, and the fabber left for an old one
         if p["gate_first"]:   # the army can't follow before there is one, and the enemy finds a new base within minutes
-            out.append(entry("Gate First", "HwGate", 1006, ANY, [[AWAY, count(GATES, "<", 1), place("HwGate")]], helpers=(0, p["gate_help"] - 1),
-                             placement=rules(buffer=4)))
+            out.append(entry("Gate First", "HwGate", 1006, ANY, [[AWAY, count(GATES, "<", 1), place("HwGate")] + beside], helpers=(0, p["gate_help"] - 1),
+                             **self.gate_site()))
         if p["gate_flak"]:   # three bombers keep a lone fabber from ever finishing a teleporter, and a tower for a quarter of its metal shoots them down
             new = [AWAY, enemy_commander("<=")]
             out += [entry("Gate Flak First", "HwFlakTower", 1007, BASIC + ADVANCED, [new + [check("PlanetThreat", string0="Air", compare0=">", value0=0), count(FLAK, "<", 1), place("HwFlakTower")]],

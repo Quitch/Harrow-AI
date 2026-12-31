@@ -451,6 +451,15 @@ class Options(unittest.TestCase):
         self.assertIn(count("Structure & AirDefense", "<", 2), later["build_conditions"][0])
         self.assertNotIn("HwCommander", first["builders"] + later["builders"])
 
+    def test_the_first_teleporter_can_go_up_beside_its_builder(self):
+        plain, given = (named(make(gate_near=number)[1]) for number in ("0", "1"))
+        here = {"test_type": "UnitCountInBase", "unit_type_string0": "Fabber & Mobile", "compare0": ">=", "value0": 1}
+        for name in ("Gate First", "Orbit Gate"):
+            self.assertEqual((plain[name]["base_sort"], given[name]["base_sort"]), ("FromMainBase", "FromBuilder"), name)
+            self.assertEqual(given[name]["placement_rules"]["placement_type"], "FromBaseCenter", name)
+        self.assertIn(here, given["Gate First"]["build_conditions"][0])
+        self.assertNotIn(here, plain["Gate First"]["build_conditions"][0])
+
     def test_fighters_can_guard_a_quiet_home(self):
         plain, given = (named(make(quiet_kites=number)[2]) for number in ("0", "8"))
         self.assertNotIn("Hummingbird Guard", plain)
