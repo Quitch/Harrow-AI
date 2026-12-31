@@ -3586,6 +3586,40 @@ The first version had two faults that recorded games showed. It counted 14 in al
 
 By map, won, undecided, and lost: Roc 12, 1, 3; Hemlock 11, 2, 3; EVAK 11, 2, 3; Scarred Sands 10, 1, 5; Experiencia 9, 4, 3; Duelist System 9, 2, 5; Basilica 5, 2, 9; EVAK-TWO 5, 2, 9. EVAK-TWO is Harrow's weakest shared start in both series, 8.5 points of 32. There it has made 27.1 thousand metal of units and buildings by 450 s, and Q-Uber 34.1. On the other seven maps it's 31.8 and 33.1.
 
+**On shared starts Harrow's teleporters come 100 s late, by its own order of building** (28 recorded games with shared starts, versions up to `lb15`, read 2026-12-31). A side's first fabber on another planet began with this:
+
+| Side | Landings | Factory first | Teleporter first | Teleporter begun after landing |
+|---|---|---|---|---|
+| Harrow | 51 | 41 | 2 | 86 s for ground fabbers, 108 s for air fabbers |
+| Q-Uber | 53 | 5 | 38 | 11 to 22 s |
+
+The reason is the one found on separate starts: the room for a basic factory is worked out before the room for a teleporter. On EVAK-TWO and Basilica, where Harrow scores least, Q-Uber then holds one of the two other planets, with 23 to 34 thousand metal of buildings against 0 to 18 at 900 s in six of nine games. `gate_ahead=1` puts the teleporter first here too.
+
+Before 330 s one sniper bot, for 150 metal, killed 45 of Harrow's extractors and 22 of its ground fabbers in these 28 games. It walks from extractor to extractor while Harrow's army of about 17 stands 300 to 800 away. Q-Uber lost 8 extractors and no ground fabber. Patrols, lone raiders, and towers were tried in earlier series and brought nothing.
+
+**Series op3: Legion's opening on shared starts, written before its first game** (2026-12-31). The eight maps of `space`, 256 games to 640 s, 16 changes, each on in half of the 32 versions. The base is `lb18a` with `rest_out=1` and the changes of cw1.
+
+| Change | Settings |
+|---|---|
+| `ahead` | `gate_ahead=1` |
+| `pad` | `pad_soon=4 pad_sf=1` |
+| `orb` | `orb_lead=2 orb_mine=6` |
+| `boats` | `ferry=2` |
+| `few` | `fab_early=3 fab_free=3 fab_max=6` |
+| `vfab` | `vfab=1` |
+| `bank` | `bank=0.15 bank_n=2` |
+| `sting` | `sting=8` |
+| `tower` | `tower=0.1` |
+| `lend` | `lend=0.3` |
+| `fac` | `fac_per_mex=0.35 fac_alone=0.5` |
+| `mines` | `mine_pri=872` |
+| `radar` | `radar_mex=99` |
+| `land` | `ferry_land=30` |
+| `air` | `air_fab=3` |
+| `power` | `pw_mex=0.55` |
+
+It's a screen, read by the chance to win that the state at ten minutes gives. A change that is 1.5 standard errors or more above zero plays whole games on shared starts next, and nothing goes into a version from this series alone. `ahead`, `bank`, and `sting` play whole games in any case. A change of the opening that passes there also needs a look at separate starts, because the opening is the same for both.
+
 ### Networks of Harrow's own
 
 The game asks a neural network when a group of land units, bombers, or fighters may attack, when it turns back, and what it goes for. A tree without a `neural_networks` folder gets the game's own three. `net=1` gives Harrow three of its own ([nets.py](../tools/nets.py)). They aren't trained: each is one comparison, how strong a group is
