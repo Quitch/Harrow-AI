@@ -282,6 +282,10 @@ class Platoons:
 
     def probes(self):
         """Debug entries that never form. Each logs what this AI has on each planet: a letter and "at least" a number."""
+        if self.p["probe"] == 3:   # what the pool holds
+            pools = (("Bomb", self.bombers, (1, 2, 4, 6, 10, 20)), ("Army", self.army, (1, 10, 40, 100, 200)), ("Kite", self.fighters, (1, 4)))
+            return [dict(form("Probe Pool %s%d" % (tag, n), "HarrowHorde", 10000, "LandAttack", [[dict(pool(types, ">=", n - 0.01), debug=True), value("PlanetCount", ">=", 50000)]]), debug=True)
+                    for tag, types, numbers in pools for n in numbers]
         if self.p["probe"] not in (1, 2):
             return []
         steps = (

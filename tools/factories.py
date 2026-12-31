@@ -1,6 +1,6 @@
 """What the factories build"""
 from conditions import (
-    AIR_FABBERS, AIR_FABBERS_2, AWAY, BEAMS, BOMBERS, CATALYSTS, DEEP_EXTRACTORS, ENEMY_HERE, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, GATES, HEAVY_WORKS, HERE, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, ONE_PLANET,
+    AIR_FABBERS, AIR_FABBERS_2, AWAY, BEAMS, BOMBERS, CATALYSTS, DEEP_EXTRACTORS, ENEMY_HERE, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, GATES, HEAVY_WORKS, HERE, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, MARKS, ONE_PLANET,
     NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, PADS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, SILOS, SKY_TITANS, UNREACHED_SPOT, WARSHIPS, always, awake, calm_start, check, count, count_all, elsewhere, enemy_commander, here, enemy_ratio, entry, ferry_crew, engine_crews, launch_site, quiet, ratio, ruled, sailing, sailing_time, seen, spare, unmet, weapon_site, weapon_wings, yes)
 
 BOT, TANK, AIR, SHIP = ["BasicBotFactory"], ["BasicVehicleFactory"], ["BasicAirFactory"], ["BasicNavalFactory"]
@@ -100,7 +100,7 @@ class Factories:
     def air_hands(self):
         p = self.p
         need = [FREE_PLANET, count(PADS, ">=", 1), count(AIR_FABBERS, "<", 2)]
-        when = [[alone] for alone in calm_start(p)] if p["ferry_air"] == 3 else [[]]
+        when = [[count_all(MARKS, "<", 1, True)]] if p["ferry_air"] == 4 and p["flag_mark"] else [[alone] for alone in calm_start(p)] if p["ferry_air"] in (3, 4) else [[]]
         crew = [make("Air Hands Crew", "HwAirFab", 506, AIR, [need + more for more in when], n=1)] if p["ferry"] and p["ferry_air"] else []
         return crew + [
             make("Air Hands", "HwAirFab", 500, AIR, self.dry_or_few([
@@ -216,6 +216,9 @@ class Factories:
         most = p["hold_bombs"] or p["quiet_bombs"]
         out = [make("Bumblebee Moon", "HwBumblebee", 416, AIR, [
             [AWAY, enemy_commander("<="), count(GATES, ">=", 1, False), count(BOMBERS, "<", p["moon_bombs"])]])] if p["moon_bombs"] else []
+        if p["quiet_kites"]:   # its lone air fabber lives for minutes where nothing but a few towers can shoot at it
+            out.append(make("Hummingbird Guard", "HwHummingbird", 417, AIR, [
+                [MANY_PLANETS, elsewhere(p), count(EXTRACTORS, ">=", p["quiet_mex"] or 6), count(FIGHTERS, "<", p["quiet_kites"])]]))
         return out + ([make("Bumblebee Guard", "HwBumblebee", 415, AIR, [
             [MANY_PLANETS, elsewhere(p), count(EXTRACTORS, ">=", p["quiet_mex"] or 6), count(BOMBERS, "<", most)]])] if most else [])
 

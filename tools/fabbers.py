@@ -370,6 +370,8 @@ class Fabbers:
                 out += [entry("Engine Hands Works " + kind.capitalize(), FACTORY[kind], 1007, BASIC, [site + [far, count(WORKS, "<", 1, False), place(FACTORY[kind]), dict(place("HwEngine"), value0=20)] for site in launch_site()],
                               shared="hw-engine-hands", helpers=(0, 3), placement=rules(buffer=1)) for kind in (("air", "tank") if p["ferry_air"] else ("tank", "bot"))]
                 early = [site + [count(FABBERS, ">=", min(p["halley_first"], p["halley_hands"]), False)] for site in early]
+            if p["gate_ahead"]:   # a single basic fabber that has just landed would spend nine minutes on it
+                early = [site + [count(GATES, ">=", 1, False)] for site in early]
             engine_too = [dict(place("HwEngine"), value0=10)] if p["halley_first"] else []
             for buffer in (3, 0, 1, 2, 5)[:1 + p["doom_fits"]]:   # the same test for another clearance would share its result, so each has a value of its own
                 name, room = (" Fit %d" % buffer, {"value0": buffer + 1}) if buffer != 3 else ("", {})
@@ -383,7 +385,8 @@ class Fabbers:
                                  helpers=helpers, placement=rules(near=(ENGINES, 100), buffer=3)))
         if p["cata"]:   # five of them cost more than the engines of most planets
             if p["cata_air"]:
-                out.append(entry("Catalyst Works", "HwAirWorks2", 1004, ["HwAirFab"], [weapon_wings(p) + [count(AIR_WORKS_2, "<", 1), place("HwAirWorks2")]], shared="hw-engine-works",
+                held = [count(GATES, ">=", 1, False)] if p["gate_ahead"] else []
+                out.append(entry("Catalyst Works", "HwAirWorks2", 1004, ["HwAirFab"], [weapon_wings(p) + held + [count(AIR_WORKS_2, "<", 1), place("HwAirWorks2")]], shared="hw-engine-works",
                                  helpers=helpers, placement=rules(buffer=3)))
             out.append(entry("Catalyst", "ControlModule", 1003, ADVANCED, [
                 [yes("CanFindControlPointToBuild"), *weapon_site(p)]], helpers=helpers))
@@ -443,8 +446,9 @@ class Fabbers:
         if p["gate_crew"]:   # a transport under way to the enemy's planet holds it, and an orbital fabber raises a teleporter there three times as fast
             trips = [trip + may for trip in trips for may in ([here(p)], [count(ORBITAL_FABBERS, "<", 1)])]
         def boats(name, trips, task):
-            """ferry_air=3: air fabbers where no enemy has been seen on this planet, or one lives elsewhere for sure, and land fabbers in time where the home is shared"""
-            if p["ferry_air"] != 3:
+            """ferry_air=3: air fabbers where no enemy has been seen on this planet, or one lives elsewhere for sure, and land fabbers in time where the home is shared.
+            4: land fabbers only where the mark of a shared home stands"""
+            if p["ferry_air"] not in (3, 4):
                 return [entry(name, None, 1000, crew, sailing_time(p, trips), n=p["ferry"], task=task)]
             shared = "hw-" + name.lower().replace(" ", "-")
             extra = []
@@ -452,9 +456,10 @@ class Fabbers:
                 adv = [count(FABBERS_2, ">=", p["ferry_adv"], False), pool(FERRIES, ">=", 1)]
                 extra = [] if "Safe" in task else [entry(name + " Advanced", None, 1008, ["HwTankFab2", "HwBotFab2", "HwAirFab2"], sailing_time(p, [[HERE, elsewhere(p), FREE_PLANET, count_all(EXTRACTORS, ">=", p["ferry_adv_mex"] or p["ferry_safe"])] + adv]), n=p["ferry"], shared=shared, task=task)]
                 trips = [trip + may for trip in trips for may in ([here(p)], [count_all(FABBERS_2, "<", p["ferry_adv"], False)])]
-            land = [[ENEMY_HERE, here(p)]] + ([[count_all(EXTRACTORS, "<", p["ferry_land"])]] if p["ferry_land"] else [])   # the first trips go to planets with metal
+            marked = p["ferry_air"] == 4 and p["flag_mark"]
+            land = [[count_all(MARKS, ">=", 1, True)] if marked else [ENEMY_HERE, here(p)]] + ([[count_all(EXTRACTORS, "<", p["ferry_land"])]] if p["ferry_land"] else [])   # the first trips go to planets with metal
             return [*extra, entry(name, None, 1000, crew, sailing_time(p, [trip + when for trip in trips for when in land]), n=p["ferry"], shared=shared, task=task),
-                    entry(name + " Air", None, 1000, ["HwAirFab"], sailing_time(p, [trip + [alone] for trip in trips for alone in calm_start(p)]), n=p["ferry"], shared=shared, task=task)]
+                    entry(name + " Air", None, 1000, ["HwAirFab"], sailing_time(p, [trip + [alone] for trip in trips for alone in ([count_all(MARKS, "<", 1, True)] if marked else calm_start(p))]), n=p["ferry"], shared=shared, task=task)]
         out = boats("Ferry", trips, "TransportToPlanet")
         if p["beach"]:
             out.append(entry("Beach", None, 1001, ["HwAirFab2"], sailing_time(p, [self.ruling + [FREE_PLANET, pool(FERRIES, ">=", 1)]]), n=p["beach"], task="TransportToPlanet"))
@@ -550,6 +555,12 @@ class Fabbers:
         if p["gate_first"]:   # the army can't follow before there is one, and the enemy finds a new base within minutes
             out.append(entry("Gate First", "HwGate", 1006, ANY, [[AWAY, count(GATES, "<", 1), place("HwGate")]], helpers=(0, p["gate_help"] - 1),
                              placement=rules(buffer=4)))
+        if p["gate_flak"]:   # three bombers keep a lone fabber from ever finishing a teleporter, and a tower for a quarter of its metal shoots them down
+            new = [AWAY, enemy_commander("<=")]
+            out += [entry("Gate Flak First", "HwFlakTower", 1007, BASIC + ADVANCED, [new + [check("PlanetThreat", string0="Air", compare0=">", value0=0), count(FLAK, "<", 1), place("HwFlakTower")]],
+                          helpers=(0, 2), shared="hw-gate-flak", sort="FromBuilder", placement=rules("FromBaseCenter")),
+                    entry("Gate Flak", "HwFlakTower", 1005, BASIC + ADVANCED, [new + [count(GATES, ">=", 1), count(FLAK, "<", p["gate_flak"]), place("HwFlakTower")]],
+                          helpers=(0, 2), shared="hw-gate-flak", placement=rules("FromBaseCenter", near=(GATES, 50), apart=(FLAK, 20)))]
         if p["gate_crew"]:
             out.append(entry("Gate Trip", None, 1002, ["HwOrbFabs"], [[SOLID, HELD, elsewhere(p), FREE_PLANET, NO_ORBITAL_FABBER_THERE, in_transit(ORBITAL_FABBERS, "<", 1)]],
                              task="OrbitalFabberMoveToPlanet"))

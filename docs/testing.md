@@ -3591,6 +3591,26 @@ On Pax this still left half of the planet open (45 Umbrellas at 1,500 s, 51%), a
 - With `gate_camp` a quarter of the home army stands within 160 of a teleporter, against 235 to 367 before.
 - `quiet_bombs=30` (14 before) is due for whole games. One reading spoke against it: `quiet_bombs=28` had -1.9% for the base game. In the recordings a gate on a home with fewer than 8 bombers stood for 107 s at the median, and with more than 24 for 31 s.
 
+**Recordings of `tg12` and `tg14`** (2026-12-31, up to 1,900 s). `tg12` has all of the above but `umb_wide`. `tg14` also has `orb_lead=2 orb_mine=6 sting=8 moon_bombs=8 ferry_land=0`.
+
+| Version | Map | Result | What came of it |
+|---|---|---|---|
+| `tg12` | Pax | won, 1,876 s | five Catalysts on the metal planet |
+| `tg12` | Piratical | lost, 1,760 s | transports shut both free planets, see below |
+| `tg12` | Gaf | undecided | |
+| `tg14` | Zaphod | lost, 1,702 s | one air fabber of Q-Uber's began 18 teleporters on Harrow's home, and 188 units came through one of them |
+| `tg14` | Monday Night | lost, 1,646 s | 47 extractors at 938 s against 103: Harrow's landings on all three free planets began with an advanced factory |
+| `tg14` | Piratical | lost, 1,041 s | a missile from a launcher begun at 703 s. Harrow's first anti-nuke was begun at 893 s |
+
+Four things to change came out of these games:
+
+- **An advanced factory was the first building on a new planet,** in 11 landings of 9 versions, 149 recordings searched. It's the works for engines or Catalysts: the room for a factory is known sooner than the room for a teleporter. A lone air fabber needs eight minutes for it. On Monday Night one of them worked on it from 500 to 1,050 s, beside four free metal spots. With `gate_ahead=1` these works now wait for a finished teleporter too.
+- **A lone air fabber goes on for as long as it lives.** In 26 recorded games Q-Uber's air fabbers came to Harrow's home 25 times. Half of them lived 108 s or less. The 11 that lived over 150 s began 119 of the 187 teleporters that Q-Uber began there. Harrow had two or three fighters at home. Its own air fabbers live 26 s on Q-Uber's home. `quiet_kites=N` keeps N fighters at a home without the enemy.
+- **Bombers destroy teleporters on free planets.** Of 134 that Harrow began there on separate starts before 900 s, 106 fell in that time: land units were beside 57 of them, and bombers over 21. After 500 s, with enemy bombers on the planet, 24% of Harrow's and Q-Uber's teleporters stood for 100 s without anything against aircraft beside them, and 8 of 10 with it. On Zaphod three bombers kept Harrow's air fabber from finishing a teleporter for ten minutes. `gate_flak=N` builds N anti-air towers (225 metal) beside the teleporter, and the first of them before the teleporter where enemy aircraft are known.
+- **`ferry_land=0` doesn't keep land fabbers off the transports.** `ferry_air=3` lets them board where the enemy was seen on the home planet, and before the walls stand a single fabber of his that lands there is enough. With `ferry_air=4` they wait for the storage that marks a shared home (`flag_mark`).
+
+One idea was wrong. An enemy transport that hangs over Harrow's home could have held the army and the bombers there, because its fabber counts as a threat to the base. But 220 enemy teleporters begun on such a home lived as long as 305 begun on others (10 and 20 s at the median, 6% and 7% of them over 120 s).
+
 **Where the first trips go** (37 recorded games on seven maps, up to 600 s, 2026-12-31). On Zaphod, Gaf, Annihilator, and Piratical, 26 of Harrow's 27 first trips went to the enemy's home, though a free planet was there on three of these maps. Q-Uber did the same in 21 of 27. The engine gives each planet points for the enemies known there, and at that time nothing is known. No test in an entry names the target planet, so Harrow can't choose. The next trip sets off for a free planet, usually within 30 s, so the order is left as it is. Whether that fabber gets out is another matter: see the reading of op19.
 
 **What kills an enemy's teleporter on a moon** (116 recorded games on nine maps, all factions and versions, 2026-12-31). In the recording of `tg8` on Pax Harrow had 65 to 75 land units on the moon and the first of its two engines finished at about 1,260 s. Q-Uber had begun a third teleporter there at 1,235 s, 280 away from the army. A single basic fabber finished it, and from 1,361 s on 296 units came through. The second engine was some 100 s short.

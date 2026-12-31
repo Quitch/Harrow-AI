@@ -73,7 +73,7 @@ PARAMS = {
     # cross_off: with flag, groups of so many leave the home planet as soon as they stand in the pool, unless an enemy army is near the base. One number for all factions with flag
     "cross_in": 0, "cross_safe": 0.5, "cross_rest": 0, "cross_in_of": "", "cross_rest_of": "", "cross_rest_n": 0, "cross_off": 0, "cross_off_n": 0,
     # other planets and orbit. ferry_air: transports carry air fabbers (1), these and the land fabbers (2), or land fabbers only where the enemy was seen on the home planet (3). One with a land fabber aboard never unloads over water, and then no other
-    # goes to that planet. ferry_land: with ferry_air=3, land fabbers may board anywhere up to so many extractors in all, as they are ready first
+    # goes to that planet. An enemy fabber that has landed here passes for the enemy, so with 4 land fabbers wait for the storage that marks a shared home. ferry_land: with ferry_air=3 or 4, land fabbers may board anywhere up to so many extractors in all, as they are ready first
     "ferry": 4, "ferry_land": 0, "ferry_safe": 80, "ferry_tank": 1, "ferry_types": "Tank", "ferry_air": 0, "ferry_fab": 3, "pad_soon": 6, "pad_pri": 871, "pad_sf": 2, "pad_mex": 20, "pad_fac": 4, "pad_back": 1, "crowd": 1, "crowd_fac": 3,
     # sky_go: orbital fighters go in groups of so many to a planet that asks for them, while as many stay
     "sky_go": 0,
@@ -81,11 +81,12 @@ PARAMS = {
     # gate_ahead: where neither the Commander nor a teleporter of ours is, basic factories wait for the teleporter. gate_crew: so many orbital fabbers, from gate_crew_mex extractors
     # on, that go one at a time to a planet without a base of ours, the enemy's own too, and raise a teleporter there. The transports for such a planet let them go first
     # gate_homes: so many teleporters on a home planet without the enemy, from gate_homes_mex extractors on, one in each base with land factories and 200 from the next
-    # ferry_adv: with ferry_air=3, transports for such a planet take only an advanced fabber as soon as so many of them stand at home
+    # ferry_adv: with ferry_air=3 or 4, transports for such a planet take only an advanced fabber as soon as so many of them stand at home
     # ferry_adv_mex: from so many extractors on, or from ferry_safe on
     "ferry_adv": 0, "ferry_adv_mex": 0, "gate_ahead": 0, "gate_crew": 0, "gate_crew_mex": 0, "gate_homes": 0, "gate_homes_mex": 40,
     # gate_camp: a teleporter where half as many land fighters stand together, once so many are on a home planet without the enemy. gate_camps: how many of them, as the army's place moves
-    "gate_camp": 0, "gate_camps": 2,
+    # gate_flak: so many anti-air towers beside a teleporter where neither side lives, and the first of them before the teleporter where enemy aircraft are known
+    "gate_camp": 0, "gate_camps": 2, "gate_flak": 0,
     # orb_lead: an orbital fabber settles other planets, orb_n of them at a time, ahead of the transports (1), or after the first one (2). With ferry=0 there are
     # no transports. orb_mine: it builds basic extractors there up to that number before it goes on
     "orb_lead": 0, "orb_n": 1, "orb_free": 40, "orb_mine": 0,
@@ -111,7 +112,8 @@ PARAMS = {
     # umb_wide: Umbrellas over a home planet without the enemy, one in each base and 200 from the next, from umb_wide_mex extractors on, up to so many of all kinds there
     # umb_moon: so many on a planet where neither side lives, once a teleporter stands there
     # moon_bombs: so many bombers there, and an air factory for them, from moon_bombs_mex extractors in all on
-    "umb_wide": 0, "umb_wide_mex": 30, "umb_moon": 0, "moon_bombs": 0, "moon_bombs_mex": 20,
+    # quiet_kites: so many fighters at a home without the enemy, from 6 extractors on. A lone air fabber of the enemy raises one teleporter after the other there
+    "umb_wide": 0, "umb_wide_mex": 30, "umb_moon": 0, "moon_bombs": 0, "moon_bombs_mex": 20, "quiet_kites": 0,
     # hold_bombs: bombers to keep where no enemy Commander is known, without a quiet home. hold_eyes: scout satellites that stay over such a home
     "hold_bombs": 0, "hold_eyes": 0,
     # a quiet home, where the enemy lives on another planet: what the army leaves goes into orbit. Off while quiet is 0

@@ -425,6 +425,38 @@ class Options(unittest.TestCase):
             self.assertIn(count("Structure & Teleporter", ">=", 1, False), test["build_conditions"][0])
         self.assertLess(closed["Moon Air Works"]["priority"], closed["Opening Mine"]["priority"])
 
+    def test_the_teleporter_comes_before_the_works_for_engines(self):
+        gate = count("Structure & Teleporter", ">=", 1, False)
+        for ahead in ("0", "1"):
+            made = named(make(flag="3", halley="40", halley_works="20", cata="50", cata_deep="10", cata_air="9", cata_works="36", ferry_air="3", gate_ahead=ahead)[1])
+            for name in ("Engine Works Tank", "Engine Works Air", "Catalyst Works"):
+                self.assertEqual({gate in tests for tests in made[name]["build_conditions"]}, {ahead == "1"})
+
+    def test_land_fabbers_can_wait_for_the_mark_of_a_shared_home(self):
+        mark = "Structure & Economy - MetalProduction - EnergyProduction"
+        _, fabbers, factories, _, _ = make(ferry_air="4", flag="3", flag_mex="20", flag_mark="900", ferry_adv="3")
+        for made, name, op in ((named(fabbers), "Ferry", ">="), (named(fabbers), "Ferry Safe Air", "<"), (named(factories), "Air Hands Crew", "<")):
+            self.assertTrue(all({"test_type": "UnitCount", "unit_type_string0": mark, "compare0": op, "value0": 1, "boolean": True} in tests for tests in made[name]["build_conditions"]), name)
+        self.assertIn("Ferry Advanced", named(fabbers))
+        without = named(make(ferry_air="4", flag="3")[1])["Ferry"]["build_conditions"]   # nobody would ever build the mark
+        self.assertEqual(without, named(make(ferry_air="3", flag="3")[1])["Ferry"]["build_conditions"])
+
+    def test_a_tower_can_guard_the_first_teleporter(self):
+        plain, given = (named(make(gate_flak=number)[1]) for number in ("0", "2"))
+        self.assertNotIn("Gate Flak", plain)
+        first, later = given["Gate Flak First"], given["Gate Flak"]
+        self.assertGreater(first["priority"], given["Gate First"]["priority"])
+        self.assertGreater(given["Gate First"]["priority"], later["priority"])
+        self.assertIn(count("Structure & Teleporter", ">=", 1), later["build_conditions"][0])
+        self.assertIn(count("Structure & AirDefense", "<", 2), later["build_conditions"][0])
+        self.assertNotIn("HwCommander", first["builders"] + later["builders"])
+
+    def test_fighters_can_guard_a_quiet_home(self):
+        plain, given = (named(make(quiet_kites=number)[2]) for number in ("0", "8"))
+        self.assertNotIn("Hummingbird Guard", plain)
+        self.assertIn(count("Fighter & Air & Mobile", "<", 8), given["Hummingbird Guard"]["build_conditions"][0])
+        self.assertGreater(given["Hummingbird Guard"]["priority"], given["Bumblebee Guard"]["priority"])
+
     def test_advanced_fabbers_can_take_the_transports_to_the_enemy(self):
         plain, given = (named(make(flag="3", ferry_air="3", ferry_adv=number)[1]) for number in ("0", "3"))
         self.assertNotIn("Ferry Advanced", plain)
@@ -486,11 +518,11 @@ class Options(unittest.TestCase):
             return [e for name, e in named(entries).items() if name.startswith("Probe ")]
         never = {"test_type": "PlanetCount", "compare0": ">=", "value0": 50000}
         _, fabbers, factories, platoons, _ = make(probe="3", flag="3", halley="40")
-        self.assertTrue(probes(fabbers) and probes(factories))
-        self.assertFalse(probes(platoons))
-        logged = [tests[0] for e in probes(fabbers) + probes(factories) for tests in e["build_conditions"]]
+        self.assertTrue(probes(fabbers) and probes(factories) and probes(platoons))
+        every = probes(fabbers) + probes(factories) + probes(platoons)
+        logged = [tests[0] for e in every for tests in e["build_conditions"]]
         self.assertEqual(len({json.dumps(test, sort_keys=True) for test in logged}), len(logged))   # one that is like another logs nothing
-        self.assertTrue(all(tests[1] == never and tests[0]["debug"] for e in probes(fabbers) + probes(factories) for tests in e["build_conditions"]))
+        self.assertTrue(all(tests[1] == never and tests[0]["debug"] for e in every for tests in e["build_conditions"]))
         self.assertFalse(probes(make()[1]) + probes(make()[2]))
 
     def test_launchers_wait_for_the_engine_crew(self):
