@@ -261,7 +261,7 @@ class Lint:
         self.need("`boolean`" not in reads or "boolean" in test or "own meaning" in reads, where, name, "without boolean")
         self.need("uses the builder" not in reads or folder != "platoon_builds", where, name, "uses the builder, and a platoon has none")
         if name == "CanFindPlaceToBuild":
-            own = dict(test_type=name, string0=item.get("to_build"))   # a second one may ask for another building's room, beside the test for the item's own
+            own = {"test_type": name, "string0": item.get("to_build")}   # a second one may ask for another building's room, beside the test for the item's own
             beside = any(test in tests and any(own.items() <= t.items() for t in tests) for tests in item["build_conditions"])
             self.need(folder == "fabber_builds" and beside, where, name, test["string0"])
         if name == "UnitPoolCount":
