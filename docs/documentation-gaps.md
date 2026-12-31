@@ -647,3 +647,26 @@ Q-Uber, with a cap of 3,000 by `tier-inventory.md`, stops the same way: 25 of it
   - At a place with room one engine stood after 260 s, and a second one never followed, whichever clearance was asked for.
 - In whole games this looked like idle fabbers: the base was `Active`, and the test failed in thousands of checks.
 - What it means for an author: an entry for a large building on a small moon should be tested on that moon. Where it has no room, everything built there on the way to it is lost.
+
+### G68. On a new base a teleporter waits behind the basic factories
+
+- Docs: the basic factories come first when a base looks for room, and every other pair of footprint and clearance joins the queue when an item first asks for it. What this does to a base that a transport has just founded isn't there.
+- Seen on 2026-12-31 in 28 recorded client games with shared starts (Legion, build 124761). Harrow's entry for a teleporter on another planet stands above its basic factories, and both had their room test. After 41 of 52 landings the fabber began a factory all the same, and the teleporter came 86 s (ground fabbers) or 108 s (air fabbers) after the landing.
+- With a test on the factory that asks for a Commander or a teleporter on its planet one of 24 landings in nine recorded games began with a factory, and 17 with a teleporter, 11 s (ground) and 16 s (air) after the landing.
+- What it means for an author: a priority alone doesn't put a teleporter, or anything else, before the first factory of a new base. The factory's entry needs a condition.
+
+### G69. An orbital fabber lands on the near side and flies to its site
+
+- Docs: a trip ends at a place without a known enemy weapon against orbit within a base radius. How far the fabber's first building is from there isn't.
+- Seen on 2026-12-31 in recorded games and in logged ones on Zaphod: the item for the teleporter passed as soon as the fabber was there, in 9 of 10 trips. The fabber then flew for up to 100 s at its speed of 20 to the site it was given, across the enemy's planet. Six of eight in two games began nothing, and enemy fighters in orbit about 210 away shot them.
+
+### G70. Rules against neighbours don't see what is ordered at the same moment
+
+- Docs: a `unit_count_rules` rule counts units whose body touches the range. An ordered building that isn't begun has no body, and the docs don't say what follows for an item with an `instance_count` above one.
+- Seen on 2026-12-31 in recorded games: an item for Umbrellas with `instance_count` 3 and a rule for none within 200 had three begun at once side by side. With an `instance_count` of 1 and helpers they stood apart.
+
+### G71. Where no teleporter is ever begun
+
+- Docs: neither a transport nor an orbital fabber lands within a base radius of a known weapon against orbit. What that does on a whole planet isn't there.
+- Counted on 2026-12-31 in 14 recorded games: of 266 teleporters that a side began on the other's home, 248 were more than 350 from the nearest Umbrella, 7 were nearer, and 11 came before there was one. 350 is the reach of Legion's Umbrella.
+- 12 Umbrellas that stand 200 apart would reach over about 80% of a home planet with a radius of 500, and 16 over 85 to 89%. In four recorded games with 35 to 49 of them, 41 to 71% was the most, because other items build theirs side by side.

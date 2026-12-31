@@ -82,7 +82,10 @@ PARAMS = {
     # on, that go one at a time to a planet without a base of ours, the enemy's own too, and raise a teleporter there. The transports for such a planet let them go first
     # gate_homes: so many teleporters on a home planet without the enemy, from gate_homes_mex extractors on, one in each base with land factories and 200 from the next
     # ferry_adv: with ferry_air=3, transports for such a planet take only an advanced fabber as soon as so many of them stand at home
-    "ferry_adv": 0, "gate_ahead": 0, "gate_crew": 0, "gate_crew_mex": 0, "gate_homes": 0, "gate_homes_mex": 40,
+    # ferry_adv_mex: from so many extractors on, or from ferry_safe on
+    "ferry_adv": 0, "ferry_adv_mex": 0, "gate_ahead": 0, "gate_crew": 0, "gate_crew_mex": 0, "gate_homes": 0, "gate_homes_mex": 40,
+    # gate_camp: a teleporter where half as many land fighters stand together, once so many are on a home planet without the enemy. gate_camps: how many of them, as the army's place moves
+    "gate_camp": 0, "gate_camps": 2,
     # orb_lead: an orbital fabber settles other planets, orb_n of them at a time, ahead of the transports (1), or after the first one (2). With ferry=0 there are
     # no transports. orb_mine: it builds basic extractors there up to that number before it goes on
     "orb_lead": 0, "orb_n": 1, "orb_free": 40, "orb_mine": 0,
@@ -171,6 +174,8 @@ NEEDED = {
     "halley_hands": ("halley_first",),
     "gate_crew": ("gate_crew_mex",),
     "gate_homes": ("gate_homes_mex",),
+    "gate_camp": ("gate_camps",),
+    "ferry_adv": ("ferry_adv_mex",),
     "umb_wide": ("umb_wide_mex",),
     "cata": ("cata_air",),
     "cata_air": ("cata_works",),

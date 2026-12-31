@@ -396,6 +396,14 @@ class Options(unittest.TestCase):
         self.assertIn(count("Structure & Teleporter", "<", 4), gate["build_conditions"][0])
         self.assertNotIn("Gate Beside Works", named(make(flag="3")[1]))
 
+    def test_a_teleporter_can_stand_beside_the_waiting_army(self):
+        gate = named(make(flag="3", gate_camp="20")[1])["Gate Camp"]
+        army, gates = gate["placement_rules"]["unit_count_rules"]
+        self.assertEqual((army["compare_type"], army["range"], army["count"]), (">=", 50, 10))
+        self.assertEqual((gates["compare_type"], gates["range"]), ("<", 100))
+        self.assertIn(count("Structure & Teleporter", "<", 3), gate["build_conditions"][0])
+        self.assertNotIn("Gate Camp", named(make(flag="3")[1]))
+
     def test_umbrellas_can_cover_the_whole_home_planet(self):
         plain, wide = (named(make(flag="3", fort_umb="14", umb_wide=number)[1]) for number in ("0", "12"))
         self.assertNotIn("Umbrella Wide", plain)
@@ -415,6 +423,8 @@ class Options(unittest.TestCase):
         self.assertEqual(given["Ferry Advanced"]["builders"], ["HwTankFab2", "HwBotFab2", "HwAirFab2"])
         self.assertEqual({given[name]["shared_instance_count"] for name in ("Ferry", "Ferry Air", "Ferry Advanced")}, {"hw-ferry"})
         self.assertNotIn("Ferry Safe Advanced", given)
+        sooner = named(make(flag="3", ferry_air="3", ferry_adv="3", ferry_adv_mex="45")[1])["Ferry Advanced"]
+        self.assertIn('"value0": 45', json.dumps(sooner["build_conditions"]))
         self.assertEqual(len(given["Ferry"]["build_conditions"]), 2 * len(plain["Ferry"]["build_conditions"]))
 
     def test_more_fabbers_can_be_asked_for_engines_and_catalysts(self):

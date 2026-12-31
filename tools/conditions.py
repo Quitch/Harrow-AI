@@ -239,11 +239,11 @@ def spare(p):
 
 
 def rules(placement="FromMainBaseCenter", buffer=1, near=None, apart=None, threat=True):
-    """Placement rules. near: (types, range) that must be there. apart: (types, range) that must not."""
+    """Placement rules. near: (types, range) that must be there, or (types, range, how many). apart: (types, range) that must not."""
     out = {"placement_type": placement, "buffer": buffer}
     wanted = []
     if near:
-        wanted.append({"unit_type_string": near[0], "alliance": "Ally", "compare_type": ">=", "range": near[1], "count": 1})
+        wanted.append({"unit_type_string": near[0], "alliance": "Ally", "compare_type": ">=", "range": near[1], "count": (*near, 1)[2]})
     if apart:
         wanted.append({"unit_type_string": apart[0], "alliance": "Ally", "compare_type": "<", "range": apart[1], "count": 1})
     if wanted:

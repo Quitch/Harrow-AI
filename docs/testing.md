@@ -3551,6 +3551,8 @@ What the same number would cover when each stands beside an extractor or a power
 
 The first version had two faults that recorded games showed. It counted 14 in all, and the rules for the Commander, the works, and the forts had used up that number, so 28 stood in groups and covered 41% of the planet. And three were begun at the same moment, which then stood side by side, as the game doesn't count a building that is ordered but not begun when it measures the distance to the next. Now N is 45, and one is begun at a time with two to four helpers.
 
+On Pax this still left half of the planet open (45 Umbrellas at 1,500 s, 51%), as 26 of them stood in five groups: the fort's 14 and the 16 that a rich home builds around the Commander. So with `umb_wide` the second kind is left out.
+
 **Reading of ch1** (64 games, 2026-12-31): nothing goes in by its rule. A planet had all of its engines by 1,500 s in 7 games, and 0.15 of the needed engines stood on average.
 
 | Change | All engines by 1,500 s | Engines over those needed | Lead | Score |

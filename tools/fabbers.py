@@ -449,8 +449,8 @@ class Fabbers:
             shared = "hw-" + name.lower().replace(" ", "-")
             if p["ferry_adv"] and task == "TransportToPlanet":   # an advanced one raises a teleporter in 14 to 20 s, and a basic one in 77 to 111
                 adv = [count(FABBERS_2, ">=", p["ferry_adv"], False), pool(FERRIES, ">=", 1)]
-                extra = [entry(name + " Advanced", None, 1008, ["HwTankFab2", "HwBotFab2", "HwAirFab2"], sailing_time(p, [[HERE, elsewhere(p), FREE_PLANET, count_all(EXTRACTORS, ">=", p["ferry_safe"])] + adv]), n=p["ferry"], shared=shared, task=task)]
-                trips = [trip + may for trip in trips for may in ([here(p)], [count(FABBERS_2, "<", p["ferry_adv"], False)])]
+                extra = [entry(name + " Advanced", None, 1008, ["HwTankFab2", "HwBotFab2", "HwAirFab2"], sailing_time(p, [[HERE, elsewhere(p), FREE_PLANET, count_all(EXTRACTORS, ">=", p["ferry_adv_mex"] or p["ferry_safe"])] + adv]), n=p["ferry"], shared=shared, task=task)]
+                trips = [trip + may for trip in trips for may in ([here(p)], [count_all(FABBERS_2, "<", p["ferry_adv"], False)])]   # on all planets, or a moon with a basic one goes on sending it
             else:
                 extra = []
             land = [[ENEMY_HERE, here(p)]] + ([[count_all(EXTRACTORS, "<", p["ferry_land"])]] if p["ferry_land"] else [])   # the first trips go to planets with metal
@@ -563,6 +563,10 @@ class Fabbers:
             out.append(entry("Gate Beside Works", "HwGate", 905, ANY, [
                 [HERE, elsewhere(p), count_all(EXTRACTORS, ">=", p["gate_homes_mex"]), count(GATES, ">=", 1, False), count(GATES, "<", p["gate_homes"]), in_base(LAND_WORKS, ">=", 1),
                  in_base(GATES, "<", 1), place("HwGate")]], helpers=(0, p["gate_help"]), placement=rules("FromBaseCenter", buffer=4, near=(LAND_WORKS, 100), apart=(GATES, 200))))
+        if p["gate_camp"]:   # one on the enemy's planet stands for 10 s at the median once it's finished, and the army waits 200 to 500 from the only one at home
+            out.append(entry("Gate Camp", "HwGate", 906, ANY, [
+                [HERE, elsewhere(p), count(HOME_ARMY, ">=", p["gate_camp"], False), count(GATES, ">=", 1, False), count(GATES, "<", p["gate_camps"] + 1), place("HwGate")]],
+                             helpers=(0, p["gate_help"]), placement=rules(buffer=4, near=(HOME_ARMY, 50, p["gate_camp"] // 2), apart=(GATES, 100))))
         return out
 
     # --- defence and sight
@@ -633,7 +637,7 @@ class Fabbers:
             out.append(entry("Umbrella Moon", "HwUmbrella", 986, BASIC + ADVANCED, [
                 [AWAY, enemy_commander("<="), count(GATES, ">=", 1, False), count(UMBRELLAS, "<", p["umb_moon"]), place("HwUmbrella")]],
                              helpers=(1, 3), placement=rules("FromBaseCenter", apart=(UMBRELLAS, 200))))
-        if p["umb_rich"]:   # a long game brings 20 lasers and a dozen Omegas, and the metal to stop them lies unused
+        if p["umb_rich"] and not p["umb_wide"]:   # a long game brings 20 lasers and a dozen Omegas, and the metal to stop them lies unused
             out.append(entry("Umbrella Rich", "HwUmbrella", 904, ANY, [
                 [HERE, MANY_PLANETS, *spare(p), count(UMBRELLAS, "<", p["umb_rich"]), place("HwUmbrella")]], n=3, helpers=(1, 3),
                              shared="hw-umb-rich", placement=rules(near=("Commander", 90), apart=(UMBRELLAS, 14))))
