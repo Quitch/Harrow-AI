@@ -80,7 +80,8 @@ PARAMS = {
     "gas": 8, "gas_mex": 24, "gas_fac": 8, "gate_any": 2, "gate_mex": 8, "gate_first": 1, "gate_pri": 985, "gate_help": 4, "sky": 48,
     # gate_ahead: where neither the Commander nor a teleporter of ours is, basic factories wait for the teleporter. gate_crew: so many orbital fabbers, from gate_crew_mex extractors
     # on, that go one at a time to a planet without a base of ours, the enemy's own too, and raise a teleporter there. The transports for such a planet let them go first
-    "gate_ahead": 0, "gate_crew": 0, "gate_crew_mex": 0,
+    # gate_homes: so many teleporters on a home planet without the enemy, from gate_homes_mex extractors on, one in each base with land factories and 200 from the next
+    "gate_ahead": 0, "gate_crew": 0, "gate_crew_mex": 0, "gate_homes": 0, "gate_homes_mex": 40,
     # orb_lead: an orbital fabber settles other planets, orb_n of them at a time, ahead of the transports (1), or after the first one (2). With ferry=0 there are
     # no transports. orb_mine: it builds basic extractors there up to that number before it goes on
     "orb_lead": 0, "orb_n": 1, "orb_free": 40, "orb_mine": 0,
@@ -103,6 +104,8 @@ PARAMS = {
     "com_stay": 0, "com_power": 0, "fort_umb": 0, "fort_gun": 0, "fort_anti": 0, "fort_match": 0, "fort_mex": 16,
     # anti_field: so many more anti-nukes over the other bases of a planet where the enemy doesn't live, each 200 from the next, by guard_all and anti_step
     "anti_field": 0,
+    # umb_wide: so many more Umbrellas over a home planet without the enemy, one in each base and 200 from the next, from umb_wide_mex extractors on
+    "umb_wide": 0, "umb_wide_mex": 30,
     # hold_bombs: bombers to keep where no enemy Commander is known, without a quiet home. hold_eyes: scout satellites that stay over such a home
     "hold_bombs": 0, "hold_eyes": 0,
     # a quiet home, where the enemy lives on another planet: what the army leaves goes into orbit. Off while quiet is 0
@@ -165,6 +168,8 @@ NEEDED = {
     "halley": ("halley_hands", "halley_air"),
     "halley_hands": ("halley_first",),
     "gate_crew": ("gate_crew_mex",),
+    "gate_homes": ("gate_homes_mex",),
+    "umb_wide": ("umb_wide_mex",),
     "cata": ("cata_air",),
     "cata_air": ("cata_works",),
     "flag_mark": ("mark_mex", "flag_won"),

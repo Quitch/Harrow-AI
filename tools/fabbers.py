@@ -553,6 +553,10 @@ class Fabbers:
             if p["gate_any"] > 1:
                 groups.append([FREE_PLANET, count(PADS, ">=", 1, False), count(GATES, "<", 1), place("HwGate")])
             out.append(entry("Gate Home", "HwGate", p["gate_pri"], ANY, groups, helpers=(0, p["gate_help"]), placement=rules(buffer=4)))
+        if p["gate_homes"]:   # the army takes the nearest one, and waits beside the factories, which are 250 to 500 from the first
+            out.append(entry("Gate Beside Works", "HwGate", 905, ANY, [
+                [HERE, elsewhere(p), count_all(EXTRACTORS, ">=", p["gate_homes_mex"]), count(GATES, ">=", 1, False), count(GATES, "<", p["gate_homes"]), in_base(LAND_WORKS, ">=", 1),
+                 in_base(GATES, "<", 1), place("HwGate")]], helpers=(0, p["gate_help"]), placement=rules("FromBaseCenter", buffer=4, near=(LAND_WORKS, 100), apart=(GATES, 200))))
         return out
 
     # --- defence and sight
@@ -596,7 +600,7 @@ class Fabbers:
                              placement=rules(near=("Commander", 60), apart=(UMBRELLAS, 15))))
         if p["fort_umb"]:   # the numbers above are for the whole planet, and the towers of a home that the Commander has left count too
             out.append(entry("Fort Umbrella", "HwUmbrella", 905, ANY, [
-                [HOME_BASE, count_all(EXTRACTORS, ">=", mex), in_base(UMBRELLAS, "<", most), count(UMBRELLAS, "<", most + p["fort_umb"] // 2), place("HwUmbrella")]
+                [HOME_BASE, count_all(EXTRACTORS, ">=", mex), in_base(UMBRELLAS, "<", most), count(UMBRELLAS, "<", most + p["fort_umb"] // 2 + p["umb_wide"]), place("HwUmbrella")]
                 for mex, most in ((p["fort_mex"], -(-p["fort_umb"] // 3)), (2 * p["fort_mex"], p["fort_umb"]))], n=3, helpers=(1, 3), shared="hw-umb-fort",
                              placement=rules("FromBaseCenter", apart=(UMBRELLAS, 12))))
         if p["fort_gun"]:
@@ -615,6 +619,10 @@ class Fabbers:
             out.append(entry("Shield Field", "HwShield", p["anti_pri"] - 2, ADVANCED, [
                 [HERE, MANY_PLANETS, elsewhere(p), RICH, count(FABBERS_2, ">=", 2, False), count(SHIELDS, ">=", 1), count(SHIELDS, "<", n + 1), count_all(EXTRACTORS, ">=", mex),
                  place("HwShield")] for n, mex in steps], helpers=(2, 6), placement=rules("FromBaseCenter", near=("Structure & Economy", 60), apart=(SHIELDS, 200))))
+        if p["umb_wide"]:   # nothing lands where an Umbrella is near, and those around the Commander cover a quarter of the planet
+            out.append(entry("Umbrella Wide", "HwUmbrella", 903, BASIC + ADVANCED, [
+                [HERE, MANY_PLANETS, elsewhere(p), count_all(EXTRACTORS, ">=", p["umb_wide_mex"]), in_base(UMBRELLAS, "<", 1), count(UMBRELLAS, "<", p["umb_wide"] + p["fort_umb"]), place("HwUmbrella")]],
+                             n=3, helpers=(1, 3), shared="hw-umb-wide", placement=rules("FromBaseCenter", near=("Structure & Economy", 60), apart=(UMBRELLAS, 200))))
         if p["umb_rich"]:   # a long game brings 20 lasers and a dozen Omegas, and the metal to stop them lies unused
             out.append(entry("Umbrella Rich", "HwUmbrella", 904, ANY, [
                 [HERE, MANY_PLANETS, *spare(p), count(UMBRELLAS, "<", p["umb_rich"]), place("HwUmbrella")]], n=3, helpers=(1, 3),

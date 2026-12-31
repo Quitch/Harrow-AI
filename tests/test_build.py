@@ -389,6 +389,20 @@ class Options(unittest.TestCase):
         self.assertEqual(waits.count(True) * 2, len(waits))
         self.assertNotIn("Gate Trip", named(make(flag="3")[1]))
 
+    def test_a_home_can_have_a_teleporter_beside_each_group_of_factories(self):
+        gate = named(make(flag="3", gate_homes="4")[1])["Gate Beside Works"]
+        near, apart = gate["placement_rules"]["unit_count_rules"]
+        self.assertEqual([(rule["compare_type"], rule["range"]) for rule in (near, apart)], [(">=", 100), ("<", 200)])
+        self.assertIn(count("Structure & Teleporter", "<", 4), gate["build_conditions"][0])
+        self.assertNotIn("Gate Beside Works", named(make(flag="3")[1]))
+
+    def test_umbrellas_can_cover_the_whole_home_planet(self):
+        plain, wide = (named(make(flag="3", fort_umb="14", umb_wide=number)[1]) for number in ("0", "12"))
+        self.assertNotIn("Umbrella Wide", plain)
+        self.assertEqual(wide["Umbrella Wide"]["placement_rules"]["unit_count_rules"][1]["range"], 200)
+        most = [[t["value0"] for t in fabbers["Fort Umbrella"]["build_conditions"][-1] if t["test_type"] == "UnitCountOnPlanet"] for fabbers in (plain, wide)]
+        self.assertEqual(most, [[21], [33]])   # those around the Commander come all the same
+
     def test_more_fabbers_can_be_asked_for_engines_and_catalysts(self):
         for asked, least in (({}, 4), ({"doom_help": "12"}, 12)):
             made = named(make(flag="3", halley="40", halley_works="20", cata="50", **asked)[1])

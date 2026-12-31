@@ -3522,6 +3522,23 @@ Two settings come from this, both off by default:
 - `gate_ahead=1`: where neither the Commander nor a teleporter of Harrow's is, basic factories wait for the teleporter.
 - `gate_crew=N`: so many orbital fabbers, from `gate_crew_mex` extractors on, that go one at a time to a planet without a base of Harrow's, the enemy's home too, and raise a teleporter there. Transports for such a planet let them go first.
 
+**The army stands far from its own teleporter** (32 recordings, at 700 to 2,500 s, the median unit of the army at home). It waits about 100 from a land factory on both sides, and 204, 244, 331, 384, and 496 from the only teleporter there at 400, 800, 1,200, 1,600, and 2,000 s. Q-Uber's stands 236 to 401 away. A teleporter on the enemy's home stands for another 10 s at the median once it's finished, and the army needs 20 to 40 s to come. Where half of the army stood within 130 of its teleporter, the first units crossed after 10, 15, 21, and 26 s in four cases, and in two the other end was gone first. An army takes the nearest teleporter, so more of them at home bring it closer:
+
+- `gate_homes=N`: up to so many teleporters on a home planet without the enemy, from `gate_homes_mex` extractors on, one in each base with land factories and 200 from the next.
+
+**No teleporter is begun where an Umbrella reaches.** Of 266 teleporters that both sides began on the other's home, 248 were more than 350 from the nearest Umbrella, the reach of one, 7 were nearer, and 11 came before there was any (14 recordings). The Queller documentation says why: neither a transport nor an orbital fabber lands within a base radius of a known weapon against orbit. Harrow has 13 Umbrellas at home at 1,200 s, all of them around the Commander, and these reach over 28% of the planet. Q-Uber has 5.6, and they reach over 41%.
+
+What the same number would cover when each stands beside an extractor or a power plant and 200 from the next (the 14 recordings, home planets with a radius of 500):
+
+| Umbrellas | At 700 s | At 900 s | At 1,200 s |
+|---|---|---|---|
+| 4 | 42% | 46% | 42% |
+| 8 | 67% | 68% | 69% |
+| 12 | 76% | 81% | 83% |
+| 16 | 77% | 85% | 89% |
+
+- `umb_wide=N`: so many more Umbrellas over the home planet, from `umb_wide_mex` extractors on, one in each base and 200 from the next. Those around the Commander come all the same.
+
 ### Networks of Harrow's own
 
 The game asks a neural network when a group of land units, bombers, or fighters may attack, when it turns back, and what it goes for. A tree without a `neural_networks` folder gets the game's own three. `net=1` gives Harrow three of its own ([nets.py](../tools/nets.py)). They aren't trained: each is one comparison, how strong a group is
