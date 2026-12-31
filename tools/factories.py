@@ -138,9 +138,9 @@ class Factories:
                for kind, unit, works in (("Tank", "HwTankFab", TANK), ("Bot", "HwBotFab", BOT), ("Air", "HwAirFab", AIR))] if self.p["halley"] and self.p["halley_hands"] else []),
             *([make("Engine Guard", "HwHummingbird", 535, AIR, [[*site, elsewhere(self.p), count(FIGHTERS, "<", self.p["halley_air"])] for site in launch_site()], n=2)]
               if self.p["halley"] and self.p["halley_air"] else []),
-            *([make("Catalyst Crew " + kind, unit, 530, works, [weapon_site(self.p) + [count(FABBERS_2, "<", self.p["cata_crew"])]], n=2, helpers=(0, self.p["doom_push"]))
+            *([make("Catalyst Crew " + kind, unit, 530, works, [weapon_site(self.p) + [count(FABBERS_2, "<", self.p["cata_crew"])]], n=2, helpers=(0, self.p["cata_push"] or self.p["doom_push"]))
                for kind, unit, works in (("Tank", "HwTankFab2", TANK_2), ("Bot", "HwBotFab2", BOT_2))] if self.p["cata"] and self.p["cata_crew"] else []),
-            *([make("Catalyst Crew Air", "HwAirFab2", 531, AIR_2, [weapon_wings(self.p) + [count(AIR_FABBERS_2, "<", self.p["cata_air"])]], n=2, helpers=(0, self.p["doom_push"]))]
+            *([make("Catalyst Crew Air", "HwAirFab2", 531, AIR_2, [weapon_wings(self.p) + [count(AIR_FABBERS_2, "<", self.p["cata_air"])]], n=2, helpers=(0, self.p["cata_push"] or self.p["doom_push"]))]
               if self.p["cata_air"] else []),
         ]
 

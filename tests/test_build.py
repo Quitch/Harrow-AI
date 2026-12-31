@@ -532,6 +532,10 @@ class Options(unittest.TestCase):
         def helps(**more):
             return named(make(flag="3", halley="40", cata="50", **more)[1]).get("Lend a Hand Doom")
         self.assertIsNone(helps())
+        only = named(make(flag="3", halley="30", cata="50", cata_air="9", cata_push="8")[1])
+        self.assertEqual(8, only["Catalyst"]["min_num_assisters"])
+        self.assertEqual(4, only["Engine"]["min_num_assisters"])
+        self.assertEqual(1, len(only["Lend a Hand Doom"]["build_conditions"]))
         entry = helps(doom_lend="1")
         self.assertEqual((entry["task_type"], entry["instance_count"]), ("BuilderAssist", -1))
         self.assertNotIn("HwCommander", entry["builders"])

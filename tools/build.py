@@ -153,9 +153,10 @@ PARAMS = {
     # doom_help: while so many fabbers don't help with an engine or a Catalyst, no other fabber there starts anything below it
     # doom_lend: they help whatever the energy store holds. A fabber that may neither help nor start anything stands idle
     # doom_push: so many fabbers may help the works there with an advanced fabber
+    # cata_push: the three above for Catalysts alone, with so many helpers. For engines they cost the home its metal
     # doom_fits: so many more clearances for the engines and the advanced factory of their crew. Each has places of its own, and a small planet with lava has few
     # doom_eyes: scout satellites once either stands, as the AI has to know the target (flag). No launcher is started while either stands or is under way
-    "halley": 0, "halley_crew": 6, "halley_works": 0, "halley_hands": 0, "halley_first": 0, "halley_air": 0, "halley_guard": 0, "cata": 0, "cata_deep": 0, "cata_crew": 0, "cata_air": 0, "cata_works": 0, "doom_help": 4, "doom_lend": 0, "doom_push": 0, "doom_fits": 0, "doom_eyes": 4,
+    "halley": 0, "halley_crew": 6, "halley_works": 0, "halley_hands": 0, "halley_first": 0, "halley_air": 0, "halley_guard": 0, "cata": 0, "cata_deep": 0, "cata_crew": 0, "cata_air": 0, "cata_works": 0, "doom_help": 4, "doom_lend": 0, "doom_push": 0, "cata_push": 0, "doom_fits": 0, "doom_eyes": 4,
     # ferry_won: where the land is won, so many land fabbers are kept for the transports, and these go to an enemy's planet too
     # army_top: no more land fighters on a planet from so many on. At the engine's limit of 4,000 mobile units no fabbers or transports are built either
     # won_top: the same where the land is won, as those left idle there cost what launchers and extractors need
@@ -183,7 +184,7 @@ NEEDED = {
     "ferry_adv": ("ferry_adv_mex",),
     "umb_wide": ("umb_wide_mex",),
     "moon_bombs": ("moon_bombs_mex",),
-    "cata": ("cata_air",),
+    "cata": ("cata_air", "cata_push"),
     "cata_air": ("cata_works",),
     "flag_mark": ("mark_mex", "flag_won"),
     "eyes_land": ("eyes_land_mex",),

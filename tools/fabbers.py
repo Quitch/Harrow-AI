@@ -387,6 +387,7 @@ class Fabbers:
                     sites[1] + [check("SystemThreat", string0="Nuke", compare0=">", value0=0), count(SHIELDS, "<", p["halley_guard"]), place("HwShield")]],
                                  helpers=helpers, placement=rules(near=(ENGINES, 100), buffer=3)))
         if p["cata"]:   # five of them cost more than the engines of most planets
+            helpers = (p["cata_push"] or p["doom_help"], 30)
             if p["cata_air"]:
                 held = [count(GATES, ">=", 1, False)] if p["gate_ahead"] else []
                 out.append(entry("Catalyst Works", "HwAirWorks2", 1004, ["HwAirFab"], [weapon_wings(p) + held + [count(AIR_WORKS_2, "<", 1), place("HwAirWorks2")]], shared="hw-engine-works",
@@ -728,9 +729,9 @@ class Fabbers:
     def lend_a_hand(self):
         p = self.p
         out = [entry("Lend a Hand", None, 5, ANY, [[energy_banked(p["lend"])]], n=-1, task="BuilderAssist")]   # it holds a fabber until the building stands
-        if p["doom_lend"] and (p["halley"] or p["cata"]):
-            out.append(entry("Lend a Hand Doom", None, 6, BASIC + ADVANCED, [[yes("PlanetCanBeUsedAsKineticWeapon"), no("HaveThrustToMovePlanet"), AWAY, elsewhere(p)],
-                                                                            [yes("PlanetHasUseablePlanetWeapon"), count(CATALYSTS, ">=", 1)]], n=-1, task="BuilderAssist"))
+        if p["doom_lend"] and (p["halley"] or p["cata"]) or p["cata_push"]:
+            engines = [[yes("PlanetCanBeUsedAsKineticWeapon"), no("HaveThrustToMovePlanet"), AWAY, elsewhere(p)]] if p["doom_lend"] else []
+            out.append(entry("Lend a Hand Doom", None, 6, BASIC + ADVANCED, engines + [[yes("PlanetHasUseablePlanetWeapon"), count(CATALYSTS, ">=", 1)]], n=-1, task="BuilderAssist"))
         if p["lend_com"]:   # the Commander draws less energy for its metal than a fabber
             out.append(entry("Lend a Hand Commander", None, 6, COMMANDER, [[energy_banked(p["lend_com"])]], n=-1, task="BuilderAssist"))
         if p["com_adv"]:   # its build arm is worth two to five fabbers, and it can't raise an advanced factory itself
