@@ -3697,6 +3697,23 @@ One idea was wrong. An enemy transport that hangs over Harrow's home could have 
 - **`ahead`, `flak`, `near`:** a part that costs 1.5 or more is out. The others play whole games.
 - **The last five save on protection, and what it protects against comes after 1,000 s.** This screen can only see what they save. So 1.5 or more gives such a change a place as a factor in the whole games and never one in their base.
 
+**A limit for Legion on Orbital maps** (written on 2026-12-31 at 09:10 UTC, while ec2 played and before any look at it). Whole games against Q-Uber, with a draw as half a point, say where the work stands:
+
+| Games | Separate starts | Shared starts |
+|---|---|---|
+| fl12, then fl13 (2026-12-29) | none | 72%, then 64%, of 128 each |
+| `lb15` | 8% of 13 | |
+| `lb16w` (2026-12-30) | 43% of 14 | none |
+| fe33 and shb (2026-12-30) | 41% of 112 | 52% of 128 |
+| sc1 (2026-12-31) | | 62% of 128 |
+
+Engines and Catalysts brought separate starts forward once. Since then nothing has, and shared starts are no better than on 2026-12-29. Many fixes came from single recorded losses, and two of them turned out to hurt the economy. So the work gets an end:
+
+1. ec2 is played to its end and read by its own rule.
+2. Then one series of whole games on separate starts (112) and one on shared starts (128). No new setting comes from a recording in between.
+3. From both, the score of the version with the changes that go in: the mean of the series and half of each such change's effect. Weighted as in the gate, 28 games on separate and 36 on shared starts, it must reach 65%, and 50% on separate starts. This number is on the high side, as the changes are picked by the same games. So a version that misses it isn't worth the gate.
+4. If it reaches both, the gate is played once. If it misses either, or the gate does, Legion's Orbital level is parked, and the work goes on with the Exiles, who hold all three milestones. Legion comes back in the improvement rounds, with what these series found.
+
 **Where the first trips go** (37 recorded games on seven maps, up to 600 s, 2026-12-31). On Zaphod, Gaf, Annihilator, and Piratical, 26 of Harrow's 27 first trips went to the enemy's home, though a free planet was there on three of these maps. Q-Uber did the same in 21 of 27. The engine gives each planet points for the enemies known there, and at that time nothing is known. No test in an entry names the target planet, so Harrow can't choose. The next trip sets off for a free planet, usually within 30 s, so the order is left as it is. Whether that fabber gets out is another matter: see the reading of op19.
 
 **What kills an enemy's teleporter on a moon** (116 recorded games on nine maps, all factions and versions, 2026-12-31). In the recording of `tg8` on Pax Harrow had 65 to 75 land units on the moon and the first of its two engines finished at about 1,260 s. Q-Uber had begun a third teleporter there at 1,235 s, 280 away from the army. A single basic fabber finished it, and from 1,361 s on 296 units came through. The second engine was some 100 s short.
