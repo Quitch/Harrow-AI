@@ -16,6 +16,7 @@ FLAK_UNITS = "Mobile & Land & AirDefense"
 LAND_UNITS = "Mobile & Land & Offense"
 SUPPORT = "Mobile & Land & Offense & Basic & (Hover | Artillery | Recon | AirDefense)"
 FIGHTERS = "Fighter & Air & Mobile"
+SATELLITES = "Orbital & Recon & Mobile"
 
 
 def make(name, key, priority, builders, groups, n=-1, shared=None, helpers=(0, 0)):
@@ -54,7 +55,7 @@ class Factories:
     def entries(self):
         """Order matters only between entries of the same priority"""
         parts = (self.land_hands, self.air_hands, self.sea_hands, self.land_units, self.air_units, self.sea_units, self.heavy_hands, self.heavy_units,
-                 self.orbital, self.volley, self.missiles, self.probes)
+                 self.ferries, self.orbital_hands, self.titans, self.yard, self.avengers, self.satellites, self.volley, self.missiles, self.probes)
         return [e for part in parts for e in part()]
 
     def probes(self):
@@ -100,7 +101,11 @@ class Factories:
     def air_hands(self):
         p = self.p
         need = [FREE_PLANET, count(PADS, ">=", 1), count(AIR_FABBERS, "<", 2)]
-        when = [[count_all(MARKS, "<", 1, True)]] if p["ferry_air"] == 4 and p["flag_mark"] else [[alone] for alone in calm_start(p)] if p["ferry_air"] in (3, 4) else [[]]
+        when = [[]]
+        if p["ferry_air"] == 4 and p["flag_mark"]:
+            when = [[count_all(MARKS, "<", 1, True)]]
+        elif p["ferry_air"] in (3, 4):
+            when = [[alone] for alone in calm_start(p)]
         crew = [make("Air Hands Crew", "HwAirFab", 506, AIR, [need + more for more in when], n=1)] if p["ferry"] and p["ferry_air"] else []
         if p["quiet_air"]:
             crew.append(make("Air Hands Quiet", "HwAirFab", 501, AIR, [quiet(p) + [count(AIR_FABBERS, "<", p["quiet_air"]), ratio(AIR_FABBERS, EXTRACTORS, "<", 0.4), ROOM_LEFT]], n=2))
@@ -130,19 +135,37 @@ class Factories:
             make("High Hands", "HwAirFab2", 500, AIR_2, [[count(FABBERS_2, "<", 2)]], n=1),
             *([make("Beach Hands", "HwAirFab2", 510, AIR_2, [ruled(self.p) + [FREE_PLANET, count(AIR_FABBERS_2, "<", self.p["beach"])]], n=1)] if self.p["ferry"] and self.p["beach"] else []),
             make("Deep Hands", "HwShipFab2", 500, SHIP_2, [[count(FABBERS_2, "<", 2)]], n=1),
-            *([make("Engine Crew " + kind, unit, 530, works, [
-                [*site, elsewhere(self.p), count_all(EXTRACTORS, ">=", mex), count(FABBERS_2, "<", most)] for site in launch_site() for mex, most in engine_crews(self.p)], n=2, helpers=(0, self.p["doom_push"]))
-               for kind, unit, works in [("Tank", "HwTankFab2", TANK_2), ("Bot", "HwBotFab2", BOT_2)] + ([("Air", "HwAirFab2", AIR_2)] if self.p["ferry_air"] else [])] if self.p["halley"] else []),
-            *([make("Engine Hands " + kind, unit, 530, works, [
-                [*site, elsewhere(self.p), count_all(EXTRACTORS, ">=", self.p["halley_works"] or self.p["halley"]), count(FABBERS, "<", self.p["halley_hands"])] for site in launch_site()], n=2)
-               for kind, unit, works in (("Tank", "HwTankFab", TANK), ("Bot", "HwBotFab", BOT), ("Air", "HwAirFab", AIR))] if self.p["halley"] and self.p["halley_hands"] else []),
-            *([make("Engine Guard", "HwHummingbird", 535, AIR, [[*site, elsewhere(self.p), count(FIGHTERS, "<", self.p["halley_air"])] for site in launch_site()], n=2)]
-              if self.p["halley"] and self.p["halley_air"] else []),
-            *([make("Catalyst Crew " + kind, unit, 530, works, [weapon_site(self.p) + [count(FABBERS_2, "<", self.p["cata_crew"])]], n=2, helpers=(0, self.p["cata_push"] or self.p["doom_push"]))
-               for kind, unit, works in (("Tank", "HwTankFab2", TANK_2), ("Bot", "HwBotFab2", BOT_2))] if self.p["cata"] and self.p["cata_crew"] else []),
-            *([make("Catalyst Crew Air", "HwAirFab2", 531, AIR_2, [weapon_wings(self.p) + [count(AIR_FABBERS_2, "<", self.p["cata_air"])]], n=2, helpers=(0, self.p["cata_push"] or self.p["doom_push"]))]
-              if self.p["cata_air"] else []),
+            *self.engine_hands(), *self.catalyst_hands(),
         ]
+
+    def engine_hands(self):
+        """On the planet that gets engines: the advanced fabbers that build them, the basic ones that help, and fighters"""
+        p = self.p
+        if not p["halley"]:
+            return []
+        crews = [("Tank", "HwTankFab2", TANK_2), ("Bot", "HwBotFab2", BOT_2)] + ([("Air", "HwAirFab2", AIR_2)] if p["ferry_air"] else [])
+        out = [make("Engine Crew " + kind, unit, 530, works, [
+            [*site, elsewhere(p), count_all(EXTRACTORS, ">=", mex), count(FABBERS_2, "<", most)] for site in launch_site() for mex, most in engine_crews(p)], n=2, helpers=(0, p["doom_push"]))
+               for kind, unit, works in crews]
+        if p["halley_hands"]:
+            out += [make("Engine Hands " + kind, unit, 530, works, [
+                [*site, elsewhere(p), count_all(EXTRACTORS, ">=", p["halley_works"] or p["halley"]), count(FABBERS, "<", p["halley_hands"])] for site in launch_site()], n=2)
+                    for kind, unit, works in (("Tank", "HwTankFab", TANK), ("Bot", "HwBotFab", BOT), ("Air", "HwAirFab", AIR))]
+        if p["halley_air"]:
+            out.append(make("Engine Guard", "HwHummingbird", 535, AIR, [[*site, elsewhere(p), count(FIGHTERS, "<", p["halley_air"])] for site in launch_site()], n=2))
+        return out
+
+    def catalyst_hands(self):
+        """On the metal planet: the advanced fabbers that build the Catalysts"""
+        p = self.p
+        helpers = (0, p["cata_push"] or p["doom_push"])
+        out = []
+        if p["cata"] and p["cata_crew"]:
+            out += [make("Catalyst Crew " + kind, unit, 530, works, [weapon_site(p) + [count(FABBERS_2, "<", p["cata_crew"])]], n=2, helpers=helpers)
+                    for kind, unit, works in (("Tank", "HwTankFab2", TANK_2), ("Bot", "HwBotFab2", BOT_2))]
+        if p["cata_air"]:
+            out.append(make("Catalyst Crew Air", "HwAirFab2", 531, AIR_2, [weapon_wings(p) + [count(AIR_FABBERS_2, "<", p["cata_air"])]], n=2, helpers=helpers))
+        return out
 
     # --- units: the last entry of each works takes what the ones above leave
 
@@ -257,56 +280,81 @@ class Factories:
             out.append(make("Lead Hands", "HwOrbFab", 511, PAD, [[SAFE_PLANET, count_all(ORBITAL_FABBERS, "<", p["orb_n"], True)] + before], n=1))
         if p["ferry"]:
             trips = [[FREE_PLANET, count_all(EXTRACTORS, ">=", p["ferry_safe"])], [SAFE_PLANET]] if p["ferry_safe"] else [[FREE_PLANET]]
-            boats = [[count_all(FERRIES, "<", p["ferry"], True)]]
-            if p["ferry_adv"] and p["ferry_air"] in (3, 4):   # then the home sends them, and an empty one elsewhere mustn't keep it from building another
-                boats.append([HERE, count(FERRIES, "<", p["ferry"], True)])
             won = [ruled(p) + [FREE_PLANET, count(FERRIES, "<", max(2, p["beach"]))]] if p["ferry_won"] or p["beach"] else []   # an empty one stays where it unloaded, and counts there
-            if p["orb_lead"]:
-                boats = [boat + [test] for boat in boats for test in (count_all(ORBITAL_FABBERS, ">=", 1), count_all(EXTRACTORS, ">=", p["orb_free"]))]
-                if p["orb_lead"] == 2:
-                    boats.append([count_all(FERRIES, "<", 1, True)])
-            out.append(make("Ferry Boat", "HwFerry", 510, PAD, sailing_time(p, [trip + boat for trip in trips for boat in boats] + won), n=1))
+            out.append(make("Ferry Boat", "HwFerry", 510, PAD, sailing_time(p, [trip + few for trip in trips for few in self.few_boats()] + won), n=1))
         return out
 
-    def orbital(self):
+    def few_boats(self):
+        """Condition groups, any of which allows another transport"""
         p = self.p
-        out = self.ferries()
+        boats = [[count_all(FERRIES, "<", p["ferry"], True)]]
+        if p["ferry_adv"] and p["ferry_air"] in (3, 4):   # then the home sends them, and an empty one elsewhere mustn't keep it from building another
+            boats.append([HERE, count(FERRIES, "<", p["ferry"], True)])
+        if p["orb_lead"]:
+            boats = [boat + [test] for boat in boats for test in (count_all(ORBITAL_FABBERS, ">=", 1), count_all(EXTRACTORS, ">=", p["orb_free"]))]
+        if p["orb_lead"] == 2:
+            boats.append([count_all(FERRIES, "<", 1, True)])
+        return boats
+
+    def orbital_hands(self):
+        p = self.p
+        out = []
         if p["gas"]:
             out.append(make("Orbital Hands", "HwOrbFab", 512, PAD, [
                 [FREE_BODY, count_all(ORBITAL_FABBERS, "<", 1, True), NO_FREE_PLANET]], n=1))
         if p["gate_crew"]:
             out.append(make("Gate Hands", "HwOrbFab", 513, PAD, [
                 [HERE, elsewhere(p), count_all(EXTRACTORS, ">=", p["gate_crew_mex"]), count_all(ORBITAL_FABBERS, "<", p["gate_crew"], True)]], n=1))
-        if p["sky_titan"]:
-            crews = [(p["titan_mex"], p["titan_crew"])] + ([(p["titan_big"], 2 * p["titan_crew"])] if p["titan_big"] else [])
-            out.append(make("Titan Hands", "HwOrbFab", 515, PAD, [
-                [HERE, count_all(EXTRACTORS, ">=", mex), count(ORBITAL_FABBERS, "<=", crew)] for mex, crew in crews], n=p["titan_pads"]))
-            if p["titan_escort"]:
-                out.append(make("Titan Escort", "HwAvenger", 460, PAD, [
-                    [HERE, MANY_PLANETS, count_all(SKY_TITANS, ">=", 1, True), count(ORBITAL_FIGHTERS, "<", 2 * p["titan_escort"])]] + ([
-                        [HERE, MANY_PLANETS, count_all(EXTRACTORS, ">=", p["titan_big"]), count_all(SKY_TITANS, ">=", 1, True),
-                         count(ORBITAL_FIGHTERS, "<", (p["titan_fleet"] + 1) * p["titan_escort"])]] if p["titan_fleet"] else [])))
-        if p["yard"]:
-            fighters = count(ORBITAL_FIGHTERS, "<", 60)
-            convoy = [count(BEAMS, ">=", 1), ratio(ORBITAL_FIGHTERS, BEAMS, "<", p["escort"]), fighters]
-            if p["yard_fab"]:
-                out.append(make("Yard Hands", "HwOrbFab", 514, PAD, [quiet(p) + [count(EXTRACTORS, ">=", p["yard_mex"]), count(ORBITAL_FABBERS, "<", p["yard_fab"])]], n=1))
-            out += [
-                make("Beam", "HwBeam", 500, YARD, [[count_all(BEAMS, "<", p["lasers"], True)]]),
-                make("Avenger Convoy", "HwAvenger", 445, PAD, [convoy]), make("Avenger Yard", "HwAvenger", 510, YARD, [convoy])]
-        if p["sky"]:
-            known = yes("EnemyOrbitalPresenceOnPlanet")
-            fleet = [[known, count("Orbital & Fighter & Mobile", "<", p["sky"])]]
-            out.append(make("Avenger", "HwAvenger", 450, PAD, fleet + (
-                    [[MANY_PLANETS, *spare(p), count(ORBITAL_FIGHTERS, "<", p["sky_rich"])]] if p["sky_rich"] else [])))
+        return out
+
+    def titans(self):
+        """The crew that builds the orbital titans, and the fighters that go with them"""
+        p = self.p
+        if not p["sky_titan"]:
+            return []
+        crews = [(p["titan_mex"], p["titan_crew"])] + ([(p["titan_big"], 2 * p["titan_crew"])] if p["titan_big"] else [])
+        out = [make("Titan Hands", "HwOrbFab", 515, PAD, [
+            [HERE, count_all(EXTRACTORS, ">=", mex), count(ORBITAL_FABBERS, "<=", crew)] for mex, crew in crews], n=p["titan_pads"])]
+        if p["titan_escort"]:
+            out.append(make("Titan Escort", "HwAvenger", 460, PAD, [
+                [HERE, MANY_PLANETS, count_all(SKY_TITANS, ">=", 1, True), count(ORBITAL_FIGHTERS, "<", 2 * p["titan_escort"])]] + ([
+                    [HERE, MANY_PLANETS, count_all(EXTRACTORS, ">=", p["titan_big"]), count_all(SKY_TITANS, ">=", 1, True),
+                     count(ORBITAL_FIGHTERS, "<", (p["titan_fleet"] + 1) * p["titan_escort"])]] if p["titan_fleet"] else [])))
+        return out
+
+    def yard(self):
+        p = self.p
+        if not p["yard"]:
+            return []
+        fighters = count(ORBITAL_FIGHTERS, "<", 60)
+        convoy = [count(BEAMS, ">=", 1), ratio(ORBITAL_FIGHTERS, BEAMS, "<", p["escort"]), fighters]
+        hands = [make("Yard Hands", "HwOrbFab", 514, PAD, [
+            quiet(p) + [count(EXTRACTORS, ">=", p["yard_mex"]), count(ORBITAL_FABBERS, "<", p["yard_fab"])]], n=1)] if p["yard_fab"] else []
+        return hands + [
+            make("Beam", "HwBeam", 500, YARD, [[count_all(BEAMS, "<", p["lasers"], True)]]),
+            make("Avenger Convoy", "HwAvenger", 445, PAD, [convoy]), make("Avenger Yard", "HwAvenger", 510, YARD, [convoy])]
+
+    def avengers(self):
+        """Orbital fighters for a planet that has the enemy in orbit, and from banked metal"""
+        p = self.p
+        if not p["sky"]:
+            return []
+        known = yes("EnemyOrbitalPresenceOnPlanet")
+        fleet = [[known, count("Orbital & Fighter & Mobile", "<", p["sky"])]]
+        return [make("Avenger", "HwAvenger", 450, PAD, fleet + (
+            [[MANY_PLANETS, *spare(p), count(ORBITAL_FIGHTERS, "<", p["sky_rich"])]] if p["sky_rich"] else []))]
+
+    def satellites(self):
+        """Scout satellites: for other planets, for the targets of launchers, engines, and Catalysts, and for a home without the enemy"""
+        p = self.p
+        out = []
         if p["recon"]:
-            aimed = [[MANY_PLANETS, count_all(SILOS, ">=", 1), count_all("Orbital & Recon & Mobile", "<", p["silo_eyes"], True)]] if p["silo_eyes"] else []
+            aimed = [[MANY_PLANETS, count_all(SILOS, ">=", 1), count_all(SATELLITES, "<", p["silo_eyes"], True)]] if p["silo_eyes"] else []
             if p["halley"] or p["cata"]:
-                aimed += [[MANY_PLANETS, count_all(doom, ">=", 1, True), count_all("Orbital & Recon & Mobile", "<", p["doom_eyes"], True)] for doom in (ENGINES, CATALYSTS)]
-            out.append(make("Arkyd", "HwArkyd", 470, PAD, [[MANY_PLANETS, count_all("Orbital & Recon & Mobile", "<", p["recon"], True)]] + aimed, n=1))
+                aimed += [[MANY_PLANETS, count_all(doom, ">=", 1, True), count_all(SATELLITES, "<", p["doom_eyes"], True)] for doom in (ENGINES, CATALYSTS)]
+            out.append(make("Arkyd", "HwArkyd", 470, PAD, [[MANY_PLANETS, count_all(SATELLITES, "<", p["recon"], True)]] + aimed, n=1))
         if p["hold_eyes"]:
-            out.append(make("Arkyd Home", "HwArkyd", 468, PAD, [
-                [MANY_PLANETS, elsewhere(p), count(EXTRACTORS, ">=", 16), count("Orbital & Recon & Mobile", "<", p["hold_eyes"])]], n=1))
+            out.append(make("Arkyd Home", "HwArkyd", 468, PAD, [[MANY_PLANETS, elsewhere(p), count(EXTRACTORS, ">=", 16), count(SATELLITES, "<", p["hold_eyes"])]], n=1))
         return out
 
     def volley(self):
