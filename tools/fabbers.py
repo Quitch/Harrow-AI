@@ -1,7 +1,7 @@
 """What the Commander and the fabbers build"""
 from conditions import (
     ADVANCED_SPOT, AIR_FABBERS_2, AIR_WORKS, AIR_WORKS_2, AWAY, BEAMS, BOMBERS, BOT_WORKS, BOT_WORKS_2, CANNONS, CATALYSTS, ENEMY_HERE, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAGS, FLAK, FREE_BODY,
-    FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, HEAVY_WORKS, HERE, HOME_ARMY, HOME_BASE, JIGS, LAND, LAND_WORKS, MANY_PLANETS, MARKS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
+    FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, HEAVY_WORKS, HELD, HERE, HOME_ARMY, HOME_BASE, JIGS, LAND, LAND_WORKS, MANY_PLANETS, MARKS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
     NO_LAND, NO_METAL_SPOT, NO_ORBITAL_FABBER_THERE, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SAFE_PLANET, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS,
     SHIPS, SILOS, SKY_TITANS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, calm_start, check, count, count_all, elsewhere, enemy_commander, enemy_ratio, energy_banked, energy_below, entry, ferry_crew, here, in_base, in_transit, launch_site, metal_banked, no, place, pool, quiet, raiders_near, ratio, ruled, rules, sailing, sailing_time, seen, spare, unmet, value, weapon_site, weapon_wings, yes)
 
@@ -80,6 +80,8 @@ class Fabbers:
         key = FACTORY[kind]
         if kind == "air" and self.p["blue"] and not name.startswith("Opening"):
             groups = [g + [count(WORKS, ">=", 1)] for g in groups]
+        if self.p["gate_ahead"] and kind != "sea":   # a new base knows where a factory fits before it knows where the teleporter does
+            groups = [g + [HELD] for g in groups] + ([g + [NO_LAND, enemy_commander("<=")] for g in groups] if kind == "air" else [])
         if kind == "sea":
             groups = [g + may for g in groups for may in sailing(self.p["lake"], self.p["lake_r"])]
         return entry(name, key, priority, ANY, [g + [place(key)] for g in groups], n=n, helpers=(0, 3), shared=shared, sort="FromMainBase",
@@ -438,6 +440,8 @@ class Fabbers:
             trips = [trips[0] + [test] for test in (enemy_ratio(">=", p["won"]), count(HOME_ARMY, "<", p["won_army"], False))]
         elif p["ferry_won"]:   # the enemy has nowhere else to live, so it doesn't matter how many of them die there
             trips.append(self.ruling + [FREE_PLANET, count(ferry_crew(p), ">=", 1, False), pool(FERRIES, ">=", 1)])
+        if p["gate_crew"]:   # a transport under way to the enemy's planet holds it, and an orbital fabber raises a teleporter there three times as fast
+            trips = [trip + may for trip in trips for may in ([here(p)], [count(ORBITAL_FABBERS, "<", 1)])]
         def boats(name, trips, task):
             """ferry_air=3: air fabbers where no enemy has been seen on this planet, or one lives elsewhere for sure, and land fabbers in time where the home is shared"""
             if p["ferry_air"] != 3:
@@ -541,6 +545,9 @@ class Fabbers:
         if p["gate_first"]:   # the army can't follow before there is one, and the enemy finds a new base within minutes
             out.append(entry("Gate First", "HwGate", 1006, ANY, [[AWAY, count(GATES, "<", 1), place("HwGate")]], helpers=(0, p["gate_help"] - 1),
                              placement=rules(buffer=4)))
+        if p["gate_crew"]:
+            out.append(entry("Gate Trip", None, 1002, ["HwOrbFabs"], [[SOLID, HELD, elsewhere(p), FREE_PLANET, NO_ORBITAL_FABBER_THERE, in_transit(ORBITAL_FABBERS, "<", 1)]],
+                             task="OrbitalFabberMoveToPlanet"))
         if p["gate_any"]:   # the home gate, as soon as any gate stands. 2: as soon as the pad stands
             groups = [[count_all(GATES, ">=", 1), count(GATES, "<", 1), place("HwGate")]]
             if p["gate_any"] > 1:

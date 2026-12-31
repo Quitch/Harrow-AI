@@ -368,6 +368,27 @@ class Options(unittest.TestCase):
             self.assertEqual([t["value0"] for t in mines], [36])
         self.assertNotIn("Catalyst Works", named(make(flag="3", cata="50")[1]))
 
+    def test_on_other_planets_a_teleporter_comes_before_the_factories(self):
+        held = {"test_type": "UnitCountOnPlanet", "unit_type_string0": "Commander | (Structure & Teleporter)", "compare0": ">=", "value0": 1, "boolean": True}
+        plain, ahead = (named(make(gate_ahead=given)[1]) for given in ("0", "1"))
+        for name in ("Opening Works", "Tank Works", "Second Works"):
+            for tests in ahead[name]["build_conditions"]:
+                self.assertIn(held, tests, name)
+            self.assertFalse(any(held in tests for tests in plain[name]["build_conditions"]), name)
+        free = [tests for tests in ahead["Opening Works Air"]["build_conditions"] if held not in tests]
+        self.assertEqual(len(free), len(plain["Opening Works Air"]["build_conditions"]))   # on water, where no teleporter fits, unless the enemy lives there
+
+    def test_orbital_fabbers_go_ahead_of_the_transports_to_the_enemy(self):
+        _, fabbers, factories, _, _ = make(flag="3", gate_crew="2", gate_crew_mex="40")
+        fabbers, factories = named(fabbers), named(factories)
+        trip, hands = fabbers["Gate Trip"], factories["Gate Hands"]
+        self.assertEqual((trip["task_type"], trip["builders"]), ("OrbitalFabberMoveToPlanet", ["HwOrbFabs"]))
+        self.assertGreater(fabbers["Orbit Gate"]["priority"], trip["priority"])
+        self.assertEqual([t["value0"] for t in hands["build_conditions"][0] if t["test_type"] == "UnitCount" and "Extractor" not in t["unit_type_string0"]][-1], 2)
+        waits = [any(t.get("unit_type_string0") == "Fabber & Orbital & Mobile" for t in tests) for tests in fabbers["Ferry"]["build_conditions"]]
+        self.assertEqual(waits.count(True) * 2, len(waits))
+        self.assertNotIn("Gate Trip", named(make(flag="3")[1]))
+
     def test_more_fabbers_can_be_asked_for_engines_and_catalysts(self):
         for asked, least in (({}, 4), ({"doom_help": "12"}, 12)):
             made = named(make(flag="3", halley="40", halley_works="20", cata="50", **asked)[1])

@@ -78,6 +78,9 @@ PARAMS = {
     # sky_go: orbital fighters go in groups of so many to a planet that asks for them, while as many stay
     "sky_go": 0,
     "gas": 8, "gas_mex": 24, "gas_fac": 8, "gate_any": 2, "gate_mex": 8, "gate_first": 1, "gate_pri": 985, "gate_help": 4, "sky": 48,
+    # gate_ahead: where neither the Commander nor a teleporter of ours is, basic factories wait for the teleporter. gate_crew: so many orbital fabbers, from gate_crew_mex extractors
+    # on, that go one at a time to a planet without a base of ours, the enemy's own too, and raise a teleporter there. The transports for such a planet let them go first
+    "gate_ahead": 0, "gate_crew": 0, "gate_crew_mex": 0,
     # orb_lead: an orbital fabber settles other planets, orb_n of them at a time, ahead of the transports (1), or after the first one (2). With ferry=0 there are
     # no transports. orb_mine: it builds basic extractors there up to that number before it goes on
     "orb_lead": 0, "orb_n": 1, "orb_free": 40, "orb_mine": 0,
@@ -161,6 +164,7 @@ NEEDED = {
     "flag_mex": ("flag_mark",),
     "halley": ("halley_hands", "halley_air"),
     "halley_hands": ("halley_first",),
+    "gate_crew": ("gate_crew_mex",),
     "cata": ("cata_air",),
     "cata_air": ("cata_works",),
     "flag_mark": ("mark_mex", "flag_won"),

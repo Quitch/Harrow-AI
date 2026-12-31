@@ -3482,6 +3482,46 @@ It's read as shb was: the score decides and the lead is reported; 1.5 standard e
 - **What is read first:** the Catalysts that stand at 1,500 s, and the time of the fifth.
 - **What goes into the next version:** a change that is 1.5 standard errors or more above zero in one of these two, and not more than one below zero in the score. One map can't say more. The version then plays whole games on all the maps with separate starts.
 
+**Teleporters on the enemy's home** (33 to 35 recorded games with separate starts, several versions, read 2026-12-31). Armies of 100 land units and more came through a teleporter onto Harrow's home in 13 of 33 games, and Harrow lost 8 of these and won 1. These are 8 of its 11 recorded losses. So the question was why Harrow's own army seldom gets through.
+
+- Economies are no reason: extractors bring 287, 521, 826, and 1,134 metal a second at 600, 900, 1,200, and 1,500 s for Harrow, and 273, 535, 819, and 1,099 for Q-Uber.
+- In a game Q-Uber begins 9.8 teleporters on Harrow's home and Harrow 5.1 on Q-Uber's. Half of them live 10 to 12 s, on both sides. 52 of Q-Uber's 344 and 12 of Harrow's 180 stood for 60 s or more.
+- One that stands for two minutes brings an army: 20 units or more in 4 of 4 cases for Harrow and in 15 of 27 for Q-Uber. One that lives less than 30 s brings none. In one game 207 units came through in 43 s.
+- Both sides have as many bombers at home (Harrow 9, 20, and 29 at 600, 1,000, and 1,500 s, Q-Uber 12, 24, and 29) and as many scouts.
+
+**How long a finished one stands** (bench: a version against itself, from 520 s on a finished enemy teleporter every 40 s on each home, at 25 places apart from each other):
+
+| Home defended by | Teleporters | Stood 60 s or more |
+|---|---|---|
+| `lb18a` with `rest_out=1` | 128 | 48% |
+| and `eyes=4` | 139 | 50% |
+| and `eyes=12` | 65 | 54% |
+| and `radar_mex=99` | 106 | 53% |
+| and both `eyes=4` and `radar_mex=99` | 116 | 48% |
+| and three advanced radars | 65 | 49% |
+| and `sting=8 sting_n=6` | 71 | 51% |
+
+Scouts, radar, and larger groups of bombers change nothing. The number of bombers does: half of the teleporters live 107 s against fewer than 8 bombers, 75 s against 8 to 12, 52 s against 12 to 16, 42 s against 16 to 24, and 31 s against more.
+
+**Who builds it decides whether it's ever finished.** A teleporter costs 1,000 metal, and what works on it is shot at from the first seconds. Metal put in by the builders' orders, 14 recordings, both sides (Harrow finished 21 of 84, Q-Uber 25 of 159):
+
+| Builder | Metal a second | Seconds for one | Begun | Finished |
+|---|---|---|---|---|
+| Basic vehicle fabber | 13 | 77 | 33 | 4 |
+| Basic bot fabber | 9 | 111 | 19 | 0 |
+| Basic air fabber | 10 | 100 | 84 | 5 |
+| Orbital fabber | 45 | 22 | 79 | 30 |
+| Advanced fabber | 50 to 70 | 14 to 20 | 11 | 7 |
+
+Harrow sends basic fabbers by transport: 18.7 transports a game by 1,500 s in series fe33, and 0.6 orbital fabbers.
+
+**A landed fabber often begins a factory first.** The AI works out where a basic factory fits before anything else, so on a new base `Opening Works` passes while the teleporter still has no room. Of Harrow's ground fabbers on the enemy's home 13, 21, 20, and 36% began a factory first in four sets of recordings, and they live 21 to 32 s there. A transport that flies over a planet founds a new base there about once a second, 15 to 25 in one landing.
+
+Two settings come from this, both off by default:
+
+- `gate_ahead=1`: where neither the Commander nor a teleporter of Harrow's is, basic factories wait for the teleporter.
+- `gate_crew=N`: so many orbital fabbers, from `gate_crew_mex` extractors on, that go one at a time to a planet without a base of Harrow's, the enemy's home too, and raise a teleporter there. Transports for such a planet let them go first.
+
 ### Networks of Harrow's own
 
 The game asks a neural network when a group of land units, bombers, or fighters may attack, when it turns back, and what it goes for. A tree without a `neural_networks` folder gets the game's own three. `net=1` gives Harrow three of its own ([nets.py](../tools/nets.py)). They aren't trained: each is one comparison, how strong a group is

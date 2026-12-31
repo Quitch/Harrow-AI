@@ -154,6 +154,7 @@ UNREACHED_SPOT = yes("BaseHasEmptyMetalSpotForBasic")
 FULL_PLANET, ROOM_LEFT = yes("UnableToExpand"), no("UnableToExpand")
 HERE = count("Commander", ">=", 1)
 AWAY = count("Commander", "<", 1)
+HELD = count("Commander | (Structure & Teleporter)", ">=", 1)   # the Commander's planet, or one with a teleporter
 ENEMY_HERE, NO_ENEMY_HERE = yes("EnemySurfacePresenceOnPlanet"), no("EnemySurfacePresenceOnPlanet")
 FREE_PLANET, NO_FREE_PLANET = yes("PlanetWithoutPresence"), no("PlanetWithoutPresence")
 SAFE_PLANET = yes("SafePlanetWithoutPresence")   # not one where an army was seen and that we have not looked at for minutes

@@ -267,6 +267,9 @@ class Factories:
         if p["gas"]:
             out.append(make("Orbital Hands", "HwOrbFab", 512, PAD, [
                 [FREE_BODY, count_all(ORBITAL_FABBERS, "<", 1, True), NO_FREE_PLANET]], n=1))
+        if p["gate_crew"]:
+            out.append(make("Gate Hands", "HwOrbFab", 513, PAD, [
+                [HERE, elsewhere(p), count_all(EXTRACTORS, ">=", p["gate_crew_mex"]), count_all(ORBITAL_FABBERS, "<", p["gate_crew"], True)]], n=1))
         if p["sky_titan"]:
             crews = [(p["titan_mex"], p["titan_crew"])] + ([(p["titan_big"], 2 * p["titan_crew"])] if p["titan_big"] else [])
             out.append(make("Titan Hands", "HwOrbFab", 515, PAD, [
