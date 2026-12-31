@@ -3590,14 +3590,14 @@ By map, won, undecided, and lost: Roc 12, 1, 3; Hemlock 11, 2, 3; EVAK 11, 2, 3;
 
 | Side | Landings | Factory first | Teleporter first | Teleporter begun after landing |
 |---|---|---|---|---|
-| Harrow | 51 | 41 | 2 | 86 s for ground fabbers, 108 s for air fabbers |
-| Q-Uber | 53 | 5 | 38 | 11 to 22 s |
+| Harrow | 52 | 41 | 2 | 86 s for ground fabbers, 108 s for air fabbers |
+| Q-Uber | 52 | 5 | 38 | 11 to 22 s |
 
-The reason is the one found on separate starts: the room for a basic factory is worked out before the room for a teleporter. On EVAK-TWO and Basilica, where Harrow scores least, Q-Uber then holds one of the two other planets, with 23 to 34 thousand metal of buildings against 0 to 18 at 900 s in six of nine games. `gate_ahead=1` puts the teleporter first here too.
+The reason is the one found on separate starts: the room for a basic factory is worked out before the room for a teleporter. On EVAK-TWO and Basilica, where Harrow scores least, Q-Uber then holds one of the two other planets, with 23 to 34 thousand metal of buildings against 0 to 10 at 900 s in six of nine games. `gate_ahead=1` puts the teleporter first here too.
 
-Before 330 s one sniper bot, for 150 metal, killed 45 of Harrow's extractors and 22 of its ground fabbers in these 28 games. It walks from extractor to extractor while Harrow's army of about 17 stands 300 to 800 away. Q-Uber lost 8 extractors and no ground fabber. Patrols, lone raiders, and towers were tried in earlier series and brought nothing.
+Before 330 s a single sniper bot, for 150 metal, stood beside 36 of the 45 extractors and 22 of the 35 ground fabbers that Harrow lost in these 28 games. It walks from extractor to extractor while Harrow's army of about 17 stands 300 to 800 away. Q-Uber lost 8 extractors and no ground fabber. Patrols, lone raiders, and towers were tried in earlier series and brought nothing.
 
-**Series op3: Legion's opening on shared starts, written before its first game** (2026-12-31). The eight maps of `space`, 256 games to 640 s, 16 changes, each on in half of the 32 versions. The base is `lb18a` with `rest_out=1` and the changes of cw1.
+**Series op19: Legion's opening on shared starts, written before its first game** (2026-12-31). The eight maps of `space`, 256 games to 640 s, 16 changes, each on in half of the 32 versions. The base is `lb18a` with `rest_out=1` and the changes of cw1.
 
 | Change | Settings |
 |---|---|
