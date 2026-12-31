@@ -425,7 +425,8 @@ class Options(unittest.TestCase):
         self.assertNotIn("Ferry Safe Advanced", given)
         sooner = named(make(flag="3", ferry_air="3", ferry_adv="3", ferry_adv_mex="45")[1])["Ferry Advanced"]
         self.assertIn('"value0": 45', json.dumps(sooner["build_conditions"]))
-        self.assertEqual(len(given["Ferry"]["build_conditions"]), 2 * len(plain["Ferry"]["build_conditions"]))
+        for name in ("Ferry", "Ferry Air", "Ferry Safe", "Ferry Safe Air"):
+            self.assertEqual(len(given[name]["build_conditions"]), 2 * len(plain[name]["build_conditions"]))
 
     def test_more_fabbers_can_be_asked_for_engines_and_catalysts(self):
         for asked, least in (({}, 4), ({"doom_help": "12"}, 12)):

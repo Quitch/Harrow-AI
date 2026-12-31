@@ -3572,6 +3572,26 @@ On Pax this still left half of the planet open (45 Umbrellas at 1,500 s, 51%), a
 **Orbital fabbers don't do it either** (four recorded games with `gate_crew=2`, two maps, and four games with a log, 2026-12-31). The log says that the order for the teleporter passes at once where the fabber arrives. But it arrives on the near side of the planet, flies at a speed of 20 for up to 100 s to the place it was given, and is shot by fighters in orbit on the way, 210 away at the median. Eight arrived in two games, and six of them began nothing. One planet takes one trip at a time, so a fabber that can't finish holds up the next. An advanced fabber from a transport needs 14 to 20 s for a teleporter:
 
 - `ferry_adv=N`: where the enemy lives on another planet, transports take only advanced fabbers as soon as N of them stand at home. Until then the basic ones go. Harrow has none of them at 600 s, 4 to 9 at 900 s, and 6 to 22 at 1,200 s, but on Gaf the first come at 1,050 s.
+- `ferry_adv_mex=M`: these trips from M extractors on, before the planet's own works are done. Without it they waited for the extractors that `ferry` asks for.
+- `gate_camp=N`: a second and third teleporter at home, within 50 of half of an army of N, and 100 from the next one. An idle army waits 100 from a land factory and 200 to 500 from the only teleporter, and has to walk that far while the teleporter on the other side is under fire.
+
+**Recordings of the four changes together** (versions `tg5`, `tg8`, and `tg11`, six games in the client, up to 1,900 s, 2026-12-31). A trip means a fabber that arrives on Harrow's home, and a gate means a teleporter that Q-Uber begins there:
+
+| Version | Map | Umbrellas aimed at | Trips | Gates | What came of it |
+|---|---|---|---|---|---|
+| `tg5` | Gaf | 45 | 10 | 3 | undecided |
+| `tg5` | Pax | 45 | 17 | 7 | lost, one gate stood for 438 s |
+| `tg8` | Pax | 45 | 3 | 24 | undecided, one air fabber began them all |
+| `tg8` | Piratical | 45 | 13 | 0 | undecided |
+| `tg11` | Pax | 34 | 14 | 14 | undecided, one gate stood for 369 s and 183 units came through |
+| `tg11` | Piratical | 34 | 17 | 4 | undecided |
+
+- `umb_wide` is dropped. Harrow's home saw about 9 gates a game, against 9.8 in the recordings without it, and 34 to 47 Umbrellas covered 46 to 51% of the planet, 71% once. It costs 34 to 47 thousand metal.
+- `ferry_adv` does what it's for. Two advanced fabbers arrived. Their teleporters were finished 11 and 19 s later and stood for 43 and 161 s, and through the second one 144 units crossed. But Harrow went on sending basic fabbers too, from moons and on its trips to safe planets, and one planet takes one trip at a time. So with `ferry_adv` every kind of trip now waits for the advanced ones, once N of them stand on any planet.
+- With `gate_camp` a quarter of the home army stands within 160 of a teleporter, against 235 to 367 before.
+- `quiet_bombs=30` (14 before) goes into the next version: in the recordings a gate on a home with fewer than 8 bombers stood for 107 s at the median, and with more than 24 for 31 s.
+
+**Where the first trips go** (37 recorded games on seven maps, up to 600 s, 2026-12-31). On Zaphod, Gaf, Annihilator, and Piratical, 26 of Harrow's 27 first trips went to the enemy's home, though a free planet was there on three of these maps. Q-Uber did the same in 21 of 27. The engine gives each planet points for the enemies known there, and at that time nothing is known. No test in an entry names the target planet, so Harrow can't choose. The next trip goes to a free planet, usually within 30 s, so the order is left as it is.
 
 **Reading of sc1** (128 whole games on shared starts, base `lb18a`, 2026-12-31): 72 won, 40 lost, and 16 undecided, 62% of the points. Nothing goes in yet.
 

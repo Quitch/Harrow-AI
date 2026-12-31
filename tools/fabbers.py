@@ -447,12 +447,11 @@ class Fabbers:
             if p["ferry_air"] != 3:
                 return [entry(name, None, 1000, crew, sailing_time(p, trips), n=p["ferry"], task=task)]
             shared = "hw-" + name.lower().replace(" ", "-")
-            if p["ferry_adv"] and task == "TransportToPlanet":   # an advanced one raises a teleporter in 14 to 20 s, and a basic one in 77 to 111
+            extra = []
+            if p["ferry_adv"]:   # an advanced one raises a teleporter in 14 to 20 s, and a basic one in 77 to 111. The enemy's home counts as safe while nothing of it is in sight
                 adv = [count(FABBERS_2, ">=", p["ferry_adv"], False), pool(FERRIES, ">=", 1)]
-                extra = [entry(name + " Advanced", None, 1008, ["HwTankFab2", "HwBotFab2", "HwAirFab2"], sailing_time(p, [[HERE, elsewhere(p), FREE_PLANET, count_all(EXTRACTORS, ">=", p["ferry_adv_mex"] or p["ferry_safe"])] + adv]), n=p["ferry"], shared=shared, task=task)]
-                trips = [trip + may for trip in trips for may in ([here(p)], [count_all(FABBERS_2, "<", p["ferry_adv"], False)])]   # on all planets, or a moon with a basic one goes on sending it
-            else:
-                extra = []
+                extra = [] if "Safe" in task else [entry(name + " Advanced", None, 1008, ["HwTankFab2", "HwBotFab2", "HwAirFab2"], sailing_time(p, [[HERE, elsewhere(p), FREE_PLANET, count_all(EXTRACTORS, ">=", p["ferry_adv_mex"] or p["ferry_safe"])] + adv]), n=p["ferry"], shared=shared, task=task)]
+                trips = [trip + may for trip in trips for may in ([here(p)], [count_all(FABBERS_2, "<", p["ferry_adv"], False)])]
             land = [[ENEMY_HERE, here(p)]] + ([[count_all(EXTRACTORS, "<", p["ferry_land"])]] if p["ferry_land"] else [])   # the first trips go to planets with metal
             return [*extra, entry(name, None, 1000, crew, sailing_time(p, [trip + when for trip in trips for when in land]), n=p["ferry"], shared=shared, task=task),
                     entry(name + " Air", None, 1000, ["HwAirFab"], sailing_time(p, [trip + [alone] for trip in trips for alone in calm_start(p)]), n=p["ferry"], shared=shared, task=task)]
