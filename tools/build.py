@@ -107,7 +107,8 @@ PARAMS = {
     # with flag, for the base that has the walls: com_stay: the Commander works only there (1), and helps nobody either (2), as that has no base. com_power: with nothing else to do it builds power plants there, up to so many. fort_umb, fort_gun, fort_anti: so many Umbrellas, towers, and anti-nukes there,
     # from fort_mex extractors in all on, all the Umbrellas from twice as many. The anti-nukes go by guard_all and anti_step.
     # fort_match: as many anti-nukes there as the enemy has launchers that the AI knows of, this many at most, as its missiles come together
-    "com_stay": 0, "com_power": 0, "fort_umb": 0, "fort_gun": 0, "fort_anti": 0, "fort_match": 0, "fort_mex": 16,
+    # fort_umb_early: only so many Umbrellas there until the first advanced factory stands
+    "com_stay": 0, "com_power": 0, "fort_umb": 0, "fort_umb_early": 0, "fort_gun": 0, "fort_anti": 0, "fort_match": 0, "fort_mex": 16,
     # anti_field: so many more anti-nukes over the other bases of a planet where the enemy doesn't live, each 200 from the next, by guard_all and anti_step
     "anti_field": 0,
     # umb_wide: Umbrellas over a home planet without the enemy, one in each base and 200 from the next, from umb_wide_mex extractors on, up to so many of all kinds there
@@ -186,7 +187,7 @@ NEEDED = {
     "cata_air": ("cata_works",),
     "flag_mark": ("mark_mex", "flag_won"),
     "eyes_land": ("eyes_land_mex",),
-    "flag": ("flag_mex", "flag_mark", "mark_mex", "flag_won", "com_stay", "com_power", "fort_umb", "fort_gun", "fort_anti", "fort_match", "silo_fort", "halley", "cata"),
+    "flag": ("flag_mex", "flag_mark", "mark_mex", "flag_won", "com_stay", "com_power", "fort_umb", "fort_umb_early", "fort_gun", "fort_anti", "fort_match", "silo_fort", "halley", "cata"),
     "rest_bank": ("umb_rich", "sky_rich", "cannon_rich", "cannon_crews")}
 FOR_THE_TREE = {"name", "path", "races", "seers", "dbg", "net", "net_go", "net_run", "net_few", "net_aim", "net_mode", "net_com", "rain_aim", "rain_go", "rain_run", "rain_few", "kite_go", "kite_run",
                  "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay", "spots"}

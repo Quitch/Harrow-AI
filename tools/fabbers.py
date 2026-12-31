@@ -626,9 +626,11 @@ class Fabbers:
                 [HERE, *sign, count(UMBRELLAS, "<", p["umb_com"]), place("HwUmbrella")] for sign in self.from_orbit(BEAMS)], n=2, helpers=(1, 3), shared="hw-umb",
                              placement=rules(near=("Commander", 60), apart=(UMBRELLAS, 15))))
         if p["fort_umb"]:   # the numbers above are for the whole planet, and the towers of a home that the Commander has left count too
+            early, grown = p["fort_umb_early"], [count_all(HEAVY_WORKS, ">=", 1, False)] if p["fort_umb_early"] else []
+            steps = [(p["fort_mex"], early, [])] * bool(early) + [(p["fort_mex"], -(-p["fort_umb"] // 3), grown), (2 * p["fort_mex"], p["fort_umb"], grown)]
             out.append(entry("Fort Umbrella", "HwUmbrella", 905, ANY, [
-                [HOME_BASE, count_all(EXTRACTORS, ">=", mex), in_base(UMBRELLAS, "<", most), count(UMBRELLAS, "<", most + p["fort_umb"] // 2 + p["umb_wide"]), place("HwUmbrella")]
-                for mex, most in ((p["fort_mex"], -(-p["fort_umb"] // 3)), (2 * p["fort_mex"], p["fort_umb"]))], n=3, helpers=(1, 3), shared="hw-umb-fort",
+                [HOME_BASE, *more, count_all(EXTRACTORS, ">=", mex), in_base(UMBRELLAS, "<", most), count(UMBRELLAS, "<", most + p["fort_umb"] // 2 + p["umb_wide"]), place("HwUmbrella")]
+                for mex, most, more in steps], n=3, helpers=(1, 3), shared="hw-umb-fort",
                              placement=rules("FromBaseCenter", apart=(UMBRELLAS, 12))))
         if p["fort_gun"]:
             out.append(entry("Fort Gun", "HwSmallTower", 903, ANY, [

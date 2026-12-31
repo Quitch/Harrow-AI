@@ -261,6 +261,16 @@ class Options(unittest.TestCase):
         self.assertIn(count(UMBRELLAS, "<", 18), fabbers["Fort Umbrella"]["build_conditions"][1])
         self.assertNotIn("Flag Spare", named(make(flag="1")[1]))
 
+    def test_the_first_advanced_factory_comes_before_most_umbrellas(self):
+        late = named(make(flag="3", fort_umb="12", fort_umb_early="2", adv_up="47")[1])
+        few, *rest = late["Fort Umbrella"]["build_conditions"]
+        grown = count_all(HEAVY_WORKS, ">=", 1, False)
+        self.assertIn(in_base(UMBRELLAS, "<", 2), few)
+        self.assertNotIn(grown, few)
+        self.assertTrue(rest and all(grown in tests for tests in rest))
+        self.assertGreater(late["Heavy Works"]["priority"], late["Fort Umbrella"]["priority"])
+        self.assertLess(late["Heavy Works"]["priority"], late["Mine Up"]["priority"])
+
     def test_the_army_leaves_a_home_without_enemies(self):
         self.assertNotIn("Crossing Off", named(make(flag="3")[3]))
         off = named(make(flag="3", cross_off="8")[3])["Crossing Off"]["build_conditions"][0]
