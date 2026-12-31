@@ -3593,7 +3593,7 @@ On Pax this still left half of the planet open (45 Umbrellas at 1,500 s, 51%), a
 
 **Where the first trips go** (37 recorded games on seven maps, up to 600 s, 2026-12-31). On Zaphod, Gaf, Annihilator, and Piratical, 26 of Harrow's 27 first trips went to the enemy's home, though a free planet was there on three of these maps. Q-Uber did the same in 21 of 27. The engine gives each planet points for the enemies known there, and at that time nothing is known. No test in an entry names the target planet, so Harrow can't choose. The next trip goes to a free planet, usually within 30 s, so the order is left as it is.
 
-**What kills an enemy's teleporter on a moon** (116 recorded games on nine maps, all factions and versions, 2026-12-31). In the recording of `tg8` on Pax Harrow had 65 to 75 land units on the moon and both of its engines begun, the first of them finished. Q-Uber began a third teleporter there, 280 away from the army, and it stood for 140 s and let 296 units through.
+**What kills an enemy's teleporter on a moon** (116 recorded games on nine maps, all factions and versions, 2026-12-31). In the recording of `tg8` on Pax Harrow had 65 to 75 land units on the moon and the first of its two engines finished at about 1,260 s. Q-Uber had begun a third teleporter there at 1,235 s, 280 away from the army. A single basic fabber finished it, and from 1,361 s on 296 units came through. The second engine was some 100 s short.
 In these games a side began a teleporter 377 times on a planet where neither lives and where the other had 15 land units or more. 115 of them lived longer than 100 s, and through 67 an army of 20 or more came. A logistic regression on what stood there about 15 s after the start says, in standard errors:
 
 | What the holder has | Teleporter lives over 100 s | An army comes through |
@@ -3657,6 +3657,43 @@ Before 330 s a single sniper bot, for 150 metal, stood beside 36 of the 45 extra
 | `power` | `pw_mex=0.55` |
 
 It's a screen, read by the chance to win that the state at ten minutes gives. A change that is 1.5 standard errors or more above zero plays whole games on shared starts next, and nothing goes into a version from this series alone. `ahead`, `bank`, and `sting` play whole games in any case. A change of the opening that passes there also needs a look at separate starts, because the opening is the same for both.
+
+**Reading of op19** (256 games, none void, 2026-12-31). The state at ten minutes gives a 40% chance to win on average.
+
+| Change | Chance, ±3.4% | In standard errors | Income at 630 s against Q-Uber's, in standard errors | By the rule |
+|---|---|---|---|---|
+| `orb` | +9.7% | +2.9 | +2.5 | whole games |
+| `sting` | +6.9% | +2.1 | +0.9 | whole games |
+| `tower` | +4.0% | +1.2 | +1.6 | out |
+| `lend` | +1.2% | +0.4 | +1.3 | out |
+| `boats` | +0.9% | +0.3 | +0.3 | out |
+| `power` | +0.5% | +0.1 | +0.2 | out |
+| `land` | +0.2% | +0.1 | +0.3 | out |
+| `few` | -0.1% | 0.0 | +0.5 | out |
+| `mines` | -0.7% | -0.2 | -0.5 | out |
+| `fac` | -1.1% | -0.3 | -0.8 | out |
+| `radar` | -2.3% | -0.7 | -0.3 | out |
+| `ahead` | -2.5% | -0.7 | -0.7 | whole games in any case |
+| `air` | -3.3% | -1.0 | -0.1 | out |
+| `bank` | -4.5% | -1.3 | -1.7 | whole games in any case, but only from the mark on |
+| `vfab` | -5.4% | -1.6 | -1.5 | out |
+| `pad` | -14.8% | -4.6 | -4.3 | out |
+
+- **An orbital fabber behind the first transport pays,** on seven of the eight maps: Basilica +20%, EVAK +18%, Roc +13%, EVAK-TWO +12%, Experiencia +10%, Duelist System +6%, Hemlock +3%, Scarred Sands -5%. Basilica and EVAK-TWO, where Harrow scores least, are among them. An earlier series had it in front of the transports or in their place, and lost 18% with it.
+- **A launcher even sooner costs a lot,** above all on Duelist System (-61%), Hemlock (-25%), and Scarred Sands (-16%). `pad_soon` has been 6 all the time, so later may be better still. Nobody has tried that for Legion.
+
+**A transport with a land fabber shuts Piratical's two free planets to its own side** (2026-12-31). In the recording of `tg12` there Harrow sent its first two transports, each with a vehicle fabber, to planets 2 and 3 at 339 and 360 s. Both stopped over water, and stood there to the end at 1,754 s. No other trip went to these planets, Harrow stayed at 31 extractors at 900 s against 57, and lost.
+In 70 recorded games none of 1,984 air fabbers hung on another planet for 90 s or more. Of the land fabbers these did:
+
+| Planet | Sides of a game that sent one there | With one that hung |
+|---|---|---|
+| Piratical System, 2 | 15 | 11 |
+| Piratical System, 3 | 15 | 11 |
+| Experiencia, 1 | 25 | 16 |
+| Demon's Den System, 3 | 7 | 4 |
+| EVAK-TWO, 1 | 28 | 6 |
+
+`ferry_land=12` lets land fabbers board below 12 extractors in all, because they are ready sooner. `ferry_land=0` sends air fabbers from the start where the enemy lives elsewhere, and would leave both planets of Piratical to Harrow alone while Q-Uber shuts itself out.
 
 ### Networks of Harrow's own
 

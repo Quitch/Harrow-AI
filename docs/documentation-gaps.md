@@ -11,7 +11,8 @@ G29, G30 and G31 ([#449](https://github.com/Quitch/Queller-AI/pull/449)), and G4
 ([#452](https://github.com/Quitch/Queller-AI/pull/452)), from the developers' answers of 2026-12-24. G7, G8, G13, G15, G17, G22, G23, G33, G34
 and G35 are in [#455](https://github.com/Quitch/Queller-AI/pull/455). G36 to G48, and one line on G34, are in [#457](https://github.com/Quitch/Queller-AI/pull/457) (2026-12-25), and G50, G51, G52, and G54
 in [#460](https://github.com/Quitch/Queller-AI/pull/460) (2026-12-26). G55 to G58 are in [#465](https://github.com/Quitch/Queller-AI/pull/465) (2026-12-27), G59
-in [#470](https://github.com/Quitch/Queller-AI/pull/470) (2026-12-28), and G60 in [#473](https://github.com/Quitch/Queller-AI/pull/473) (2026-12-29).
+in [#470](https://github.com/Quitch/Queller-AI/pull/470) (2026-12-28), and G60 in [#473](https://github.com/Quitch/Queller-AI/pull/473) (2026-12-29). G61 to G72, and more on G52 and G54, are in
+[#481](https://github.com/Quitch/Queller-AI/pull/481) (2026-12-31).
 Not asked yet: G18.
 
 ## Confirmed
@@ -664,6 +665,11 @@ Q-Uber, with a cap of 3,000 by `tier-inventory.md`, stops the same way: 25 of it
 
 - Docs: a `unit_count_rules` rule counts units whose body touches the range. An ordered building that isn't begun has no body, and the docs don't say what follows for an item with an `instance_count` above one.
 - Seen on 2026-12-31 in recorded games: an item for Umbrellas with `instance_count` 3 and a rule for none within 200 had three begun at once side by side. With an `instance_count` of 1 and helpers they stood apart.
+
+### G72. The first trip goes to the enemy's home
+
+- Docs: the planet with the highest score wins, and the score falls with the enemies known there. What that means for the first trip of a game isn't said.
+- Seen on 2026-12-31 in 37 recorded games on seven maps with separate starts, build 124761: on Zaphod, Gaf, Annihilator, and Piratical 26 of Harrow's 27 first trips went to the enemy's home, and 21 of 27 of Q-Uber's. The next one followed to a free planet, usually within 30 s.
 
 ### G71. Where no teleporter is ever begun
 
