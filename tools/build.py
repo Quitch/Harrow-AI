@@ -304,20 +304,25 @@ def shares(text):
     return {name: float(share) for name, share in (part.split(":") for part in text.split("/") if part)}
 
 
+def only(item, test, opposite, end=""):
+    """An entry as it is for the games in which the test passes, or nothing where all of its condition groups ask for the opposite"""
+    groups = [group if test in group else [test] + group for group in item["build_conditions"] if opposite not in group]
+    return [{**item, "name": item["name"] + end, "build_conditions": groups}] if groups else []
+
+
 def by_start(far, close):
     """Joins two trees into one. An entry that both have alike stays single. Of the others the first tree's asks that no storage marks a shared start, and the second one's that one does"""
     unmarked, marked = count_all(MARKS, "<", 1), count_all(MARKS, ">=", 1)
-
-    def only(item, test, other, end=""):
-        groups = [group if test in group else [test] + group for group in item["build_conditions"] if other not in group]
-        return [{**item, "name": item["name"] + end, "build_conditions": groups}] if groups else []
 
     def join(ours, theirs):
         rest = {item["name"]: item for item in theirs}
         out = []
         for item in ours:
             other = rest.pop(item["name"], None)
-            out += [item] if item == other else only(item, unmarked, marked) + (only(other, marked, unmarked, " Near") if other else [])
+            if item == other:
+                out.append(item)
+            else:
+                out += only(item, unmarked, marked) + (only(other, marked, unmarked, " Near") if other else [])
         return out + [item for left in rest.values() for item in only(left, marked, unmarked, " Near")]
 
     if far[3:] != close[3:]:
@@ -336,37 +341,51 @@ def tree(params, factions):
     return found if far == close else by_start(found, one_tree(params, close, (far, close)))
 
 
-def one_tree(params, factions, starts):
-    """What lists() gives, with the factions' entries in it. The platoons serve every kind of start"""
-    races = params["races"].split("+") if params["races"] else ()
-    for option in ("rovers", "lone", "sting", "spy", "silo", "cross_in", "sky_titan", "flag"):   # the platoons are shared, so a rule that only some factions have is limited to their units
+def with_marks(params, races, starts):
+    """The platoons are shared, so a rule that only some factions have is limited to their units"""
+    for option in ("rovers", "lone", "sting", "spy", "silo", "cross_in", "sky_titan", "flag"):
         if not params[option]:
             params = {**params, option + "_of": " | ".join(RACES[race]["mark"] for race in races if any({**RACES[race]["params"], **each[race]}.get(option) for each in starts))}
+    return params
+
+
+def with_numbers(params, own):
+    """What else the shared platoons have to know of the factions' own settings: one number for those that have a rule, and each faction's group sizes"""
     if not params["cross_rest"]:
-        rest = {race: {**RACES[race]["params"], **factions[race]}.get("cross_rest", 0) for race in races}
-        rest = {race: fewest for race, fewest in rest.items() if fewest}
+        rest = {race: settings["cross_rest"] for race, settings in own.items() if settings.get("cross_rest")}
         if len(set(rest.values())) > 1:
             sys.exit("cross_rest: one number for all factions that have it")
         params = {**params, "cross_rest_of": " | ".join(RACES[race]["mark"] for race in rest), "cross_rest_n": max(rest.values(), default=0)}
     if not (params["cross_off"] and params["flag"]):
-        off = {all_of.get("cross_off", 0) for all_of in ({**RACES[race]["params"], **factions[race]} for race in races) if all_of.get("flag")}
+        off = {settings.get("cross_off", 0) for settings in own.values() if settings.get("flag")}
         if len(off) > 1:
             sys.exit("cross_off: one number for all factions that have the flag")
         params = {**params, "cross_off_n": max(off, default=0)}
     if params["sky_titan"] and params.get("flag_of") and not params["flag"]:
         sys.exit("sky_titan needs the flag too where a faction has it, as the titans' groups are shared")
-    chosen = {race: {**{key: params[key] for key in SIZES}, **{key: value for key, value in {**RACES[race]["params"], **factions[race]}.items() if key in SIZES}} for race in races}
-    params = {**params, "sizes_of": {race: sizes for race, sizes in chosen.items() if any(sizes[key] != params[key] for key in SIZES)}}
+    chosen = {race: {key: settings.get(key, params[key]) for key in SIZES} for race, settings in own.items()}
+    return {**params, "sizes_of": {race: sizes for race, sizes in chosen.items() if any(sizes[key] != params[key] for key in SIZES)}}
+
+
+def refuse_race(race, own, params):
+    """Stops where a faction has no unit for a setting, or needs another setting for it"""
+    if HEAVY_LAND[own["works2"]][0] not in RACES[race]["units"]:
+        sys.exit("the %s have no factory for works2=%s" % (race, own["works2"]))
+    if own["sky_titan"] and "HwSkyTitan" not in RACES[race]["units"]:
+        sys.exit("the %s have no orbital titan" % race)
+    if own["sky_titan"] and params.get("flag_of") and not own["flag"]:
+        sys.exit("the %s need the flag too, as the titans' groups are shared" % race)
+
+
+def one_tree(params, factions, starts):
+    """What lists() gives, with the factions' entries in it. The platoons serve every kind of start"""
+    races = params["races"].split("+") if params["races"] else ()
+    params = with_numbers(with_marks(params, races, starts), {race: {**RACES[race]["params"], **factions[race]} for race in races})
     units, fabbers, factories, platoons, templates = lists(params)
     refuse(params, platoons, "the base game")
     for race in races:
         own = {**params, **RACES[race]["params"], **factions[race], **{key: params[key] for key in SIZES}}
-        if HEAVY_LAND[own["works2"]][0] not in RACES[race]["units"]:
-            sys.exit("the %s have no factory for works2=%s" % (race, own["works2"]))
-        if own["sky_titan"] and "HwSkyTitan" not in RACES[race]["units"]:
-            sys.exit("the %s have no orbital titan" % race)
-        if own["sky_titan"] and params.get("flag_of") and not own["flag"]:
-            sys.exit("the %s need the flag too, as the titans' groups are shared" % race)
+        refuse_race(race, own, params)
         parts = lists(own, params["quiet"])
         if parts[3:] != (platoons, templates):
             sys.exit("a setting for %s changes the platoons, and all factions share those" % race)
