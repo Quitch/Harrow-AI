@@ -3796,7 +3796,7 @@ The numbers in brackets and in "Lead" are standard errors. What to take from it 
 
 - **The version to start from** is the base of these series with `sting=8 pad_soon=9 pad_sf=3 gate_camp=20`. `deep_first` and `adv_up` keep their old values on shared starts: `tech` cost Harrow points and lead there, and `deep` brought nothing.
 - **`orb` helps on shared starts and hurts on separate ones.** The two effects lie 33% apart, 3.1 standard errors. It acts before the mark can stand, so today one tree can't have it for only one kind of start. A way to know the kind of start sooner would be worth more than another setting.
-- **Separate starts are where Legion falls short.** 43% of the points, the same as the 41% of fe33 with an older version, although each screen in between raised its income.
+- **Separate starts are where Legion falls short.** 43% of the points, no better than the 41% of fe33 with an older version. Yet its income at 1,000 s had gone from 535 against 675 in ec1 to 682 against 652 in ec2. So more income by then hasn't won more games.
 - By map, won/undecided/lost: Pax and Annihilator 8/0/8 each, Demon's Den and Zaphod 4/4/8, Piratical 4/5/6, Monday Night 4/7/5, Gaf 2/8/6. EVAK 13/2/1, Experiencia 12/1/3, Roc 11/0/5, Hemlock 8/3/5, Basilica 7/5/4, EVAK-TWO 5/5/6, Scarred Sands 4/6/6, and Duelist System 4/1/11, the worst of all.
 - Still to be tried: `flak`, `ahead` on separate starts, `moon_bombs`, `ferry_air=4`, `ferry_adv`.
 
