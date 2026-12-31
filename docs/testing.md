@@ -3551,9 +3551,24 @@ What the same number would cover when each stands beside an extractor or a power
 
 `early` and `hands` were due again after series fe33, and the score and the lead of this screen are a second reason to play them. They go into the next series of whole games as one change.
 
-**On the planets in between** (12 recorded games on Zaphod, Monday Night, Pax, Piratical, and Demon's Den): the one who holds a moon at 900 s holds it to the end in nearly every game, and the other side goes on beginning teleporters there. An Umbrella reaches over most of a moon with a radius of 250 to 300, and most of these had none by 900 s.
+**On the planets in between** (12 recorded games on Zaphod, Monday Night, Pax, Piratical, and Demon's Den): the one who holds a moon at 900 s holds it to the end in nearly every game, and the other side goes on beginning teleporters there. An Umbrella reaches over most of a moon with a radius of 250 to 300. At 600 s only two of these planets had any.
 
 - `umb_moon=N`: so many Umbrellas on a planet where neither side lives, once a teleporter stands there.
+
+**Reading of sc1** (128 whole games on shared starts, base `lb18a`, 2026-12-31): 72 won, 40 lost, and 16 undecided, 62% of the points. Nothing goes in yet.
+
+| Change | Score | Standard errors | What follows |
+|---|---|---|---|
+| `bank` | +8% | +1.0 | again |
+| `sting` | +5% | +0.6 | again |
+| `riot` | +3% | +0.4 | out |
+| `core` | 0 | 0.0 | out |
+| `power` | -2% | -0.2 | out |
+| `guard` | -3% | -0.4 | out |
+| `laser` | -5%, and +2% with series shb | +0.4 | out |
+| `adv` | -9% | -1.1 | out |
+
+By map, won, undecided, and lost: Roc 12, 1, 3; Hemlock 11, 2, 3; EVAK 11, 2, 3; Scarred Sands 10, 1, 5; Experiencia 9, 4, 3; Duelist System 9, 2, 5; Basilica 5, 2, 9; EVAK-TWO 5, 2, 9. EVAK-TWO is Harrow's weakest shared start in both series, 8.5 points of 32. There it has made 27.1 thousand metal of units and buildings by 450 s, and Q-Uber 34.1. On the other seven maps it's 31.8 and 33.1.
 
 ### Networks of Harrow's own
 
