@@ -637,3 +637,13 @@ Q-Uber, with a cap of 3,000 by `tier-inventory.md`, stops the same way: 25 of it
 - Found on a bench on 2026-12-30, build 124761, Legion's launchers and anti-nukes, one or two games for each case, everything of the defender's inside the range of 300: one anti-nuke with its four interceptors stopped waves of two and four and let the Commander die to eight. Two stopped eight and sixteen, and so did four.
 - The AI fired all the same: in the games that were logged, every launcher loaded again after the first wave. So launchers against a covered base cost 30,000 metal a missile for nothing, and the AI doesn't choose another target for that reason.
 - For a bench of this kind: a script has to give each unit an orientation that is upright at its place (the docs say so for structures), and Legion's advanced radar satellite shoots at the ground, so it can't be used just to see.
+
+### G67. Room for a planet engine on a small moon, and negative clearances
+
+- Docs: the candidate sites of `CanFindPlaceToBuild` are a square grid of one base radius around the base, tested once for the ground. Nothing says how often that leaves no site at all, or what a negative `buffer` does.
+- Tested on 2026-12-31, build 124761, with Legion's engine (65 by 61) and 18 advanced fabbers put down on the moon, against an idle enemy:
+  - Hell Raiser (Demon's Den, radius 250, lava): of twelve places five have room at the usual clearances and one more at some of them. The place where the AI's own transports land has none, or next to none. Clew (Piratical) and Zaphod Beta, of the same size, have room at every clearance from 0 to 8.
+  - With `buffer` at -25, -30, and -35 the test passes at places that fail otherwise. No engine was built there in 240 s. None was built at places with room either, so an entry with such a clearance never builds.
+  - At a place with room one engine stood after 260 s, and a second one never followed, whichever clearance was asked for.
+- In whole games this looked like idle fabbers: the base was `Active`, and the test failed in thousands of checks.
+- What it means for an author: an entry for a large building on a small moon should be tested on that moon. Where it has no room, everything built there on the way to it is lost.
