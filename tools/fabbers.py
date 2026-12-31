@@ -459,7 +459,7 @@ class Fabbers:
             if p["ferry_adv"]:   # an advanced one raises a teleporter in 14 to 20 s, and a basic one in 77 to 111. The enemy's home counts as safe while nothing of it is in sight
                 adv = [count(FABBERS_2, ">=", p["ferry_adv"], False), pool(FERRIES, ">=", 1)]
                 extra = [] if "Safe" in task else [entry(name + " Advanced", None, 1008, ["HwTankFab2", "HwBotFab2", "HwAirFab2"], sailing_time(p, [[HERE, elsewhere(p), FREE_PLANET, count_all(EXTRACTORS, ">=", p["ferry_adv_mex"] or p["ferry_safe"])] + adv]), n=p["ferry"], shared=shared, task=task)]
-                trips = [trip + may for trip in trips for may in ([here(p)], [count_all(FABBERS_2, "<", p["ferry_adv"], False)])]
+                trips = [trip + may for trip in trips for may in ([here(p)], [count(FABBERS_2, "<", p["ferry_adv"], False)], [count_all(EXTRACTORS, "<", p["ferry_adv_mex"] or p["ferry_safe"])])]
             marked = p["ferry_air"] == 4 and p["flag_mark"]
             land = [[count_all(MARKS, ">=", 1, True)] if marked else [ENEMY_HERE, here(p)]] + ([[count_all(EXTRACTORS, "<", p["ferry_land"])]] if p["ferry_land"] else [])   # the first trips go to planets with metal
             return [*extra, entry(name, None, 1000, crew, sailing_time(p, [trip + when for trip in trips for when in land]), n=p["ferry"], shared=shared, task=task),
@@ -637,15 +637,16 @@ class Fabbers:
             out.append(entry("Fort Gun", "HwSmallTower", 903, ANY, [
                 [HOME_BASE, count_all(EXTRACTORS, ">=", p["fort_mex"]), in_base(GUNS, "<", p["fort_gun"]), place("HwSmallTower")]], n=2, helpers=(0, 2),
                              placement=rules("FromBaseCenter", apart=(GUNS, 25))))
+        first = p["guard_all"] or p["fort_mex"]
         if p["fort_anti"]:   # one launcher stops one missile at a time
             hands = [HOME_BASE, RICH, count(FABBERS_2, ">=", 2, False)]
             out.append(entry("Fort Shield", "HwShield", p["anti_pri"], ADVANCED, [
                 hands + [check("SystemThreat", string0="Nuke", compare0=">", value0=known), in_base(SHIELDS, "<", known + 1), place("HwShield")]
                 for known in range(max(1, p["fort_match"]))] + [
-                    hands + [count_all(EXTRACTORS, ">=", p["guard_all"] + n * (p["anti_step"] or p["guard_all"])), in_base(SHIELDS, "<", n + 1), place("HwShield")]
+                    hands + [count_all(EXTRACTORS, ">=", first + n * (p["anti_step"] or first)), in_base(SHIELDS, "<", n + 1), place("HwShield")]
                     for n in range(p["fort_anti"])], helpers=(2, 6), placement=rules("FromBaseCenter", buffer=1)))
         if p["anti_field"]:   # an anti-nuke reaches 300, and the enemy's missiles go to the extractors and power plants that none reaches
-            steps = [(n, p["guard_all"] + n * (p["anti_step"] or p["guard_all"])) for n in range(1, p["anti_field"] + 1)]
+            steps = [(n, first + n * (p["anti_step"] or first)) for n in range(1, p["anti_field"] + 1)]
             out.append(entry("Shield Field", "HwShield", p["anti_pri"] - 2, ADVANCED, [
                 [HERE, MANY_PLANETS, elsewhere(p), RICH, count(FABBERS_2, ">=", 2, False), count(SHIELDS, ">=", 1), count(SHIELDS, "<", n + 1), count_all(EXTRACTORS, ">=", mex),
                  place("HwShield")] for n, mex in steps], helpers=(2, 6), placement=rules("FromBaseCenter", near=("Structure & Economy", 60), apart=(SHIELDS, 200))))

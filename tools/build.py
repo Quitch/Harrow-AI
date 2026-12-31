@@ -175,6 +175,7 @@ NEEDED = {
     "races": ("eye_wing",),   # only the Bugs can have a base without scouts
     "quiet": ("rest_army", "rest_fac", "rest_air", "rest_mex", "rest_bank", "rest_out", "quiet_adv", "quiet_fab", "quiet_air", "mine_air", "quiet_bombs", "quiet_com", "quiet_mine", "quiet_cannon", "yard", "pads",
               "anti_all"),
+    "flag": ("flag_mex", "flag_mark", "flag_top", "cross_off", "com_stay", "com_power", "fort_umb", "fort_umb_early", "fort_gun", "fort_anti", "fort_match", "silo_fort", "halley", "cata"),
     "flag_mex": ("flag_mark",),
     "halley": ("halley_hands", "halley_air"),
     "halley_hands": ("halley_first",),
@@ -188,8 +189,7 @@ NEEDED = {
     "cata_air": ("cata_works",),
     "flag_mark": ("mark_mex", "flag_won"),
     "eyes_land": ("eyes_land_mex",),
-    "flag": ("flag_mex", "flag_mark", "mark_mex", "flag_won", "com_stay", "com_power", "fort_umb", "fort_umb_early", "fort_gun", "fort_anti", "fort_match", "silo_fort", "halley", "cata"),
-    "rest_bank": ("umb_rich", "sky_rich", "cannon_rich", "cannon_crews")}
+    "rest_bank": ("umb_rich", "sky_rich", "cannon_rich", "cannon_crews", "silo_bank")}
 FOR_THE_TREE = {"name", "path", "races", "seers", "dbg", "net", "net_go", "net_run", "net_few", "net_aim", "net_mode", "net_com", "rain_aim", "rain_go", "rain_run", "rain_few", "kite_go", "kite_run",
                  "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay", "spots"}
 
@@ -202,6 +202,17 @@ def drop_unused(params):
         if not params[option]:
             params = {**params, **dict.fromkeys(others, 0)}
     return params
+
+
+def refuse(params, platoons, whose):
+    """Stops at a mix of options in which one keeps another from ever doing anything"""
+    p = drop_unused(params)
+    if p["gate_crew"] and (p["yard_fab"] or p["sky_titan"]):
+        sys.exit("gate_crew: the orbital fabbers of the yard and the titans' crew stay at home, and the transports of %s would wait for them. Set yard_fab and sky_titan to 0" % whose)
+    if p["sky_titan"] and p["titan_fleet"] > p["sky_titan"]:
+        sys.exit("titan_fleet: the crew of %s builds no more than sky_titan titans, so the fleet would never leave" % whose)
+    if (p["moon_bombs"] or p["hold_bombs"]) and "Harrow Rain Guard" not in {group["name"] for group in platoons}:
+        sys.exit("moon_bombs, hold_bombs: without quiet_bombs in the tree, no group takes the few bombers that %s would keep" % whose)
 
 
 def lists(params, quiet=0):
@@ -315,7 +326,7 @@ def tree(params, factions):
     far = {race: {key: value for key, value in own.items() if key != "near"} for race, own in factions.items()}
     close = {race: {**far[race], **own.get("near", {})} for race, own in factions.items()}
     for race in far:
-        if far[race] != close[race] and not {**params, **RACES[race]["params"], **far[race]}["flag_mark"]:
+        if far[race] != close[race] and not drop_unused({**params, **RACES[race]["params"], **far[race]})["flag_mark"]:
             sys.exit("%s.near: nothing tells the starts apart without flag, flag_mex, and flag_mark" % race)
     found = one_tree(params, far, (far, close))
     return found if far == close else by_start(found, one_tree(params, close, (far, close)))
@@ -333,14 +344,17 @@ def one_tree(params, factions, starts):
         if len(set(rest.values())) > 1:
             sys.exit("cross_rest: one number for all factions that have it")
         params = {**params, "cross_rest_of": " | ".join(RACES[race]["mark"] for race in rest), "cross_rest_n": max(rest.values(), default=0)}
-    if not params["cross_off"]:
+    if not (params["cross_off"] and params["flag"]):
         off = {all_of.get("cross_off", 0) for all_of in ({**RACES[race]["params"], **factions[race]} for race in races) if all_of.get("flag")}
         if len(off) > 1:
             sys.exit("cross_off: one number for all factions that have the flag")
         params = {**params, "cross_off_n": max(off, default=0)}
+    if params["sky_titan"] and params.get("flag_of") and not params["flag"]:
+        sys.exit("sky_titan needs the flag too where a faction has it, as the titans' groups are shared")
     chosen = {race: {**{key: params[key] for key in SIZES}, **{key: value for key, value in {**RACES[race]["params"], **factions[race]}.items() if key in SIZES}} for race in races}
     params = {**params, "sizes_of": {race: sizes for race, sizes in chosen.items() if any(sizes[key] != params[key] for key in SIZES)}}
     units, fabbers, factories, platoons, templates = lists(params)
+    refuse(params, platoons, "the base game")
     for race in races:
         own = {**params, **RACES[race]["params"], **factions[race], **{key: params[key] for key in SIZES}}
         if HEAVY_LAND[own["works2"]][0] not in RACES[race]["units"]:
@@ -352,6 +366,7 @@ def one_tree(params, factions, starts):
         parts = lists(own, params["quiet"])
         if parts[3:] != (platoons, templates):
             sys.exit("a setting for %s changes the platoons, and all factions share those" % race)
+        refuse(own, platoons, "the " + race)
         if not (own["eyes"] and RACES[race]["units"].get("HwFirefly") or own["eyes_land"]):
             sys.exit("the %s would have no scouts, and an army that knows of no target never attacks" % race)
         add(race, parts, units, fabbers, factories, shares(own["more"]), support(own), fighter_room(own))
