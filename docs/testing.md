@@ -98,7 +98,12 @@ would still reach 60% about one time in ten.
 **Build 124762** came out on 2026-12-30 while series shb was running, and the counts stay on 124761, from a copy of it. No file in an AI folder differs between the two. The server program and the scripts for the end of a battle do, so a version plays a short check on the newer build before its release.
 In shb the 13 games that ended before the update stand. Eight others were under way or ended within a minute of it. They were set aside and played again. The time of the update decided which, not the score: two of the eight had ended, one won and one lost.
 
-**The build after 124762 needs a new baseline.** By the developers' notes it changes how units aim, and they can then fire at targets that they wrongly took for out of reach.
+**Build 124763 needs a new baseline.** It came out on 2026-12-31 while series gt1 and sc2 were running. By the developers' notes it changes how units aim, so results from it can't be compared directly with earlier ones. This is how it's brought in, written before any result of the two series was read:
+
+- gt1 and sc2 end on the copy of 124761. Their versions are compared with each other, and all of those games are on one build. Their fitted score decides by its marks as written.
+- Everything after them is played on 124763: Legion's gate and its counted series, or the Exiles if Legion is parked. The gate is there to say how the counted series will go, so both need the same build.
+- No score from 124761 is put together with one from 124763. That includes a gate: it's 64 games on 124763, or it isn't played.
+- A fitted score from 124761 may not hold on 124763, and the gate is where that would show. It's still played once.
 
 **Build 124761 is a new start for the counts.** By the developers' notes, an AI now starts where the metal is best within its Commander's reach, a base checks each metal spot against the building that would go there, a spot with the AI's own advanced extractor counts as taken, and units cross only to a planet with a teleporter.
 No unit figure changed. Both sides get those changes, but how much each gains is unknown, so no earlier count is carried over: every faction in a release plays both of its counted series on the build that the release is made for.
