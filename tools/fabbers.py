@@ -10,6 +10,7 @@ ANY = COMMANDER + BASIC + ADVANCED
 ON_FOOT = ["HwLandFabs"]   # aircraft and ships can't use a teleporter
 FACTORY = {"bot": "BasicBotFactory", "tank": "BasicVehicleFactory", "air": "BasicAirFactory", "sea": "BasicNavalFactory"}
 GUNS = "Structure & SurfaceDefense"
+ECONOMY = "Structure & Economy"
 WORKS_OF = {"bot": BOT_WORKS, "tank": TANK_WORKS, "air": AIR_WORKS}
 # only a basic fabber of the right kind can raise an advanced factory, or an advanced one of its own kind
 MASTERS = {"HwVehicleWorks2": ["HwTankFab", "HwTankFab2"], "HwBotWorks2": ["HwBotFab", "HwBotFab2"], "HwAirWorks2": ["HwAirFab", "HwAirFab2"], "HwNavalWorks2": ["HwShipFab"]}
@@ -33,8 +34,8 @@ class Fabbers:
     def entries(self):
         """Order matters only between entries of the same priority"""
         parts = (self.opening, self.blue_opening, self.power, self.metal, self.works, self.late_works, self.sea_answer, self.wet_works,
-                 self.diver_works, self.heavy_works, self.shore_works, self.won_works, self.engines, self.swim_works, self.space, self.grid, self.shields,
-                 self.eyes_and_towers, self.lend_a_hand, self.probes)
+                 self.diver_works, self.heavy_works, self.shore_works, self.won_works, self.engines, self.catalysts, self.swim_works, self.space, self.grid,
+                 self.flags, self.forts, self.fields, self.shields, self.eyes_and_towers, self.lend_a_hand, self.probes)
         entries = [e for part in parts for e in part()]
         return self.tethered(entries) if self.p["com_stay"] else entries
 
@@ -193,6 +194,7 @@ class Fabbers:
     def metal(self):
         p = self.p
         free = rules("FromBaseCenter", 0)
+        task = "AreaBuild" if p["mine_area"] else None
         calm = [raiders_near("<", p["calm_n"], p["calm"])] if p["calm"] else []   # fabbers die on the way to a base that raiders walk past
         rich = []
         stay = [count(EXTRACTORS, "<", p["quiet_com_hi"])] if p["quiet_com_hi"] else []   # then it goes home, where its towers are
@@ -202,20 +204,20 @@ class Fabbers:
         more = []   # an entry's number holds for every planet together
         if p["quiet_mine"]:
             more.append(entry("Mine Quiet", "BasicMetalExtractor", p["mine_pri"] - 1 + p["mine_up"], BASIC, [self.calm_home + [METAL_SPOT]], n=p["quiet_mine"], sort=p["mine_sort"],
-                              placement=free, task="AreaBuild" if p["mine_area"] else None))
+                              placement=free, task=task))
         if p["mine_air"]:   # an air fabber is there three times as fast, and on an island nobody else is
             more.append(entry("Mine Air", "BasicMetalExtractor", 1013, ["HwAirFab"], [self.calm_home + [METAL_SPOT]], n=p["mine_air"], sort=p["mine_sort"],
-                              placement=free, task="AreaBuild" if p["mine_area"] else None))
+                              placement=free, task=task))
         if p["far_mine"]:
             more.append(entry("Mine Far", "BasicMetalExtractor", p["mine_pri"] + 1 + p["mine_up"], BASIC, [[AWAY, METAL_SPOT] + calm], n=p["far_mine"], sort=p["mine_sort"],
-                              placement=free, task="AreaBuild" if p["mine_area"] else None))
+                              placement=free, task=task))
         ranks = (("", 0, []),) + ((("Up", p["mine_up"], [MANY_PLANETS]),) if p["mine_up"] else ())   # one planet has fewer spots, and an army on it from the start
-        rounds = [("", [], "AreaBuild" if p["mine_area"] else None)]
+        rounds = [("", [], task)]
         if p["mine_safe"]:   # on a round of AreaBuild a fabber walks straight to each spot. The default task takes a safe way to one spot.
             rounds = [("", [count(EXTRACTORS, "<", p["mine_safe"])], "AreaBuild"), ("One", [count(EXTRACTORS, ">=", p["mine_safe"])], None)]
         return rich + more + [
             *[entry(" ".join(filter(None, ("Mine", up, way))), "BasicMetalExtractor", p["mine_pri"] + rise, BASIC, [[METAL_SPOT] + calm + where + when], n=p["mine_n"],
-                    shared="hw-mine", sort=p["mine_sort"], placement=free, task=task) for up, rise, where in ranks for way, when, task in rounds],
+                    shared="hw-mine", sort=p["mine_sort"], placement=free, task=how) for up, rise, where in ranks for way, when, how in rounds],
             entry("Mine Commander", "BasicMetalExtractor", p["com_pri"], COMMANDER, [[METAL_SPOT, count(EXTRACTORS, "<", p["com_mine"])]], sort="FromBuilder",
                   placement=free),
             entry("Mine Veteran", "BasicMetalExtractor", 700, ADVANCED, [[METAL_SPOT]], shared="hw-mine", sort="FromBuilder", placement=free),
@@ -340,15 +342,7 @@ class Fabbers:
         out = [entry("Cannon Won", "HwCannon", 901, ADVANCED, [
             self.ruling + [RICH, count(CANNONS, "<", p["won_cannon"]), place("HwCannon")]], helpers=(1, 6), placement=rules(buffer=4))] if p["won_cannon"] else []
         if p["silo"]:
-            deep = [count_all(DEEP_EXTRACTORS, ">=", p["silo_deep"])] if p["silo_deep"] else []
-            fort = [HOME_BASE] if p["silo_fort"] else []
-            fort += [count_all(doom, "<", 1, True) for option, doom in (("halley", ENGINES), ("cata", CATALYSTS)) if p[option]]
-            fort += [count_all(AIR_FABBERS_2, "<", p["silo_wait"])] if p["silo_wait"] else []
-            out.append(entry("Silo", "HwSilo", 901, ADVANCED, [
-                self.ruling + fort + [RICH, count_all(EXTRACTORS, ">=", p["silo_mex"] + n * p["silo_step"]), *deep, count(SILOS, "<", p["silo"] + 2 * n), place("HwSilo")]
-                for n in range(6 if p["silo_step"] else 1)] + ([self.ruling + fort + [RICH, *spare(p), count(SILOS, "<", p["silo"]), place("HwSilo")]] if p["silo_bank"] else []),
-                             n=p["silo_n"], helpers=(2, 6),
-                             placement=rules(buffer=4)))
+            out.append(self.silo())
         if p["quiet_cannon"]:
             banked = self.calm_home + [RICH, *spare(p), count(CANNONS, "<", p["cannon_rich"]), place("HwCannon")]
             out.append(entry("Cannon Quiet", "HwCannon", p["cannon_pri"], ADVANCED, [
@@ -358,42 +352,71 @@ class Fabbers:
                 out.append(entry("Cannon Crews", "HwCannon", p["cannon_pri"], ADVANCED, [banked], n=p["cannon_crews"], helpers=(1, 6), placement=rules(buffer=4)))
         return out
 
+    def silo(self):
+        p = self.p
+        deep = [count_all(DEEP_EXTRACTORS, ">=", p["silo_deep"])] if p["silo_deep"] else []
+        fort = [HOME_BASE] if p["silo_fort"] else []
+        fort += [count_all(doom, "<", 1, True) for option, doom in (("halley", ENGINES), ("cata", CATALYSTS)) if p[option]]
+        fort += [count_all(AIR_FABBERS_2, "<", p["silo_wait"])] if p["silo_wait"] else []
+        return entry("Silo", "HwSilo", 901, ADVANCED, [
+            self.ruling + fort + [RICH, count_all(EXTRACTORS, ">=", p["silo_mex"] + n * p["silo_step"]), *deep, count(SILOS, "<", p["silo"] + 2 * n), place("HwSilo")]
+            for n in range(6 if p["silo_step"] else 1)] + ([self.ruling + fort + [RICH, *spare(p), count(SILOS, "<", p["silo"]), place("HwSilo")]] if p["silo_bank"] else []),
+                     n=p["silo_n"], helpers=(2, 6), placement=rules(buffer=4))
+
     def engines(self):
-        """Planet engines and Catalysts. The AI fires both by itself, at the planet where the enemy's Commander and economy are worth most, and waits only while its own
+        """Planet engines. The AI fires these and Catalysts by itself, at the planet where the enemy's Commander and economy are worth most, and waits only while its own
         Commander is there"""
         p = self.p
-        helpers, far = (p["doom_help"], 30), elsewhere(p)
+        if not p["halley"]:
+            return []
+        helpers = (p["doom_help"], 30)
+        sites = [site + [elsewhere(p), count_all(EXTRACTORS, ">=", p["halley"])] for site in launch_site()]
+        out = self.engine_hands_works()
+        for buffer in (3, 0, 1, 2, 5)[:1 + p["doom_fits"]]:   # the same test for another clearance would share its result, so each has a value of its own
+            name, room = (" Fit %d" % buffer, {"value0": buffer + 1}) if buffer != 3 else ("", {})
+            out += self.engine_works(name, room, buffer, helpers)
+            out.append(entry("Engine" + name, "HwEngine", 1004, ADVANCED, [site + [dict(place("HwEngine"), **room)] for site in sites],
+                             shared="hw-engine" if p["doom_fits"] else None, helpers=helpers, placement=rules(buffer=buffer)))
+        if p["halley_guard"]:   # one missile destroys the engines that stand
+            out.append(entry("Engine Shield", "HwShield", 1005, ADVANCED, [
+                sites[1] + [check("SystemThreat", string0="Nuke", compare0=">", value0=0), count(SHIELDS, "<", p["halley_guard"]), place("HwShield")]],
+                             helpers=helpers, placement=rules(near=(ENGINES, 100), buffer=3)))
+        return out
+
+    def engine_hands_works(self):
+        """The basic factory that comes first where the engines go"""
+        p = self.p
+        if not p["halley_first"]:
+            return []
+        return [entry("Engine Hands Works " + kind.capitalize(), FACTORY[kind], 1007, BASIC, [
+            site + [elsewhere(p), count(WORKS, "<", 1, False), place(FACTORY[kind]), dict(place("HwEngine"), value0=20)] for site in launch_site()],
+                      shared="hw-engine-hands", helpers=(0, 3), placement=rules(buffer=1)) for kind in (("air", "tank") if p["ferry_air"] else ("tank", "bot"))]
+
+    def engine_works(self, name, room, buffer, helpers):
+        """The advanced factory of the engines' crew, with one clearance. room: what sets its test for a place apart from those with another clearance"""
+        p = self.p
+        kinds = [("Tank", "HwVehicleWorks2", "HwTankFab"), ("Bot", "HwBotWorks2", "HwBotFab")] + ([("Air", "HwAirWorks2", "HwAirFab")] if p["ferry_air"] else [])
+        works = [count(HEAVY_WORKS, "<", 1)] + ([count(AIR_WORKS_2, "<", 1)] if p["ferry_air"] else [])
+        first = [count(FABBERS, ">=", min(p["halley_first"], p["halley_hands"]), False)] if p["halley_first"] else []
+        held = [count(GATES, ">=", 1, False)] if p["gate_ahead"] else []   # a single basic fabber that has just landed would spend nine minutes on it
+        early = [site + [elsewhere(p), count_all(EXTRACTORS, ">=", p["halley_works"] or p["halley"])] + first + held for site in launch_site()]
+        engine_too = [dict(place("HwEngine"), value0=10 + buffer)] if p["halley_first"] else []
+        return [entry("Engine Works " + kind + name, key, 1004, [builder], [site + works + [dict(place(key), **room)] + engine_too for site in early], shared="hw-engine-works",
+                      helpers=helpers, placement=rules(buffer=buffer)) for kind, key, builder in kinds]
+
+    def catalysts(self):
+        """Five of them cost more than the engines of most planets"""
+        p = self.p
+        if not p["cata"]:
+            return []
+        helpers = (p["cata_push"] or p["doom_help"], 30)
         out = []
-        if p["halley"]:
-            sites = [site + [far] + [count_all(EXTRACTORS, ">=", p["halley"])] for site in launch_site()]
-            kinds = [("Tank", "HwVehicleWorks2", "HwTankFab"), ("Bot", "HwBotWorks2", "HwBotFab")] + ([("Air", "HwAirWorks2", "HwAirFab")] if p["ferry_air"] else [])
-            works = [count(HEAVY_WORKS, "<", 1)] + ([count(AIR_WORKS_2, "<", 1)] if p["ferry_air"] else [])
-            early = [site + [far] + [count_all(EXTRACTORS, ">=", p["halley_works"] or p["halley"])] for site in launch_site()]
-            if p["halley_first"]:
-                out += [entry("Engine Hands Works " + kind.capitalize(), FACTORY[kind], 1007, BASIC, [site + [far, count(WORKS, "<", 1, False), place(FACTORY[kind]), dict(place("HwEngine"), value0=20)] for site in launch_site()],
-                              shared="hw-engine-hands", helpers=(0, 3), placement=rules(buffer=1)) for kind in (("air", "tank") if p["ferry_air"] else ("tank", "bot"))]
-                early = [site + [count(FABBERS, ">=", min(p["halley_first"], p["halley_hands"]), False)] for site in early]
-            if p["gate_ahead"]:   # a single basic fabber that has just landed would spend nine minutes on it
-                early = [site + [count(GATES, ">=", 1, False)] for site in early]
-            engine_too = [dict(place("HwEngine"), value0=10)] if p["halley_first"] else []
-            for buffer in (3, 0, 1, 2, 5)[:1 + p["doom_fits"]]:   # the same test for another clearance would share its result, so each has a value of its own
-                name, room = (" Fit %d" % buffer, {"value0": buffer + 1}) if buffer != 3 else ("", {})
-                out += [entry("Engine Works " + kind + name, key, 1004, [builder], [site + works + [dict(place(key), **room)] + [dict(t, value0=t["value0"] + buffer) for t in engine_too] for site in early], shared="hw-engine-works",
-                              helpers=helpers, placement=rules(buffer=buffer)) for kind, key, builder in kinds]
-                out.append(entry("Engine" + name, "HwEngine", 1004, ADVANCED, [site + [dict(place("HwEngine"), **room)] for site in sites],
-                                 shared="hw-engine" if p["doom_fits"] else None, helpers=helpers, placement=rules(buffer=buffer)))
-            if p["halley_guard"]:   # one missile destroys the engines that stand
-                out.append(entry("Engine Shield", "HwShield", 1005, ADVANCED, [
-                    sites[1] + [check("SystemThreat", string0="Nuke", compare0=">", value0=0), count(SHIELDS, "<", p["halley_guard"]), place("HwShield")]],
-                                 helpers=helpers, placement=rules(near=(ENGINES, 100), buffer=3)))
-        if p["cata"]:   # five of them cost more than the engines of most planets
-            helpers = (p["cata_push"] or p["doom_help"], 30)
-            if p["cata_air"]:
-                held = [count(GATES, ">=", 1, False)] if p["gate_ahead"] else []
-                out.append(entry("Catalyst Works", "HwAirWorks2", 1004, ["HwAirFab"], [weapon_wings(p) + held + [count(AIR_WORKS_2, "<", 1), place("HwAirWorks2")]], shared="hw-engine-works",
-                                 helpers=helpers, placement=rules(buffer=3)))
-            out.append(entry("Catalyst", "ControlModule", 1003, ADVANCED, [
-                [yes("CanFindControlPointToBuild"), *weapon_site(p)]], helpers=helpers))
+        if p["cata_air"]:
+            held = [count(GATES, ">=", 1, False)] if p["gate_ahead"] else []
+            out.append(entry("Catalyst Works", "HwAirWorks2", 1004, ["HwAirFab"], [weapon_wings(p) + held + [count(AIR_WORKS_2, "<", 1), place("HwAirWorks2")]], shared="hw-engine-works",
+                             helpers=helpers, placement=rules(buffer=3)))
+        out.append(entry("Catalyst", "ControlModule", 1003, ADVANCED, [
+            [yes("CanFindControlPointToBuild"), *weapon_site(p)]], helpers=helpers))
         return out
 
     def swim_works(self):
@@ -439,9 +462,6 @@ class Fabbers:
         if not p["ferry"]:
             return []
         ready = [count(FABBERS, ">=", p["ferry_fab"]), pool(FERRIES, ">=", 1)]
-        crew = ["HwTankFab"] if p["ferry_tank"] else ON_FOOT   # one fabber goes to each planet, and a tank fabber raises a teleporter in 91 s, a bot in 143
-        if p["ferry_air"] in (1, 2):
-            crew = ["HwAirFab"] if p["ferry_air"] == 1 else [*crew, "HwAirFab"]
         trips = [[FREE_PLANET] + ready + ([count_all(EXTRACTORS, ">=", p["ferry_safe"])] if p["ferry_safe"] else [])]
         if p["beach"]:   # while the land isn't won. One that hangs over an enemy's planet shuts it to the others
             trips = [trips[0] + [test] for test in (enemy_ratio(">=", p["won"]), count(HOME_ARMY, "<", p["won_army"], False))]
@@ -449,28 +469,41 @@ class Fabbers:
             trips.append(self.ruling + [FREE_PLANET, count(ferry_crew(p), ">=", 1, False), pool(FERRIES, ">=", 1)])
         if p["gate_crew"]:   # a transport under way to the enemy's planet holds it, and an orbital fabber raises a teleporter there three times as fast
             trips = [trip + may for trip in trips for may in ([here(p)], [count(ORBITAL_FABBERS, "<", 1)])]
-        def boats(name, trips, task):
-            """ferry_air=3: air fabbers where no enemy has been seen on this planet, or one lives elsewhere for sure, and land fabbers in time where the home is shared.
-            4: land fabbers only where the mark of a shared home stands"""
-            if p["ferry_air"] not in (3, 4):
-                return [entry(name, None, 1000, crew, sailing_time(p, trips), n=p["ferry"], task=task)]
-            shared = "hw-" + name.lower().replace(" ", "-")
-            extra = []
-            if p["ferry_adv"]:   # an advanced one raises a teleporter in 14 to 20 s, and a basic one in 77 to 111. The enemy's home counts as safe while nothing of it is in sight
-                adv = [count(BOARDERS_2, ">=", p["ferry_adv"], False), pool(FERRIES, ">=", 1)]
-                extra = [] if "Safe" in task else [entry(name + " Advanced", None, 1008, ["HwTankFab2", "HwBotFab2", "HwAirFab2"], sailing_time(p, [[HERE, elsewhere(p), FREE_PLANET, count_all(EXTRACTORS, ">=", p["ferry_adv_mex"] or p["ferry_safe"])] + adv]), n=p["ferry"], shared=shared, task=task)]
-                trips = [trip + may for trip in trips for may in ([here(p)], [count_all(BOARDERS_2, "<", p["ferry_adv"], False)], [HERE, count(BOARDERS_2, "<", p["ferry_adv"], False)],
-                                                                  [count_all(EXTRACTORS, "<", p["ferry_adv_mex"] or p["ferry_safe"])])]   # a moon waits for those at home
-            marked = p["ferry_air"] == 4 and p["flag_mark"]
-            land = [[count_all(MARKS, ">=", 1, True)] if marked else [ENEMY_HERE, here(p)]] + ([[count_all(EXTRACTORS, "<", p["ferry_land"])]] if p["ferry_land"] else [])   # the first trips go to planets with metal
-            return [*extra, entry(name, None, 1000, crew, sailing_time(p, [trip + when for trip in trips for when in land]), n=p["ferry"], shared=shared, task=task),
-                    entry(name + " Air", None, 1000, ["HwAirFab"], sailing_time(p, [trip + [alone] for trip in trips for alone in ([count_all(MARKS, "<", 1, True)] if marked else calm_start(p))]), n=p["ferry"], shared=shared, task=task)]
-        out = boats("Ferry", trips, "TransportToPlanet")
+        out = self.boats("Ferry", trips, "TransportToPlanet")
         if p["beach"]:
             out.append(entry("Beach", None, 1001, ["HwAirFab2"], sailing_time(p, [self.ruling + [FREE_PLANET, pool(FERRIES, ">=", 1)]]), n=p["beach"], task="TransportToPlanet"))
         if p["ferry_safe"]:   # a planet that the enemy holds takes 40 to 50 of them in a game, and each lives for seconds
-            out += boats("Ferry Safe", [[SAFE_PLANET] + ready], "TransportToSafePlanet")
+            out += self.boats("Ferry Safe", [[SAFE_PLANET] + ready], "TransportToSafePlanet")
         return out
+
+    def boarders(self):
+        """The fabbers that the transports take. With ferry_air=3 and 4 the air fabbers have entries of their own"""
+        p = self.p
+        crew = ["HwTankFab"] if p["ferry_tank"] else ON_FOOT   # one fabber goes to each planet, and a tank fabber raises a teleporter in 91 s, a bot in 143
+        if p["ferry_air"] in (1, 2):
+            crew = ["HwAirFab"] if p["ferry_air"] == 1 else [*crew, "HwAirFab"]
+        return crew
+
+    def boats(self, name, trips, task):
+        """ferry_air=3: air fabbers where no enemy has been seen on this planet, or one lives elsewhere for sure, and land fabbers in time where the home is shared.
+        4: land fabbers only where the mark of a shared home stands"""
+        p = self.p
+        crew = self.boarders()
+        if p["ferry_air"] not in (3, 4):
+            return [entry(name, None, 1000, crew, sailing_time(p, trips), n=p["ferry"], task=task)]
+        shared = "hw-" + name.lower().replace(" ", "-")
+        extra = []
+        if p["ferry_adv"]:   # an advanced one raises a teleporter in 14 to 20 s, and a basic one in 77 to 111. The enemy's home counts as safe while nothing of it is in sight
+            mex = p["ferry_adv_mex"] or p["ferry_safe"]
+            adv = [HERE, elsewhere(p), FREE_PLANET, count_all(EXTRACTORS, ">=", mex), count(BOARDERS_2, ">=", p["ferry_adv"], False), pool(FERRIES, ">=", 1)]
+            if "Safe" not in task:
+                extra.append(entry(name + " Advanced", None, 1008, ["HwTankFab2", "HwBotFab2", "HwAirFab2"], sailing_time(p, [adv]), n=p["ferry"], shared=shared, task=task))
+            trips = [trip + may for trip in trips for may in ([here(p)], [count_all(BOARDERS_2, "<", p["ferry_adv"], False)], [HERE, count(BOARDERS_2, "<", p["ferry_adv"], False)],
+                                                              [count_all(EXTRACTORS, "<", mex)])]   # a moon waits for those at home
+        marked = p["ferry_air"] == 4 and p["flag_mark"]
+        land = [[count_all(MARKS, ">=", 1, True)] if marked else [ENEMY_HERE, here(p)]] + ([[count_all(EXTRACTORS, "<", p["ferry_land"])]] if p["ferry_land"] else [])   # the first trips go to planets with metal
+        return [*extra, entry(name, None, 1000, crew, sailing_time(p, [trip + when for trip in trips for when in land]), n=p["ferry"], shared=shared, task=task),
+                entry(name + " Air", None, 1000, ["HwAirFab"], sailing_time(p, [trip + [alone] for trip in trips for alone in ([count_all(MARKS, "<", 1, True)] if marked else calm_start(p))]), n=p["ferry"], shared=shared, task=task)]
 
     def gas(self):
         """A gas giant has no ground and no metal spots. A Jig there pays 30 metal and 3750 energy a second for 4000 metal, and only an orbital fabber
@@ -599,30 +632,38 @@ class Fabbers:
             signs.append([yes("EnemyOrbitalPresenceOnPlanet")] + ([count(EXTRACTORS, ">=", p["umb_mex"])] if p["umb_mex"] else []))
         return signs
 
-    def shields(self):
+    def flags(self):
+        """The walls that say that the enemy lives on another planet, and the storage that marks a shared home"""
+        p = self.p
+        if not p["flag"]:
+            return []
+        out = []
+        unmarked = [count_all(MARKS, "<", 1)] if p["flag_mark"] else []
+        alone = [[yes("AloneOnPlanet")] + (unmarked if p["flag_won"] else [])]   # it passes too while the enemy lands again and again
+        if p["flag_mex"]:   # one enemy fabber in a transport that hangs over water is an army there for good
+            alone.append([count(EXTRACTORS, ">=", p["flag_mex"]), enemy_commander("<="), check("PlanetThreat", string0="EconomyProduction", compare0="<=", value0=0)]
+                         + unmarked)
+        if p["flag_won"]:   # both started here, and the enemy has been driven off
+            alone.append([count_all(EXTRACTORS, ">=", p["flag_won"]), *self.ruling[1:], enemy_commander("<="),
+                          check("PlanetThreat", string0="EconomyProduction", compare0="<=", value0=0)])
+        if p["flag_mark"]:
+            known = [enemy_commander(), check("PlanetThreat", string0="EconomyProduction", compare0=">=", value0=p["flag_mark"])]
+            out.append(entry("Flag Mark", "HwMark", 1006, ANY, [
+                [HERE, MANY_PLANETS, count_all(FLAGS, "<", 1), count_all(MARKS, "<", 1), *([count(EXTRACTORS, ">=", p["mark_mex"])] if p["mark_mex"] else []), sign, place("HwMark")]
+                for sign in known], placement=rules(buffer=4)))
+        out.append(entry("Flag", "HwFlag", 1005, ANY, [[HERE, MANY_PLANETS, *signs, count(FLAGS, "<", 1), place("HwFlag")] for signs in alone],
+                         placement=rules(near=("Commander", 60))))
+        if p["flag"] > 1:   # every base with a wall in it is a fort, so the others stand beside the first
+            out.append(entry("Flag Spare", "HwFlag", 1005, ANY, [[HERE, count(FLAGS, ">=", 1), count(FLAGS, "<", p["flag"]), place("HwFlag")]],
+                             placement=rules(near=(FLAGS, 25))))
+        if p["com_power"]:   # below everything else. A Commander without work walks to the base with the most extractors
+            out.append(entry("Flag Power", "HwPower", 4, COMMANDER, [[HOME_BASE, in_base(POWER, "<", p["com_power"]), place("HwPower")]]))
+        return out
+
+    def forts(self):
+        """What stands round the Commander, and in the base that has the walls"""
         p = self.p
         out = []
-        if p["flag"]:
-            unmarked = [count_all(MARKS, "<", 1)] if p["flag_mark"] else []
-            alone = [[yes("AloneOnPlanet")] + (unmarked if p["flag_won"] else [])]   # it passes too while the enemy lands again and again
-            if p["flag_mex"]:   # one enemy fabber in a transport that hangs over water is an army there for good
-                alone.append([count(EXTRACTORS, ">=", p["flag_mex"]), enemy_commander("<="), check("PlanetThreat", string0="EconomyProduction", compare0="<=", value0=0)]
-                             + unmarked)
-            if p["flag_won"]:   # both started here, and the enemy has been driven off
-                alone.append([count_all(EXTRACTORS, ">=", p["flag_won"]), *self.ruling[1:], enemy_commander("<="),
-                              check("PlanetThreat", string0="EconomyProduction", compare0="<=", value0=0)])
-            if p["flag_mark"]:
-                known = [enemy_commander(), check("PlanetThreat", string0="EconomyProduction", compare0=">=", value0=p["flag_mark"])]
-                out.append(entry("Flag Mark", "HwMark", 1006, ANY, [
-                    [HERE, MANY_PLANETS, count_all(FLAGS, "<", 1), count_all(MARKS, "<", 1), *([count(EXTRACTORS, ">=", p["mark_mex"])] if p["mark_mex"] else []), sign, place("HwMark")]
-                    for sign in known], placement=rules(buffer=4)))
-            out.append(entry("Flag", "HwFlag", 1005, ANY, [[HERE, MANY_PLANETS, *signs, count(FLAGS, "<", 1), place("HwFlag")] for signs in alone],
-                             placement=rules(near=("Commander", 60))))
-            if p["flag"] > 1:   # every base with a wall in it is a fort, so the others stand beside the first
-                out.append(entry("Flag Spare", "HwFlag", 1005, ANY, [[HERE, count(FLAGS, ">=", 1), count(FLAGS, "<", p["flag"]), place("HwFlag")]],
-                                 placement=rules(near=(FLAGS, 25))))
-            if p["com_power"]:   # below everything else. A Commander without work walks to the base with the most extractors
-                out.append(entry("Flag Power", "HwPower", 4, COMMANDER, [[HOME_BASE, in_base(POWER, "<", p["com_power"]), place("HwPower")]]))
         if p["umb_com"]:   # an orbital laser takes 50 s to kill a Commander, and two Umbrellas take 8 s to kill the laser
             out.append(entry("Umbrella Guard", "HwUmbrella", 902, ANY, [
                 [HERE, *sign, count(UMBRELLAS, "<", p["umb_com"]), place("HwUmbrella")] for sign in self.from_orbit(BEAMS)], n=2, helpers=(1, 3), shared="hw-umb",
@@ -638,23 +679,32 @@ class Fabbers:
             out.append(entry("Fort Gun", "HwSmallTower", 903, ANY, [
                 [HOME_BASE, count_all(EXTRACTORS, ">=", p["fort_mex"]), in_base(GUNS, "<", p["fort_gun"]), place("HwSmallTower")]], n=2, helpers=(0, 2),
                              placement=rules("FromBaseCenter", apart=(GUNS, 25))))
-        first = p["guard_all"] or p["fort_mex"]
         if p["fort_anti"]:   # one launcher stops one missile at a time
             hands = [HOME_BASE, RICH, count(FABBERS_2, ">=", 2, False)]
             out.append(entry("Fort Shield", "HwShield", p["anti_pri"], ADVANCED, [
                 hands + [check("SystemThreat", string0="Nuke", compare0=">", value0=known), in_base(SHIELDS, "<", known + 1), place("HwShield")]
                 for known in range(max(1, p["fort_match"]))] + [
-                    hands + [count_all(EXTRACTORS, ">=", first + n * (p["anti_step"] or first)), in_base(SHIELDS, "<", n + 1), place("HwShield")]
+                    hands + [count_all(EXTRACTORS, ">=", self.shield_mex(n)), in_base(SHIELDS, "<", n + 1), place("HwShield")]
                     for n in range(p["fort_anti"])], helpers=(2, 6), placement=rules("FromBaseCenter", buffer=1)))
+        return out
+
+    def shield_mex(self, n):
+        """From how many extractors on another anti-nuke follows the first n"""
+        first = self.p["guard_all"] or self.p["fort_mex"]
+        return first + n * (self.p["anti_step"] or first)
+
+    def fields(self):
+        """What stands further out: over the other bases and the factories, and on a moon"""
+        p = self.p
+        out = []
         if p["anti_field"]:   # an anti-nuke reaches 300, and the enemy's missiles go to the extractors and power plants that none reaches
-            steps = [(n, first + n * (p["anti_step"] or first)) for n in range(1, p["anti_field"] + 1)]
             out.append(entry("Shield Field", "HwShield", p["anti_pri"] - 2, ADVANCED, [
-                [HERE, MANY_PLANETS, elsewhere(p), RICH, count(FABBERS_2, ">=", 2, False), count(SHIELDS, ">=", 1), count(SHIELDS, "<", n + 1), count_all(EXTRACTORS, ">=", mex),
-                 place("HwShield")] for n, mex in steps], helpers=(2, 6), placement=rules("FromBaseCenter", near=("Structure & Economy", 60), apart=(SHIELDS, 200))))
+                [HERE, MANY_PLANETS, elsewhere(p), RICH, count(FABBERS_2, ">=", 2, False), count(SHIELDS, ">=", 1), count(SHIELDS, "<", n + 1), count_all(EXTRACTORS, ">=", self.shield_mex(n)),
+                 place("HwShield")] for n in range(1, p["anti_field"] + 1)], helpers=(2, 6), placement=rules("FromBaseCenter", near=(ECONOMY, 60), apart=(SHIELDS, 200))))
         if p["umb_wide"]:   # nothing lands where an Umbrella is near, and those around the Commander cover a quarter of the planet. Three begun at once stand side by side
             out.append(entry("Umbrella Wide", "HwUmbrella", 903, BASIC + ADVANCED, [
                 [HERE, MANY_PLANETS, elsewhere(p), count_all(EXTRACTORS, ">=", p["umb_wide_mex"]), in_base(UMBRELLAS, "<", 1), count(UMBRELLAS, "<", p["umb_wide"]), place("HwUmbrella")]],
-                             helpers=(2, 4), placement=rules("FromBaseCenter", near=("Structure & Economy", 60), apart=(UMBRELLAS, 200))))
+                             helpers=(2, 4), placement=rules("FromBaseCenter", near=(ECONOMY, 60), apart=(UMBRELLAS, 200))))
         if p["umb_moon"]:   # two of them reach over all of a small moon
             out.append(entry("Umbrella Moon", "HwUmbrella", 986, BASIC + ADVANCED, [
                 [AWAY, enemy_commander("<="), count(GATES, ">=", 1, False), count(UMBRELLAS, "<", p["umb_moon"]), place("HwUmbrella")]],
@@ -672,6 +722,11 @@ class Fabbers:
                 [*sign, ratio(UMBRELLAS, WORKS, "<", p["umb"]), count(UMBRELLAS, "<", p["umb_max"]), place("HwUmbrella")]
                 for sign in self.from_orbit(ORBITAL_FLEET)], n=2,
                              helpers=(0, 2), shared="hw-umb", placement=rules(near=(WORKS + " | Commander", 70), apart=(UMBRELLAS, 45))))
+        return out
+
+    def shields(self):
+        p = self.p
+        out = []
         if p["anti"]:
             few = [count(SHIELDS, "<", p["anti"]), place("HwShield")]
             out.append(entry("Shield", "HwShield", 899, ADVANCED, [
@@ -704,7 +759,7 @@ class Fabbers:
             entry("Flak First", "HwFlakTower", 845, ANY, [[seen(RAIDERS_AIR), count(FLAK, "<", p["flak_n"]), place("HwFlakTower")]], helpers=(0, 1),
                   shared="hw-flak", placement=rules(near=(WORKS, 60), apart=(FLAK, 45))),
             entry("Flak Field", "HwFlakTower", 780, ANY, [[seen(RAIDERS_AIR), ratio(FLAK, EXTRACTORS, "<", p["flak"]), place("HwFlakTower")]], n=2,
-                  shared="hw-flak", sort="FromBuilder", placement=rules("FromBaseCenter", near=("Structure & Economy", 40), apart=(FLAK, 80))),
+                  shared="hw-flak", sort="FromBuilder", placement=rules("FromBaseCenter", near=(ECONOMY, 40), apart=(FLAK, 80))),
             entry("Gun Field", "HwSmallTower", p["tow_pri"], BASIC, [
                 [count(EXTRACTORS, ">=", 6), ratio(GUNS, EXTRACTORS, "<", p["tower"]), place("HwSmallTower")]], sort="FromBuilder",
                   placement=rules("FromBasePerimeter", near=(EXTRACTORS, 40), apart=(GUNS, p["tower_gap"]))),
