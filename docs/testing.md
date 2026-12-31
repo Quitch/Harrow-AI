@@ -101,7 +101,7 @@ In shb the 13 games that ended before the update stand. Eight others were under 
 **Build 124763 needs a new baseline.** It came out on 2026-12-31 while series gt1 and sc2 were running. By the developers' notes it changes how units aim, so results from it can't be compared directly with earlier ones. This is how it's brought in, written before any result of the two series was read:
 
 - gt1 and sc2 end on the copy of 124761. Their versions are compared with each other, and all of those games are on one build. Their fitted score decides by its marks as written.
-- Everything after them is played on 124763: Legion's gate and its counted series, or the Exiles if Legion is parked. The gate is there to say how the counted series will go, so both need the same build.
+- Everything after them is played on 124763: Legion's gate and its counted series, or the Exiles if Legion is parked. (It is, see the reading of gt1 and sc2.) The gate is there to say how the counted series will go, so both need the same build.
 - No score from 124761 is put together with one from 124763. That includes a gate: it's 64 games on 124763, or it isn't played.
 - A fitted score from 124761 may not hold on 124763, and the gate is where that would show. It's still played once.
 - By a comparison of the two copies, no file in an AI folder and no map differs. The terrain files lose some lighting values. One unit figure differs: the side guns of the Ares can pitch 45 degrees instead of 15. `server.exe` and three server scripts differ too, so the runner needs the scripts of 124763 (see the slip below).
@@ -3762,6 +3762,53 @@ One tree plays both kinds of start, so both have the same base: `lb18a` with `re
 - **`orb`, `sting`, and `late`** act before the mark can stand, so each gets one effect from both series, weighted by the inverse square of its error. That effect counts for both kinds of start. `army` is read in the same way with fe33, and `bank` with sc1.
 - **The fitted score, corrected.** The limit added half of the effect of each change that goes in. That is wrong in two ways. A change that stays out needs its half taken away. And the sixteen effects of fe33 and sc1 have a spread of 6.3%, no more than their errors of 7.7% give by chance, so an effect counts at full size far too much. So: the mean of the series, plus half the effect of each change that goes in, minus half the effect of each that stays out. Each effect counts at a third of its size, or at half where two series are read together. That is what a true spread of 5% would give, about the most that the sixteen allow.
 - The marks stay: 65% weighted as in the gate, and 50% on separate starts.
+
+**Reading of gt1 and sc2: Legion misses the limit, and its Orbital level is parked** (2026-12-31, 239 games on build 124761).
+
+| Series | Won | Undecided | Lost | Points |
+|---|---|---|---|---|
+| gt1, separate starts | 34 | 28 | 49 | 48.0 of 111, 43.2% |
+| sc2, shared starts | 64 | 23 | 41 | 75.5 of 128, 59.0% |
+
+| Mark | Needed | Reached |
+|---|---|---|
+| Fitted score, weighted as in the gate | 65% | **59.2%** |
+| Fitted score on separate starts | 50% | **48.7%** |
+
+The fitted score on shared starts is 67.4%. One game of gt1 on Piratical was stopped for want of memory and wasn't played again: with a win there the two marks would come to 60.0% and 50.0%, so it can't change the decision. The gate isn't played.
+
+| Change | gt1, separate | sc2, shared | Read as | Lead | Goes in |
+|---|---|---|---|---|---|
+| `late` | +3% ±8 | +20% ±7 | +12% (+2.3) | +1.3 | **yes** |
+| `sting` | +10% ±8 | +7% ±7 | +8% (+1.5) | +0.8 | **yes** |
+| `camp` | +6% ±8 | | +6% (+0.8) | +1.6 | **yes** |
+| `orb` | -17% ±8 | +16% ±7 | +2% (+0.3) | -0.4 | no |
+| `eng` | +5% ±8 | | +5% (+0.6) | -0.1 | no |
+| `army` | +1% ±8 | | +3% (+0.5) with fe33 | +1.2 | no |
+| `gun` | -3% ±8 | | -3% (-0.3) | -0.5 | no |
+| `hold` | -5% ±8 | | -5% (-0.6) | -0.8 | no |
+| `bank` | | -1% ±7 | +3% (+0.6) with sc1 | +1.4 | no |
+| `deep` | | -5% ±7 | -5% (-0.8) | -0.5 | no |
+| `ahead` | | -10% ±7 | -10% (-1.4) | -0.3 | no |
+| `tech` | | -12% ±7 | -12% (-1.6) | -2.3 | no |
+
+The numbers in brackets and in "Lead" are standard errors. What to take from it when Legion comes back in the improvement rounds:
+
+- **The version to start from** is the base of these series with `sting=8 pad_soon=9 pad_sf=3 gate_camp=20`. `deep_first` and `adv_up` keep their old values on shared starts: `tech` cost Harrow points and lead there, and `deep` brought nothing.
+- **`orb` helps on shared starts and hurts on separate ones.** The two effects lie 33% apart, 3.1 standard errors. It acts before the mark can stand, so today one tree can't have it for only one kind of start. A way to know the kind of start sooner would be worth more than another setting.
+- **Separate starts are where Legion falls short.** 43% of the points, the same as the 41% of fe33 with an older version, although each screen in between raised its income.
+- By map, won/undecided/lost: Pax and Annihilator 8/0/8 each, Demon's Den and Zaphod 4/4/8, Piratical 4/5/6, Monday Night 4/7/5, Gaf 2/8/6. EVAK 13/2/1, Experiencia 12/1/3, Roc 11/0/5, Hemlock 8/3/5, Basilica 7/5/4, EVAK-TWO 5/5/6, Scarred Sands 4/6/6, and Duelist System 4/1/11, the worst of all.
+- Still to be tried: `flak`, `ahead` on separate starts, `moon_bombs`, `ferry_air=4`, `ferry_adv`.
+
+**Harrow's Commander works less than Q-Uber's** (12 recorded games of Legion on separate starts, `tg14` and `tg15`, 2026-12-31). The share of its time, from positions and work orders:
+
+| Time | Harrow: works | under way | stands | Q-Uber: works | under way | stands |
+|---|---|---|---|---|---|---|
+| 0 to 300 s | 56% | 32% | 13% | 86% | 8% | 6% |
+| 300 to 600 s | 60% | 26% | 14% | 70% | 23% | 8% |
+| 600 to 1,000 s | 40% | 32% | 28% | 47% | 49% | 4% |
+
+In the first five minutes the Commander is much of what an AI builds with, so its long ways cost the opening. Nothing was changed for it, by the limit. It is the first thing to try for all factions in the improvement rounds: what it is sent to first, and how far.
 
 **Where the first trips go** (37 recorded games on seven maps, up to 600 s, 2026-12-31). On Zaphod, Gaf, Annihilator, and Piratical, 26 of Harrow's 27 first trips went to the enemy's home, though a free planet was there on three of these maps. Q-Uber did the same in 21 of 27. The engine gives each planet points for the enemies known there, and at that time nothing is known. No test in an entry names the target planet, so Harrow can't choose. The next trip sets off for a free planet, usually within 30 s, so the order is left as it is. Whether that fabber gets out is another matter: see the reading of op19.
 
