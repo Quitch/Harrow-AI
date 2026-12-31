@@ -3614,6 +3614,38 @@ Five things to change came out of these games:
 
 One idea was wrong. An enemy transport that hangs over Harrow's home could have held the army and the bombers there, because its fabber counts as a threat to the base. But 220 enemy teleporters begun on such a home lived as long as 305 begun on others (10 and 20 s at the median, 6% and 7% of them over 120 s).
 
+**Extractors on separate starts** (2026-12-31). In the 112 games of fe33 Harrow had 71 extractors at 900 s and Q-Uber 69. In the 15 recordings of `tg5` to `tg15` it had 31 to 69, 50 at the median, and Q-Uber 53 to 108. On Monday Night it had 50 and 53, against 97 to 118 in recordings of older versions. So something that came since then holds the economy back, and no recording was read for it before.
+
+- **Land fabbers stand idle.** From 400 to 1,000 s Harrow has 19 to 26 land fabbers on its home and Q-Uber 11 to 16. 23 to 35% of Harrow's are at work at any time, and 38 to 53% of Q-Uber's.
+- **Air fabbers make most of the difference.** On Piratical and Pax about four air fabbers make half of Q-Uber's extractors there. Harrow's four or five make 27 to 31%, and work 34 to 37% of the time.
+- **On islands nobody else can.** In a recording of `tg15` on Piratical, 15 to 31 land fabbers made one extractor in the whole game. From 550 to 850 s the home went from 26 to 30, with free spots 40 to 100 from the next extractor. While a base has open spots, the AI founds no other.
+- **Harrow's advanced economy is later.** In fe33 it had 2 to 5 advanced extractors at 900 s on six of the seven maps, and Q-Uber 8 to 13.
+- **`push` costs income on the maps with a movable moon:** -17% at 1,200 s in ch1, 1.9 standard errors. It came in through cw1, which only played Annihilator.
+
+**Series ec1: the economy on separate starts, a screen, written before its first game** (2026-12-31). Legion against Q-Uber on the seven maps with separate starts, 224 games to 1,000 s, 16 changes, each on in half of the 32 versions. The base is `lb18a` with `rest_out=1 cata_air=10 cata_works=36`.
+
+| Change | Settings |
+|---|---|
+| `push` | `doom_push=8 doom_help=8 doom_lend=1` |
+| `adv` | `ferry_adv=3 ferry_adv_mex=45` |
+| `camp` | `gate_camp=20` |
+| `umb` | `umb_moon=2` |
+| `orb` | `orb_lead=2 orb_mine=6` |
+| `air4` | `ferry_air=4 ferry_land=0` |
+| `eng` | `halley=28 halley_works=14 halley_hands=14 halley_first=4` |
+| `kites` | `quiet_kites=8 quiet_bombs=30` |
+| `sting` | `sting=8 moon_bombs=8` |
+| `gate` | `gate_ahead=1 gate_flak=1 gate_near=1` |
+| `late` | `pad_soon=9 pad_sf=3`, a launcher after more extractors |
+| `wings` | `quiet_air=12 mine_air=8`, new: up to 12 air fabbers on a quiet home, and there the extractors come before everything else for them |
+| `hands` | `quiet_fab=20 quiet_fab_r=0.4`, fewer land fabbers on a quiet home, from 36 and 0.8 |
+| `deep` | `deep_first=5`, the first five advanced extractors come before power and factories |
+| `advs` | `quiet_adv=8`, the first advanced factory from 8 extractors on, from 12 |
+| `bank` | `rest_bank=0.7`, on a quiet home a full metal store makes more factories only from 70% on, from 40% |
+
+- **What is read:** Harrow's metal income at 1,000 s, counted from the extractors that stand (7 for a basic one, 14 for an advanced one), and next to it the metal of everything that stands.
+- **What follows from it:** a change of the economy (`late`, `wings`, `hands`, `deep`, `advs`, `bank`) with 1.5 standard errors or more above zero goes into the base of the next whole games. One of the others that costs 1.5 or more is narrowed or dropped, or has to earn it back in whole games. Nothing goes into a version from this series alone.
+
 **Where the first trips go** (37 recorded games on seven maps, up to 600 s, 2026-12-31). On Zaphod, Gaf, Annihilator, and Piratical, 26 of Harrow's 27 first trips went to the enemy's home, though a free planet was there on three of these maps. Q-Uber did the same in 21 of 27. The engine gives each planet points for the enemies known there, and at that time nothing is known. No test in an entry names the target planet, so Harrow can't choose. The next trip sets off for a free planet, usually within 30 s, so the order is left as it is. Whether that fabber gets out is another matter: see the reading of op19.
 
 **What kills an enemy's teleporter on a moon** (116 recorded games on nine maps, all factions and versions, 2026-12-31). In the recording of `tg8` on Pax Harrow had 65 to 75 land units on the moon and the first of its two engines finished at about 1,260 s. Q-Uber had begun a third teleporter there at 1,235 s, 280 away from the army. A single basic fabber finished it, and from 1,361 s on 296 units came through. The second engine was some 100 s short.

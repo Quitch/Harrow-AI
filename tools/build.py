@@ -119,7 +119,7 @@ PARAMS = {
     "hold_bombs": 0, "hold_eyes": 0,
     # a quiet home, where the enemy lives on another planet: what the army leaves goes into orbit. Off while quiet is 0
     "quiet": 0.15, "quiet_army": 6, "quiet_mex": 6, "rest_army": 15, "rest_fac": 5, "rest_air": 1, "quiet_adv": 12, "quiet_fab": 36,
-    "rest_mex": 0.6, "rest_bank": 0.4, "mine_up": 60, "rest_top": 800, "umb_rich": 16, "sky_rich": 120, "cannon_rich": 40, "cannon_crews": 3, "rich_mex": 40, "umb_mex": 16, "quiet_fab_r": 0.8, "quiet_bombs": 14, "rain_home": 6, "quiet_hands": 4, "quiet_com": 10, "quiet_com_hi": 30, "quiet_mine": 14, "far_mine": 16,
+    "rest_mex": 0.6, "rest_bank": 0.4, "mine_up": 60, "rest_top": 800, "umb_rich": 16, "sky_rich": 120, "cannon_rich": 40, "cannon_crews": 3, "rich_mex": 40, "umb_mex": 16, "quiet_fab_r": 0.8, "quiet_air": 0, "mine_air": 0, "quiet_bombs": 14, "rain_home": 6, "quiet_hands": 4, "quiet_com": 10, "quiet_com_hi": 30, "quiet_mine": 14, "far_mine": 16,
     # rest_out: only the Commander's own planet rests
     "rest_out": 0,
     "yard": 1, "yard_mex": 40, "yard_fab": 3, "lasers": 40, "laser_go": 10, "laser_home": 1.0, "escort": 3.0,
@@ -171,7 +171,7 @@ PARAMS = {
 # an option, and those that are off without it. The order matters: quiet turns rest_bank off, and that turns off what spends the banked metal
 NEEDED = {
     "races": ("eye_wing",),   # only the Bugs can have a base without scouts
-    "quiet": ("rest_army", "rest_fac", "rest_air", "rest_mex", "rest_bank", "rest_out", "quiet_adv", "quiet_fab", "quiet_bombs", "quiet_com", "quiet_mine", "quiet_cannon", "yard", "pads",
+    "quiet": ("rest_army", "rest_fac", "rest_air", "rest_mex", "rest_bank", "rest_out", "quiet_adv", "quiet_fab", "quiet_air", "mine_air", "quiet_bombs", "quiet_com", "quiet_mine", "quiet_cannon", "yard", "pads",
               "anti_all"),
     "flag_mex": ("flag_mark",),
     "halley": ("halley_hands", "halley_air"),

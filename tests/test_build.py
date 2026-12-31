@@ -460,6 +460,16 @@ class Options(unittest.TestCase):
         self.assertIn(here, given["Gate First"]["build_conditions"][0])
         self.assertNotIn(here, plain["Gate First"]["build_conditions"][0])
 
+    def test_air_fabbers_can_make_the_extractors_of_a_quiet_home(self):
+        _, fabbers, factories, _, _ = make(quiet_air="12", mine_air="8")
+        mine = named(fabbers)["Mine Air"]
+        self.assertEqual((mine["builders"], mine["instance_count"], mine["task_type"]), (["HwAirFab"], 8, "AreaBuild"))
+        self.assertGreater(mine["priority"], named(fabbers)["Ferry"]["priority"])
+        self.assertIn(count("Fabber & Basic & Mobile & Air", "<", 12), named(factories)["Air Hands Quiet"]["build_conditions"][0])
+        plain = make()
+        self.assertNotIn("Mine Air", named(plain[1]))
+        self.assertNotIn("Air Hands Quiet", named(plain[2]))
+
     def test_fighters_can_guard_a_quiet_home(self):
         plain, given = (named(make(quiet_kites=number)[2]) for number in ("0", "8"))
         self.assertNotIn("Hummingbird Guard", plain)

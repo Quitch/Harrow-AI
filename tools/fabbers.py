@@ -203,6 +203,9 @@ class Fabbers:
         if p["quiet_mine"]:
             more.append(entry("Mine Quiet", "BasicMetalExtractor", p["mine_pri"] - 1 + p["mine_up"], BASIC, [self.calm_home + [METAL_SPOT]], n=p["quiet_mine"], sort=p["mine_sort"],
                               placement=free, task="AreaBuild" if p["mine_area"] else None))
+        if p["mine_air"]:   # an air fabber is there three times as fast, and on an island nobody else is
+            more.append(entry("Mine Air", "BasicMetalExtractor", 1013, ["HwAirFab"], [self.calm_home + [METAL_SPOT]], n=p["mine_air"], sort=p["mine_sort"],
+                              placement=free, task="AreaBuild" if p["mine_area"] else None))
         if p["far_mine"]:
             more.append(entry("Mine Far", "BasicMetalExtractor", p["mine_pri"] + 1 + p["mine_up"], BASIC, [[AWAY, METAL_SPOT] + calm], n=p["far_mine"], sort=p["mine_sort"],
                               placement=free, task="AreaBuild" if p["mine_area"] else None))
@@ -707,6 +710,9 @@ class Fabbers:
 
     def probes(self):
         """probe=3: debug entries that never pass. Each logs whether a fabber's base came up for it: without a footprint, with a small one, and with those of the engine's way"""
+        if self.p["probe"] == 4:   # what keeps the bases from spreading
+            return [entry("Probe Spots %s" % test, None, 3000, ["HwFabs"], [unmet(yes(test, value0=9200 + n))], task="BuilderAssist")
+                    for n, test in enumerate(("UnableToExpand", "BaseHasEmptyMetalSpotForBasic", "AllMetalSpotsFull", "NoWhereToRun", "BaseHasEmptyEnergySpot", "AllEnergySpotsFull"))]
         if self.p["probe"] != 3:
             return []
         out = [entry("Probe Asked", None, 3000, ["HwFabs", "HwFabs2"], [unmet(yes("BaseThreatened", value0=9002))], task="BuilderAssist"),

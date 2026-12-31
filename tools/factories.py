@@ -102,6 +102,8 @@ class Factories:
         need = [FREE_PLANET, count(PADS, ">=", 1), count(AIR_FABBERS, "<", 2)]
         when = [[count_all(MARKS, "<", 1, True)]] if p["ferry_air"] == 4 and p["flag_mark"] else [[alone] for alone in calm_start(p)] if p["ferry_air"] in (3, 4) else [[]]
         crew = [make("Air Hands Crew", "HwAirFab", 506, AIR, [need + more for more in when], n=1)] if p["ferry"] and p["ferry_air"] else []
+        if p["quiet_air"]:
+            crew.append(make("Air Hands Quiet", "HwAirFab", 501, AIR, [quiet(p) + [count(AIR_FABBERS, "<", p["quiet_air"]), ratio(AIR_FABBERS, EXTRACTORS, "<", 0.4), ROOM_LEFT]], n=2))
         return crew + [
             make("Air Hands", "HwAirFab", 500, AIR, self.dry_or_few([
                 [count(AIR_FABBERS, "<", p["air_fab"])],
