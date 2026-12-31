@@ -3589,9 +3589,9 @@ On Pax this still left half of the planet open (45 Umbrellas at 1,500 s, 51%), a
 - `umb_wide` is dropped. Harrow's home saw about 9 gates a game, against 9.8 in the recordings without it, and 34 to 47 Umbrellas covered 46 to 51% of the planet, 71% once. It costs 34 to 47 thousand metal.
 - `ferry_adv` does what it's for. Two advanced fabbers arrived. Their teleporters were finished 11 and 19 s later and stood for 43 and 161 s, and through the second one 144 units crossed. But Harrow went on sending basic fabbers too, from moons and on its trips to safe planets, and one planet takes one trip at a time. So with `ferry_adv` every kind of trip now waits for the advanced ones, once N of them stand on any planet.
 - With `gate_camp` a quarter of the home army stands within 160 of a teleporter, against 235 to 367 before.
-- `quiet_bombs=30` (14 before) goes into the next version: in the recordings a gate on a home with fewer than 8 bombers stood for 107 s at the median, and with more than 24 for 31 s.
+- `quiet_bombs=30` (14 before) is due for whole games. One reading spoke against it: `quiet_bombs=28` had -1.9% for the base game. In the recordings a gate on a home with fewer than 8 bombers stood for 107 s at the median, and with more than 24 for 31 s.
 
-**Where the first trips go** (37 recorded games on seven maps, up to 600 s, 2026-12-31). On Zaphod, Gaf, Annihilator, and Piratical, 26 of Harrow's 27 first trips went to the enemy's home, though a free planet was there on three of these maps. Q-Uber did the same in 21 of 27. The engine gives each planet points for the enemies known there, and at that time nothing is known. No test in an entry names the target planet, so Harrow can't choose. The next trip goes to a free planet, usually within 30 s, so the order is left as it is.
+**Where the first trips go** (37 recorded games on seven maps, up to 600 s, 2026-12-31). On Zaphod, Gaf, Annihilator, and Piratical, 26 of Harrow's 27 first trips went to the enemy's home, though a free planet was there on three of these maps. Q-Uber did the same in 21 of 27. The engine gives each planet points for the enemies known there, and at that time nothing is known. No test in an entry names the target planet, so Harrow can't choose. The next trip sets off for a free planet, usually within 30 s, so the order is left as it is. Whether that fabber gets out is another matter: see the reading of op19.
 
 **What kills an enemy's teleporter on a moon** (116 recorded games on nine maps, all factions and versions, 2026-12-31). In the recording of `tg8` on Pax Harrow had 65 to 75 land units on the moon and the first of its two engines finished at about 1,260 s. Q-Uber had begun a third teleporter there at 1,235 s, 280 away from the army. A single basic fabber finished it, and from 1,361 s on 296 units came through. The second engine was some 100 s short.
 In these games a side began a teleporter 377 times on a planet where neither lives and where the other had 15 land units or more. 115 of them lived longer than 100 s, and through 67 an army of 20 or more came. A logistic regression on what stood there about 15 s after the start says, in standard errors:
@@ -3681,6 +3681,21 @@ It's a screen, read by the chance to win that the state at ten minutes gives. A 
 
 - **An orbital fabber behind the first transport pays,** on seven of the eight maps: Basilica +20%, EVAK +18%, Roc +13%, EVAK-TWO +12%, Experiencia +10%, Duelist System +6%, Hemlock +3%, Scarred Sands -5%. Basilica and EVAK-TWO, where Harrow scores least, are among them. An earlier series had it in front of the transports or in their place, and lost 18% with it.
 - **A launcher even sooner costs a lot,** above all on Duelist System (-61%), Hemlock (-25%), and Scarred Sands (-16%). `pad_soon` has been 6 all the time, so later may be better still. Nobody has tried that for Legion.
+
+**Series op20: the next step of the opening, written before its first game** (2026-12-31). The same maps and length, 16 versions from both seats, 256 games. The base is op19's with its two best changes, `orb_lead=2 orb_mine=6 sting=8`.
+
+| Change | Settings | Why |
+|---|---|---|
+| `late` | `pad_soon=9 pad_sf=3` | a launcher sooner cost 15%, so one later may pay |
+| `more` | `sting=12` | eight bombers were better than four |
+| `mine` | `orb_mine=12` | the orbital fabber stays longer on its planet's metal |
+| `tower` | `tower=0.1` | +1.2 standard errors in op19 |
+| `air` | `ferry_air=1` | air fabbers alone: land fabbers hang over Experiencia's and EVAK-TWO's second planet |
+| `vfab` | `vfab=3` | one vehicle fabber fewer cost 5% |
+| `wing` | `air_fab=7` | two air fabbers fewer cost 3% |
+| `ahead` | `gate_ahead=1` | a second look, now that an orbital fabber builds the first teleporter |
+
+It's read as op19 was. The two changes of its base play whole games on both kinds of start whatever it says.
 
 **A transport with a land fabber shuts Piratical's two free planets to its own side** (2026-12-31). In the recording of `tg12` there Harrow sent its first two transports, each with a vehicle fabber, to planets 2 and 3 at 339 and 360 s. Both stopped over water, and stood there to the end at 1,754 s. No other trip went to these planets, Harrow stayed at 31 extractors at 900 s against 57, and lost.
 In 70 recorded games none of 1,984 air fabbers hung on another planet for 90 s or more. Of the land fabbers these did:
