@@ -93,7 +93,7 @@ PARAMS = {
     # sky_go: orbital fighters go in groups of so many to a planet that asks for them, while as many stay
     "sky_go": 0,
     "gas": 8, "gas_mex": 24, "gas_fac": 8, "gate_any": 2, "gate_mex": 8, "gate_first": 1, "gate_pri": 985, "gate_help": 4, "sky": 48,
-    # gate_ahead: where neither the Commander nor a teleporter of ours is, basic factories wait for the teleporter. gate_crew: so many orbital fabbers, from gate_crew_mex extractors
+    # gate_ahead: where neither the Commander nor a teleporter of ours is, basic factories (1), or these and power (2), wait for the teleporter. gate_crew: so many orbital fabbers, from gate_crew_mex extractors
     # on, that go one at a time to a planet without a base of ours, the enemy's own too, and raise a teleporter there. The transports for such a planet let them go first
     # gate_homes: so many teleporters on a home planet without the enemy, from gate_homes_mex extractors on, one in each base with land factories and 200 from the next
     # ferry_adv: with ferry_air=3 or 4, transports for such a planet take only an advanced fabber as soon as so many of them stand at home

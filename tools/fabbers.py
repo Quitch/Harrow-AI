@@ -116,6 +116,10 @@ class Fabbers:
         return entry(name, key, priority, ANY, [g + [place(key)] for g in groups], n=n, helpers=(0, 3), shared=shared, sort="FromMainBase",
                      placement=rules(buffer=buffer, near=near))
 
+    def after_gate(self, groups):
+        """gate_ahead=2: on another planet power waits for the teleporter too, or the fabber that has just landed begins with a plant"""
+        return [g + may for g in groups for may in ([HELD], [NO_LAND, enemy_commander("<=")])] if self.p["gate_ahead"] > 1 else groups
+
     def few(self, groups):
         """A quiet home needs no more land works than hold it"""
         p = self.p
@@ -153,7 +157,7 @@ class Fabbers:
             self.factory("air", "Opening Works Air", 999, [[count(WORKS, "<", 1)] + dry for dry in self.sea_first()]),
             entry("Opening Mine", "BasicMetalExtractor", 990, ANY, [[count(EXTRACTORS, "<", p["open_mex"]), METAL_SPOT]], n=4, shared="hw-mine",
                   sort="FromBuilder", placement=rules("FromBaseCenter", 0)),
-            entry("Opening Power", "HwPower", 980, ANY, [[count(POWER, "<", p["open_pw"]), place("HwPower")]], helpers=(0, 2), shared="hw-power",
+            entry("Opening Power", "HwPower", 980, ANY, self.after_gate([[count(POWER, "<", p["open_pw"]), place("HwPower")]]), helpers=(0, 2), shared="hw-power",
                   placement=rules()),
         ]
 
@@ -204,16 +208,16 @@ class Fabbers:
                      sort="FromMainBase", placement=rules())] if p["pw_first"] else []),
         ] if p["pw2"] else []
         return self.beside_commander([
-            entry("Power Emergency", "HwPower", 940, ANY, [
+            entry("Power Emergency", "HwPower", 940, ANY, self.after_gate([
                 [low, energy_below(p["pw_em_st"]), short, place("HwPower")],
-                [value("CurrentEnergyEfficiency", "<", 0.6), energy_below(0.05), place("HwPower")]], n=p["pw_em_n"], helpers=(0, 3), shared="hw-power",
+                [value("CurrentEnergyEfficiency", "<", 0.6), energy_below(0.05), place("HwPower")]]), n=p["pw_em_n"], helpers=(0, 3), shared="hw-power",
                   sort="FromMainBase", placement=rules()),
             *heavy,
-            entry("Power Balance", "HwPower", 941, ANY, [
-                [metal_banked(p["bal_m"]), energy_below(p["bal_e"]), ratio(POWER, EXTRACTORS, "<", p["bal_cap"]), place("HwPower")]], n=p["bal_n"],
+            entry("Power Balance", "HwPower", 941, ANY, self.after_gate([
+                [metal_banked(p["bal_m"]), energy_below(p["bal_e"]), ratio(POWER, EXTRACTORS, "<", p["bal_cap"]), place("HwPower")]]), n=p["bal_n"],
                   helpers=(0, 3), shared="hw-power-bal", sort="FromMainBase", placement=rules()),
-            entry("Power Ahead", "HwPower", p["pw_pri"], ANY, [
-                [ratio(POWER, EXTRACTORS, "<", p["pw_mex"]), energy_below(0.8), count(EXTRACTORS, ">=", 4), place("HwPower")]], helpers=(0, 2),
+            entry("Power Ahead", "HwPower", p["pw_pri"], ANY, self.after_gate([
+                [ratio(POWER, EXTRACTORS, "<", p["pw_mex"]), energy_below(0.8), count(EXTRACTORS, ">=", 4), place("HwPower")]]), helpers=(0, 2),
                   shared="hw-power", sort="FromMainBase", placement=rules()),
         ]) + ([entry("Power Commander", "HwPower", 851, COMMANDER, [
             [ratio(POWER, EXTRACTORS, "<", p["com_pw"]), energy_below(0.95), count(EXTRACTORS, ">=", 4), place("HwPower")]], sort="FromBuilder",

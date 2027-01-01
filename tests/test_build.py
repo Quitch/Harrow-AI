@@ -387,6 +387,13 @@ class Options(unittest.TestCase):
             self.assertFalse(any(held in tests for tests in plain[name]["build_conditions"]), name)
         free = [tests for tests in ahead["Opening Works Air"]["build_conditions"] if held not in tests]
         self.assertEqual(len(free), len(plain["Opening Works Air"]["build_conditions"]))   # on water, where no teleporter fits, unless the enemy lives there
+        power = ("Opening Power", "Power Emergency", "Power Balance", "Power Ahead")
+        both = named(make(gate_ahead="2")[1])
+        for name in power:
+            self.assertEqual(ahead[name], plain[name])
+            waits = both[name]["build_conditions"]
+            self.assertEqual((len(waits), sum(held in tests for tests in waits)), (2 * len(plain[name]["build_conditions"]), len(plain[name]["build_conditions"])), name)
+        self.assertEqual(both["Opening Works"], ahead["Opening Works"])
 
     def test_orbital_fabbers_go_ahead_of_the_transports_to_the_enemy(self):
         _, fabbers, factories, _, _ = make(flag="3", gate_crew="2", gate_crew_mex="40", yard_fab="0")
