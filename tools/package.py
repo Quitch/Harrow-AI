@@ -9,7 +9,7 @@ import sys
 
 from paths import REPO
 
-SCRIPT = '''// Adds Harrow to the lobby's AI list. ES5 only: this must parse on Chromium 40.
+SCRIPT = '''// Adds Harrow to the lobby's AI list.
 (function () {
   var harrow = @HARROW@;
 
