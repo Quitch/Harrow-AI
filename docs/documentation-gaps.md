@@ -3,7 +3,7 @@
 What the [Queller AI documentation](https://github.com/Quitch/Queller-AI/tree/develop/docs) didn't answer, or got wrong, while Harrow was built from it.
 The gaps are against the documentation as it stood on 2026-12-23. Unless an entry says otherwise, what was found comes from build 124757.
 
-From 2027-01-02 on a gap is only what the Queller documentation is for: how the engine is built, what it reads and decides, and what its tests and tasks do. How well a unit, a faction, or a way to play does goes in [lessons](lessons.md).
+From 2027-01-01 on a gap is only what the Queller documentation is for: how the engine is built, what it reads and decides, and what its tests and tasks do. How well a unit, a faction, or a way to play does goes in [lessons](lessons.md).
 Some of the entries below are of that second kind. What had gone into the Queller documentation from them was taken out again in [#496](https://github.com/Quitch/Queller-AI/pull/496).
 
 Format: what I needed / where I looked / what was missing or wrong / how it was settled.
