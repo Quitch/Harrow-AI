@@ -637,6 +637,21 @@ class Options(unittest.TestCase):
             made = named(make(flag="3", halley="40", cata="50", cata_crew="12", **asked)[2])
             self.assertEqual({made[name].get("max_num_assisters") for name in ("Engine Crew Tank", "Engine Crew Bot", "Catalyst Crew Tank")}, {most})
 
+    def test_more_works_for_the_engine_crew(self):
+        def works(**given):
+            made = make(flag="3", halley="28", halley_crew="16", **given)
+            return [[t for t in g if t.get("unit_type_string0") == HEAVY_WORKS] for g in named(made[1])["Engine Works Bot"]["build_conditions"]], named(made[2])["Engine Crew Bot"]["instance_count"]
+        groups, crew = works()
+        self.assertEqual(([[t["value0"] for t in g] for g in groups], crew), ([[1], [1]], 2))
+        groups, crew = works(doom_works="3")
+        self.assertEqual(([[t["value0"] for t in g] for g in groups], crew), ([[1], [1, 3], [1], [1, 3]], 3))
+
+    def test_banked_metal_makes_advanced_fabbers(self):
+        given = {"flag": "3", "quiet": "0.15", "rest_bank": "0.4"}
+        self.assertNotIn("Rich Hands", named(make(**given)[2]))
+        made = named(make(rich_hands="14", **given)[2])["Rich Hands"]
+        self.assertTrue(all(any(t["test_type"] == "MetalStorageFrac" for t in g) and any(t.get("value0") == 14 for t in g) for g in made["build_conditions"]))
+
     def test_the_probes_of_a_moon_never_pass(self):
         def probes(entries):
             return [e for name, e in named(entries).items() if name.startswith("Probe ")]

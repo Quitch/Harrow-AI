@@ -429,11 +429,12 @@ class Fabbers:
         p = self.p
         kinds = [("Tank", "HwVehicleWorks2", "HwTankFab"), ("Bot", "HwBotWorks2", "HwBotFab")] + ([("Air", "HwAirWorks2", "HwAirFab")] if p["ferry_air"] else [])
         works = [count(HEAVY_WORKS, "<", 1)] + ([count(AIR_WORKS_2, "<", 1)] if p["ferry_air"] else [])
+        more = [count_all(EXTRACTORS, ">=", p["halley"]), count(HEAVY_WORKS, ">=", 1, False), count(HEAVY_WORKS, "<", p["doom_works"])]
         first = [count(FABBERS, ">=", min(p["halley_first"], p["halley_hands"]), False)] if p["halley_first"] else []
         held = [count(GATES, ">=", 1, False)] if p["gate_ahead"] else []   # a single basic fabber that has just landed would spend nine minutes on it
         early = [site + [elsewhere(p), count_all(EXTRACTORS, ">=", p["halley_works"] or p["halley"])] + first + held for site in launch_site()]
         engine_too = [dict(place("HwEngine"), value0=10 + buffer)] if p["halley_first"] else []
-        return [entry("Engine Works " + kind + name, key, 1004, [builder], [site + works + [dict(place(key), **room)] + engine_too for site in early], shared="hw-engine-works",
+        return [entry("Engine Works " + kind + name, key, 1004, [builder], [site + few + [dict(place(key), **room)] + engine_too for site in early for few in [works] + [more] * (p["doom_works"] > 1)], shared="hw-engine-works",
                       helpers=helpers, placement=rules(buffer=buffer)) for kind, key, builder in kinds]
 
     def catalysts(self):

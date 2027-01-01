@@ -133,6 +133,7 @@ class Factories:
             make("Heavy Hands", key, 500, builders, [
                 [count(FABBERS_2, "<", hands)] + guns, [count(FABBERS_2, "<", 2 * hands), ratio(FABBERS_2, HEAVY_WORKS, "<", 1.5)] + guns], n=1),
             *([make("Heavy Hands Deep", key, 529, builders, self.deep_hands(), n=2)] if self.p["deep_hands"] else []),
+            *([make("Rich Hands", key, 528, builders, [where + spare(self.p) + [count(FABBERS_2, "<", self.p["rich_hands"])] for where in ([elsewhere(self.p)], ruled(self.p))], n=2)] if self.p["rich_hands"] else []),
             make("High Hands", "HwAirFab2", 500, AIR_2, [[count(FABBERS_2, "<", 2)]], n=1),
             *([make("Beach Hands", "HwAirFab2", 510, AIR_2, [ruled(self.p) + [FREE_PLANET, count(AIR_FABBERS_2, "<", self.p["beach"])]], n=1)] if self.p["ferry"] and self.p["beach"] else []),
             make("Deep Hands", "HwShipFab2", 500, SHIP_2, [[count(FABBERS_2, "<", 2)]], n=1),
@@ -152,7 +153,7 @@ class Factories:
             return []
         crews = [("Tank", "HwTankFab2", TANK_2), ("Bot", "HwBotFab2", BOT_2)] + ([("Air", "HwAirFab2", AIR_2)] if p["ferry_air"] else [])
         out = [make("Engine Crew " + kind, unit, 530, works, [
-            [*site, elsewhere(p), count_all(EXTRACTORS, ">=", mex), count(FABBERS_2, "<", most)] for site in launch_site() for mex, most in engine_crews(p)], n=2, helpers=(0, p["doom_push"]))
+            [*site, elsewhere(p), count_all(EXTRACTORS, ">=", mex), count(FABBERS_2, "<", most)] for site in launch_site() for mex, most in engine_crews(p)], n=max(2, p["doom_works"]), helpers=(0, p["doom_push"]))
                for kind, unit, works in crews]
         if p["halley_hands"]:
             out += [make("Engine Hands " + kind, unit, 530, works, [
