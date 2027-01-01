@@ -4713,6 +4713,31 @@ Metal that Harrow has put into each kind of thing by 600 and 800 s, in thousands
 - Harrow's income at 400 s is nearly as large as Q-Uber's, and then it spends on an army, Umbrellas, and fabbers that nothing asks for. An advanced extractor costs 1,300 metal and pays that back in 130 s.
 - It can't show what the army and the Umbrellas are worth against an enemy. Two things make it useful all the same: games take 80 s, and their spread is small.
 
+**The same bench for the released factions** (2027-01-01): release 1.2.0 and Q-Uber of each faction, against an idle enemy behind 54 laser towers and 14 anti-air towers of the base game, the same seven maps, one seat, 42 games, 900 s. Metal a second, Harrow / Q-Uber:
+
+| At | MLA | Legion | Bugs | Exiles (`g1` with `tank`) |
+| --- | --- | --- | --- | --- |
+| 300 s | 133 / 104 | 121 / 96 | 133 / 98 | 97 / 88 |
+| 400 s | 212 / 166 | 163 / 165 | 209 / 145 | 130 / 144 |
+| 500 s | 301 / 260 | 235 / 283 | 305 / 212 | 189 / 243 |
+| 600 s | 386 / 406 | 357 / 439 | 432 / 350 | 269 / 384 |
+| 700 s | 511 / 617 | 500 / 641 | 559 / 488 | 359 / 560 |
+| 800 s | 674 / 819 | 630 / 800 | 704 / 662 | 476 / 730 |
+| 890 s | 831 / 998 | 744 / 960 | 815 / 846 | 596 / 849 |
+
+What stands at 800 s, Harrow / Q-Uber:
+
+| | MLA | Legion | Bugs |
+| --- | --- | --- | --- |
+| Extractors, basic | 83 / 83 | 88 / 79 | 99 / 84 |
+| Extractors, advanced | 5 / 15 | 1 / 17 | 0 / 5 |
+| Advanced fabbers | 3 / 8 | 0 / 9 | 1 / 5 |
+| Metal put into land armies so far | 36,000 / 23,000 | 82,000 / 18,000 | 96,000 / 31,000 |
+
+- With every faction Harrow opens faster, has as many basic extractors, and then falls behind because its advanced fabbers and extractors come late or not at all. Legion is level at 400 s and behind after that, as the Exiles are.
+- Harrow's order follows the faction's results: the Bugs, the strongest against Q-Uber, are behind last, and the Exiles and Legion, which fail on Orbital maps, first.
+- This is no proof that an earlier advanced economy wins. Legion's `tech` raised its income in the screen and not its score. It shows where an improvement round has something to try, on maps where the enemy can't come by land.
+
 **Screen gr1: growth without an enemy, written before its first game** (2027-01-01). Base `g1` with `tank`, the seven maps, 32 versions, 224 games to 810 s, 16 changes.
 
 | Change | Settings |
