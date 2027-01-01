@@ -4659,6 +4659,29 @@ On Piratical all three versions still had their base on Clew and the one on Port
 - This screen can't show more wins. Whole games decide.
 - `gate`, `any`, `off`, and `pad` act before the mark of a shared start can stand, so what goes in has to pass on shared starts too.
 
+**Result of ew1** (112 whole games, 2027-01-01; those that were void for lack of memory were played again): Harrow has 18 of 112 points, **16%**.
+
+| Change | Score | Standing metal at 1,000 and 1,800 s | In? |
+| --- | --- | --- | --- |
+| `twin` | +5% ±6 | +0.02 ±0.12 | no, played again from the other seats |
+| `rout` | +4% ±6 | +0.10 | no, played again from the other seats |
+| `orbit` | +2% ±6 | +0.08 | no |
+| `hands` | -2% ±6 | +0.14 | no |
+| `top` | -2% ±6 | -0.10 | no |
+| `gate` | -4% ±6 | +0.06 | no |
+| `field` | -4% ±6 | -0.07 | no |
+| `anti` | -4% ±6 | -0.01 | no |
+
+By map: Piratical 4 of 16, Demon's Den 3.5, Annihilator and Pax 3, Zaphod 2.5, Gaf and Monday Night 1. So no map stands out, and the maps with engines (18%) are hardly better than the two without (13%).
+
+- **Two engines or Catalysts:** 11 of the 56 games with `twin` had two finished, and 10 of the 56 without. They brought 7.5 and 3 points.
+- Q-Uber finished an engine of its own in 20 of the 80 games on the five engine maps, and Harrow lost 16 of those.
+- `g1`'s 55% in ten games was luck.
+
+**What the gate needs.** It asks for 60% over 64 games, 36 on shared starts and 28 on separate ones. Shared starts stand at 56 to 59%. With that, separate starts have to bring about 17.5 of 28, which is 62%, and not only the 50% that the gate names for them.
+
+**The limit for the Exiles on Orbital maps, set before gr1, es4, and the next whole-game series have a result** (2027-01-01): these three are the last ones from this base. If the best combination of their changes stays below 40% on separate starts in whole games, by the sum of the effects and by its own games, the Exiles are parked as Legion is, and the improvement rounds begin with what was learned.
+
 **How fast both sides grow when nobody stops them** (2027-01-01). A new bench: the seven maps with separate starts, an idle enemy behind 54 gun towers and 14 anti-air towers that the script puts round its Commander, one seat, 900 s. Without the towers Harrow's army landed and won at 623 to 1,209 s, before any engine was begun. `g1` with `tank`, 7 games, against Q-Uber without towers, 14 games that ended from 640 s on, so its later figures come from few games:
 
 | At | Harrow: metal/s | Q-Uber: metal/s | Extractors, basic and advanced | Advanced fabbers |
