@@ -4231,7 +4231,46 @@ A second thing may hold extractors back. By the documentation the answer to `Can
 | `x9` | `x3` with `orb_plant=1` | 6 | 151 s | 1 | 81 / 92 |
 | `x10` | `x3` with both | 6 | 138 s | 2 | 94 / 67 |
 
-The whole games of `x0`, `x1`, `x3`, and `x4` on all seven maps have a mean pause of 168 s, with 11 of 28 over 200 s, and 71 extractors against 85. In `x5` the extractor entries use the AI's other way to choose a spot (`mine_safe=0`), which changed nothing. Each version also played two games on a fourth map, Annihilator for `x5` and `x6` and Gaf for the others, with the same picture. With the plants Harrow's extractors catch up. Six games don't tell the versions apart, so both stay options until whole games have decided.
+In the whole games of `x0`, `x1`, `x3`, and `x4` on all seven maps the longest pause was over 200 s in 3, 4, 2, and 2 games of 7. In `x5` the extractor entries use the AI's other way to choose a spot (`mine_safe=0`), which changed nothing. Each version also played two games on a fourth map, Annihilator for `x5` and `x6` and Gaf for the others, with the same picture. With the plants Harrow's extractors catch up. Six games don't tell the versions apart, so both stay options until whole games have decided.
+
+**`x10` in whole games** on the seven maps with separate starts, both seats (2027-01-01): 3 won, 1 undecided, 8 lost, which is 29%. One game was void, and one ran out of wall time at 2,420 s, undecided. The plants did cure the pauses. In 1 of 14 games the longest one was over 200 s, and in `x3`, whose other settings are the same, 2 of 7. It didn't win more games than `x3`, so it's a change to be tested, not a new base.
+
+**How the games end.** Six of the seven games that `x1`, `x3`, and `x10` won ended as their engines or Catalysts hit Q-Uber's planet, at 1,125 to 1,879 s. Harrow lost ten games with `x3` and `x10`:
+
+- In seven its Commander was killed, with 110 to 1,200 units left. Q-Uber then had 1 to 11 Omegas, 1 to 16 lasers, and 24 to 77 bombers. What kills it isn't clear from unit counts, so recordings follow.
+- In two its planet was hit, on Annihilator and Monday Night.
+- On Demon's Den it had no extractor left from 1,200 s on.
+
+Seven of the ten came after 1,600 s, when Q-Uber earns twice as much.
+
+**Where the economies part** (14 games of `x10`, unit counts):
+
+| At | Metal income | Advanced extractors | Advanced fabbers |
+|---|---|---|---|
+| 600 s | 318 / 308 | 0 / 3 | 1 / 3 |
+| 1,000 s | 616 / 755 | 8 / 22 | 9 / 10 |
+| 1,400 s | 829 / 1,102 | 18 / 44 | 11 / 17 |
+
+- **The first advanced factory comes at 553 s, and Q-Uber's at 402 s,** both at the median. The sixth advanced extractor comes at 852 and 672 s, the twelfth at 1,190 and 812 s.
+- **From 600 to 900 s Harrow puts 12,700 metal in Umbrellas, towers, and anti-nukes** and 8,700 in advanced extractors. Q-Uber puts in 4,800 and 18,100.
+- **Harrow's advanced fabber is the weaker one.** The bot builds with 30 metal/s for 1,500 metal and needs 60 energy for each metal. The tank builds with 60 for 2,250, needs 42, and hovers.
+- **The Exiles' advanced power plant isn't worth it.** It gives 4,350 energy/s for 3,000 metal, the basic one 600 for 400. In the recordings it takes 7 to 27% of the advanced fabbers' time. `pw_first=20` came from Legion, whose plant gives 6,000 for 2,500.
+
+**Series es1: a screen of the Exiles' economy, written before its first game** (2027-01-01). Base `x3`, the seven maps with separate starts, 16 versions, 112 games to 1,200 s, 6 changes. Where the enemy starts on the same planet, each keeps the old value, apart from `plant` and `grid`.
+
+| Change | Settings |
+|---|---|
+| `plant` | `orb_plant=1 spot_ways=1`, as in `x10` |
+| `early` | `adv_mex=20`, the first advanced factory from 20 extractors on, from 34 |
+| `tank` | `works2=tank`, the advanced tank factory and its fabber |
+| `grid` | `pw2=0`, no advanced power plants |
+| `deep` | `deep_first=30 deep_first_n=6 deep_hands=12 deep_n=10`, advanced extractors come before nearly everything else |
+| `umb` | `fort_mex=34`, the walls' Umbrellas and towers from twice as many extractors on |
+
+- **What is read:** Harrow's metal income at 1,200 s from the extractors and plants that stand, and next to it the metal of everything that stands.
+- **The first five:** with 1.5 standard errors or more above zero in the income, a change goes into the base of the next whole games, unless what stands falls by 1.5.
+- **`umb`** saves on protection against what comes after 1,200 s. So 1.5 or more makes it a factor of the whole games and never a part of their base.
+- **A screen can't show more wins.** Legion's income at 1,000 s grew from 535 to 682 metal/s in this way, and its score on separate starts stayed at 43%. Whole games decide.
 
 ## Settings of the recent versions
 
