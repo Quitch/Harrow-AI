@@ -4373,6 +4373,42 @@ Seven of the ten came after 1,600 s, when Q-Uber earns twice as much.
 - With 1.5 SE or more above zero in the income, a change goes into the base of the next whole games, unless what stands falls by 1.5 SE. `umb` saves on what protects later, so 1.5 or more makes it a factor there and no part of the base.
 - Whole games decide whether a better economy wins more.
 
+**Result of es2** (112 games, no void, 2027-01-01). Harrow earns 530 metal/s on average at 800 and 980 s, and Q-Uber 705. Effects, with their standard errors:
+
+| Change | Harrow's income, metal/s | Standing metal, share | First advanced factory | In? |
+| --- | --- | --- | --- | --- |
+| `tank` | +48 (+1.6) | +12% (+1.4) | -15 s (-0.6) | yes |
+| `flood` | +9 (+0.3) | -2% (-0.3) | +33 s (+1.5) | no |
+| `umb` | -14 (-0.5) | -6% (-0.7) | -13 s (-0.6) | no |
+| `early` | -15 (-0.5) | -2% (-0.2) | +21 s (+0.9) | no |
+| `emer` | -21 (-0.7) | -5% (-0.6) | -61 s (-2.8) | no, played again |
+| `lend` | -24 (-0.8) | -12% (-1.4) | +26 s (+1.2) | no |
+| `grid` | -29 (-1.0) | -9% (-1.0) | +42 s (+1.9) | no |
+| `fabs` | -65 (-2.2) | -18% (-2.2) | +35 s (+1.6) | no |
+
+- Only `tank` goes into the base. The unused metal isn't cured by helping more or by more basic plants at once, though four recorded games had looked like it.
+- Fewer fabbers make it worse, and so does power without advanced plants. So the opposite of both is worth a test.
+- **The gap is extractors.** Harrow has 22 at 400 s, 38 at 600 s, and 57 at 800 s, and Q-Uber 24, 49, and 77, finished ones of every kind. Of Q-Uber's 77, nine are the base game's kind, which its orbital fabbers build on other planets. Harrow's transports are slower.
+- **The recordings showed less of this gap.** Up to here the client games were against Queller 5.30.1 and AI Bugfixes 3.1.3, and the headless ones against 5.30.2 and 3.1.4. Queller's 5.30.2 lets the first advanced factory start sooner. In 17 recorded games Harrow had as many extractors as Q-Uber at 800 s. From now on both use the same versions.
+- **The speed isn't the reason.** `g1` played 14 games to 800 s on these maps at 5 times normal speed, and 14 at 20 times. At 600 s Harrow has 42 and 44 extractors, and Q-Uber 48 and 50. At 800 s it's 60 and 61 against 72 and 74.
+
+**Series es3: extractors, builders, and power, written before its first game** (2027-01-01). Base `g1` with `tank`, otherwise as es2: seven maps, 16 versions, 112 games to 1,000 s, 8 changes.
+
+| Change | Settings |
+| --- | --- |
+| `more` | `fab_early=8 fab_free=8 fab_max=14`, more land fabbers, from 6, 6, and 10 |
+| `air` | `quiet_air=0 air_fab=3`, fewer air fabbers, from up to 12 and 7 |
+| `bots` | `tank_hands=1`, a new option: no basic bot fabbers while a tank factory stands |
+| `orb` | `orb_lead=1 orb_n=2 orb_mine=12`, two orbital fabbers settle other planets before the transports do, with up to twelve extractors on each |
+| `power` | `grid_e=0.8 pw_first_e=0.8`, advanced power plants while the energy store is under 80%, from 50% |
+| `emer` | as in es2, read together with it |
+| `crew` | `hands2=6`, more advanced fabbers, from 3 |
+| `top` | `flag_top=120`, fewer land fighters on planets without the enemy, from 250 |
+
+- **Read:** as es2, the mean of Harrow's metal income at 800 and 980 s, and beside it the standing metal.
+- With 1.5 SE or more above zero a change goes into the base of the whole games, unless what stands falls by 1.5 SE. `emer` is read over both series.
+- `more`, `air_fab`, `bots`, and `orb` act before the mark can stand, so they count for shared starts too. What goes in of them is tested there as well before it stays.
+
 **The other factions have the same gap** (2027-01-01, `lb15`, the same logged tests, Basilica, Pax, EVAK, and Zaphod, four games each to 800 s):
 
 | From | Legion: metal store over 75% | Energy store under 25% | Bugs: metal store over 75% | Energy store under 25% |
@@ -4391,6 +4427,29 @@ Both earn more metal than Q-Uber until 700 s, and leave part of it unused. So wh
 - In the three games six to twelve fabbers stood idle on it for the rest of the game.
 - In the fourth it was one hovering fabber. The entry for an air factory passed all its tests 1,863 times in 400 s, its `CanFindPlaceToBuild` included, and nothing was built. An entry that passes like this keeps the fabber from everything below it. The likely reason is that the fabber can't reach the free places, which the test doesn't ask.
 - An earlier bench showed that only some places on this moon have room for an engine at all. So Harrow has to win there in another way.
+
+**Engine works before a teleporter** (2027-01-01, one recorded game of `g1` on Piratical). With `doom_pri=1013` the entry for the first factory on an engine moon stands above the one for the moon's teleporter.
+
+- Three times a single landed air fabber began an advanced air factory there, 3,600 metal, and was killed after about 170 s. No army came with it: without a teleporter on the moon none can.
+- At that time 168 to 476 land units stood at home.
+- `gate_ahead=1`, an option from Legion's rounds, holds these factories back until a teleporter stands on that moon. It's a factor of the next whole-game series.
+
+**What stood against Harrow when it lost** (29 lost whole games of `x3`, `x10`, `g1`, and `g2` on separate starts). Three ended by 1,150 s. In the other 26 Q-Uber had 7 launchers, 7 to 8 Omegas, and 9 lasers at the end, medians, and Harrow 1 anti-nuke. Finished Catalysts or engines of Q-Uber stood in 10 of the 29. So most games are lost to what a larger economy pays for from 1,200 s on, and not to one weapon.
+
+**Which builders Harrow makes** (2027-01-01, the first 62 games of es2, means). The Exiles' basic fabbers differ in what they build for their energy:
+
+| Fabber | Metal | Builds, metal/s | Energy/s | Energy for each metal |
+| --- | --- | --- | --- | --- |
+| Tank (hovers) | 175 | 10 | 600 | 60 |
+| Bot | 135 | 6 | 500 | 83 |
+| Air | 300 | 9 | 800 | 89 |
+| Advanced tank | 2,250 | 60 | 2,500 | 42 |
+| Advanced bot | 1,500 | 30 | 1,800 | 60 |
+| A factory at work | 600 | 15 | 675 | 45 |
+
+- At 400 s Harrow has 9 tank, 8 air, and 5 bot fabbers, and Q-Uber 9, 2, and 2. At 600 s it's 16, 13, and 8 against 12, 4, and 6.
+- So over half of Harrow's basic fabbers are of the two kinds that use the most energy, at a time when energy is what it lacks. By 980 s it has made 27 air fabbers for 8,000 metal.
+- `quiet_air=12` brings most of them. Legion's rounds put it in, and Legion's fabbers have other figures.
 
 ## Settings of the recent versions
 

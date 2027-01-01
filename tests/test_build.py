@@ -7,7 +7,7 @@ import unittest
 import build
 import races
 from conditions import (
-    BOARDERS_2, BOMBERS, CATALYSTS, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAGS, FLAK, HEAVY_WORKS, HERE, HOME_ARMY, HOME_BASE, MARKS, ONE_PLANET, ORBITAL_FABBERS, SHIELDS, SILOS, UMBRELLAS, WORKS, count, count_all,
+    BOARDERS_2, BOMBERS, CATALYSTS, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAGS, FLAK, HEAVY_WORKS, HERE, HOME_ARMY, HOME_BASE, MARKS, ONE_PLANET, ORBITAL_FABBERS, TANK_WORKS, SHIELDS, SILOS, UMBRELLAS, WORKS, count, count_all,
     elsewhere, enemy_commander, enemy_ratio, energy_below, entry, in_base, metal_banked, no, ratio, rules, yes)
 
 ALL = "legion+bugs+exiles"
@@ -979,6 +979,13 @@ class Factions(unittest.TestCase):
         plain, rich = (named(make(lend_rich=value)[1])["Lend a Hand"]["build_conditions"] for value in ("0", "0.05"))
         self.assertEqual(rich[:-1], plain)
         self.assertEqual([t["test_type"] for t in rich[-1]], ["MetalStorageFrac", "EnergyStorageFrac"])
+
+    def test_bot_fabbers_only_without_a_tank_factory(self):
+        plain, one = (named(make(tank_hands=value)[2]) for value in ("0", "1"))
+        for name in ("Bot Hands Early", "Bot Hands"):
+            for before, after in zip(plain[name]["build_conditions"], one[name]["build_conditions"]):
+                self.assertEqual(after, before + [count(TANK_WORKS, "<", 1, False)])
+        self.assertEqual(plain["Tank Hands"], one["Tank Hands"])
 
     def test_a_landing_is_met_before_it_grows(self):
         given = {"races": "exiles", "exiles.flag": "3", "exiles.flag_mex": "20"}

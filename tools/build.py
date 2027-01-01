@@ -34,7 +34,7 @@ PARAMS = {
     # pw_first: from so many extractors in all on, advanced power goes before anything else that the advanced fabbers build, while less than pw_first_e of the energy
     # store is full. pw_first_n: so many at once
     "pw_first": 0, "pw_first_e": 0.5, "pw_first_n": 2,
-    "bal_m": 0.25, "bal_e": 0.5, "bal_cap": 1.0, "bal_n": 3, "lend": 0.5, "lend_rich": 0.0, "lend_com": 0.1, "com_fac": 0, "com_pw": 0.0, "grid": 2, "grid_e": 0.5,
+    "bal_m": 0.25, "bal_e": 0.5, "bal_cap": 1.0, "bal_n": 3, "lend": 0.5, "lend_rich": 0.0, "tank_hands": 0, "lend_com": 0.1, "com_fac": 0, "com_pw": 0.0, "grid": 2, "grid_e": 0.5,
     # pw2=0: no advanced power plants. The Exiles' one gives no more for its metal than the basic one, and takes the advanced fabbers' time.
     "pw2": 1,
     # advanced factories and extractors
@@ -167,6 +167,7 @@ PARAMS = {
     # Neither is built where no engine finds room: on a small planet with much lava that depends on where the base is
     # halley_air: so many fighters there, which also bring down a transport that hangs over the planet and keeps the base on alert
     # doom_help: while so many fabbers don't help with an engine or a Catalyst, no other fabber there starts anything below it
+    # tank_hands: no basic bot fabbers while a tank factory stands. The Exiles' tank fabber builds 10 metal/s for 600 energy/s, the bot one 6 for 500
     # lend_rich: with a metal store that is three quarters full fabbers help from this much energy on, not only from lend
     # doom_lend: they help whatever the energy store holds. A fabber that may neither help nor start anything stands idle
     # doom_push: so many fabbers may help the works there with an advanced fabber
