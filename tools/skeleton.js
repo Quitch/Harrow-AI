@@ -1,6 +1,6 @@
 // Prints the STRUCTURE of a JSON file: keys and value types, no values. Clean-room structure checks only.
 "use strict";
-const fs = require("fs");
+const fs = require("node:fs");
 function shape(v, d) {
   if (Array.isArray(v)) {
     const seen = {}; v.forEach(function (x) { seen[shape(x, d + 1)] = 1; });
@@ -14,7 +14,8 @@ function shape(v, d) {
       const seen = {}; keys.forEach(function (k) { seen[shape(v[k], d + 1)] = 1; });
       return "{<name>: " + Object.keys(seen).slice(0, 12).join(" | ") + "}";
     }
-    return "{" + keys.sort(function (a, b) { return a.localeCompare(b); }).map(function (k) { return k + ": " + shape(v[k], d + 1); }).join(", ") + "}";
+    keys.sort(function (a, b) { return a.localeCompare(b); });
+    return "{" + keys.map(function (k) { return k + ": " + shape(v[k], d + 1); }).join(", ") + "}";
   }
   return typeof v;
 }

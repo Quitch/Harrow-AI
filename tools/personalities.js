@@ -1,7 +1,7 @@
 // Loads the opponents' personality objects by running the scripts that define them. Never prints them.
 "use strict";
-const fs = require("fs"), path = require("path"), vm = require("vm");
-const MEDIA = process.env.PA_MEDIA || "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Planetary Annihilation Titans\\media";
+const fs = require("node:fs"), path = require("node:path"), vm = require("node:vm");
+const MEDIA = process.env.PA_MEDIA || String.raw`C:\Program Files (x86)\Steam\steamapps\common\Planetary Annihilation Titans\media`;
 const LODASH = path.join(MEDIA, "server-script", "thirdparty", "lodash.js");
 exports.load = function (quellerNewGame) {
   const _ = require(LODASH);
@@ -22,6 +22,6 @@ exports.load = function (quellerNewGame) {
 };
 if (require.main === module) {
   const p = exports.load(process.argv[2]);
-  if (process.argv[3]) { const o = {}; Object.keys(p).forEach(function (k) { o[k] = Object.assign({ name: k }, p[k]); }); fs.writeFileSync(process.argv[3], JSON.stringify(o)); process.exit(0); }
+  if (process.argv[3]) { const o = {}; Object.keys(p).forEach(function (k) { o[k] = { name: k, ...p[k] }; }); fs.writeFileSync(process.argv[3], JSON.stringify(o)); process.exit(0); }
   console.log(Object.keys(p).map(function (k) { return k + " ai_path=" + p[k].ai_path + " fields=" + Object.keys(p[k]).length; }).join("\n"));
 }
