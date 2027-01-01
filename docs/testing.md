@@ -4867,6 +4867,20 @@ The plant seems to pay on Annihilator, and not on Monday Night, where most of th
 - **In:** 2 standard errors or more over `g7`. Between 1 and 2, the series is played once more, and both halves together need 2. Below 1 it's out.
 - If it goes in, it becomes part of the MLA's next version. The released one stays as it is until that version has passed its own games.
 
+**Result: played once more.** All 112 games count. `mo1` has +6.9% ±5.6 more metal income than `g7`, 1.2 standard errors. From extractors alone it's +7.6% ±6.6. The mean income of the two in metal per second:
+
+| Map | `g7` | `mo1` |
+| --- | --- | --- |
+| Annihilator System | 563 | 545 |
+| Demon's Den System | 690 | 694 |
+| Gaf System | 656 | 699 |
+| Monday Night System | 630 | 632 |
+| Pax | 577 | 568 |
+| Piratical System | 459 | 522 |
+| Zaphod System | 420 | 582 |
+
+Most of the difference is on Zaphod, and four of the seven maps show almost none. The second half (`gm2`, the same 112 games again) waits until the counted games are over, because both need the computer's memory.
+
 ### The Exiles against Absurd
 
 Under the rules of 2027-01-01 the Exiles can be released against Absurd alone, so that target comes first. `ew2` against Q-Uber is paused after 50 valid games of its 112. Nobody has read it, and it goes on later by its own rule.
@@ -4888,7 +4902,7 @@ Under the rules of 2027-01-01 the Exiles can be released against Absurd alone, s
 | --- | --- | --- |
 | Orbital | 23-6-3 over 32 | 77% |
 | Hybrid | 22-2 over 24 | 92% |
-| Land | 41-4-2 over 47, and one is still being played | 89% |
+| Land | 42-4-2 over 48 | 90% |
 
 In the 14 Orbital games with separate starts it's 8-3-3, 68%. The losses are on Annihilator (2), Zaphod, EVAK, Styx, and Duelist System, and two of the three draws are on Gaf.
 
