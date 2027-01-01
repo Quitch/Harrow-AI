@@ -52,15 +52,18 @@ def scores(version, opponent, jobs, counted=False):
     return {job: points(game, version) for job, game in found if game and game["result"] != "void"}
 
 
-def refuse_another_build(version, opponent, jobs, counted):
+def builds(version, opponent, jobs, counted):
+    """The builds of the game that the series' games ran on, from their logs"""
+    folders = (folder(version, opponent, job, counted) for job in jobs)
+    return {game_build(os.path.join(WORK, "games", name), game) or "unknown" for name, game in ((name, result(name)) for name in folders) if game and game["result"] != "void"}
+
+
+def refuse_another_build(seen):
     """Stops a series whose games so far ran on another build than the installed game. Step 1's 60 games count for the higher steps, perhaps days later."""
-    folders = [folder(version, opponent, job, counted) for job in jobs]
-    builds = {game_build(os.path.join(WORK, "games", name), game) for name, game in ((name, result(name)) for name in folders) if game} - {""}
-    if builds:
-        with open(os.path.join(PA, "build.txt"), encoding="utf8") as f:
-            installed = f.read().strip()
-        if builds != {installed}:
-            sys.exit("this series has games on build %s, and build %s is installed: play a series from its first game under a new version's name" % (", ".join(sorted(builds)), installed))
+    with open(os.path.join(PA, "build.txt"), encoding="utf8") as f:
+        installed = f.read().strip()
+    if seen - {installed}:
+        sys.exit("this series has games on build %s, and build %s is installed: play a series from its first game under a new version's name" % (", ".join(sorted(seen)), installed))
 
 
 def summary(kind, played, counted=False, more=0):
@@ -125,9 +128,10 @@ def main(argv=None):
     args.version, args.opp = tidy(args.version), tidy(args.opp)
     me, other = args.version + args.race, args.opp + args.race
     jobs = schedule(args.types.split(","), counted, rounds_of(args.step, args.recheck) if counted else args.rounds)
+    series = schedule(POOLS, counted, rounds_of(args.step, args.recheck)) if counted else []   # all of it, whatever --types says
     if not args.show:
         if counted:
-            refuse_another_build(me, other, jobs, counted)
+            refuse_another_build(builds(me, other, series, counted))
         done = scores(me, other, jobs, counted)
 
         def work(numbered):
@@ -139,7 +143,8 @@ def main(argv=None):
     for kind, played in itertools.groupby(done.items(), key=lambda pair: pair[0][0]):
         print("\n".join(summary(kind, dict(played), counted, args.rounds)))
     if counted and done:
-        print(verdict(done, args.step, other, bool(args.recheck)))
+        seen = builds(me, other, series, counted)   # the game can have been updated while the series ran
+        print("no verdict: games on builds %s" % ", ".join(sorted(seen)) if len(seen) > 1 else verdict(done, args.step, other, bool(args.recheck)))
 
 
 if __name__ == "__main__":

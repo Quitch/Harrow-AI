@@ -1,6 +1,7 @@
 """The scripts that play and count games, with play.py replaced by a function that writes a result"""
 import contextlib
 import csv
+import glob
 import io
 import itertools
 import json
@@ -165,9 +166,20 @@ class Milestones(unittest.TestCase):
         with self.assertRaises(SystemExit):
             quiet(milestone.main, ["v/more", "--counted", "--rounds", "4"])
 
+    def install(self, build):
+        self.build = build
+        with open(os.path.join(milestone.PA, "build.txt"), "w", encoding="utf8") as f:
+            f.write(build + "\n")
+
+    def setUp(self):
+        os.makedirs(milestone.PA, exist_ok=True)
+        self.install("8")
+        self.addCleanup(os.remove, os.path.join(milestone.PA, "build.txt"))
+
     def counted(self, version, winner_of, *more):
         def fake(me, other, name, seat, folder, *_):
-            write_result(folder, winner_of(me, other, folder, seat), me, other, seat, name)
+            log = "Loaded build %s" % self.build
+            write_result(folder, winner_of(me, other, folder, seat), me, other, seat, name, log=log)
         with mock.patch.object(milestone, "play_one", side_effect=fake) as played:
             return played, quiet(milestone.main, [version, "--opp", "Absurd", *(more or ["--counted"])])
 
@@ -188,17 +200,28 @@ class Milestones(unittest.TestCase):
         self.assertIn("STEP 4 not passed", self.counted("v/up", None, "--counted", "--step", "4", "--show")[1])
 
     def test_a_series_stays_on_one_build(self):
-        for version, seen in (("v/old", "7"), ("v/now", "8")):
-            write_result(milestone.folder(version, "Absurd", milestone.schedule(["land"], True)[0], True), version, version, "Absurd", log="Loaded build %s" % seen)
-        install = os.path.join(milestone.PA, "build.txt")
-        os.makedirs(milestone.PA, exist_ok=True)
-        with open(install, "w", encoding="utf8") as f:
-            f.write("8\n")
-        self.addCleanup(os.remove, install)
-        self.assertEqual(self.counted("v/now", lambda me, *_: me)[0].call_count, 59)
-        with self.assertRaisesRegex(SystemExit, "games on build 7, and build 8 is installed"):
-            self.counted("v/old", lambda me, *_: me)
-        self.assertIn("1.0 of 1", self.counted("v/old", None, "--counted", "--show")[1])
+        win = lambda me, *_: me
+        self.counted("v/old", win, "--counted", "--types", "land")
+        self.install("9")
+        with self.assertRaisesRegex(SystemExit, "games on build 8, and build 9 is installed"):
+            self.counted("v/old", win, "--counted", "--types", "hybrid,orbital")
+        self.assertIn("20.0 of 20", self.counted("v/old", None, "--counted", "--show")[1], "the games so far can still be read")
+
+    def test_a_series_without_logs_does_not_go_on(self):
+        self.counted("v/tidied", lambda me, *_: me)
+        for log in glob.glob(os.path.join(games.WORK, "games", "ct-tidied-Absurd", "*", "*", "g", "stdout.txt")):
+            os.remove(log)
+        self.assertIn("STEP 1 PASSED", self.counted("v/tidied", None, "--counted", "--show")[1])
+        with self.assertRaisesRegex(SystemExit, "games on build unknown"):
+            self.counted("v/tidied", None, "--counted", "--step", "2")
+
+    def test_an_update_during_a_series_leaves_it_without_a_verdict(self):
+        def update(me, *_):
+            self.install("9")
+            return me
+        text = self.counted("v/updated", update)[1]
+        self.assertIn("no verdict: games on builds 8, 9", text)
+        self.assertNotIn("PASSED", text)
 
     def test_a_series_that_is_not_complete_has_no_verdict(self):
         text = self.counted("v/part", lambda me, other, folder, seat: "void" if "/land/" in folder and seat else me)[1]
