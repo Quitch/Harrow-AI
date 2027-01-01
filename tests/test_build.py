@@ -586,7 +586,7 @@ class Options(unittest.TestCase):
     def test_mixes_that_work_are_let_through(self):
         for given in ({"flag": "3", "gate_crew": "2", "yard": "0"}, {"flag": "3", "gate_crew": "2", "quiet": "0"}, {"races": "legion", "legion.flag": "3", "legion.gate_crew": "2"},
                       {"quiet": "0", "hold_bombs": "30"}, {"quiet": "0", "hold_bombs": "8", "rain": "6"}, {"moon_bombs": "8"},
-                      {"races": "legion", "quiet": "0", "legion.hold_bombs": "8"},
+                      {"races": "legion", "quiet": "0", "legion.sting": "4", "legion.hold_bombs": "8"},
                       {"races": "bugs", "flag": "3", "flag_mex": "20", "flag_mark": "5", "bugs.near.sting": "4", "bugs.moon_bombs": "4"}):
             with self.subTest(given):
                 make(**given)
@@ -1072,7 +1072,7 @@ class Factions(unittest.TestCase):
 
     def test_a_planet_with_an_enemy_base_attacks_before_it_sends_help(self):
         more = {"exiles.cross_in": "0", "bugs.cross_in": "0", "legion.cross_in": "1"}
-        before, after = (named(make(races=ALL, **more, **few)[3]) for few in ({"legion.cross_rest": "0"}, {"cross_rest": "12"}))
+        before, after = (named(make(races=ALL, **more, **few)[3]) for few in ({"exiles.cross_rest": "0"}, {"cross_rest": "12"}))
         self.assertNotIn("Crossing Rest", before)
         self.assertTrue(after["Crossing Rest"]["priority"] < after["Band"]["priority"] < after["Crossing Now"]["priority"])
         marked = [group for group in after["Crossing Now"]["build_conditions"] if "Custom1" in str(group) and "OtherPlanetNeedsLandUnitAssistance" in str(group)]
@@ -1081,7 +1081,7 @@ class Factions(unittest.TestCase):
         self.assertNotIn("Crossing Rest", named(make(races=ALL, cross_rest="12", **{**more, "legion.cross_in": "0"})[3]))
         few = named(make(races=ALL, cross_rest="12", cross_n="2", **more)[3])
         self.assertEqual({few[name]["instance_count"] for name in ("Crossing", "Crossing Now", "Crossing Rest")}, {2})
-        both = {"exiles.cross_in": "0", "bugs.cross_in": "1", "legion.cross_in": "1"}   # and one of two that cross inwards has the rule for itself
+        both = {"exiles.cross_in": "0", "exiles.cross_rest": "0", "bugs.cross_in": "1", "legion.cross_in": "1"}   # and one of two that cross inwards has the rule for itself
         plain, own = (named(make(races=ALL, **both, **given)[3]) for given in ({"legion.cross_rest": "0"}, {"legion.cross_rest": "12"}))
         for name in ("Crossing", "Crossing Now"):
             unlike = [(old, new) for old, new in zip(plain[name]["build_conditions"], own[name]["build_conditions"]) if old != new]
@@ -1090,7 +1090,7 @@ class Factions(unittest.TestCase):
         with self.assertRaises(SystemExit):
             make(races=ALL, **both, **{"legion.cross_rest": "12", "bugs.cross_rest": "20"})
         safe = {"cross_go": "0", **more}   # without the entry for help at once there's none to hold back
-        self.assertEqual(make(races=ALL, cross_rest="12", **safe)[3], make(races=ALL, **safe, **{"legion.cross_rest": "0"})[3])
+        self.assertEqual(make(races=ALL, cross_rest="12", **safe)[3], make(races=ALL, **safe, **{"exiles.cross_rest": "0"})[3])
 
     def test_early_raiders_leave_by_themselves(self):
         """Bombers in pairs, for one faction alone"""

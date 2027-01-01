@@ -242,8 +242,9 @@ The Orbital games go first, because Legion's level there is close to the mark. I
 - The Orbital milestone is played on `space` and `space2`, 16 maps, twice from both seats: 64 games, 60% or more, and at least 50% in the games with separate starts.
 - It's a fresh run of the frozen version. Games of the series that chose its settings don't count for it.
 - For Legion, which has now failed twice, the mark is 65%, so that a version that is only just at 60% doesn't go again.
-- None of these is waived later.
+- None of these is waived later. (They still hold under the rules of 2027-01-01, which changed what a counted series asks for and not what comes before one.)
 
+SHA-256 of `lbe1` `42bb9a35921c9c4e6c9dbbd593e289cecaa24fe63468820f206e40142b7c7c84`, for `build.py races=legion+bugs+exiles seers=1 rover_n=3` at the tag `lbe1`.
 SHA-256 of `lb15` `06d56e2bed6106fe3a6cea0e8e447512155f3bf8bca11dfdf76a72a90f49b519`, for `build.py races=legion+bugs` at the tag `lb15`.
 SHA-256 of `lb8` `2d562ee6ed53d970f356beb29886eb9e462c29b500958e61357cfa0e9ac3d6a6`, for `build.py races=legion+bugs` at the tag `lb8`.
 SHA-256 of `lb7` `a20425efb9434876b239a93149a2f0bcd9bf15a3c73e042393957f5581bf303d`, for `build.py races=legion+bugs` at the tag `lb7`.
@@ -4845,6 +4846,17 @@ What stands at 800 s, Harrow / Q-Uber:
 - **Read:** Harrow's metal income from extractors and plants on a logarithmic scale, the mean at 400, 550, and 700 s, with the map and the seat taken out.
 - **In:** the better of `p1` and `p2`, if it has 2 standard errors or more over `g7`. It goes into the version after the one that plays Absurd now, and that version is checked again like any other.
 
+**pl1: not in** (all 144 games counted). `p2` has +8.6% ±7.4, 1.2 standard errors, and `p1` +0.3% ±7.4. In metal/s, the mean at the three times:
+
+| Map | `g7` | `p1` | `p2` |
+| --- | --- | --- | --- |
+| Annihilator | 186 | 240 | 242 |
+| Zaphod | 165 | 169 | 198 |
+| Piratical | 219 | 195 | 213 |
+| Monday Night | 192 | 165 | 179 |
+
+The plant seems to pay on Annihilator, and not on Monday Night, where most of the stalled openings are. So one orbital fabber that comes after the launcher isn't the answer to those. `p2` stays an option for the next round against Q-Uber, where a longer series can tell.
+
 **The MLA's home planet stops, too, later on** (2027-01-01). Any fabber of the base game can build the geothermal plant, and Harrow has an entry for it, from six extractors on. But its priority is below extractors, power, and factories. One logged growth game on Annihilator (`pg1`, the idle enemy behind towers, stopped at about 800 s to free memory): from 450 s on the only empty spot at home was an energy spot for about two thirds of the time. In that state Harrow founded 3 bases in 28 s of the log's time, and before it 34 in 50 s.
 
 `geo_open=934` adds an entry just above the extractors for a base without a free metal spot. A series on the growth bench decides about it.
@@ -4869,6 +4881,23 @@ Under the rules of 2027-01-01 the Exiles can be released against Absurd alone, s
 
 - **Go on** if the three types average 65% or more and none is below 55%. Then the version is frozen and tagged, and plays the 60 games of step 1. At those scores it would pass more often than not, and a series can be played only once for each version.
 - **Otherwise** the weakest type gets improved first, and a changed version is checked again.
+
+**The check is passed** (2027-01-01, build 124763, five Orbital games stopped for memory and played again):
+
+| Type | Won-lost-drawn | Score |
+| --- | --- | --- |
+| Orbital | 23-6-3 over 32 | 77% |
+| Hybrid | 22-2 over 24 | 92% |
+| Land | 41-4-2 over 47, and one is still being played | 89% |
+
+In the 14 Orbital games with separate starts it's 8-3-3, 68%. The losses are on Annihilator (2), Zaphod, EVAK, Styx, and Duelist System, and two of the three draws are on Gaf.
+
+**Version lbe1 is the one that is frozen**, not `g7`. Its Exiles have every entry of `g7`. Its MLA, Legion, and Bugs are the ones of release 1.2.0 (`lb8`) again, where `g7` had the settings that Legion got in `lb15`, and "Crossing Rest" for the Bugs too. The only differences that are left between those three and `lb8` are in unit filters that none of their units meets: planet engines, which only the Exiles build, and the Meerkat.
+
+- Legion's settings of `lb15` were no better in counted Orbital games (45% and 55%) than `lb8`'s (50% and 52%). They come back with Legion's own next round, and are at the tag `lb15`: `sting=4 adv_lo=5 army_top=1200 ferry_won=3 won_top=300 cross_in=1 cross_rest=12 beach=3`.
+- So this release changes nothing for the three factions, and their re-checks only ask what the new build did. A target that fails falls back by the rule, and the release doesn't wait for it.
+
+**Before its counted series: the second half of the Orbital games.** The conditions of 2026-12-30 ask for 64 Orbital games before the counted series of any faction, 60% or more, and 50% with separate starts. `lbe1` plays the second 32, the same 16 maps from both seats, and they count together with `g7`'s, because the Exiles' entries are the same. That needs 38.5 points of 64, and 14 of 28 with separate starts. If either is missed, no counted series is played with this version.
 
 ## Settings of the recent versions
 
