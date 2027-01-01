@@ -395,6 +395,7 @@ With a faction, both sides play it:
 | a11 | Exiles | Q-Uber | Land | 42-6 | 88% | Held, on 124761 |
 | a12 | Exiles | Q-Uber | Orbital | 28-18-2 | 60% | Yes, 2026-12-29, by the exact minimum |
 | g7 | Exiles | Absurd | Land | 42-4-2 | 90% | Yes, 2027-01-01, on 124763 |
+| lbe1 | Exiles | Absurd | Orbital | 51-8-5 of 64 | 84% | Yes, 2027-01-01, on 124763, 16 maps |
 | l3 | Legion | Q-Uber | Land | 42-6 | 88% | Yes, 2026-12-26 |
 | l3 | Legion | Q-Uber | Hybrid | 34-14 | 71% | Yes, 2026-12-26 |
 | l5 | Legion | Q-Uber | Orbital | 28-16-4 | 62% | Yes, 2026-12-26 |
@@ -4918,6 +4919,8 @@ In the 14 Orbital games with separate starts it's 8-3-3, 68%. The losses are on 
 **Before its counted series: the second half of the Orbital games.** The conditions of 2026-12-30 ask for 64 Orbital games before the counted series of any faction, 60% or more, and 50% with separate starts. `lbe1` plays all 64: the 16 maps from both seats, twice. That needs 38.5 points, and 14 of the 28 with separate starts. If either is missed, no counted series is played with this version.
 
 **Changed at 13:53 UTC, when 12 of these games had ended with 10 points.** The plan had been to count `g7`'s 32 games too, because the Exiles' entries are the same. But those games were the reason to freeze this version, and the conditions ask for a fresh run. With them `lbe1` would have needed only 14 of its own 32 points. A review of PR #40 found this.
+
+**The Orbital milestone is passed:** 53.5 of 64 points (51-8-5), 84%, and 22.5 of 28 with separate starts, 80%. Five games of the second half were stopped for memory and played again. Harrow won 2 of 4 on Roc and on Zaphod System, and 1 of 4 on Gaf System with two draws. On every other map it has at least three points of four.
 
 **What follows it, written before its first game.** All of it is `lbe1` on build 124763, against Queller v5.30.2 and the base game with AI Bugfixes 3.1.4. The faction mods are Legion 1.35.2, Bugs 1.41, and Exiles 0.8.6, compared file by file with what Community Mods has.
 
