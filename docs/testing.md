@@ -4294,6 +4294,25 @@ Seven of the ten came after 1,600 s, when Q-Uber earns twice as much.
 
 **The test of the cure, written before its first result:** `f1` is `x3` with `help_min=0`, which leaves out the minimum on every build that only advanced fabbers can begin. `f1` and `x3` each play the seven maps from both seats to 1,200 s (14 games each). Read: metal income at 1,200 s and what stands. With a lead of 1.5 SE or more in income it goes into the base of the next series, and with less it becomes a factor there. New options for that series, all off: `doom_works` (more advanced factories for the engines' crew), `doom_n` and `cata_n` (so many engines or Catalysts at once), and `rich_hands` (advanced fabbers from metal that lies unused).
 
+**The engines' crew keeps leaving its engine** (2027-01-01, the same recordings, every job of each advanced fabber on the planet that gets engines):
+
+| Game | First engine begun | Finished | Fabbers on it, by minute | Advanced fabbers there |
+| --- | --- | --- | --- | --- |
+| Zaphod, won at 1,220 s | 691 s | about 967 s | 1 to 5 | 2 to 10 |
+| Pax, won at 1,426 s | 778 s | about 1,125 s | 1 for the first four, then 4 to 6 | 2 to 9 |
+| Monday Night, lost | 783 s | about 1,283 s | 1 to 3 | 3 or 4 |
+| Piratical, undecided | 771 s | never | none | 4, killed at about 780 s |
+
+- "Power First", the advanced power plant, has priority 1012 and the engine 1004. Each time the energy store falls below half, the crew leaves the engine for a plant. Two or three of them do so once or twice a minute.
+- Five advanced tank fabbers could build an engine in 133 s. These took 276 to 500 s.
+- The first advanced fabber comes 100 to 240 s after its factory is begun, and one factory makes one more every 37 to 50 s.
+
+**The test, written before its first game:** `x3`, `g1`, and `g2` each play Q-Uber on the five maps with a planet that engines move (Pax, Demon's Den, Monday Night, Piratical, Zaphod), from both seats, as whole games (10 each).
+
+- `g1` is `x3` with `doom_pri=1013` (engines come before power), `doom_help=8` (eight helpers instead of four), `doom_works=3` (two more advanced factories there as soon as an engine is under way), and `doom_power=3` (basic fabbers, who can't help with an engine, build power plants beside it).
+- `g2` is `g1` with `halley_works=8 halley=16` (from 8 and 16 extractors on, from 14 and 28) and `halley_first=4 halley_hands=8` (a basic factory first, and four of its fabbers build the advanced one).
+- **Read:** when the first and the second engine are begun, when the planet hits, and the score. A version whose score leads `x3` by 1.5 SE goes into the base of the next whole-game series. With less, but the second engine 120 s sooner at the median and a score that isn't below, it becomes a factor there.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.

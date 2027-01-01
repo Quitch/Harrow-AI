@@ -648,11 +648,22 @@ class Options(unittest.TestCase):
     def test_more_works_for_the_engine_crew(self):
         def works(**given):
             made = make(flag="3", halley="28", halley_crew="16", **given)
-            return [[t for t in g if t.get("unit_type_string0") == HEAVY_WORKS] for g in named(made[1])["Engine Works Bot"]["build_conditions"]], named(made[2])["Engine Crew Bot"]["instance_count"]
-        groups, crew = works()
-        self.assertEqual(([[t["value0"] for t in g] for g in groups], crew), ([[1], [1]], 2))
-        groups, crew = works(doom_works="3")
-        self.assertEqual(([[t["value0"] for t in g] for g in groups], crew), ([[1], [1, 3], [1], [1, 3]], 3))
+            fabbers = named(made[1])
+            counts = {name: [[t["value0"] for t in g if t.get("unit_type_string0") == HEAVY_WORKS] for g in e["build_conditions"]] for name, e in fabbers.items() if name in ("Engine Works Bot", "Engine Works More Bot")}
+            return counts, named(made[2])["Engine Crew Bot"]["instance_count"], fabbers
+        counts, crew, _ = works()
+        self.assertEqual((counts, crew), ({"Engine Works Bot": [[1], [1]]}, 2))
+        counts, crew, fabbers = works(doom_works="3")
+        self.assertEqual((counts, crew), ({"Engine Works Bot": [[1], [1]], "Engine Works More Bot": [[3]]}, 3))
+        self.assertEqual((fabbers["Engine Works More Bot"]["instance_count"], fabbers["Engine Works More Bot"]["priority"] > fabbers["Engine"]["priority"]), (2, True))
+
+    def test_the_engine_crew_stays_at_its_work(self):
+        given = {"flag": "3", "halley": "28", "halley_guard": "1", "pw_first": "20", "halley_hands": "8", "halley_first": "4", "doom_works": "3"}
+        ranks = {name: e["priority"] for name, e in named(make(doom_pri="1013", doom_power="3", **given)[1]).items()}
+        self.assertTrue(ranks["Engine Shield"] < ranks["Power First"] < ranks["Engine"] == ranks["Engine Works Tank"] < ranks["Engine Power"] < ranks["Engine Works More Tank"] < ranks["Engine Hands Works Tank"])
+        before = named(make(**given)[1])
+        self.assertNotIn("Engine Power", before)
+        self.assertEqual((before["Engine"]["priority"], before["Engine Hands Works Tank"]["priority"]), (1004, 1007))
 
     def test_banked_metal_makes_advanced_fabbers(self):
         given = {"flag": "3", "quiet": "0.15", "rest_bank": "0.4"}

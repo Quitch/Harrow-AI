@@ -404,14 +404,17 @@ class Fabbers:
         p = self.p
         if not p["halley"]:
             return []
-        helpers = (p["doom_help"], 30)
+        helpers, rank = (p["doom_help"], 30), p["doom_pri"]
         sites = [site + [elsewhere(p), count_all(EXTRACTORS, ">=", p["halley"])] for site in launch_site()]
         out = self.engine_hands_works()
         for buffer in (3, 0, 1, 2, 5)[:1 + p["doom_fits"]]:   # the same test for another clearance would share its result, so each has a value of its own
             name, room = (" Fit %d" % buffer, {"value0": buffer + 1}) if buffer != 3 else ("", {})
             out += self.engine_works(name, room, buffer, helpers)
-            out.append(entry("Engine" + name, "HwEngine", 1004, ADVANCED, [site + [dict(place("HwEngine"), **room)] for site in sites],
+            out.append(entry("Engine" + name, "HwEngine", rank, ADVANCED, [site + [dict(place("HwEngine"), **room)] for site in sites],
                              n=p["doom_n"], shared="hw-engine" if p["doom_fits"] else None, helpers=helpers, placement=rules(buffer=buffer)))
+        if p["doom_power"]:   # each of the crew draws what four plants give, and the basic fabbers can't help with an engine
+            out.append(entry("Engine Power", "HwPower", rank + 1, BASIC, [sites[1] + [energy_below(0.6), place("HwPower")]], n=p["doom_power"], helpers=(0, 3), sort="FromBuilder",
+                             placement=rules()))
         if p["halley_guard"]:   # one missile destroys the engines that stand
             out.append(entry("Engine Shield", "HwShield", 1005, ADVANCED, [
                 sites[1] + [check("SystemThreat", string0="Nuke", compare0=">", value0=0), count(SHIELDS, "<", p["halley_guard"]), place("HwShield")]],
@@ -423,7 +426,7 @@ class Fabbers:
         p = self.p
         if not p["halley_first"]:
             return []
-        return [entry("Engine Hands Works " + kind.capitalize(), FACTORY[kind], 1007, BASIC, [
+        return [entry("Engine Hands Works " + kind.capitalize(), FACTORY[kind], p["doom_pri"] + 3, BASIC, [
             site + [elsewhere(p), count(WORKS, "<", 1, False), place(FACTORY[kind]), dict(place("HwEngine"), value0=20)] for site in launch_site()],
                       shared="hw-engine-hands", helpers=(0, 3), placement=rules(buffer=1)) for kind in (("air", "tank") if p["ferry_air"] else ("tank", "bot"))]
 
@@ -432,13 +435,17 @@ class Fabbers:
         p = self.p
         kinds = [("Tank", "HwVehicleWorks2", "HwTankFab"), ("Bot", "HwBotWorks2", "HwBotFab")] + ([("Air", "HwAirWorks2", "HwAirFab")] if p["ferry_air"] else [])
         works = [count(HEAVY_WORKS, "<", 1)] + ([count(AIR_WORKS_2, "<", 1)] if p["ferry_air"] else [])
-        more = [count_all(EXTRACTORS, ">=", p["halley"]), count(HEAVY_WORKS, ">=", 1, False), count(HEAVY_WORKS, "<", p["doom_works"])]
         first = [count(FABBERS, ">=", min(p["halley_first"], p["halley_hands"]), False)] if p["halley_first"] else []
         held = [count(GATES, ">=", 1, False)] if p["gate_ahead"] else []   # a single basic fabber that has just landed would spend nine minutes on it
         early = [site + [elsewhere(p), count_all(EXTRACTORS, ">=", p["halley_works"] or p["halley"])] + first + held for site in launch_site()]
         engine_too = [dict(place("HwEngine"), value0=10 + buffer)] if p["halley_first"] else []
-        return [entry("Engine Works " + kind + name, key, 1004, [builder], [site + few + [dict(place(key), **room)] + engine_too for site in early for few in [works] + [more] * (p["doom_works"] > 1)], shared="hw-engine-works",
-                      helpers=helpers, placement=rules(buffer=buffer)) for kind, key, builder in kinds]
+        out = [entry("Engine Works " + kind + name, key, p["doom_pri"], [builder], [site + works + [dict(place(key), **room)] + engine_too for site in early], shared="hw-engine-works",
+                     helpers=helpers, placement=rules(buffer=buffer)) for kind, key, builder in kinds]
+        if p["doom_works"] > 1:   # above the engine, as nothing of the same priority is begun while that lacks helpers
+            under_way = launch_site()[1] + [elsewhere(p), count(HEAVY_WORKS, "<", p["doom_works"])]
+            out += [entry("Engine Works More " + kind + name, key, p["doom_pri"] + 2, [builder], [under_way + [dict(place(key), **room)]], n=p["doom_works"] - 1,
+                          shared="hw-engine-works-more", helpers=(0, 8), placement=rules(buffer=buffer)) for kind, key, builder in kinds]
+        return out
 
     def catalysts(self):
         """Five of them cost more than the engines of most planets"""
