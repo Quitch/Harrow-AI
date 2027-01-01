@@ -4899,6 +4899,13 @@ In the 14 Orbital games with separate starts it's 8-3-3, 68%. The losses are on 
 
 **Before its counted series: the second half of the Orbital games.** The conditions of 2026-12-30 ask for 64 Orbital games before the counted series of any faction, 60% or more, and 50% with separate starts. `lbe1` plays the second 32, the same 16 maps from both seats, and they count together with `g7`'s, because the Exiles' entries are the same. That needs 38.5 points of 64, and 14 of 28 with separate starts. If either is missed, no counted series is played with this version.
 
+**What follows it, written before its first game.** All of it is `lbe1` on build 124763, against Queller v5.30.2 and the base game with AI Bugfixes 3.1.4. The faction mods are Legion 1.35.2, Bugs 1.41, and Exiles 0.8.6, compared file by file with what Community Mods has.
+
+1. The counted series of the Exiles against Absurd, step 1: 60 games, 60% overall and 50% on each map type.
+2. The re-checks of the six targets of release 1.2.0, 60 games each, because the build changed: MLA step 4 against Absurd and step 2 against Q-Uber, the Bugs step 4 and step 3, and Legion step 1 against both.
+
+If the Exiles don't pass, the re-checks are played all the same. They stand for the next version too, as long as it leaves the entries of those factions as they are.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.
