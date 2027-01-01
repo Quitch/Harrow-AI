@@ -282,6 +282,9 @@ class Factorials(unittest.TestCase):
         self.assertAlmostEqual(fact.lead(samples, 0, 0.5, units), fact.math.log(4) / 2)
         self.assertAlmostEqual(fact.lead(samples, 1, 0.5, units), -fact.math.log(4) / 2)
         self.assertEqual(fact.lead(samples, 0, 1, units, (1500,)), 1.5, "later times, when the game is over")
+        units["mine"] = ["mine", "mine", 120] + [0] * 6 + [5] + [0] * 3 + [["Structure"]]
+        samples = [{"t": 660, "units": [{"mine": 6, TANK: 1}, {TANK: 50}]}]
+        self.assertAlmostEqual(fact.lead(samples, 0, 0.5, units, (660,), by_income=True), fact.math.log(4))
 
     def test_times_on_both_sides_of_the_draw(self):
         for times in ((900, 1200), (960, 961)):

@@ -115,6 +115,11 @@ def worth(units, known):
     return sum(known[path][2] * number for path, number in units.items() if path in known and "Commander" not in known[path][13])
 
 
+def income(units, known):
+    """The metal a second that the extractors in {path: number} make"""
+    return sum(known[path][9] * number for path, number in units.items() if path in known)
+
+
 def main():
     found = rows()
     with open(TABLE + ".new", "w", encoding="utf8") as f:   # games read the table, so it is never half written
