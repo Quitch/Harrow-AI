@@ -4434,6 +4434,42 @@ Seven of the ten came after 1,600 s, when Q-Uber earns twice as much.
 
 Both earn more metal than Q-Uber until 700 s, and leave part of it unused. So what helps the Exiles here is tried for every faction in the improvement rounds.
 
+**Result of es3b** (112 games, no void, 2027-01-01). Harrow earns 498 metal/s on average at 800 and 980 s, and Q-Uber 723.
+
+| Change | Harrow's income, metal/s | Less Q-Uber's | Standing metal, share | In? |
+| --- | --- | --- | --- | --- |
+| `crew` | +26 (+0.9) | +52 (+1.0) | +12% (+1.3) | no, a factor of the whole games |
+| `emer` | +7 (+0.2), -7 over both series | +13 (+0.3) | +5% (+0.6) | no |
+| `spare` | +6 (+0.2) | +24 (+0.5) | +8% (+0.9) | no |
+| `power` | 0 (0.0) | -19 (-0.4) | -6% (-0.7) | no |
+| `air` | -38 (-1.3) | -7 (-0.1) | -4% (-0.4) | no |
+| `bots` | -61 (-2.1) | -41 (-0.8) | -3% (-0.3) | no |
+| `more` | -65 (-2.2) | -91 (-1.8) | -4% (-0.5) | no |
+| `orb` | -82 (-2.9) | -138 (-2.8) | -15% (-1.6) | no, and no factor either |
+
+- Nothing goes in. Over es2 and es3b one of 15 changes to the economy has helped. More early fabbers hurt, and so do fewer, so these numbers are about right, and the gap isn't in them.
+- The saving in energy from tank fabbers alone doesn't show. Basic fabbers spend about 60% of their time walking, and the air fabbers, which cost the most, are the fastest.
+- By map, Harrow's extractors stop growing where Q-Uber's don't: on Annihilator 37, 42, and 49 at 600, 800, and 980 s against 45, 67, and 80, and on Zaphod 30, 40, and 51 against 39, 66, and 87.
+
+**Series w1: whole games on separate starts, written before its first game** (2027-01-01). Base: `g1` with `tank`. The seven maps, 16 versions, 112 games, a draw at 2,700 s.
+
+| Change | Settings |
+| --- | --- |
+| `gate` | `gate_ahead=1`, on an engine moon the first factory waits for a teleporter |
+| `rout` | `rout=12`, the large group attacks a landing from 12 waiting fighters on |
+| `orbit` | `sky=30`, up to 30 orbital fighters on a planet where the enemy is in orbit, from 6 |
+| `field` | `umb_rich=45`, up to 45 Umbrellas on a planet from unused metal, from 16 |
+| `hands` | `hands2=6 rich_hands=14`, more advanced fabbers, es3b's `crew` and some more from unused metal |
+| `twin` | `doom_n=2 cata_n=2`, two engines and two Catalysts at once |
+| `top` | `flag_top=120`, fewer land fighters on planets without the enemy, from 250 |
+| `anti` | `anti_step=15 anti_n=8`, more anti-nukes, one for every 15 extractors, from 25, and up to eight, from five |
+
+`orbit` and `hands` keep the old values where the enemy starts on the same planet.
+
+- **Read:** the score decides. 1.5 SE or more above zero goes in, 0.5 to 1.5 is played again from the other seats and read together, and less stays out. The standing metal at 1,000 and 1,800 s is reported beside it.
+- The level of all 112 games is also given by map: the four maps whose engines Harrow can finish, and Gaf, Annihilator, and Demon's Den, where it can't. The gate needs 50% over all seven.
+- `gate` and `rout` come from recordings against Queller 5.30.1, so they're factors and not in the base.
+
 **Why no engine is ever finished on Demon's Den** (2027-01-01). Three recorded games of `g1`, and a fourth with every test logged. The moon with engines there is Hell Raiser, a small planet of lava.
 
 - In the three games six to twelve fabbers stood idle on it for the rest of the game.
