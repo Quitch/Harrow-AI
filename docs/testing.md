@@ -4608,6 +4608,43 @@ Extractors of Harrow minus Q-Uber's. On Annihilator and Zaphod the two agree. On
 - So the list of clearances is now 4, 2, 1, 0, and `gate_fits=1` adds the 2.
 - In the recordings Q-Uber's hovering fabbers stood idle there too.
 
+**The army that stays at home while the next planet is lost** (2027-01-01). Headless games of `g3` with `gate_ahead=2` against Q-Uber to 900 s, with every answer about land requests logged (`probe=1`), one game on each map:
+
+| Version | Zaphod | Monday Night | Pax |
+| --- | --- | --- | --- |
+| with three gun towers at the teleporter | teleporter on Beta at 424 s, lost at 563 s, never more than one fighter there | Bacon held from 560 s, Hotshot and Money Ball lost with their teleporters standing for 150 s and 60 s | Petram and Imperator held, with no more than 4 extractors |
+| with a radar there (`gate_eye=1`), the home teleporter second | on Beta at 480 s, lost at 673 s, no fighter there, 40 or more at home | Bacon and Money Ball held | stopped for lack of memory |
+| and `cross_off=8` | Beta held to the end, 40 fighters and 24 extractors | Bacon held, Money Ball lost at 696 s | Imperator held, 40 fighters and 32 extractors |
+
+- In the recorded game on Zaphod before these, the base on Beta fell at 700 s to about 50 land units. Harrow had about 130 at home then, and a teleporter at both ends.
+- `Crossing Now` wants 1.5 fighters at home for each extractor, so 36 to 48 of them. `Crossing` wants a home planet with no enemy on the ground, and one landed fabber is an enemy on the ground.
+- `cross_off=8` sends groups of eight from a home with walls, unless an enemy army is near the base. Legion's series had it at +0.9% and it went out, because few planets asked for units there. With a radar at the teleporter they ask as soon as the enemy lands.
+- The home teleporter was finished at 333 to 372 s, and as late as 500 s when it waits for the other one. Nobody can cross before.
+
+**What tells the winner early** (76 whole games of ew1, 10 won and 61 lost): the chance that a won game has the larger value than a lost one.
+
+| At | Income | Standing metal | Land army |
+| --- | --- | --- | --- |
+| 700 s | 0.91 | 0.80 | 0.84 |
+| 900 s | 0.93 | 0.86 | 0.78 |
+
+**Series es4: the first 900 s on separate starts, written before its first game** (2027-01-01). Base: `g1` with `tank`, as in ew1. The seven maps, 16 versions, 112 games, each stopped at 910 s.
+
+| Change | Settings |
+| --- | --- |
+| `gate` | `gate_ahead=2 gate_fits=1`, on another planet the teleporter before everything else, with a second clearance |
+| `any` | `gate_any=1`, the home teleporter once one is begun elsewhere, and not as soon as the launcher stands |
+| `eye` | `gate_eye=1`, a radar beside the first teleporter |
+| `off` | `cross_off=8`, groups of eight leave a home where the enemy doesn't live |
+| `guns` | `gate_guns=3`, three small gun towers beside the first teleporter |
+| `pad` | `pad_soon=6 pad_sf=2`, the launcher from six extractors and two factories on, from nine and three |
+| `first` | `halley_first=4 halley_hands=8`, on a moon with engines a basic factory and four fabbers before the advanced factory |
+| `land` | `ferry_land=0`, only flying fabbers in the first transports |
+
+- **Read:** the lead in income, ln(Harrow's / Q-Uber's), the mean at 800 and 900 s. 1.5 SE or more above zero goes into the base of the next whole games, 0.5 to 1.5 becomes a factor there, and less stays out. A change that costs 1.5 SE or more of the standing metal doesn't go into the base.
+- This screen can't show more wins. Whole games decide.
+- `gate`, `any`, `off`, and `pad` act before the mark of a shared start can stand, so what goes in has to pass on shared starts too.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.
