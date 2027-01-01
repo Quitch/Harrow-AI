@@ -4678,6 +4678,23 @@ By map: Piratical 4 of 16, Demon's Den 3.5, Annihilator and Pax 3, Zaphod 2.5, G
 - Q-Uber finished an engine of its own in 20 of the 80 games on the five engine maps, and Harrow lost 16 of those.
 - `g1`'s 55% in ten games was luck.
 
+**Result of es4** (112 games to 900 s, none void, 2027-01-01): the chance that the sides' standing metal gave Harrow at ten minutes is 42%, as before.
+
+| Change | Income at 800 and 900 s | Standing metal | Next |
+| --- | --- | --- | --- |
+| `off` | +0.15 ±0.08 (1.8 SE) | +0.08 ±0.08 | into the base of the next whole games |
+| `any` | +0.05 ±0.08 (0.6 SE) | +0.01 ±0.08 | a factor there |
+| `first` | +0.01 ±0.08 | +0.01 | out |
+| `pad` | 0.00 ±0.08 | -0.06 | out |
+| `eye` | -0.08 ±0.08 | +0.02 | out |
+| `guns` | -0.08 ±0.08 | -0.07 | out |
+| `land` | -0.09 ±0.08 | -0.06 | out, the transports stay as they are |
+| `gate` | -0.16 ±0.08 (-1.9 SE) | -0.06 | out |
+
+- `off` is the change that had shown the same in the games with a land request: groups of eight leave a home that nobody attacks, instead of waiting for twenty.
+- `gate` is the surprise. The teleporter before everything else on the next planet looked right in the recordings, and it costs 79 metal a second at 800 s (420 and 498). The teleporters do stand earlier (2.0 and 1.4 at 500 s), but the factories there wait: 5.8 and 7.2 at 500 s, with 15 and 21 basic fabbers, and at 800 s 42 basic extractors instead of 56.
+- With eight changes, one is expected to pass 1.8 SE by luck in about one series of four. `off` had shown up before in other games, which is why it counts for more than that.
+
 **What the gate needs.** It asks for 60% over 64 games, 36 on shared starts and 28 on separate ones. Shared starts stand at 56 to 59%. With that, separate starts have to bring about 17.5 of 28, which is 62%, and not only the 50% that the gate names for them.
 
 **The limit for the Exiles on Orbital maps, set before gr1, es4, and the next whole-game series have a result** (2027-01-01): these three are the last ones from this base. If the best combination of their changes stays below 40% on separate starts in whole games, by the sum of the effects and by its own games, the Exiles are parked as Legion is, and the improvement rounds begin with what was learned.
