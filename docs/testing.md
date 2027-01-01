@@ -4824,6 +4824,21 @@ What stands at 800 s, Harrow / Q-Uber:
   3. Both have to hold. Then `off` and what else passed go to shared starts, before anything is frozen.
 - **What to expect:** ew1 had 16%. `twin` and `rout` would bring that to 25% if both are as good as they looked, and es4 and gr1 have measured income, not wins. So the likely result is that the Exiles are parked.
 
+### The Exiles against Absurd
+
+Under the rules of 2027-01-01 the Exiles can be released against Absurd alone, so that target comes first. `ew2` against Q-Uber is paused after 50 valid games of its 112. Nobody has read it, and it goes on later by its own rule.
+
+**The check before the counted series, written when 4 of its first 32 games had ended (2 wins, 2 losses).** The version is `g7`: `g1` with `tank` and `cross_off=8`, the base of `ew2`. It plays development maps, both seats, both sides Exiles, to 60 minutes:
+
+| Type | Maps | Games |
+| --- | --- | --- |
+| Orbital | the 16 maps of `space` and `space2` | 32 |
+| Hybrid | `hybrid12` | 24 |
+| Land | `land24` | 48 |
+
+- **Go on** if the three types average 65% or more and none is below 55%. Then the version is frozen and tagged, and plays the 60 games of step 1. At those scores it would pass more often than not, and a series can be played only once for each version.
+- **Otherwise** the weakest type gets improved first, and a changed version is checked again.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.
