@@ -637,16 +637,18 @@ class Fabbers:
                            place("OrbitalLauncher")])
         return entry("Pad", "OrbitalLauncher", p["pad_pri"], ANY, groups, helpers=(p["pad_help"], 4), placement=rules(buffer=4))
 
-    def gate_site(self):
-        return {"sort": "FromBuilder", "placement": rules("FromBaseCenter", buffer=4)} if self.p["gate_near"] else {"placement": rules(buffer=4)}
+    def gate_site(self, buffer=4):
+        return {"sort": "FromBuilder", "placement": rules("FromBaseCenter", buffer=buffer)} if self.p["gate_near"] else {"placement": rules(buffer=buffer)}
 
     def gates(self):
         p = self.p
         out = []
         beside = [in_base("Fabber & Mobile", ">=", 1)] if p["gate_near"] else []   # a new base has no known room for seconds, and the fabber left for an old one
         if p["gate_first"]:   # the army can't follow before there is one, and the enemy finds a new base within minutes
-            out.append(entry("Gate First", "HwGate", 1006, ANY, [[AWAY, count(GATES, "<", 1), place("HwGate")] + beside], helpers=(0, p["gate_help"] - 1),
-                             **self.gate_site()))
+            for buffer in (4, 1, 2, 0)[:1 + p["gate_fits"]]:   # as with the engines, each clearance tries places of its own, and its test has a value of its own
+                name, room = (" Fit %d" % buffer, {"value0": buffer + 1}) if buffer != 4 else ("", {})
+                out.append(entry("Gate First" + name, "HwGate", 1006, ANY, [[AWAY, count(GATES, "<", 1), dict(place("HwGate"), **room)] + beside],
+                                 helpers=(0, p["gate_help"] - 1), shared="hw-gate-first" if p["gate_fits"] else None, **self.gate_site(buffer)))
         if p["gate_flak"]:   # three bombers keep a lone fabber from ever finishing a teleporter, and a tower for a quarter of its metal shoots them down
             new = [AWAY, enemy_commander("<=")]
             out += [entry("Gate Flak First", "HwFlakTower", 1007, BASIC + ADVANCED, [new + [check("PlanetThreat", string0="Air", compare0=">", value0=0), count(FLAK, "<", 1), place("HwFlakTower")]],

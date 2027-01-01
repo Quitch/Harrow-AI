@@ -103,7 +103,8 @@ PARAMS = {
     # gate_camp: a teleporter where half as many land fighters stand together, once so many are on a home planet without the enemy. gate_camps: how many of them, as the army's place moves
     # gate_flak: so many anti-air towers beside a teleporter where neither side lives, and the first of them before the teleporter where enemy aircraft are known
     # gate_near: the first teleporter goes up in the base where the fabber stands, not in the first base of the planet with room
-    "gate_camp": 0, "gate_camps": 2, "gate_flak": 0, "gate_near": 0,
+    # gate_fits: so many more clearances for the first teleporter, for planets where a place for the usual one is missing
+    "gate_fits": 0, "gate_camp": 0, "gate_camps": 2, "gate_flak": 0, "gate_near": 0,
     # orb_lead: an orbital fabber settles other planets, orb_n of them at a time, ahead of the transports (1), or after the first one (2). With ferry=0 there are
     # no transports. orb_mine: it builds basic extractors there up to that number before it goes on
     "orb_lead": 0, "orb_n": 1, "orb_free": 40, "orb_mine": 0,
