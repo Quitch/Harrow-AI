@@ -430,8 +430,9 @@ class Fabbers:
         p = self.p
         if not p["halley_first"]:
             return []
+        held = [HELD] if p["gate_ahead"] > 1 else []
         return [entry("Engine Hands Works " + kind.capitalize(), FACTORY[kind], p["doom_pri"] + 3, BASIC, [
-            site + [elsewhere(p), count(WORKS, "<", 1, False), place(FACTORY[kind]), dict(place("HwEngine"), value0=20)] for site in launch_site()],
+            site + [elsewhere(p), count(WORKS, "<", 1, False), place(FACTORY[kind]), dict(place("HwEngine"), value0=20)] + held for site in launch_site()],
                       shared="hw-engine-hands", helpers=(0, 3), placement=rules(buffer=1)) for kind in (("air", "tank") if p["ferry_air"] else ("tank", "bot"))]
 
     def engine_works(self, name, room, buffer, helpers):

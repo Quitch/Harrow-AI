@@ -448,6 +448,10 @@ class Options(unittest.TestCase):
             made = named(make(flag="3", halley="40", halley_works="20", cata="50", cata_deep="10", cata_air="9", cata_works="36", ferry_air="3", gate_ahead=ahead)[1])
             for name in ("Engine Works Tank", "Engine Works Air", "Catalyst Works"):
                 self.assertEqual({gate in tests for tests in made[name]["build_conditions"]}, {ahead == "1"})
+        begun = count("Commander | (Structure & Teleporter)", ">=", 1)
+        for ahead in ("1", "2"):
+            made = named(make(flag="3", halley="28", halley_first="4", halley_hands="8", gate_ahead=ahead)[1])
+            self.assertEqual({begun in tests for tests in made["Engine Hands Works Tank"]["build_conditions"]}, {ahead == "2"})
 
     def test_land_fabbers_can_wait_for_the_mark_of_a_shared_home(self):
         mark = "Structure & Economy - MetalProduction - EnergyProduction"
