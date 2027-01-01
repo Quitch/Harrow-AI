@@ -4930,6 +4930,10 @@ In the 14 Orbital games with separate starts it's 8-3-3, 68%. The losses are on 
 
 If the Exiles don't pass, the re-checks are played all the same. They stand for the next version too, as long as it leaves the entries of those factions as they are.
 
+**The Exiles pass step 1 against Absurd** (2027-01-01): 54 of 60, 90%. Land 19-1, Hybrid 18-2, and Orbital 17-3. Each lost game is on a map that Harrow won from the other seat: The Ardennes, Disparity, Hopper, Backbone, Ulmost, and PAX Frontier.
+
+**In the real client** the packaged `lbe1` played Absurd on Bulkhead, Aquilaris, and Snowball from both seats, and won five of six. It lost Aquilaris from one seat. These games aren't counted.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.
