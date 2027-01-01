@@ -365,10 +365,12 @@ def by_start(far, close):
 def tree(params, factions):
     """What lists() gives, with the factions' entries in it, and with a second set of them for a faction that has other settings where the enemy starts on the same planet"""
     far = {race: {key: value for key, value in own.items() if key != "near"} for race, own in factions.items()}
-    close = {race: {**far[race], **own.get("near", {})} for race, own in factions.items()}
-    for race in far:
-        if far[race] != close[race] and not drop_unused({**params, **RACES[race]["params"], **far[race]})["flag_mark"]:
+    close = {}
+    for race, own in factions.items():
+        apart = drop_unused({**params, **RACES[race]["params"], **far[race]})["flag_mark"]   # what tells the starts apart
+        if own.get("near") and not apart:
             sys.exit("%s.near: nothing tells the starts apart without flag, flag_mex, and flag_mark" % race)
+        close[race] = {**far[race], **(RACES[race].get("near", {}) if apart else {}), **own.get("near", {})}
     found = one_tree(params, far, (far, close))
     return found if far == close else by_start(found, one_tree(params, close, (far, close)))
 
