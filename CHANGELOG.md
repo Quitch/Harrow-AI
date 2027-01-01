@@ -4,6 +4,7 @@
 
 - Requires Mod Changelogs, which Community Mods installs with this mod
 - Has an icon in Community Mods
+- Requires Lobby AI Selector, which Community Mods installs with this mod
 
 ## v1.2.0-lb8 - 2026-12-29
 

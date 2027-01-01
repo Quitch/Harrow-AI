@@ -32,7 +32,7 @@ Harrow must not copy AI files or values from the base game or from Queller AI.
 
 ### Reads that broke rule 2
 
-None was for Harrow, but they showed values. The maintainer asked about the 10:16 one on the same day, and a search of the whole session for such reads then found
+None was for Harrow's design, but they showed values. The maintainer asked about the 10:16 one on the same day, and a search of the whole session for such reads then found
 the one at 09:08. On 2026-12-26 the agent that audited m2d searched the session's log again, and found four more. The first list had missed them. Times are UTC.
 
 | When | File | Why | Values seen |
@@ -45,6 +45,7 @@ the one at 09:08. On 2026-12-26 the agent that audited m2d searched the session'
 | 2026-12-24, 12:12 | the first 600 characters of the opponents' personalities that `tools/setup.py` writes | by mistake, in a check of whether the file was there | the base game's Easy: its five `percent_*` values, which the documentation gives as the engine's defaults, and one efficiency check |
 | 2026-12-28, 01:00 | the text of [Queller-AI #281](https://github.com/Quitch/Queller-AI/issues/281) | by mistake: opened as an example of how issues are written there, before filing one | Q-Uber's ratio tests for the base game's Gil-E and the Exiles' Torch and Tarantula. Harrow builds none of the three |
 | 2027-01-01, 10:12 | the section "A base's metal and energy spots" of Queller AI's documentation (`ai-engine.md`) | by mistake: it was to be read only after such values had been taken out of it | the expansion delay of two of the base game's easier personalities. Harrow's own is from 2026-12-23 and stays as it is |
+| 2027-01-01, 19:28 | Queller AI's lobby script, `new_game.js` | by mistake, in a check of the text that players see in the lobby, while adding a dependency to Queller AI, Penchant AI, and Harrow | **the fields of all of Queller's personalities, in full.** That session then made no change to Harrow. A new agent, which had seen none of them, added the dependency, which changes no AI data |
 
 Harrow's own entries for the first two jobs ("Crossing" in `tools/platoons.py` and "Deep Mine" in `tools/fabbers.py`) had the same conditions and values in
 commit `0687483`, before both reads. The `AreaBuild` task in "Deep Mine" was an option that was off in that commit. It came on with series p4 a, on

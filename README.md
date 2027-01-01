@@ -4,8 +4,8 @@ A skirmish AI for Planetary Annihilation: TITANS that was itself designed, writt
 
 ## Playing against it
 
-1. Install **Harrow AI** from Community Mods in the game. It needs [AI Bugfixes and Enhancements](https://github.com/Quitch/AI-Bugfixes) and [Mod Changelogs](https://github.com/Quitch/Mod-Changelogs), which Community Mods installs with it.
-2. Host a game, add an AI, and pick **Harrow** in its list of personalities.
+1. Install **Harrow AI** from Community Mods in the game. It needs [AI Bugfixes and Enhancements](https://github.com/Quitch/AI-Bugfixes), [Mod Changelogs](https://github.com/Quitch/Mod-Changelogs), and [Lobby AI Selector](https://github.com/Quitch/Lobby-AI-Selector), which Community Mods installs with it.
+2. Host a game, add an AI, and pick **Harrow** in the slot's list of AIs.
 
 Harrow plays MLA, Legion, and Bugs armies so far. Legion needs the Legion Expansion mod, and Bugs the Bug Faction mod. It doesn't know the units of Exiles yet. It needs TITANS, and it doesn't change Galactic War or any other AI.
 

@@ -22,7 +22,8 @@
   "titansOnly": true,
   "dependencies": [
     "com.pa.quitch.AIBugfixEnhancement",
-    "com.pa.quitch.mod-changelogs"
+    "com.pa.quitch.mod-changelogs",
+    "com.pa.quitch.lobby-ai-selector"
   ],
   "github": "https://github.com/Quitch/Harrow-AI",
   "icon": "https://raw.githubusercontent.com/Quitch/Harrow-AI/develop/images/icon.png"
