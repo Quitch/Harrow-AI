@@ -1,8 +1,11 @@
 import json
 import os
 import re
+import runpy
+import sys
 import tempfile
 import unittest
+from unittest import mock
 
 import build
 import races
@@ -1218,6 +1221,18 @@ class Command(unittest.TestCase):
             self.assertEqual(marked, ["Harrow Ant"])
             with open(os.path.join(out, "personality.json"), encoding="utf8") as f:
                 self.assertEqual(json.load(f)["ai_path"], "/pa/ai_harrow")
+
+    def test_settings_on_the_command_line(self):
+        def run(out, *settings):
+            with mock.patch.object(sys, "argv", ["build.py", out, *settings]):
+                runpy.run_path(build.__file__, run_name="__main__")
+        with tempfile.TemporaryDirectory() as out:
+            run(out, "races=legion", "dbg=^Harrow Ant$", "path=/pa/ai_mine")
+            with open(os.path.join(out, "pa", "ai_mine", "factory_builds", "harrow_works.json"), encoding="utf8") as f:
+                marked = [item["name"] for item in json.load(f)["build_list"] if item.get("debug")]
+            self.assertEqual(marked, ["Harrow Ant"])
+            with self.assertRaises(ValueError):
+                run(out, "races")
 
 
 class Pieces(unittest.TestCase):
