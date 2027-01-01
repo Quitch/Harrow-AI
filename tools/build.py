@@ -445,4 +445,5 @@ def main(out, given):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], dict(a.split("=", 1) for a in sys.argv[2:]))
+    pairs = (part.split("=", 1) for part in sys.argv[2:])
+    main(sys.argv[1], dict(pairs))   # an error for a part without =
