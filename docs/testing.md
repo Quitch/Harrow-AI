@@ -4847,7 +4847,13 @@ What stands at 800 s, Harrow / Q-Uber:
 
 **The MLA's home planet stops, too, later on** (2027-01-01). Any fabber of the base game can build the geothermal plant, and Harrow has an entry for it, from six extractors on. But its priority is below extractors, power, and factories. One logged growth game on Annihilator (`pg1`, the idle enemy behind towers, stopped at about 800 s to free memory): from 450 s on the only empty spot at home was an energy spot for about two thirds of the time. In that state Harrow founded 3 bases in 28 s of the log's time, and before it 34 in 50 s.
 
-`geo_open=934` adds an entry just above the extractors for a base without a free metal spot. A series on the growth bench decides about it. Its rule comes before its first game.
+`geo_open=934` adds an entry just above the extractors for a base without a free metal spot. A series on the growth bench decides about it.
+
+**Series gm1, written before its first game** (2027-01-01). `g7` and `mo1` (the same with `geo_open=934`), MLA, the seven Orbital maps with separate starts, both seats, four games each, 112 games to 810 s against the idle enemy behind towers.
+
+- **Read:** Harrow's metal income from extractors and plants on a logarithmic scale, the mean at 600, 700, and 800 s, with the map and the seat taken out.
+- **In:** 2 standard errors or more over `g7`. Between 1 and 2, the series is played once more, and both halves together need 2. Below 1 it's out.
+- If it goes in, it becomes part of the MLA's next version. The released one stays as it is until that version has passed its own games.
 
 ### The Exiles against Absurd
 
