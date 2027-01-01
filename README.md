@@ -7,14 +7,14 @@ A skirmish AI for Planetary Annihilation: TITANS that was itself designed, writt
 1. Install **Harrow AI** from Community Mods in the game. It needs [AI Bugfixes and Enhancements](https://github.com/Quitch/AI-Bugfixes) and [Mod Changelogs](https://github.com/Quitch/Mod-Changelogs), which Community Mods installs with it.
 2. Host a game, add an AI, and pick **Harrow** in its list of personalities.
 
-Harrow plays MLA, Legion, and Bugs armies so far. Legion needs the Legion Expansion mod, and Bugs the Bug Faction mod. It doesn't know the units of Exiles yet. It needs TITANS, and it doesn't change Galactic War or any other AI.
+Harrow plays MLA, Legion, Bugs, and Exiles armies. Legion needs the Legion Expansion mod, Bugs the Bug Faction mod, and Exiles the Exiles Faction mod. It needs TITANS, and it doesn't change Galactic War or any other AI.
 
 ## How it plays
 
 It expands quickly, stays with basic factories for a long time, and attacks with massed tanks and bots. In systems with several planets
 it raises a launch pad early, sends a fabber to another planet by transport, and then sends the army through teleporters. When the enemy lives
 on another planet, an MLA army keeps fewer units at home and builds up its economy, and later sends Sparks over with unit cannons and orbital lasers with Avengers.
-Legion and Bugs armies build anti-nuke launchers near their Commander, and Bugs armies also launch nuclear missiles in a long game.
+Legion, Bugs, and Exiles armies build anti-nuke launchers near their Commander, and Bugs and Exiles armies can launch nuclear missiles in a long game. Exiles armies also build planet engines then, and can send a moon into the enemy's planet.
 
 ## How strong it is
 
@@ -55,7 +55,7 @@ Version 1.0.0 took three days and about 11,800 test games, or 3,500 hours of gam
 |---|---|---|
 | Aim | A humanlike opponent for every level of player | To win |
 | Difficulties | Six, from Casual to Uber | One |
-| Armies | MLA, Legion, Bugs, and Exiles | MLA, Legion, and Bugs so far |
+| Armies | MLA, Legion, Bugs, and Exiles | The same |
 | Galactic War | Yes, with Galactic War Overhaul | No |
 
 Pick Queller to learn the game, or for an opponent at your own level. Pick Harrow if Q-Uber no longer troubles you. All of Harrow's results are against other AIs, and it hasn't been measured against people.

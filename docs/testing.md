@@ -203,6 +203,10 @@ Absurd up to here were played without it, and those against Q-Uber with it. The 
 | 16 | `lb15`, Legion on both sides, build 124761 | Q-Uber (Queller-AI `5f4c3607`) | 6-8-6 over the 20 Orbital games (45%). **Failed**, 2026-12-30: 60% was needed. Land and Hybrid weren't played |
 | 17 | `lb15`, Legion on both sides, build 124761 | Absurd with AI Bugfixes 3.1.4 | 8-6-5 over 19 Orbital games (55%). **Failed**, 2026-12-30: 60% was needed, and a win in the 20th, which ran out of memory, would have given 58%. Land and Hybrid weren't played |
 | 18 | `lbe1`, Exiles on both sides, build 124763 | Absurd with AI Bugfixes 3.1.4 | 54-6 over 60 games (90%). Land 19-1, Hybrid 18-2, Orbital 17-3. **Step 1 passed**, 2027-01-01 |
+| 19 | `lbe1`, MLA on both sides, build 124763 | Absurd with AI Bugfixes 3.1.4 | 49-9-2 over 60 games (83%). Land 19-1, Hybrid 15-5, Orbital 15-3-2. **Re-check: step 4 holds**, 2027-01-01 |
+| 20 | `lbe1`, Bugs on both sides, build 124763 | Absurd with AI Bugfixes 3.1.4 | 55-4-1 over 60 games (92%). Land 20-0, Hybrid 18-2, Orbital 17-2-1. **Re-check: step 4 holds**, 2027-01-01 |
+| 21 | `lbe1`, Legion on both sides, build 124763 | Absurd with AI Bugfixes 3.1.4 | 43-13-4 over 60 games (75%). Land 20-0, Hybrid 14-6, Orbital 9-7-4. **Re-check: step 1 holds**, 2027-01-01 |
+| 22 | `lbe1`, MLA on both sides, build 124763 | Q-Uber (Queller 5.30.2) | 43-16-1 over 60 games (72%). Land 19-1, Hybrid 12-8, Orbital 12-7-1. **Re-check: step 2 holds**, 2027-01-01 |
 
 **Series 10 to 15, on build 124761.** One frozen version, `lb7`, plays MLA, Legion, and Bugs against both opponents, 60 games each. Its opponents' files are the ones of series 8 and 9 (Queller v5.30.2 and AI Bugfixes 3.1.4), except that the Legion mod is now release 1.35.2, whose transfers need a teleporter. That is one file, and only stock's AI reads it. The two series of each faction decide for that faction alone, by the rule above. If Legion needs another change, its two series start again, and the others stand as long as the new tree differs in Legion's entries only.
 
