@@ -4403,11 +4403,22 @@ Seven of the ten came after 1,600 s, when Q-Uber earns twice as much.
 | `power` | `grid_e=0.8 pw_first_e=0.8`, advanced power plants while the energy store is under 80%, from 50% |
 | `emer` | as in es2, read together with it |
 | `crew` | `hands2=6`, more advanced fabbers, from 3 |
-| `top` | `flag_top=120`, fewer land fighters on planets without the enemy, from 250 |
+| `spare` | `quiet_fab=20`, at most 20 basic fabbers on a quiet home, from 36 |
 
 - **Read:** as es2, the mean of Harrow's metal income at 800 and 980 s, and beside it the standing metal.
 - With 1.5 SE or more above zero a change goes into the base of the whole games, unless what stands falls by 1.5 SE. `emer` is read over both series.
-- **Added at 05:08 UTC, before any game of es3 was read.** `top` and `orb` can't go into the base by this screen: with 1.5 SE or more they become factors of the whole games. `top` saves on what protects later, and Legion's `orb` lost 17% of the score on separate starts in spite of a better economy. And each change is also read as Harrow's income minus Q-Uber's, because in es2 `tank` seemed to raise Q-Uber's income as well, which it can't. A change that has 1.5 SE only in Harrow's own income, and less than 0.5 in the difference, is played again.
+- **Changed at 05:08 UTC, before any game was finished.** `spare` took the place of `top` (`flag_top=120`), which goes straight into the whole games as a factor: it saves on what protects later, so this screen couldn't have put it into the base anyway. `orb` can't go in by this screen either, because Legion's lost 17% of the score on separate starts in spite of a better economy. The games played before the change were thrown away unread, and the series is called es3b.
+- Each change is also read as Harrow's income minus Q-Uber's, because in es2 `tank` seemed to raise Q-Uber's income as well, which it can't. A change that has 1.5 SE only in Harrow's own income, and less than 0.5 in the difference, is played again.
+- **Why `spare`** (13 recorded games of `x10` and `g1`, basic fabbers, means):
+
+  | From | Harrow's | Of them without a job or walking | At power | At defence | At extractors | Q-Uber's | At extractors |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | 300 s | 22 | 13 | 3.3 | 0.9 | 1.9 | 10 | 1.1 |
+  | 400 s | 32 | 19 | 4.2 | 2.7 | 1.7 | 12 | 1.2 |
+  | 500 s | 40 | 23 | 5.6 | 4.5 | 1.5 | 17 | 1.3 |
+  | 600 s | 47 | 29 | 4.2 | 6.2 | 1.7 | 22 | 1.6 |
+
+  So Harrow's many fabbers don't bring more extractors. They go to power, which they need themselves, and to defence. Against it speak es2's `fabs` and Legion's `hands`, which both lost income with fewer fabbers, but those were fewer from the start.
 - `more`, `air_fab`, `bots`, and `orb` act before the mark can stand, so they count for shared starts too. What goes in of them is tested there as well before it stays.
 
 **The other factions have the same gap** (2027-01-01, `lb15`, the same logged tests, Basilica, Pax, EVAK, and Zaphod, four games each to 800 s):
