@@ -42,7 +42,8 @@ def schedule(types, counted=False, more=0):
 def folder(version, opponent, job, counted=False):
     """counted: True for a counted series, or a re-check's label"""
     kind, name, seat, turn = job
-    return "%s-%s-%s/%s/%s-%d-%d" % ("ms" if not counted else "ct" if counted is True else "rc%s" % counted, version.split("/")[-1].replace("@", "-"), opponent.replace("@", "-"), kind,
+    prefix = {True: "ct", False: "ms"}.get(counted, "rc%s" % counted)
+    return "%s-%s-%s/%s/%s-%d-%d" % (prefix, version.split("/")[-1].replace("@", "-"), opponent.replace("@", "-"), kind,
                                      name.replace(" ", ""), seat, turn)
 
 
@@ -84,7 +85,7 @@ def holds(step, types, luck=0):
     def reaches(got, percent):
         return 100 * sum(got) / len(got) >= percent - 100 * luck / math.sqrt(len(got)) - 1e-9
     overall, each = STEPS[step - 1]
-    return reaches(sum(types.values(), []), overall) and all(reaches(got, each) for got in types.values())
+    return reaches([p for got in types.values() for p in got], overall) and all(reaches(got, each) for got in types.values())
 
 
 def verdict(done, step, opponent, recheck=False):
@@ -95,8 +96,10 @@ def verdict(done, step, opponent, recheck=False):
         return line
     if not recheck:
         return line + "STEP %d %s" % (step, "PASSED" if holds(step, types) else "not passed")
-    left = [n for n in range(step, 0, -1) if holds(n, types, LUCK[opponent.partition("@")[0]])]
-    return line + ("STEP %d HOLDS" % step if left[:1] == [step] else "step %d fails, %s" % (step, "step %d holds" % left[0] if left else "no step holds"))
+    left = next((n for n in range(step, 0, -1) if holds(n, types, LUCK[opponent.partition("@")[0]])), 0)
+    if left == step:
+        return line + "STEP %d HOLDS" % step
+    return line + "step %d fails, %s" % (step, "step %d holds" % left if left else "no step holds")
 
 
 def rounds_of(step, recheck=False):
@@ -104,7 +107,8 @@ def rounds_of(step, recheck=False):
     return 1 if step == 1 or recheck else 4
 
 
-def main(argv=None):
+def arguments(argv):
+    """The command line. `counted` is what folder() takes: True for a counted series, a re-check's label, or False."""
     ap = argparse.ArgumentParser()
     ap.add_argument("version")
     ap.add_argument("--opp", default="Absurd")
@@ -120,13 +124,17 @@ def main(argv=None):
     ap.add_argument("--recheck", default="", help="a label for the 60 games of a re-check, such as the game's build")
     ap.add_argument("--show", action="store_true", help="only print the results so far")
     args = ap.parse_args(argv)
-    counted = args.recheck or args.counted
-    if counted and args.rounds or args.counted and args.recheck:
+    if args.rounds and (args.counted or args.recheck) or args.counted and args.recheck:
         ap.error("a counted series and a re-check have a fixed number of games, and are played one at a time")
     if args.recheck and args.opp.partition("@")[0] not in LUCK:
         ap.error("no LUCK is known for %s" % args.opp)
-    args.version, args.opp = tidy(args.version), tidy(args.opp)
-    me, other = args.version + args.race, args.opp + args.race
+    args.version, args.opp, args.counted = tidy(args.version), tidy(args.opp), args.recheck or args.counted
+    return args
+
+
+def main(argv=None):
+    args = arguments(argv)
+    counted, me, other = args.counted, args.version + args.race, args.opp + args.race
     jobs = schedule(args.types.split(","), counted, rounds_of(args.step, args.recheck) if counted else args.rounds)
     series = schedule(POOLS, counted, rounds_of(args.step, args.recheck)) if counted else []   # all of it, whatever --types says
     if not args.show:
