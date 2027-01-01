@@ -17,15 +17,15 @@ var alive = [{}, {}], lost = [{}, {}];
 function track() {
     _.forEach(_.range(sim.armies.length), function (i) {
         var now = {};
-        _.forEach(sim.armies[i].unitsOfAnyType(['Mobile', 'Structure']), function (u) { if (!u.dead) now[u.id] = u.spec; });
-        _.forOwn(alive[i], function (spec, id) { if (!now[id]) lost[i][spec] = (lost[i][spec] || 0) + 1; });
+        _.forEach(sim.armies[i].unitsOfAnyType(['Mobile', 'Structure']), function (u) { if (!u.dead) { now[u.id] = u.spec; } });
+        _.forOwn(alive[i], function (spec, id) { if (!now[id]) { lost[i][spec] = (lost[i][spec] || 0) + 1; } });
         alive[i] = now;
     });
 }
 function counts() {
     return _.map(_.range(sim.armies.length), function (i) {
         var out = {};
-        _.forEach(sim.armies[i].unitsOfAnyType(['Mobile', 'Structure']), function (u) { if (!u.dead) out[u.spec] = (out[u.spec] || 0) + 1; });
+        _.forEach(sim.armies[i].unitsOfAnyType(['Mobile', 'Structure']), function (u) { if (!u.dead) { out[u.spec] = (out[u.spec] || 0) + 1; } });
         return out;
     });
 }
@@ -48,8 +48,9 @@ function drop(units) {   // [army, spec, position], all on the first planet
 
 function describe(o) {
     var names = {};
-    for (var p = o; p && p !== Object.prototype; p = Object.getPrototypeOf(p))
+    for (var p = o; p && p !== Object.prototype; p = Object.getPrototypeOf(p)) {
         Object.getOwnPropertyNames(p).forEach(function (n) { var t; try { t = typeof o[n]; } catch (e) { t = 'throws'; } names[n] = t; });
+    }
     return names;
 }
 
@@ -78,9 +79,9 @@ exports.enter = function () {
 };
 
 function start(m, t) {
-    if (m.speed) sim.speed = m.speed;
+    if (m.speed) { sim.speed = m.speed; }
     say('start', { t: t });
-    if (!m.describe) return;
+    if (!m.describe) { return; }
     say('unit', describe(sim.units[0]));
     say('army', describe(sim.armies[0]));
     say('sim', describe(sim));
@@ -94,7 +95,7 @@ function sample(m, state, t) {
 
 // 1 when the first army is worth m.adj times the second, -1 when it's the other way round, or 0
 function ahead(m, worths) {
-    if (worths[0] > m.adj * worths[1]) return 1;
+    if (worths[0] > m.adj * worths[1]) { return 1; }
     return worths[1] > m.adj * worths[0] ? -1 : 0;
 }
 
@@ -104,14 +105,14 @@ function adjudge(m, state, t, dead) {
     var worths = [worth(m, 0) + 1, worth(m, 1) + 1], side = ahead(m, worths);
     var again = side !== 0 && (side > 0) === (state.lead > 0);
     state.lead = again ? state.lead + side : side;
-    if (Math.abs(state.lead) < 4) return dead;
+    if (Math.abs(state.lead) < 4) { return dead; }
     say('adjudged', { t: Math.round(t), w: worths });
     return state.lead > 0 ? [false, true] : [true, false];
 }
 
 // now and then an AI never gives its Commander an order, and such a game says nothing about either side
 function stuck(m, t, dead) {
-    if (!m.starts || t <= 150 || t >= 200) return [];
+    if (!m.starts || t <= 150 || t >= 200) { return []; }
     return _.map(_.range(sim.armies.length), function (i) { return !!m.starts[i] && !dead[i] && _.size(alive[i]) < 2; });
 }
 
@@ -122,7 +123,7 @@ function finish(state, tag, content) {
 }
 
 function check(m, state) {
-    if (!state.described && sim.units.length < sim.armies.length) return;
+    if (!state.described && sim.units.length < sim.armies.length) { return; }
     var t = sim.time - state.t0;   // the check that finds the start keeps the time from before it
     if (!state.described) {
         state.described = true;
@@ -134,14 +135,14 @@ function check(m, state) {
     track();
     var beaten = state.dropped && t > m.drops.at + 20 && _.some(alive, function (a) { return _.size(a) < 2; });   // only its Commander is left
     var dead = _.map(_.range(sim.armies.length), function (i) { return !!sim.armies[i].defeated; });
-    if (dropping || beaten || t >= state.nextSample) sample(m, state, t);   // duel.py reads what landed, and what is left, from the samples
-    if (m.adj && t > 600 && !_.some(dead) && t >= state.lastAdj + 30) dead = adjudge(m, state, t, dead);
+    if (dropping || beaten || t >= state.nextSample) { sample(m, state, t); }   // duel.py reads what landed, and what is left, from the samples
+    if (m.adj && t > 600 && !_.some(dead) && t >= state.lastAdj + 30) { dead = adjudge(m, state, t, dead); }
     var still = stuck(m, t, dead);
-    if (_.some(still)) finish(state, 'stuck', { t: Math.round(t), armies: still });
-    else if (beaten || _.some(dead) || t >= m.draw) finish(state, 'result', { t: Math.round(t), defeated: dead, units: counts() });
+    if (_.some(still)) { finish(state, 'stuck', { t: Math.round(t), armies: still }); }
+    else if (beaten || _.some(dead) || t >= m.draw) { finish(state, 'result', { t: Math.round(t), defeated: dead, units: counts() }); }
 }
 
 function watch(m) {
     var state = { described: false, over: false, dropped: false, t0: 0, nextSample: 0, lastAdj: 0, lead: 0 };
-    setInterval(function () { if (!state.over) check(m, state); }, 500);
+    setInterval(function () { if (!state.over) { check(m, state); } }, 500);
 }
