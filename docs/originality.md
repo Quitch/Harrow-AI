@@ -4,7 +4,8 @@ Harrow must not copy AI files or values from the base game or from Queller AI.
 
 ## Rules
 
-1. The design comes from the Queller AI documentation, the unit specs under `media/pa/units` and `media/pa_ex1/units`, and games played for this project.
+1. The design comes from the Queller AI documentation, the unit specs under `media/pa/units` and `media/pa_ex1/units`, games played for this project,
+   answers from the game's developers (rule 8), and the AI engine's source code (rule 9).
 2. AI data files (`pa/ai`, `pa_ex1/ai`, `pa_ex1/ai_queller`, Queller AI's and AI-Bugfixes' `pa/`, and the personality tables in the lobby scripts) are
    opened only to confirm JSON structure. `tools/skeleton.js` does that: it prints keys and value types, and no values.
 3. The game loads the opponents' files in matches, and `tools/personalities.js` reads their personalities for the runner. It never prints them.
@@ -14,6 +15,11 @@ Harrow must not copy AI files or values from the base game or from Queller AI.
    work on Harrow, then reads them and reports the answer without any value.
 7. **Added 2026-12-24.** Before each milestone pull request, another new subagent compares the version with the opponents' files. It reports which of Harrow's
    entries look too similar, again without any of the opponents' values.
+8. **Added 2027-01-01.** Since 2026-12-24 the game's developers have answered questions from the work on Harrow about how the AI engine works. Answers that
+   filled a gap in the documentation are in [documentation-gaps.md](documentation-gaps.md). If an answer describes an opponent's files, this page says so.
+9. **Added 2027-01-01.** Work on Harrow may now read the AI engine's C++ source code. The JS and JSON files beside it stay closed, because they include the AI
+   files of the base game and Queller. So does the C++ file with the engine's default personality. The Queller AI documentation lists the engine's defaults.
+   No source code is copied into this repository.
 
 ## AI files opened
 
@@ -55,8 +61,9 @@ commit `0687483`, before both reads. The `AreaBuild` task in "Deep Mine" was an 
 
 "Convoy" in `tools/platoons.py` came after the read of `transfer.json`, but its forerunner in commit `77c0e7e` came before it, and is more like the entry that was read than "Convoy" is.
 
-The documentation itself prints some values: the worked examples in `architecture.md` sections 7 and 8, the example entries in `ai-engine.md`
-sections 5 and 7, the `neural_data_mod` table, and Queller's `adv_eco_mod_alone` of 0. None is reused unless the engine forces it.
+Until January 2027 the documentation itself printed some values: the worked examples in `architecture.md` sections 7 and 8, the example entries in
+`ai-engine.md` sections 5 and 7, the `neural_data_mod` table, and Queller's `adv_eco_mod_alone` of 0. Of those, only the worked examples are left. None is
+reused unless the engine forces it.
 
 ## Audits
 
