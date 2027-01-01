@@ -395,6 +395,11 @@ class Options(unittest.TestCase):
             self.assertEqual((len(waits), sum(held in tests for tests in waits)), (2 * len(plain[name]["build_conditions"]), len(plain[name]["build_conditions"])), name)
         self.assertEqual(both["Opening Works"], ahead["Opening Works"])
 
+    def test_the_launcher_can_ask_for_helpers(self):
+        plain, helped = (named(make(pad_help=given)[1])["Pad"] for given in ("0", "3"))
+        self.assertEqual((plain.get("min_num_assisters"), helped["min_num_assisters"]), (None, 3))
+        self.assertEqual({k: v for k, v in helped.items() if k != "min_num_assisters"}, plain)
+
     def test_orbital_fabbers_go_ahead_of_the_transports_to_the_enemy(self):
         _, fabbers, factories, _, _ = make(flag="3", gate_crew="2", gate_crew_mex="40", yard_fab="0")
         fabbers, factories = named(fabbers), named(factories)

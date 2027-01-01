@@ -89,7 +89,8 @@ PARAMS = {
     "cross_in": 0, "cross_safe": 0.5, "cross_rest": 0, "cross_in_of": "", "cross_rest_of": "", "cross_rest_n": 0, "cross_off": 0, "cross_off_n": 0,
     # other planets and orbit. ferry_air: transports carry air fabbers (1), these and the land fabbers (2), or land fabbers only where the enemy was seen on the home planet (3). One with a land fabber aboard never unloads over water, and then no other
     # goes to that planet. An enemy fabber that has landed here passes for the enemy, so with 4 land fabbers wait for the storage that marks a shared home. ferry_land: with ferry_air=3 or 4, land fabbers may board anywhere up to so many extractors in all, as they are ready first
-    "ferry": 4, "ferry_land": 0, "ferry_safe": 80, "ferry_tank": 1, "ferry_types": "Tank", "ferry_air": 0, "ferry_fab": 3, "pad_soon": 6, "pad_pri": 871, "pad_sf": 2, "pad_mex": 20, "pad_fac": 4, "pad_back": 1, "crowd": 1, "crowd_fac": 3,
+    "ferry": 4, "ferry_land": 0, "ferry_safe": 80, "ferry_tank": 1, "ferry_types": "Tank", "ferry_air": 0, "ferry_fab": 3, "pad_soon": 6, "pad_pri": 871, "pad_sf": 2, "pad_mex": 20, "pad_fac": 4, "pad_help": 0, "pad_back": 1, "crowd": 1, "crowd_fac": 3,
+    # pad_help: until so many fabbers help with the launcher, the others begin nothing of the same or a lower priority (pad_pri)
     # sky_go: orbital fighters go in groups of so many to a planet that asks for them, while as many stay
     "sky_go": 0,
     "gas": 8, "gas_mex": 24, "gas_fac": 8, "gate_any": 2, "gate_mex": 8, "gate_first": 1, "gate_pri": 985, "gate_help": 4, "sky": 48,

@@ -635,7 +635,7 @@ class Fabbers:
         if p["pad_back"]:   # once every planet is held, only the enemy in orbit brings a lost pad back: no other works makes orbital fighters
             groups.append([MANY_PLANETS, yes("EnemyOrbitalPresenceOnPlanet"), HERE, count(PADS, "<", 1), count(WORKS, ">=", p["pad_sf"]),
                            place("OrbitalLauncher")])
-        return entry("Pad", "OrbitalLauncher", p["pad_pri"], ANY, groups, helpers=(0, 4), placement=rules(buffer=4))
+        return entry("Pad", "OrbitalLauncher", p["pad_pri"], ANY, groups, helpers=(p["pad_help"], 4), placement=rules(buffer=4))
 
     def gate_site(self):
         return {"sort": "FromBuilder", "placement": rules("FromBaseCenter", buffer=4)} if self.p["gate_near"] else {"placement": rules(buffer=4)}
