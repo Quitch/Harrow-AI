@@ -11,7 +11,8 @@ G29, G30 and G31 ([#449](https://github.com/Quitch/Queller-AI/pull/449)), and G4
 ([#452](https://github.com/Quitch/Queller-AI/pull/452)), from the developers' answers of 2026-12-24. G7, G8, G13, G15, G17, G22, G23, G33, G34
 and G35 are in [#455](https://github.com/Quitch/Queller-AI/pull/455). G36 to G48, and one line on G34, are in [#457](https://github.com/Quitch/Queller-AI/pull/457) (2026-12-25), and G50, G51, G52, and G54
 in [#460](https://github.com/Quitch/Queller-AI/pull/460) (2026-12-26). G55 to G58 are in [#465](https://github.com/Quitch/Queller-AI/pull/465) (2026-12-27), G59
-in [#470](https://github.com/Quitch/Queller-AI/pull/470) (2026-12-28), and G60 in [#473](https://github.com/Quitch/Queller-AI/pull/473) (2026-12-29).
+in [#470](https://github.com/Quitch/Queller-AI/pull/470) (2026-12-28), and G60 in [#473](https://github.com/Quitch/Queller-AI/pull/473) (2026-12-29). G61 to G72, and more on G52 and G54, are in
+[#481](https://github.com/Quitch/Queller-AI/pull/481) (2026-12-31).
 Not asked yet: G18.
 
 ## Confirmed
@@ -493,6 +494,13 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
   for the Commander that asks `HaveThrustToMovePlanet` and `WantCommanderOffPlanetByTeleporter` and has the task `TeleportFabberToPlanet`, the enemy's Commander was dead at 730 s and Harrow's lived. So its Commander left before the launch, by a way that wasn't read.
 - What it means for an author: where the enemy lives on another planet this can win at once, for 40,000 metal a Halley. The AI's own home planet can be the one that flies.
 - Also useful: no test on one planet says what stands on another, except counts over all planets. A cheap building that only one kind of planet gets, such as a wall, can carry such a message.
+- Seen on 2026-12-31, build 124761, in series fe33 (Harrow v Q-Uber as Legion, 112 whole games on seven systems): **a launched planet can hit the AI's own home.** In 3 of 19 launches Harrow lost its Commander, 82 to 90 extractors, and 7 to 25 Umbrellas between the last sample and the end of the game, at most 18 s, and Q-Uber, which had no engines, lost next to nothing.
+  Two of the three were on Pax, from both seats, at 1,579 and 1,567 s, and one on Monday Night at 1,544 s. On Pax the moon that flew and both homes circle the same gas giant, and on Monday Night the enemy's home circles Harrow's. That fits a collision on the way to the target.
+  In the first of the Pax games the log has the end of the moon and of Harrow's home in the same millisecond, with Q-Uber on another planet. In the other two games the log ends before the second planet.
+  The docs say that the AI waits while its own Commander is on the planet that flies or on the target. Nothing was seen that looks at the planets in between. Whether the base game's AI does the same to itself wasn't tried.
+  Confirmed by the maintainer the same day: a planet in flight collides with any other planet or moon that overlaps its course, and the AI doesn't check for this. A player can cancel the move to prevent it, and the AI never does. That would explain these three losses, though the logs of headless games don't show the course, so it wasn't seen in them.
+- What it means for an author: the AI launches by itself, and no build test looks at the course. Where the AI's own home can lie between the planet with the engines and the enemy, the only way to rule this out is not to build the engines there.
+- Two games had all the engines of a planet finished and no launch: on Zaphod for 1,500 s, to the end, and on Monday Night for 180 s, until the engines were lost. In the first Harrow had bases of its own on Q-Uber's home. The docs name such a rule (a planet is no target where the AI's own economy and Commander are worth at least the enemy's), but its figures weren't logged.
 
 ### G53. An army that never grows on Piratical System
 - Docs: `ai-engine.md` describes how the AI picks its main base and founds new ones. Nothing describes an army that stops founding bases while its home planet is free and nobody attacks it.
@@ -547,8 +555,8 @@ describe both tests but not the pair, nor the use of it: ask for an air or naval
 
 `ai-engine.md` says that `unit_cap` caps how many units the army keeps alive, and no more. In Harrow's games the number of **mobile** units stops at the cap (4,000, 4,001, and 4,001 with a cap of 4,000, for 1,000 seconds and more), and structures don't count (134 to 453 on top).
 A direct test with a cap of 300 (Bugs against themselves, one side at the cap from 720 to 2,400 s) shows the same for mobile units and structures, and that the cap isn't sharp: 290 to 404 mobile units with up to 173 factories, and land and air fabbers together still rose from 20 to 58. Why it goes over isn't known; units that are still being built may not count.
-At the cap the factories make little more than what replaces the losses, and that goes for fabbers and transports too. **Answered by the developers on 2026-12-28**, from the code: only factories that build units stop, the Orbital Launcher and the Unit Cannon among them. Nuclear launchers go on, and each stored missile counts as a unit (PA #1774).
-Scouts and orbital fabbers are among what stops, so AIs on separate planets may never find each other (PA #1499).
+At the cap the factories make little more than what replaces the losses, and that goes for fabbers and transports too. **Answered by the developers on 2026-12-28**, from the code: only factories that build units stop, the Orbital Launcher and the Unit Cannon among them. Nuclear launchers go on, and each stored missile counts as a unit.
+Scouts and orbital fabbers are among what stops, so AIs on separate planets may never find each other.
 This entry first said that missiles stop too. That was inferred from hit rates and is wrong: in a test with a cap of 150, launchers were loaded at the cap, about as fast as without it, and the hit rates come from the enemy's size ([testing.md](testing.md)).
 Q-Uber, with a cap of 3,000 by `tier-inventory.md`, stops the same way: 25 of its games of 20 minutes and more got there, and it won 10 and left 15 undecided ([Queller-AI #468](https://github.com/Quitch/Queller-AI/issues/468)). How much of that the cap causes isn't known. For the docs: what counts, what stops, and the advice to give every entry that builds army units without end a limit below the cap.
 
@@ -565,3 +573,109 @@ Q-Uber, with a cap of 3,000 by `tier-inventory.md`, stops the same way: 25 of it
 - Docs: `ai-engine.md` says that teleporters are kept out of the pool that platoons draw from, and transports aren't. Legion's Comet (`l_flying_teleporter`: `Transport`, `Teleporter`, `Air`, `Mobile`, `Interplanetary`) is both.
 - Tested on 2026-12-29, build 124761: a script put two Comets and an orbital transport beside Harrow's Commander at 30 s. `UnitPoolCount` never counted a Comet in 170 to 470 s of checks, neither on the planet nor in all, and an entry that asks for a transport in the pool passed. So no platoon can take a Comet anywhere.
 - What it means for an author: leave it out of the build lists. An AI can only build it and let it stand.
+
+### G62. A second orbital fabber on its way to another planet never leaves
+
+- Docs: `ai-engine.md` says that `OrbitalFabberMoveToPlanet` sent two orbital fabbers to other planets, "one at a time". Nothing says what happens to one that takes the task while another is under way or already there.
+- Tested on 2026-12-30, build 124761, on Annihilator System (two planets) against an Idle AI and Q-Uber. A script put three orbital fabbers over Harrow's Commander, and probe entries logged where they were.
+
+  | The three are made | Games | What left |
+  |---|---|---|
+  | in the same tick, so that all three take the task in it | 5 | all three |
+  | 20 to 30 s apart, each takes the task at once (`instance_count` 3 or 1, `OrbitalFabberMoveToPlanet` or `…ToSafePlanet`) | 3 | the first |
+  | 20 to 30 s apart, and none may go before all three stand | 1 | one. The three took the task in three ticks, 4 to 33 ms of the log apart |
+  | as one item with two helpers (`min_num_assisters` 2) | 1 | the builder, not its helpers |
+  | after they built an Anchor together | 4 | one. The other two came free in later ticks |
+
+- The others kept the task and stood in orbit at home to the end of the game, up to 200 s in the tests and 1,300 s in a recorded game. An entry with this task counts them as busy, so its instances run out.
+- The same day in whole games as Legion against Q-Uber: of six orbital fabbers that took the task within 2.4 s, none left. A second fabber also hangs when the first one goes to a third planet.
+- `PlanetWithoutPresence` stays true the whole time, as an orbital fabber never counts for it. So the test that the entries use doesn't prevent it. `PlanetOrGasGiantWithoutPresence` does, because an orbital fabber holds a planet for that one: the trip of Legion's titan asks for it (`v/lb16f` and later).
+- `PlanetWithoutPresence` turns false when one of our **transports with a land fabber** is on its way to the planet or hangs over it (G54). In whole games that shut the enemy's planet for the orbital fabber in 99% of the checks, up to 1.93 million times in one game, and it never left.
+- Not known: why. The first one's trip founds a base on the other planet, and that base is what's different for the next one.
+- What it means for an author: send one orbital fabber at a time, and test `SafePlanetOrGasGiantWithoutPresence` or `UnitCountInCelestialTransit` for it.
+
+### G63. Extractors from an orbital fabber give orbital attacks their land rally point
+
+- Docs: an orbital attack needs a land rally point on the target planet, which needs something of the AI's with economic value there, and the advice is to send land fabbers with the group. Whether an orbital fabber counts is open.
+- Tested on 2026-12-30, build 124761, with one orbital fabber sent to an Idle AI's planet and the game paused four or five times, so that the log showed the rally points:
+
+  | What the orbital fabber builds there | Games | Land rally point |
+  |---|---|---|
+  | nothing yet | 7 | none |
+  | extractors only | 3 | at the first pause (130 to 140 s, 70 to 80 s after the fabber was made) in two games, from the second one (180 s) on in all three |
+  | a teleporter only, or before the extractors | 6 | in the four games in which it got finished, from the next pause on. Never before |
+
+- So the fabber itself doesn't count, and an extractor and a teleporter do. An extractor stands within seconds, and a teleporter takes 22 s of the fabber's build arm.
+- With Q-Uber as Legion on that planet, two orbital fabbers beside 12 of Legion's lasers and 20 fighters gave a land rally point there in five of six games, at 12 of 30 pauses. Without them there was none at 26 pauses of six games.
+- What we have in orbit doesn't give the point: radar satellites in none of six bench games, orbital probes in one of six.
+- The point alone wasn't enough for Legion's lasers: the Commander lived to 520 s in all 12 games. In one they shot power plants and extractors, and in the others next to nothing. Why isn't known yet. The base game's lasers killed it in 5 of 6 games with fabbers and power plants on the ground.
+
+### G64. How an entry can tell that the enemy lives on another planet
+
+- Docs: `AloneOnPlanet` and the tests for a remembered Commander are listed. Nothing says which of them tells a shared starting planet from separate ones.
+- Tested on 2026-12-30, build 124761, in 14 games to 900 s against Q-Uber as Legion, with probe entries that were checked once a tick on the home planet:
+
+  | Test | Both start on one planet (9 maps) | Separate starts (5 maps) |
+  |---|---|---|
+  | no enemy Commander remembered here | true most of the time from 360 to 660 s on, on 6 maps, and for two minutes on EVAK-TWO | always true |
+  | `AloneOnPlanet` | never on 7 maps, in 1% of the checks of one minute on Basilica, and from 633 s on EVAK, when the enemy had nothing left there | first true at 247 to 426 s on all 5, and then on and off |
+
+- `AloneOnPlanet` can also be true before anything has been scouted (the developers, 2026-12-27). In these games it wasn't before 247 s.
+- What it means for an author: a missing Commander proves nothing after some minutes. `AloneOnPlanet` tells the two apart, but it goes off with every visitor. Harrow builds a wall when it's true, and its other entries count walls.
+
+### G65. An enemy transport that hangs over a small planet keeps the base there on alert
+
+- Docs: a transport can stop above water or lava with its fabber aboard, and shuts the planet to its own side. What it does to the other side isn't there.
+- Seen on 2026-12-30, build 124761, in a recorded game on Demon's Den (Harrow against Q-Uber as Legion): one of Q-Uber's hung over Hell Raiser at a radius of about 279, near the ground, from before 457 s to the end at 1,297 s. The AI's `AntiSurface` threat for it is 1, and 5 with a second unit there.
+- Any `AntiSurface` above zero inside a base's outer radius puts the base on alert, and a base on alert gives ordinary fabbers no builds. On that moon nine of Harrow's fabbers had no work from 760 s on, once the base had grown to about 343 from the transport.
+- Corrected on 2026-12-31: the alert isn't the whole reason, and perhaps not the main one. In a logged game on the same map the base there was `Active` all the time, and the fabbers stood idle for want of room (gap G67). In the other seat it was threatened from about 700 s on.
+- Orbital fighters fly at a radius of about 650 there and reach 200, so they pass above it. Umbrellas (range 350) at 345 and more from it didn't shoot it down in 300 s and more.
+- What brings such a transport down, counted on 2026-12-31 in 330 recordings of client games, without an orbital fighter over the planet: one goes in about 1,300 s of hanging where nothing is near it, one in 90 s with an Umbrella within 150, one in 128 s within 230, and one in 198 s within 350 (15 cases together). A mobile anti-air unit within 150 needs about 25 s (35 cases) and an air fighter within 200 about 40 s (44 cases). So units with a weapon against aircraft can hit it, and an Umbrella does so far less often than its range suggests.
+  On Hell Raiser none of 18 ever went down. Harrow never had anti-air near them, and its nearest building stood 299 to 345 away.
+- That planet's rally points stay (0,0,0) while it's on alert, so an orbital attack task doesn't start there.
+- What it means for an author: a base on a small moon that is needed late needs its defences before that, or an entry that a base on alert still builds. Which entries those are isn't known.
+
+### G66. How many missiles an anti-nuke stops
+
+- Docs: ai-engine.md says that the AI wants more ready missiles than the anti-nukes that it counts, and that this count is nearly always zero. What the anti-nukes then do to the missiles isn't there.
+- Found on a bench on 2026-12-30, build 124761, Legion's launchers and anti-nukes, one or two games for each case, everything of the defender's inside the range of 300: one anti-nuke with its four interceptors stopped waves of two and four and let the Commander die to eight. Two stopped eight and sixteen, and so did four.
+- The AI fired all the same: in the games that were logged, every launcher loaded again after the first wave. So launchers against a covered base cost 30,000 metal a missile for nothing, and the AI doesn't choose another target for that reason.
+- For a bench of this kind: a script has to give each unit an orientation that is upright at its place (the docs say so for structures), and Legion's advanced radar satellite shoots at the ground, so it can't be used just to see.
+
+### G67. Room for a planet engine on a small moon, and negative clearances
+
+- Docs: the candidate sites of `CanFindPlaceToBuild` are a square grid of one base radius around the base, tested once for the ground. Nothing says how often that leaves no site at all, or what a negative `buffer` does.
+- Tested on 2026-12-31, build 124761, with Legion's engine (65 by 61) and 18 advanced fabbers put down on the moon, against an idle enemy:
+  - Hell Raiser (Demon's Den, radius 250, lava): of twelve places five have room at the usual clearances and one more at some of them. The place where the AI's own transports land has none, or next to none. Clew (Piratical) and Zaphod Beta, of the same size, have room at every clearance from 0 to 8.
+  - With `buffer` at -25, -30, and -35 the test passes at places that fail otherwise. No engine was built there in 240 s. None was built at places with room either, so an entry with such a clearance never builds.
+  - At a place with room one engine stood after 260 s, and a second one never followed, whichever clearance was asked for.
+- In whole games this looked like idle fabbers: the base was `Active`, and the test failed in thousands of checks.
+- What it means for an author: an entry for a large building on a small moon should be tested on that moon. Where it has no room, everything built there on the way to it is lost.
+
+### G68. On a new base a teleporter waits behind the basic factories
+
+- Docs: the basic factories come first when a base looks for room, and every other pair of footprint and clearance joins the queue when an item first asks for it. What this does to a base that a transport has just founded isn't there.
+- Seen on 2026-12-31 in 28 recorded client games with shared starts (Legion, build 124761). Harrow's entry for a teleporter on another planet stands above its basic factories, and both had their room test. After 41 of 52 landings the fabber began a factory all the same, and the teleporter came 86 s (ground fabbers) or 108 s (air fabbers) after the landing.
+- With a test on the factory that asks for a Commander or a teleporter on its planet one of 24 landings in nine recorded games began with a factory, and 17 with a teleporter, 11 s (ground) and 16 s (air) after the landing.
+- What it means for an author: a priority alone doesn't put a teleporter, or anything else, before the first factory of a new base. The factory's entry needs a condition.
+
+### G69. An orbital fabber lands on the near side and flies to its site
+
+- Docs: a trip ends at a place without a known enemy weapon against orbit within a base radius. How far the fabber's first building is from there isn't.
+- Seen on 2026-12-31 in recorded games and in logged ones on Zaphod: the item for the teleporter passed as soon as the fabber was there, in 9 of 10 trips. The fabber then flew for up to 100 s at its speed of 20 to the site it was given, across the enemy's planet. Six of eight in two games began nothing, and enemy fighters in orbit about 210 away shot them.
+
+### G70. Rules against neighbours don't see what is ordered at the same moment
+
+- Docs: a `unit_count_rules` rule counts units whose body touches the range. An ordered building that isn't begun has no body, and the docs don't say what follows for an item with an `instance_count` above one.
+- Seen on 2026-12-31 in recorded games: an item for Umbrellas with `instance_count` 3 and a rule for none within 200 had three begun at once side by side. With an `instance_count` of 1 and helpers they stood apart.
+
+### G72. The first trip goes to the enemy's home
+
+- Docs: the planet with the highest score wins, and the score falls with the enemies known there. What that means for the first trip of a game isn't said.
+- Seen on 2026-12-31 in 37 recorded games on seven maps with separate starts, build 124761: on Zaphod, Gaf, Annihilator, and Piratical 26 of Harrow's 27 first trips went to the enemy's home, and 21 of 27 of Q-Uber's. The next one followed to a free planet, usually within 30 s.
+
+### G71. Where no teleporter is ever begun
+
+- Docs: neither a transport nor an orbital fabber lands within a base radius of a known weapon against orbit. What that does on a whole planet isn't there.
+- Counted on 2026-12-31 in 14 recorded games: of 266 teleporters that a side began on the other's home, 248 were more than 350 from the nearest Umbrella, 7 were nearer, and 11 came before there was one. 350 is the reach of Legion's Umbrella.
+- 12 Umbrellas that stand 200 apart would reach over about 80% of a home planet with a radius of 500, and 16 over 85 to 89%. In four recorded games with 35 to 49 of them, 41 to 71% was the most, because other items build theirs side by side.
