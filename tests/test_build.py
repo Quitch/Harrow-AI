@@ -655,6 +655,10 @@ class Options(unittest.TestCase):
         self.assertEqual((counts, crew), ({"Engine Works Bot": [[1], [1]]}, 2))
         counts, crew, fabbers = works(doom_works="3")
         self.assertEqual((counts, crew), ({"Engine Works Bot": [[1], [1]], "Engine Works More Bot": [[3]]}, 3))
+        counts, _, early = works(doom_works="3", doom_early="1")
+        self.assertEqual(counts["Engine Works More Bot"], [[3], [1, 3]])
+        ready = [t["boolean"] for t in early["Engine Works More Bot"]["build_conditions"][1] if t.get("unit_type_string0") == HEAVY_WORKS and t["compare0"] == ">="]
+        self.assertEqual(ready, [False])   # a finished one
         self.assertEqual((fabbers["Engine Works More Bot"]["instance_count"], fabbers["Engine Works More Bot"]["priority"] > fabbers["Engine"]["priority"]), (2, True))
 
     def test_the_engine_crew_stays_at_its_work(self):

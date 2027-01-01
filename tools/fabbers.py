@@ -442,8 +442,10 @@ class Fabbers:
         out = [entry("Engine Works " + kind + name, key, p["doom_pri"], [builder], [site + works + [dict(place(key), **room)] + engine_too for site in early], shared="hw-engine-works",
                      helpers=helpers, placement=rules(buffer=buffer)) for kind, key, builder in kinds]
         if p["doom_works"] > 1:   # above the engine, as nothing of the same priority is begun while that lacks helpers
-            under_way = launch_site()[1] + [elsewhere(p), count(HEAVY_WORKS, "<", p["doom_works"])]
-            out += [entry("Engine Works More " + kind + name, key, p["doom_pri"] + 2, [builder], [under_way + [dict(place(key), **room)]], n=p["doom_works"] - 1,
+            more = [launch_site()[1] + [elsewhere(p), count(HEAVY_WORKS, "<", p["doom_works"])]]
+            if p["doom_early"]:
+                more.append(early[0] + [count(HEAVY_WORKS, ">=", 1, False), count(HEAVY_WORKS, "<", p["doom_works"])])
+            out += [entry("Engine Works More " + kind + name, key, p["doom_pri"] + 2, [builder], [g + [dict(place(key), **room)] for g in more], n=p["doom_works"] - 1,
                           shared="hw-engine-works-more", helpers=(0, 8), placement=rules(buffer=buffer)) for kind, key, builder in kinds]
         return out
 
