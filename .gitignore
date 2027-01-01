@@ -5,6 +5,7 @@ work/
 tools/local/
 
 __pycache__/
+node_modules/
 .vscode/
 .claude/settings.local.json
 
