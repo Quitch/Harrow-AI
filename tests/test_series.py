@@ -187,6 +187,19 @@ class Milestones(unittest.TestCase):
         self.assertIn("STEP 2 PASSED", text)
         self.assertIn("STEP 4 not passed", self.counted("v/up", None, "--counted", "--step", "4", "--show")[1])
 
+    def test_a_series_stays_on_one_build(self):
+        for version, seen in (("v/old", "7"), ("v/now", "8")):
+            write_result(milestone.folder(version, "Absurd", milestone.schedule(["land"], True)[0], True), version, version, "Absurd", log="Loaded build %s" % seen)
+        install = os.path.join(milestone.PA, "build.txt")
+        os.makedirs(milestone.PA, exist_ok=True)
+        with open(install, "w", encoding="utf8") as f:
+            f.write("8\n")
+        self.addCleanup(os.remove, install)
+        self.assertEqual(self.counted("v/now", lambda me, *_: me)[0].call_count, 59)
+        with self.assertRaisesRegex(SystemExit, "games on build 7, and build 8 is installed"):
+            self.counted("v/old", lambda me, *_: me)
+        self.assertIn("1.0 of 1", self.counted("v/old", None, "--counted", "--show")[1])
+
     def test_a_series_that_is_not_complete_has_no_verdict(self):
         text = self.counted("v/part", lambda me, other, folder, seat: "void" if "/land/" in folder and seat else me)[1]
         self.assertIn("50.0 of 50 = 100%", text)

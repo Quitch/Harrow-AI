@@ -24,7 +24,7 @@ The terms:
 - 1v1, the same Commander, economy 1.0, default lobby options, and Absurd with AI Bugfixes, which Harrow requires.
 - A third of the games on each map type: 10 maps of each type, from both seats. From step 2 on every map is played four times from each seat.
 - A game still running at 60 minutes of game time is a draw and counts half.
-- The step is named before the first game, and the version is frozen and tagged. Development games never count. A version that has passed step 1 may play on for a higher step, and its 60 games count there.
+- The step is named before the first game, and the version is frozen and tagged. Development games never count. A version that has passed step 1 may play on for a higher step, and its 60 games count there as long as nothing else has changed: the game's build, the faction's mod, the opponent, and AI Bugfixes. The tool refuses to go on when the build is another one.
 - A series is played once. If it fails, the result is reported, and a new series needs a changed version.
 - A game that reaches the runner's limit of real time has no result, and is played again.
 - Games are played by `tools/milestone.py --counted --step N`, without a client, at 20 times normal speed. Three games in the real client follow, one for each map type. They check that the mod loads from the lobby and plays the same way, and they aren't counted.
