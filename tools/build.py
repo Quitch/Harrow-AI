@@ -371,7 +371,8 @@ def tree(params, factions):
         apart = drop_unused({**params, **RACES[race]["params"], **far[race]})["flag_mark"]   # what tells the starts apart
         if own.get("near") and not apart:
             sys.exit("%s.near: nothing tells the starts apart without flag, flag_mex, and flag_mark" % race)
-        close[race] = {**far[race], **(RACES[race].get("near", {}) if apart else {}), **own.get("near", {})}
+        table = {key: value for key, value in RACES[race].get("near", {}).items() if apart and key not in far[race]}
+        close[race] = {**far[race], **table, **own.get("near", {})}
     found = one_tree(params, far, (far, close))
     return found if far == close else by_start(found, one_tree(params, close, (far, close)))
 
@@ -406,6 +407,8 @@ def refuse_race(race, own, params):
     """Stops where a faction has no unit for a setting, or needs another setting for it"""
     if HEAVY_LAND[own["works2"]][0] not in RACES[race]["units"]:
         sys.exit("the %s have no factory for works2=%s" % (race, own["works2"]))
+    if own["orb_plant"] and RACES[race]["units"].get("HwOrbFabs") != "=":
+        sys.exit("the orbital fabbers of the %s can't build the geothermal plant, so orb_plant has to be 0 for them" % race)
     if own["sky_titan"] and "HwSkyTitan" not in RACES[race]["units"]:
         sys.exit("the %s have no orbital titan" % race)
     if own["sky_titan"] and params.get("flag_of") and not own["flag"]:

@@ -973,6 +973,8 @@ class Factions(unittest.TestCase):
         self.assertIn("Commander & Custom6", [test.get("unit_type_string0") for test in plant["build_conditions"][0]])   # the builders' key is the base game's too
         later, = own_plants(**{"exiles.orb_plant": "1", "gate_ahead": "2"})   # on another planet the teleporter comes first
         self.assertEqual(len(later["build_conditions"]), 2 * len(plant["build_conditions"]))
+        with self.assertRaises(SystemExit):   # Legion's and the Bugs' orbital fabbers can't
+            make(races=ALL, orb_plant="1")
         hands = named(make(races=ALL, **{"exiles.orb_plant": "2"})[2])
         self.assertNotIn("Plant Hands", hands)
         free, few = hands["Ex Plant Hands"]["build_conditions"][0]
@@ -1352,7 +1354,10 @@ class Factions(unittest.TestCase):
         self.assertEqual(races.RACES["exiles"]["near"]["works2"], "bot")
         self.assertTrue(ends())
         self.assertFalse(ends(**PLAIN))
-        self.assertNotEqual(ends(), ends(**{"exiles.near.works2": "tank"}))
+        other = ends(**{"exiles.near.works2": "tank"})
+        self.assertNotEqual(ends(), other)
+        for name in "exiles.works2", "works2":   # without near it's for both kinds of start
+            self.assertEqual(ends(**{name: "tank"}), other)
 
     def test_scouts_and_the_mark_can_wait(self):
         extractors = lambda entry: [test["value0"] for group in entry["build_conditions"] for test in group if test.get("unit_type_string0") == EXTRACTORS]

@@ -4915,7 +4915,9 @@ In the 14 Orbital games with separate starts it's 8-3-3, 68%. The losses are on 
 - **Known, and left for the next version:** the anti-nuke that guards the Exiles' planet engines has a lower priority than the engine. So it waits while an engine has fewer than eight helpers, and one missile can destroy the engines that stand.
 - So this release changes nothing for the three factions, and their re-checks only ask what the new build did. A target that fails falls back by the rule, and the release doesn't wait for it.
 
-**Before its counted series: the second half of the Orbital games.** The conditions of 2026-12-30 ask for 64 Orbital games before the counted series of any faction, 60% or more, and 50% with separate starts. `lbe1` plays the second 32, the same 16 maps from both seats, and they count together with `g7`'s, because the Exiles' entries are the same. That needs 38.5 points of 64, and 14 of 28 with separate starts. If either is missed, no counted series is played with this version.
+**Before its counted series: the second half of the Orbital games.** The conditions of 2026-12-30 ask for 64 Orbital games before the counted series of any faction, 60% or more, and 50% with separate starts. `lbe1` plays all 64: the 16 maps from both seats, twice. That needs 38.5 points, and 14 of the 28 with separate starts. If either is missed, no counted series is played with this version.
+
+**Changed at 13:53 UTC, when 12 of these games had ended with 10 points.** The plan had been to count `g7`'s 32 games too, because the Exiles' entries are the same. But those games were the reason to freeze this version, and the conditions ask for a fresh run. With them `lbe1` would have needed only 14 of its own 32 points. A review of PR #40 found this.
 
 **What follows it, written before its first game.** All of it is `lbe1` on build 124763, against Queller v5.30.2 and the base game with AI Bugfixes 3.1.4. The faction mods are Legion 1.35.2, Bugs 1.41, and Exiles 0.8.6, compared file by file with what Community Mods has.
 
