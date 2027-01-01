@@ -4467,14 +4467,16 @@ Both earn more metal than Q-Uber until 700 s, and leave part of it unused. So wh
 `orbit` and `hands` keep the old values where the enemy starts on the same planet.
 
 - **Read:** the score decides. 1.5 SE or more above zero goes in, 0.5 to 1.5 is played again from the other seats and read together, and less stays out. The standing metal at 1,000 and 1,800 s is reported beside it.
-- The level of all 112 games is also given by map: the four maps whose engines Harrow can finish, and Gaf, Annihilator, and Demon's Den, where it can't. The gate needs 50% over all seven.
+- The level of all 112 games is also given by map: the four maps whose engines Harrow can finish, and Gaf, Annihilator, and Demon's Den, where it can't (wrong for Demon's Den, see below, so it's counted with the engine maps). The gate needs 50% over all seven.
+- Added after about 40 games, before any result was looked at by factor: the number of games with two finished engines on the five engine maps is reported beside the score.
 - `gate` and `rout` come from recordings against Queller 5.30.1, so they're factors and not in the base.
 
-**Why no engine is ever finished on Demon's Den** (2027-01-01). Three recorded games of `g1`, and a fourth with every test logged. The moon with engines there is Hell Raiser, a small planet of lava.
+**Why four recorded games on Demon's Den had no engine** (2027-01-01; the first heading here said that none is ever finished there, which is wrong, see below). Three recorded games of `g1`, and a fourth with every test logged. The moon with engines there is Hell Raiser, a small planet of lava.
 
 - In the three games six to twelve fabbers stood idle on it for the rest of the game.
 - In the fourth it was one hovering fabber. The entry for an air factory passed all its tests 1,863 times in 400 s, its `CanFindPlaceToBuild` included, and nothing was built. An entry that passes like this keeps the fabber from everything below it. The likely reason is that the fabber can't reach the free places, which the test doesn't ask.
-- An earlier bench showed that only some places on this moon have room for an engine at all. So Harrow has to win there in another way.
+- An earlier bench, with Legion's larger engine, showed that only some places on this moon have room for one.
+- **Correction** (2027-01-01, 06:24 UTC): of 22 whole headless games of the Exiles on Demon's Den six had a finished engine, and four of those six had two or three. So it depends on where on the moon the fabbers land, and Harrow can win there with engines. Harrow won three of the six, and two of the other 16.
 
 **`g1` on shared starts** (2027-01-01, eight maps of `space`, both seats, whole games with a draw at 3,600 s): 9 won, 7 lost, 56%. `x0` had 59% over the same maps (16 games, draw at 2,700 s), so the changes for separate starts neither help nor hurt here as far as 16 games can tell.
 
