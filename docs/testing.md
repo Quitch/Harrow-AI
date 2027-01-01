@@ -4600,7 +4600,7 @@ Extractors of Harrow minus Q-Uber's. On Annihilator and Zaphod the two agree. On
 
 | Fabber | Teleporter finished by 200 s | `CanFindPlaceToBuild` passed hundreds of times and nothing was built | Other |
 | --- | --- | --- | --- |
-| Flying | 5 of 12 | 0 | 6 still at work, 1 without room |
+| Flying | 5 of 12 | 0 | 6 where it passed once, so probably still at work, 1 without room |
 | Hovering | 3 of 12 | 8 | 1 without room |
 
 - With a `buffer` of 4, the only one until now, there was no room at any place. With 2 there was room for 22 of the 24.
