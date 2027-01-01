@@ -637,6 +637,14 @@ class Options(unittest.TestCase):
             made = named(make(flag="3", halley="40", cata="50", cata_crew="12", **asked)[2])
             self.assertEqual({made[name].get("max_num_assisters") for name in ("Engine Crew Tank", "Engine Crew Bot", "Catalyst Crew Tank")}, {most})
 
+    def test_no_build_of_the_advanced_fabbers_holds_the_basic_ones_back(self):
+        given = {"flag": "3", "halley": "28", "cata": "40", "silo": "4", "pw_first": "20", "quiet": "0.15"}
+        fewest = {name: e["min_num_assisters"] for name, e in named(make(**given)[1]).items() if "min_num_assisters" in e}
+        self.assertTrue({"Engine", "Catalyst", "Silo", "Power First", "Heavy Works"} <= set(fewest))
+        made = named(make(help_min="0", doom_n="2", cata_n="5", **given)[1])
+        self.assertTrue(all("min_num_assisters" not in made[name] and made[name]["max_num_assisters"] for name in ("Engine", "Catalyst", "Silo", "Power First")))
+        self.assertEqual((made["Heavy Works"]["min_num_assisters"], made["Engine"]["instance_count"], made["Catalyst"]["instance_count"]), (fewest["Heavy Works"], 2, 5))
+
     def test_more_works_for_the_engine_crew(self):
         def works(**given):
             made = make(flag="3", halley="28", halley_crew="16", **given)

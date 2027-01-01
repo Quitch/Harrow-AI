@@ -47,6 +47,9 @@ PARAMS = {
     "deep_hands": 0, "deep_hands_mex": 30, "deep_hands_r": 0.45,
     # spot_ways: 1 = fabbers that walk, hover, fly, and swim each ask for a free metal or energy spot with an entry of their own, so a bot can't answer for an aircraft
     "spot_ways": 0,
+    # help_min: 0 = a build that only advanced fabbers can begin sets no fewest number of helpers. While one lacks helpers, the other fabbers on the planet begin
+    # nothing of its priority or below, and the Exiles' basic fabbers can only help with what they can build themselves
+    "help_min": 1,
     # orb_plant: so many orbital fabbers on each planet with a free energy spot, for geothermal plants. The Exiles' launcher makes the base game's orbital fabber, and none
     # of their own fabbers can build the plant. From the first launcher on, the engine counts energy spots for them too, and one free spot in a small base stops all new bases
     "orb_plant": 0,
@@ -168,8 +171,9 @@ PARAMS = {
     # cata_push: the three above for Catalysts alone, with so many helpers. For engines they cost the home its metal
     # doom_fits: so many more clearances for the engines and the advanced factory of their crew. Each has places of its own, and a small planet with lava has few
     # doom_works: so many advanced factories for the engines' crew, the ones after the first from halley extractors on. One takes 50 s for each of the crew
+    # doom_n, cata_n: so many engines, and so many Catalysts, under construction at once
     # doom_eyes: scout satellites once either stands, as the AI has to know the target (flag). No launcher is started while either stands or is under way
-    "halley": 0, "halley_crew": 6, "halley_works": 0, "halley_hands": 0, "halley_first": 0, "halley_air": 0, "halley_guard": 0, "cata": 0, "cata_deep": 0, "cata_crew": 0, "cata_air": 0, "cata_works": 0, "doom_help": 4, "doom_lend": 0, "doom_push": 0, "cata_push": 0, "doom_fits": 0, "doom_works": 1, "doom_eyes": 4,
+    "halley": 0, "halley_crew": 6, "halley_works": 0, "halley_hands": 0, "halley_first": 0, "halley_air": 0, "halley_guard": 0, "cata": 0, "cata_deep": 0, "cata_crew": 0, "cata_air": 0, "cata_works": 0, "doom_help": 4, "doom_lend": 0, "doom_push": 0, "cata_push": 0, "doom_fits": 0, "doom_works": 1, "doom_n": 1, "cata_n": 1, "doom_eyes": 4,
     # ferry_won: where the land is won, so many land fabbers are kept for the transports, and these go to an enemy's planet too
     # army_top: no more land fighters on a planet from so many on. At the engine's limit of 4,000 mobile units no fabbers or transports are built either
     # won_top: the same where the land is won, as those left idle there cost what launchers and extractors need

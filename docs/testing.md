@@ -4272,6 +4272,28 @@ Seven of the ten came after 1,600 s, when Q-Uber earns twice as much.
 - **`umb`** saves on protection against what comes after 1,200 s. So 1.5 or more makes it a factor of the whole games and never a part of their base.
 - **A screen can't show more wins.** Legion's income at 1,000 s grew from 535 to 682 metal/s in this way, and its score on separate starts stayed at 43%. Whole games decide.
 
+**Why the Exiles' fabbers stand still** (2027-01-01). Five games of `x10` recorded in the client (Annihilator twice, Zaphod, Pax, Monday Night; won the two with engines on a moon that needs two of them) show it on Annihilator, where Harrow lost both:
+
+| Harrow's basic fabbers at home | With a job | Jobs begun a minute |
+| --- | --- | --- |
+| Before the first Catalyst, 580 to 780 s and 550 to 750 s | 35%, 37% | 24, 20 |
+| While it is under construction, 800 to 1,179 s and 775 to 1,042 s | 10%, 9% | 1, 4 |
+
+- Harrow's entry for a Catalyst sets `min_num_assisters` to 12. While fewer fabbers help, the others on that planet begin nothing of the same or a lower priority.
+- The basic fabbers can't help. The Exiles' basic build arm sets `can_only_assist_with_buildable_items`, and a Catalyst isn't in their list. So 15 to 31 of them stood at home for five to seven minutes, while Q-Uber's army on the same planet grew from 12,000 and 19,000 metal to 29,000 and 34,000.
+- Eleven more entries of the Exiles have such a minimum for a build that only advanced fabbers can begin: advanced power plants, anti-nukes, launchers, and engines. All have a higher priority than extractors. Of the other factions, only the combat fabbers have that limit.
+- On a moon with engines 8 to 31 basic fabbers have nothing to do, while one to six advanced ones build.
+
+**Other things in these games:**
+
+- Advanced fabbers: Harrow's home makes no more than 3 to 6. In the 14 whole games it has 11 in all at 1,100 s and 7 at 1,900 s, and Q-Uber 12 and 25.
+- From 1,200 s on Harrow begins units and buildings for 34% to 66% of its income, and Q-Uber for 80% (the 14 whole games). On Monday Night Harrow's land factories work 7% to 27% of the time, as its armies are at their limit, and Q-Uber's 60% to 76%.
+- On Monday Night seven Omegas killed Harrow's Commander between 16 Umbrellas. An Umbrella of the Exiles does 100 damage a second within 200, and Legion's does 200 within 350, but both factions build 14.
+
+**Series es1 was stopped** for this with 7 of its 112 games finished, and they aren't read. Its changes come back on a base without the fault.
+
+**The test of the cure, written before its first result:** `f1` is `x3` with `help_min=0`, which leaves out the minimum on every build that only advanced fabbers can begin. `f1` and `x3` each play the seven maps from both seats to 1,200 s (14 games each). Read: metal income at 1,200 s and what stands. With a lead of 1.5 SE or more in income it goes into the base of the next series, and with less it becomes a factor there. New options for that series, all off: `doom_works` (more advanced factories for the engines' crew), `doom_n` and `cata_n` (so many engines or Catalysts at once), and `rich_hands` (advanced fabbers from metal that lies unused).
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.

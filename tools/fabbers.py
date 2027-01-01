@@ -17,6 +17,7 @@ GUNS = "Structure & SurfaceDefense"
 ECONOMY = "Structure & Economy"
 WORKS_OF = {"bot": BOT_WORKS, "tank": TANK_WORKS, "air": AIR_WORKS}
 # only a basic fabber of the right kind can raise an advanced factory, or an advanced one of its own kind
+MASTERED = ["HwTankFab2", "HwBotFab2", "HwAirFab2", "HwShipFab2"]
 MASTERS = {"HwVehicleWorks2": ["HwTankFab", "HwTankFab2"], "HwBotWorks2": ["HwBotFab", "HwBotFab2"], "HwAirWorks2": ["HwAirFab", "HwAirFab2"], "HwNavalWorks2": ["HwShipFab"]}
 
 
@@ -41,6 +42,8 @@ class Fabbers:
                  self.diver_works, self.heavy_works, self.shore_works, self.won_works, self.engines, self.catalysts, self.swim_works, self.space, self.grid,
                  self.flags, self.forts, self.fields, self.shields, self.eyes_and_towers, self.lend_a_hand, self.probes)
         entries = [e for part in parts for e in part()]
+        if not self.p["help_min"]:
+            entries = [{k: v for k, v in e.items() if k != "min_num_assisters"} if set(e.get("builders", ())) <= {*ADVANCED, *MASTERED} else e for e in entries]
         entries = self.tethered(entries) if self.p["com_stay"] else entries
         return self.asked_apart(entries) if self.p["spot_ways"] else entries
 
@@ -408,7 +411,7 @@ class Fabbers:
             name, room = (" Fit %d" % buffer, {"value0": buffer + 1}) if buffer != 3 else ("", {})
             out += self.engine_works(name, room, buffer, helpers)
             out.append(entry("Engine" + name, "HwEngine", 1004, ADVANCED, [site + [dict(place("HwEngine"), **room)] for site in sites],
-                             shared="hw-engine" if p["doom_fits"] else None, helpers=helpers, placement=rules(buffer=buffer)))
+                             n=p["doom_n"], shared="hw-engine" if p["doom_fits"] else None, helpers=helpers, placement=rules(buffer=buffer)))
         if p["halley_guard"]:   # one missile destroys the engines that stand
             out.append(entry("Engine Shield", "HwShield", 1005, ADVANCED, [
                 sites[1] + [check("SystemThreat", string0="Nuke", compare0=">", value0=0), count(SHIELDS, "<", p["halley_guard"]), place("HwShield")]],
@@ -449,7 +452,7 @@ class Fabbers:
             out.append(entry("Catalyst Works", "HwAirWorks2", 1004, ["HwAirFab"], [weapon_wings(p) + held + [count(AIR_WORKS_2, "<", 1), place("HwAirWorks2")]], shared="hw-engine-works",
                              helpers=helpers, placement=rules(buffer=3)))
         out.append(entry("Catalyst", "ControlModule", 1003, ADVANCED, [
-            [yes("CanFindControlPointToBuild"), *weapon_site(p)]], helpers=helpers))
+            [yes("CanFindControlPointToBuild"), *weapon_site(p)]], n=p["cata_n"], helpers=helpers))
         return out
 
     def swim_works(self):
