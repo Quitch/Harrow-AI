@@ -1,7 +1,7 @@
 """What the factories build"""
 from conditions import (
     AIR_FABBERS, AIR_FABBERS_2, AWAY, BEAMS, BOMBERS, CATALYSTS, DEEP_EXTRACTORS, ENEMY_HERE, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, GATES, HEAVY_WORKS, HERE, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, MARKS, ONE_PLANET,
-    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, PADS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, SILOS, SKY_TITANS, UNREACHED_SPOT, WARSHIPS, always, awake, calm_start, check, count, count_all, elsewhere, enemy_commander, here, enemy_ratio, entry, ferry_crew, engine_crews, launch_site, quiet, ratio, ruled, sailing, sailing_time, seen, spare, unmet, weapon_site, weapon_wings, yes)
+    NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, PADS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, SILOS, SKY_TITANS, TANK_WORKS, UNREACHED_SPOT, WARSHIPS, always, awake, calm_start, check, count, count_all, elsewhere, enemy_commander, here, enemy_ratio, entry, ferry_crew, engine_crews, launch_site, quiet, no, ratio, ruled, sailing, sailing_time, seen, spare, unmet, weapon_site, weapon_wings, yes)
 
 BOT, TANK, AIR, SHIP = ["BasicBotFactory"], ["BasicVehicleFactory"], ["BasicAirFactory"], ["BasicNavalFactory"]
 TANK_2, BOT_2, AIR_2, SHIP_2 = ["HwVehicleWorks2"], ["HwBotWorks2"], ["HwAirWorks2"], ["HwNavalWorks2"]
@@ -82,6 +82,15 @@ class Factories:
             if p["quiet_fab"]:   # no raider kills them there, so more of them pay
                 out.append(make(kind + " Hands Quiet", key, 441, builders, [
                     quiet(p) + [count(FABBERS, "<", p["quiet_fab"]), ratio(FABBERS, EXTRACTORS, "<", p["quiet_fab_r"]), ROOM_LEFT]], n=p["quiet_hands"]))
+            if p["tank_hands"] and kind == "Bot":
+                for e in out[-3 if p["quiet_fab"] else -2:]:
+                    e["build_conditions"] = [group + [count(TANK_WORKS, "<", 1, False)] for group in e["build_conditions"]]
+        return out + self.more_land_hands()
+
+    def more_land_hands(self):
+        """Those for the transports, and for the heavy works"""
+        p = self.p
+        out = []
         if p["ferry_won"] and not p["ferry_air"] and not p["beach"]:   # aircraft fill the numbers above, and none of them boards a transport
             for builders, key, kind in ((TANK, "HwTankFab", "Tank"), (BOT, "HwBotFab", "Bot"))[:1 if p["ferry_tank"] else 2]:
                 out.append(make(kind + " Hands Crew", key, 506, builders, [ruled(p) + [FREE_PLANET, count(ferry_crew(p), "<", p["ferry_won"])]], n=1))
@@ -132,11 +141,19 @@ class Factories:
         return [
             make("Heavy Hands", key, 500, builders, [
                 [count(FABBERS_2, "<", hands)] + guns, [count(FABBERS_2, "<", 2 * hands), ratio(FABBERS_2, HEAVY_WORKS, "<", 1.5)] + guns], n=1),
+            *([make("Heavy Hands Deep", key, 529, builders, self.deep_hands(), n=2)] if self.p["deep_hands"] else []),
+            *([make("Rich Hands", key, 528, builders, [where + spare(self.p) + [count(FABBERS_2, "<", self.p["rich_hands"])] for where in ([elsewhere(self.p)], ruled(self.p))], n=2)] if self.p["rich_hands"] else []),
             make("High Hands", "HwAirFab2", 500, AIR_2, [[count(FABBERS_2, "<", 2)]], n=1),
             *([make("Beach Hands", "HwAirFab2", 510, AIR_2, [ruled(self.p) + [FREE_PLANET, count(AIR_FABBERS_2, "<", self.p["beach"])]], n=1)] if self.p["ferry"] and self.p["beach"] else []),
             make("Deep Hands", "HwShipFab2", 500, SHIP_2, [[count(FABBERS_2, "<", 2)]], n=1),
             *self.engine_hands(), *self.catalyst_hands(),
         ]
+
+    def deep_hands(self):
+        """Six advanced fabbers need the whole game for the extractors of one planet, and there the army has nothing else to spend the metal on"""
+        p = self.p
+        room = [count(EXTRACTORS, ">=", p["deep_hands_mex"]), count(FABBERS_2, "<", p["deep_hands"]), ratio(DEEP_EXTRACTORS, EXTRACTORS, "<", p["deep_hands_r"])]
+        return [where + room for where in ([elsewhere(p)], ruled(p))]
 
     def engine_hands(self):
         """On the planet that gets engines: the advanced fabbers that build them, the basic ones that help, and fighters"""
@@ -145,7 +162,7 @@ class Factories:
             return []
         crews = [("Tank", "HwTankFab2", TANK_2), ("Bot", "HwBotFab2", BOT_2)] + ([("Air", "HwAirFab2", AIR_2)] if p["ferry_air"] else [])
         out = [make("Engine Crew " + kind, unit, 530, works, [
-            [*site, elsewhere(p), count_all(EXTRACTORS, ">=", mex), count(FABBERS_2, "<", most)] for site in launch_site() for mex, most in engine_crews(p)], n=2, helpers=(0, p["doom_push"]))
+            [*site, elsewhere(p), count_all(EXTRACTORS, ">=", mex), count(FABBERS_2, "<", most)] for site in launch_site() for mex, most in engine_crews(p)], n=max(2, p["doom_works"]), helpers=(0, p["doom_push"]))
                for kind, unit, works in crews]
         if p["halley_hands"]:
             out += [make("Engine Hands " + kind, unit, 530, works, [
@@ -299,6 +316,8 @@ class Factories:
     def orbital_hands(self):
         p = self.p
         out = []
+        if p["orb_plant"]:
+            out.append(make("Plant Hands", "HwOrbFab", 518, PAD, [[no("AllEnergySpotsFull"), count(ORBITAL_FABBERS, "<", p["orb_plant"])]], n=1))
         if p["gas"]:
             out.append(make("Orbital Hands", "HwOrbFab", 512, PAD, [
                 [FREE_BODY, count_all(ORBITAL_FABBERS, "<", 1, True), NO_FREE_PLANET]], n=1))

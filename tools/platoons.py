@@ -133,7 +133,8 @@ class Platoons:
         band = attack("Band", small, 280, sizes["att_min"] + sizes["keep"], weaker)
         if self.p["lone"] or self.p["lone_of"]:
             band["build_conditions"].append([*whose, ENEMY_HERE, pool(self.loners, ">=", 1), weaker, self.can_attack])
-        return [attack("Horde", "HarrowHorde", 300, sizes["att_big"]), attack("Host", "HarrowHost", 290, sizes["att_mid"], enemy_ratio("<", sizes["beh_host"])), band]
+        rout = [attack("Rout", "HarrowHost", 295, sizes["rout"], elsewhere(self.p, True), enemy_commander("<="), weaker)] if sizes["rout"] else []
+        return [attack("Horde", "HarrowHorde", 300, sizes["att_big"]), *rout, attack("Host", "HarrowHost", 290, sizes["att_mid"], enemy_ratio("<", sizes["beh_host"])), band]
 
     def land(self):
         p = self.p

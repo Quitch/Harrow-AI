@@ -10,10 +10,11 @@ from unittest import mock
 import build
 import races
 from conditions import (
-    BOARDERS_2, BOMBERS, CATALYSTS, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAGS, FLAK, HEAVY_WORKS, HERE, HOME_ARMY, HOME_BASE, MARKS, ONE_PLANET, ORBITAL_FABBERS, SHIELDS, SILOS, UMBRELLAS, WORKS, count, count_all,
-    enemy_commander, enemy_ratio, energy_below, entry, in_base, metal_banked, no, ratio, rules, yes)
+    BOARDERS_2, BOMBERS, CATALYSTS, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAGS, FLAK, HEAVY_WORKS, HERE, HOME_ARMY, HOME_BASE, MARKS, ONE_PLANET, ORBITAL_FABBERS, TANK_WORKS, SHIELDS, SILOS, UMBRELLAS, WORKS, count, count_all,
+    elsewhere, enemy_commander, enemy_ratio, energy_below, entry, in_base, metal_banked, no, ratio, rules, yes)
 
 ALL = "legion+bugs+exiles"
+PLAIN = {"exiles.flag": "0", "exiles.quiet": "0", "exiles.quiet_air": "0"}   # the Exiles without the settings for an enemy on another planet, which the other factions don't all share
 EVERY_OPTION = {"crowd": "2", "gate_any": "2", "probe": "2", "calm": "250", "com_near": "45", "lend_com": "0.1", "orb_lead": "2", "orb_mine": "6", "deep_first": "5", "adv_per": "0.35"}
 NOTHING = dict.fromkeys(("fab_free", "vfab", "late", "fall", "sink", "shore", "won_cannon", "swim", "gate_any", "gate_first", "gate_mex", "crowd", "umb",
                          "anti", "sky", "recon", "grid", "adv_mex", "blue", "lake", "stand", "ferry", "pad_soon", "cross_go", "cross_keep", "hold2",
@@ -195,7 +196,7 @@ class Options(unittest.TestCase):
         self.assertNotIn("Sky Titan", named(make()[1]))
         with self.assertRaises(SystemExit):
             make(races=ALL, **{"bugs.sky_titan": "1"})
-        units, fabbers, factories, platoons, templates = make(races=ALL, **{"legion.sky_titan": "2", "legion.titan_crew": "5"})
+        units, fabbers, factories, platoons, templates = make(races=ALL, **PLAIN, **{"legion.sky_titan": "2", "legion.titan_crew": "5"})
         orbit = named(fabbers)
         self.assertNotIn("Sky Titan", orbit)
         titan = orbit["Lg Sky Titan"]
@@ -211,7 +212,7 @@ class Options(unittest.TestCase):
 
     def test_fighters_wait_for_the_titan_only_where_one_can_come(self):
         """The Bugs have no such titan, and the platoons are shared, so their fighters go on forming groups at home"""
-        platoons, templates = make(races=ALL, titan_wing="12", **{"legion.sky_titan": "2"})[3:]
+        platoons, templates = make(races=ALL, titan_wing="12", **PLAIN, **{"legion.sky_titan": "2"})[3:]
         sky = named(platoons)
         self.assertEqual(templates["HarrowSkyWing"]["units"][0]["max_count"], 12)
         others = [tests for tests in sky["Sky"]["build_conditions"] if count_all("Commander & (Custom1)", "<", 1) in tests]
@@ -230,7 +231,7 @@ class Options(unittest.TestCase):
     def test_a_wall_remembers_that_the_enemy_lives_elsewhere(self):
         """Without the option the tests ask for a remembered Commander. With it no list of that faction does, and the platoons of a tree with both ask for the wall"""
         self.assertNotIn("Flag", named(make()[1]))
-        units, fabbers, factories, platoons, _ = make(races=ALL, quiet="0.15", **{"legion.flag": "3", "legion.sky_titan": "2"})
+        units, fabbers, factories, platoons, _ = make(races=ALL, quiet="0.15", **PLAIN, **{"legion.flag": "3", "legion.sky_titan": "2"})
         flag = named(fabbers)["Lg Flag"]
         self.assertIn(flag["to_build"], units)
         self.assertIn(yes("AloneOnPlanet"), flag["build_conditions"][0])
@@ -335,7 +336,7 @@ class Options(unittest.TestCase):
     def test_planet_engines_only_where_nobody_lives(self):
         """One planet at a time, with the enemy on another, and without the thrust that the AI needs to launch it"""
         self.assertFalse([name for name in named(make()[1]) if name.startswith(("Engine", "Catalyst"))])
-        units, fabbers, factories, _, _ = make(races=ALL, **{"legion.flag": "3", "legion.halley": "60", "legion.halley_crew": "8", "legion.halley_guard": "1", "legion.cata": "60", "legion.cata_deep": "20", "legion.silo": "2"})
+        units, fabbers, factories, _, _ = make(races=ALL, **PLAIN, **{"legion.flag": "3", "legion.halley": "60", "legion.halley_crew": "8", "legion.halley_guard": "1", "legion.cata": "60", "legion.cata_deep": "20", "legion.silo": "2"})
         fabbers, factories = named(fabbers), named(factories)
         self.assertTrue(units[fabbers["Lg Engine"]["to_build"]]["spec_id"].endswith("l_delta_v_engine.json"))
         self.assertNotIn("Engine", fabbers)
@@ -390,6 +391,28 @@ class Options(unittest.TestCase):
             self.assertFalse(any(held in tests for tests in plain[name]["build_conditions"]), name)
         free = [tests for tests in ahead["Opening Works Air"]["build_conditions"] if held not in tests]
         self.assertEqual(len(free), len(plain["Opening Works Air"]["build_conditions"]))   # on water, where no teleporter fits, unless the enemy lives there
+        power = ("Opening Power", "Power Emergency", "Power Balance", "Power Ahead")
+        both = named(make(gate_ahead="2")[1])
+        for name in power:
+            self.assertEqual(ahead[name], plain[name])
+            waits = both[name]["build_conditions"]
+            self.assertEqual((len(waits), sum(held in tests for tests in waits)), (2 * len(plain[name]["build_conditions"]), len(plain[name]["build_conditions"])), name)
+        self.assertEqual(both["Opening Works"], ahead["Opening Works"])
+
+    def test_the_first_teleporter_can_try_more_clearances(self):
+        plain, more = (named(make(gate_fits=given)[1]) for given in ("0", "2"))
+        names = [name for name in more if name.startswith("Gate First")]
+        self.assertEqual(([name for name in plain if name.startswith("Gate First")], names), (["Gate First"], ["Gate First", "Gate First Fit 2", "Gate First Fit 1"]))
+        self.assertEqual([next(t.get("value0") for t in more[name]["build_conditions"][0] if t["test_type"] == "CanFindPlaceToBuild") for name in names], [None, 3, 2])
+        self.assertEqual({more[name]["shared_instance_count"] for name in names}, {"hw-gate-first"})
+        self.assertEqual([more[name]["placement_rules"]["buffer"] for name in names], [4, 2, 1])
+
+    def test_the_launcher_can_ask_for_helpers(self):
+        plain, helped = (named(make(pad_help=given)[1])["Pad"] for given in ("0", "3"))
+        self.assertEqual((plain.get("min_num_assisters"), helped["min_num_assisters"]), (None, 3))
+        self.assertEqual({k: v for k, v in helped.items() if k != "min_num_assisters"}, plain)
+        many = named(make(pad_help="6")[1])["Pad"]
+        self.assertEqual((many["min_num_assisters"], many["max_num_assisters"]), (6, 6))
 
     def test_orbital_fabbers_go_ahead_of_the_transports_to_the_enemy(self):
         _, fabbers, factories, _, _ = make(flag="3", gate_crew="2", gate_crew_mex="40", yard_fab="0")
@@ -444,6 +467,10 @@ class Options(unittest.TestCase):
             made = named(make(flag="3", halley="40", halley_works="20", cata="50", cata_deep="10", cata_air="9", cata_works="36", ferry_air="3", gate_ahead=ahead)[1])
             for name in ("Engine Works Tank", "Engine Works Air", "Catalyst Works"):
                 self.assertEqual({gate in tests for tests in made[name]["build_conditions"]}, {ahead == "1"})
+        begun = count("Commander | (Structure & Teleporter)", ">=", 1)
+        for ahead in ("1", "2"):
+            made = named(make(flag="3", halley="28", halley_first="4", halley_hands="8", gate_ahead=ahead)[1])
+            self.assertEqual({begun in tests for tests in made["Engine Hands Works Tank"]["build_conditions"]}, {ahead == "2"})
 
     def test_land_fabbers_can_wait_for_the_mark_of_a_shared_home(self):
         mark = "Structure & Economy - MetalProduction - EnergyProduction"
@@ -463,6 +490,24 @@ class Options(unittest.TestCase):
         self.assertIn(count("Structure & Teleporter", ">=", 1), later["build_conditions"][0])
         self.assertIn(count("Structure & AirDefense", "<", 2), later["build_conditions"][0])
         self.assertNotIn("HwCommander", first["builders"] + later["builders"])
+
+    def test_gun_towers_can_guard_the_first_teleporter(self):
+        plain, given = (named(make(gate_guns=number)[1]) for number in ("0", "3"))
+        self.assertNotIn("Gate Guns", plain)
+        guns = given["Gate Guns"]
+        self.assertGreater(given["Gate First"]["priority"], guns["priority"])
+        self.assertGreater(guns["priority"], given["Opening Mine"]["priority"])
+        for test in (count("Commander", "<", 1), count("Structure & Teleporter", ">=", 1), count("Structure & SurfaceDefense", "<", 3)):
+            self.assertIn(test, guns["build_conditions"][0])
+        self.assertNotIn("HwCommander", guns["builders"])
+
+    def test_a_radar_can_follow_the_first_teleporter(self):
+        plain, given = (named(make(gate_eye=number)[1]) for number in ("0", "1"))
+        self.assertNotIn("Gate Radar", plain)
+        radar = given["Gate Radar"]
+        for test in (count("Commander", "<", 1), count("Structure & Teleporter", ">=", 1, False), count("Structure & Radar", "<", 1)):
+            self.assertIn(test, radar["build_conditions"][0])
+        self.assertGreater(radar["priority"], given["Opening Mine"]["priority"])
 
     def test_the_first_teleporter_can_go_up_beside_its_builder(self):
         plain, given = (named(make(gate_near=number)[1]) for number in ("0", "1"))
@@ -543,7 +588,7 @@ class Options(unittest.TestCase):
     def test_mixes_that_work_are_let_through(self):
         for given in ({"flag": "3", "gate_crew": "2", "yard": "0"}, {"flag": "3", "gate_crew": "2", "quiet": "0"}, {"races": "legion", "legion.flag": "3", "legion.gate_crew": "2"},
                       {"quiet": "0", "hold_bombs": "30"}, {"quiet": "0", "hold_bombs": "8", "rain": "6"}, {"moon_bombs": "8"},
-                      {"races": "legion", "quiet": "0", "legion.hold_bombs": "8"},
+                      {"races": "legion", "quiet": "0", "legion.sting": "4", "legion.hold_bombs": "8"},
                       {"races": "bugs", "flag": "3", "flag_mex": "20", "flag_mark": "5", "bugs.near.sting": "4", "bugs.moon_bombs": "4"}):
             with self.subTest(given):
                 make(**given)
@@ -601,10 +646,82 @@ class Options(unittest.TestCase):
         self.assertNotIn("HwCommander", entry["builders"])
         self.assertFalse([t for tests in entry["build_conditions"] for t in tests if t["test_type"] == "EnergyStorageFrac"])
 
+    def test_more_advanced_fabbers_while_extractors_can_still_be_improved(self):
+        self.assertNotIn("Heavy Hands Deep", named(make(flag="3")[2]))
+        made = named(make(flag="3", deep_hands="14", deep_hands_mex="25")[2])["Heavy Hands Deep"]
+        self.assertEqual(made["builders"], named(make()[2])["Heavy Hands"]["builders"])
+        elsewhere, won = made["build_conditions"]
+        room = {"test_type": "UnitCountOnPlanet", "unit_type_string0": "Fabber & Advanced & Mobile - Orbital", "compare0": "<", "value0": 14}
+        for tests in (elsewhere, won):
+            self.assertTrue(any(room.items() <= t.items() for t in tests))
+            self.assertTrue(any(t["test_type"] == "UnitRatioOnPlanet" and t["value0"] == 0.45 for t in tests))
+        self.assertTrue(any(t.get("unit_type_string0") == "Structure & Wall" for t in elsewhere))
+        self.assertTrue(any(t["test_type"] == "PlanetHighestEnemyArmyThreatRatio" for t in won))
+
+    def test_each_way_of_moving_asks_for_a_spot_itself(self):
+        units, fabbers, *_ = make(flag="3", com_stay="2", spot_ways="1")
+        self.assertNotIn("HwWingFabs", make(flag="3", com_stay="2")[0])
+        made, whole = named(fabbers), named(make(flag="3", com_stay="2")[1])
+        asking = ("CanFindMetalSpotToBuildBasic", "CanFindMetalSpotToBuildAdvanced", "CanFindEnergySpotToBuild")
+        numbers = {}   # of a test: the builders that ask with it
+        for e in fabbers:
+            for test in (t for g in e["build_conditions"] for t in g if t["test_type"] in asking and t["boolean"]):
+                numbers.setdefault(test["value0"], set()).update(e["builders"])
+        self.assertEqual([sorted(b.replace("2", "") for b in who if not b.endswith("2")) for _, who in sorted(numbers.items())],
+                         [["HwWalkFabs"], ["HwWingFabs"], ["HwSwimFabs"], ["HwCommander"]])
+        self.assertTrue(all(b in units for who in numbers.values() for b in who))
+        for name in ("Mine", "Mine Flying", "Mine Swimming"):
+            self.assertEqual({k: made[name][k] for k in ("instance_count", "shared_instance_count", "priority")}, {k: whole["Mine"][k] for k in ("instance_count", "shared_instance_count", "priority")})
+        self.assertEqual({made[n]["shared_instance_count"] for n in ("Deep Mine", "Deep Mine Flying")}, {"hw-ways-deep-mine"})
+
+    def test_only_a_faction_whose_fabbers_hover_has_entries_for_them(self):
+        units, fabbers, *_ = make(races=ALL, flag="3", com_stay="2", cross_off="8", spot_ways="1")
+        self.assertEqual({key for key in units if "Hover" in key}, {"HwExHoverFabs", "HwExHoverFabs2"})
+        self.assertEqual({b for e in fabbers if "Hovering" in e["name"] for b in e["builders"]}, {"HwExHoverFabs", "HwExHoverFabs2"})
+        self.assertTrue(all(set(e["builders"]) <= set(units) and e["builders"] for e in fabbers))
+
     def test_fabbers_may_help_the_works_of_the_engine_crew(self):
         for asked, most in (({}, None), ({"doom_push": "8"}, 8)):
             made = named(make(flag="3", halley="40", cata="50", cata_crew="12", **asked)[2])
             self.assertEqual({made[name].get("max_num_assisters") for name in ("Engine Crew Tank", "Engine Crew Bot", "Catalyst Crew Tank")}, {most})
+
+    def test_no_build_of_the_advanced_fabbers_holds_the_basic_ones_back(self):
+        given = {"flag": "3", "halley": "28", "cata": "40", "silo": "4", "pw_first": "20", "quiet": "0.15"}
+        fewest = {name: e["min_num_assisters"] for name, e in named(make(**given)[1]).items() if "min_num_assisters" in e}
+        self.assertTrue({"Engine", "Catalyst", "Silo", "Power First", "Heavy Works"} <= set(fewest))
+        made = named(make(help_min="0", doom_n="2", cata_n="5", **given)[1])
+        self.assertTrue(all("min_num_assisters" not in made[name] and made[name]["max_num_assisters"] for name in ("Engine", "Catalyst", "Silo", "Power First")))
+        self.assertEqual((made["Heavy Works"]["min_num_assisters"], made["Engine"]["instance_count"], made["Catalyst"]["instance_count"]), (fewest["Heavy Works"], 2, 5))
+
+    def test_more_works_for_the_engine_crew(self):
+        def works(**given):
+            made = make(flag="3", halley="28", halley_crew="16", **given)
+            fabbers = named(made[1])
+            counts = {name: [[t["value0"] for t in g if t.get("unit_type_string0") == HEAVY_WORKS] for g in e["build_conditions"]] for name, e in fabbers.items() if name in ("Engine Works Bot", "Engine Works More Bot")}
+            return counts, named(made[2])["Engine Crew Bot"]["instance_count"], fabbers
+        counts, crew, _ = works()
+        self.assertEqual((counts, crew), ({"Engine Works Bot": [[1], [1]]}, 2))
+        counts, crew, fabbers = works(doom_works="3")
+        self.assertEqual((counts, crew), ({"Engine Works Bot": [[1], [1]], "Engine Works More Bot": [[3]]}, 3))
+        counts, _, early = works(doom_works="3", doom_early="1")
+        self.assertEqual(counts["Engine Works More Bot"], [[3], [1, 3]])
+        ready = [t["boolean"] for t in early["Engine Works More Bot"]["build_conditions"][1] if t.get("unit_type_string0") == HEAVY_WORKS and t["compare0"] == ">="]
+        self.assertEqual(ready, [False])   # a finished one
+        self.assertEqual((fabbers["Engine Works More Bot"]["instance_count"], fabbers["Engine Works More Bot"]["priority"] > fabbers["Engine"]["priority"]), (2, True))
+
+    def test_the_engine_crew_stays_at_its_work(self):
+        given = {"flag": "3", "halley": "28", "halley_guard": "1", "pw_first": "20", "halley_hands": "8", "halley_first": "4", "doom_works": "3"}
+        ranks = {name: e["priority"] for name, e in named(make(doom_pri="1013", doom_power="3", **given)[1]).items()}
+        self.assertTrue(ranks["Engine Shield"] < ranks["Power First"] < ranks["Engine"] == ranks["Engine Works Tank"] < ranks["Engine Power"] < ranks["Engine Works More Tank"] < ranks["Engine Hands Works Tank"])
+        before = named(make(**given)[1])
+        self.assertNotIn("Engine Power", before)
+        self.assertEqual((before["Engine"]["priority"], before["Engine Hands Works Tank"]["priority"]), (1004, 1007))
+
+    def test_banked_metal_makes_advanced_fabbers(self):
+        given = {"flag": "3", "quiet": "0.15", "rest_bank": "0.4"}
+        self.assertNotIn("Rich Hands", named(make(**given)[2]))
+        made = named(make(rich_hands="14", **given)[2])["Rich Hands"]
+        self.assertTrue(all(any(t["test_type"] == "MetalStorageFrac" for t in g) and any(t.get("value0") == 14 for t in g) for g in made["build_conditions"]))
 
     def test_the_probes_of_a_moon_never_pass(self):
         def probes(entries):
@@ -846,6 +963,37 @@ class Factions(unittest.TestCase):
                 self.assertIn(boats["to_build"], self.units)
                 self.assertEqual(named(self.fabbers)["%s Ferry" % tag]["task_type"], "TransportToPlanet")
 
+    def test_orbital_fabbers_build_the_plants_that_no_other_fabber_can(self):
+        def own_plants(**given):
+            return [item for item in make(races=ALL, **given)[1] if item.get("to_build") == "GeothermalPlant" and item["name"].startswith("Harrow Ex ")]
+        self.assertFalse(own_plants())   # the Exiles' own fabbers can't
+        plant, = own_plants(**{"exiles.orb_plant": "1"})
+        self.assertEqual(plant["builders"], ["HwOrbFabs"])
+        self.assertNotIn("min_num_assisters", plant)   # one orbital fabber alone can't have helpers
+        self.assertIn("Commander & Custom6", [test.get("unit_type_string0") for test in plant["build_conditions"][0]])   # the builders' key is the base game's too
+        later, = own_plants(**{"exiles.orb_plant": "1", "gate_ahead": "2"})   # on another planet the teleporter comes first
+        self.assertEqual(len(later["build_conditions"]), 2 * len(plant["build_conditions"]))
+        with self.assertRaises(SystemExit):   # Legion's and the Bugs' orbital fabbers can't
+            make(races=ALL, orb_plant="1")
+        hands = named(make(races=ALL, **{"exiles.orb_plant": "2"})[2])
+        self.assertNotIn("Plant Hands", hands)
+        free, few = hands["Ex Plant Hands"]["build_conditions"][0]
+        self.assertEqual((free["test_type"], free["boolean"], few["value0"]), ("AllEnergySpotsFull", False, 2))
+
+    def test_a_faction_whose_advanced_plant_is_no_better_builds_basic_ones(self):
+        def plants(key, **given):
+            return sorted(item["name"] for item in make(races=ALL, grid="2", pw_first="20", **given)[1] if item.get("to_build") == key)
+        self.assertTrue(plants("HwExPower2"))
+        self.assertFalse(plants("HwExPower2", **{"exiles.pw2": "0"}))
+        self.assertEqual(plants("HwLgPower2"), plants("HwLgPower2", **{"exiles.pw2": "0"}))
+        grid = named(make(races=ALL, grid="2", **{"exiles.pw2": "0"})[1])["Ex Grid"]
+        self.assertEqual((grid["instance_count"], grid["build_conditions"][0][1]["value0"]), (8, build.PARAMS["grid_e"]))
+
+    def test_how_many_first_advanced_extractors_at_once(self):
+        def first(**given):
+            return named(make(deep_first="5", **given)[1])["Deep Mine First"]["instance_count"]
+        self.assertEqual((first(), first(deep_first_n="6")), (2, 6))
+
     def test_a_given_setting_comes_before_the_table(self):
         def most(name, **given):
             return [test["value0"] for test in named(make(races=ALL, **given)[2])[name]["build_conditions"][0] if test.get("compare0") == "<"][0]
@@ -884,6 +1032,36 @@ class Factions(unittest.TestCase):
             if mark["compare0"] == "<":
                 self.assertIn([t for t in group if t is not mark], plain)
 
+    def test_fabbers_help_on_less_energy_while_metal_lies_unused(self):
+        plain, rich = (named(make(lend_rich=value)[1])["Lend a Hand"]["build_conditions"] for value in ("0", "0.05"))
+        self.assertEqual(rich[:-1], plain)
+        self.assertEqual([t["test_type"] for t in rich[-1]], ["MetalStorageFrac", "EnergyStorageFrac"])
+
+    def test_many_builders_for_the_first_advanced_factory(self):
+        plain, pushed = (named(make(adv_push=value)[1]) for value in ("0", "6"))
+        self.assertNotIn("Lend a Hand First Works", plain)
+        self.assertEqual(pushed["Heavy Works"]["min_num_assisters"], 6)
+        self.assertEqual(pushed["Heavy Works More"], plain["Heavy Works More"])
+        help_it, = pushed["Lend a Hand First Works"]["build_conditions"]
+        self.assertEqual(help_it, [count(HEAVY_WORKS, "<", 1, False), count(HEAVY_WORKS, ">=", 1)])
+
+    def test_bot_fabbers_only_without_a_tank_factory(self):
+        plain, one = (named(make(tank_hands=value)[2]) for value in ("0", "1"))
+        for name in ("Bot Hands Early", "Bot Hands"):
+            for before, after in zip(plain[name]["build_conditions"], one[name]["build_conditions"]):
+                self.assertEqual(after, before + [count(TANK_WORKS, "<", 1, False)])
+        self.assertEqual(plain["Tank Hands"], one["Tank Hands"])
+
+    def test_a_landing_is_met_before_it_grows(self):
+        given = {"races": "exiles", "exiles.flag": "3", "exiles.flag_mex": "20"}
+        self.assertNotIn("Rout Exiles", named(make(**given)[3]))
+        made = named(make(**{"exiles.rout": "12"}, **given)[3])
+        self.assertNotIn("Rout", made)
+        tests = made["Rout Exiles"]["build_conditions"][0]
+        self.assertEqual([t["value0"] for t in tests if t["test_type"] == "UnitPoolCount"], [12])
+        self.assertTrue(enemy_commander("<=") in tests and elsewhere({"flag": 3}) in tests)
+        self.assertTrue(made["Host Exiles"]["priority"] < made["Rout Exiles"]["priority"] < made["Horde Exiles"]["priority"])
+
     def test_a_faction_has_group_sizes_of_its_own(self):
         """Its groups stand beside those of the others, and the Commander's mark tells them apart"""
         same = {"exiles.att_mid": "28", "exiles.att_big": "55", "exiles.band_max": "30"}   # as every other faction has them
@@ -901,7 +1079,7 @@ class Factions(unittest.TestCase):
 
     def test_a_planet_with_an_enemy_base_attacks_before_it_sends_help(self):
         more = {"exiles.cross_in": "0", "bugs.cross_in": "0", "legion.cross_in": "1"}
-        before, after = (named(make(races=ALL, **more, **few)[3]) for few in ({"legion.cross_rest": "0"}, {"cross_rest": "12"}))
+        before, after = (named(make(races=ALL, **more, **few)[3]) for few in ({"exiles.cross_rest": "0"}, {"cross_rest": "12"}))
         self.assertNotIn("Crossing Rest", before)
         self.assertTrue(after["Crossing Rest"]["priority"] < after["Band"]["priority"] < after["Crossing Now"]["priority"])
         marked = [group for group in after["Crossing Now"]["build_conditions"] if "Custom1" in str(group) and "OtherPlanetNeedsLandUnitAssistance" in str(group)]
@@ -910,7 +1088,7 @@ class Factions(unittest.TestCase):
         self.assertNotIn("Crossing Rest", named(make(races=ALL, cross_rest="12", **{**more, "legion.cross_in": "0"})[3]))
         few = named(make(races=ALL, cross_rest="12", cross_n="2", **more)[3])
         self.assertEqual({few[name]["instance_count"] for name in ("Crossing", "Crossing Now", "Crossing Rest")}, {2})
-        both = {"exiles.cross_in": "0", "bugs.cross_in": "1", "legion.cross_in": "1"}   # and one of two that cross inwards has the rule for itself
+        both = {"exiles.cross_in": "0", "exiles.cross_rest": "0", "bugs.cross_in": "1", "legion.cross_in": "1"}   # and one of two that cross inwards has the rule for itself
         plain, own = (named(make(races=ALL, **both, **given)[3]) for given in ({"legion.cross_rest": "0"}, {"legion.cross_rest": "12"}))
         for name in ("Crossing", "Crossing Now"):
             unlike = [(old, new) for old, new in zip(plain[name]["build_conditions"], own[name]["build_conditions"]) if old != new]
@@ -919,7 +1097,7 @@ class Factions(unittest.TestCase):
         with self.assertRaises(SystemExit):
             make(races=ALL, **both, **{"legion.cross_rest": "12", "bugs.cross_rest": "20"})
         safe = {"cross_go": "0", **more}   # without the entry for help at once there's none to hold back
-        self.assertEqual(make(races=ALL, cross_rest="12", **safe)[3], make(races=ALL, **safe, **{"legion.cross_rest": "0"})[3])
+        self.assertEqual(make(races=ALL, cross_rest="12", **safe)[3], make(races=ALL, **safe, **{"exiles.cross_rest": "0"})[3])
 
     def test_early_raiders_leave_by_themselves(self):
         """Bombers in pairs, for one faction alone"""
@@ -1065,8 +1243,8 @@ class Factions(unittest.TestCase):
         self.assertNotIn("Firefly Late", named(make(eyes="2")[2]))
 
     def test_borrowed_orbital_fabbers_keep_the_base_games_entries(self):
-        """The Exiles use the base game's orbital fabber and have no quiet home, so their only one goes to a free planet at once. In a tree without them the base game's entries stay as they are"""
-        fabbers, without = named(self.fabbers), named(make(races="legion+bugs")[1])
+        """Without a quiet home the Exiles' only orbital fabber, the base game's, goes to a free planet at once. In a tree without them the base game's entries stay as they are"""
+        fabbers, without = named(make(races=ALL, **PLAIN)[1]), named(make(races="legion+bugs")[1])
         trip = fabbers["Ex Orbit Trip"]["build_conditions"]
         self.assertEqual([len(trip), len(fabbers["Orbit Trip"]["build_conditions"])], [1, 2])
         self.assertNotIn(count(ORBITAL_FABBERS, ">=", 2), trip[0])
@@ -1087,7 +1265,7 @@ class Factions(unittest.TestCase):
 
     def test_every_faction_can_reach_other_planets(self):
         """Exiles build the base game's orbital units, so the base game's own entries serve them. The settings of Legion and the Exiles leave the orbital factory out."""
-        fabbers, factories = map(named, make(races=ALL, **{"legion.quiet": "0.15", "exiles.quiet": "0.15"})[1:3])
+        fabbers, factories = map(named, make(races=ALL, **{**PLAIN, "legion.quiet": "0.15", "exiles.quiet": "0.15", "exiles.yard_max": "4", "exiles.yard_fab": "4"})[1:3])
         self.assertTrue({"Lg Orbital Hands", "Bg Orbital Hands", "Ex Orbital Hands", "Lg Beam"} <= set(factories))
         self.assertTrue({"Lg Orbit Gate", "Bg Orbit Gate", "Lg Orbit Yard"} <= set(fabbers))
         # this one counts the home army, so it needs the Exiles' marker
@@ -1169,6 +1347,17 @@ class Factions(unittest.TestCase):
         self.assertNotIn("Lg Mine Near", named(both[1]))
         self.assertNotIn("Lg Flag Mark Near", named(both[1]))
         self.assertIn(unmarked, named(both[1])["Lg Silo"]["build_conditions"][0])
+
+    def test_the_table_has_settings_for_shared_starts_too(self):
+        """They count only while something marks such a start, and an argument goes before them"""
+        ends = lambda **given: {name for name in named(make(races="exiles", **given)[1]) if name.endswith(" Near")}
+        self.assertEqual(races.RACES["exiles"]["near"]["works2"], "bot")
+        self.assertTrue(ends())
+        self.assertFalse(ends(**PLAIN))
+        other = ends(**{"exiles.near.works2": "tank"})
+        self.assertNotEqual(ends(), other)
+        for name in "exiles.works2", "works2":   # without near it's for both kinds of start
+            self.assertEqual(ends(**{name: "tank"}), other)
 
     def test_scouts_and_the_mark_can_wait(self):
         extractors = lambda entry: [test["value0"] for group in entry["build_conditions"] for test in group if test.get("unit_type_string0") == EXTRACTORS]

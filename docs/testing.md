@@ -114,7 +114,7 @@ would still reach 60% about one time in ten.
 
 ## Game builds
 
-`docs/results.csv` names the game build of every game. Up to 2026-12-25 that was 124757, and from 2026-12-26 until 14:00 UTC on 2026-12-28 it was 124758. Since then it has been 124761. All three come from Steam's `labs` branch.
+`docs/results.csv` names the game build of every game. Up to 2026-12-25 that was 124757, and from 2026-12-26 until 14:00 UTC on 2026-12-28 it was 124758. Until 23:00 UTC on 2026-12-31 it was 124761, and since then it has been 124763. All of them come from Steam's `labs` branch.
 
 **Build 124762** came out on 2026-12-30 while series shb was running, and the counts stay on 124761, from a copy of it. No file in an AI folder differs between the two. The server program and the scripts for the end of a battle do, so a version plays a short check on the newer build before its release.
 In shb the 13 games that ended before the update stand. Eight others were under way or ended within a minute of it. They were set aside and played again. The time of the update decided which, not the score: two of the eight had ended, one won and one lost.
@@ -242,8 +242,9 @@ The Orbital games go first, because Legion's level there is close to the mark. I
 - The Orbital milestone is played on `space` and `space2`, 16 maps, twice from both seats: 64 games, 60% or more, and at least 50% in the games with separate starts.
 - It's a fresh run of the frozen version. Games of the series that chose its settings don't count for it.
 - For Legion, which has now failed twice, the mark is 65%, so that a version that is only just at 60% doesn't go again.
-- None of these is waived later.
+- None of these is waived later. (They still hold under the rules of 2027-01-01, which changed what a counted series asks for and not what comes before one.)
 
+SHA-256 of `lbe1` `42bb9a35921c9c4e6c9dbbd593e289cecaa24fe63468820f206e40142b7c7c84`, for `build.py races=legion+bugs+exiles seers=1 rover_n=3` at the tag `lbe1`.
 SHA-256 of `lb15` `06d56e2bed6106fe3a6cea0e8e447512155f3bf8bca11dfdf76a72a90f49b519`, for `build.py races=legion+bugs` at the tag `lb15`.
 SHA-256 of `lb8` `2d562ee6ed53d970f356beb29886eb9e462c29b500958e61357cfa0e9ac3d6a6`, for `build.py races=legion+bugs` at the tag `lb8`.
 SHA-256 of `lb7` `a20425efb9434876b239a93149a2f0bcd9bf15a3c73e042393957f5581bf303d`, for `build.py races=legion+bugs` at the tag `lb7`.
@@ -393,6 +394,7 @@ With a faction, both sides play it:
 | a11 | Exiles | Q-Uber | Hybrid | 32-16 | 67% | Held, on 124761 |
 | a11 | Exiles | Q-Uber | Land | 42-6 | 88% | Held, on 124761 |
 | a12 | Exiles | Q-Uber | Orbital | 28-18-2 | 60% | Yes, 2026-12-29, by the exact minimum |
+| g7 | Exiles | Absurd | Land | 42-4-2 | 90% | Yes, 2027-01-01, on 124763 |
 | l3 | Legion | Q-Uber | Land | 42-6 | 88% | Yes, 2026-12-26 |
 | l3 | Legion | Q-Uber | Hybrid | 34-14 | 71% | Yes, 2026-12-26 |
 | l5 | Legion | Q-Uber | Orbital | 28-16-4 | 62% | Yes, 2026-12-26 |
@@ -4182,6 +4184,747 @@ Most of the time at the limit is against an enemy with hardly anything left. A l
 
 **Version b6** is b5 with all four changes: `army_top=700 ferry_won=3 silo=8 silo_mex=40 guard_all=45`. Before it plays its milestone, eight games tried whether the parts work together (against Q-Uber, both seats): six headless ones on Duelist System, Experiencia, and Basilica, and two recorded ones on the first two maps. Harrow won all eight, after 684 to 2,144 s.
 In both recordings the whole chain works. On Duelist System the first transport lands at 164 s, a teleporter stands on the second planet from 730 s on, up to 8 thousand of metal in army crosses, and Q-Uber's Commander, which moved there at about 660 s, dies at 1,273 s, with its army at home as strong as Harrow's. On Experiencia Harrow holds all three planets from 360 s on.
+
+### The Exiles on Orbital maps, build 124763
+
+From here on every game is on build 124763, and no score is put together with one from 124761. The Exiles have all three milestones against Q-Uber as `a12`, with 60% on Orbital maps, and the gate asks for 60% over 64 games with at least 50% on the seven maps with separate starts.
+
+**Two versions were tried first** on those seven maps (2026-12-31, whole games to 2,700 s, one seat):
+
+- `x0` is `a12` with `deep_first=5`, which fe31 had found.
+- `x1` is `x0` with what Legion's series found for separate starts: the wall and the mark, a quiet home, anti-nukes, 14 Umbrellas, air fabbers in transports, launchers, engines and Catalysts, `late`, and `camp`. `x2` is `x1` with the generator as it is since PR #36, which changes two files. It played 11 games with marks for the log.
+
+| Version | Games | Won | Undecided | Lost | Score |
+|---|---|---|---|---|---|
+| `x0` | 7 | 0 | 4 | 3 | 29% |
+| `x1` | 7 | 1 | 2 | 4 | 29% |
+| `x2` | 11 | 3 | 0 | 8 | 27% |
+
+What the games show:
+
+- **All four wins came from planet engines,** two engines each on Pax and Zaphod at 1,443 to 1,549 s, and three on Demon's Den at 1,879 s.
+- **A large army stands idle.** On these maps `x0` has 653 to 1,018 land fighters at 1,000 s and Q-Uber 59 to 303, and it still won none of the seven. `x1` and `x2` have 58 to 391 against 39 to 303. In the recordings they wait on planets without an enemy.
+- **From then on the metal has nowhere to go.** `army_top=700` stops the land factories at 700 fighters on a planet, and Harrow's spending falls to 2 to 36% of its income in exactly those minutes. Before that it's 80 to 100%.
+- **The metal goes to different things.** Over 18 games of `x1` and `x2` Harrow put 34% into land units and ships and 9% into orbital units. Q-Uber put in 24% and 26%.
+- **The economy is even until 600 s.** At 900 s Harrow has 84% of Q-Uber's extractors and 44% of its advanced ones.
+
+**Shared starts first got a baseline too:** `x0` on the eight maps of `space`, both seats, won 8 of 16, with 3 undecided (59%).
+
+**Five recorded games of `x2`** (2027-01-01, whole games in the client, separate starts) show why a lead isn't turned into a win. Harrow lost both on Gaf, at 2,239 and 2,263 s, to missiles on its Commander, with about 700 land fighters at home. The games on Demon's Den, Monday Night, and Piratical stayed undecided, although at 1,400 s Harrow had 196 extractors against 82 and 1,147 land fighters against 257 on Monday Night, and 193 against 93 and 494 against 253 on Piratical.
+
+- **Harrow's launchers stood there for nothing.** `salvo=8` holds every missile back until eight launchers stand on one planet. They stood on two, four to eight on each, so 8 to 15 launchers waited for 900 s on Gaf and two other games never saw a missile. Q-Uber fired each missile as soon as it was ready, from about 1,030 s on, and had no anti-nuke before about 1,300 s.
+- **Three or four anti-nukes stood 200 to 500 from Harrow's Commander** when about ten missiles came together. Each covers 300.
+- **The Catalysts had one to seven builders.** On Monday Night the first was begun at 1,217 s and the third at 1,768 s, of five. On the same planet 46 basic fabbers and 720 land fighters had nothing to do.
+
+**Landing the army on Q-Uber's home was tried in benches and dropped.** Harrow had 340 to 870 land fighters at 1,000 s and was given three finished teleporters 800 from Q-Uber's home, or advanced fabbers that build them:
+
+- The teleporters lived for 20 to 60 s in most games, less time than the army needs to walk to its own teleporter.
+- The test that failed nearly all the time was `OtherPlanetCanReceiveLandUnitAssistance`. Where it passed for 70 s, on Zaphod, about 190 units crossed and died against 340 to 510.
+- Scout satellites over Q-Uber's Commander didn't change that.
+
+**Launchers alone don't decide it either.** Two or four launchers given at 900 s, which fire in pairs, won 2 of 13 games, lost 3, and left 8 undecided at 1,700 s.
+
+**`x3` and `x4`** answer what the recordings showed, and played the seven maps once each:
+
+- `x3` is `x1` with a land limit of 250 fighters on planets without the enemy (`flag_top`), larger crews for engines and Catalysts, launchers that fire in pairs, and five anti-nukes: 3 won, 2 undecided, 2 lost (57%).
+- `x4` is `x3` with up to 14 advanced fabbers per planet while extractors can still be improved (`deep_hands`). At 2,000 s `x0` had 8 advanced extractors against Q-Uber's 58, and 5 advanced fabbers against 17. It won none, with 1 undecided and 6 lost (7%).
+
+Seven games of one version say little about it. What `x4` did show is a game that stops growing: no new base on the home planet for minutes, fabbers without a job, and free metal spots all around.
+
+**Why the Exiles stopped founding bases.** Three games with probe entries in the log showed it (Zaphod, build 124763):
+
+- On the home planet the last base was founded at 145, 205, and 402 s. At that moment the first orbital launcher was finished.
+- From then on `BaseHasEmptyEnergySpot` was true at one base and `AllEnergySpotsFull` false. `BaseHasEmptyMetalSpotForBasic` was false at every base, and `UnableToExpand`, `BaseThreatened`, and `NoWhereToRun` stayed false.
+- The Exiles' launcher makes the base game's orbital fabber, and that one can build the geothermal plant. None of the Exiles' own fabbers can. So with the launcher the army counts as one that can build on energy spots, and the AI founds no new base while a small one still has such a spot free. Nothing in Harrow's entries ever built there.
+- Legion and the Bugs aren't affected, because their orbital fabbers build only their own faction's units. The MLA builds the plants with any fabber.
+
+A second thing may hold extractors back. By the documentation the answer to `CanFindMetalSpotToBuildBasic` is kept for each base and tick, whoever asks. That's reported there and not tested. A fabber that walks could then answer for one that flies or swims.
+
+**Two options came out of it:**
+
+- `orb_plant=N` keeps N orbital fabbers and lets them build the geothermal plant on free energy spots. The plant is worth it on its own: 1,000 metal for 12 metal/s and 3,000 energy/s.
+- `spot_ways=1` writes every entry with a spot test once for each way of moving, each with its own variant of the test, so that the answers are kept apart.
+
+**Games to 1,000 s on maps where it showed**, Zaphod, Piratical, and Monday Night, from both seats. A pause is the longest time without a new base on the home planet between 120 and 700 s, and the extractors are basic and advanced ones together:
+
+| Version | Settings | Games | Mean pause | Pauses over 200 s | Extractors at 1,000 s, Harrow / Q-Uber |
+|---|---|---|---|---|---|
+| `x5` | `x4` with `mine_safe=0` | 6 | 216 s | 4 | 60 / 96 |
+| `x6` | `x3` with `spot_ways=1` | 6 | 156 s | 2 | 68 / 108 |
+| `x9` | `x3` with `orb_plant=1` | 6 | 151 s | 1 | 81 / 92 |
+| `x10` | `x3` with both | 6 | 138 s | 2 | 94 / 67 |
+
+In the whole games of `x0`, `x1`, `x3`, and `x4` on all seven maps the longest pause was over 200 s in 3, 4, 2, and 2 games of 7. In `x5` the extractor entries use the AI's other way to choose a spot (`mine_safe=0`), which changed nothing. Each version also played two games on a fourth map, Annihilator for `x5` and `x6` and Gaf for the others, with the same picture. With the plants Harrow's extractors catch up. Six games don't tell the versions apart, so both stay options until whole games have decided.
+
+**`x10` in whole games** on the seven maps with separate starts, both seats (2027-01-01): 3 won, 1 undecided, 8 lost, which is 29%. One game was void, and one ran out of wall time at 2,420 s, undecided. The plants did cure the pauses. In 1 of 14 games the longest one was over 200 s, and in `x3`, whose other settings are the same, 2 of 7. It didn't win more games than `x3`, so it's a change to be tested, not a new base.
+
+**How the games end.** Six of the seven games that `x1`, `x3`, and `x10` won ended as their engines or Catalysts hit Q-Uber's planet, at 1,125 to 1,879 s. Harrow lost ten games with `x3` and `x10`:
+
+- In seven its Commander was killed, with 110 to 1,200 units left. Q-Uber then had 1 to 11 Omegas, 1 to 16 lasers, and 24 to 77 bombers. What kills it isn't clear from unit counts, so recordings follow.
+- In two its planet was hit, on Annihilator and Monday Night.
+- On Demon's Den it had no extractor left from 1,200 s on.
+
+Seven of the ten came after 1,600 s, when Q-Uber earns twice as much.
+
+**Where the economies part** (14 games of `x10`, unit counts):
+
+| At | Metal income | Advanced extractors | Advanced fabbers |
+|---|---|---|---|
+| 600 s | 318 / 308 | 0 / 3 | 1 / 3 |
+| 1,000 s | 616 / 755 | 8 / 22 | 9 / 10 |
+| 1,400 s | 829 / 1,102 | 18 / 44 | 11 / 17 |
+
+- **The first advanced factory comes at 553 s, and Q-Uber's at 402 s,** both at the median. The sixth advanced extractor comes at 852 and 672 s, the twelfth at 1,190 and 812 s.
+- **From 600 to 900 s Harrow puts 12,700 metal in Umbrellas, towers, and anti-nukes** and 8,700 in advanced extractors. Q-Uber puts in 4,800 and 18,100.
+- **Harrow's advanced fabber is the weaker one.** The bot builds with 30 metal/s for 1,500 metal and needs 60 energy for each metal. The tank builds with 60 for 2,250, needs 42, and hovers.
+- **The Exiles' advanced power plant isn't worth it.** It gives 4,350 energy/s for 3,000 metal, the basic one 600 for 400. In the recordings it takes 7 to 27% of the advanced fabbers' time. `pw_first=20` came from Legion, whose plant gives 6,000 for 2,500.
+
+**Series es1: a screen of the Exiles' economy, written before its first game** (2027-01-01). Base `x3`, the seven maps with separate starts, 16 versions, 112 games to 1,200 s, 6 changes. Where the enemy starts on the same planet, each keeps the old value, apart from `plant` and `grid`.
+
+| Change | Settings |
+|---|---|
+| `plant` | `orb_plant=1 spot_ways=1`, as in `x10` |
+| `early` | `adv_mex=20`, the first advanced factory from 20 extractors on, from 34 |
+| `tank` | `works2=tank`, the advanced tank factory and its fabber |
+| `grid` | `pw2=0`, no advanced power plants |
+| `deep` | `deep_first=30 deep_first_n=6 deep_hands=12 deep_n=10`, advanced extractors come before nearly everything else |
+| `umb` | `fort_mex=34`, the walls' Umbrellas and towers from twice as many extractors on |
+
+- **What is read:** Harrow's metal income at 1,200 s from the extractors and plants that stand, and next to it the metal of everything that stands.
+- **The first five:** with 1.5 standard errors or more above zero in the income, a change goes into the base of the next whole games, unless what stands falls by 1.5.
+- **`umb`** saves on protection against what comes after 1,200 s. So 1.5 or more makes it a factor of the whole games and never a part of their base.
+- **A screen can't show more wins.** Legion's income at 1,000 s grew from 535 to 682 metal/s in this way, and its score on separate starts stayed at 43%. Whole games decide.
+
+**A minimum of helpers that holds the Exiles' fabbers back** (2027-01-01; it turned out not to be what costs the games, see the result below). Five games of `x10` recorded in the client (Annihilator twice, Zaphod, Pax, Monday Night; won the two with engines on a moon that needs two of them) show it on Annihilator, where Harrow lost both:
+
+| Harrow's basic fabbers at home | With a job | Jobs begun a minute |
+| --- | --- | --- |
+| Before the first Catalyst, 580 to 780 s and 550 to 750 s | 35%, 37% | 24, 20 |
+| While it is under construction, 800 to 1,179 s and 775 to 1,042 s | 10%, 9% | 1, 4 |
+
+- Harrow's entry for a Catalyst sets `min_num_assisters` to 12. While fewer fabbers help, the others on that planet begin nothing of the same or a lower priority.
+- The basic fabbers can't help. The Exiles' basic build arm sets `can_only_assist_with_buildable_items`, and a Catalyst isn't in their list. So 15 to 31 of them stood at home for five to seven minutes, while Q-Uber's army on the same planet grew from 12,000 and 19,000 metal to 29,000 and 34,000.
+- Eleven more entries of the Exiles have such a minimum for a build that only advanced fabbers can begin: advanced power plants, anti-nukes, launchers, and engines. All have a higher priority than extractors. Of the other factions, only the combat fabbers have that limit.
+- On a moon with engines 8 to 31 basic fabbers have nothing to do, while one to six advanced ones build.
+
+**Other things in these games:**
+
+- Advanced fabbers: Harrow's home makes no more than 3 to 6. In the 14 whole games it has 11 in all at 1,100 s and 7 at 1,900 s, and Q-Uber 12 and 25.
+- From 1,200 s on Harrow begins units and buildings for 34% to 66% of its income, and Q-Uber for 80% (the 14 whole games). On Monday Night Harrow's land factories work 7% to 27% of the time, as its armies are at their limit, and Q-Uber's 60% to 76%.
+- On Monday Night seven Omegas killed Harrow's Commander between 16 Umbrellas. An Umbrella of the Exiles does 100 damage a second within 200, and Legion's does 200 within 350, but both factions build 14.
+
+**Series es1 was stopped** for this with 7 of its 112 games finished, and they aren't read. Its changes come back on a base without the fault.
+
+**The test of the cure, written before its first result:** `f1` is `x3` with `help_min=0`, which leaves out the minimum on every build that only advanced fabbers can begin. `f1` and `x3` each play the seven maps from both seats to 1,200 s (14 games each). Read: metal income at 1,200 s and what stands. With a lead of 1.5 SE or more in income it goes into the base of the next series, and with less it becomes a factor there. New options for that series, all off: `doom_works` (more advanced factories for the engines' crew), `doom_n` and `cata_n` (so many engines or Catalysts at once), and `rich_hands` (advanced fabbers from metal that lies unused).
+
+**Result** (18 games of `x3`, 17 of `f1`, which is more than planned, as seven were void for lack of memory and played again):
+
+| Version | Metal income at 1,190 s, first 21 games | Replays | Together |
+| --- | --- | --- | --- |
+| `x3` | 708 ±105 (10) | 807 ±120 (8) | 752 |
+| `f1` | 771 ±93 (11) | 980 ±179 (6) | 845 |
+
+- The lead is 93 ±118, which is 0.8 SE. So the minimum isn't the cure, and `help_min=0` may become a factor at most.
+- Two games of `f1` on Annihilator, recorded in the client, show that the hold itself is real. While a Catalyst was under construction, 37% and 21% of the basic fabbers at home had a job, and with the minimum 7% to 9%. Harrow lost the one that was played to its end.
+
+**The engines' crew keeps leaving its engine** (2027-01-01, the same recordings, every job of each advanced fabber on the planet that gets engines):
+
+| Game | First engine begun | Finished | Fabbers on it, by minute | Advanced fabbers there |
+| --- | --- | --- | --- | --- |
+| Zaphod, won at 1,220 s | 691 s | about 967 s | 1 to 5 | 2 to 10 |
+| Pax, won at 1,426 s | 778 s | about 1,125 s | 1 for the first four, then 4 to 6 | 2 to 9 |
+| Monday Night, lost | 783 s | about 1,283 s | 1 to 3 | 3 or 4 |
+| Piratical, undecided | 771 s | never | none | 4, killed at about 780 s |
+
+- "Power First", the advanced power plant, has priority 1012 and the engine 1004. Each time the energy store falls below half, the crew leaves the engine for a plant. Two or three of them do so once or twice a minute.
+- Five advanced tank fabbers could build an engine in 133 s. These took 276 to 500 s.
+- The first advanced fabber comes 100 to 240 s after its factory is begun, and one factory makes one more every 37 to 50 s.
+
+**The test, written before its first game:** `x3`, `g1`, and `g2` each play Q-Uber on the five maps with a planet that engines move (Pax, Demon's Den, Monday Night, Piratical, Zaphod), from both seats, as whole games (10 each).
+
+- `g1` is `x3` with `doom_pri=1013` (engines come before power), `doom_help=8` (eight helpers instead of four), `doom_works=3` (two more advanced factories there as soon as an engine is under way), and `doom_power=3` (basic fabbers, who can't help with an engine, build power plants beside it).
+- `g2` is `g1` with `halley_works=8 halley=16` (from 8 and 16 extractors on, from 14 and 28) and `halley_first=4 halley_hands=8` (a basic factory first, and four of its fabbers build the advanced one).
+- **Read:** when the first and the second engine are begun, when the planet hits, and the score. A version whose score leads `x3` by 1.5 SE goes into the base of the next whole-game series. With less, but the second engine 120 s sooner at the median and a score that isn't below, it becomes a factor there.
+
+**Result** (2027-01-01, 10 whole games each):
+
+| Version | Won | Undecided | Lost | Score | Games with two engines | First and second engine finished, median of those |
+| --- | --- | --- | --- | --- | --- | --- |
+| `x3` | 1 | 1 | 8 | 15% | 1 | 961 and 1,120 s |
+| `g1` | 5 | 1 | 4 | 55% | 5 | 920 and 1,101 s |
+| `g2` | 2 | 1 | 7 | 25% | 3 | 1,220 and 1,440 s |
+
+- `g1` leads `x3` by 40 points, 2.1 SE, and won each game in which it finished two engines. By the rule its settings go into the base. Ten games say little about its true score.
+- `g2` is out. Factories and hands for the engines at half the extractors made the engines later, not sooner.
+
+**Landings on Harrow's home** (2027-01-01, recordings on Annihilator). In two of five games Q-Uber's first teleporter on Harrow's home, which stood from 286 and 331 s on, was left alone. Harrow had 25 to 60 fighters there, 400 to 1,300 away from it, and Q-Uber had 1 to 20 beside it. The entry for a large group waits for 40 waiting fighters (`att_mid=40`), and the small ones take six at most.
+
+- `rout=N` adds an attack by the large group from N waiting fighters on, on a planet where the enemy's Commander isn't and where the enemy is weaker.
+- `rt1` is `x3` with `rout=12`. In four recorded games to 900 s on that map it destroyed the first teleporter each time, and Harrow's home had 59 to 79 extractors at 850 s.
+- On the other maps the first teleporter is mostly destroyed without it. So `rout` is a factor of the next whole-game series.
+
+**Harrow wastes metal from 300 to 600 s** (2027-01-01). In the client recordings its first advanced factory takes 250 to 410 s from the first sight of it to its first unit, because one or two fabbers work on it. Ten could do it in 60 s. Entries that never build and only log their tests show the reason. Four games of `x3`, one each on Monday Night, Demon's Den, Pax, and Zaphod, share of 20-second steps:
+
+| From | Metal store over 75% | Energy store under 25% | Energy store under 50% |
+| --- | --- | --- | --- |
+| 200 s | 5% | 50% | 70% |
+| 300 s | 79% | 79% | 84% |
+| 400 s | 100% | 80% | 95% |
+| 500 s | 80% | 40% | 60% |
+| 600 s | 50% | 61% | 72% |
+| 700 s | 40% | 20% | 33% |
+
+- While the metal store is full, income is lost. At the same time there's no energy to spend it with.
+- "Lend a Hand", the only entry through which fabbers help another build, asks for an energy store over half (`lend=0.5`). So most fabbers without a build of their own stand idle, and the advanced factory has one or two builders.
+- Power is limited by numbers, not by its tests: three plants at once from unused metal (`bal_n=3`), and two in an emergency (`pw_em_n=2`).
+- Harrow has 23 fabbers at 400 s and 40 at 600 s, and Q-Uber 11 and 19 (37 games of `x3` and `x10`, medians). Up to 600 s both have the same metal and energy income. One basic plant feeds one fabber at work, and costs two to three times as much as the fabber.
+
+**Series es2: the economy once more, written before its first game** (2027-01-01). Base `x3` with the engine settings of `g1`, the seven maps with separate starts, 16 versions, 112 games to 1,000 s, 8 changes. `early`, `tank`, and `umb` keep the old value where the enemy starts on the same planet.
+
+| Change | Settings |
+| --- | --- |
+| `flood` | `bal_n=12 bal_cap=2 bal_e=0.6`, up to twelve power plants at once while metal lies unused |
+| `lend` | `lend_rich=0.05`, a new option: with a metal store over 75% fabbers help from 5% energy on |
+| `emer` | `pw_em_n=6 pw_pri=875`, six plants at once in an emergency, and power before extractors when it falls behind them |
+| `fabs` | `fab_early=4 fab_free=4 fab_max=6`, fewer fabbers, from 6, 6, and 10 |
+| `early` | `adv_mex=20`, the first advanced factory from 20 extractors on, from 34 |
+| `tank` | `works2=tank`, the advanced tank factory and its fabber |
+| `grid` | `pw2=0`, no advanced power plants |
+| `umb` | `fort_mex=34`, the walls' Umbrellas and towers from twice as many extractors on |
+
+- **Read:** Harrow's metal income, the mean at 800 and 980 s, and beside it the metal of everything that stands, compared with Q-Uber's.
+- With 1.5 SE or more above zero in the income, a change goes into the base of the next whole games, unless what stands falls by 1.5 SE. `umb` saves on what protects later, so 1.5 or more makes it a factor there and no part of the base.
+- Whole games decide whether a better economy wins more.
+
+**Result of es2** (112 games, no void, 2027-01-01). Harrow earns 530 metal/s on average at 800 and 980 s, and Q-Uber 705. Effects, with their standard errors:
+
+| Change | Harrow's income, metal/s | Standing metal, share | First advanced factory | In? |
+| --- | --- | --- | --- | --- |
+| `tank` | +48 (+1.6) | +12% (+1.4) | -15 s (-0.6) | yes |
+| `flood` | +9 (+0.3) | -2% (-0.3) | +33 s (+1.5) | no |
+| `umb` | -14 (-0.5) | -6% (-0.7) | -13 s (-0.6) | no |
+| `early` | -15 (-0.5) | -2% (-0.2) | +21 s (+0.9) | no |
+| `emer` | -21 (-0.7) | -5% (-0.6) | -61 s (-2.8) | no, played again |
+| `lend` | -24 (-0.8) | -12% (-1.4) | +26 s (+1.2) | no |
+| `grid` | -29 (-1.0) | -9% (-1.0) | +42 s (+1.9) | no |
+| `fabs` | -65 (-2.2) | -18% (-2.2) | +35 s (+1.6) | no |
+
+- Only `tank` goes into the base. The unused metal isn't cured by helping more or by more basic plants at once, though four recorded games had looked like it.
+- Fewer fabbers make it worse, and so does power without advanced plants. So the opposite of both is worth a test.
+- **The gap is extractors.** Harrow has 22 at 400 s, 38 at 600 s, and 57 at 800 s, and Q-Uber 24, 49, and 77, finished ones of every kind. Of Q-Uber's 77, nine are the base game's kind, which its orbital fabbers build on other planets. Harrow's transports are slower.
+- **The recordings showed less of this gap.** Up to here the client games were against Queller 5.30.1 and AI Bugfixes 3.1.3, and the headless ones against 5.30.2 and 3.1.4. Queller's 5.30.2 lets the first advanced factory start sooner. In 17 recorded games Harrow had as many extractors as Q-Uber at 800 s. That also counts unfinished ones, and seven of the 17 were on Annihilator, so how much of it is the version isn't known. From now on both use the same versions.
+- **The speed isn't the reason.** `g1` played 14 games to 800 s on these maps at 5 times normal speed, and 14 at 20 times. At 600 s Harrow has 42 and 44 extractors, and Q-Uber 48 and 50. At 800 s it's 60 and 61 against 72 and 74.
+
+**Series es3: extractors, builders, and power, written before its first game** (2027-01-01). Base `g1` with `tank`, otherwise as es2: seven maps, 16 versions, 112 games to 1,000 s, 8 changes.
+
+| Change | Settings |
+| --- | --- |
+| `more` | `fab_early=8 fab_free=8 fab_max=14`, more land fabbers, from 6, 6, and 10 |
+| `air` | `quiet_air=0 air_fab=3`, fewer air fabbers, from up to 12 and 7 |
+| `bots` | `tank_hands=1`, a new option: no basic bot fabbers while a tank factory stands |
+| `orb` | `orb_lead=1 orb_n=2 orb_mine=12`, two orbital fabbers settle other planets before the transports do, with up to twelve extractors on each |
+| `power` | `grid_e=0.8 pw_first_e=0.8`, advanced power plants while the energy store is under 80%, from 50% |
+| `emer` | as in es2, read together with it |
+| `crew` | `hands2=6`, more advanced fabbers, from 3 |
+| `spare` | `quiet_fab=20`, at most 20 basic fabbers on a quiet home, from 36 |
+
+- **Read:** as es2, the mean of Harrow's metal income at 800 and 980 s, and beside it the standing metal.
+- With 1.5 SE or more above zero a change goes into the base of the whole games, unless what stands falls by 1.5 SE. `emer` is read over both series.
+- **Changed at 05:08 UTC, before any game was finished.** `spare` took the place of `top` (`flag_top=120`), which goes straight into the whole games as a factor: it saves on what protects later, so this screen couldn't have put it into the base anyway. `orb` can't go in by this screen either, because Legion's lost 17% of the score on separate starts in spite of a better economy. The games played before the change were thrown away unread, and the series is called es3b.
+- Each change is also read as Harrow's income minus Q-Uber's, because in es2 `tank` seemed to raise Q-Uber's income as well, which it can't. A change that has 1.5 SE only in Harrow's own income, and less than 0.5 in the difference, is played again.
+- **Why `spare`** (13 recorded games of `x10` and `g1`, basic fabbers, means):
+
+  | From | Harrow's | Of them without a job or walking | At power | At defence | At extractors | Q-Uber's | At extractors |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | 300 s | 22 | 13 | 3.3 | 0.9 | 1.9 | 10 | 1.1 |
+  | 400 s | 32 | 19 | 4.2 | 2.7 | 1.7 | 12 | 1.2 |
+  | 500 s | 40 | 23 | 5.6 | 4.5 | 1.5 | 17 | 1.3 |
+  | 600 s | 47 | 29 | 4.2 | 6.2 | 1.7 | 22 | 1.6 |
+
+  So Harrow's many fabbers don't bring more extractors. They go to power, which they need themselves, and to defence. Against it speak es2's `fabs` and Legion's `hands`, which both lost income with fewer fabbers, but those were fewer from the start.
+- `more`, `air_fab`, `bots`, and `orb` act before the mark can stand, so they count for shared starts too. What goes in of them is tested there as well before it stays.
+
+**The other factions have the same gap** (2027-01-01, `lb15`, the same logged tests, Basilica, Pax, EVAK, and Zaphod, four games each to 800 s):
+
+| From | Legion: metal store over 75% | Energy store under 25% | Bugs: metal store over 75% | Energy store under 25% |
+| --- | --- | --- | --- | --- |
+| 200 s | 0% | 55% | 5% | 58% |
+| 300 s | 40% | 90% | 22% | 78% |
+| 400 s | 40% | 90% | 50% | 55% |
+| 500 s | 50% | 20% | 50% | 55% |
+| 600 s | 50% | 40% | 50% | 75% |
+| 700 s | 40% | 50% | 55% | 25% |
+
+Both earn more metal than Q-Uber until 700 s, and leave part of it unused. So what helps the Exiles here is tried for every faction in the improvement rounds.
+
+**Result of es3b** (112 games, no void, 2027-01-01). Harrow earns 498 metal/s on average at 800 and 980 s, and Q-Uber 723.
+
+| Change | Harrow's income, metal/s | Less Q-Uber's | Standing metal, share | In? |
+| --- | --- | --- | --- | --- |
+| `crew` | +26 (+0.9) | +52 (+1.0) | +12% (+1.3) | no, a factor of the whole games |
+| `emer` | +7 (+0.2), -7 over both series | +13 (+0.3) | +5% (+0.6) | no |
+| `spare` | +6 (+0.2) | +24 (+0.5) | +8% (+0.9) | no |
+| `power` | 0 (0.0) | -19 (-0.4) | -6% (-0.7) | no |
+| `air` | -38 (-1.3) | -7 (-0.1) | -4% (-0.4) | no |
+| `bots` | -61 (-2.1) | -41 (-0.8) | -3% (-0.3) | no |
+| `more` | -65 (-2.2) | -91 (-1.8) | -4% (-0.5) | no |
+| `orb` | -82 (-2.9) | -138 (-2.8) | -15% (-1.6) | no, and no factor either |
+
+- Nothing goes in. Over es2 and es3b one of 15 changes to the economy has helped. More early fabbers hurt, and so do fewer, so these numbers are about right, and the gap isn't in them.
+- The saving in energy from tank fabbers alone doesn't show. Basic fabbers spend about 60% of their time walking, and the air fabbers, which cost the most, are the fastest.
+- By map, Harrow's extractors stop growing where Q-Uber's don't: on Annihilator 37, 42, and 49 at 600, 800, and 980 s against 45, 67, and 80, and on Zaphod 30, 40, and 51 against 39, 66, and 87.
+
+**Series ew1: whole games on separate starts, written before its first game** (2027-01-01). Base: `g1` with `tank`. The seven maps, 16 versions, 112 games, a draw at 2,700 s.
+
+| Change | Settings |
+| --- | --- |
+| `gate` | `gate_ahead=1`, on an engine moon the first factory waits for a teleporter |
+| `rout` | `rout=12`, the large group attacks a landing from 12 waiting fighters on |
+| `orbit` | `sky=30`, up to 30 orbital fighters on a planet where the enemy is in orbit, from 6 |
+| `field` | `umb_rich=45`, up to 45 Umbrellas on a planet from unused metal, from 16 |
+| `hands` | `hands2=6 rich_hands=14`, more advanced fabbers, es3b's `crew` and some more from unused metal |
+| `twin` | `doom_n=2 cata_n=2`, two engines and two Catalysts at once |
+| `top` | `flag_top=120`, fewer land fighters on planets without the enemy, from 250 |
+| `anti` | `anti_step=15 anti_n=8`, more anti-nukes, one for every 15 extractors, from 25, and up to eight, from five |
+
+`orbit` and `hands` keep the old values where the enemy starts on the same planet.
+
+- **Read:** the score decides. 1.5 SE or more above zero goes in, 0.5 to 1.5 is played again from the other seats and read together, and less stays out. The standing metal at 1,000 and 1,800 s is reported beside it.
+- The level of all 112 games is also given by map: the four maps whose engines Harrow can finish, and Gaf, Annihilator, and Demon's Den, where it can't (wrong for Demon's Den, see below, so it's counted with the engine maps). The gate needs 50% over all seven.
+- Added after about 40 games, before any result was looked at by factor: the number of games with two finished engines on the five engine maps is reported beside the score.
+- `gate` and `rout` come from recordings against Queller 5.30.1, so they're factors and not in the base.
+
+**Why four recorded games on Demon's Den had no engine** (2027-01-01; the first heading here said that none is ever finished there, which is wrong, see below). Three recorded games of `g1`, and a fourth with every test logged. The moon with engines there is Hell Raiser, a small planet of lava.
+
+- In the three games six to twelve fabbers stood idle on it for the rest of the game.
+- In the fourth it was one hovering fabber. The entry for an air factory passed all its tests 1,863 times in 400 s, its `CanFindPlaceToBuild` included, and nothing was built. An entry that passes like this keeps the fabber from everything below it. The likely reason is that the fabber can't reach the free places, which the test doesn't ask.
+- An earlier bench, with Legion's larger engine, showed that only some places on this moon have room for one.
+- **Correction** (2027-01-01, 06:24 UTC): of 22 whole headless games of the Exiles on Demon's Den six had a finished engine, and four of those six had two or three. So it depends on where on the moon the fabbers land, and Harrow can win there with engines. Harrow won three of the six, and two of the other 16.
+
+**`g1` on shared starts** (2027-01-01, eight maps of `space`, both seats, whole games with a draw at 3,600 s): 9 won, 7 lost, 56%. `x0` had 59% over the same maps (16 games, draw at 2,700 s), so the changes for separate starts neither help nor hurt here as far as 16 games can tell.
+
+- Both wins on EVAK-TWO and one on EVAK came with a finished engine of Harrow's, at 1,572 to 1,603 s. So engines win on shared starts, too, where a map has them.
+- Of the seven lost games two ended by 1,215 s, and five after 2,000 s. In those five Harrow had one launcher or none until 2,000 s, except on Scarred Sands.
+- At 1,000 s it has 49 extractors against 44.
+- Together with separate starts at about 55% this isn't enough for the gate, which needs 60% over 36 shared and 28 separate starts.
+
+**Engine works before a teleporter** (2027-01-01, one recorded game of `g1` on Piratical). With `doom_pri=1013` the entry for the first factory on an engine moon stands above the one for the moon's teleporter.
+
+- Three times a single landed air fabber began an advanced air factory there, 3,600 metal, and was killed after about 170 s. No army came with it: without a teleporter on the moon none can.
+- At that time 168 to 476 land units stood at home.
+- `gate_ahead=1`, an option from Legion's rounds, holds these factories back until a teleporter stands on that moon. It's a factor of the next whole-game series.
+
+**What stood against Harrow when it lost** (29 lost whole games of `x3`, `x10`, `g1`, and `g2` on separate starts). Three ended by 1,150 s. In the other 26 Q-Uber had 7 launchers, 7 to 8 Omegas, and 9 lasers at the end, medians, and Harrow 1 anti-nuke. Finished Catalysts or engines of Q-Uber stood in 10 of the 29. So most games are lost to what a larger economy pays for from 1,200 s on, and not to one weapon.
+
+**Which builders Harrow makes** (2027-01-01, the first 62 games of es2, means). The Exiles' basic fabbers differ in what they build for their energy:
+
+| Fabber | Metal | Builds, metal/s | Energy/s | Energy for each metal |
+| --- | --- | --- | --- | --- |
+| Tank (hovers) | 175 | 10 | 600 | 60 |
+| Bot | 135 | 6 | 500 | 83 |
+| Air | 300 | 9 | 800 | 89 |
+| Advanced tank | 2,250 | 60 | 2,500 | 42 |
+| Advanced bot | 1,500 | 30 | 1,800 | 60 |
+| A factory at work | 600 | 15 | 675 | 45 |
+
+- At 400 s Harrow has 9 tank, 8 air, and 5 bot fabbers, and Q-Uber 9, 2, and 2. At 600 s it's 16, 13, and 8 against 12, 4, and 6.
+- So over half of Harrow's basic fabbers are of the two kinds that use the most energy, at a time when energy is what it lacks. By 980 s it has made 27 air fabbers for 8,000 metal.
+- `quiet_air=12` brings most of them. Legion's rounds put it in, and Legion's fabbers have other figures.
+
+**The moons in between, in recorded games** (2027-01-01, nine games of `g1` and `g3`, which is `g1` with `tank`, build 124763). When each side first has something on a moon that both want, its teleporter there, and its first land unit:
+
+| Game | Moon | Harrow: lands, teleporter, land unit | Q-Uber: lands, teleporter, land unit | Extractors at 800 s |
+| --- | --- | --- | --- | --- |
+| Zaphod, g3 | the engine moon | 363, 538, 516 s | 363, 374, 549 s | 23 v 11 |
+| Zaphod, g3 | the same | 276, 308, 417 s | 265, 276, 406 s | 0 v 26 |
+| Demon's Den, g1 | moon 2 | 276, 298, 463 s | 364, 701 s, none | 37 v 0 |
+| Piratical, g1 | moon 2 | 381, 403, 554 s | 208, 468, 586 s | 52 v 3 |
+| Pax, g1 | moon 3 | 414, 606, 596 s | 327, 338, 574 s | 0 v 13 |
+| Pax, g1 | moon 4 | 381, 489, 563 s | 197, 219, 511 s | 0 v 38 |
+| Demon's Den, g1 | moon 2 | 243, 330, 396 s | 341, 341, 396 s | 34 v 7 |
+| Demon's Den, g1 | moon 0 | 176, 285, 361 s | 143, 154, 285 s | 25 v 20 |
+
+- The side whose land units are there first gets the moon in six of the eight. In one both came at once, and in one the moon stayed shared.
+- In both games on Zaphod Harrow began an advanced factory, 3,600 metal, on the moon before its teleporter was finished, and no extractor for minutes. In the second game 13 landed units destroyed all of it at 470 s, and 49 land units stood at home.
+- On Annihilator, which has no moon with engines, `g3` had the larger economy in both recorded games: 86 extractors against 61 and against 80 at 1,000 s.
+
+**Is a game in the client like a headless one?** The two kinds had looked different: in 24 recorded games Harrow had 3 extractors more than Q-Uber at 600 s, and in es2 and es3b 10 fewer. The files and both personalities are the same in both (compared by hash). Two other things explain it. Half of the recordings are on Annihilator, and es2 and es3b also count the changes that hurt. The recorded versions themselves, `g1`, `g2`, `g3`, `f1`, and `x10`, in 96 headless games:
+
+| Maps | Headless at 600 s | Headless at 800 s | Recorded at 600 s | Recorded at 800 s |
+| --- | --- | --- | --- | --- |
+| Annihilator | +2 ±4 | -3 ±7 | +3 ±4 | -1 ±6 |
+| Zaphod | 0 ±3 | -7 ±6 | +4 ±7 | +8 ±22 |
+| The other five | -9 ±2 | -15 ±4 | +4 ±4 | +1 ±11 |
+
+Extractors of Harrow minus Q-Uber's. On Annihilator and Zaphod the two agree. On the other five the recordings are 13 better at 600 s, nearly three standard errors, with ten recorded games. So a difference there is possible, and the next recordings are compared the same way.
+
+**From the landing to the teleporter** (2027-01-01, 13 recorded games of `g1`, `g3`, and `g3g`, which is `g3` with `gate_ahead=1`; build 124763). Medians, for planets other than a home:
+
+| | Harrow | Q-Uber |
+| --- | --- | --- |
+| Launcher begun | 175 s | 87 s |
+| First unit on another planet | 286 s | 208 s |
+| From the first fabber on a planet to its teleporter, `g1` and `g3` | 108 s (7 landings) | |
+| The same, `g3g` | 70 s (8 landings) | |
+| The same, all games | | 11 s (18 landings) |
+
+- Q-Uber began 12 of 19 planets with a teleporter, and four with an extractor. Harrow began 1 of 20 with a teleporter.
+- Without `gate_ahead` the first fabber began a factory (8 of 8). With `gate_ahead=1` it began a power plant instead (9 of 12). In the two landings looked at more closely that took the lone fabber 43 and 54 s.
+- The teleporter's entry stands above both. But a new base works out the room for two kinds of building at a time, about every two seconds (Queller docs, "A new base can't build everything at once"). Until it has come to the teleporter, that entry finds no room, and the fabber takes what does have room.
+- This explains only a part of the lost moons. A lone fabber needs about 85 s for the teleporter itself. In the two games above, on Monday Night and Zaphod, the enemy's first land units came 11 and 33 s after the teleporter was begun, and the fabber died with it. Without the plant the teleporter would have been finished at about the time when they came, and the army would still have been at home.
+- So Harrow has to land sooner, too. It lands 78 s after Q-Uber.
+- `gate_ahead=2` is new: on another planet power waits for the teleporter, too, and so does the basic factory of `halley_first`. Extractors don't wait, as one takes 13 s. Planets on which no teleporter is ever built get no basic power or factory with it, so it has to be tested before it goes in.
+
+**Six recorded games with `gate_ahead=2`** (`g5`, 2027-01-01, on Monday Night, Zaphod, and Demon's Den, to 1,100 s). `g5` is `g3` with `gate_ahead=2`, `halley_first=4 halley_hands=8`, and `doom_early=1`, which is new: the further advanced factories for the engines' builders as soon as the first one is finished, before any engine. Four changes at once show how they work, and not what each is worth.
+
+- **The order is right now.** Of 12 landings 4 began with the teleporter, 8 with one extractor, and none with a factory or a power plant. The teleporter was begun 33 s after the landing at the median, against 70 s with `gate_ahead=1`.
+- **Engines.** On three of the six engine moons an engine was begun, at 686, 746, and 881 s. In the six games of `g3g` it was on two, at 790 and 1,024 s. One game isn't the same map as another, so this is no measure.
+- **The side that lands first still gets the planet** in most of these games. On Zaphod Harrow landed 98 s after Q-Uber in one game and lost the moon. On Demon's Den it landed 76 s after it on moon 0 and lost that.
+- **A moon can be lost although Harrow was there first.** In the other game on Zaphod the teleporter stood from about 380 s on, and 19 to 47 land units stood at home. Q-Uber's fabber landed at 384 s and its first four land units came at 482 s. Harrow's army got no order to cross until then, and the teleporter fell at about 520 s. Land units cross only to a planet with an open request for them, and a finished teleporter of its own keeps that request closed until the known enemy there is strong enough (Queller docs, "TeleportLandToPlanet"). So a moon needs something of its own that holds until the army comes.
+- **On Hell Raiser the two fabbers stood idle for 400 s.** At their landing place no site for a teleporter has room with the usual clearance. `gate_fits=N` is new: N more clearances for it.
+- At 800 s Harrow has 22 extractors fewer than Q-Uber in the 12 games of `g3g` and `g5`, plus or minus 5, and at 400 s as many.
+
+**Where the gap in income comes from** (2027-01-01, the first 60 whole games of ew1, metal a second by source, means of all versions):
+
+| Time | Harrow | Basic extractors | Advanced | Q-Uber | Basic | Advanced | Built by its orbital fabbers |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 400 s | 161 | 161 | 0 | 149 | 116 | 0 | 30 |
+| 600 s | 323 | 306 | 12 | 344 | 249 | 27 | 65 |
+| 800 s | 483 | 403 | 74 | 584 | 399 | 91 | 91 |
+| 1,000 s | 590 | 459 | 127 | 802 | 513 | 170 | 115 |
+| 1,200 s | 674 | 468 | 200 | 1,069 | 610 | 295 | 157 |
+| 1,500 s | 845 | 491 | 352 | 1,491 | 747 | 500 | 215 |
+
+- Up to 600 s the two are even. From 800 s on Harrow's basic extractors stop growing, because its own home is full and the other planets are Q-Uber's. Q-Uber's grow on.
+- Harrow's land army is as large as Q-Uber's at 800 s (16,200 against 18,100 metal) and 1,000 s (27,300 against 31,100), and most of it stands at home.
+- So the planets in between decide the economy, and the time of the landing decides who gets them.
+
+**The Exiles' launcher is late by a setting of Legion's.** `pad_soon=9 pad_sf=3`, a launcher only from nine extractors and three factories on, came into the Exiles' base with the other changes of Legion's series. It was never tested for the Exiles alone.
+
+**The launcher's time, against an idle enemy** (2027-01-01). Zaphod, Monday Night, Pax, and Piratical, from both seats, 330 s. Base: `g3` with `gate_ahead=2`. Medians of the finished launcher, the first transport, and the extractors at 200 and 300 s. Differences below about 30 s aren't resolved with 6 to 8 games each.
+
+| Launcher from | Priority | Helpers wanted | Launcher | Transport | Extractors |
+| --- | --- | --- | --- | --- | --- |
+| 9 extractors, 3 factories (Legion's setting) | 871 | 0 | 189 s | 202 s | 9, 14 |
+| 9, 3 | 995 | 3 | 183 s | 180 s | 8, 14 |
+| 6, 2 | 871 | 0 | 165 s | 174 s | 10, 16 |
+| 6, 2 | 995 | 0 | 226 s | 236 s | 8, 15 |
+| 6, 2 | 995 | 3 | 200 s | 210 s | 9, 13 |
+| 4, 1 | 871 | 0 | 164 s | 178 s | 9, 13 |
+| 4, 1 | 934 | 0 | 186 s | 196 s | 10, 18 |
+| 4, 3 | 995 | 3 | 160 s | 179 s | 8, 12 |
+| 4, 2 | 995 | 0 | 135 s | 145 s | 7, 11 |
+| 2, 1 | 995 | 0 | 110 s | 110 s | 6, 10 |
+
+- A launcher before about 160 s costs extractors. Asking for helpers doesn't bring it forward.
+- **2 extractors and 1 factory is too early.** In a recorded game against Q-Uber on Zaphod it was begun at 77 s, and the first fabber began a teleporter on the next planet at 188 s. The home teleporter came at 99 s, as soon as the launcher stood. Both, with four transports, took the metal of the first two minutes: 6 extractors at 276 s against 11. So the home teleporter should wait for the one on the other planet (`gate_any=1`).
+
+**The home teleporter second** (2027-01-01). The same bench to 480 s with `gate_any=1`, where the home teleporter waits until one is begun on another planet. Medians over the four maps, both seats.
+
+| Launcher from | Priority | Launcher | First and second teleporter | Extractors at 200, 300, 400, 470 s | Metal/s then |
+| --- | --- | --- | --- | --- | --- |
+| 9 extractors, 3 factories | 871 | 174 s | 347, 386 s | 10, 16, 24, 32 | 50, 80, 120, 160 |
+| 6, 2 | 871 | 173 s | 326, 424 s | 10, 16, 26, 34 | 50, 82, 130, 172 |
+| 4, 1 | 871 | 150 s | 340, 405 s | 8, 16, 24, 26 | 42, 78, 120, 132 |
+| 4, 1 | 995 | 154 s | 354, 381 s | 8, 12, 22, 30 | 38, 62, 110, 150 |
+
+- An earlier launcher doesn't bring the first teleporter forward, and it costs extractors. The first transport has to be built, loaded, and flown in any case.
+- Six extractors and two factories are at least as good as nine and three, so that is what the next series tests.
+
+**Hell Raiser takes no teleporter at the usual clearance, and a hovering fabber often can't build there** (2027-01-01). One fabber put by the script at each of 12 places of the moon at 40 s, against an idle enemy, 200 s, four clearances in the list (`gate_fits=3`).
+
+| Fabber | Teleporter finished by 200 s | `CanFindPlaceToBuild` passed hundreds of times and nothing was built | Other |
+| --- | --- | --- | --- |
+| Flying | 5 of 12 | 0 | 6 where it passed once, so probably still at work, 1 without room |
+| Hovering | 3 of 12 | 8 | 1 without room |
+
+- With a `buffer` of 4, the only one until now, there was no room at any place. With 2 there was room for 22 of the 24.
+- At eight places the test passed for the hovering fabber at every check, and the AI gave it nothing else to do. Three places, all of them 600 from the first, worked.
+- So the list of clearances is now 4, 2, 1, 0, and `gate_fits=1` adds the 2.
+- In the recordings Q-Uber's hovering fabbers stood idle there too.
+
+**The army that stays at home while the next planet is lost** (2027-01-01). Headless games of `g3` with `gate_ahead=2` against Q-Uber to 900 s, with every answer about land requests logged (`probe=1`), one game on each map:
+
+| Version | Zaphod | Monday Night | Pax |
+| --- | --- | --- | --- |
+| with three gun towers at the teleporter | teleporter on Beta at 424 s, lost at 563 s, never more than one fighter there | Bacon held from 560 s, Hotshot and Money Ball lost with their teleporters standing for 150 s and 60 s | Petram and Imperator held, with no more than 4 extractors |
+| with a radar there (`gate_eye=1`), the home teleporter second | on Beta at 480 s, lost at 673 s, no fighter there, 40 or more at home | Bacon and Money Ball held, 32 extractors on Money Ball | Imperator held, 10 fighters and 24 extractors |
+| and `cross_off=8` | Beta held to the end, 40 fighters and 24 extractors | Bacon held, Money Ball lost at 696 s | Imperator held, 40 fighters and 32 extractors |
+
+On Piratical all three versions still had their base on Clew and the one on Port Royal at 900 s.
+
+- In the recorded game on Zaphod before these, the base on Beta fell at 700 s to about 50 land units. Harrow had about 130 at home then, and a teleporter at both ends.
+- `Crossing Now` wants 1.5 fighters at home for each extractor, so 36 to 48 of them. `Crossing` wants a home planet with no enemy on the ground, and one landed fabber is an enemy on the ground.
+- `cross_off=8` sends groups of eight from a home with walls, unless an enemy army is near the base. Legion's series had it at +0.9% and it went out, because few planets asked for units there. With a radar at the teleporter they ask as soon as the enemy lands.
+- The home teleporter was finished at 333 to 372 s, and as late as 500 s when it waits for the other one. Nobody can cross before.
+
+**What tells the winner early** (76 whole games of ew1, 10 won and 61 lost): the chance that a won game has the larger value than a lost one.
+
+| At | Income | Standing metal | Land army |
+| --- | --- | --- | --- |
+| 700 s | 0.91 | 0.80 | 0.84 |
+| 900 s | 0.93 | 0.86 | 0.78 |
+
+**Series es4: the first 900 s on separate starts, written before its first game** (2027-01-01). Base: `g1` with `tank`, as in ew1. The seven maps, 16 versions, 112 games, each stopped at 910 s.
+
+| Change | Settings |
+| --- | --- |
+| `gate` | `gate_ahead=2 gate_fits=1`, on another planet the teleporter before everything else, with a second clearance |
+| `any` | `gate_any=1`, the home teleporter once one is begun elsewhere, and not as soon as the launcher stands |
+| `eye` | `gate_eye=1`, a radar beside the first teleporter |
+| `off` | `cross_off=8`, groups of eight leave a home where the enemy doesn't live |
+| `guns` | `gate_guns=3`, three small gun towers beside the first teleporter |
+| `pad` | `pad_soon=6 pad_sf=2`, the launcher from six extractors and two factories on, from nine and three |
+| `first` | `halley_first=4 halley_hands=8`, on a moon with engines a basic factory and four fabbers before the advanced factory |
+| `land` | `ferry_land=0`, only flying fabbers in the first transports |
+
+- **Read:** the lead in income, ln(Harrow's / Q-Uber's), the mean at 800 and 900 s. 1.5 SE or more above zero goes into the base of the next whole games, 0.5 to 1.5 becomes a factor there, and less stays out. A change that costs 1.5 SE or more of the standing metal doesn't go into the base.
+- This screen can't show more wins. Whole games decide.
+- `gate`, `any`, `off`, and `pad` act before the mark of a shared start can stand, so what goes in has to pass on shared starts too.
+
+**Result of ew1** (112 whole games, 2027-01-01; those that were void for lack of memory were played again): Harrow has 18 of 112 points, **16%**.
+
+| Change | Score | Standing metal at 1,000 and 1,800 s | In? |
+| --- | --- | --- | --- |
+| `twin` | +5% ±6 | +0.02 ±0.12 | no, played again from the other seats |
+| `rout` | +4% ±6 | +0.10 | no, played again from the other seats |
+| `orbit` | +2% ±6 | +0.08 | no |
+| `hands` | -2% ±6 | +0.14 | no |
+| `top` | -2% ±6 | -0.10 | no |
+| `gate` | -4% ±6 | +0.06 | no |
+| `field` | -4% ±6 | -0.07 | no |
+| `anti` | -4% ±6 | -0.01 | no |
+
+By map: Piratical 4 of 16, Demon's Den 3.5, Annihilator and Pax 3, Zaphod 2.5, Gaf and Monday Night 1. So no map stands out, and the maps with engines (18%) are hardly better than the two without (13%).
+
+- **Two engines or Catalysts:** 11 of the 56 games with `twin` had two finished, and 10 of the 56 without. They brought 7.5 and 3 points.
+- Q-Uber finished an engine of its own in 20 of the 80 games on the five engine maps, and Harrow lost 16 of those.
+- `g1`'s 55% in ten games was luck.
+
+**Result of es4** (112 games to 900 s, none void, 2027-01-01): the chance that the sides' standing metal gave Harrow at ten minutes is 42%, as before.
+
+| Change | Income at 800 and 900 s | Standing metal | Next |
+| --- | --- | --- | --- |
+| `off` | +0.15 ±0.08 (1.8 SE) | +0.08 ±0.08 | into the base of the next whole games |
+| `any` | +0.05 ±0.08 (0.6 SE) | +0.01 ±0.08 | a factor there |
+| `first` | +0.01 ±0.08 | +0.01 | out |
+| `pad` | 0.00 ±0.08 | -0.06 | out |
+| `eye` | -0.08 ±0.08 | +0.02 | out |
+| `guns` | -0.08 ±0.08 | -0.07 | out |
+| `land` | -0.09 ±0.08 | -0.06 | out, the transports stay as they are |
+| `gate` | -0.16 ±0.08 (-1.9 SE) | -0.06 | out |
+
+- `off` is the change that had shown the same in the games with a land request: groups of eight leave a home that nobody attacks, instead of waiting for twenty.
+- `gate` is the surprise. The teleporter before everything else on the next planet looked right in the recordings, and it costs 79 metal a second at 800 s (420 and 498). The teleporters do stand earlier (2.0 and 1.4 at 500 s), but the factories there wait: 5.8 and 7.2 at 500 s, with 15 and 21 basic fabbers, and at 800 s 42 basic extractors instead of 56.
+- With eight changes, one is expected to pass 1.8 SE by luck in about one series of four. `off` had shown up before in other games, which is why it counts for more than that.
+
+**What the gate needs.** It asks for 60% over 64 games, 36 on shared starts and 28 on separate ones. Shared starts stand at 56 to 59%. With that, separate starts have to bring about 17.5 of 28, which is 62%, and not only the 50% that the gate names for them.
+
+**The limit for the Exiles on Orbital maps, set before gr1, es4, and the next whole-game series have a result** (2027-01-01): these three are the last ones from this base. If the best combination of their changes stays below 40% on separate starts in whole games, by the sum of the effects and by its own games, the Exiles are parked as Legion is, and the improvement rounds begin with what was learned.
+
+**How fast both sides grow when nobody stops them** (2027-01-01). A new bench: the seven maps with separate starts, an idle enemy behind 54 gun towers and 14 anti-air towers that the script puts round its Commander, one seat, 900 s. Without the towers Harrow's army landed and won at 623 to 1,209 s, before any engine was begun. `g1` with `tank` and Q-Uber, 7 games each, one for each map:
+
+| At | Harrow: metal/s | Q-Uber: metal/s | Extractors, basic and advanced | Advanced fabbers |
+| --- | --- | --- | --- | --- |
+| 200 s | 55 | 44 | 11, 0 / 9, 0 | 0 / 0 |
+| 400 s | 130 | 144 | 26, 0 / 26, 0 | 0 / 0 |
+| 600 s | 269 | 384 | 52, 1 / 57, 5 | 1 / 4 |
+| 800 s | 476 | 730 (6 games) | 78, 6 / 101, 14 | 5 / 9 |
+
+Metal that Harrow has put into each kind of thing by 600 and 800 s, in thousands: land army 8 and 25, Umbrellas 6 and 10, basic fabbers 10 and 15, land and air factories 6 and 10, advanced factories 4 and 7, advanced fabbers 3 and 10, advanced extractors 1 and 8, power 14 and 25.
+
+- Harrow's income at 400 s is nearly as large as Q-Uber's, and then it spends on an army, Umbrellas, and fabbers that nothing asks for. An advanced extractor costs 1,300 metal and pays that back in 130 s.
+- It can't show what the army and the Umbrellas are worth against an enemy. Two things make it useful all the same: games take 80 s, and their spread is small.
+
+**The same bench for the released factions** (2027-01-01): release 1.2.0 and Q-Uber of each faction, against an idle enemy behind 54 laser towers and 14 anti-air towers of the base game, the same seven maps, one seat, 42 games, 900 s. Metal a second, Harrow / Q-Uber:
+
+| At | MLA | Legion | Bugs | Exiles (`g1` with `tank`) |
+| --- | --- | --- | --- | --- |
+| 300 s | 133 / 104 | 121 / 96 | 133 / 98 | 97 / 88 |
+| 400 s | 212 / 166 | 163 / 165 | 209 / 145 | 130 / 144 |
+| 500 s | 301 / 260 | 235 / 283 | 305 / 212 | 189 / 243 |
+| 600 s | 386 / 406 | 357 / 439 | 432 / 350 | 269 / 384 |
+| 700 s | 511 / 617 | 500 / 641 | 559 / 488 | 359 / 560 |
+| 800 s | 674 / 819 | 630 / 800 | 704 / 662 | 476 / 730 |
+| 890 s | 831 / 998 | 744 / 960 | 815 / 846 | 596 / 849 |
+
+What stands at 800 s, Harrow / Q-Uber:
+
+| | MLA | Legion | Bugs |
+| --- | --- | --- | --- |
+| Extractors, basic | 83 / 83 | 88 / 79 | 99 / 84 |
+| Extractors, advanced | 5 / 15 | 1 / 17 | 0 / 5 |
+| Advanced fabbers | 3 / 8 | 0 / 9 | 1 / 5 |
+| Metal put into land armies so far | 36,000 / 23,000 | 82,000 / 18,000 | 96,000 / 31,000 |
+
+- With every faction Harrow opens faster, has as many basic extractors, and then falls behind because its advanced fabbers and extractors come late or not at all. Legion is level at 400 s and behind after that, as the Exiles are.
+- Harrow's order follows the faction's results: the Bugs, the strongest against Q-Uber, are behind last, and the Exiles and Legion, which fail on Orbital maps, first.
+- This is no proof that an earlier advanced economy wins. Legion's `tech` raised its income in the screen and not its score. It shows where an improvement round has something to try, on maps where the enemy can't come by land.
+
+**Screen gr1: growth without an enemy, written before its first game** (2027-01-01). Base `g1` with `tank`, the seven maps, 32 versions, 224 games to 810 s, 16 changes.
+
+| Change | Settings |
+| --- | --- |
+| `push` | `adv_push=6`, a new option: until the first advanced factory stands, six fabbers help with it, whatever the energy store holds |
+| `early` | `adv_mex=22`, the first advanced factory from 22 extractors on, from 34 |
+| `army` | `rest_bank=0.9 rest_mex=0.3`, a smaller army at a quiet home, and more only when the metal store is nearly full |
+| `umb` | `fort_umb=4 umb_rich=4`, four Umbrellas, from 14 and 16 |
+| `fabs` | `fab_max=6 quiet_fab=24`, fewer basic fabbers, from 10 and 36 |
+| `air` | `quiet_air=4 air_fab=4`, fewer air fabbers, from 12 and 7 |
+| `hands` | `hands2=8`, more advanced fabbers, from 3 |
+| `deep` | `deep_first=40 deep_first_n=8 deep_n=10`, advanced extractors before nearly everything else, eight at once |
+| `more` | `adv_metal=0.05 adv_per=0.2`, more advanced factories |
+| `orb` | `orb_lead=2 orb_mine=6 orb_n=2`, two orbital fabbers after the first transport |
+| `plant` | `orb_plant=1 spot_ways=1`, geothermal plants, and a spot test for each way of moving |
+| `gate` | `gate_ahead=2 gate_fits=1`, as in es4 |
+| `any` | `gate_any=1`, as in es4 |
+| `pad` | `pad_soon=6 pad_sf=2`, as in es4 |
+| `emer` | `pw_em_n=6 pw_pri=875`, as in es2 |
+| `guard` | `guard_all=90 anti_step=60`, anti-nukes from twice as many extractors on |
+
+- **Read:** Harrow's income from extractors, the mean at 700 and 800 s, on a logarithmic scale. A change with 2 standard errors or more above zero goes into one package, `grow`. That package is one factor of the next whole-game series. Nothing goes into the base from this bench.
+- es2 and es3b found next to nothing in the economy against Q-Uber, with standard errors of 6% of the income. This bench should have 3 to 4%.
+
+**Result of gr1** (224 games, none void, 2027-01-01): no change reaches 2 standard errors, so `grow` is empty and ew2 has no factor from this bench.
+
+| Change | Income from extractors, 700 and 800 s (±4.2%) | Basic / advanced extractors at 800 s, without and with | What it did |
+| --- | --- | --- | --- |
+| `plant` | +6.5% (1.5 SE) | 73, 9 / 77, 11 | |
+| `umb` | +5.0% | 74, 9 / 76, 11 | |
+| `fabs` | +5.0% | 74, 10 / 76, 10 | 44 basic fabbers and 35 |
+| `army` | +3.8% | 75, 10 / 75, 11 | 115 fighters and 101: a small cut only |
+| `more` | +2.3% | 74, 10 / 76, 11 | |
+| `air` | +2.2% | 74, 10 / 76, 10 | |
+| `any` | +1.2% | 74, 10 / 76, 10 | |
+| `orb` | +0.8% | 77, 9 / 73, 11 | |
+| `emer` | +0.1% | 76, 10 / 74, 11 | |
+| `early` | -0.4% | 75, 11 / 75, 10 | nothing: the first advanced factory stands at 487 s without it and 512 s with it |
+| `pad` | -1.3% | 75, 10 / 75, 10 | |
+| `deep` | -2.6% | 76, 10 / 74, 11 | |
+| `guard` | -2.7% | 75, 10 / 75, 10 | |
+| `push` | -3.1% | 78, 9 / 72, 12 | the first advanced factory at 459 s, from 543 |
+| `hands` | -3.7% | 77, 10 / 73, 11 | |
+| `gate` | -6.1% (-1.5 SE) | 80, 10 / 70, 11 | as in es4 |
+
+- **How it was read.** The tool's own figure, the lead over the other side, is no use here. It's held within ±1.5, and against an enemy without extractors it stands at 1.5 in nearly every game. So the rule's measure, Harrow's income from extractors, was worked out from the samples, with the map and the seat taken out. With the geothermal plants counted too, `plant` has 1.99 SE, which is below the line as well.
+- **`early` tested nothing.** At a quiet home the first advanced factory may begin from 12 extractors on (`quiet_adv`), so `adv_mex` has no say there. What holds it back is the test `HaveEcoForAdvanced`, or what is ahead of it in the queue.
+- **`push` is the real test of an earlier advanced factory:** it came 84 s sooner, and by 800 s it had brought three advanced extractors more and six basic ones fewer. The income was the same.
+- So the economy can't be moved by these settings one at a time. Each one shifts metal from one kind of growth to another.
+
+**Series ew2: the last whole games for the Exiles on separate starts, written before its first game** (2027-01-01). Base: `g1` with `tank`, and `cross_off=8` from es4. The seven maps, both seats, 8 versions, 112 games, a draw at 2,700 s.
+
+| Change | Settings |
+| --- | --- |
+| `any` | `gate_any=1`, the home teleporter once one is begun elsewhere (es4: 0.6 SE of income) |
+| `twin` | `doom_n=2 cata_n=2`, two engines or Catalysts at once (ew1: +5% ±6) |
+| `rout` | `rout=12`, as in ew1 (+4% ±6) |
+
+- **Read, for each change:** `twin` and `rout` by ew1 and ew2 together, each series weighted by its precision, and `any` by ew2 alone. 1.5 SE or more of the score goes in, and everything else stays out. There's no further round for what is undecided.
+- **Read, for the limit:**
+  1. The sum: what the base has in ew2 without any change, plus the effects that passed. Effects that didn't pass don't count, because the largest of several uncertain ones is mostly luck. Below 40% the Exiles are parked, and no more games are played.
+  2. At 40% or more, that combination plays 28 fresh games, the seven maps twice from both seats. It needs 11.5 of 28 (41%). Its games in ew2 don't count for that, because it was chosen by them.
+  3. Both have to hold. Then `off` and what else passed go to shared starts, before anything is frozen.
+- **What to expect:** ew1 had 16%. `twin` and `rout` would bring that to 25% if both are as good as they looked, and es4 and gr1 have measured income, not wins. So the likely result is that the Exiles are parked.
+
+**Openings that stop growing** (2027-01-01). About 1 in 100 of Harrow's whole games has seven extractors or fewer at 300 s, and most of those are on Monday Night and Zaphod. 32 openings of `g7` on Monday Night, 400 s long, against an enemy that does nothing, with probe entries in the log, show the same cause as the pauses on Zaphod ([G73](documentation-gaps.md)):
+
+| What Harrow's bases on the home planet had | Time in the log | New bases there |
+| --- | --- | --- |
+| An empty metal spot | 442 s | 488 |
+| No empty metal spot, but an empty energy spot | 213 s | 1 |
+
+- 14 of the 32 openings got into the second state, soon after the first orbital launcher, and most stayed in it. Eight of them had 8 to 16 extractors at 300 s and the same number, or one more, at 395 s. The others grew by about half in that time.
+- In gr1 `plant` was worth +6.5% (1.5 standard errors) over seven maps. Only some home planets have such a spot, so a series on those maps is the right test.
+
+**Series pl1, written before its first game** (2027-01-01). Three versions, the maps Monday Night, Zaphod, Annihilator, and Piratical, both seats, six games each, 144 games to 700 s against the idle enemy behind towers:
+
+| Version | Settings |
+| --- | --- |
+| `g7` | the base |
+| `p1` | `orb_plant=1 orb_plant_lo=2`, an orbital fabber that builds the plant, with two helpers or more |
+| `p2` | `orb_plant=1 orb_plant_lo=0`, the same without a fewest number of helpers. The Exiles' basic fabbers can't help with the plant, and by [G75](documentation-gaps.md) a minimum holds them back |
+
+- **Read:** Harrow's metal income from extractors and plants on a logarithmic scale, the mean at 400, 550, and 700 s, with the map and the seat taken out.
+- **In:** the better of `p1` and `p2`, if it has 2 standard errors or more over `g7`. It goes into the version after the one that plays Absurd now, and that version is checked again like any other.
+
+**pl1: not in** (all 144 games counted). `p2` has +8.6% ±7.4, 1.2 standard errors, and `p1` +0.3% ±7.4. In metal/s, the mean at the three times:
+
+| Map | `g7` | `p1` | `p2` |
+| --- | --- | --- | --- |
+| Annihilator | 186 | 240 | 242 |
+| Zaphod | 165 | 169 | 198 |
+| Piratical | 219 | 195 | 213 |
+| Monday Night | 192 | 165 | 179 |
+
+The plant seems to pay on Annihilator, and not on Monday Night, where most of the stalled openings are. So one orbital fabber that comes after the launcher isn't the answer to those. `p2` stays an option for the next round against Q-Uber, where a longer series can tell.
+
+Until PR #40 `orb_plant_lo` was 2 where it isn't given, also in `x9`, `x10`, `es1`, and `gr1`. One orbital fabber can't have two helpers, so those games can have measured the plants too low. It's 0 now.
+
+**The MLA's home planet stops, too, later on** (2027-01-01). Any fabber of the base game can build the geothermal plant, and Harrow has an entry for it, from six extractors on. But its priority is below extractors, power, and factories. One logged growth game on Annihilator (`pg1`, the idle enemy behind towers, stopped at about 800 s to free memory): from 450 s on the only empty spot at home was an energy spot for about two thirds of the time. In that state Harrow founded 3 bases in 28 s of the log's time, and before it 34 in 50 s.
+
+`geo_open=934` adds an entry just above the extractors for a base without a free metal spot. A series on the growth bench decides about it.
+
+**Series gm1, written before its first game** (2027-01-01). `g7` and `mo1` (the same with `geo_open=934`), MLA, the seven Orbital maps with separate starts, both seats, four games each, 112 games to 810 s against the idle enemy behind towers.
+
+- **Read:** Harrow's metal income from extractors and plants on a logarithmic scale, the mean at 600, 700, and 800 s, with the map and the seat taken out.
+- **In:** 2 standard errors or more over `g7`. Between 1 and 2, the series is played once more, and both halves together need 2. Below 1 it's out.
+- If it goes in, it becomes part of the MLA's next version. The released one stays as it is until that version has passed its own games.
+
+**Result: played once more.** All 112 games count. `mo1` has +6.9% ±5.6 more metal income than `g7`, 1.2 standard errors. From extractors alone it's +7.6% ±6.6. The mean income of the two in metal per second:
+
+| Map | `g7` | `mo1` |
+| --- | --- | --- |
+| Annihilator System | 563 | 545 |
+| Demon's Den System | 690 | 694 |
+| Gaf System | 656 | 699 |
+| Monday Night System | 630 | 632 |
+| Pax | 577 | 568 |
+| Piratical System | 459 | 522 |
+| Zaphod System | 420 | 582 |
+
+Most of the difference is on Zaphod, and four of the seven maps show almost none. The second half (`gm2`, the same 112 games again) waits until the counted games are over, because both need the computer's memory.
+
+### The Exiles against Absurd
+
+Under the rules of 2027-01-01 the Exiles can be released against Absurd alone, so that target comes first. `ew2` against Q-Uber is paused after 50 valid games of its 112. Nobody has read it, and it goes on later by its own rule.
+
+**The check before the counted series, written when 4 of its first 32 games had ended (2 wins, 2 losses).** The version is `g7`: `g1` with `tank` and `cross_off=8`, the base of `ew2`. It plays development maps, both seats, both sides Exiles, to 60 minutes:
+
+| Type | Maps | Games |
+| --- | --- | --- |
+| Orbital | the 16 maps of `space` and `space2` | 32 |
+| Hybrid | `hybrid12` | 24 |
+| Land | `land24` | 48 |
+
+- **Go on** if the three types average 65% or more and none is below 55%. Then the version is frozen and tagged, and plays the 60 games of step 1. At those scores it would pass more often than not, and a series can be played only once for each version.
+- **Otherwise** the weakest type gets improved first, and a changed version is checked again.
+
+**The check is passed** (2027-01-01, build 124763, five Orbital games stopped for memory and played again):
+
+| Type | Won-lost-drawn | Score |
+| --- | --- | --- |
+| Orbital | 23-6-3 over 32 | 77% |
+| Hybrid | 22-2 over 24 | 92% |
+| Land | 42-4-2 over 48 | 90% |
+
+In the 14 Orbital games with separate starts it's 8-3-3, 68%. The losses are on Annihilator (2), Zaphod, EVAK, Styx, and Duelist System, and two of the three draws are on Gaf.
+
+**Version lbe1 is the one that is frozen**, not `g7`. Its Exiles have every entry of `g7`. Its MLA, Legion, and Bugs are the ones of release 1.2.0 (`lb8`) again, where `g7` had the settings that Legion got in `lb15`, and "Crossing Rest" for the Bugs too. The only differences that are left between those three and `lb8` are in unit filters that none of their units meets: planet engines, which only the Exiles build, and the Meerkat.
+
+- Legion's settings of `lb15` were no better in counted Orbital games (45% and 55%) than `lb8`'s (50% and 52%). They come back with Legion's own next round, and are at the tag `lb15`: `sting=4 adv_lo=5 army_top=1200 ferry_won=3 won_top=300 cross_in=1 cross_rest=12 beach=3`.
+- **Known, and left for the next version:** the anti-nuke that guards the Exiles' planet engines has a lower priority than the engine. So it waits while an engine has fewer than eight helpers, and one missile can destroy the engines that stand.
+- So this release changes nothing for the three factions, and their re-checks only ask what the new build did. A target that fails falls back by the rule, and the release doesn't wait for it.
+
+**Before its counted series: the second half of the Orbital games.** The conditions of 2026-12-30 ask for 64 Orbital games before the counted series of any faction, 60% or more, and 50% with separate starts. `lbe1` plays all 64: the 16 maps from both seats, twice. That needs 38.5 points, and 14 of the 28 with separate starts. If either is missed, no counted series is played with this version.
+
+**Changed at 13:53 UTC, when 12 of these games had ended with 10 points.** The plan had been to count `g7`'s 32 games too, because the Exiles' entries are the same. But those games were the reason to freeze this version, and the conditions ask for a fresh run. With them `lbe1` would have needed only 14 of its own 32 points. A review of PR #40 found this.
+
+**What follows it, written before its first game.** All of it is `lbe1` on build 124763, against Queller v5.30.2 and the base game with AI Bugfixes 3.1.4. The faction mods are Legion 1.35.2, Bugs 1.41, and Exiles 0.8.6, compared file by file with what Community Mods has.
+
+1. The counted series of the Exiles against Absurd, step 1: 60 games, 60% overall and 50% on each map type.
+2. The re-checks of the six targets of release 1.2.0, 60 games each, because the build changed: MLA step 4 against Absurd and step 2 against Q-Uber, the Bugs step 4 and step 3, and Legion step 1 against both.
+
+If the Exiles don't pass, the re-checks are played all the same. They stand for the next version too, as long as it leaves the entries of those factions as they are.
 
 ## Settings of the recent versions
 

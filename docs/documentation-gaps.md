@@ -591,7 +591,7 @@ Q-Uber, with a cap of 3,000 by `tier-inventory.md`, stops the same way: 25 of it
 - The same day in whole games as Legion against Q-Uber: of six orbital fabbers that took the task within 2.4 s, none left. A second fabber also hangs when the first one goes to a third planet.
 - `PlanetWithoutPresence` stays true the whole time, as an orbital fabber never counts for it. So the test that the entries use doesn't prevent it. `PlanetOrGasGiantWithoutPresence` does, because an orbital fabber holds a planet for that one: the trip of Legion's titan asks for it (`v/lb16f` and later).
 - `PlanetWithoutPresence` turns false when one of our **transports with a land fabber** is on its way to the planet or hangs over it (G54). In whole games that shut the enemy's planet for the orbital fabber in 99% of the checks, up to 1.93 million times in one game, and it never left.
-- Not known: why. The first one's trip founds a base on the other planet, and that base is what's different for the next one.
+- **Answered since** (Queller AI's `ai-engine.md`, "Which planet, and which test fits which task", read 2027-01-01): the task leaves out a planet that an orbital fabber holds or flies to, and `PlanetWithoutPresence` doesn't. So the entry passes, the task finds no planet, and a fabber whose move finds none isn't given anything else to do.
 - What it means for an author: send one orbital fabber at a time, and test `SafePlanetOrGasGiantWithoutPresence` or `UnitCountInCelestialTransit` for it.
 
 ### G63. Extractors from an orbital fabber give orbital attacks their land rally point
@@ -679,3 +679,30 @@ Q-Uber, with a cap of 3,000 by `tier-inventory.md`, stops the same way: 25 of it
 - Docs: neither a transport nor an orbital fabber lands within a base radius of a known weapon against orbit. What that does on a whole planet isn't there.
 - Counted on 2026-12-31 in 14 recorded games: of 266 teleporters that a side began on the other's home, 248 were more than 350 from the nearest Umbrella, 7 were nearer, and 11 came before there was one. 350 is the reach of Legion's Umbrella.
 - 12 Umbrellas that stand 200 apart would reach over about 80% of a home planet with a radius of 500, and 16 over 85 to 89%. In four recorded games with 35 to 49 of them, 41 to 71% was the most, because other items build theirs side by side.
+
+### G73. An energy spot that only an orbital fabber can use stops new bases
+
+- Docs: the AI founds a new base only when no usable base has at least half of its kept spots free, metal and energy spots counted together, and an army that can't build the geothermal plant doesn't count energy spots. What makes an army one that can isn't said.
+- Seen on 2027-01-01 in three games with probe entries, build 124763, the Exiles on Zaphod: from the moment their first orbital launcher was finished, at 145, 205, and 402 s, `BaseHasEmptyEnergySpot` was true at one base, and no base was founded on that planet any more. The launcher makes the base game's orbital fabber, which can build the plant. None of the Exiles' own fabbers can.
+- Counted on 2027-01-01 in 32 openings of 400 s on Monday Night, the Exiles against an enemy that does nothing, with the same probes. While a base on the home planet had an empty metal spot, 488 bases were founded in 442 s of the log's time. While the only empty spot was an energy spot, 1 was founded in 213 s. `UnableToExpand` stays false in that state, so no entry can test for it that way.
+- So entries for a faction like that need one that builds the plant with an orbital fabber, and one that makes the fabber. With both, the pause between new bases was over 200 s in 1 of 14 whole games, from 2 to 4 of 7 in four versions without (testing.md, "The Exiles on Orbital maps").
+
+### G74. Who asked first about a free metal spot
+
+- Docs: a shared answer to `CanFindMetalSpotToBuildBasic` is reported, and not tested.
+- Still not tested on its own. `spot_ways` writes an entry for each way of moving, each with its own `value0` in the test, so that no answer can be shared. In eight games to 1,000 s it changed nothing that stands out from chance (2027-01-01). A probe with a walking and a flying fabber at one base with a spot under water would settle it.
+
+### G75. A minimum of helpers stops the Exiles' basic fabbers too (confirmed 2027-01-01)
+
+- Docs: while a build has fewer helpers than its `min_num_assisters`, the other fabbers on the planet that could help skip every item of its priority or below, and one that has no way to the build is held back as well. They name combat fabbers as the ones whose build arm sets `can_only_assist_with_buildable_items`.
+- The basic fabbers of the Exiles have that build arm too (`t_build_arm`, version in use on 2027-01-01). Nothing says whether a fabber that can't help because of it is held back.
+- Seen on 2027-01-01 in two recorded games on Annihilator, build 124763: with a Catalyst under construction, whose entry has a minimum of 12, the jobs that basic fabbers on that planet began fell from 24 and 20 a minute to 1 and 4, for five to seven minutes, and 7 to 9% of them had a job, from 35 to 37%.
+- The counter-test: in two recorded games of a version without the minimum 37% and 21% of them had a job while the Catalyst was under construction, from 37% and 32% before. So a fabber that can't help because of its build arm is held back.
+- Ordered by hand in a sandbox (124763): an advanced bot fabber of the Exiles began an anti-nuke, which their basic fabbers can't build. One of those stood as near to it as a basic bot fabber of the base game, which can't build it either. The base game's helped at once. The Exiles' one took the `assist` order, on the building and on the builder, and never had a `build_target`; `repair` did nothing either. It then helped with a pylon, which it can build, at once. So it is the build arm of this mod, not a rule of the game.
+- It costs less than it looks: over 11 and 10 games to 1,200 s the version without these minimums had no lead in income (testing.md, "The Exiles on Orbital maps").
+
+### G76. An entry that passes its tests for ever and is never built
+
+- Docs: without `CanFindPlaceToBuild` an item whose task finds no site passes again and again, and the fabber gets to nothing below it. With the test that lasts up to 30 seconds. The AI takes the first site that the builder can get within build range of. Whether the test asks for that too isn't said.
+- Seen on 2027-01-01 in one recorded game with every test logged, build 124763, the Exiles on Hell Raiser (Demon's Den, radius 250, lava): from 254 s on a single hovering fabber stood on that moon. An entry for an air factory, with `CanFindPlaceToBuild`, passed 1,863 times in 400 s. Nothing was begun, and no entry below it was asked.
+- The likely reason is that no free site can be reached by that fabber, and the test doesn't ask. That isn't shown: the sites themselves weren't read.

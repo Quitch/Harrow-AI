@@ -15,7 +15,7 @@ from fabbers import HEAVY_LAND, Fabbers
 from factories import Factories, fighter_room, support
 from nets import networks
 from platoons import Platoons
-from races import RACES, add
+from races import RACES, add, without_hover
 from unit_names import unit_map
 
 PARAMS = {
@@ -34,11 +34,30 @@ PARAMS = {
     # pw_first: from so many extractors in all on, advanced power goes before anything else that the advanced fabbers build, while less than pw_first_e of the energy
     # store is full. pw_first_n: so many at once
     "pw_first": 0, "pw_first_e": 0.5, "pw_first_n": 2,
-    "bal_m": 0.25, "bal_e": 0.5, "bal_cap": 1.0, "bal_n": 3, "lend": 0.5, "lend_com": 0.1, "com_fac": 0, "com_pw": 0.0, "grid": 2, "grid_e": 0.5,
+    "bal_m": 0.25, "bal_e": 0.5, "bal_cap": 1.0, "bal_n": 3, "lend": 0.5, "lend_rich": 0.0, "tank_hands": 0, "lend_com": 0.1, "com_fac": 0, "com_pw": 0.0, "grid": 2, "grid_e": 0.5,
+    # pw2=0: no advanced power plants. The Exiles' one gives no more for its metal than the basic one, and takes the advanced fabbers' time.
+    "pw2": 1,
     # advanced factories and extractors
     "adv_mex": 28, "adv_one": 40, "adv_all": 0, "adv_works": 0, "adv_hold": 0, "adv_up": 0, "com_adv": 0, "adv_lo": 2, "any_fab": 0, "adv_fac": 4, "adv_metal": 0.25, "works2": "tank", "hands2": 4, "guns2": 0, "adv_per": 0.0, "adv_top": 12, "sink": 2, "sink_m": 0.65, "sink_adv": 10, "hold2": 5, "deep_n": 5, "deep_hi": 2,
     # deep_first: so many advanced extractors before advanced power and anti-nukes. adv_per: advanced factories for each advanced extractor, up to adv_top
-    "deep_first": 0,
+    # deep_first_n: so many of them at once
+    "deep_first": 0, "deep_first_n": 2,
+    # adv_push: until the first advanced factory stands, so many fabbers help with it, whatever the energy store holds. With fewer, the others on the planet begin nothing below it
+    "adv_push": 0,
+    # deep_hands: where the enemy lives elsewhere or the land is won, advanced fabbers up to so many on a planet, from deep_hands_mex extractors there on, while less
+    # than the share deep_hands_r of its extractors are advanced ones. One of the Exiles' stands on the basic one and both count, so there the share ends at a half
+    "deep_hands": 0, "deep_hands_mex": 30, "deep_hands_r": 0.45,
+    # spot_ways: 1 = fabbers that walk, hover, fly, and swim each ask for a free metal or energy spot with an entry of their own, so a bot can't answer for an aircraft
+    "spot_ways": 0,
+    # help_min: 0 = a build that only advanced fabbers can begin sets no fewest number of helpers. While one lacks helpers, the other fabbers on the planet begin
+    # nothing of its priority or below, and the Exiles' basic fabbers can only help with what they can build themselves
+    "help_min": 1,
+    # orb_plant: so many orbital fabbers on each planet with a free energy spot, for geothermal plants. The Exiles' launcher makes the base game's orbital fabber, and none
+    # of their own fabbers can build the plant. From the first launcher on, the engine counts energy spots for them too, and one free spot in a small base stops all new bases
+    "orb_plant": 0, "orb_plant_lo": 0,   # orb_plant_lo: the fewest helpers. Below it, fabbers that can't help begin nothing of a lower priority. Only orbital fabbers can
+    # geo_open: the priority of a geothermal plant where the base has no free metal spot, from geo_open_mex extractors on (0 = no such entry). A base with a free energy
+    # spot and at most as many spots taken keeps the AI from founding its next base. Only the base game's fabbers can build the plant
+    "geo_open": 0, "geo_open_mex": 3, "geo_open_hi": 3,
     # towers, radar, and scouts
     "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "flak_com": 0, "umb": 0.25, "umb_max": 4, "umb_com": 4, "umb_sky": 1, "anti": 1, "anti_mex": 20, "anti_all": 45, "anti_n": 2, "anti_step": 0, "anti_wide": 1, "anti_pri": 904, "radar_mex": 14,
     # flak_com: so many anti-air towers on the Commander's planet, those round it first, once enemy bombers were seen. A mass of these kills it in one pass
@@ -62,7 +81,8 @@ PARAMS = {
     "duel_n": 8, "duel": 1.0,   # against enemy aircraft: fighters to have first, and then for each bomber
     # attacks
     # keep: a small group forms only when so many more fighters than att_min are in the pool, and takes up to band_max of them. Only units in the pool answer a threat at home
-    "keep": 0, "band_max": 30, "prowl": 0, "prowl_n": 2, "raid": 0, "raid_n": 2, "att_min": 3, "att_mid": 28, "att_big": 55, "beh_band": 1.2, "beh_host": 2.0, "close": "Close", "stand": 1, "flak_in": "Escort",
+    # rout: where the enemy's Commander doesn't live, the middle group leaves with so many, before the enemy's first teleporter there brings an army (flag)
+    "rout": 0, "keep": 0, "band_max": 30, "prowl": 0, "prowl_n": 2, "raid": 0, "raid_n": 2, "att_min": 3, "att_mid": 28, "att_big": 55, "beh_band": 1.2, "beh_host": 2.0, "close": "Close", "stand": 1, "flak_in": "Escort",
     # sizes_of is worked out: the group sizes (see SIZES) of the factions that have others than the base game's
     "sizes_of": {}, "rain": 20, "fleet_min": 2, "fleet_pool": 3, "lake": 0.1, "lake_r": 0.3,
     # crossing to other planets
@@ -74,11 +94,12 @@ PARAMS = {
     "cross_in": 0, "cross_safe": 0.5, "cross_rest": 0, "cross_in_of": "", "cross_rest_of": "", "cross_rest_n": 0, "cross_off": 0, "cross_off_n": 0,
     # other planets and orbit. ferry_air: transports carry air fabbers (1), these and the land fabbers (2), or land fabbers only where the enemy was seen on the home planet (3). One with a land fabber aboard never unloads over water, and then no other
     # goes to that planet. An enemy fabber that has landed here passes for the enemy, so with 4 land fabbers wait for the storage that marks a shared home. ferry_land: with ferry_air=3 or 4, land fabbers may board anywhere up to so many extractors in all, as they are ready first
-    "ferry": 4, "ferry_land": 0, "ferry_safe": 80, "ferry_tank": 1, "ferry_types": "Tank", "ferry_air": 0, "ferry_fab": 3, "pad_soon": 6, "pad_pri": 871, "pad_sf": 2, "pad_mex": 20, "pad_fac": 4, "pad_back": 1, "crowd": 1, "crowd_fac": 3,
+    "ferry": 4, "ferry_land": 0, "ferry_safe": 80, "ferry_tank": 1, "ferry_types": "Tank", "ferry_air": 0, "ferry_fab": 3, "pad_soon": 6, "pad_pri": 871, "pad_sf": 2, "pad_mex": 20, "pad_fac": 4, "pad_help": 0, "pad_back": 1, "crowd": 1, "crowd_fac": 3,
+    # pad_help: until so many fabbers help with the launcher, the others begin nothing of the same or a lower priority (pad_pri)
     # sky_go: orbital fighters go in groups of so many to a planet that asks for them, while as many stay
     "sky_go": 0,
     "gas": 8, "gas_mex": 24, "gas_fac": 8, "gate_any": 2, "gate_mex": 8, "gate_first": 1, "gate_pri": 985, "gate_help": 4, "sky": 48,
-    # gate_ahead: where neither the Commander nor a teleporter of ours is, basic factories wait for the teleporter. gate_crew: so many orbital fabbers, from gate_crew_mex extractors
+    # gate_ahead: where neither the Commander nor a teleporter of ours is, basic factories (1), or these and power (2), wait for the teleporter. gate_crew: so many orbital fabbers, from gate_crew_mex extractors
     # on, that go one at a time to a planet without a base of ours, the enemy's own too, and raise a teleporter there. The transports for such a planet let them go first
     # gate_homes: so many teleporters on a home planet without the enemy, from gate_homes_mex extractors on, one in each base with land factories and 200 from the next
     # ferry_adv: with ferry_air=3 or 4, transports for such a planet take only an advanced fabber as soon as so many of them stand at home
@@ -87,7 +108,9 @@ PARAMS = {
     # gate_camp: a teleporter where half as many land fighters stand together, once so many are on a home planet without the enemy. gate_camps: how many of them, as the army's place moves
     # gate_flak: so many anti-air towers beside a teleporter where neither side lives, and the first of them before the teleporter where enemy aircraft are known
     # gate_near: the first teleporter goes up in the base where the fabber stands, not in the first base of the planet with room
-    "gate_camp": 0, "gate_camps": 2, "gate_flak": 0, "gate_near": 0,
+    # gate_fits: so many more clearances for the first teleporter, for planets where a place for the usual one is missing
+    # gate_eye: a radar beside the first teleporter there. gate_guns: so many small gun towers beside it
+    "gate_fits": 0, "gate_camp": 0, "gate_camps": 2, "gate_flak": 0, "gate_eye": 0, "gate_guns": 0, "gate_near": 0,
     # orb_lead: an orbital fabber settles other planets, orb_n of them at a time, ahead of the transports (1), or after the first one (2). With ferry=0 there are
     # no transports. orb_mine: it builds basic extractors there up to that number before it goes on
     "orb_lead": 0, "orb_n": 1, "orb_free": 40, "orb_mine": 0,
@@ -120,7 +143,8 @@ PARAMS = {
     "hold_bombs": 0, "hold_eyes": 0,
     # a quiet home, where the enemy lives on another planet: what the army leaves goes into orbit. Off while quiet is 0
     "quiet": 0.15, "quiet_army": 6, "quiet_mex": 6, "rest_army": 15, "rest_fac": 5, "rest_air": 1, "quiet_adv": 12, "quiet_fab": 36,
-    "rest_mex": 0.6, "rest_bank": 0.4, "mine_up": 60, "rest_top": 800, "umb_rich": 16, "sky_rich": 120, "cannon_rich": 40, "cannon_crews": 3, "rich_mex": 40, "umb_mex": 16, "quiet_fab_r": 0.8, "quiet_air": 0, "mine_air": 0, "quiet_bombs": 14, "rain_home": 6, "quiet_hands": 4, "quiet_com": 10, "quiet_com_hi": 30, "quiet_mine": 14, "far_mine": 16,
+    # rich_hands: advanced fabbers up to so many on a planet while metal lies unused, where the enemy lives elsewhere or the land is won
+    "rest_mex": 0.6, "rest_bank": 0.4, "mine_up": 60, "rest_top": 800, "umb_rich": 16, "rich_hands": 0, "sky_rich": 120, "cannon_rich": 40, "cannon_crews": 3, "rich_mex": 40, "umb_mex": 16, "quiet_fab_r": 0.8, "quiet_air": 0, "mine_air": 0, "quiet_bombs": 14, "rain_home": 6, "quiet_hands": 4, "quiet_com": 10, "quiet_com_hi": 30, "quiet_mine": 14, "far_mine": 16,
     # rest_out: only the Commander's own planet rests
     "rest_out": 0,
     "yard": 1, "yard_mex": 40, "yard_fab": 3, "lasers": 40, "laser_go": 10, "laser_home": 1.0, "escort": 3.0,
@@ -151,12 +175,20 @@ PARAMS = {
     # Neither is built where no engine finds room: on a small planet with much lava that depends on where the base is
     # halley_air: so many fighters there, which also bring down a transport that hangs over the planet and keeps the base on alert
     # doom_help: while so many fabbers don't help with an engine or a Catalyst, no other fabber there starts anything below it
+    # tank_hands: no basic bot fabbers while a tank factory stands. The Exiles' tank fabber builds 10 metal/s for 600 energy/s, the bot one 6 for 500
+    # lend_rich: with a metal store that is three quarters full fabbers help from this much energy on, not only from lend
     # doom_lend: they help whatever the energy store holds. A fabber that may neither help nor start anything stands idle
     # doom_push: so many fabbers may help the works there with an advanced fabber
     # cata_push: the three above for Catalysts alone, with so many helpers. For engines they cost the home its metal
     # doom_fits: so many more clearances for the engines and the advanced factory of their crew. Each has places of its own, and a small planet with lava has few
+    # doom_works: so many advanced factories for the engines' crew, the ones after the first once an engine is under way. One takes 50 s for each of the crew
+    # doom_early: those after the first as soon as it stands, before any engine. One factory alone makes an advanced fabber every 40 to 50 s
+    # doom_pri: the priority of the engines and of their crew's works. Above 1012 the crew doesn't leave them for an advanced power plant each time the energy store is half empty.
+    # Above 1005 the anti-nuke of halley_guard also waits while an engine has fewer than doom_help helpers
+    # doom_power: so many power plants at once that basic fabbers raise beside an engine under way while the energy store is below 60%
+    # doom_n, cata_n: so many engines, and so many Catalysts, under construction at once
     # doom_eyes: scout satellites once either stands, as the AI has to know the target (flag). No launcher is started while either stands or is under way
-    "halley": 0, "halley_crew": 6, "halley_works": 0, "halley_hands": 0, "halley_first": 0, "halley_air": 0, "halley_guard": 0, "cata": 0, "cata_deep": 0, "cata_crew": 0, "cata_air": 0, "cata_works": 0, "doom_help": 4, "doom_lend": 0, "doom_push": 0, "cata_push": 0, "doom_fits": 0, "doom_eyes": 4,
+    "halley": 0, "halley_crew": 6, "halley_works": 0, "halley_hands": 0, "halley_first": 0, "halley_air": 0, "halley_guard": 0, "cata": 0, "cata_deep": 0, "cata_crew": 0, "cata_air": 0, "cata_works": 0, "doom_help": 4, "doom_lend": 0, "doom_push": 0, "cata_push": 0, "doom_fits": 0, "doom_works": 1, "doom_early": 0, "doom_pri": 1004, "doom_power": 0, "doom_n": 1, "cata_n": 1, "doom_eyes": 4,
     # ferry_won: where the land is won, so many land fabbers are kept for the transports, and these go to an enemy's planet too
     # army_top: no more land fighters on a planet from so many on. At the engine's limit of 4,000 mobile units no fabbers or transports are built either
     # won_top: the same where the land is won, as those left idle there cost what launchers and extractors need
@@ -177,7 +209,8 @@ NEEDED = {
               "anti_all"),
     "flag": ("flag_mex", "flag_mark", "flag_top", "cross_off", "com_stay", "com_power", "fort_umb", "fort_umb_early", "fort_gun", "fort_anti", "fort_match", "silo_fort", "halley", "cata"),
     "flag_mex": ("flag_mark",),
-    "halley": ("halley_hands", "halley_air", "halley_guard"),
+    "deep_hands": ("deep_hands_mex", "deep_hands_r"),
+    "halley": ("halley_hands", "halley_air", "halley_guard", "doom_power"),
     "halley_hands": ("halley_first",),
     "gate_crew": ("gate_crew_mex",),
     "gate_homes": ("gate_homes_mex",),
@@ -189,11 +222,11 @@ NEEDED = {
     "cata_air": ("cata_works",),
     "flag_mark": ("mark_mex", "flag_won"),
     "eyes_land": ("eyes_land_mex",),
-    "rest_bank": ("umb_rich", "sky_rich", "cannon_rich", "cannon_crews", "silo_bank")}
+    "rest_bank": ("umb_rich", "rich_hands", "sky_rich", "cannon_rich", "cannon_crews", "silo_bank")}
 FOR_THE_TREE = {"name", "path", "races", "seers", "dbg", "net", "net_go", "net_run", "net_few", "net_aim", "net_mode", "net_com", "rain_aim", "rain_go", "rain_run", "rain_few", "kite_go", "kite_run",
                  "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay", "spots"}
 
-SIZES = ("keep", "band_max", "att_min", "att_mid", "att_big", "beh_band", "beh_host")
+SIZES = ("rout", "keep", "band_max", "att_min", "att_mid", "att_big", "beh_band", "beh_host")
 
 
 def drop_unused(params):
@@ -225,7 +258,7 @@ def lists(params, quiet=0):
     groups = Platoons(drop_unused({**params, "quiet": params["quiet"] or quiet}))
     params = drop_unused(params)
     return unit_map(bool(params["races"]), bool(params["yard"]), bool(params["spy"]), bool(params["sky_titan"]), bool(params["flag"]), bool(params["halley"]),
-                    bool(params["flag_mark"])), Fabbers(params).entries(), Factories(params).entries(), groups.entries(), groups.templates()
+                    bool(params["flag_mark"]), bool(params["spot_ways"])), Fabbers(params).entries(), Factories(params).entries(), groups.entries(), groups.templates()
 
 
 def whose(name):
@@ -333,10 +366,13 @@ def by_start(far, close):
 def tree(params, factions):
     """What lists() gives, with the factions' entries in it, and with a second set of them for a faction that has other settings where the enemy starts on the same planet"""
     far = {race: {key: value for key, value in own.items() if key != "near"} for race, own in factions.items()}
-    close = {race: {**far[race], **own.get("near", {})} for race, own in factions.items()}
-    for race in far:
-        if far[race] != close[race] and not drop_unused({**params, **RACES[race]["params"], **far[race]})["flag_mark"]:
+    close = {}
+    for race, own in factions.items():
+        apart = drop_unused({**params, **RACES[race]["params"], **far[race]})["flag_mark"]   # what tells the starts apart
+        if own.get("near") and not apart:
             sys.exit("%s.near: nothing tells the starts apart without flag, flag_mex, and flag_mark" % race)
+        table = {key: value for key, value in RACES[race].get("near", {}).items() if apart and key not in far[race]}
+        close[race] = {**far[race], **table, **own.get("near", {})}
     found = one_tree(params, far, (far, close))
     return found if far == close else by_start(found, one_tree(params, close, (far, close)))
 
@@ -371,6 +407,8 @@ def refuse_race(race, own, params):
     """Stops where a faction has no unit for a setting, or needs another setting for it"""
     if HEAVY_LAND[own["works2"]][0] not in RACES[race]["units"]:
         sys.exit("the %s have no factory for works2=%s" % (race, own["works2"]))
+    if own["orb_plant"] and RACES[race]["units"].get("HwOrbFabs") != "=":
+        sys.exit("the orbital fabbers of the %s can't build the geothermal plant, so orb_plant has to be 0 for them" % race)
     if own["sky_titan"] and "HwSkyTitan" not in RACES[race]["units"]:
         sys.exit("the %s have no orbital titan" % race)
     if own["sky_titan"] and params.get("flag_of") and not own["flag"]:
@@ -382,6 +420,7 @@ def one_tree(params, factions, starts):
     races = params["races"].split("+") if params["races"] else ()
     params = with_numbers(with_marks(params, races, starts), {race: {**RACES[race]["params"], **factions[race]} for race in races})
     units, fabbers, factories, platoons, templates = lists(params)
+    units, fabbers = without_hover(units, fabbers)
     refuse(params, platoons, "the base game")
     for race in races:
         own = {**params, **RACES[race]["params"], **factions[race], **{key: params[key] for key in SIZES}}

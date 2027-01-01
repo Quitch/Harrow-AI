@@ -25,7 +25,7 @@ FOLDERS = {
 MISSILES = {"HwRocket": "nuke_launcher/nuke_launcher_ammo", "HwShieldRocket": "anti_nuke_launcher/anti_nuke_launcher_ammo"}
 
 
-def unit_map(factions=False, orbital_factory=False, early_scout=False, sky_titan=False, flag=False, engine=False, mark=False):
+def unit_map(factions=False, orbital_factory=False, early_scout=False, sky_titan=False, flag=False, engine=False, mark=False, ways=False):
     """factions: the tree also serves other factions, so the Commander set must name the base game's own"""
     units = {key: {"spec_id": "/pa/units/%s/%s/%s.json" % (folder, unit, unit)} for folder, names in FOLDERS.items() for key, unit in names.items()}
     units.update({key: {"spec_id": "/pa/units/land/%s.json" % path} for key, path in MISSILES.items()})
@@ -37,6 +37,9 @@ def unit_map(factions=False, orbital_factory=False, early_scout=False, sky_titan
     units["HwFabs"] = {"unit_types": "Fabber & Basic & Mobile & Custom58 - Orbital"}
     units["HwLandFabs"] = {"unit_types": "Fabber & Basic & Mobile & Land & Custom58 - Orbital"}   # the ones that a teleporter takes
     units["HwLandFabs2"] = {"unit_types": "Fabber & Advanced & Mobile & Land & Custom58 - Orbital - SupportCommander"}
+    for key, where in (("Walk", "Land & Custom58 - Hover - Amphibious"), ("Hover", "Hover & Custom58"), ("Wing", "Air & Custom58"), ("Swim", "Naval & Custom58")) if ways else ():
+        units["Hw%sFabs" % key] = {"unit_types": "Fabber & Basic & Mobile & %s - Orbital" % where}
+        units["Hw%sFabs2" % key] = {"unit_types": "Fabber & Advanced & Mobile & %s - Orbital - SupportCommander" % where}
     units["HwOrbFabs"] = {"unit_types": "Orbital & Fabber & Mobile & Custom58"}
     units["HwFabs2"] = {"unit_types": "Fabber & Advanced & Mobile & Custom58 - Orbital - SupportCommander"}
     return units
