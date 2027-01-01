@@ -4506,6 +4506,33 @@ Both earn more metal than Q-Uber until 700 s, and leave part of it unused. So wh
 - So over half of Harrow's basic fabbers are of the two kinds that use the most energy, at a time when energy is what it lacks. By 980 s it has made 27 air fabbers for 8,000 metal.
 - `quiet_air=12` brings most of them. Legion's rounds put it in, and Legion's fabbers have other figures.
 
+**The moons in between, in recorded games** (2027-01-01, nine games of `g1` and `g3`, which is `g1` with `tank`, build 124763). When each side first has something on a moon that both want, its teleporter there, and its first land unit:
+
+| Game | Moon | Harrow: lands, teleporter, land unit | Q-Uber: lands, teleporter, land unit | Extractors at 800 s |
+| --- | --- | --- | --- | --- |
+| Zaphod, g3 | the engine moon | 363, 538, 516 s | 363, 374, 549 s | 23 v 11 |
+| Zaphod, g3 | the same | 276, 308, 417 s | 265, 276, 406 s | 0 v 26 |
+| Demon's Den, g1 | moon 2 | 276, 298, 463 s | 364, 701 s, none | 37 v 0 |
+| Piratical, g1 | moon 2 | 381, 403, 554 s | 208, 468, 586 s | 52 v 3 |
+| Pax, g1 | moon 3 | 414, 606, 596 s | 327, 338, 574 s | 0 v 13 |
+| Pax, g1 | moon 4 | 381, 489, 563 s | 197, 219, 511 s | 0 v 38 |
+| Demon's Den, g1 | moon 2 | 243, 330, 396 s | 341, 341, 396 s | 34 v 7 |
+| Demon's Den, g1 | moon 0 | 176, 285, 361 s | 143, 154, 285 s | 25 v 20 |
+
+- The side whose land units are there first gets the moon in six of the eight. In one both came at once, and in one the moon stayed shared.
+- In both games on Zaphod Harrow began an advanced factory, 3,600 metal, on the moon before its teleporter was finished, and no extractor for minutes. In the second game 13 landed units destroyed all of it at 470 s, and 49 land units stood at home.
+- On Annihilator, which has no moon with engines, `g3` had the larger economy in both recorded games: 86 extractors against 61 and against 80 at 1,000 s.
+
+**Is a game in the client like a headless one?** The two kinds had looked different: in 24 recorded games Harrow had 3 extractors more than Q-Uber at 600 s, and in es2 and es3b 10 fewer. The files and both personalities are the same in both (compared by hash). Two other things explain it. Half of the recordings are on Annihilator, and es2 and es3b also count the changes that hurt. The recorded versions themselves, `g1`, `g2`, `g3`, `f1`, and `x10`, in 96 headless games:
+
+| Maps | Headless at 600 s | Headless at 800 s | Recorded at 600 s | Recorded at 800 s |
+| --- | --- | --- | --- | --- |
+| Annihilator | +2 ±4 | -3 ±7 | +3 ±4 | -1 ±6 |
+| Zaphod | 0 ±3 | -7 ±6 | +4 ±7 | +8 ±22 |
+| The other five | -9 ±2 | -15 ±4 | +4 ±4 | +1 ±11 |
+
+Extractors of Harrow minus Q-Uber's. On Annihilator and Zaphod the two agree. On the other five the recordings are 13 better at 600 s, nearly three standard errors, with ten recorded games. So a difference there is possible, and the next recordings are compared the same way.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.
