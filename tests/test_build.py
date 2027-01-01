@@ -485,6 +485,16 @@ class Options(unittest.TestCase):
         self.assertIn(count("Structure & AirDefense", "<", 2), later["build_conditions"][0])
         self.assertNotIn("HwCommander", first["builders"] + later["builders"])
 
+    def test_gun_towers_can_guard_the_first_teleporter(self):
+        plain, given = (named(make(gate_guns=number)[1]) for number in ("0", "3"))
+        self.assertNotIn("Gate Guns", plain)
+        guns = given["Gate Guns"]
+        self.assertGreater(given["Gate First"]["priority"], guns["priority"])
+        self.assertGreater(guns["priority"], given["Opening Mine"]["priority"])
+        for test in (count("Commander", "<", 1), count("Structure & Teleporter", ">=", 1), count("Structure & SurfaceDefense", "<", 3)):
+            self.assertIn(test, guns["build_conditions"][0])
+        self.assertNotIn("HwCommander", guns["builders"])
+
     def test_the_first_teleporter_can_go_up_beside_its_builder(self):
         plain, given = (named(make(gate_near=number)[1]) for number in ("0", "1"))
         here = {"test_type": "UnitCountInBase", "unit_type_string0": "Fabber & Mobile", "compare0": ">=", "value0": 1}

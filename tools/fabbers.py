@@ -655,6 +655,9 @@ class Fabbers:
                           helpers=(0, 2), shared="hw-gate-flak", sort="FromBuilder", placement=rules("FromBaseCenter")),
                     entry("Gate Flak", "HwFlakTower", 1005, BASIC + ADVANCED, [new + [count(GATES, ">=", 1), count(FLAK, "<", p["gate_flak"]), place("HwFlakTower")]],
                           helpers=(0, 2), shared="hw-gate-flak", placement=rules("FromBaseCenter", near=(GATES, 50), apart=(FLAK, 20)))]
+        if p["gate_guns"]:   # the enemy comes to the first teleporter by groups of 5 to 12 within minutes, and the army can't cross before they're there
+            out.append(entry("Gate Guns", "HwSmallTower", 1005, BASIC + ADVANCED, [[AWAY, enemy_commander("<="), count(GATES, ">=", 1), count(GUNS, "<", p["gate_guns"]), place("HwSmallTower")]],
+                             n=2, helpers=(0, 2), placement=rules("FromBaseCenter", near=(GATES, 40), apart=(GUNS, 15))))
         if p["gate_crew"]:
             out.append(entry("Gate Trip", None, 1002, ["HwOrbFabs"], [[SOLID, HELD, elsewhere(p), FREE_PLANET, NO_ORBITAL_FABBER_THERE, in_transit(ORBITAL_FABBERS, "<", 1)]],
                              task="OrbitalFabberMoveToPlanet"))
