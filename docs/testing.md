@@ -394,6 +394,7 @@ With a faction, both sides play it:
 | a11 | Exiles | Q-Uber | Hybrid | 32-16 | 67% | Held, on 124761 |
 | a11 | Exiles | Q-Uber | Land | 42-6 | 88% | Held, on 124761 |
 | a12 | Exiles | Q-Uber | Orbital | 28-18-2 | 60% | Yes, 2026-12-29, by the exact minimum |
+| g7 | Exiles | Absurd | Land | 42-4-2 | 90% | Yes, 2027-01-01, on 124763 |
 | l3 | Legion | Q-Uber | Land | 42-6 | 88% | Yes, 2026-12-26 |
 | l3 | Legion | Q-Uber | Hybrid | 34-14 | 71% | Yes, 2026-12-26 |
 | l5 | Legion | Q-Uber | Orbital | 28-16-4 | 62% | Yes, 2026-12-26 |
