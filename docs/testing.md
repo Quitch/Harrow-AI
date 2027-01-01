@@ -4,47 +4,68 @@ How a Harrow result is judged, and the results so far. Newest rules win: where a
 
 ## What counts as beating an opponent
 
-Harrow beats an opponent when one frozen version of it scores, over 60 games:
+**Set on 2027-01-01, from a proposal by the maintainer.** Harrow has eight targets: each of its four factions against Absurd, and against Queller AI's Q-Uber. Each target is measured on its own, both sides play the same faction, and reaching a step of one target is enough for a release.
 
-- 70% or more overall (42 of 60), **and**
-- 60% or more on each map type (12 of 20).
+| Step | Overall | Each map type | Games |
+| --- | --- | --- | --- |
+| 1 | 60% | 50% | 60 |
+| 2 | 68% | 58% | 240 |
+| 3 | 76% | 66% | 240 |
+| 4 | 84% | 74% | 240 |
+| 5 | 92% | 82% | 240 |
+
+- **The bar rises for that target only.** A faction that holds step 1 against Absurd needs step 2 for its next release against Absurd. What it needs against Q-Uber doesn't change. After step 5 a target is only held.
+- **Step 1 on a map type means "at least as good as the opponent".**
+- **Why a map type asks for 10 points less.** An AI that really wins 72% on every map type passes step 2 nine times in ten. If each type had to reach 68% too, it would pass only every other time.
+- **Why step 1 can do with 60 games and the others can't.** An AI that is only even with its opponent passes step 1 about one time in 17, and one that really wins 70% passes nine times in ten. From step 2 on the question is whether it's 8 points better, and 60 games have an error of about six.
 
 The terms:
 
-- 1v1, base-game units on both sides, the same Commander, economy 1.0, default lobby options.
-- 20 Land, 20 Hybrid and 20 Orbital games: 10 maps of each type, each played from both seats.
+- 1v1, the same Commander, economy 1.0, default lobby options, and Absurd with AI Bugfixes, which Harrow requires.
+- A third of the games on each map type: 10 maps of each type, from both seats. From step 2 on every map is played four times from each seat.
 - A game still running at 60 minutes of game time is a draw and counts half.
-- The series is played once. If it fails, the result is reported, and a new series needs a changed version.
+- The step is named before the first game, and the version is frozen and tagged. Development games never count. A version that has passed step 1 may play on for a higher step, and its 60 games count there as long as nothing else has changed: the game's build, the faction's mod, the opponent, and AI Bugfixes. The tool checks the build: it refuses to go on with another one, and gives no verdict on games of two.
+- A series is played once. If it fails, the result is reported, and a new series needs a changed version.
 - A game that reaches the runner's limit of real time has no result, and is played again.
-- The version is frozen and tagged before the first game. Development games never count.
-- Games are played by `tools/milestone.py --counted`, without a client, at 20 times normal speed. Three games in the real client follow, one for each map type.
-  They check that the mod loads from the lobby and plays the same way, and they aren't counted.
-- The opponents that decide it are Absurd and Queller AI's Q-Uber. Q-Gold and Q-Platinum are steps on the way.
+- Games are played by `tools/milestone.py --counted --step N`, without a client, at 20 times normal speed. Three games in the real client follow, one for each map type. They check that the mod loads from the lobby and plays the same way, and they aren't counted.
 
-**Changed 2026-12-23.** The first rule was 70% over 34 games, with nothing about map types. A version could pass it on Land games alone, and
-series 1 did. The new rule was set before any counted game against Q-Uber.
+**Q-Platinum is an optional step on the way to Q-Uber,** for a faction that has passed Absurd and is stuck below Q-Uber: step 1, once, without a rising bar. Q-Gold isn't used. One early version for the base game's units played all three: 71% against Absurd, 68% against Q-Gold, and 40% against Q-Platinum, in 20 to 34 games each.
 
-## After every faction has passed
+**Where the targets stand** (release 1.2.0, 60 games each on build 124761, read by the table above):
 
-Once a release has every faction in it, each faction is improved further with A/B series against Q-Uber. An improvement release of a faction needs all of these:
+| Faction | Absurd | Q-Uber |
+| --- | --- | --- |
+| MLA | 86%, weakest type 75%: step 4 | 72%, weakest type 65%: step 2 |
+| Legion | 72%, weakest type 52%: step 1 | 73%, weakest type 50%: step 1 |
+| Bugs | 87%, weakest type 80%: step 4 | 78%, weakest type 68%: step 3 |
+| Exiles | - | - |
 
-| Opponent | Games | What the new version needs |
-|---|---|---|
-| Q-Uber | 240 for the new version, 240 for the previous release | At least 8 points more than the previous release, no map type clearly worse (more than two standard errors), and still 70% overall and 60% on every map type |
-| Absurd | 60 | 70% overall and 60% on every map type |
-| The previous Harrow release | 120 | 45% or more. Below that the release waits until the cause is known |
+Those above step 1 come from 60 games and not from 240, so they can be too high by luck. The next re-check decides.
 
-- **The series.** 80 games of each map type against Q-Uber, and 40 against the previous release, on the `accept` maps from both seats, with the version frozen first. The games that chose a change never count. The previous release's 240 games are used
-  again as long as the game's build and Q-Uber haven't changed.
-- **Why 8 points.** The difference between two versions near 70% has a standard error of about 4 points over 240 games each. A version that is no better passes about one time in 35, one that is really 8 points better passes half the time, and one that is
-  12 points better about five times in six. So small gains are collected into one release.
-- **Why Harrow against Harrow is a check, not a goal.** Harrow is tuned against Q-Uber only, so a gain can be a trick that works on Q-Uber and nothing else. A version that beats Q-Uber more often and loses to the version before it would show that.
-  As a goal it would reward playing against Harrow's own habits. An equally good version falls below 45% about one time in seven, so a low result is a reason to look, not a failure.
-- **What a round works on.** The weakest pair of faction and map type first.
-- **When Q-Uber stops telling versions apart,** at about 85%, the previous release and the cross-faction pairings decide instead. How is set when a faction gets there.
+### The re-check
 
-**Changed 2026-12-26.** For a few hours the rule was that the goals rise by five points with each release round, from 70% and 60% to 75% and 65%, and so on. A counted series of 60 games has a standard error of six points, more than one step, so it
-couldn't tell the rounds apart.
+A target's step has to be confirmed when something that it depends on has changed: the game's build, the faction's mod, the opponent, AI Bugfixes, or Harrow's own entries for that faction. Without that, a change that helps against one opponent could cost the other target and nobody would see it.
+
+- **When:** before the faction's next release, and not after every change.
+- **How:** 60 games on the `accept` maps, with `tools/milestone.py --recheck <label> --step N`. The step holds if the score reaches what the step asks for, less one standard error, overall and for each map type.
+- **If it fails,** the target falls back to the highest step that the same games still reach, by the same rule. That can be none. The other targets keep their steps.
+- **If Harrow's own change is what made it fail,** the release waits, because the cause is in the change.
+
+The standard error is the part of a result that is luck. It's measured from games that the same version played more than once on the same map from the same seat:
+
+| Opponent | One game lies from its mean by | 60 games | 20 games of one type |
+| --- | --- | --- | --- |
+| Absurd (88 maps and seats) | 0.31 | 4.0 points | 6.9 points |
+| Q-Uber (772 maps and seats, no Land) | 0.41 | 5.3 points | 9.2 points |
+
+Between two equal AIs that only ever win or lose by luck it would be 0.5. So against Q-Uber most of a result is still luck, and a fabber that gets stuck on its way to another planet can decide a game. As such faults are fixed, results should repeat more often, the error falls, and the re-check gets stricter by itself. These figures are worked out again when a new build has enough repeated games.
+
+**The rules before this one.** Up to 2026-12-23 it was 70% over 34 games, and then 70% of 60 games with 60% on each map type, for both opponents together and with one version. Improvement releases were to come after every faction had passed, with 240 games against Q-Uber for the new version and for the previous release. That let one weak pair of faction and opponent hold back everything else. For a few hours on 2026-12-26 the goals were to rise by five points with each release, and that was dropped because 60 games can't tell such steps apart. 240 games can tell steps of eight.
+
+## Improvements
+
+- **What a round works on.** The target that is closest to a release, or the weakest map type of one.
+- **Changes are chosen by A/B series,** and the games that chose a change never count.
 
 **Cross-faction play** (set on 2026-12-26). From the round after a faction's first release on, its release cycle includes games against the other factions, and the changes that they call for:
 
@@ -64,13 +85,13 @@ Suggested by Quitch on 2026-12-28, for when every faction has passed and the big
 
 ## Milestones
 
-A pull request into `develop` is raised each time Harrow first does one of these against Absurd, Q-Gold, Q-Platinum, or Q-Uber:
+A pull request into `develop` is raised each time a faction first does one of these against Absurd or Q-Uber:
 
 - **Map type:** scores 60% or more on one map type, over 48 games on the development maps of that type, from both seats: 24 Land maps once,
   12 Hybrid maps twice, and 8 Orbital maps three times (`tools/milestone.py`).
-- **Level:** passes the whole rule above. Only this counts as beating the opponent.
+- **Step:** passes a step by the whole rule above. Only this counts as beating the opponent.
 
-One version carries each pull request. It must hold the milestones that `develop` already has, so a gain on one map type can't cost another.
+One version carries each pull request.
 A type's milestone uses the development maps because the `accept` maps are only unseen once. A version that is really even with its opponent
 would still reach 60% about one time in ten.
 
