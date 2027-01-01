@@ -14321,3 +14321,63 @@ chk-maps-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Zaphod System,orbit
 chk-maps-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Zaphod System,orbital,0,loss,30.8,124763
 chk-maps-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Zaphod System,orbital,1,win,48.6,124763
 chk-maps-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Zaphod System,orbital,1,loss,19.1,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Angel's Causeway,hybrid,0,win,20.6,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Angel's Causeway,hybrid,1,win,19.0,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Aquilaris,hybrid,0,win,13.9,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Aquilaris,hybrid,1,win,19.0,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Basin,hybrid,0,win,16.4,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Basin,hybrid,1,win,19.6,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Canals,hybrid,0,win,18.7,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Canals,hybrid,1,win,19.8,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Clutch,hybrid,0,win,48.8,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Clutch,hybrid,1,win,24.8,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Diahydri,hybrid,0,win,23.8,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Diahydri,hybrid,1,win,25.0,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Disparity,hybrid,0,win,33.8,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Disparity,hybrid,1,loss,41.0,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Hopper,hybrid,0,win,38.7,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Hopper,hybrid,1,loss,40.5,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Nogolia,hybrid,0,win,19.3,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Nogolia,hybrid,1,win,18.4,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Pier,hybrid,0,win,17.4,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Pier,hybrid,1,win,18.7,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,A-SAT,land,0,win,22.5,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,A-SAT,land,1,win,14.4,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Alloy,land,0,win,22.1,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Alloy,land,1,win,30.5,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Bulkhead,land,0,win,18.0,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Bulkhead,land,1,win,22.5,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,District,land,0,win,18.9,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,District,land,1,win,22.6,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Echo,land,0,win,16.4,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Echo,land,1,win,19.8,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Niflhel,land,0,win,18.3,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Niflhel,land,1,win,29.8,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Plenty,land,0,win,23.9,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Plenty,land,1,win,16.8,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Surface,land,0,win,19.4,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Surface,land,1,win,13.2,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,The Ardennes,land,0,win,38.3,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,The Ardennes,land,1,loss,35.4,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,The Marne,land,0,win,17.3,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,The Marne,land,1,win,22.6,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Backbone,orbital,0,loss,25.3,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Backbone,orbital,1,win,14.6,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Current,orbital,0,win,17.4,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Current,orbital,1,win,16.4,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Fulcrum,orbital,0,win,48.2,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Fulcrum,orbital,1,win,29.3,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,PAX Frontier,orbital,0,loss,23.0,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,PAX Frontier,orbital,1,win,29.9,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Riddler,orbital,0,win,14.6,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Riddler,orbital,1,win,14.7,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Shackle,orbital,0,win,19.3,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Shackle,orbital,1,win,26.8,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Snowball,orbital,0,win,23.0,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Snowball,orbital,1,win,22.9,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Tempo,orbital,0,win,26.1,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Tempo,orbital,1,win,30.8,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Trench,orbital,0,win,19.9,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Trench,orbital,1,win,22.1,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Ulmost,orbital,0,loss,53.0,124763
+ct-lbe1-exiles-Absurd-exiles,lbe1@exiles,Absurd@exiles,Ulmost,orbital,1,win,22.9,124763
