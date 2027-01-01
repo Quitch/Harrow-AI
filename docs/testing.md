@@ -4659,6 +4659,43 @@ On Piratical all three versions still had their base on Clew and the one on Port
 - This screen can't show more wins. Whole games decide.
 - `gate`, `any`, `off`, and `pad` act before the mark of a shared start can stand, so what goes in has to pass on shared starts too.
 
+**How fast both sides grow when nobody stops them** (2027-01-01). A new bench: the seven maps with separate starts, an idle enemy behind 54 gun towers and 14 anti-air towers that the script puts round its Commander, one seat, 900 s. Without the towers Harrow's army landed and won at 623 to 1,209 s, before any engine was begun. `g1` with `tank`, 7 games, against Q-Uber without towers, 14 games that ended from 640 s on, so its later figures come from few games:
+
+| At | Harrow: metal/s | Q-Uber: metal/s | Extractors, basic and advanced | Advanced fabbers |
+| --- | --- | --- | --- | --- |
+| 400 s | 130 | 140 | 26, 0 / 26, 0 | 0 / 1 |
+| 600 s | 269 | 348 | 52, 1 / 54, 4 | 1 / 4 |
+| 800 s | 476 | 706 | 78, 6 / 95, 14 | 5 / 11 |
+
+Metal that Harrow has put into each kind of thing by 600 and 800 s, in thousands: land army 8 and 25, Umbrellas 6 and 10, basic fabbers 10 and 15, land and air factories 6 and 10, advanced factories 4 and 7, advanced fabbers 3 and 10, advanced extractors 1 and 8, power 14 and 25.
+
+- Harrow's income at 400 s is as large as Q-Uber's, and then it spends on an army, Umbrellas, and fabbers that nothing asks for. An advanced extractor costs 1,300 metal and pays that back in 130 s.
+- It can't show what the army and the Umbrellas are worth against an enemy. Two things make it useful all the same: games take 80 s, and their spread is small.
+
+**Screen gr1: growth without an enemy, written before its first game** (2027-01-01). Base `g1` with `tank`, the seven maps, 32 versions, 224 games to 810 s, 16 changes.
+
+| Change | Settings |
+| --- | --- |
+| `push` | `adv_push=6`, a new option: until the first advanced factory stands, six fabbers help with it, whatever the energy store holds |
+| `early` | `adv_mex=22`, the first advanced factory from 22 extractors on, from 34 |
+| `army` | `rest_bank=0.9 rest_mex=0.3`, a smaller army at a quiet home, and more only when the metal store is nearly full |
+| `umb` | `fort_umb=4 umb_rich=4`, four Umbrellas, from 14 and 16 |
+| `fabs` | `fab_max=6 quiet_fab=24`, fewer basic fabbers, from 10 and 36 |
+| `air` | `quiet_air=4 air_fab=4`, fewer air fabbers, from 12 and 7 |
+| `hands` | `hands2=8`, more advanced fabbers, from 3 |
+| `deep` | `deep_first=40 deep_first_n=8 deep_n=10`, advanced extractors before nearly everything else, eight at once |
+| `more` | `adv_metal=0.05 adv_per=0.2`, more advanced factories |
+| `orb` | `orb_lead=2 orb_mine=6 orb_n=2`, two orbital fabbers after the first transport |
+| `plant` | `orb_plant=1 spot_ways=1`, geothermal plants, and a spot test for each way of moving |
+| `gate` | `gate_ahead=2 gate_fits=1`, as in es4 |
+| `any` | `gate_any=1`, as in es4 |
+| `pad` | `pad_soon=6 pad_sf=2`, as in es4 |
+| `emer` | `pw_em_n=6 pw_pri=875`, as in es2 |
+| `guard` | `guard_all=90 anti_step=60`, anti-nukes from twice as many extractors on |
+
+- **Read:** Harrow's income from extractors, the mean at 700 and 800 s, on a logarithmic scale. A change with 2 standard errors or more above zero goes into one package, `grow`. That package is one factor of the next whole-game series. Nothing goes into the base from this bench.
+- es2 and es3b found next to nothing in the economy against Q-Uber, with standard errors of 6% of the income. This bench should have 3 to 4%.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.

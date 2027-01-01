@@ -133,7 +133,7 @@ class Fabbers:
         return [self.factory(kind, name.format(kind.capitalize()), priority, self.few(groups(ratio(BOT_WORKS, TANK_WORKS, op, self.p["heavy"]))), **more)
                 for kind, op in (("tank", ">"), ("bot", "<="))]
 
-    def advanced(self, key, name, priority, groups, n=1, shared="hw-works2"):
+    def advanced(self, key, name, priority, groups, n=1, shared="hw-works2", push=0):
         p = self.p
         ready = [[count(EXTRACTORS, ">=", p["adv_mex"])]] if p["adv_mex"] else [[]]
         if p["adv_one"]:
@@ -145,7 +145,7 @@ class Fabbers:
         if p["quiet_adv"]:
             ready.append(self.calm_home + [count(EXTRACTORS, ">=", p["quiet_adv"])])
         who = MASTERS[key] + ([b for b in ("HwTankFab", "HwBotFab", "HwAirFab") if b not in MASTERS[key]] if p["any_fab"] else [])
-        return entry(name, key, priority, who, [g + r + [place(key)] for g in groups for r in ready], n=n, helpers=(p["adv_lo"], 8), shared=shared,
+        return entry(name, key, priority, who, [g + r + [place(key)] for g in groups for r in ready], n=n, helpers=(push or p["adv_lo"], max(8, 2 * push)), shared=shared,
                      placement=rules(buffer=5))
 
     # --- the opening
@@ -346,7 +346,7 @@ class Fabbers:
         crew = [count(FABBERS_2, ">=", 2)] if p["hands2"] else []
         up = p["adv_up"]   # without it, every free metal spot and every basic factory goes first
         works = [
-            self.advanced(key, "Heavy Works", 865 + up, [[RICH, LAND, count(heavy, "<", 1), count(basic, ">=", 1)]]),
+            self.advanced(key, "Heavy Works", 865 + up, [[RICH, LAND, count(heavy, "<", 1), count(basic, ">=", 1)]], push=p["adv_push"]),
             self.advanced(key, "Heavy Works More", 835, [[RICH, LAND, count(heavy, "<", p["adv_fac"]), started, *crew, metal_banked(p["adv_metal"])]]),
             self.advanced("HwAirWorks2", "High Works", 864 + up, [
                 [RICH, NO_LAND, count(AIR_WORKS_2, "<", 2), count(AIR_WORKS, ">=", 2)],
@@ -850,6 +850,8 @@ class Fabbers:
             out.append(entry("Lend a Hand Doom", None, 6, BASIC + ADVANCED, engines + [[yes("PlanetHasUseablePlanetWeapon"), count(CATALYSTS, ">=", 1)]], n=-1, task="BuilderAssist"))
         if p["lend_com"]:   # the Commander draws less energy for its metal than a fabber
             out.append(entry("Lend a Hand Commander", None, 6, COMMANDER, [[energy_banked(p["lend_com"])]], n=-1, task="BuilderAssist"))
+        if p["adv_push"]:
+            out.append(entry("Lend a Hand First Works", None, 7, BASIC, [[count(HEAVY_WORKS, "<", 1, False), count(HEAVY_WORKS, ">=", 1)]], n=-1, task="BuilderAssist"))
         if p["com_adv"]:   # its build arm is worth two to five fabbers, and it can't raise an advanced factory itself
             out.append(entry("Lend a Hand Heavy Works", None, p["com_adv"], COMMANDER, [
                 [count(HEAVY_WORKS, "<", 1, False), count(HEAVY_WORKS, ">=", 1), count(WORKS, ">=", 3)]], n=-1, task="BuilderAssist"))

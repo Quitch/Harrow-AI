@@ -42,6 +42,8 @@ PARAMS = {
     # deep_first: so many advanced extractors before advanced power and anti-nukes. adv_per: advanced factories for each advanced extractor, up to adv_top
     # deep_first_n: so many of them at once
     "deep_first": 0, "deep_first_n": 2,
+    # adv_push: until the first advanced factory stands, so many fabbers help with it, whatever the energy store holds. With fewer, the others on the planet begin nothing below it
+    "adv_push": 0,
     # deep_hands: where the enemy lives elsewhere or the land is won, advanced fabbers up to so many on a planet, from deep_hands_mex extractors there on, while less
     # than the share deep_hands_r of its extractors are advanced ones. One of the Exiles' stands on the basic one and both count, so there the share ends at a half
     "deep_hands": 0, "deep_hands_mex": 30, "deep_hands_r": 0.45,

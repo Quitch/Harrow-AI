@@ -1026,6 +1026,14 @@ class Factions(unittest.TestCase):
         self.assertEqual(rich[:-1], plain)
         self.assertEqual([t["test_type"] for t in rich[-1]], ["MetalStorageFrac", "EnergyStorageFrac"])
 
+    def test_many_builders_for_the_first_advanced_factory(self):
+        plain, pushed = (named(make(adv_push=value)[1]) for value in ("0", "6"))
+        self.assertNotIn("Lend a Hand First Works", plain)
+        self.assertEqual(pushed["Heavy Works"]["min_num_assisters"], 6)
+        self.assertEqual(pushed["Heavy Works More"], plain["Heavy Works More"])
+        help_it, = pushed["Lend a Hand First Works"]["build_conditions"]
+        self.assertEqual(help_it, [count(HEAVY_WORKS, "<", 1, False), count(HEAVY_WORKS, ">=", 1)])
+
     def test_bot_fabbers_only_without_a_tank_factory(self):
         plain, one = (named(make(tank_hands=value)[2]) for value in ("0", "1"))
         for name in ("Bot Hands Early", "Bot Hands"):
