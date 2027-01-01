@@ -4440,6 +4440,13 @@ Both earn more metal than Q-Uber until 700 s, and leave part of it unused. So wh
 - In the fourth it was one hovering fabber. The entry for an air factory passed all its tests 1,863 times in 400 s, its `CanFindPlaceToBuild` included, and nothing was built. An entry that passes like this keeps the fabber from everything below it. The likely reason is that the fabber can't reach the free places, which the test doesn't ask.
 - An earlier bench showed that only some places on this moon have room for an engine at all. So Harrow has to win there in another way.
 
+**`g1` on shared starts** (2027-01-01, eight maps of `space`, both seats, whole games with a draw at 3,600 s): 9 won, 7 lost, 56%. `x0` had 59% over the same maps (16 games, draw at 2,700 s), so the changes for separate starts neither help nor hurt here as far as 16 games can tell.
+
+- Both wins on EVAK-TWO and one on EVAK came with a finished engine of Harrow's, at 1,572 to 1,603 s. So engines win on shared starts, too, where a map has them.
+- Of the seven lost games two ended by 1,215 s, and five after 2,000 s. In those five Harrow had one launcher or none until 2,000 s, except on Scarred Sands.
+- At 1,000 s it has 49 extractors against 44.
+- Together with separate starts at about 55% this isn't enough for the gate, which needs 60% over 36 shared and 28 separate starts.
+
 **Engine works before a teleporter** (2027-01-01, one recorded game of `g1` on Piratical). With `doom_pri=1013` the entry for the first factory on an engine moon stands above the one for the moon's teleporter.
 
 - Three times a single landed air fabber began an advanced air factory there, 3,600 metal, and was killed after about 170 s. No army came with it: without a teleporter on the moon none can.
