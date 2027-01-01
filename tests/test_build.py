@@ -8,7 +8,7 @@ import build
 import races
 from conditions import (
     BOARDERS_2, BOMBERS, CATALYSTS, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAGS, FLAK, HEAVY_WORKS, HERE, HOME_ARMY, HOME_BASE, MARKS, ONE_PLANET, ORBITAL_FABBERS, SHIELDS, SILOS, UMBRELLAS, WORKS, count, count_all,
-    enemy_commander, enemy_ratio, energy_below, entry, in_base, metal_banked, no, ratio, rules, yes)
+    elsewhere, enemy_commander, enemy_ratio, energy_below, entry, in_base, metal_banked, no, ratio, rules, yes)
 
 ALL = "legion+bugs+exiles"
 EVERY_OPTION = {"crowd": "2", "gate_any": "2", "probe": "2", "calm": "250", "com_near": "45", "lend_com": "0.1", "orb_lead": "2", "orb_mine": "6", "deep_first": "5", "adv_per": "0.35"}
@@ -974,6 +974,16 @@ class Factions(unittest.TestCase):
             self.assertEqual(mark["compare0"] == ">=", "OtherPlanetNeedsLandUnitAssistance" in [t["test_type"] for t in group])
             if mark["compare0"] == "<":
                 self.assertIn([t for t in group if t is not mark], plain)
+
+    def test_a_landing_is_met_before_it_grows(self):
+        given = {"races": "exiles", "exiles.flag": "3", "exiles.flag_mex": "20"}
+        self.assertNotIn("Rout Exiles", named(make(**given)[3]))
+        made = named(make(**{"exiles.rout": "12"}, **given)[3])
+        self.assertNotIn("Rout", made)
+        tests = made["Rout Exiles"]["build_conditions"][0]
+        self.assertEqual([t["value0"] for t in tests if t["test_type"] == "UnitPoolCount"], [12])
+        self.assertTrue(enemy_commander("<=") in tests and elsewhere({"flag": 3}) in tests)
+        self.assertTrue(made["Host Exiles"]["priority"] < made["Rout Exiles"]["priority"] < made["Horde Exiles"]["priority"])
 
     def test_a_faction_has_group_sizes_of_its_own(self):
         """Its groups stand beside those of the others, and the Commander's mark tells them apart"""

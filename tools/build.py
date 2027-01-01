@@ -76,7 +76,8 @@ PARAMS = {
     "duel_n": 8, "duel": 1.0,   # against enemy aircraft: fighters to have first, and then for each bomber
     # attacks
     # keep: a small group forms only when so many more fighters than att_min are in the pool, and takes up to band_max of them. Only units in the pool answer a threat at home
-    "keep": 0, "band_max": 30, "prowl": 0, "prowl_n": 2, "raid": 0, "raid_n": 2, "att_min": 3, "att_mid": 28, "att_big": 55, "beh_band": 1.2, "beh_host": 2.0, "close": "Close", "stand": 1, "flak_in": "Escort",
+    # rout: where the enemy's Commander doesn't live, the middle group leaves with so many, before the enemy's first teleporter there brings an army (flag)
+    "rout": 0, "keep": 0, "band_max": 30, "prowl": 0, "prowl_n": 2, "raid": 0, "raid_n": 2, "att_min": 3, "att_mid": 28, "att_big": 55, "beh_band": 1.2, "beh_host": 2.0, "close": "Close", "stand": 1, "flak_in": "Escort",
     # sizes_of is worked out: the group sizes (see SIZES) of the factions that have others than the base game's
     "sizes_of": {}, "rain": 20, "fleet_min": 2, "fleet_pool": 3, "lake": 0.1, "lake_r": 0.3,
     # crossing to other planets
@@ -213,7 +214,7 @@ NEEDED = {
 FOR_THE_TREE = {"name", "path", "races", "seers", "dbg", "net", "net_go", "net_run", "net_few", "net_aim", "net_mode", "net_com", "rain_aim", "rain_go", "rain_run", "rain_few", "kite_go", "kite_run",
                  "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay", "spots"}
 
-SIZES = ("keep", "band_max", "att_min", "att_mid", "att_big", "beh_band", "beh_host")
+SIZES = ("rout", "keep", "band_max", "att_min", "att_mid", "att_big", "beh_band", "beh_host")
 
 
 def drop_unused(params):

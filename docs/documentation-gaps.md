@@ -691,8 +691,10 @@ Q-Uber, with a cap of 3,000 by `tier-inventory.md`, stops the same way: 25 of it
 - Docs: a shared answer to `CanFindMetalSpotToBuildBasic` is reported, and not tested.
 - Still not tested on its own. `spot_ways` writes an entry for each way of moving, each with its own `value0` in the test, so that no answer can be shared. In eight games to 1,000 s it changed nothing that stands out from chance (2027-01-01). A probe with a walking and a flying fabber at one base with a spot under water would settle it.
 
-### G75. A minimum of helpers stops the Exiles' basic fabbers
+### G75. A minimum of helpers stops the Exiles' basic fabbers too (confirmed 2027-01-01)
 
 - Docs: while a build has fewer helpers than its `min_num_assisters`, the other fabbers on the planet that could help skip every item of its priority or below, and one that has no way to the build is held back as well. They name combat fabbers as the ones whose build arm sets `can_only_assist_with_buildable_items`.
 - The basic fabbers of the Exiles have that build arm too (`t_build_arm`, version in use on 2027-01-01). Nothing says whether a fabber that can't help because of it is held back.
-- Seen on 2027-01-01 in two recorded games on Annihilator, build 124763: with a Catalyst under construction, whose entry has a minimum of 12, the jobs that basic fabbers on that planet began fell from 24 and 20 a minute to 1 and 4, for five to seven minutes. So it seems that they are held back. A test of two versions with and without such minimums runs (testing.md, "The Exiles on Orbital maps").
+- Seen on 2027-01-01 in two recorded games on Annihilator, build 124763: with a Catalyst under construction, whose entry has a minimum of 12, the jobs that basic fabbers on that planet began fell from 24 and 20 a minute to 1 and 4, for five to seven minutes, and 7 to 9% of them had a job, from 35 to 37%.
+- The counter-test: in two recorded games of a version without the minimum 37% and 21% of them had a job while the Catalyst was under construction, from 37% and 32% before. So a fabber that can't help because of its build arm is held back.
+- It costs less than it looks: over 11 and 10 games to 1,200 s the version without these minimums had no lead in income (testing.md, "The Exiles on Orbital maps").
