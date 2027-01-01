@@ -698,3 +698,9 @@ Q-Uber, with a cap of 3,000 by `tier-inventory.md`, stops the same way: 25 of it
 - Seen on 2027-01-01 in two recorded games on Annihilator, build 124763: with a Catalyst under construction, whose entry has a minimum of 12, the jobs that basic fabbers on that planet began fell from 24 and 20 a minute to 1 and 4, for five to seven minutes, and 7 to 9% of them had a job, from 35 to 37%.
 - The counter-test: in two recorded games of a version without the minimum 37% and 21% of them had a job while the Catalyst was under construction, from 37% and 32% before. So a fabber that can't help because of its build arm is held back.
 - It costs less than it looks: over 11 and 10 games to 1,200 s the version without these minimums had no lead in income (testing.md, "The Exiles on Orbital maps").
+
+### G76. An entry that passes its tests for ever and is never built
+
+- Docs: without `CanFindPlaceToBuild` an item whose task finds no site passes again and again, and the fabber gets to nothing below it. With the test that lasts up to 30 seconds. The AI takes the first site that the builder can get within build range of. Whether the test asks for that too isn't said.
+- Seen on 2027-01-01 in one recorded game with every test logged, build 124763, the Exiles on Hell Raiser (Demon's Den, radius 250, lava): from 254 s on a single hovering fabber stood on that moon. An entry for an air factory, with `CanFindPlaceToBuild`, passed 1,863 times in 400 s. Nothing was begun, and no entry below it was asked.
+- The likely reason is that no free site can be reached by that fabber, and the test doesn't ask. That isn't shown: the sites themselves weren't read.

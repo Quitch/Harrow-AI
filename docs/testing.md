@@ -4373,6 +4373,25 @@ Seven of the ten came after 1,600 s, when Q-Uber earns twice as much.
 - With 1.5 SE or more above zero in the income, a change goes into the base of the next whole games, unless what stands falls by 1.5 SE. `umb` saves on what protects later, so 1.5 or more makes it a factor there and no part of the base.
 - Whole games decide whether a better economy wins more.
 
+**The other factions have the same gap** (2027-01-01, `lb15`, the same logged tests, Basilica, Pax, EVAK, and Zaphod, four games each to 800 s):
+
+| From | Legion: metal store over 75% | Energy store under 25% | Bugs: metal store over 75% | Energy store under 25% |
+| --- | --- | --- | --- | --- |
+| 200 s | 0% | 55% | 5% | 58% |
+| 300 s | 40% | 90% | 22% | 78% |
+| 400 s | 40% | 90% | 50% | 55% |
+| 500 s | 50% | 20% | 50% | 55% |
+| 600 s | 50% | 40% | 50% | 75% |
+| 700 s | 40% | 50% | 55% | 25% |
+
+Both earn more metal than Q-Uber until 700 s, and leave part of it unused. So what helps the Exiles here is tried for every faction in the improvement rounds.
+
+**Why no engine is ever finished on Demon's Den** (2027-01-01). Three recorded games of `g1`, and a fourth with every test logged. The moon with engines there is Hell Raiser, a small planet of lava.
+
+- In the three games six to twelve fabbers stood idle on it for the rest of the game.
+- In the fourth it was one hovering fabber. The entry for an air factory passed all its tests 1,863 times in 400 s, its `CanFindPlaceToBuild` included, and nothing was built. An entry that passes like this keeps the fabber from everything below it. The likely reason is that the fabber can't reach the free places, which the test doesn't ask.
+- An earlier bench showed that only some places on this moon have room for an engine at all. So Harrow has to win there in another way.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.
