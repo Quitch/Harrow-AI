@@ -4389,7 +4389,7 @@ Seven of the ten came after 1,600 s, when Q-Uber earns twice as much.
 - Only `tank` goes into the base. The unused metal isn't cured by helping more or by more basic plants at once, though four recorded games had looked like it.
 - Fewer fabbers make it worse, and so does power without advanced plants. So the opposite of both is worth a test.
 - **The gap is extractors.** Harrow has 22 at 400 s, 38 at 600 s, and 57 at 800 s, and Q-Uber 24, 49, and 77, finished ones of every kind. Of Q-Uber's 77, nine are the base game's kind, which its orbital fabbers build on other planets. Harrow's transports are slower.
-- **The recordings showed less of this gap.** Up to here the client games were against Queller 5.30.1 and AI Bugfixes 3.1.3, and the headless ones against 5.30.2 and 3.1.4. Queller's 5.30.2 lets the first advanced factory start sooner. In 17 recorded games Harrow had as many extractors as Q-Uber at 800 s. From now on both use the same versions.
+- **The recordings showed less of this gap.** Up to here the client games were against Queller 5.30.1 and AI Bugfixes 3.1.3, and the headless ones against 5.30.2 and 3.1.4. Queller's 5.30.2 lets the first advanced factory start sooner. In 17 recorded games Harrow had as many extractors as Q-Uber at 800 s. That also counts unfinished ones, and seven of the 17 were on Annihilator, so how much of it is the version isn't known. From now on both use the same versions.
 - **The speed isn't the reason.** `g1` played 14 games to 800 s on these maps at 5 times normal speed, and 14 at 20 times. At 600 s Harrow has 42 and 44 extractors, and Q-Uber 48 and 50. At 800 s it's 60 and 61 against 72 and 74.
 
 **Series es3: extractors, builders, and power, written before its first game** (2027-01-01). Base `g1` with `tank`, otherwise as es2: seven maps, 16 versions, 112 games to 1,000 s, 8 changes.
@@ -4407,6 +4407,7 @@ Seven of the ten came after 1,600 s, when Q-Uber earns twice as much.
 
 - **Read:** as es2, the mean of Harrow's metal income at 800 and 980 s, and beside it the standing metal.
 - With 1.5 SE or more above zero a change goes into the base of the whole games, unless what stands falls by 1.5 SE. `emer` is read over both series.
+- **Added at 05:08 UTC, before any game of es3 was read.** `top` and `orb` can't go into the base by this screen: with 1.5 SE or more they become factors of the whole games. `top` saves on what protects later, and Legion's `orb` lost 17% of the score on separate starts in spite of a better economy. And each change is also read as Harrow's income minus Q-Uber's, because in es2 `tank` seemed to raise Q-Uber's income as well, which it can't. A change that has 1.5 SE only in Harrow's own income, and less than 0.5 in the difference, is played again.
 - `more`, `air_fab`, `bots`, and `orb` act before the mark can stand, so they count for shared starts too. What goes in of them is tested there as well before it stays.
 
 **The other factions have the same gap** (2027-01-01, `lb15`, the same logged tests, Basilica, Pax, EVAK, and Zaphod, four games each to 800 s):
