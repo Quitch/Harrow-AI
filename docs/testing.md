@@ -4596,6 +4596,18 @@ Extractors of Harrow minus Q-Uber's. On Annihilator and Zaphod the two agree. On
 - A launcher before about 160 s costs extractors. Asking for helpers doesn't bring it forward.
 - **2 extractors and 1 factory is too early.** In a recorded game against Q-Uber on Zaphod it was begun at 77 s, and the first fabber began a teleporter on the next planet at 188 s. The home teleporter came at 99 s, as soon as the launcher stood. Both, with four transports, took the metal of the first two minutes: 6 extractors at 276 s against 11. So the home teleporter should wait for the one on the other planet (`gate_any=1`).
 
+**The home teleporter second** (2027-01-01). The same bench to 480 s with `gate_any=1`, where the home teleporter waits until one is begun on another planet. Medians over the four maps, both seats.
+
+| Launcher from | Priority | Launcher | First and second teleporter | Extractors at 200, 300, 400, 470 s | Metal/s then |
+| --- | --- | --- | --- | --- | --- |
+| 9 extractors, 3 factories | 871 | 174 s | 347, 386 s | 10, 16, 24, 32 | 50, 80, 120, 160 |
+| 6, 2 | 871 | 173 s | 326, 424 s | 10, 16, 26, 34 | 50, 82, 130, 172 |
+| 4, 1 | 871 | 150 s | 340, 405 s | 8, 16, 24, 26 | 42, 78, 120, 132 |
+| 4, 1 | 995 | 154 s | 354, 381 s | 8, 12, 22, 30 | 38, 62, 110, 150 |
+
+- An earlier launcher doesn't bring the first teleporter forward, and it costs extractors. The first transport has to be built, loaded, and flown in any case.
+- Six extractors and two factories are at least as good as nine and three, so that is what the next series tests.
+
 **Hell Raiser takes no teleporter at the usual clearance, and a hovering fabber often can't build there** (2027-01-01). One fabber put by the script at each of 12 places of the moon at 40 s, against an idle enemy, 200 s, four clearances in the list (`gate_fits=3`).
 
 | Fabber | Teleporter finished by 200 s | `CanFindPlaceToBuild` passed hundreds of times and nothing was built | Other |
@@ -4615,6 +4627,8 @@ Extractors of Harrow minus Q-Uber's. On Annihilator and Zaphod the two agree. On
 | with three gun towers at the teleporter | teleporter on Beta at 424 s, lost at 563 s, never more than one fighter there | Bacon held from 560 s, Hotshot and Money Ball lost with their teleporters standing for 150 s and 60 s | Petram and Imperator held, with no more than 4 extractors |
 | with a radar there (`gate_eye=1`), the home teleporter second | on Beta at 480 s, lost at 673 s, no fighter there, 40 or more at home | Bacon and Money Ball held, 32 extractors on Money Ball | Imperator held, 10 fighters and 24 extractors |
 | and `cross_off=8` | Beta held to the end, 40 fighters and 24 extractors | Bacon held, Money Ball lost at 696 s | Imperator held, 40 fighters and 32 extractors |
+
+On Piratical all three versions still had their base on Clew and the one on Port Royal at 900 s.
 
 - In the recorded game on Zaphod before these, the base on Beta fell at 700 s to about 50 land units. Harrow had about 130 at home then, and a teleporter at both ends.
 - `Crossing Now` wants 1.5 fighters at home for each extractor, so 36 to 48 of them. `Crossing` wants a home planet with no enemy on the ground, and one landed fabber is an enemy on the ground.
