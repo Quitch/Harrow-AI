@@ -4841,7 +4841,7 @@ What stands at 800 s, Harrow / Q-Uber:
 | Version | Settings |
 | --- | --- |
 | `g7` | the base |
-| `p1` | `orb_plant=1`, an orbital fabber that builds the plant, with two helpers or more |
+| `p1` | `orb_plant=1 orb_plant_lo=2`, an orbital fabber that builds the plant, with two helpers or more |
 | `p2` | `orb_plant=1 orb_plant_lo=0`, the same without a fewest number of helpers. The Exiles' basic fabbers can't help with the plant, and by [G75](documentation-gaps.md) a minimum holds them back |
 
 - **Read:** Harrow's metal income from extractors and plants on a logarithmic scale, the mean at 400, 550, and 700 s, with the map and the seat taken out.
@@ -4857,6 +4857,8 @@ What stands at 800 s, Harrow / Q-Uber:
 | Monday Night | 192 | 165 | 179 |
 
 The plant seems to pay on Annihilator, and not on Monday Night, where most of the stalled openings are. So one orbital fabber that comes after the launcher isn't the answer to those. `p2` stays an option for the next round against Q-Uber, where a longer series can tell.
+
+Until PR #40 `orb_plant_lo` was 2 where it isn't given, also in `x9`, `x10`, `es1`, and `gr1`. One orbital fabber can't have two helpers, so those games can have measured the plants too low. It's 0 now.
 
 **The MLA's home planet stops, too, later on** (2027-01-01). Any fabber of the base game can build the geothermal plant, and Harrow has an entry for it, from six extractors on. But its priority is below extractors, power, and factories. One logged growth game on Annihilator (`pg1`, the idle enemy behind towers, stopped at about 800 s to free memory): from 450 s on the only empty spot at home was an energy spot for about two thirds of the time. In that state Harrow founded 3 bases in 28 s of the log's time, and before it 34 in 50 s.
 
@@ -4910,6 +4912,7 @@ In the 14 Orbital games with separate starts it's 8-3-3, 68%. The losses are on 
 **Version lbe1 is the one that is frozen**, not `g7`. Its Exiles have every entry of `g7`. Its MLA, Legion, and Bugs are the ones of release 1.2.0 (`lb8`) again, where `g7` had the settings that Legion got in `lb15`, and "Crossing Rest" for the Bugs too. The only differences that are left between those three and `lb8` are in unit filters that none of their units meets: planet engines, which only the Exiles build, and the Meerkat.
 
 - Legion's settings of `lb15` were no better in counted Orbital games (45% and 55%) than `lb8`'s (50% and 52%). They come back with Legion's own next round, and are at the tag `lb15`: `sting=4 adv_lo=5 army_top=1200 ferry_won=3 won_top=300 cross_in=1 cross_rest=12 beach=3`.
+- **Known, and left for the next version:** the anti-nuke that guards the Exiles' planet engines has a lower priority than the engine. So it waits while an engine has fewer than eight helpers, and one missile can destroy the engines that stand.
 - So this release changes nothing for the three factions, and their re-checks only ask what the new build did. A target that fails falls back by the rule, and the release doesn't wait for it.
 
 **Before its counted series: the second half of the Orbital games.** The conditions of 2026-12-30 ask for 64 Orbital games before the counted series of any faction, 60% or more, and 50% with separate starts. `lbe1` plays the second 32, the same 16 maps from both seats, and they count together with `g7`'s, because the Exiles' entries are the same. That needs 38.5 points of 64, and 14 of 28 with separate starts. If either is missed, no counted series is played with this version.

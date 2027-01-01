@@ -411,6 +411,8 @@ class Options(unittest.TestCase):
         plain, helped = (named(make(pad_help=given)[1])["Pad"] for given in ("0", "3"))
         self.assertEqual((plain.get("min_num_assisters"), helped["min_num_assisters"]), (None, 3))
         self.assertEqual({k: v for k, v in helped.items() if k != "min_num_assisters"}, plain)
+        many = named(make(pad_help="6")[1])["Pad"]
+        self.assertEqual((many["min_num_assisters"], many["max_num_assisters"]), (6, 6))
 
     def test_orbital_fabbers_go_ahead_of_the_transports_to_the_enemy(self):
         _, fabbers, factories, _, _ = make(flag="3", gate_crew="2", gate_crew_mex="40", yard_fab="0")
@@ -967,7 +969,10 @@ class Factions(unittest.TestCase):
         self.assertFalse(own_plants())   # the Exiles' own fabbers can't
         plant, = own_plants(**{"exiles.orb_plant": "1"})
         self.assertEqual(plant["builders"], ["HwOrbFabs"])
+        self.assertNotIn("min_num_assisters", plant)   # one orbital fabber alone can't have helpers
         self.assertIn("Commander & Custom6", [test.get("unit_type_string0") for test in plant["build_conditions"][0]])   # the builders' key is the base game's too
+        later, = own_plants(**{"exiles.orb_plant": "1", "gate_ahead": "2"})   # on another planet the teleporter comes first
+        self.assertEqual(len(later["build_conditions"]), 2 * len(plant["build_conditions"]))
         hands = named(make(races=ALL, **{"exiles.orb_plant": "2"})[2])
         self.assertNotIn("Plant Hands", hands)
         free, few = hands["Ex Plant Hands"]["build_conditions"][0]

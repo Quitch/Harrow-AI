@@ -54,7 +54,7 @@ PARAMS = {
     "help_min": 1,
     # orb_plant: so many orbital fabbers on each planet with a free energy spot, for geothermal plants. The Exiles' launcher makes the base game's orbital fabber, and none
     # of their own fabbers can build the plant. From the first launcher on, the engine counts energy spots for them too, and one free spot in a small base stops all new bases
-    "orb_plant": 0, "orb_plant_lo": 2,   # orb_plant_lo: the fewest helpers. Below it, fabbers that can't help begin nothing of a lower priority
+    "orb_plant": 0, "orb_plant_lo": 0,   # orb_plant_lo: the fewest helpers. Below it, fabbers that can't help begin nothing of a lower priority. Only orbital fabbers can
     # geo_open: the priority of a geothermal plant where the base has no free metal spot, from geo_open_mex extractors on (0 = no such entry). A base with a free energy
     # spot and at most as many spots taken keeps the AI from founding its next base. Only the base game's fabbers can build the plant
     "geo_open": 0, "geo_open_mex": 3, "geo_open_hi": 3,
@@ -183,7 +183,8 @@ PARAMS = {
     # doom_fits: so many more clearances for the engines and the advanced factory of their crew. Each has places of its own, and a small planet with lava has few
     # doom_works: so many advanced factories for the engines' crew, the ones after the first once an engine is under way. One takes 50 s for each of the crew
     # doom_early: those after the first as soon as it stands, before any engine. One factory alone makes an advanced fabber every 40 to 50 s
-    # doom_pri: the priority of the engines and of their crew's works. Above 1012 the crew doesn't leave them for an advanced power plant each time the energy store is half empty
+    # doom_pri: the priority of the engines and of their crew's works. Above 1012 the crew doesn't leave them for an advanced power plant each time the energy store is half empty.
+    # Above 1005 the anti-nuke of halley_guard also waits while an engine has fewer than doom_help helpers
     # doom_power: so many power plants at once that basic fabbers raise beside an engine under way while the energy store is below 60%
     # doom_n, cata_n: so many engines, and so many Catalysts, under construction at once
     # doom_eyes: scout satellites once either stands, as the AI has to know the target (flag). No launcher is started while either stands or is under way

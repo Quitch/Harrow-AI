@@ -226,7 +226,8 @@ class Fabbers:
                   sort="FromBuilder", placement=rules("FromBaseCenter", 0)),
         ] + ([entry("Geothermal Open", "GeothermalPlant", p["geo_open"], ANY, [
             [yes("CanFindEnergySpotToBuild"), no("BaseHasEmptyMetalSpotForBasic"), count(EXTRACTORS, ">=", p["geo_open_mex"])]], n=2, helpers=(0, p["geo_open_hi"]),
-                    sort="FromBuilder", placement=rules("FromBaseCenter", 0))] if p["geo_open"] else []) + ([entry("Orbit Plant", "GeothermalPlant", 1012, ["HwOrbFabs"], [[yes("CanFindEnergySpotToBuild")]], n=4, helpers=(p["orb_plant_lo"], 6), sort="FromBuilder",
+                    sort="FromBuilder", placement=rules("FromBaseCenter", 0))] if p["geo_open"] else []) + ([entry("Orbit Plant", "GeothermalPlant", 1012, ["HwOrbFabs"], self.after_gate([[yes("CanFindEnergySpotToBuild")]]), n=4,
+                    helpers=(p["orb_plant_lo"], 6), sort="FromBuilder",
                     placement=rules("FromBaseCenter", 0))] if p["orb_plant"] else [])
 
     def metal(self):
@@ -637,7 +638,7 @@ class Fabbers:
         if p["pad_back"]:   # once every planet is held, only the enemy in orbit brings a lost pad back: no other works makes orbital fighters
             groups.append([MANY_PLANETS, yes("EnemyOrbitalPresenceOnPlanet"), HERE, count(PADS, "<", 1), count(WORKS, ">=", p["pad_sf"]),
                            place("OrbitalLauncher")])
-        return entry("Pad", "OrbitalLauncher", p["pad_pri"], ANY, groups, helpers=(p["pad_help"], 4), placement=rules(buffer=4))
+        return entry("Pad", "OrbitalLauncher", p["pad_pri"], ANY, groups, helpers=(p["pad_help"], max(4, p["pad_help"])), placement=rules(buffer=4))
 
     def gate_site(self, buffer=4):
         return {"sort": "FromBuilder", "placement": rules("FromBaseCenter", buffer=buffer)} if self.p["gate_near"] else {"placement": rules(buffer=buffer)}
