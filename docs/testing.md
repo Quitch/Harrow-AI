@@ -4613,7 +4613,7 @@ Extractors of Harrow minus Q-Uber's. On Annihilator and Zaphod the two agree. On
 | Version | Zaphod | Monday Night | Pax |
 | --- | --- | --- | --- |
 | with three gun towers at the teleporter | teleporter on Beta at 424 s, lost at 563 s, never more than one fighter there | Bacon held from 560 s, Hotshot and Money Ball lost with their teleporters standing for 150 s and 60 s | Petram and Imperator held, with no more than 4 extractors |
-| with a radar there (`gate_eye=1`), the home teleporter second | on Beta at 480 s, lost at 673 s, no fighter there, 40 or more at home | Bacon and Money Ball held | stopped for lack of memory |
+| with a radar there (`gate_eye=1`), the home teleporter second | on Beta at 480 s, lost at 673 s, no fighter there, 40 or more at home | Bacon and Money Ball held, 32 extractors on Money Ball | Imperator held, 10 fighters and 24 extractors |
 | and `cross_off=8` | Beta held to the end, 40 fighters and 24 extractors | Bacon held, Money Ball lost at 696 s | Imperator held, 40 fighters and 32 extractors |
 
 - In the recorded game on Zaphod before these, the base on Beta fell at 700 s to about 50 land units. Harrow had about 130 at home then, and a teleporter at both ends.
