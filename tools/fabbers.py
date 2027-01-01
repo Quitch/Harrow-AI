@@ -196,17 +196,24 @@ class Fabbers:
             return entries
         return [dict(e, shared_instance_count="hw-works-com") if e["name"].endswith(" Beside") else e for e in self.beside_commander(entries, buffer=5)]
 
+    def heavy_power(self, short):
+        """The advanced power plants"""
+        p = self.p
+        if not p["pw2"]:
+            return []
+        out = [entry("Power Emergency 2", "HwPower2", 945, ADVANCED, [[energy_below(0.7), short, place("HwPower2")]], n=2, helpers=(2, 6),
+                     shared="hw-power2", placement=rules())]
+        if p["pw_first"]:
+            out.append(entry("Power First", "HwPower2", 1012, ADVANCED, [
+                [count_all(EXTRACTORS, ">=", p["pw_first"]), energy_below(p["pw_first_e"]), place("HwPower2")]], n=p["pw_first_n"], helpers=(2, 6),
+                             sort="FromMainBase", placement=rules()))
+        return out
+
     def power(self):
         p = self.p
         short = ratio(POWER, EXTRACTORS, "<", p["pw_cap"])
         low = value("CurrentEnergyEfficiency", "<", p["pw_em_eff"])
-        heavy = [
-            entry("Power Emergency 2", "HwPower2", 945, ADVANCED, [[energy_below(0.7), short, place("HwPower2")]], n=2, helpers=(2, 6),
-                  shared="hw-power2", placement=rules()),
-            *([entry("Power First", "HwPower2", 1012, ADVANCED, [
-                [count_all(EXTRACTORS, ">=", p["pw_first"]), energy_below(p["pw_first_e"]), place("HwPower2")]], n=p["pw_first_n"], helpers=(2, 6),
-                     sort="FromMainBase", placement=rules())] if p["pw_first"] else []),
-        ] if p["pw2"] else []
+        heavy = self.heavy_power(short)
         return self.beside_commander([
             entry("Power Emergency", "HwPower", 940, ANY, self.after_gate([
                 [low, energy_below(p["pw_em_st"]), short, place("HwPower")],
@@ -643,7 +650,8 @@ class Fabbers:
     def gate_site(self, buffer=4):
         return {"sort": "FromBuilder", "placement": rules("FromBaseCenter", buffer=buffer)} if self.p["gate_near"] else {"placement": rules(buffer=buffer)}
 
-    def gates(self):
+    def first_gates(self):
+        """The first teleporter on another planet"""
         p = self.p
         out = []
         beside = [in_base("Fabber & Mobile", ">=", 1)] if p["gate_near"] else []   # a new base has no known room for seconds, and the fabber left for an old one
@@ -652,6 +660,12 @@ class Fabbers:
                 name, room = (" Fit %d" % buffer, {"value0": buffer + 1}) if buffer != 4 else ("", {})
                 out.append(entry("Gate First" + name, "HwGate", 1006, ANY, [[AWAY, count(GATES, "<", 1), dict(place("HwGate"), **room)] + beside],
                                  helpers=(0, p["gate_help"] - 1), shared="hw-gate-first" if p["gate_fits"] else None, **self.gate_site(buffer)))
+        return out
+
+    def gate_guard(self):
+        """What protects that one, and sees for it"""
+        p = self.p
+        out = []
         if p["gate_flak"]:   # three bombers keep a lone fabber from ever finishing a teleporter, and a tower for a quarter of its metal shoots them down
             new = [AWAY, enemy_commander("<=")]
             out += [entry("Gate Flak First", "HwFlakTower", 1007, BASIC + ADVANCED, [new + [check("PlanetThreat", string0="Air", compare0=">", value0=0), count(FLAK, "<", 1), place("HwFlakTower")]],
@@ -664,6 +678,11 @@ class Fabbers:
         if p["gate_guns"]:   # the enemy comes to the first teleporter by groups of 5 to 12 within minutes, and the army can't cross before they're there
             out.append(entry("Gate Guns", "HwSmallTower", 1005, BASIC + ADVANCED, [[AWAY, enemy_commander("<="), count(GATES, ">=", 1), count(GUNS, "<", p["gate_guns"]), place("HwSmallTower")]],
                              n=2, helpers=(0, 2), placement=rules("FromBaseCenter", near=(GATES, 40), apart=(GUNS, 15))))
+        return out
+
+    def gates(self):
+        p = self.p
+        out = self.first_gates() + self.gate_guard()
         if p["gate_crew"]:
             out.append(entry("Gate Trip", None, 1002, ["HwOrbFabs"], [[SOLID, HELD, elsewhere(p), FREE_PLANET, NO_ORBITAL_FABBER_THERE, in_transit(ORBITAL_FABBERS, "<", 1)]],
                              task="OrbitalFabberMoveToPlanet"))

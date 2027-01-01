@@ -85,6 +85,12 @@ class Factories:
             if p["tank_hands"] and kind == "Bot":
                 for e in out[-3 if p["quiet_fab"] else -2:]:
                     e["build_conditions"] = [group + [count(TANK_WORKS, "<", 1, False)] for group in e["build_conditions"]]
+        return out + self.more_land_hands()
+
+    def more_land_hands(self):
+        """Those for the transports, and for the heavy works"""
+        p = self.p
+        out = []
         if p["ferry_won"] and not p["ferry_air"] and not p["beach"]:   # aircraft fill the numbers above, and none of them boards a transport
             for builders, key, kind in ((TANK, "HwTankFab", "Tank"), (BOT, "HwBotFab", "Bot"))[:1 if p["ferry_tank"] else 2]:
                 out.append(make(kind + " Hands Crew", key, 506, builders, [ruled(p) + [FREE_PLANET, count(ferry_crew(p), "<", p["ferry_won"])]], n=1))
