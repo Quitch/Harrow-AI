@@ -4499,7 +4499,7 @@ Both earn more metal than Q-Uber until 700 s, and leave part of it unused. So wh
 **Why four recorded games on Demon's Den had no engine** (2027-01-01; the first heading here said that none is ever finished there, which is wrong, see below). Three recorded games of `g1`, and a fourth with every test logged. The moon with engines there is Hell Raiser, a small planet of lava.
 
 - In the three games six to twelve fabbers stood idle on it for the rest of the game.
-- In the fourth it was one hovering fabber. The entry for an air factory passed all its tests 1,863 times in 400 s, its `CanFindPlaceToBuild` included, and nothing was built. An entry that passes like this keeps the fabber from everything below it. The likely reason is that the fabber can't reach the free places, which the test doesn't ask.
+- In the fourth it was one hovering fabber. The entry for an air factory passed all its tests 1,863 times in 400 s, its `CanFindPlaceToBuild` included, and nothing was built. An entry that passes like this keeps the fabber from everything below it. Why isn't known. (This said that the test doesn't ask whether the fabber can reach the place. By the engine's source it does.)
 - An earlier bench, with Legion's larger engine, showed that only some places on this moon have room for one.
 - **Correction** (2027-01-01, 06:24 UTC): of 22 whole headless games of the Exiles on Demon's Den six had a finished engine, and four of those six had two or three. So it depends on where on the moon the fabbers land, and Harrow can win there with engines. Harrow won three of the six, and two of the other 16.
 
