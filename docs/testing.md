@@ -4762,6 +4762,47 @@ What stands at 800 s, Harrow / Q-Uber:
 - **Read:** Harrow's income from extractors, the mean at 700 and 800 s, on a logarithmic scale. A change with 2 standard errors or more above zero goes into one package, `grow`. That package is one factor of the next whole-game series. Nothing goes into the base from this bench.
 - es2 and es3b found next to nothing in the economy against Q-Uber, with standard errors of 6% of the income. This bench should have 3 to 4%.
 
+**Result of gr1** (224 games, none void, 2027-01-01): no change reaches 2 standard errors, so `grow` is empty and ew2 has no factor from this bench.
+
+| Change | Income from extractors, 700 and 800 s (±4.2%) | Basic / advanced extractors at 800 s, without and with | What it did |
+| --- | --- | --- | --- |
+| `plant` | +6.5% (1.5 SE) | 73, 9 / 77, 11 | |
+| `umb` | +5.0% | 74, 9 / 76, 11 | |
+| `fabs` | +5.0% | 74, 10 / 76, 10 | 44 basic fabbers and 35 |
+| `army` | +3.8% | 75, 10 / 75, 11 | 115 fighters and 101: a small cut only |
+| `more` | +2.3% | 74, 10 / 76, 11 | |
+| `air` | +2.2% | 74, 10 / 76, 10 | |
+| `any` | +1.2% | 74, 10 / 76, 10 | |
+| `orb` | +0.8% | 77, 9 / 73, 11 | |
+| `emer` | +0.1% | 76, 10 / 74, 11 | |
+| `early` | -0.4% | 75, 11 / 75, 10 | nothing: the first advanced factory stands at 487 s without it and 512 s with it |
+| `pad` | -1.3% | 75, 10 / 75, 10 | |
+| `deep` | -2.6% | 76, 10 / 74, 11 | |
+| `guard` | -2.7% | 75, 10 / 75, 10 | |
+| `push` | -3.1% | 78, 9 / 72, 12 | the first advanced factory at 459 s, from 543 |
+| `hands` | -3.7% | 77, 10 / 73, 11 | |
+| `gate` | -6.1% (-1.5 SE) | 80, 10 / 70, 11 | as in es4 |
+
+- **How it was read.** The tool's own figure, the lead over the other side, is no use here. It's held within ±1.5, and against an enemy without extractors it stands at 1.5 in nearly every game. So the rule's measure, Harrow's income from extractors, was worked out from the samples, with the map and the seat taken out. With the geothermal plants counted too, `plant` has 1.99 SE, which is below the line as well.
+- **`early` tested nothing.** At a quiet home the first advanced factory may begin from 12 extractors on (`quiet_adv`), so `adv_mex` has no say there. What holds it back is the test `HaveEcoForAdvanced`, or what is ahead of it in the queue.
+- **`push` is the real test of an earlier advanced factory:** it came 84 s sooner, and by 800 s it had brought three advanced extractors more and six basic ones fewer. The income was the same.
+- So the economy can't be moved by these settings one at a time. Each one shifts metal from one kind of growth to another.
+
+**Series ew2: the last whole games for the Exiles on separate starts, written before its first game** (2027-01-01). Base: `g1` with `tank`, and `cross_off=8` from es4. The seven maps, both seats, 8 versions, 112 games, a draw at 2,700 s.
+
+| Change | Settings |
+| --- | --- |
+| `any` | `gate_any=1`, the home teleporter once one is begun elsewhere (es4: 0.6 SE of income) |
+| `twin` | `doom_n=2 cata_n=2`, two engines or Catalysts at once (ew1: +5% ±6) |
+| `rout` | `rout=12`, as in ew1 (+4% ±6) |
+
+- **Read, for each change:** `twin` and `rout` by ew1 and ew2 together, each series weighted by its precision, and `any` by ew2 alone. 1.5 SE or more of the score goes in, and everything else stays out. There's no further round for what is undecided.
+- **Read, for the limit:**
+  1. The sum: what the base has in ew2 without any change, plus the effects that passed. Effects that didn't pass don't count, because the largest of several uncertain ones is mostly luck. Below 40% the Exiles are parked, and no more games are played.
+  2. At 40% or more, that combination plays 28 fresh games, the seven maps twice from both seats. It needs 11.5 of 28 (41%). Its games in ew2 don't count for that, because it was chosen by them.
+  3. Both have to hold. Then `off` and what else passed go to shared starts, before anything is frozen.
+- **What to expect:** ew1 had 16%. `twin` and `rout` would bring that to 25% if both are as good as they looked, and es4 and gr1 have measured income, not wins. So the likely result is that the Exiles are parked.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.
