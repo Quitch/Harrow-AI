@@ -697,6 +697,7 @@ Q-Uber, with a cap of 3,000 by `tier-inventory.md`, stops the same way: 25 of it
 - The basic fabbers of the Exiles have that build arm too (`t_build_arm`, version in use on 2027-01-01). Nothing says whether a fabber that can't help because of it is held back.
 - Seen on 2027-01-01 in two recorded games on Annihilator, build 124763: with a Catalyst under construction, whose entry has a minimum of 12, the jobs that basic fabbers on that planet began fell from 24 and 20 a minute to 1 and 4, for five to seven minutes, and 7 to 9% of them had a job, from 35 to 37%.
 - The counter-test: in two recorded games of a version without the minimum 37% and 21% of them had a job while the Catalyst was under construction, from 37% and 32% before. So a fabber that can't help because of its build arm is held back.
+- Ordered by hand in a sandbox (124763): an advanced bot fabber of the Exiles began an anti-nuke, which their basic fabbers can't build. Two of those had the `assist` order, stood within reach, and had no `build_target`, with the order on the building and on the builder alike. `repair` did nothing either. A basic bot fabber of the base game, which can't build it either, helped at once. The same two Exiles fabbers then helped with a pylon, which they can build. So it is the build arm of this mod, not a rule of the game.
 - It costs less than it looks: over 11 and 10 games to 1,200 s the version without these minimums had no lead in income (testing.md, "The Exiles on Orbital maps").
 
 ### G76. An entry that passes its tests for ever and is never built
