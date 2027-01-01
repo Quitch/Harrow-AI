@@ -4578,6 +4578,36 @@ Extractors of Harrow minus Q-Uber's. On Annihilator and Zaphod the two agree. On
 
 **The Exiles' launcher is late by a setting of Legion's.** `pad_soon=9 pad_sf=3`, a launcher only from nine extractors and three factories on, came into the Exiles' base with the other changes of Legion's series. It was never tested for the Exiles alone.
 
+**The launcher's time, against an idle enemy** (2027-01-01). Zaphod, Monday Night, Pax, and Piratical, from both seats, 330 s. Base: `g3` with `gate_ahead=2`. Medians of the finished launcher, the first transport, and the extractors at 200 and 300 s. Differences below about 30 s aren't resolved with 6 to 8 games each.
+
+| Launcher from | Priority | Helpers wanted | Launcher | Transport | Extractors |
+| --- | --- | --- | --- | --- | --- |
+| 9 extractors, 3 factories (Legion's setting) | 871 | 0 | 189 s | 202 s | 9, 14 |
+| 9, 3 | 995 | 3 | 183 s | 180 s | 8, 14 |
+| 6, 2 | 871 | 0 | 165 s | 174 s | 10, 16 |
+| 6, 2 | 995 | 0 | 226 s | 236 s | 8, 15 |
+| 6, 2 | 995 | 3 | 200 s | 210 s | 9, 13 |
+| 4, 1 | 871 | 0 | 164 s | 178 s | 9, 13 |
+| 4, 1 | 934 | 0 | 186 s | 196 s | 10, 18 |
+| 4, 3 | 995 | 3 | 160 s | 179 s | 8, 12 |
+| 4, 2 | 995 | 0 | 135 s | 145 s | 7, 11 |
+| 2, 1 | 995 | 0 | 110 s | 110 s | 6, 10 |
+
+- A launcher before about 160 s costs extractors. Asking for helpers doesn't bring it forward.
+- **2 extractors and 1 factory is too early.** In a recorded game against Q-Uber on Zaphod it was begun at 77 s, and the first fabber began a teleporter on the next planet at 188 s. The home teleporter came at 99 s, as soon as the launcher stood. Both, with four transports, took the metal of the first two minutes: 6 extractors at 276 s against 11. So the home teleporter should wait for the one on the other planet (`gate_any=1`).
+
+**Hell Raiser takes no teleporter at the usual clearance, and a hovering fabber often can't build there** (2027-01-01). One fabber put by the script at each of 12 places of the moon at 40 s, against an idle enemy, 200 s, four clearances in the list (`gate_fits=3`).
+
+| Fabber | Teleporter finished by 200 s | `CanFindPlaceToBuild` passed hundreds of times and nothing was built | Other |
+| --- | --- | --- | --- |
+| Flying | 5 of 12 | 0 | 6 still at work, 1 without room |
+| Hovering | 3 of 12 | 8 | 1 without room |
+
+- With a `buffer` of 4, the only one until now, there was no room at any place. With 2 there was room for 22 of the 24.
+- At eight places the test passed for the hovering fabber at every check, and the AI gave it nothing else to do. Three places, all of them 600 from the first, worked.
+- So the list of clearances is now 4, 2, 1, 0, and `gate_fits=1` adds the 2.
+- In the recordings Q-Uber's hovering fabbers stood idle there too.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.

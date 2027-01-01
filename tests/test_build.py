@@ -398,10 +398,10 @@ class Options(unittest.TestCase):
     def test_the_first_teleporter_can_try_more_clearances(self):
         plain, more = (named(make(gate_fits=given)[1]) for given in ("0", "2"))
         names = [name for name in more if name.startswith("Gate First")]
-        self.assertEqual(([name for name in plain if name.startswith("Gate First")], names), (["Gate First"], ["Gate First", "Gate First Fit 1", "Gate First Fit 2"]))
-        self.assertEqual([next(t.get("value0") for t in more[name]["build_conditions"][0] if t["test_type"] == "CanFindPlaceToBuild") for name in names], [None, 2, 3])
+        self.assertEqual(([name for name in plain if name.startswith("Gate First")], names), (["Gate First"], ["Gate First", "Gate First Fit 2", "Gate First Fit 1"]))
+        self.assertEqual([next(t.get("value0") for t in more[name]["build_conditions"][0] if t["test_type"] == "CanFindPlaceToBuild") for name in names], [None, 3, 2])
         self.assertEqual({more[name]["shared_instance_count"] for name in names}, {"hw-gate-first"})
-        self.assertEqual([more[name]["placement_rules"]["buffer"] for name in names], [4, 1, 2])
+        self.assertEqual([more[name]["placement_rules"]["buffer"] for name in names], [4, 2, 1])
 
     def test_the_launcher_can_ask_for_helpers(self):
         plain, helped = (named(make(pad_help=given)[1])["Pad"] for given in ("0", "3"))

@@ -645,7 +645,7 @@ class Fabbers:
         out = []
         beside = [in_base("Fabber & Mobile", ">=", 1)] if p["gate_near"] else []   # a new base has no known room for seconds, and the fabber left for an old one
         if p["gate_first"]:   # the army can't follow before there is one, and the enemy finds a new base within minutes
-            for buffer in (4, 1, 2, 0)[:1 + p["gate_fits"]]:   # as with the engines, each clearance tries places of its own, and its test has a value of its own
+            for buffer in (4, 2, 1, 0)[:1 + p["gate_fits"]]:   # as with the engines, each clearance tries places of its own, and its test has a value of its own
                 name, room = (" Fit %d" % buffer, {"value0": buffer + 1}) if buffer != 4 else ("", {})
                 out.append(entry("Gate First" + name, "HwGate", 1006, ANY, [[AWAY, count(GATES, "<", 1), dict(place("HwGate"), **room)] + beside],
                                  helpers=(0, p["gate_help"] - 1), shared="hw-gate-first" if p["gate_fits"] else None, **self.gate_site(buffer)))
