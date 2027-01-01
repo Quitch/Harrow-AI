@@ -64,7 +64,8 @@ Harrow also owes Queller a lot: the documentation it was designed from was writt
 
 ## Where it comes from
 
-It was designed from the [Queller AI documentation](https://github.com/Quitch/Queller-AI/tree/develop/docs), the game's unit specs, and its own test games.
+It was designed from the [Queller AI documentation](https://github.com/Quitch/Queller-AI/tree/develop/docs), the game's unit specs, its own test games, and answers from the
+game's developers about how the AI engine works. Since January 2027, work on it may also use the engine's source code.
 It doesn't copy AI files or values from the base game or from Queller: see [originality](https://github.com/Quitch/Harrow-AI/blob/develop/docs/originality.md).
 
 To change it, or to run its test matches, start with [developing](https://github.com/Quitch/Harrow-AI/blob/develop/docs/developing.md). What changed in each version is in the
