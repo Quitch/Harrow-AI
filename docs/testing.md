@@ -4451,7 +4451,7 @@ Both earn more metal than Q-Uber until 700 s, and leave part of it unused. So wh
 - The saving in energy from tank fabbers alone doesn't show. Basic fabbers spend about 60% of their time walking, and the air fabbers, which cost the most, are the fastest.
 - By map, Harrow's extractors stop growing where Q-Uber's don't: on Annihilator 37, 42, and 49 at 600, 800, and 980 s against 45, 67, and 80, and on Zaphod 30, 40, and 51 against 39, 66, and 87.
 
-**Series w1: whole games on separate starts, written before its first game** (2027-01-01). Base: `g1` with `tank`. The seven maps, 16 versions, 112 games, a draw at 2,700 s.
+**Series ew1: whole games on separate starts, written before its first game** (2027-01-01). Base: `g1` with `tank`. The seven maps, 16 versions, 112 games, a draw at 2,700 s.
 
 | Change | Settings |
 | --- | --- |
