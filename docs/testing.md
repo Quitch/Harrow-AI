@@ -4682,17 +4682,18 @@ By map: Piratical 4 of 16, Demon's Den 3.5, Annihilator and Pax 3, Zaphod 2.5, G
 
 **The limit for the Exiles on Orbital maps, set before gr1, es4, and the next whole-game series have a result** (2027-01-01): these three are the last ones from this base. If the best combination of their changes stays below 40% on separate starts in whole games, by the sum of the effects and by its own games, the Exiles are parked as Legion is, and the improvement rounds begin with what was learned.
 
-**How fast both sides grow when nobody stops them** (2027-01-01). A new bench: the seven maps with separate starts, an idle enemy behind 54 gun towers and 14 anti-air towers that the script puts round its Commander, one seat, 900 s. Without the towers Harrow's army landed and won at 623 to 1,209 s, before any engine was begun. `g1` with `tank`, 7 games, against Q-Uber without towers, 14 games that ended from 640 s on, so its later figures come from few games:
+**How fast both sides grow when nobody stops them** (2027-01-01). A new bench: the seven maps with separate starts, an idle enemy behind 54 gun towers and 14 anti-air towers that the script puts round its Commander, one seat, 900 s. Without the towers Harrow's army landed and won at 623 to 1,209 s, before any engine was begun. `g1` with `tank` and Q-Uber, 7 games each, one for each map:
 
 | At | Harrow: metal/s | Q-Uber: metal/s | Extractors, basic and advanced | Advanced fabbers |
 | --- | --- | --- | --- | --- |
-| 400 s | 130 | 140 | 26, 0 / 26, 0 | 0 / 1 |
-| 600 s | 269 | 348 | 52, 1 / 54, 4 | 1 / 4 |
-| 800 s | 476 | 706 | 78, 6 / 95, 14 | 5 / 11 |
+| 200 s | 55 | 44 | 11, 0 / 9, 0 | 0 / 0 |
+| 400 s | 130 | 144 | 26, 0 / 26, 0 | 0 / 0 |
+| 600 s | 269 | 384 | 52, 1 / 57, 5 | 1 / 4 |
+| 800 s | 476 | 730 (6 games) | 78, 6 / 101, 14 | 5 / 9 |
 
 Metal that Harrow has put into each kind of thing by 600 and 800 s, in thousands: land army 8 and 25, Umbrellas 6 and 10, basic fabbers 10 and 15, land and air factories 6 and 10, advanced factories 4 and 7, advanced fabbers 3 and 10, advanced extractors 1 and 8, power 14 and 25.
 
-- Harrow's income at 400 s is as large as Q-Uber's, and then it spends on an army, Umbrellas, and fabbers that nothing asks for. An advanced extractor costs 1,300 metal and pays that back in 130 s.
+- Harrow's income at 400 s is nearly as large as Q-Uber's, and then it spends on an army, Umbrellas, and fabbers that nothing asks for. An advanced extractor costs 1,300 metal and pays that back in 130 s.
 - It can't show what the army and the Umbrellas are worth against an enemy. Two things make it useful all the same: games take 80 s, and their spread is small.
 
 **Screen gr1: growth without an enemy, written before its first game** (2027-01-01). Base `g1` with `tank`, the seven maps, 32 versions, 224 games to 810 s, 16 changes.
