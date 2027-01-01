@@ -1,6 +1,9 @@
 # Auto detect text files and perform LF normalization
 * text=auto
 
+# GitHub leaves the lock file out of diffs and language statistics
+package-lock.json linguist-generated=true -diff
+
 # Leave development files out of downloaded ZIPs, so that what is left is the mod
 .github/ export-ignore
 docs/ export-ignore
@@ -10,4 +13,8 @@ tools/ export-ignore
 .coveragerc export-ignore
 .gitattributes export-ignore
 .gitignore export-ignore
+.nvmrc export-ignore
+eslint.config.mjs export-ignore
+package-lock.json export-ignore
+package.json export-ignore
 sonar-project.properties export-ignore

@@ -1,4 +1,4 @@
-// Adds Harrow to the lobby's AI list. ES5 only: this must parse on Chromium 40.
+// Adds Harrow to the lobby's AI list.
 (function () {
   var harrow = {
     "name": "Harrow",
@@ -40,8 +40,8 @@
     var foreign = {};
     var look = function (commander, path) {
       $.getJSON("spec:/" + path).then(function (spec) {
-        if (spec.unit_types) foreign[commander] = !_.intersection(spec.unit_types, known).length;
-        else if (spec.base_spec) look(commander, spec.base_spec);
+        if (spec.unit_types) { foreign[commander] = !_.intersection(spec.unit_types, known).length; }
+        else if (spec.base_spec) { look(commander, spec.base_spec); }
       });
     };
     var aiSlots = function () {
@@ -52,7 +52,7 @@
     ko.computed(function () {
       _.forEach(aiSlots(), function (slot) {
         var commander = slot.commander();
-        if (!commander || _.has(foreign, commander)) return;
+        if (!commander || _.has(foreign, commander)) { return; }
         foreign[commander] = false;
         look(commander, commander);
       });
@@ -64,7 +64,7 @@
       var unfit = _.some(aiSlots(), function (slot) {
         return /Random/.test(slot.aiPersonality()) && foreign[slot.commander()];
       });
-      if (unfit) model.aiPersonalityNames = function () { return _.without(names(), harrow.name); };
+      if (unfit) { model.aiPersonalityNames = function () { return _.without(names(), harrow.name); }; }
       try {
         return pick.apply(model, arguments);
       } finally {

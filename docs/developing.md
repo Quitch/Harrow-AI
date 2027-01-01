@@ -38,7 +38,14 @@ A match takes a few minutes for each game, and a series can run for hours. Other
 
 The generator is `build.py`, with one module for each kind of list: `fabbers.py`, `factories.py`, `platoons.py`, and `races.py` for the factions.
 
-Run the tests from the repo's folder with `python -m unittest discover -s tests -t .`
+Before a pull request, run these in the repo's folder. `verify` lints the JavaScript and runs the tests, and CI does the same:
+
+```sh
+npm ci --ignore-scripts        # once, and again when package-lock.json changes
+npm run verify
+```
+
+The tests alone are `python -m unittest discover -s tests -t .`
 
 To play the faction mods too, add `--factions <folder with the mods' zips>` to `setup.py`, and end an entrant's name in `@legion`, `@bugs`, or `@exiles`.
 
@@ -46,3 +53,18 @@ To play the faction mods too, add `--factions <folder with the mods' zips>` to `
 repo's licence, so they are never committed. Set `PA_DIR` if the game isn't in Steam's default folder.
 
 How a version gets to players is in [releasing](releasing.md).
+
+## JavaScript
+
+`eslint.config.mjs` holds each script to what its engine can run. A script with syntax that its engine doesn't know doesn't run at all.
+
+| Files | What runs them | Newest JavaScript |
+|---|---|---|
+| `ui/` | The game's interface, which is CEF (Chromium 150) | ES2026 |
+| `tools/server-script/` | The game server's own script engine, which isn't CEF | ES5, because the stock server scripts use nothing newer |
+| The other scripts in `tools/` | Node | What your Node runs |
+
+Scripts in `ui/` also can't have a `let`, `const`, or `class` at the top level. All the scripts of a scene, the game's and every mod's, share one global scope,
+and when two of them declare the same name that way, the second one doesn't run. Declare it inside a function.
+
+`ui/mods/com.pa.quitch.harrow/new_game.js` is generated: change `SCRIPT` in `tools/package.py`, and run `package.py` before the lint, which only reads the generated file.

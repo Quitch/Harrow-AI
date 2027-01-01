@@ -1,0 +1,15 @@
+{
+  "name": "harrow-ai",
+  "private": true,
+  "scripts": {
+    "lint:js": "eslint .",
+    "test": "python -m unittest discover -s tests -t .",
+    "verify": "npm run lint:js && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-es-x": "^10.1.0",
+    "globals": "^17.15.1"
+  }
+}

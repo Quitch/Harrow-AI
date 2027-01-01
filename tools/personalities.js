@@ -11,7 +11,7 @@ exports.load = function (quellerNewGame) {
   vm.runInContext("var exportsAMD; function define(a, f) { exportsAMD = (typeof a === 'function' ? a : f); } var ko = { observable: function (v) { var f = function (n) { if (arguments.length) v = n; return v; }; f.valueHasMutated = function () {}; return f; } };", box);
   vm.runInContext(src, box);
   const got = vm.runInContext("(typeof ai_types === 'function') ? ai_types() : (exportsAMD ? exportsAMD({}) : null)", box);
-  if (!got) throw new Error("could not read ai.js");
+  if (!got) { throw new Error("could not read ai.js"); }
   if (quellerNewGame) {
     box.model = { aiPersonalities: vm.runInContext("ko.observable", box)(got) };
     box.model.aiPersonalities.valueHasMutated = function () {}; box.model.localChatMessage = function () {};
