@@ -598,6 +598,34 @@ class Options(unittest.TestCase):
         self.assertNotIn("HwCommander", entry["builders"])
         self.assertFalse([t for tests in entry["build_conditions"] for t in tests if t["test_type"] == "EnergyStorageFrac"])
 
+    def test_more_advanced_fabbers_while_extractors_can_still_be_improved(self):
+        self.assertNotIn("Heavy Hands Deep", named(make(flag="3")[2]))
+        made = named(make(flag="3", deep_hands="14", deep_hands_mex="25")[2])["Heavy Hands Deep"]
+        self.assertEqual(made["builders"], named(make()[2])["Heavy Hands"]["builders"])
+        elsewhere, won = made["build_conditions"]
+        room = {"test_type": "UnitCountOnPlanet", "unit_type_string0": "Fabber & Advanced & Mobile - Orbital", "compare0": "<", "value0": 14}
+        for tests in (elsewhere, won):
+            self.assertTrue(any(room.items() <= t.items() for t in tests))
+            self.assertTrue(any(t["test_type"] == "UnitRatioOnPlanet" and t["value0"] == 0.45 for t in tests))
+        self.assertTrue(any(t.get("unit_type_string0") == "Structure & Wall" for t in elsewhere))
+        self.assertTrue(any(t["test_type"] == "PlanetHighestEnemyArmyThreatRatio" for t in won))
+
+    def test_each_way_of_moving_asks_for_a_spot_itself(self):
+        units, fabbers, *_ = make(flag="3", com_stay="2", spot_ways="1")
+        self.assertNotIn("HwWingFabs", make(flag="3", com_stay="2")[0])
+        made, whole = named(fabbers), named(make(flag="3", com_stay="2")[1])
+        asking = ("CanFindMetalSpotToBuildBasic", "CanFindMetalSpotToBuildAdvanced", "CanFindEnergySpotToBuild")
+        numbers = {}   # of a test: the builders that ask with it
+        for e in fabbers:
+            for test in (t for g in e["build_conditions"] for t in g if t["test_type"] in asking and t["boolean"]):
+                numbers.setdefault(test["value0"], set()).update(e["builders"])
+        self.assertEqual([sorted(b.replace("2", "") for b in who if not b.endswith("2")) for _, who in sorted(numbers.items())],
+                         [["HwWalkFabs"], ["HwHoverFabs"], ["HwWingFabs"], ["HwSwimFabs"], ["HwCommander"]])
+        self.assertTrue(all(b in units for who in numbers.values() for b in who))
+        for name in ("Mine", "Mine Flying", "Mine Swimming"):
+            self.assertEqual({k: made[name][k] for k in ("instance_count", "shared_instance_count", "priority")}, {k: whole["Mine"][k] for k in ("instance_count", "shared_instance_count", "priority")})
+        self.assertEqual({made[n]["shared_instance_count"] for n in ("Deep Mine", "Deep Mine Flying")}, {"hw-ways-deep-mine"})
+
     def test_fabbers_may_help_the_works_of_the_engine_crew(self):
         for asked, most in (({}, None), ({"doom_push": "8"}, 8)):
             made = named(make(flag="3", halley="40", cata="50", cata_crew="12", **asked)[2])
@@ -842,6 +870,18 @@ class Factions(unittest.TestCase):
                 self.assertEqual(boats["builders"], ["Hw%sOrbitalLauncher" % tag])
                 self.assertIn(boats["to_build"], self.units)
                 self.assertEqual(named(self.fabbers)["%s Ferry" % tag]["task_type"], "TransportToPlanet")
+
+    def test_orbital_fabbers_build_the_plants_that_no_other_fabber_can(self):
+        def own_plants(**given):
+            return [item for item in make(races=ALL, **given)[1] if item.get("to_build") == "GeothermalPlant" and item["name"].startswith("Harrow Ex ")]
+        self.assertFalse(own_plants())   # the Exiles' own fabbers can't
+        plant, = own_plants(**{"exiles.orb_plant": "1"})
+        self.assertEqual(plant["builders"], ["HwOrbFabs"])
+        self.assertIn("Commander & Custom6", [test.get("unit_type_string0") for test in plant["build_conditions"][0]])   # the builders' key is the base game's too
+        hands = named(make(races=ALL, **{"exiles.orb_plant": "2"})[2])
+        self.assertNotIn("Plant Hands", hands)
+        free, few = hands["Ex Plant Hands"]["build_conditions"][0]
+        self.assertEqual((free["test_type"], free["boolean"], few["value0"]), ("AllEnergySpotsFull", False, 2))
 
     def test_a_given_setting_comes_before_the_table(self):
         def most(name, **given):

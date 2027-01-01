@@ -45,11 +45,11 @@ class Faction:
     def builders(self, item):
         """This faction's builders for an entry, or none when it has no counterpart, and whether the base game's own entry covers it"""
         key = item.get("to_build")
+        if self.borrows(item):
+            return item["builders"], self.OWN not in json.dumps(item["build_conditions"])
         if key and key not in self.names:
             return [], False
         role = self.roles.get(key)
-        if self.borrows(item):
-            return item["builders"], self.OWN not in json.dumps(item["build_conditions"])
         who = [self.names[b] for b in ([role["works"]] if isinstance(role, dict) else item["builders"]) if b in self.names]
         borrowed = key and self.names[key] == key
         if key and not borrowed:   # a borrowed builder can't make the faction's own

@@ -7,6 +7,10 @@ from conditions import (
 
 COMMANDER, BASIC, ADVANCED = ["HwCommander"], ["HwFabs"], ["HwFabs2"]
 ANY = COMMANDER + BASIC + ADVANCED
+SPOT_TESTS = ("CanFindMetalSpotToBuildBasic", "CanFindMetalSpotToBuildAdvanced", "CanFindEnergySpotToBuild")
+WAYS = {way: [("HwFabs", "Hw%sFabs" % key), ("HwFabs2", "Hw%sFabs2" % key)] + [(unit, unit) for unit in units]
+        for way, key, units in (("Walking", "Walk", ()), ("Hovering", "Hover", ()), ("Flying", "Wing", ("HwAirFab", "HwAirFab2")), ("Swimming", "Swim", ("HwShipFab", "HwShipFab2")))}
+WAYS["Commanding"] = [("HwCommander", "HwCommander")]
 ON_FOOT = ["HwLandFabs"]   # aircraft and ships can't use a teleporter
 FACTORY = {"bot": "BasicBotFactory", "tank": "BasicVehicleFactory", "air": "BasicAirFactory", "sea": "BasicNavalFactory"}
 GUNS = "Structure & SurfaceDefense"
@@ -37,7 +41,8 @@ class Fabbers:
                  self.diver_works, self.heavy_works, self.shore_works, self.won_works, self.engines, self.catalysts, self.swim_works, self.space, self.grid,
                  self.flags, self.forts, self.fields, self.shields, self.eyes_and_towers, self.lend_a_hand, self.probes)
         entries = [e for part in parts for e in part()]
-        return self.tethered(entries) if self.p["com_stay"] else entries
+        entries = self.tethered(entries) if self.p["com_stay"] else entries
+        return self.asked_apart(entries) if self.p["spot_ways"] else entries
 
     # --- shapes that many entries share
 
@@ -59,6 +64,26 @@ class Fabbers:
                 places.pop()
             groups = [g + [where] for g in e["build_conditions"] for where in places]
             out.append({**e, "name": e["name"] + (" Self" if fabbers else ""), "builders": COMMANDER, "build_conditions": groups})
+        return out
+
+    @staticmethod
+    def asked_apart(entries):
+        """The engine keeps one answer for each base and moment, whoever asked. A bot that can't get to a spot under water then answers for the aircraft beside it.
+        The spot stays open, and an open spot can hold back every new base. So each way of moving gets an entry of its own, whose test has a number of its own."""
+        out = []
+        for e in entries:
+            if not any(t["test_type"] in SPOT_TESTS for g in e["build_conditions"] for t in g):
+                out.append(e)
+                continue
+            known = [old for members in WAYS.values() for old, _ in members]
+            crews = {way: [new for old, new in members if old in e["builders"]] for way, members in WAYS.items()}
+            crews["Other"] = [b for b in e["builders"] if b not in known]
+            ways = [(number, way, who) for number, (way, who) in enumerate(crews.items(), 1) if who]
+            if len(ways) > 1 and e["instance_count"] > 0:
+                e = {"shared_instance_count": "hw-ways" + e["name"].replace("Harrow", "").replace(" ", "-").lower(), **e}
+            for n, (number, way, who) in enumerate(ways):
+                groups = [[dict(t, value0=number) if t["test_type"] in SPOT_TESTS else t for t in g] for g in e["build_conditions"]]
+                out.append({**e, "name": e["name"] + (" " + way if n else ""), "builders": who, "build_conditions": groups})
         return out
 
     def with_room(self, groups):
@@ -189,7 +214,8 @@ class Fabbers:
                      placement=rules(near=("Commander", p["com_near"] or 45)))] if p["com_pw"] else []) + [   # before it walks to an extractor
             entry("Geothermal", "GeothermalPlant", 870, ANY, [[yes("CanFindEnergySpotToBuild"), count(EXTRACTORS, ">=", 6)]], n=2, helpers=(0, 2),
                   sort="FromBuilder", placement=rules("FromBaseCenter", 0)),
-        ]
+        ] + ([entry("Orbit Plant", "GeothermalPlant", 1012, ["HwOrbFabs"], [[yes("CanFindEnergySpotToBuild")]], n=4, helpers=(2, 6), sort="FromBuilder",
+                    placement=rules("FromBaseCenter", 0))] if p["orb_plant"] else [])
 
     def metal(self):
         p = self.p

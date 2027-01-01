@@ -39,6 +39,14 @@ PARAMS = {
     "adv_mex": 28, "adv_one": 40, "adv_all": 0, "adv_works": 0, "adv_hold": 0, "adv_up": 0, "com_adv": 0, "adv_lo": 2, "any_fab": 0, "adv_fac": 4, "adv_metal": 0.25, "works2": "tank", "hands2": 4, "guns2": 0, "adv_per": 0.0, "adv_top": 12, "sink": 2, "sink_m": 0.65, "sink_adv": 10, "hold2": 5, "deep_n": 5, "deep_hi": 2,
     # deep_first: so many advanced extractors before advanced power and anti-nukes. adv_per: advanced factories for each advanced extractor, up to adv_top
     "deep_first": 0,
+    # deep_hands: where the enemy lives elsewhere or the land is won, advanced fabbers up to so many on a planet, from deep_hands_mex extractors there on, while less
+    # than the share deep_hands_r of its extractors are advanced ones. One of the Exiles' stands on the basic one and both count, so there the share ends at a half
+    "deep_hands": 0, "deep_hands_mex": 30, "deep_hands_r": 0.45,
+    # spot_ways: 1 = fabbers that walk, hover, fly, and swim each ask for a free metal or energy spot with an entry of their own, so a bot can't answer for an aircraft
+    "spot_ways": 0,
+    # orb_plant: so many orbital fabbers on each planet with a free energy spot, for geothermal plants. The Exiles' launcher makes the base game's orbital fabber, and none
+    # of their own fabbers can build the plant. From the first launcher on, the engine counts energy spots for them too, and one free spot in a small base stops all new bases
+    "orb_plant": 0,
     # towers, radar, and scouts
     "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "flak_com": 0, "umb": 0.25, "umb_max": 4, "umb_com": 4, "umb_sky": 1, "anti": 1, "anti_mex": 20, "anti_all": 45, "anti_n": 2, "anti_step": 0, "anti_wide": 1, "anti_pri": 904, "radar_mex": 14,
     # flak_com: so many anti-air towers on the Commander's planet, those round it first, once enemy bombers were seen. A mass of these kills it in one pass
@@ -177,6 +185,7 @@ NEEDED = {
               "anti_all"),
     "flag": ("flag_mex", "flag_mark", "flag_top", "cross_off", "com_stay", "com_power", "fort_umb", "fort_umb_early", "fort_gun", "fort_anti", "fort_match", "silo_fort", "halley", "cata"),
     "flag_mex": ("flag_mark",),
+    "deep_hands": ("deep_hands_mex", "deep_hands_r"),
     "halley": ("halley_hands", "halley_air", "halley_guard"),
     "halley_hands": ("halley_first",),
     "gate_crew": ("gate_crew_mex",),
@@ -225,7 +234,7 @@ def lists(params, quiet=0):
     groups = Platoons(drop_unused({**params, "quiet": params["quiet"] or quiet}))
     params = drop_unused(params)
     return unit_map(bool(params["races"]), bool(params["yard"]), bool(params["spy"]), bool(params["sky_titan"]), bool(params["flag"]), bool(params["halley"]),
-                    bool(params["flag_mark"])), Fabbers(params).entries(), Factories(params).entries(), groups.entries(), groups.templates()
+                    bool(params["flag_mark"]), bool(params["spot_ways"])), Fabbers(params).entries(), Factories(params).entries(), groups.entries(), groups.templates()
 
 
 def whose(name):
