@@ -4272,7 +4272,7 @@ Seven of the ten came after 1,600 s, when Q-Uber earns twice as much.
 - **`umb`** saves on protection against what comes after 1,200 s. So 1.5 or more makes it a factor of the whole games and never a part of their base.
 - **A screen can't show more wins.** Legion's income at 1,000 s grew from 535 to 682 metal/s in this way, and its score on separate starts stayed at 43%. Whole games decide.
 
-**Why the Exiles' fabbers stand still** (2027-01-01). Five games of `x10` recorded in the client (Annihilator twice, Zaphod, Pax, Monday Night; won the two with engines on a moon that needs two of them) show it on Annihilator, where Harrow lost both:
+**A minimum of helpers that holds the Exiles' fabbers back** (2027-01-01; it turned out not to be what costs the games, see the result below). Five games of `x10` recorded in the client (Annihilator twice, Zaphod, Pax, Monday Night; won the two with engines on a moon that needs two of them) show it on Annihilator, where Harrow lost both:
 
 | Harrow's basic fabbers at home | With a job | Jobs begun a minute |
 | --- | --- | --- |
@@ -4294,6 +4294,16 @@ Seven of the ten came after 1,600 s, when Q-Uber earns twice as much.
 
 **The test of the cure, written before its first result:** `f1` is `x3` with `help_min=0`, which leaves out the minimum on every build that only advanced fabbers can begin. `f1` and `x3` each play the seven maps from both seats to 1,200 s (14 games each). Read: metal income at 1,200 s and what stands. With a lead of 1.5 SE or more in income it goes into the base of the next series, and with less it becomes a factor there. New options for that series, all off: `doom_works` (more advanced factories for the engines' crew), `doom_n` and `cata_n` (so many engines or Catalysts at once), and `rich_hands` (advanced fabbers from metal that lies unused).
 
+**Result** (18 games of `x3`, 17 of `f1`, which is more than planned, as seven were void for lack of memory and played again):
+
+| Version | Metal income at 1,190 s, first 21 games | Replays | Together |
+| --- | --- | --- | --- |
+| `x3` | 708 ±105 (10) | 807 ±120 (8) | 752 |
+| `f1` | 771 ±93 (11) | 980 ±179 (6) | 845 |
+
+- The lead is 93 ±118, which is 0.8 SE. So the minimum isn't the cure, and `help_min=0` may become a factor at most.
+- Two games of `f1` on Annihilator, recorded in the client, show that the hold itself is real. While a Catalyst was under construction, 37% and 21% of the basic fabbers at home had a job, and with the minimum 7% to 9%. Harrow lost the one that was played to its end.
+
 **The engines' crew keeps leaving its engine** (2027-01-01, the same recordings, every job of each advanced fabber on the planet that gets engines):
 
 | Game | First engine begun | Finished | Fabbers on it, by minute | Advanced fabbers there |
@@ -4312,6 +4322,56 @@ Seven of the ten came after 1,600 s, when Q-Uber earns twice as much.
 - `g1` is `x3` with `doom_pri=1013` (engines come before power), `doom_help=8` (eight helpers instead of four), `doom_works=3` (two more advanced factories there as soon as an engine is under way), and `doom_power=3` (basic fabbers, who can't help with an engine, build power plants beside it).
 - `g2` is `g1` with `halley_works=8 halley=16` (from 8 and 16 extractors on, from 14 and 28) and `halley_first=4 halley_hands=8` (a basic factory first, and four of its fabbers build the advanced one).
 - **Read:** when the first and the second engine are begun, when the planet hits, and the score. A version whose score leads `x3` by 1.5 SE goes into the base of the next whole-game series. With less, but the second engine 120 s sooner at the median and a score that isn't below, it becomes a factor there.
+
+**Result** (2027-01-01, 10 whole games each):
+
+| Version | Won | Undecided | Lost | Score | Games with two engines | First and second engine finished, median of those |
+| --- | --- | --- | --- | --- | --- | --- |
+| `x3` | 1 | 1 | 8 | 15% | 1 | 961 and 1,120 s |
+| `g1` | 5 | 1 | 4 | 55% | 5 | 920 and 1,101 s |
+| `g2` | 2 | 1 | 7 | 25% | 3 | 1,220 and 1,440 s |
+
+- `g1` leads `x3` by 40 points, 2.1 SE, and won each game in which it finished two engines. By the rule its settings go into the base. Ten games say little about its true score.
+- `g2` is out. Factories and hands for the engines at half the extractors made the engines later, not sooner.
+
+**Landings on Harrow's home** (2027-01-01, recordings on Annihilator). In two of five games Q-Uber's first teleporter on Harrow's home, which stood from 286 and 331 s on, was left alone. Harrow had 25 to 60 fighters there, 400 to 1,300 away from it, and Q-Uber had 1 to 20 beside it. The entry for a large group waits for 40 waiting fighters (`att_mid=40`), and the small ones take six at most.
+
+- `rout=N` adds an attack by the large group from N waiting fighters on, on a planet where the enemy's Commander isn't and where the enemy is weaker.
+- `rt1` is `x3` with `rout=12`. In four recorded games to 900 s on that map it destroyed the first teleporter each time, and Harrow's home had 59 to 79 extractors at 850 s.
+- On the other maps the first teleporter is mostly destroyed without it. So `rout` is a factor of the next whole-game series.
+
+**Harrow wastes metal from 300 to 600 s** (2027-01-01). In the client recordings its first advanced factory takes 250 to 410 s from the first sight of it to its first unit, because one or two fabbers work on it. Ten could do it in 60 s. Entries that never build and only log their tests show the reason. Four games of `x3`, one each on Monday Night, Demon's Den, Pax, and Zaphod, share of 20-second steps:
+
+| From | Metal store over 75% | Energy store under 25% | Energy store under 50% |
+| --- | --- | --- | --- |
+| 200 s | 5% | 50% | 70% |
+| 300 s | 79% | 79% | 84% |
+| 400 s | 100% | 80% | 95% |
+| 500 s | 80% | 40% | 60% |
+| 600 s | 50% | 61% | 72% |
+| 700 s | 40% | 20% | 33% |
+
+- While the metal store is full, income is lost. At the same time there's no energy to spend it with.
+- "Lend a Hand", the only entry through which fabbers help another build, asks for an energy store over half (`lend=0.5`). So most fabbers without a build of their own stand idle, and the advanced factory has one or two builders.
+- Power is limited by numbers, not by its tests: three plants at once from unused metal (`bal_n=3`), and two in an emergency (`pw_em_n=2`).
+- Harrow has 23 fabbers at 400 s and 40 at 600 s, and Q-Uber 11 and 19 (37 games of `x3` and `x10`, medians). Up to 600 s both have the same metal and energy income. One basic plant feeds one fabber at work, and costs two to three times as much as the fabber.
+
+**Series es2: the economy once more, written before its first game** (2027-01-01). Base `x3` with the engine settings of `g1`, the seven maps with separate starts, 16 versions, 112 games to 1,000 s, 8 changes. `early`, `tank`, and `umb` keep the old value where the enemy starts on the same planet.
+
+| Change | Settings |
+| --- | --- |
+| `flood` | `bal_n=12 bal_cap=2 bal_e=0.6`, up to twelve power plants at once while metal lies unused |
+| `lend` | `lend_rich=0.05`, a new option: with a metal store over 75% fabbers help from 5% energy on |
+| `emer` | `pw_em_n=6 pw_pri=875`, six plants at once in an emergency, and power before extractors when it falls behind them |
+| `fabs` | `fab_early=4 fab_free=4 fab_max=6`, fewer fabbers, from 6, 6, and 10 |
+| `early` | `adv_mex=20`, the first advanced factory from 20 extractors on, from 34 |
+| `tank` | `works2=tank`, the advanced tank factory and its fabber |
+| `grid` | `pw2=0`, no advanced power plants |
+| `umb` | `fort_mex=34`, the walls' Umbrellas and towers from twice as many extractors on |
+
+- **Read:** Harrow's metal income, the mean at 800 and 980 s, and beside it the metal of everything that stands, compared with Q-Uber's.
+- With 1.5 SE or more above zero in the income, a change goes into the base of the next whole games, unless what stands falls by 1.5 SE. `umb` saves on what protects later, so 1.5 or more makes it a factor there and no part of the base.
+- Whole games decide whether a better economy wins more.
 
 ## Settings of the recent versions
 

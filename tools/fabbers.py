@@ -828,7 +828,8 @@ class Fabbers:
 
     def lend_a_hand(self):
         p = self.p
-        out = [entry("Lend a Hand", None, 5, ANY, [[energy_banked(p["lend"])]], n=-1, task="BuilderAssist")]   # it holds a fabber until the building stands
+        rich = [[metal_banked(0.75), energy_banked(p["lend_rich"])]] if p["lend_rich"] else []
+        out = [entry("Lend a Hand", None, 5, ANY, [[energy_banked(p["lend"])]] + rich, n=-1, task="BuilderAssist")]   # it holds a fabber until the building stands
         if p["doom_lend"] and (p["halley"] or p["cata"]) or p["cata_push"]:
             engines = [[yes("PlanetCanBeUsedAsKineticWeapon"), no("HaveThrustToMovePlanet"), AWAY, elsewhere(p)]] if p["doom_lend"] else []
             out.append(entry("Lend a Hand Doom", None, 6, BASIC + ADVANCED, engines + [[yes("PlanetHasUseablePlanetWeapon"), count(CATALYSTS, ">=", 1)]], n=-1, task="BuilderAssist"))

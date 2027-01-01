@@ -975,6 +975,11 @@ class Factions(unittest.TestCase):
             if mark["compare0"] == "<":
                 self.assertIn([t for t in group if t is not mark], plain)
 
+    def test_fabbers_help_on_less_energy_while_metal_lies_unused(self):
+        plain, rich = (named(make(lend_rich=value)[1])["Lend a Hand"]["build_conditions"] for value in ("0", "0.05"))
+        self.assertEqual(rich[:-1], plain)
+        self.assertEqual([t["test_type"] for t in rich[-1]], ["MetalStorageFrac", "EnergyStorageFrac"])
+
     def test_a_landing_is_met_before_it_grows(self):
         given = {"races": "exiles", "exiles.flag": "3", "exiles.flag_mex": "20"}
         self.assertNotIn("Rout Exiles", named(make(**given)[3]))
