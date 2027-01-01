@@ -289,6 +289,7 @@
       "att_mid": 40,
       "att_big": 80
     },
+    "hover": true,
     "fights": "Tank & AirDefense & Advanced & Land & Mobile & Custom6",
     "extractors": {
       "BasicMetalExtractor": "ExilesBasicMetalExtractor",

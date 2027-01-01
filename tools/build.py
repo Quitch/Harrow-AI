@@ -15,7 +15,7 @@ from fabbers import HEAVY_LAND, Fabbers
 from factories import Factories, fighter_room, support
 from nets import networks
 from platoons import Platoons
-from races import RACES, add
+from races import RACES, add, without_hover
 from unit_names import unit_map
 
 PARAMS = {
@@ -394,6 +394,7 @@ def one_tree(params, factions, starts):
     races = params["races"].split("+") if params["races"] else ()
     params = with_numbers(with_marks(params, races, starts), {race: {**RACES[race]["params"], **factions[race]} for race in races})
     units, fabbers, factories, platoons, templates = lists(params)
+    units, fabbers = without_hover(units, fabbers)
     refuse(params, platoons, "the base game")
     for race in races:
         own = {**params, **RACES[race]["params"], **factions[race], **{key: params[key] for key in SIZES}}

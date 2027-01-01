@@ -3,7 +3,7 @@ into them. A builder carries its faction's type marker, so an army only ever mat
 
 races.json holds the factions. In "units", a path is the faction's unit in that role, and "=" keeps the base game's unit (some faction factories build
 those). A key that is missing has no counterpart, so its entries are left out. {"unit", "works"} is a unit that another factory makes than in the base game.
-"without" takes units out of a set of builders.
+"without" takes units out of a set of builders. "hover" says that some of the faction's fabbers hover.
 "more" holds units with no counterpart: they are built while "types" are below that share of "others", and 0 leaves one out. "like" names an entry of the base game
 whose conditions such a unit takes too. Which unit takes which role follows from the units' own costs, health, damage, and types."""
 import json
@@ -14,6 +14,14 @@ from conditions import count_all, ratio
 
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "races.json"), encoding="utf8") as table:
     RACES = json.load(table)
+
+
+HOVERING = ("HwHoverFabs", "HwHoverFabs2")   # no fabber of the base game hovers
+
+
+def without_hover(units, entries):
+    """The base game's own units and entries, without those for fabbers that hover"""
+    return {key: unit for key, unit in units.items() if key not in HOVERING}, [e for e in entries if not set(e["builders"]) <= set(HOVERING)]
 
 
 class Faction:
@@ -30,6 +38,8 @@ class Faction:
 
     def name_unit(self, key, unit, units):
         role = self.roles.get(key)
+        if key in HOVERING and not self.table.get("hover"):
+            return
         if role == "=":
             self.names[key] = key
         elif "unit_types" in unit:

@@ -620,11 +620,17 @@ class Options(unittest.TestCase):
             for test in (t for g in e["build_conditions"] for t in g if t["test_type"] in asking and t["boolean"]):
                 numbers.setdefault(test["value0"], set()).update(e["builders"])
         self.assertEqual([sorted(b.replace("2", "") for b in who if not b.endswith("2")) for _, who in sorted(numbers.items())],
-                         [["HwWalkFabs"], ["HwHoverFabs"], ["HwWingFabs"], ["HwSwimFabs"], ["HwCommander"]])
+                         [["HwWalkFabs"], ["HwWingFabs"], ["HwSwimFabs"], ["HwCommander"]])
         self.assertTrue(all(b in units for who in numbers.values() for b in who))
         for name in ("Mine", "Mine Flying", "Mine Swimming"):
             self.assertEqual({k: made[name][k] for k in ("instance_count", "shared_instance_count", "priority")}, {k: whole["Mine"][k] for k in ("instance_count", "shared_instance_count", "priority")})
         self.assertEqual({made[n]["shared_instance_count"] for n in ("Deep Mine", "Deep Mine Flying")}, {"hw-ways-deep-mine"})
+
+    def test_only_a_faction_whose_fabbers_hover_has_entries_for_them(self):
+        units, fabbers, *_ = make(races=ALL, flag="3", com_stay="2", spot_ways="1")
+        self.assertEqual({key for key in units if "Hover" in key}, {"HwExHoverFabs", "HwExHoverFabs2"})
+        self.assertEqual({b for e in fabbers if "Hovering" in e["name"] for b in e["builders"]}, {"HwExHoverFabs", "HwExHoverFabs2"})
+        self.assertTrue(all(set(e["builders"]) <= set(units) and e["builders"] for e in fabbers))
 
     def test_fabbers_may_help_the_works_of_the_engine_crew(self):
         for asked, most in (({}, None), ({"doom_push": "8"}, 8)):
