@@ -224,7 +224,7 @@ class Fabbers:
                      placement=rules(near=("Commander", p["com_near"] or 45)))] if p["com_pw"] else []) + [   # before it walks to an extractor
             entry("Geothermal", "GeothermalPlant", 870, ANY, [[yes("CanFindEnergySpotToBuild"), count(EXTRACTORS, ">=", 6)]], n=2, helpers=(0, 2),
                   sort="FromBuilder", placement=rules("FromBaseCenter", 0)),
-        ] + ([entry("Orbit Plant", "GeothermalPlant", 1012, ["HwOrbFabs"], [[yes("CanFindEnergySpotToBuild")]], n=4, helpers=(2, 6), sort="FromBuilder",
+        ] + ([entry("Orbit Plant", "GeothermalPlant", 1012, ["HwOrbFabs"], [[yes("CanFindEnergySpotToBuild")]], n=4, helpers=(p["orb_plant_lo"], 6), sort="FromBuilder",
                     placement=rules("FromBaseCenter", 0))] if p["orb_plant"] else [])
 
     def metal(self):

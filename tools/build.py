@@ -54,7 +54,7 @@ PARAMS = {
     "help_min": 1,
     # orb_plant: so many orbital fabbers on each planet with a free energy spot, for geothermal plants. The Exiles' launcher makes the base game's orbital fabber, and none
     # of their own fabbers can build the plant. From the first launcher on, the engine counts energy spots for them too, and one free spot in a small base stops all new bases
-    "orb_plant": 0,
+    "orb_plant": 0, "orb_plant_lo": 2,   # orb_plant_lo: the fewest helpers. Below it, fabbers that can't help begin nothing of a lower priority
     # towers, radar, and scouts
     "tower": 0.05, "tower_gap": 70, "tow_pri": 740, "flak": 0.1, "flak_n": 1, "flak_com": 0, "umb": 0.25, "umb_max": 4, "umb_com": 4, "umb_sky": 1, "anti": 1, "anti_mex": 20, "anti_all": 45, "anti_n": 2, "anti_step": 0, "anti_wide": 1, "anti_pri": 904, "radar_mex": 14,
     # flak_com: so many anti-air towers on the Commander's planet, those round it first, once enemy bombers were seen. A mass of these kills it in one pass

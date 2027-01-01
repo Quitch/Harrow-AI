@@ -4824,6 +4824,27 @@ What stands at 800 s, Harrow / Q-Uber:
   3. Both have to hold. Then `off` and what else passed go to shared starts, before anything is frozen.
 - **What to expect:** ew1 had 16%. `twin` and `rout` would bring that to 25% if both are as good as they looked, and es4 and gr1 have measured income, not wins. So the likely result is that the Exiles are parked.
 
+**Openings that stop growing** (2027-01-01). About 1 in 100 of Harrow's whole games has seven extractors or fewer at 300 s, and most of those are on Monday Night and Zaphod. 32 openings of `g7` on Monday Night, 400 s long, against an enemy that does nothing, with probe entries in the log, show the same cause as the pauses on Zaphod ([G73](documentation-gaps.md)):
+
+| What Harrow's bases on the home planet had | Time in the log | New bases there |
+| --- | --- | --- |
+| An empty metal spot | 442 s | 488 |
+| No empty metal spot, but an empty energy spot | 213 s | 1 |
+
+- 14 of the 32 openings got into the second state, soon after the first orbital launcher, and most stayed in it. Eight of them had 8 to 16 extractors at 300 s and the same number, or one more, at 395 s. The others grew by about half in that time.
+- In gr1 `plant` was worth +6.5% (1.5 standard errors) over seven maps. Only some home planets have such a spot, so a series on those maps is the right test.
+
+**Series pl1, written before its first game** (2027-01-01). Three versions, the maps Monday Night, Zaphod, Annihilator, and Piratical, both seats, six games each, 144 games to 700 s against the idle enemy behind towers:
+
+| Version | Settings |
+| --- | --- |
+| `g7` | the base |
+| `p1` | `orb_plant=1`, an orbital fabber that builds the plant, with two helpers or more |
+| `p2` | `orb_plant=1 orb_plant_lo=0`, the same without a fewest number of helpers. The Exiles' basic fabbers can't help with the plant, and by [G75](documentation-gaps.md) a minimum holds them back |
+
+- **Read:** Harrow's metal income from extractors and plants on a logarithmic scale, the mean at 400, 550, and 700 s, with the map and the seat taken out.
+- **In:** the better of `p1` and `p2`, if it has 2 standard errors or more over `g7`. It goes into the version after the one that plays Absurd now, and that version is checked again like any other.
+
 ### The Exiles against Absurd
 
 Under the rules of 2027-01-01 the Exiles can be released against Absurd alone, so that target comes first. `ew2` against Q-Uber is paused after 50 valid games of its 112. Nobody has read it, and it goes on later by its own rule.
