@@ -35,10 +35,13 @@ PARAMS = {
     # store is full. pw_first_n: so many at once
     "pw_first": 0, "pw_first_e": 0.5, "pw_first_n": 2,
     "bal_m": 0.25, "bal_e": 0.5, "bal_cap": 1.0, "bal_n": 3, "lend": 0.5, "lend_com": 0.1, "com_fac": 0, "com_pw": 0.0, "grid": 2, "grid_e": 0.5,
+    # pw2=0: no advanced power plants. The Exiles' one gives no more for its metal than the basic one, and takes the advanced fabbers' time.
+    "pw2": 1,
     # advanced factories and extractors
     "adv_mex": 28, "adv_one": 40, "adv_all": 0, "adv_works": 0, "adv_hold": 0, "adv_up": 0, "com_adv": 0, "adv_lo": 2, "any_fab": 0, "adv_fac": 4, "adv_metal": 0.25, "works2": "tank", "hands2": 4, "guns2": 0, "adv_per": 0.0, "adv_top": 12, "sink": 2, "sink_m": 0.65, "sink_adv": 10, "hold2": 5, "deep_n": 5, "deep_hi": 2,
     # deep_first: so many advanced extractors before advanced power and anti-nukes. adv_per: advanced factories for each advanced extractor, up to adv_top
-    "deep_first": 0,
+    # deep_first_n: so many of them at once
+    "deep_first": 0, "deep_first_n": 2,
     # deep_hands: where the enemy lives elsewhere or the land is won, advanced fabbers up to so many on a planet, from deep_hands_mex extractors there on, while less
     # than the share deep_hands_r of its extractors are advanced ones. One of the Exiles' stands on the basic one and both count, so there the share ends at a half
     "deep_hands": 0, "deep_hands_mex": 30, "deep_hands_r": 0.45,

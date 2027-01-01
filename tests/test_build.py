@@ -883,6 +883,20 @@ class Factions(unittest.TestCase):
         free, few = hands["Ex Plant Hands"]["build_conditions"][0]
         self.assertEqual((free["test_type"], free["boolean"], few["value0"]), ("AllEnergySpotsFull", False, 2))
 
+    def test_a_faction_whose_advanced_plant_is_no_better_builds_basic_ones(self):
+        def plants(key, **given):
+            return sorted(item["name"] for item in make(races=ALL, grid="2", pw_first="20", **given)[1] if item.get("to_build") == key)
+        self.assertTrue(plants("HwExPower2"))
+        self.assertFalse(plants("HwExPower2", **{"exiles.pw2": "0"}))
+        self.assertEqual(plants("HwLgPower2"), plants("HwLgPower2", **{"exiles.pw2": "0"}))
+        grid = named(make(races=ALL, grid="2", **{"exiles.pw2": "0"})[1])["Ex Grid"]
+        self.assertEqual((grid["instance_count"], grid["build_conditions"][0][1]["value0"]), (8, build.PARAMS["grid_e"]))
+
+    def test_how_many_first_advanced_extractors_at_once(self):
+        def first(**given):
+            return named(make(deep_first="5", **given)[1])["Deep Mine First"]["instance_count"]
+        self.assertEqual((first(), first(deep_first_n="6")), (2, 6))
+
     def test_a_given_setting_comes_before_the_table(self):
         def most(name, **given):
             return [test["value0"] for test in named(make(races=ALL, **given)[2])[name]["build_conditions"][0] if test.get("compare0") == "<"][0]

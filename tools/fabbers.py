@@ -193,16 +193,19 @@ class Fabbers:
         p = self.p
         short = ratio(POWER, EXTRACTORS, "<", p["pw_cap"])
         low = value("CurrentEnergyEfficiency", "<", p["pw_em_eff"])
-        return self.beside_commander([
-            entry("Power Emergency", "HwPower", 940, ANY, [
-                [low, energy_below(p["pw_em_st"]), short, place("HwPower")],
-                [value("CurrentEnergyEfficiency", "<", 0.6), energy_below(0.05), place("HwPower")]], n=p["pw_em_n"], helpers=(0, 3), shared="hw-power",
-                  sort="FromMainBase", placement=rules()),
+        heavy = [
             entry("Power Emergency 2", "HwPower2", 945, ADVANCED, [[energy_below(0.7), short, place("HwPower2")]], n=2, helpers=(2, 6),
                   shared="hw-power2", placement=rules()),
             *([entry("Power First", "HwPower2", 1012, ADVANCED, [
                 [count_all(EXTRACTORS, ">=", p["pw_first"]), energy_below(p["pw_first_e"]), place("HwPower2")]], n=p["pw_first_n"], helpers=(2, 6),
                      sort="FromMainBase", placement=rules())] if p["pw_first"] else []),
+        ] if p["pw2"] else []
+        return self.beside_commander([
+            entry("Power Emergency", "HwPower", 940, ANY, [
+                [low, energy_below(p["pw_em_st"]), short, place("HwPower")],
+                [value("CurrentEnergyEfficiency", "<", 0.6), energy_below(0.05), place("HwPower")]], n=p["pw_em_n"], helpers=(0, 3), shared="hw-power",
+                  sort="FromMainBase", placement=rules()),
+            *heavy,
             entry("Power Balance", "HwPower", 941, ANY, [
                 [metal_banked(p["bal_m"]), energy_below(p["bal_e"]), ratio(POWER, EXTRACTORS, "<", p["bal_cap"]), place("HwPower")]], n=p["bal_n"],
                   helpers=(0, 3), shared="hw-power-bal", sort="FromMainBase", placement=rules()),
@@ -250,7 +253,7 @@ class Fabbers:
         ] + ([entry("Deep Mine", "AdvancedMetalExtractor", 900, ADVANCED, [[ADVANCED_SPOT, count(HEAVY_WORKS, ">=", 1)]], n=p["deep_n"],
                     helpers=(0, p["deep_hi"]), sort="FromBuilder", placement=free, task="AreaBuild")] if p["deep_n"] else []) + ([
                         entry("Deep Mine First", "AdvancedMetalExtractor", 946, ADVANCED, [[ADVANCED_SPOT, count(HEAVY_WORKS, ">=", 1), count(DEEP_EXTRACTORS, "<", p["deep_first"])]],
-                              n=2, helpers=(0, p["deep_hi"]), sort="FromBuilder", placement=free, task="AreaBuild")] if p["deep_first"] else [])
+                              n=p["deep_first_n"], helpers=(0, p["deep_hi"]), sort="FromBuilder", placement=free, task="AreaBuild")] if p["deep_first"] else [])
 
     def grid(self):
         """Power that follows storage: an advanced extractor pays as much as two basic ones, so the extractor count says too little"""
@@ -258,6 +261,9 @@ class Fabbers:
         if not p["grid"]:
             return []
         grown = count(HEAVY_WORKS, ">=", 1, False)
+        if not p["pw2"]:   # one advanced plant is seven basic ones
+            return [entry("Grid", "HwPower", 942, ANY, [[grown, energy_below(p["grid_e"]), metal_banked(0.05), place("HwPower")]], n=4 * p["grid"],
+                          helpers=(0, 3), shared="hw-grid", placement=rules())]
         return [
             entry("Grid Heavy", "HwPower2", 902, ADVANCED, [[grown, energy_below(p["grid_e"]), metal_banked(0.05), place("HwPower2")]], n=p["grid"],
                   helpers=(1, 8), shared="hw-grid2", placement=rules()),
