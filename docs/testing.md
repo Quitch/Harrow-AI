@@ -4552,6 +4552,32 @@ Extractors of Harrow minus Q-Uber's. On Annihilator and Zaphod the two agree. On
 - So Harrow has to land sooner, too. It lands 78 s after Q-Uber.
 - `gate_ahead=2` is new: on another planet power waits for the teleporter, too, and so does the basic factory of `halley_first`. Extractors don't wait, as one takes 13 s. Planets on which no teleporter is ever built get no basic power or factory with it, so it has to be tested before it goes in.
 
+**Six recorded games with `gate_ahead=2`** (`g5`, 2027-01-01, on Monday Night, Zaphod, and Demon's Den, to 1,100 s). `g5` is `g3` with `gate_ahead=2`, `halley_first=4 halley_hands=8`, and `doom_early=1`, which is new: the further advanced factories for the engines' builders as soon as the first one is finished, before any engine. Four changes at once show how they work, and not what each is worth.
+
+- **The order is right now.** Of 12 landings 4 began with the teleporter, 8 with one extractor, and none with a factory or a power plant. The teleporter was begun 33 s after the landing at the median, against 70 s with `gate_ahead=1`.
+- **Engines.** On three of the six engine moons an engine was begun, at 686, 746, and 881 s. In the six games of `g3g` it was on two, at 790 and 1,024 s. One game isn't the same map as another, so this is no measure.
+- **The side that lands first still gets the planet** in most of these games. On Zaphod Harrow landed 98 s after Q-Uber in one game and lost the moon. On Demon's Den it landed 76 s after it on moon 0 and lost that.
+- **A moon can be lost although Harrow was there first.** In the other game on Zaphod the teleporter stood from about 380 s on, and 19 to 47 land units stood at home. Q-Uber's fabber landed at 384 s and its first four land units came at 482 s. Harrow's army got no order to cross until then, and the teleporter fell at about 520 s. Land units cross only to a planet with an open request for them, and a finished teleporter of its own keeps that request closed until the known enemy there is strong enough (Queller docs, "TeleportLandToPlanet"). So a moon needs something of its own that holds until the army comes.
+- **On Hell Raiser the two fabbers stood idle for 400 s.** At their landing place no site for a teleporter has room with the usual clearance. `gate_fits=N` is new: N more clearances for it.
+- At 800 s Harrow has 22 extractors fewer than Q-Uber in the 12 games of `g3g` and `g5`, plus or minus 5, and at 400 s as many.
+
+**Where the gap in income comes from** (2027-01-01, the first 60 whole games of ew1, metal a second by source, means of all versions):
+
+| Time | Harrow | Basic extractors | Advanced | Q-Uber | Basic | Advanced | Built by its orbital fabbers |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 400 s | 161 | 161 | 0 | 149 | 116 | 0 | 30 |
+| 600 s | 323 | 306 | 12 | 344 | 249 | 27 | 65 |
+| 800 s | 483 | 403 | 74 | 584 | 399 | 91 | 91 |
+| 1,000 s | 590 | 459 | 127 | 802 | 513 | 170 | 115 |
+| 1,200 s | 674 | 468 | 200 | 1,069 | 610 | 295 | 157 |
+| 1,500 s | 845 | 491 | 352 | 1,491 | 747 | 500 | 215 |
+
+- Up to 600 s the two are even. From 800 s on Harrow's basic extractors stop growing, because its own home is full and the other planets are Q-Uber's. Q-Uber's grow on.
+- Harrow's land army is as large as Q-Uber's at 800 s (16,200 against 18,100 metal) and 1,000 s (27,300 against 31,100), and most of it stands at home.
+- So the planets in between decide the economy, and the time of the landing decides who gets them.
+
+**The Exiles' launcher is late by a setting of Legion's.** `pad_soon=9 pad_sf=3`, a launcher only from nine extractors and three factories on, came into the Exiles' base with the other changes of Legion's series. It was never tested for the Exiles alone.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.
