@@ -18,6 +18,7 @@ What Harrow's test games taught about play: units, factions, maps, and what wins
 - **An early advanced factory loses. Tested,** in most of the series that tried it (s6, s7, fb2, fl2, fe23, fe24): -20 points at 16 extractors instead of 28 for the base game's faction, and -38 for the Exiles. In lost games it's late too, but the late factory goes with the loss and doesn't cause it.
 - **More factories helped on one planet and hurt on several. Tested** for the base game's faction (s2): +9.5 points on Hybrid maps and -8 on Orbital maps. For the Exiles more of them didn't pay on either (fe24, fe26).
 - **An orbital fabber is a dear way to another planet's metal.** 1,300 metal and 1,500 energy a second for each. Harrow had 8 extractors at 314 s in place of 13, and won 18 points in a hundred fewer with them, ±9.
+- **Build power by plants per extractor, with a check of the storage.** With `PotentialEnergyEfficiency` as the only rule, Harrow had 9 plants and 6 extractors at 4:37 on Skaro, and its energy storage was full. That test assumes that every builder works all the time (gap G7).
 - **Faster growth alone says little.** Legion's income at 1,000 s grew from 535 to 682 metal a second, and its score on separate starts stayed at 43%. Only whole games decide.
 
 ## Armies on the ground
