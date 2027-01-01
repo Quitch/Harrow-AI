@@ -4535,6 +4535,23 @@ Both earn more metal than Q-Uber until 700 s, and leave part of it unused. So wh
 
 Extractors of Harrow minus Q-Uber's. On Annihilator and Zaphod the two agree. On the other five the recordings are 13 better at 600 s, nearly three standard errors, with ten recorded games. So a difference there is possible, and the next recordings are compared the same way.
 
+**From the landing to the teleporter** (2027-01-01, 13 recorded games of `g1`, `g3`, and `g3g`, which is `g3` with `gate_ahead=1`; build 124763). Medians, for planets other than a home:
+
+| | Harrow | Q-Uber |
+| --- | --- | --- |
+| Launcher begun | 175 s | 87 s |
+| First unit on another planet | 286 s | 208 s |
+| From the first fabber on a planet to its teleporter, `g1` and `g3` | 108 s (7 landings) | |
+| The same, `g3g` | 70 s (8 landings) | |
+| The same, all games | | 11 s (18 landings) |
+
+- Q-Uber began 12 of 19 planets with a teleporter, and four with an extractor. Harrow began 1 of 20 with a teleporter.
+- Without `gate_ahead` the first fabber began a factory (8 of 8). With `gate_ahead=1` it began a power plant instead (9 of 12). In the two landings looked at more closely that took the lone fabber 43 and 54 s.
+- The teleporter's entry stands above both. But a new base works out the room for two kinds of building at a time, about every two seconds (Queller docs, "A new base can't build everything at once"). Until it has come to the teleporter, that entry finds no room, and the fabber takes what does have room.
+- This explains only a part of the lost moons. A lone fabber needs about 85 s for the teleporter itself. In the two games above, on Monday Night and Zaphod, the enemy's first land units came 11 and 44 s after the teleporter was begun, and the fabber died with it. Without the plant the teleporter would have been finished at about the time when they came, and the army would still have been at home.
+- So Harrow has to land sooner, too. It lands 78 s after Q-Uber.
+- `gate_ahead=2` is new: on another planet power waits for the teleporter, too, and so does the basic factory of `halley_first`. Extractors don't wait, as one takes 13 s. Planets on which no teleporter is ever built get no basic power or factory with it, so it has to be tested before it goes in.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.
