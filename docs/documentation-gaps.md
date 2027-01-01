@@ -591,7 +591,7 @@ Q-Uber, with a cap of 3,000 by `tier-inventory.md`, stops the same way: 25 of it
 - The same day in whole games as Legion against Q-Uber: of six orbital fabbers that took the task within 2.4 s, none left. A second fabber also hangs when the first one goes to a third planet.
 - `PlanetWithoutPresence` stays true the whole time, as an orbital fabber never counts for it. So the test that the entries use doesn't prevent it. `PlanetOrGasGiantWithoutPresence` does, because an orbital fabber holds a planet for that one: the trip of Legion's titan asks for it (`v/lb16f` and later).
 - `PlanetWithoutPresence` turns false when one of our **transports with a land fabber** is on its way to the planet or hangs over it (G54). In whole games that shut the enemy's planet for the orbital fabber in 99% of the checks, up to 1.93 million times in one game, and it never left.
-- Not known: why. The first one's trip founds a base on the other planet, and that base is what's different for the next one.
+- **Answered since** (Queller AI's `ai-engine.md`, "Which planet, and which test fits which task", read 2027-01-01): the task leaves out a planet that an orbital fabber holds or flies to, and `PlanetWithoutPresence` doesn't. So the entry passes, the task finds no planet, and a fabber whose move finds none isn't given anything else to do.
 - What it means for an author: send one orbital fabber at a time, and test `SafePlanetOrGasGiantWithoutPresence` or `UnitCountInCelestialTransit` for it.
 
 ### G63. Extractors from an orbital fabber give orbital attacks their land rally point
