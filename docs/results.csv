@@ -13491,3 +13491,79 @@ e1,e1-eco2,Absurd,Rotunda,land,0,draw,25.0,124757
 e1,e1-eco2,Absurd,Maginot,land,0,win,19.8,124757
 e1,e1-eco2,Absurd,Threshold,land,0,win,23.2,124757
 e1,e1-eco2,Absurd,Fluviaat,land,0,loss,19.5,124757
+xchk-x0,x0@exiles,qUber@exiles,Pax,orbital,0,loss,30.2,124763
+xchk-x0,x0@exiles,qUber@exiles,Annihilator System,orbital,0,draw,42.2,124763
+xchk-x0,x0@exiles,qUber@exiles,Demon's Den System,orbital,0,draw,45.0,124763
+xchk-x0,x0@exiles,qUber@exiles,Monday Night System,orbital,0,loss,33.2,124763
+xchk-x0,x0@exiles,qUber@exiles,Piratical System,orbital,0,loss,27.5,124763
+xchk-x0,x0@exiles,qUber@exiles,Gaf System,orbital,0,draw,45.0,124763
+xchk-x0,x0@exiles,qUber@exiles,Zaphod System,orbital,0,draw,45.0,124763
+xchk-x1,x1@exiles,qUber@exiles,Gaf System,orbital,0,loss,23.0,124763
+xchk-x1,x1@exiles,qUber@exiles,Pax,orbital,0,loss,31.6,124763
+xchk-x1,x1@exiles,qUber@exiles,Demon's Den System,orbital,0,win,31.3,124763
+xchk-x1,x1@exiles,qUber@exiles,Piratical System,orbital,0,loss,24.1,124763
+xchk-x1,x1@exiles,qUber@exiles,Annihilator System,orbital,0,loss,40.8,124763
+xchk-x1,x1@exiles,qUber@exiles,Monday Night System,orbital,0,draw,45.0,124763
+xchk-x1,x1@exiles,qUber@exiles,Zaphod System,orbital,0,draw,45.0,124763
+xchk-x3,x3@exiles,qUber@exiles,Annihilator System,orbital,0,loss,20.5,124763
+xchk-x3,x3@exiles,qUber@exiles,Demon's Den System,orbital,0,win,20.9,124763
+xchk-x3,x3@exiles,qUber@exiles,Pax,orbital,0,win,19.8,124763
+xchk-x3,x3@exiles,qUber@exiles,Piratical System,orbital,0,loss,22.6,124763
+xchk-x3,x3@exiles,qUber@exiles,Monday Night System,orbital,0,win,23.6,124763
+xchk-x3,x3@exiles,qUber@exiles,Zaphod System,orbital,0,draw,45.0,124763
+xchk-x3,x3@exiles,qUber@exiles,Gaf System,orbital,0,draw,45.0,124763
+xchk-x4,x4@exiles,qUber@exiles,Annihilator System,orbital,0,loss,19.5,124763
+xchk-x4,x4@exiles,qUber@exiles,Demon's Den System,orbital,0,loss,23.9,124763
+xchk-x4,x4@exiles,qUber@exiles,Piratical System,orbital,0,loss,31.0,124763
+xchk-x4,x4@exiles,qUber@exiles,Zaphod System,orbital,0,loss,33.4,124763
+xchk-x4,x4@exiles,qUber@exiles,Pax,orbital,0,loss,41.9,124763
+xchk-x4,x4@exiles,qUber@exiles,Monday Night System,orbital,0,loss,43.6,124763
+xchk-x4,x4@exiles,qUber@exiles,Gaf System,orbital,0,draw,45.0,124763
+shr-x0,x0@exiles,qUber@exiles,Basilica,orbital,1,win,19.2,124763
+shr-x0,x0@exiles,qUber@exiles,Basilica,orbital,0,win,24.9,124763
+shr-x0,x0@exiles,qUber@exiles,EVAK-TWO,orbital,1,win,33.6,124763
+shr-x0,x0@exiles,qUber@exiles,EVAK-TWO,orbital,0,win,37.9,124763
+shr-x0,x0@exiles,qUber@exiles,Hemlock,orbital,0,loss,31.0,124763
+shr-x0,x0@exiles,qUber@exiles,Roc,orbital,0,loss,19.8,124763
+shr-x0,x0@exiles,qUber@exiles,Hemlock,orbital,1,draw,45.0,124763
+shr-x0,x0@exiles,qUber@exiles,EVAK,orbital,0,win,20.3,124763
+shr-x0,x0@exiles,qUber@exiles,EVAK,orbital,1,loss,21.8,124763
+shr-x0,x0@exiles,qUber@exiles,Experiencia,orbital,0,win,18.3,124763
+shr-x0,x0@exiles,qUber@exiles,Roc,orbital,1,draw,45.0,124763
+shr-x0,x0@exiles,qUber@exiles,Scarred Sands,orbital,0,win,19.2,124763
+shr-x0,x0@exiles,qUber@exiles,Scarred Sands,orbital,1,win,21.0,124763
+shr-x0,x0@exiles,qUber@exiles,Experiencia,orbital,1,draw,45.0,124763
+shr-x0,x0@exiles,qUber@exiles,Duelist System,orbital,0,loss,23.5,124763
+shr-x0,x0@exiles,qUber@exiles,Duelist System,orbital,1,loss,24.2,124763
+mr-x5,x5@exiles,qUber@exiles,Zaphod System,orbital,0,draw,16.7,124763
+mr-x5,x5@exiles,qUber@exiles,Monday Night System,orbital,0,draw,16.7,124763
+mr-x5,x5@exiles,qUber@exiles,Zaphod System,orbital,1,draw,16.7,124763
+mr-x5,x5@exiles,qUber@exiles,Monday Night System,orbital,1,draw,16.7,124763
+mr-x5,x5@exiles,qUber@exiles,Piratical System,orbital,1,draw,16.7,124763
+mr-x5,x5@exiles,qUber@exiles,Annihilator System,orbital,1,loss,16.4,124763
+mr-x5,x5@exiles,qUber@exiles,Piratical System,orbital,0,draw,16.7,124763
+mr-x5,x5@exiles,qUber@exiles,Annihilator System,orbital,0,draw,16.7,124763
+mr-x6,x6@exiles,qUber@exiles,Zaphod System,orbital,1,draw,16.7,124763
+mr-x6,x6@exiles,qUber@exiles,Zaphod System,orbital,0,draw,16.7,124763
+mr-x6,x6@exiles,qUber@exiles,Piratical System,orbital,0,draw,16.7,124763
+mr-x6,x6@exiles,qUber@exiles,Piratical System,orbital,1,draw,16.7,124763
+mr-x6,x6@exiles,qUber@exiles,Monday Night System,orbital,0,draw,16.7,124763
+mr-x6,x6@exiles,qUber@exiles,Monday Night System,orbital,1,draw,16.7,124763
+mr-x6,x6@exiles,qUber@exiles,Annihilator System,orbital,0,draw,16.7,124763
+mr-x6,x6@exiles,qUber@exiles,Annihilator System,orbital,1,draw,16.7,124763
+mr-x9,x9@exiles,qUber@exiles,Zaphod System,orbital,1,draw,16.7,124763
+mr-x9,x9@exiles,qUber@exiles,Piratical System,orbital,1,draw,16.7,124763
+mr-x9,x9@exiles,qUber@exiles,Monday Night System,orbital,0,draw,16.7,124763
+mr-x9,x9@exiles,qUber@exiles,Zaphod System,orbital,0,draw,16.7,124763
+mr-x9,x9@exiles,qUber@exiles,Piratical System,orbital,0,draw,16.7,124763
+mr-x9,x9@exiles,qUber@exiles,Monday Night System,orbital,1,draw,16.7,124763
+mr-x9,x9@exiles,qUber@exiles,Gaf System,orbital,1,draw,16.7,124763
+mr-x9,x9@exiles,qUber@exiles,Gaf System,orbital,0,draw,16.7,124763
+mr-x10,x10@exiles,qUber@exiles,Zaphod System,orbital,0,draw,16.7,124763
+mr-x10,x10@exiles,qUber@exiles,Monday Night System,orbital,0,draw,16.7,124763
+mr-x10,x10@exiles,qUber@exiles,Piratical System,orbital,1,draw,16.7,124763
+mr-x10,x10@exiles,qUber@exiles,Piratical System,orbital,0,draw,16.7,124763
+mr-x10,x10@exiles,qUber@exiles,Gaf System,orbital,0,draw,16.7,124763
+mr-x10,x10@exiles,qUber@exiles,Zaphod System,orbital,1,draw,16.7,124763
+mr-x10,x10@exiles,qUber@exiles,Gaf System,orbital,1,draw,16.7,124763
+mr-x10,x10@exiles,qUber@exiles,Monday Night System,orbital,1,draw,16.7,124763

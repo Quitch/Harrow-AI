@@ -679,3 +679,14 @@ Q-Uber, with a cap of 3,000 by `tier-inventory.md`, stops the same way: 25 of it
 - Docs: neither a transport nor an orbital fabber lands within a base radius of a known weapon against orbit. What that does on a whole planet isn't there.
 - Counted on 2026-12-31 in 14 recorded games: of 266 teleporters that a side began on the other's home, 248 were more than 350 from the nearest Umbrella, 7 were nearer, and 11 came before there was one. 350 is the reach of Legion's Umbrella.
 - 12 Umbrellas that stand 200 apart would reach over about 80% of a home planet with a radius of 500, and 16 over 85 to 89%. In four recorded games with 35 to 49 of them, 41 to 71% was the most, because other items build theirs side by side.
+
+### G73. An energy spot that only an orbital fabber can use stops new bases
+
+- Docs: the AI founds a new base only when no usable base has at least half of its kept spots free, metal and energy spots counted together, and an army that can't build the geothermal plant doesn't count energy spots. What makes an army one that can isn't said.
+- Seen on 2027-01-01 in three games with probe entries, build 124763, the Exiles on Zaphod: from the moment their first orbital launcher was finished, at 145, 205, and 402 s, `BaseHasEmptyEnergySpot` was true at one base, and no base was founded on that planet any more. The launcher makes the base game's orbital fabber, which can build the plant. None of the Exiles' own fabbers can.
+- So entries for a faction like that need one that builds the plant with an orbital fabber, and one that makes the fabber. With both, the longest pause between new bases and the number of extractors got better (testing.md, "The Exiles on Orbital maps").
+
+### G74. Who asked first about a free metal spot
+
+- Docs: a shared answer to `CanFindMetalSpotToBuildBasic` is reported, and not tested.
+- Still not tested on its own. `spot_ways` writes an entry for each way of moving, each with its own `value0` in the test, so that no answer can be shared. In eight games to 1,000 s it changed nothing that stands out from chance (2027-01-01). A probe with a walking and a flying fabber at one base with a spot under water would settle it.

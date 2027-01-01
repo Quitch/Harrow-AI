@@ -93,7 +93,7 @@ would still reach 60% about one time in ten.
 
 ## Game builds
 
-`docs/results.csv` names the game build of every game. Up to 2026-12-25 that was 124757, and from 2026-12-26 until 14:00 UTC on 2026-12-28 it was 124758. Since then it has been 124761. All three come from Steam's `labs` branch.
+`docs/results.csv` names the game build of every game. Up to 2026-12-25 that was 124757, and from 2026-12-26 until 14:00 UTC on 2026-12-28 it was 124758. Until 23:00 UTC on 2026-12-31 it was 124761, and since then it has been 124763. All of them come from Steam's `labs` branch.
 
 **Build 124762** came out on 2026-12-30 while series shb was running, and the counts stay on 124761, from a copy of it. No file in an AI folder differs between the two. The server program and the scripts for the end of a battle do, so a version plays a short check on the newer build before its release.
 In shb the 13 games that ended before the update stand. Eight others were under way or ended within a minute of it. They were set aside and played again. The time of the update decided which, not the score: two of the eight had ended, one won and one lost.
@@ -4161,6 +4161,77 @@ Most of the time at the limit is against an enemy with hardly anything left. A l
 
 **Version b6** is b5 with all four changes: `army_top=700 ferry_won=3 silo=8 silo_mex=40 guard_all=45`. Before it plays its milestone, eight games tried whether the parts work together (against Q-Uber, both seats): six headless ones on Duelist System, Experiencia, and Basilica, and two recorded ones on the first two maps. Harrow won all eight, after 684 to 2,144 s.
 In both recordings the whole chain works. On Duelist System the first transport lands at 164 s, a teleporter stands on the second planet from 730 s on, up to 8 thousand of metal in army crosses, and Q-Uber's Commander, which moved there at about 660 s, dies at 1,273 s, with its army at home as strong as Harrow's. On Experiencia Harrow holds all three planets from 360 s on.
+
+### The Exiles on Orbital maps, build 124763
+
+From here on every game is on build 124763, and no score is put together with one from 124761. The Exiles have all three milestones against Q-Uber as `a12`, with 60% on Orbital maps, and the gate asks for 60% over 64 games with at least 50% on the seven maps with separate starts.
+
+**Two versions were tried first** on those seven maps (2026-12-31, whole games to 2,700 s, one seat):
+
+- `x0` is `a12` with `deep_first=5`, which fe31 had found.
+- `x1` is `x0` with what Legion's series found for separate starts: the wall and the mark, a quiet home, anti-nukes, 14 Umbrellas, air fabbers in transports, launchers, engines and Catalysts, `late`, and `camp`. `x2` is `x1` with the generator as it is since PR #36, which changes two files. It played 11 games with marks for the log.
+
+| Version | Games | Won | Undecided | Lost | Score |
+|---|---|---|---|---|---|
+| `x0` | 7 | 0 | 4 | 3 | 29% |
+| `x1` | 7 | 1 | 2 | 4 | 29% |
+| `x2` | 11 | 3 | 0 | 8 | 27% |
+
+What the games show:
+
+- **All four wins came from planet engines,** two engines each on Pax and Zaphod at 1,443 to 1,549 s, and three on Demon's Den at 1,879 s.
+- **A large army stands idle.** On these maps `x0` has 653 to 1,018 land fighters at 1,000 s and Q-Uber 59 to 303, and it still won none of the seven. `x1` and `x2` have 58 to 391 against 39 to 303. In the recordings they wait on planets without an enemy.
+- **From then on the metal has nowhere to go.** `army_top=700` stops the land factories at 700 fighters on a planet, and Harrow's spending falls to 2 to 36% of its income in exactly those minutes. Before that it's 80 to 100%.
+- **The metal goes to different things.** Over 18 games of `x1` and `x2` Harrow put 34% into land units and ships and 9% into orbital units. Q-Uber put in 24% and 26%.
+- **The economy is even until 600 s.** At 900 s Harrow has 84% of Q-Uber's extractors and 44% of its advanced ones.
+
+**Shared starts first got a baseline too:** `x0` on the eight maps of `space`, both seats, won 8 of 16, with 3 undecided (59%).
+
+**Five recorded games of `x2`** (2027-01-01, whole games in the client, separate starts) show why a lead isn't turned into a win. Harrow lost both on Gaf, at 2,239 and 2,263 s, to missiles on its Commander, with about 700 land fighters at home. The games on Demon's Den, Monday Night, and Piratical stayed undecided, although at 1,400 s Harrow had 196 extractors against 82 and 1,147 land fighters against 257 on Monday Night, and 193 against 93 and 494 against 253 on Piratical.
+
+- **Harrow's launchers stood there for nothing.** `salvo=8` holds every missile back until eight launchers stand on one planet. They stood on two, four to eight on each, so 8 to 15 launchers waited for 900 s on Gaf and two other games never saw a missile. Q-Uber fired each missile as soon as it was ready, from about 1,030 s on, and had no anti-nuke before about 1,300 s.
+- **Three or four anti-nukes stood 200 to 500 from Harrow's Commander** when about ten missiles came together. Each covers 300.
+- **The Catalysts had one to seven builders.** On Monday Night the first was begun at 1,217 s and the third at 1,768 s, of five. On the same planet 46 basic fabbers and 720 land fighters had nothing to do.
+
+**Landing the army on Q-Uber's home was tried in benches and dropped.** Harrow had 340 to 870 land fighters at 1,000 s and was given three finished teleporters 800 from Q-Uber's home, or advanced fabbers that build them:
+
+- The teleporters lived for 20 to 60 s in most games, less time than the army needs to walk to its own teleporter.
+- The test that failed nearly all the time was `OtherPlanetCanReceiveLandUnitAssistance`. Where it passed for 70 s, on Zaphod, about 190 units crossed and died against 340 to 510.
+- Scout satellites over Q-Uber's Commander didn't change that.
+
+**Launchers alone don't decide it either.** Two or four launchers given at 900 s, which fire in pairs, won 2 of 13 games, lost 3, and left 8 undecided at 1,700 s.
+
+**`x3` and `x4`** answer what the recordings showed, and played the seven maps once each:
+
+- `x3` is `x1` with a land limit of 250 fighters on planets without the enemy (`flag_top`), larger crews for engines and Catalysts, launchers that fire in pairs, and five anti-nukes: 3 won, 2 undecided, 2 lost (57%).
+- `x4` is `x3` with up to 14 advanced fabbers per planet while extractors can still be improved (`deep_hands`). At 2,000 s `x0` had 8 advanced extractors against Q-Uber's 58, and 5 advanced fabbers against 17. It won none, with 1 undecided and 6 lost (7%).
+
+Seven games of one version say little about it. What `x4` did show is a game that stops growing: no new base on the home planet for minutes, fabbers without a job, and free metal spots all around.
+
+**Why the Exiles stopped founding bases.** Three games with probe entries in the log showed it (Zaphod, build 124763):
+
+- On the home planet the last base was founded at 145, 205, and 402 s. At that moment the first orbital launcher was finished.
+- From then on `BaseHasEmptyEnergySpot` was true at one base and `AllEnergySpotsFull` false. `BaseHasEmptyMetalSpotForBasic` was false at every base, and `UnableToExpand`, `BaseThreatened`, and `NoWhereToRun` stayed false.
+- The Exiles' launcher makes the base game's orbital fabber, and that one can build the geothermal plant. None of the Exiles' own fabbers can. So with the launcher the army counts as one that can build on energy spots, and the AI founds no new base while a small one still has such a spot free. Nothing in Harrow's entries ever built there.
+- Legion and the Bugs aren't affected, because their orbital fabbers build only their own faction's units. The MLA builds the plants with any fabber.
+
+A second thing may hold extractors back. By the documentation the answer to `CanFindMetalSpotToBuildBasic` is kept for each base and tick, whoever asks. That's reported there and not tested. A fabber that walks could then answer for one that flies or swims.
+
+**Two options came out of it:**
+
+- `orb_plant=N` keeps N orbital fabbers and lets them build the geothermal plant on free energy spots. The plant is worth it on its own: 1,000 metal for 12 metal/s and 3,000 energy/s.
+- `spot_ways=1` writes every entry with a spot test once for each way of moving, each with its own variant of the test, so that the answers are kept apart.
+
+**Games to 1,000 s on maps where it showed**, Zaphod, Piratical, and Monday Night, from both seats. A pause is the longest time without a new base on the home planet between 120 and 700 s, and the extractors are basic and advanced ones together:
+
+| Version | Settings | Games | Mean pause | Pauses over 200 s | Extractors at 1,000 s, Harrow / Q-Uber |
+|---|---|---|---|---|---|
+| `x5` | `x4` with `mine_safe=0` | 6 | 216 s | 4 | 60 / 96 |
+| `x6` | `x3` with `spot_ways=1` | 6 | 156 s | 2 | 68 / 108 |
+| `x9` | `x3` with `orb_plant=1` | 6 | 151 s | 1 | 81 / 92 |
+| `x10` | `x3` with both | 6 | 138 s | 2 | 94 / 67 |
+
+The whole games of `x0`, `x1`, `x3`, and `x4` on all seven maps have a mean pause of 168 s, with 11 of 28 over 200 s, and 71 extractors against 85. In `x5` the extractor entries use the AI's other way to choose a spot (`mine_safe=0`), which changed nothing. Each version also played two games on a fourth map, Annihilator for `x5` and `x6` and Gaf for the others, with the same picture. With the plants Harrow's extractors catch up. Six games don't tell the versions apart, so both stay options until whole games have decided.
 
 ## Settings of the recent versions
 
