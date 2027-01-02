@@ -4243,7 +4243,7 @@ Seven games of one version say little about it. What `x4` did show is a game tha
 
 - On the home planet the last base was founded at 145, 205, and 402 s. At that moment the first orbital launcher was finished.
 - From then on `BaseHasEmptyEnergySpot` was true at one base and `AllEnergySpotsFull` false. `BaseHasEmptyMetalSpotForBasic` was false at every base, and `UnableToExpand`, `BaseThreatened`, and `NoWhereToRun` stayed false.
-- The Exiles' launcher makes the base game's orbital fabber, and that one can build the geothermal plant. None of the Exiles' own fabbers can. So with the launcher the army counts as one that can build on energy spots, and the AI founds no new base while a small one still has such a spot free. Nothing in Harrow's entries ever built there.
+- The Exiles' launcher makes the base game's orbital fabber, and that one can build the geothermal plant. None of the Exiles' own fabbers can. So the army counts as one that can build on energy spots, and the AI founds no new base while a small one still has such a spot free. Nothing in Harrow's entries ever built there.
 - Legion and the Bugs aren't affected, because their orbital fabbers build only their own faction's units. The MLA builds the plants with any fabber.
 
 A second thing may hold extractors back. By the documentation the answer to `CanFindMetalSpotToBuildBasic` is kept for each base and tick, whoever asks. That's reported there and not tested. A fabber that walks could then answer for one that flies or swims.
@@ -4895,6 +4895,15 @@ Most of the difference is on Zaphod, and four of the seven maps show almost none
 **Result of both halves: out** (2027-01-02). `gm2` alone has +4.7% ±2.9. Both together, 224 games, have +5.8% ±3.1, which is 1.85 standard errors, and the rule asks for 2. `geo_open` stays an option.
 
 - A part of it isn't the plant. In one game of `g7` on Zaphod nothing grew after 120 s: three extractors, six fabbers, and the Commander without work until the end at 810 s. No other game of the 224 did that.
+
+**Openings that stand still** (2027-01-02). That game isn't alone. Of 3,522 openings of Harrow in all saved games of 420 s or more, 15 had seven extractors or fewer at 420 s and at most one more than at 150 s. Q-Uber had 5 of 2,538. Zaphod's first seat has seven of them, most with the Exiles.
+
+- **The cause, in one logged opening of the Exiles there** (`zs1`, build 124763): three extractors on four small bases, and one of those bases also has a free energy spot. Such a base keeps the AI from founding the next one (gap G73). Nothing of Harrow's fills the spot then: the base game's plant waits for six extractors, and the Exiles' launcher, which makes the only fabber that can build the plant, for nine. So it lasts to the end of the game.
+- **The repair, version `p3`:** the plant (`geo_stuck=3`) or the launcher (`exiles.pad_stuck=3`) already from three extractors on, if the base has no free metal spot and the store is more than 60% full. `exiles.orb_plant=1` makes the fabber and builds the plant. The rest is `lbe1`.
+
+**Series zs2, written before its first result:** 30 openings each of `lbe1` and `p3`, the Exiles on Zaphod's first seat, to 600 s against the idle enemy behind towers. Then both on the seven maps with separate starts, both seats, four games each, 112 games to 810 s, read as in gm1.
+
+- **In:** none of `p3`'s 30 openings has fewer than ten extractors at 600 s, and on the seven maps its income isn't lower than `lbe1`'s by more than one standard error. It repairs a fault, so it doesn't have to gain anything on average.
 
 ### The Exiles against Absurd
 

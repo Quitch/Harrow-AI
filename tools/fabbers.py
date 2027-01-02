@@ -229,7 +229,9 @@ class Fabbers:
         ]) + ([entry("Power Commander", "HwPower", 851, COMMANDER, [
             [ratio(POWER, EXTRACTORS, "<", p["com_pw"]), energy_below(0.95), count(EXTRACTORS, ">=", 4), place("HwPower")]], sort="FromBuilder",
                      placement=rules(near=("Commander", p["com_near"] or 45)))] if p["com_pw"] else []) + [   # before it walks to an extractor
-            entry("Geothermal", "GeothermalPlant", 870, ANY, [[yes("CanFindEnergySpotToBuild"), count(EXTRACTORS, ">=", 6)]], n=2, helpers=(0, 2),
+            entry("Geothermal", "GeothermalPlant", 870, ANY, [[yes("CanFindEnergySpotToBuild"), count(EXTRACTORS, ">=", 6)]] + (
+                [[yes("CanFindEnergySpotToBuild"), no("BaseHasEmptyMetalSpotForBasic"), count(EXTRACTORS, ">=", p["geo_stuck"]), metal_banked(0.6)]]
+                if p["geo_stuck"] else []), n=2, helpers=(0, 2),
                   sort="FromBuilder", placement=rules("FromBaseCenter", 0)),
         ] + ([entry("Geothermal Open", "GeothermalPlant", p["geo_open"], ANY, [
             [yes("CanFindEnergySpotToBuild"), no("BaseHasEmptyMetalSpotForBasic"), count(EXTRACTORS, ">=", p["geo_open_mex"])]], n=2, helpers=(0, p["geo_open_hi"]),
@@ -636,6 +638,9 @@ class Fabbers:
             first + [count(EXTRACTORS, ">=", p["pad_mex"]), count(WORKS, ">=", p["pad_fac"]), place("OrbitalLauncher")]]
         if p["pad_soon"]:
             groups.append(first + [count(EXTRACTORS, ">=", p["pad_soon"]), count(WORKS, ">=", p["pad_sf"]), place("OrbitalLauncher")])
+        if p["pad_stuck"]:
+            groups.append([count(PADS, "<", 1), no("AllEnergySpotsFull"), no("BaseHasEmptyMetalSpotForBasic"), count(EXTRACTORS, ">=", p["pad_stuck"]),
+                           count(WORKS, ">=", 1), metal_banked(0.6), place("OrbitalLauncher")])
         if p["crowd"]:   # no metal spot is left at home: 1 this builder finds none, 2 the engine says so
             full = FULL_PLANET if p["crowd"] > 1 else NO_METAL_SPOT
             groups.append(first + [count(EXTRACTORS, ">=", 6), count(WORKS, ">=", p["crowd_fac"]), full, place("OrbitalLauncher")])
