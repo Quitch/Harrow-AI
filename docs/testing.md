@@ -118,6 +118,12 @@ The Bugs did better with Belchers and Needlers only, by 0.1 to 0.35. Neither is 
 - It plays the survey's games of the Exiles against Q-Uber's Legion, Bugs, and base game, 12 maps from both seats, twice: 144 games. `p3` plays the same ones.
 - **Goes in** when the three pairings together are 1 standard error above `p3` (about 6 points), and none of them is more than one below it. One is enough here because the bench already tells the armies apart.
 
+**The first report from a game against a person** ([#49](https://github.com/Quitch/Harrow-AI/issues/49), 2027-01-02). A strong ladder player beat version 1.2.0 on The Marne, MLA against MLA, with Harrow at an economy rate of 1.6. Five points: a third of its economy unspent, nothing advanced, nearly the whole army on one path and weak raids,
+too little anti-air for the player's Bumblebees, and anti-air towers in the base too early. First looks, before any change, on The Marne and five Land maps from both seats, 12 games each:
+
+- `i49-bomb`: `p3` against `bomb`, which is `p3` with up to 70% of its factories for aircraft (`air_more=0.7 air_mex=2`) and early bombers in groups (`sting=30 sting_n=6`). `p3` should win clearly. If it doesn't, the answer to bombers needs work, and `bomb` is the opponent to work with.
+- `i49-eco16` and `i49-eco10`: `p3` against Q-Uber with both at a rate of 1.6 and of 1.0, for 1,500 s. What is read is the metal that its extractors gave and the share of it that became units.
+
 ## Later: other economy rates, and more than two players
 
 Suggested by Quitch on 2026-12-28, for when every faction has passed and the big gains are made. Until then the readme says that neither has been tested.
