@@ -17,7 +17,7 @@ What Harrow's test games taught about play: units, factions, maps, and what wins
 - **More power isn't the cure for an empty energy store. Tested.** All three ways to build more of it lost or did nothing for the base game's faction (s2). What uses less energy won: helpers that stop while the store is below half, and no advanced extractors for the Commander.
 - **An early advanced factory loses. Tested,** in most of the series that tried it (s6, s7, fb2, fl2, fe23, fe24): -20 points at 16 extractors instead of 28 for the base game's faction, and -38 for the Exiles. In lost games it's late too, but the late factory goes with the loss and doesn't cause it.
 - **More factories helped on one planet and hurt on several. Tested** for the base game's faction (s2): +9.5 points on Hybrid maps and -8 on Orbital maps. For the Exiles more of them didn't pay on either (fe24, fe26).
-- **An orbital fabber is a dear way to another planet's metal.** 1,300 metal and 1,500 energy a second for each. Harrow had 8 extractors at 314 s in place of 13, and won 18 points in a hundred fewer with them, ±9.
+- **An orbital fabber can't replace the first transport.** It costs 1,300 metal and 1,500 energy a second. Sent in place of the first transport it left Legion with 8 extractors at 314 s and not 13, and cost 18 points in a hundred, ±9 (`orb_lead=1`). One that follows the first transport (`orb_lead=2`) gave 16 ±7 points more where the armies share a planet, and 17 ±8 fewer where they don't (sc2 and gt1).
 - **Build power by plants per extractor, with a check of the storage.** With `PotentialEnergyEfficiency` as the only rule, Harrow had 9 plants and 6 extractors at 4:37 on Skaro, and its energy storage was full. That test assumes that every builder works all the time (gap G7).
 - **Faster growth alone says little.** Legion's income at 1,000 s grew from 535 to 682 metal a second, and its score on separate starts stayed at 43%. Only whole games decide.
 
@@ -61,14 +61,14 @@ What Harrow's test games taught about play: units, factions, maps, and what wins
 
 ## Unit cannons
 
-- **Sparks are the load. Tested.** Three cannons at 290 s, six systems: the Commander was dead by 900 s in 3 of 6 games with 16 Sparks a load, and in none of 6 each with Slammers or Dox. Without cannons it was 1 of 6.
-- **Cannons don't replace an army.** In 21 whole games with three or six of them Harrow won 6.
+- **The best load isn't settled.** Three cannons at 290 s, six systems: the Commander was dead by 900 s in 3 of 6 games with 16 Sparks a load, and in none of 6 each with Slammers or Dox. Without cannons it was 1 of 6. Six cannons at 700 s: 4 of 6 with Slammers and 1 of 6 with Sparks when each fires alone, but 1 and 2 of 6 when three fire together. Harrow loads Sparks.
+- **A few cannons don't replace an army, and many help.** In 21 whole games with three or six of them Harrow won 6. With more of them (a limit of 12 or 24 at first, and 10 to 103 at the end of most games) it scored 59% over 28 games on the maps with separate starts, against 37% for the versions before (series u). Sparks from cannons stood beside the Commander in four of six recorded wins there.
 - **Umbrellas near the Commander keep them off,** and a Commander that walks 700 away to build an extractor is where they hit it.
 
 ## Nukes and anti-nukes
 
 - **The base game's nuke does 33% of its damage to a Commander,** 10,890 of its 12,500 health. So it takes two. With two launchers at 290 s Q-Uber's Commander was dead by 900 s in 6 of 12 games.
-- **In whole games launchers didn't pay. Tested** for the base game's faction (3 of 21 won) and for Legion (fl12, and `lb16w`, where no game with a launcher was won). The first one stands at 755 s at the earliest, and by the first strike Q-Uber had an anti-nuke in 18 of 21 games. Given to the Exiles at 900 s, two or four of them won 2 of 13.
+- **Launchers on their own don't win whole games.** The base game's faction won 3 of 21 with them. Waves of eight didn't pay for Legion either: no game of `lb16w` with a launcher was won. But don't take Legion's few late ones away. They gained nothing that can be measured in fl12 (+1% ±7), and the games without them scored 9 and 12 points lower in two later series (2.0 and 1.6 standard errors). In a race of planet engines they only cost metal. The first one stands at 755 s at the earliest, and by the first strike Q-Uber had an anti-nuke in 18 of 21 games. Given to the Exiles at 900 s, two or four of them won 2 of 13.
 - **Two anti-nukes near the Commander are enough.** On the bench one stopped as many missiles as it had interceptors, four, and two stopped sixteen. A wave against a covered base is 30,000 metal a missile for nothing.
 - **They must stand where they cover something.** They reach 300. In 9 of 23 games with two enemy launchers Harrow had none near its Commander, because its home had no room at the place that the entry asked for.
 
