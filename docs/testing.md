@@ -4892,6 +4892,10 @@ Until PR #40 `orb_plant_lo` was 2 where it isn't given, also in `x9`, `x10`, `es
 
 Most of the difference is on Zaphod, and four of the seven maps show almost none. The second half (`gm2`, the same 112 games again) waits until the counted games are over, because both need the computer's memory.
 
+**Result of both halves: out** (2027-01-02). `gm2` alone has +4.7% ±2.9. Both together, 224 games, have +5.8% ±3.1, which is 1.85 standard errors, and the rule asks for 2. `geo_open` stays an option.
+
+- A part of it isn't the plant. In one game of `g7` on Zaphod nothing grew after 120 s: three extractors, six fabbers, and the Commander without work until the end at 810 s. No other game of the 224 did that.
+
 ### The Exiles against Absurd
 
 Under the rules of 2027-01-01 the Exiles can be released against Absurd alone, so that target comes first. `ew2` against Q-Uber is paused after 50 valid games of its 112. Nobody has read it, and it goes on later by its own rule.
