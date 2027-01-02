@@ -31,16 +31,16 @@ The terms:
 
 **Q-Platinum is an optional step on the way to Q-Uber,** for a faction that has passed Absurd and is stuck below Q-Uber: step 1, once, without a rising bar. Q-Gold isn't used. One early version for the base game's units played all three: 71% against Absurd, 68% against Q-Gold, and 40% against Q-Platinum, in 20 to 34 games each.
 
-**Where the targets stand** (release 1.2.0, 60 games each on build 124761, read by the table above):
+**Where the targets stand** (release 1.3.0, version `lbe1`, 60 games each on build 124763). In brackets is release 1.2.0 on build 124761:
 
 | Faction | Absurd | Q-Uber |
 | --- | --- | --- |
-| MLA | 86%, weakest type 75%: step 4 | 72%, weakest type 65%: step 2 |
-| Legion | 72%, weakest type 52%: step 1 | 73%, weakest type 50%: step 1 |
-| Bugs | 87%, weakest type 80%: step 4 | 78%, weakest type 68%: step 3 |
-| Exiles | - | - |
+| MLA | 83%, weakest type 75%: step 4 (86%) | 72%, weakest type 60%: step 2 (72%) |
+| Legion | 75%, weakest type 55%: step 1 (72%) | 70%, weakest type 57%: step 1 (73%) |
+| Bugs | 92%, weakest type 88%: step 4 (87%) | 75%, weakest type 65%: step 3 (78%) |
+| Exiles | 90%, weakest type 85%: step 1 | not passed yet |
 
-Those above step 1 come from 60 games and not from 240, so they can be too high by luck. The next re-check decides.
+Those above step 1 come from 60 games and not from 240, so they can be too high by luck. They have now held in two lots of 60 games, each on a build of its own.
 
 ### The re-check
 
@@ -202,6 +202,13 @@ Absurd up to here were played without it, and those against Q-Uber with it. The 
 | 15 | `lb8`, Legion on both sides, build 124761 | Absurd with AI Bugfixes 3.1.4 | 42-15-3 over 60 games (72%). Land 18-2, Hybrid 15-5, Orbital 9-8-3. **Failed**, 2026-12-29: 60% on Orbital was needed, and it has 52% |
 | 16 | `lb15`, Legion on both sides, build 124761 | Q-Uber (Queller-AI `5f4c3607`) | 6-8-6 over the 20 Orbital games (45%). **Failed**, 2026-12-30: 60% was needed. Land and Hybrid weren't played |
 | 17 | `lb15`, Legion on both sides, build 124761 | Absurd with AI Bugfixes 3.1.4 | 8-6-5 over 19 Orbital games (55%). **Failed**, 2026-12-30: 60% was needed, and a win in the 20th, which ran out of memory, would have given 58%. Land and Hybrid weren't played |
+| 18 | `lbe1`, Exiles on both sides, build 124763 | Absurd with AI Bugfixes 3.1.4 | 54-6 over 60 games (90%). Land 19-1, Hybrid 18-2, Orbital 17-3. **Step 1 passed**, 2027-01-01 |
+| 19 | `lbe1`, MLA on both sides, build 124763 | Absurd with AI Bugfixes 3.1.4 | 49-9-2 over 60 games (83%). Land 19-1, Hybrid 15-5, Orbital 15-3-2. **Re-check: step 4 holds**, 2027-01-01 |
+| 20 | `lbe1`, Bugs on both sides, build 124763 | Absurd with AI Bugfixes 3.1.4 | 55-4-1 over 60 games (92%). Land 20-0, Hybrid 18-2, Orbital 17-2-1. **Re-check: step 4 holds**, 2027-01-01 |
+| 21 | `lbe1`, Legion on both sides, build 124763 | Absurd with AI Bugfixes 3.1.4 | 43-13-4 over 60 games (75%). Land 20-0, Hybrid 14-6, Orbital 9-7-4. **Re-check: step 1 holds**, 2027-01-01 |
+| 22 | `lbe1`, MLA on both sides, build 124763 | Q-Uber (Queller 5.30.2) | 43-16-1 over 60 games (72%). Land 19-1, Hybrid 12-8, Orbital 12-7-1. **Re-check: step 2 holds**, 2027-01-01 |
+| 23 | `lbe1`, Bugs on both sides, build 124763 | Q-Uber (Queller 5.30.2) | 44-14-2 over 60 games (75%). Land 17-3, Hybrid 13-7, Orbital 14-4-2. **Re-check: step 3 holds**, 2027-01-02. It needed 70.7% |
+| 24 | `lbe1`, Legion on both sides, build 124763 | Q-Uber (Queller 5.30.2) | 40-16-4 over 60 games (70%). Land 16-3-1, Hybrid 14-6, Orbital 10-7-3. **Re-check: step 1 holds**, 2027-01-02 |
 
 **Series 10 to 15, on build 124761.** One frozen version, `lb7`, plays MLA, Legion, and Bugs against both opponents, 60 games each. Its opponents' files are the ones of series 8 and 9 (Queller v5.30.2 and AI Bugfixes 3.1.4), except that the Legion mod is now release 1.35.2, whose transfers need a teleporter. That is one file, and only stock's AI reads it. The two series of each faction decide for that faction alone, by the rule above. If Legion needs another change, its two series start again, and the others stand as long as the new tree differs in Legion's entries only.
 
@@ -395,6 +402,7 @@ With a faction, both sides play it:
 | a11 | Exiles | Q-Uber | Land | 42-6 | 88% | Held, on 124761 |
 | a12 | Exiles | Q-Uber | Orbital | 28-18-2 | 60% | Yes, 2026-12-29, by the exact minimum |
 | g7 | Exiles | Absurd | Land | 42-4-2 | 90% | Yes, 2027-01-01, on 124763 |
+| lbe1 | Exiles | Absurd | Orbital | 51-8-5 of 64 | 84% | Yes, 2027-01-01, on 124763, 16 maps |
 | l3 | Legion | Q-Uber | Land | 42-6 | 88% | Yes, 2026-12-26 |
 | l3 | Legion | Q-Uber | Hybrid | 34-14 | 71% | Yes, 2026-12-26 |
 | l5 | Legion | Q-Uber | Orbital | 28-16-4 | 62% | Yes, 2026-12-26 |
@@ -4497,7 +4505,7 @@ Both earn more metal than Q-Uber until 700 s, and leave part of it unused. So wh
 **Why four recorded games on Demon's Den had no engine** (2027-01-01; the first heading here said that none is ever finished there, which is wrong, see below). Three recorded games of `g1`, and a fourth with every test logged. The moon with engines there is Hell Raiser, a small planet of lava.
 
 - In the three games six to twelve fabbers stood idle on it for the rest of the game.
-- In the fourth it was one hovering fabber. The entry for an air factory passed all its tests 1,863 times in 400 s, its `CanFindPlaceToBuild` included, and nothing was built. An entry that passes like this keeps the fabber from everything below it. The likely reason is that the fabber can't reach the free places, which the test doesn't ask.
+- In the fourth it was one hovering fabber. The entry for an air factory passed all its tests 1,863 times in 400 s, its `CanFindPlaceToBuild` included, and nothing was built. An entry that passes like this keeps the fabber from everything below it. Why isn't known. (This said that the test doesn't ask whether the fabber can reach the place. By the engine's source it does.)
 - An earlier bench, with Legion's larger engine, showed that only some places on this moon have room for one.
 - **Correction** (2027-01-01, 06:24 UTC): of 22 whole headless games of the Exiles on Demon's Den six had a finished engine, and four of those six had two or three. So it depends on where on the moon the fabbers land, and Harrow can win there with engines. Harrow won three of the six, and two of the other 16.
 
@@ -4919,12 +4927,18 @@ In the 14 Orbital games with separate starts it's 8-3-3, 68%. The losses are on 
 
 **Changed at 13:53 UTC, when 12 of these games had ended with 10 points.** The plan had been to count `g7`'s 32 games too, because the Exiles' entries are the same. But those games were the reason to freeze this version, and the conditions ask for a fresh run. With them `lbe1` would have needed only 14 of its own 32 points. A review of PR #40 found this.
 
+**The Orbital milestone is passed:** 53.5 of 64 points (51-8-5), 84%, and 22.5 of 28 with separate starts, 80%. Five games of the second half were stopped for memory and played again. Harrow won 2 of 4 on Roc and on Zaphod System, and 1 of 4 on Gaf System with two draws. On every other map it has at least three points of four.
+
 **What follows it, written before its first game.** All of it is `lbe1` on build 124763, against Queller v5.30.2 and the base game with AI Bugfixes 3.1.4. The faction mods are Legion 1.35.2, Bugs 1.41, and Exiles 0.8.6, compared file by file with what Community Mods has.
 
 1. The counted series of the Exiles against Absurd, step 1: 60 games, 60% overall and 50% on each map type.
 2. The re-checks of the six targets of release 1.2.0, 60 games each, because the build changed: MLA step 4 against Absurd and step 2 against Q-Uber, the Bugs step 4 and step 3, and Legion step 1 against both.
 
 If the Exiles don't pass, the re-checks are played all the same. They stand for the next version too, as long as it leaves the entries of those factions as they are.
+
+**The Exiles pass step 1 against Absurd** (2027-01-01): 54 of 60, 90%. Land 19-1, Hybrid 18-2, and Orbital 17-3. Each lost game is on a map that Harrow won from the other seat: The Ardennes, Disparity, Hopper, Backbone, Ulmost, and PAX Frontier.
+
+**In the real client** the packaged `lbe1` played Absurd on Bulkhead, Aquilaris, and Snowball from both seats, and won five of six. It lost Aquilaris from one seat. These games aren't counted.
 
 ## Settings of the recent versions
 

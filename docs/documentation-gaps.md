@@ -3,6 +3,9 @@
 What the [Queller AI documentation](https://github.com/Quitch/Queller-AI/tree/develop/docs) didn't answer, or got wrong, while Harrow was built from it.
 The gaps are against the documentation as it stood on 2026-12-23. Unless an entry says otherwise, what was found comes from build 124757.
 
+From 2027-01-01 on a gap is only what the Queller documentation is for: how the engine is built, what it reads and decides, and what its tests and tasks do. How well a unit, a faction, or a way to play does goes in [lessons](lessons.md).
+Some of the entries below are of that second kind. What had gone into the Queller documentation from them was taken out again in [#496](https://github.com/Quitch/Queller-AI/pull/496).
+
 Format: what I needed / where I looked / what was missing or wrong / how it was settled.
 
 Now in the Queller AI documentation (2026-12-24): G1 ([#446](https://github.com/Quitch/Queller-AI/pull/446)); G3, G5, G11, G12, G14, G19, G21,
@@ -12,7 +15,8 @@ G29, G30 and G31 ([#449](https://github.com/Quitch/Queller-AI/pull/449)), and G4
 and G35 are in [#455](https://github.com/Quitch/Queller-AI/pull/455). G36 to G48, and one line on G34, are in [#457](https://github.com/Quitch/Queller-AI/pull/457) (2026-12-25), and G50, G51, G52, and G54
 in [#460](https://github.com/Quitch/Queller-AI/pull/460) (2026-12-26). G55 to G58 are in [#465](https://github.com/Quitch/Queller-AI/pull/465) (2026-12-27), G59
 in [#470](https://github.com/Quitch/Queller-AI/pull/470) (2026-12-28), and G60 in [#473](https://github.com/Quitch/Queller-AI/pull/473) (2026-12-29). G61 to G72, and more on G52 and G54, are in
-[#481](https://github.com/Quitch/Queller-AI/pull/481) (2026-12-31).
+[#481](https://github.com/Quitch/Queller-AI/pull/481) (2026-12-31). G73 is in [#490](https://github.com/Quitch/Queller-AI/pull/490) and [#491](https://github.com/Quitch/Queller-AI/pull/491) (2027-01-01), which measured it with the stock AI. G75, the first half of G76, and three findings from `testing.md` about teleporters are in
+[#495](https://github.com/Quitch/Queller-AI/pull/495) (2027-01-01).
 Not asked yet: G18.
 
 ## Confirmed
@@ -705,4 +709,6 @@ Q-Uber, with a cap of 3,000 by `tier-inventory.md`, stops the same way: 25 of it
 
 - Docs: without `CanFindPlaceToBuild` an item whose task finds no site passes again and again, and the fabber gets to nothing below it. With the test that lasts up to 30 seconds. The AI takes the first site that the builder can get within build range of. Whether the test asks for that too isn't said.
 - Seen on 2027-01-01 in one recorded game with every test logged, build 124763, the Exiles on Hell Raiser (Demon's Den, radius 250, lava): from 254 s on a single hovering fabber stood on that moon. An entry for an air factory, with `CanFindPlaceToBuild`, passed 1,863 times in 400 s. Nothing was begun, and no entry below it was asked.
-- The likely reason is that no free site can be reached by that fabber, and the test doesn't ask. That isn't shown: the sites themselves weren't read.
+- In a bench on the same moon it happened at 8 of 12 places with a hovering fabber, and at none with a flying one (testing.md, "Hell Raiser takes no teleporter at the usual clearance").
+- **Correction** (2027-01-01): this said that the likely reason is a site that the fabber can't reach, and that the test doesn't ask. By the engine's source the test does ask whether the builder can get within build range of a site. So the reason is open.
+- **Answered** (2027-01-01, tested in another bench on build 124763, and now in `ai-engine.md`, "`AreaBuild` and the advanced extractor"): a ground fabber stalls, hovering or not, when every site that it can use is more than 1.5 base radii away and it can't stand on the exact middle of any. The task asks for a route to the middle and gives up. Aircraft don't need the ground. Whether that is the cause at all eight places here hasn't been checked.

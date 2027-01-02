@@ -1,9 +1,16 @@
 # CHANGELOG
 
-## Unreleased
+## v1.3.0-lbe1 - 2027-01-02
 
+- Harrow plays Exiles armies too, with the Exiles Faction mod, so it now knows all four factions
+- With Exiles on both sides it scored 90% against Absurd, in 60 test games on land, naval, and multi-planet maps
+- Exiles don't beat Queller AI's Q-Uber yet. They're weakest where the two armies start on different planets
+- Exiles armies build planet engines in a long game, and can send a moon into the enemy's planet
+- MLA, Legion, and Bugs played their test games again on the new game build. MLA scored 83% against Absurd and 72% against Q-Uber, Legion 75% and 70%, and Bugs 92% and 75%
+- The lobby's "Random" AI can pick Harrow for an Exiles Commander
 - Requires Mod Changelogs, which Community Mods installs with this mod
 - Has an icon in Community Mods
+- Tested on Planetary Annihilation build 124763 (labs)
 
 ## v1.2.0-lb8 - 2026-12-29
 
