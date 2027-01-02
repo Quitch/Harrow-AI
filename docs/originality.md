@@ -313,6 +313,9 @@ the series after m2b at the tag `m2d`. `hounds`, `near_pw`, and `near_fac` are a
 | Unit counts and income of Q-Uber's MLA, Legion, and Bugs without an opponent, 21 games (2027-01-01), beside Harrow's release 1.2.0 in the same place | nothing yet. They show that Harrow's advanced economy comes late with every faction, which is where the improvement rounds begin | - |
 | Harrow's own Commander flew to the engine moon in 2 of 12 recordings (2027-01-01), and no engine can begin while it's there | nothing yet: `com_away` on separate starts | - |
 | No game of an opponent's: 32 openings and one MLA game of Harrow's against an enemy that does nothing, with probe entries in Harrow's own debug log (2027-01-01). Why a planet stops was read from the engine source, under rule 9 | `orb_plant` and `orb_plant_lo`: an orbital fabber of the Exiles fills the energy spot, and `geo_open`: the MLA's fabbers fill theirs when no metal spot is free. How many of each faction's armies build a plant was counted in the growth games above | series pl1 and gm1 |
+| What killed Harrow's land army in the survey's games against the Exiles, by unit counts (2027-01-02): the mines that the Exiles' Gremlins lay stand to the end of a game, as only mine vision sees them | `mine_eyes`: land scouts go with the attack groups. The share is from the scouts' price and range | series me1 |
+| No game of an opponent's: equal groups of two factions on the bench (2027-01-02) | the Exiles' armies against each enemy faction | series cf1 |
+| A player's report ([#49](https://github.com/Quitch/Harrow-AI/issues/49), 2027-01-02), and how much of its metal each side turns into units at an economy rate of 1.6. Q-Uber's share was counted for comparison | `flood`: factories when the income is more than everything could use. The test is the engine's, and its limits were chosen here | series fl |
 
 The opponents' extractor, factory and fabber counts were also used as yardsticks for the economy.
 
