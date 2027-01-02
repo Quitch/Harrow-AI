@@ -36,7 +36,7 @@
   // "Random" takes any AI for any Commander, and Harrow builds nothing with one whose units it doesn't know.
   // So it leaves Harrow out while a random AI has such a Commander.
   try {
-    var known = ["UNITTYPE_Custom1", "UNITTYPE_Custom2", "UNITTYPE_Custom58"];
+    var known = ["UNITTYPE_Custom1", "UNITTYPE_Custom2", "UNITTYPE_Custom58", "UNITTYPE_Custom6"];
     var foreign = {};
     var look = function (commander, path) {
       $.getJSON("spec:/" + path).then(function (spec) {

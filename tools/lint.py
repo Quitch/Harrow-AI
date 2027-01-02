@@ -1,9 +1,10 @@
-"""python lint.py <folder> ...: refuses a tree that the Queller AI documentation says would misbehave or could crash the server."""
+"""python lint.py <folder> ...: refuses a tree that the Queller AI documentation says would misbehave."""
 import json
 import os
 import re
 import sys
 
+from nets import HIDDEN, INPUTS
 from paths import LOCAL
 from races import RACES
 from stats import FACTIONS, res, unit_list
@@ -12,6 +13,7 @@ ENGINE_KEYS = ("BasicMetalExtractor", "AdvancedMetalExtractor", "GeothermalPlant
                "BasicAirFactory", "BasicNavalFactory", "OrbitalLauncher")
 COMMANDER_TASKS = ("Build", "BuilderAssist", "TransportToPlanet", "TeleportFabberToPlanet")
 ATTACK_WORDS = ("fighter_attack", "land_attack", "bomber_attack")
+OUTPUTS = dict(zip(ATTACK_WORDS, (9, 46, 14)))   # the engine takes no other counts
 NOT_INFLUENCE = ("BaseThreatened", "DistFromNearestEnemyThreat")
 WORD = re.compile(r"\w+")
 
@@ -43,7 +45,7 @@ class Vocabulary:
 
 
 def malformed(expression):
-    """Whether a type expression has a stray character, a missing or doubled term, or an open bracket. Since build 124761 the game's server stops at such a mistake."""
+    """Whether a type expression has a stray character, a missing or doubled term, or an open bracket."""
     text = "".join(re.sub(r"\w+", "x", expression).split())
     while text != "x":
         shorter = re.sub(r"\(x\)|x[&|-]x", "x", text)
@@ -164,7 +166,21 @@ class Lint:
         for name, template in self.tree.templates.items():
             for squad in template["units"]:
                 self.squad(name, squad)
+        self.networks()
         return self.problems
+
+    def networks(self):
+        """The engine never takes one network from its own folder when a tree has another, and one that it can't read becomes a random one"""
+        folder = os.path.join(self.tree.root, "neural_networks")
+        if not os.path.isdir(folder):
+            return
+        self.need(sorted(os.listdir(folder)) == sorted(name + ".json" for name in OUTPUTS), "neural_networks must hold", *OUTPUTS)
+        for net in self.tree.files("neural_networks"):
+            count, last = net["outputNodes"], net["hiddenLayers"][-1]
+            sizes = [len(net[key]) for key in ("inputWeights", "inputBiasWeights", "outputNames", "outputToTypes")] + [len(last["weights"]), len(last["biasWeights"])]
+            self.need(count in OUTPUTS.values() and sizes == [INPUTS * HIDDEN, HIDDEN, count, count, HIDDEN * count, count], "network sizes", count, sizes)
+            for types in set(net["outputToTypes"]) - {""}:
+                self.expression(types, "network")
 
     def squad(self, name, squad):
         types = squad["unit_types"]
@@ -245,7 +261,9 @@ class Lint:
         self.need("`boolean`" not in reads or "boolean" in test or "own meaning" in reads, where, name, "without boolean")
         self.need("uses the builder" not in reads or folder != "platoon_builds", where, name, "uses the builder, and a platoon has none")
         if name == "CanFindPlaceToBuild":
-            self.need(folder == "fabber_builds" and test["string0"] == item.get("to_build"), where, name, test["string0"])
+            own = {"test_type": name, "string0": item.get("to_build")}   # a second one may ask for another building's room, beside the test for the item's own
+            beside = any(test in tests and any(own.items() <= t.items() for t in tests) for tests in item["build_conditions"])
+            self.need(folder == "fabber_builds" and beside, where, name, test["string0"])
         if name == "UnitPoolCount":
             self.need("Mobile" in test["unit_type_string0"] or "Structure &" in test["unit_type_string0"], where, "pool count without Mobile")
         for key in ("unit_type_string0", "unit_type_string1"):

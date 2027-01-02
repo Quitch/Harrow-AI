@@ -18,11 +18,11 @@ import early
 from games import in_lanes, play_one, points, pools, result, running, tidy
 from lint import main as lint
 from paths import WORK
-from stats import table, worth
+from stats import income, table, worth
 
 LATER = ((0, 1, 2), (1, 2, 3), (0, 2, 3), (0, 1, 3))   # factors five to eight are products of three of the first four
 SEAT_BY = {1: 0, 2: 2, 3: 3, 4: 2, 5: 3}   # for each number of factors: a version's seat follows its first so many levels, and never one factor alone
-LEAD_AT, LEAD_MOST, START_WORTH = (660, 780), 1.5, 500   # --lead-at gives other times: a change that shows later needs them
+LEAD_AT, LEAD_MOST, START_WORTH, START_INCOME = (660, 780), 1.5, 500, 10   # --lead-at gives other times: a change that shows later needs them
 
 
 class Game(NamedTuple):
@@ -83,15 +83,16 @@ def refuse_times(times, draw):
         sys.exit("--lead-at has a time after --draw %g, and one before it" % draw)
 
 
-def lead(samples, seat, score, units, times=LEAD_AT, both_dead=False):
+def lead(samples, seat, score, units, times=LEAD_AT, both_dead=False, by_income=False):
     """How far ahead the version was, from the samples of a game. None when the series stopped an undecided game before the last time."""
+    start, measure = (START_INCOME, income) if by_income else (START_WORTH, worth)
     found = []
     if 0 < score < 1 and not both_dead and all(s["t"] < max(times) - 15 for s in samples):
         return None
     for time in times:
         near = [s for s in samples if abs(s["t"] - time) < 16]
         if near:
-            mine, theirs = (START_WORTH + worth(near[-1]["units"][i], units) for i in (seat, 1 - seat))
+            mine, theirs = (start + measure(near[-1]["units"][i], units) for i in (seat, 1 - seat))
             found.append(max(-LEAD_MOST, min(LEAD_MOST, math.log(mine / theirs))))
         else:   # the game is over
             found.append(LEAD_MOST * (2 * score - 1))
@@ -250,7 +251,7 @@ class Series:
         with open(os.path.join(WORK, "games", folder, game["gid"], "samples.json"), encoding="utf8") as f:
             samples = json.load(f)
         weights = self.weights.get(early.group(game["map"], self.types))
-        return Game(levels, game["map"], score, lead(samples, seat, score, self.units, self.args.lead_at, game.get("both_dead", False)), seat,
+        return Game(levels, game["map"], score, lead(samples, seat, score, self.units, self.args.lead_at, game.get("both_dead", False), self.args.income), seat,
                     early_chance(samples, seat, score, self.units, weights) if weights else None)
 
     def show(self):
@@ -287,6 +288,7 @@ def main(argv=None):
     ap.add_argument("--adj", type=float, default=0, help="end a game when one side is worth this many times the other for two minutes, after 10 minutes. "
                     "With 2, on maps with one planet, that side won 339 of 340 games that weren't drawn. On Orbital maps it won only 171 of 186.")
     ap.add_argument("--lead-at", type=lambda text: tuple(map(int, text.split(","))), default=LEAD_AT, help="the seconds that the lead is the average of")
+    ap.add_argument("--income", action="store_true", help="the lead is that of the income, not of the standing metal")
     ap.add_argument("--both", action="store_true", help="every version plays every map from both seats")
     ap.add_argument("--full", action="store_true", help="every combination of the factors")
     ap.add_argument("--resume", action="store_true", help="play what a stopped series has left, with the same settings and versions")

@@ -14,6 +14,7 @@ from paths import PA, REPO, WORK
 
 HEADING = re.compile(r"## v(\d+\.\d+\.\d+-(\w+)) - (\d{4}-\d{2}-\d{2})")
 MODINFO = "modinfo.json"
+ICON_HERE, ICON_THERE = "/develop/images/", "/main/images/"
 FOR_PLAYERS = {"LICENSE", "README.md", "CHANGELOG.md", MODINFO, "pa", "ui"}
 
 
@@ -87,7 +88,9 @@ def for_players(info):
     """modinfo.json without the marks of a working copy"""
     if not (info["identifier"].endswith("-dev") and info["display_name"].endswith(" DEV")):
         sys.exit("develop's modinfo.json should have an identifier that ends in -dev, and a name that ends in DEV")
-    return {**info, "identifier": info["identifier"][:-len("-dev")], "display_name": info["display_name"][:-len(" DEV")]}
+    if ICON_HERE not in info["icon"]:
+        sys.exit("develop's modinfo.json should have an icon in %s" % ICON_HERE)
+    return {**info, "identifier": info["identifier"][:-len("-dev")], "display_name": info["display_name"][:-len(" DEV")], "icon": info["icon"].replace(ICON_HERE, ICON_THERE)}
 
 
 def player_tree(info, repo):

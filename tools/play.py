@@ -32,7 +32,7 @@ LOBBY = {"dynamic_alliances": False, "dynamic_alliance_victory": False, "eradica
          "eradication_mode_factories": False, "eradication_mode_fabricators": False, "bounty_mode": False, "bounty_value": 0.2, "sandbox": False,
          "listen_to_spectators": False, "game_type": "FreeForAll", "land_anywhere": False, "sudden_death_mode": False, "shuffle_landing_zones": False}
 MESSAGE = re.compile(r"AIM (\w+) (.*)$")
-DETAILS = ("unit", "army", "sim", "stats", "fatal", "stuck")
+DETAILS = ("unit", "army", "sim", "stats", "fatal", "stuck", "refused")
 
 
 def faction(name):

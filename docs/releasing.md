@@ -1,6 +1,6 @@
 # Releasing
 
-There is a release each time Harrow beats both Absurd and Q-Uber with another faction, by the rule in [testing](testing.md).
+There can be a release each time one faction passes a step against one opponent, by the rules in [testing](testing.md). It needs a re-check of every other target that the new version could have changed.
 
 ## Versions
 
@@ -15,6 +15,7 @@ Work happens on `develop`. `main` is what players get: Community Mods reads `mod
 | On `main` | Why |
 |---|---|
 | `modinfo.json` has the identifier `com.pa.quitch.harrow` and the name `Harrow AI` | `develop` has `-dev` and `DEV`, so that a working copy can stand beside the released mod |
+| The `icon` in `modinfo.json` is the copy on `main` | A change to the icon on `develop` reaches players with the next release, and not before |
 | Every JSON file in `pa/` is minified | Smaller files for players. On `develop` a change to the data can be read |
 
 `tools/release.py` makes every commit on `main`. Don't merge or commit there by hand, because the next release would drop it.
@@ -25,6 +26,7 @@ level needs a line there.
 ## Making a release
 
 1. In `CHANGELOG.md`, put a heading `## v<version> - <date>` over what changed for players.
+   Bring the results in `README.md` and the `description` in `modinfo.json` up to date. The description is what players read in Community Mods, so it names each faction with the opponents that it has beaten, and says so when a faction hasn't beaten one of them yet.
 2. In `tools/`, run `python release.py prep`. It stops if the mod in the repository isn't the generated version with that name in `work/v/`, or if the
    version is tagged already. It writes the version, the date, and the installed game's build into `modinfo.json`, so run it on the build that the version was tested on.
 3. Get that into `develop` with a pull request.

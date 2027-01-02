@@ -1,6 +1,7 @@
 """The scripts that play and count games, with play.py replaced by a function that writes a result"""
 import contextlib
 import csv
+import glob
 import io
 import itertools
 import json
@@ -155,23 +156,97 @@ class Milestones(unittest.TestCase):
         self.play(lambda *_: "void", "v/void")
         self.assertEqual(self.play(lambda me, *_: me, "v/void")[0], 48)
 
-    def counted(self, version, winner_of):
-        def fake(me, other, name, seat, folder, *_):
-            write_result(folder, winner_of(me, other, folder, seat), me, other, seat, name)
-        with mock.patch.object(milestone, "play_one", side_effect=fake) as played:
-            return played, quiet(milestone.main, [version, "--opp", "Easy", "--counted"])
+    def test_more_rounds_keep_the_games_of_the_milestone(self):
+        self.play(lambda me, *_: me, "v/more")
+        with mock.patch.object(milestone, "play_one", side_effect=lambda me, other, name, seat, folder, *_: write_result(folder, me, me, other, seat, name)) as played:
+            text = quiet(milestone.main, ["v/more", "--opp", "Easy", "--types", "hybrid", "--rounds", "4"])
+        self.assertEqual(played.call_count, 48)
+        self.assertIn("96.0 of 96 = 100%", text)
+        self.assertNotIn("MILESTONE", text)
+        with self.assertRaises(SystemExit):
+            quiet(milestone.main, ["v/more", "--counted", "--rounds", "4"])
 
-    def test_a_level_needs_all_types(self):
+    def install(self, build):
+        self.build = build
+        with open(os.path.join(milestone.PA, "build.txt"), "w", encoding="utf8") as f:
+            f.write(build + "\n")
+
+    def setUp(self):
+        os.makedirs(milestone.PA, exist_ok=True)
+        self.install("8")
+        self.addCleanup(os.remove, os.path.join(milestone.PA, "build.txt"))
+
+    def counted(self, version, winner_of, *more):
+        def fake(me, other, name, seat, folder, *_):
+            log = "Loaded build %s" % self.build
+            write_result(folder, winner_of(me, other, folder, seat), me, other, seat, name, log=log)
+        with mock.patch.object(milestone, "play_one", side_effect=fake) as played:
+            return played, quiet(milestone.main, [version, "--opp", "Absurd", *(more or ["--counted"])])
+
+    def test_a_step_needs_all_types(self):
         played, text = self.counted("v/all", lambda me, *_: me)
         self.assertEqual(played.call_count, 60)
-        self.assertIn("LEVEL BEATEN", text)
+        self.assertIn("STEP 1 PASSED", text)
         text = self.counted("v/dry", lambda me, other, folder, seat: other if "/hybrid/" in folder and seat else me)[1]
-        self.assertIn("50.0 of 60 = 83%  level not beaten", text)
+        self.assertIn("50.0 of 60 = 83%  STEP 1 PASSED", text, "a map type may be even")
+        text = self.counted("v/dryer", lambda me, other, folder, seat: other if "/hybrid/" in folder and (seat or "Canals" in folder) else me)[1]
+        self.assertIn("step 1 not passed".upper(), text.upper())
+
+    def test_a_higher_step_asks_for_more_games_and_more_points(self):
+        self.counted("v/up", lambda me, *_: me)
+        played, text = self.counted("v/up", lambda me, other, folder, seat: other if "/hybrid/" in folder and seat else me, "--counted", "--step", "2")
+        self.assertEqual(played.call_count, 180, "the games of the first step count")
+        self.assertIn("STEP 2 PASSED", text)
+        self.assertIn("STEP 4 not passed", self.counted("v/up", None, "--counted", "--step", "4", "--show")[1])
+
+    def test_a_series_stays_on_one_build(self):
+        win = lambda me, *_: me
+        self.counted("v/old", win, "--counted", "--types", "land")
+        self.install("9")
+        with self.assertRaisesRegex(SystemExit, "games on build 8, and build 9 is installed"):
+            self.counted("v/old", win, "--counted", "--types", "hybrid,orbital")
+        self.assertIn("20.0 of 20", self.counted("v/old", None, "--counted", "--show")[1], "the games so far can still be read")
+
+    def test_a_series_without_logs_does_not_go_on(self):
+        self.counted("v/tidied", lambda me, *_: me)
+        for log in glob.glob(os.path.join(games.WORK, "games", "ct-tidied-Absurd", "*", "*", "g", "stdout.txt")):
+            os.remove(log)
+        self.assertIn("STEP 1 PASSED", self.counted("v/tidied", None, "--counted", "--show")[1])
+        with self.assertRaisesRegex(SystemExit, "games on build unknown"):
+            self.counted("v/tidied", None, "--counted", "--step", "2")
+
+    def test_an_update_during_a_series_leaves_it_without_a_verdict(self):
+        def update(me, *_):
+            self.install("9")
+            return me
+        text = self.counted("v/updated", update)[1]
+        self.assertIn("no verdict: games on builds 8, 9", text)
+        self.assertNotIn("PASSED", text)
 
     def test_a_series_that_is_not_complete_has_no_verdict(self):
         text = self.counted("v/part", lambda me, other, folder, seat: "void" if "/land/" in folder and seat else me)[1]
         self.assertIn("50.0 of 50 = 100%", text)
-        self.assertNotIn("BEATEN", text.upper())
+        self.assertNotIn("PASSED", text.upper())
+
+    def test_a_recheck_passes_within_one_standard_error(self):
+        def won(number):
+            """A winner for the first so many of 60 games, spread evenly over the types"""
+            left = {kind: number // 3 for kind in milestone.POOLS}
+
+            def winner(me, other, folder, _):
+                kind = folder.split("/")[-2]
+                left[kind] -= 1
+                return me if left[kind] >= 0 else other
+            return winner
+        played, text = self.counted("v/kept", won(39), "--recheck", "124763", "--step", "2")
+        self.assertEqual(played.call_count, 60)
+        self.assertIn("STEP 2 HOLDS", text, "65% is within 4 points of 68%")
+        self.assertIn("step 2 fails, step 1 holds", self.counted("v/less", won(36), "--recheck", "124763", "--step", "2")[1])
+        self.assertIn("no step holds", self.counted("v/lost", won(30), "--recheck", "124763")[1])
+        self.assertEqual(self.counted("v/kept", won(60), "--recheck", "124770", "--step", "2")[0].call_count, 60, "each label has games of its own")
+        for wrong in (["--recheck", "x", "--counted"], ["--recheck", "x", "--rounds", "2"], ["--recheck", "x", "--opp", "Easy"]):
+            with self.assertRaises(SystemExit):
+                quiet(milestone.main, ["v/kept", *wrong])
 
     def test_show_plays_nothing(self):
         with mock.patch.object(milestone, "play_one") as played:
@@ -272,6 +347,9 @@ class Factorials(unittest.TestCase):
         self.assertAlmostEqual(fact.lead(samples, 0, 0.5, units), fact.math.log(4) / 2)
         self.assertAlmostEqual(fact.lead(samples, 1, 0.5, units), -fact.math.log(4) / 2)
         self.assertEqual(fact.lead(samples, 0, 1, units, (1500,)), 1.5, "later times, when the game is over")
+        units["mine"] = ["mine", "mine", 120] + [0] * 6 + [5] + [0] * 3 + [["Structure"]]
+        samples = [{"t": 660, "units": [{"mine": 6, TANK: 1}, {TANK: 50}]}]
+        self.assertAlmostEqual(fact.lead(samples, 0, 0.5, units, (660,), by_income=True), fact.math.log(4))
 
     def test_times_on_both_sides_of_the_draw(self):
         for times in ((900, 1200), (960, 961)):

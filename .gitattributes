@@ -4,6 +4,7 @@
 # Leave development files out of downloaded ZIPs, so that what is left is the mod
 .github/ export-ignore
 docs/ export-ignore
+images/ export-ignore
 tests/ export-ignore
 tools/ export-ignore
 .coveragerc export-ignore

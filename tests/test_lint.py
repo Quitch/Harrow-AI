@@ -109,6 +109,11 @@ class Verdicts(unittest.TestCase):
                 self.assertEqual(failed, 1)
                 self.assertIn(said, text)
 
+    def test_another_buildings_room_needs_the_items_own_test_beside_it(self):
+        other = {"test_type": "CanFindPlaceToBuild", "string0": "Silo"}
+        self.assertEqual(problems(lambda t: entry(t, "fabber")["build_conditions"][0].append(other))[0], 0)
+        self.assertEqual(problems(lambda t: entry(t, "fabber")["build_conditions"].append([other]))[0], 1)
+
     def test_only_one_commander_speaks_for_all(self):
         text = problems(lambda t: entry(t, "fabber").update(to_build="Silo"))[1]
         self.assertIn(COMMANDER.split("/")[-1], text)
