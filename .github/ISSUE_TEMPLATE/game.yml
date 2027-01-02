@@ -29,9 +29,10 @@ body:
     attributes:
       label: Who won?
       options:
-        - Harrow, or its team
-        - Harrow lost
-        - Nobody, the game was stopped early
+        - NO VALUE SELECTED
+        - Harrow or its team
+        - Somebody else
+        - Nobody because the game was stopped early
     validations:
       required: true
   - type: dropdown
@@ -39,6 +40,7 @@ body:
     attributes:
       label: How often have you seen this?
       options:
+        - NO VALUE SELECTED
         - In every game I played against it
         - In several games
         - In one game out of several
@@ -56,12 +58,13 @@ body:
     id: faction
     attributes:
       label: Harrow's faction
-      multiple: true
       options:
+        - NO VALUE SELECTED
         - MLA (the base game's units)
         - Legion
         - Bugs
         - Exiles
+        - More than one of these
     validations:
       required: true
   - type: textarea
