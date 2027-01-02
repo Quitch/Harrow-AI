@@ -4912,6 +4912,16 @@ Most of the difference is on Zaphod, and four of the seven maps show almost none
 
 - **In:** none of `p3`'s 30 openings has fewer than ten extractors at 600 s, and on the seven maps its income isn't lower than `lbe1`'s by more than one standard error. It repairs a fault, so it doesn't have to gain anything on average.
 
+**zs2: the first half is passed, and the fault is far more common than the stalled openings** (2027-01-02). Most of these games have it: once a base on the home planet has the free energy spot, `lbe1` founds no base there any more, and grows on other planets only. Means of 30 games each:
+
+| Version | Bases founded on the home planet | Elsewhere | Extractors at 300 s | At 600 s | Fewest at 600 s |
+| --- | --- | --- | --- | --- | --- |
+| `lbe1` | 18.0 | 18.6 | 14.0 | 36.4 | 4 |
+| `p3` | 30.1 | 15.7 | 13.0 | 39.7 | 14 |
+
+- In 22 of `lbe1`'s 30 games the last base at home was founded before 400 s. All of `p3`'s games still founded some at 570 s or later.
+- The plant comes late: at 450 s or so, in six games not before 600 s. The launcher stands at about 180 s. The orbital fabber costs 1,300 metal and is ready between 210 and 560 s. In the games where it's late, the launcher had begun a satellite before the spot counted.
+
 ### The Exiles against Absurd
 
 Under the rules of 2027-01-01 the Exiles can be released against Absurd alone, so that target comes first. `ew2` against Q-Uber is paused after 50 valid games of its 112. Nobody has read it, and it goes on later by its own rule.
