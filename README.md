@@ -14,7 +14,7 @@ Harrow plays MLA, Legion, Bugs, and Exiles armies. Legion needs the Legion Expan
 It expands quickly, stays with basic factories for a long time, and attacks with massed tanks and bots. In systems with several planets
 it raises a launch pad early, sends a fabber to another planet by transport, and then sends the army through teleporters. When the enemy lives
 on another planet, an MLA army keeps fewer units at home and builds up its economy, and later sends Sparks over with unit cannons and orbital lasers with Avengers.
-Legion, Bugs, and Exiles armies build anti-nuke launchers near their Commander, and Bugs and Exiles armies can launch nuclear missiles in a long game. Exiles armies also build planet engines then, and can send a moon into the enemy's planet.
+Legion, Bugs, and Exiles armies build anti-nuke launchers near their Commander, and Bugs armies can launch nuclear missiles in a long game. Exiles armies can launch precision missiles then, and build planet engines to send a moon into the enemy's planet.
 
 ## How strong it is
 
