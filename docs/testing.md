@@ -165,14 +165,14 @@ fd1 plays at a rate of 1.0, every version on every map from both seats: 128 game
 - A change goes on if its effect on the score and on the lead is above zero with both series together, and one of the two by 1.5 standard errors or more.
 - What goes on is put together in one version. **It goes in** if it has more points than `p3` over 96 whole games each against Q-Uber at 1.0 (Land, Hybrid, and Orbital alike), and isn't more than one standard error behind on any map type.
 
-**Result** (121 games of fd1, 63 of fd2; the lead in natural logarithms of the standing metal):
+**Result** (128 games of fd1, 64 of fd2; the lead in natural logarithms of the standing metal):
 
 | Change | Score at 1.0 | Lead at 1.0 | Score at 1.6 | Lead at 1.6 |
 |---|---|---|---|---|
-| `works` | +5% ±8 | -0.03 ±0.17 | **+26% ±11** | **+0.64 ±0.26** |
-| `adv` | -17% ±8 | -0.38 ±0.17 | -35% ±10 | -0.82 ±0.25 |
-| `hands` | -8% ±8 | -0.13 ±0.17 | +7% ±11 | +0.32 ±0.27 |
-| `air` | -18% ±8 | -0.36 ±0.17 | -3% ±11 | -0.01 ±0.27 |
+| `works` | +4% ±8 | +0.01 ±0.17 | **+23% ±11** | **+0.63 ±0.26** |
+| `adv` | -18% ±8 | -0.35 ±0.17 | -36% ±10 | -0.80 ±0.25 |
+| `hands` | -9% ±8 | -0.13 ±0.17 | +5% ±11 | +0.32 ±0.27 |
+| `air` | -21% ±8 | -0.40 ±0.16 | -5% ±11 | -0.01 ±0.27 |
 
 - **Only `works` goes on.** With it Harrow has 25 factories at 780 s at 1.6, in place of 17, and turns 86% of its metal into units by 900 s, in place of 73%.
 - **An early advanced factory costs games even when the metal for it lies around,** and most of all at 1.6. So a player who sees no advanced units from Harrow sees a choice that has won its games, not an oversight. Whether the advanced factory should come once there are many basic ones is open.
