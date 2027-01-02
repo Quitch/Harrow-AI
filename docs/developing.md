@@ -47,3 +47,5 @@ To play the faction mods too, add `--factions <folder with the mods' zips>` to `
 repo's licence, so they are never committed. Set `PA_DIR` if the game isn't in Steam's default folder.
 
 How a version gets to players is in [releasing](releasing.md).
+
+Pull requests are limited to the repository's collaborators. Everyone else's way in is an [issue](https://github.com/Quitch/Harrow-AI/issues/new/choose).
