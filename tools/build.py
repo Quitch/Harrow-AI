@@ -72,6 +72,9 @@ PARAMS = {
     # lone: attacks from one unit on. rovers_of and lone_of are worked out: the factions that have such an option for themselves
     # seers: units that see mines go with the attack groups, and never alone
     "lone": 0, "lone_of": "", "seers": 0,
+    # mine_eyes: against a faction with units that only mine vision sees, land scouts up to this share of the land army. They go with the attack groups, and
+    # mine_eyes_out of them scout alone. At least two more than that are kept. mine_eyes_mex: from so many extractors on
+    "mine_eyes": 0.0, "mine_eyes_mex": 14, "mine_eyes_out": 2, "mine_eyes_of": "",
     # sting: that many early bombers. From then on every bomber raids in a group of sting_n to sting_n + 2, so there are hardly ever enough for rain
     # spy: land scouts right after the first spy_fab fabbers. The army has no target before a scout has been at the enemy's
     "spy": 0, "spy_fab": 3, "spy_n": 2, "spy_of": "",
@@ -225,6 +228,7 @@ NEEDED = {
     "cata_air": ("cata_works",),
     "flag_mark": ("mark_mex", "flag_won"),
     "eyes_land": ("eyes_land_mex",),
+    "mine_eyes": ("mine_eyes_mex",),
     "rest_bank": ("umb_rich", "rich_hands", "sky_rich", "cannon_rich", "cannon_crews", "silo_bank")}
 FOR_THE_TREE = {"name", "path", "races", "seers", "dbg", "net", "net_go", "net_run", "net_few", "net_aim", "net_mode", "net_com", "rain_aim", "rain_go", "rain_run", "rain_few", "kite_go", "kite_run",
                  "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay", "spots"}
@@ -385,7 +389,9 @@ def with_marks(params, races, starts):
     for option in ("rovers", "lone", "sting", "spy", "silo", "cross_in", "sky_titan", "flag"):
         if not params[option]:
             params = {**params, option + "_of": " | ".join(RACES[race]["mark"] for race in races if any({**RACES[race]["params"], **each[race]}.get(option) for each in starts))}
-    return params
+    # the Exiles see mines without it, so here the option can be on for the base game and off for a faction
+    eyes = [RACES[race]["mark"] for race in races if any({**params, **RACES[race]["params"], **each[race]}["mine_eyes"] for each in starts)]
+    return {**params, "mine_eyes_of": " | ".join(["Custom58"] * bool(params["mine_eyes"]) + eyes)}
 
 
 def with_numbers(params, own):

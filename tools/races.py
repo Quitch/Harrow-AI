@@ -17,6 +17,7 @@ with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "races.json")
 
 
 HOVERING = ("HwHoverFabs", "HwHoverFabs2")   # no fabber of the base game hovers
+HIDERS = "Mobile & " + RACES["exiles"]["mark"]   # their Gremlin is on the mine layer, and so are the mines that the Hail lays
 
 
 def without_hover(units, entries):

@@ -2,6 +2,7 @@
 from conditions import (
     AIR_FABBERS, AIR_FABBERS_2, AWAY, BEAMS, BOMBERS, CATALYSTS, DEEP_EXTRACTORS, ENEMY_HERE, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FREE_BODY, FREE_PLANET, GATES, HEAVY_WORKS, HERE, HOME_ARMY, LAND, LAND_WORKS, MANY_PLANETS, MARKS, ONE_PLANET,
     NO_FREE_PLANET, NO_LAND, NO_SEA, ORBITAL_FABBERS, ORBITAL_FIGHTERS, PADS, RAIDERS_AIR, ROOM_LEFT, SAFE_PLANET, SEA, SEA_FABBERS, SILOS, SKY_TITANS, TANK_WORKS, UNREACHED_SPOT, WARSHIPS, always, awake, calm_start, check, count, count_all, elsewhere, enemy_commander, here, enemy_ratio, entry, ferry_crew, engine_crews, launch_site, quiet, no, ratio, ruled, sailing, sailing_time, seen, spare, unmet, weapon_site, weapon_wings, yes)
+from races import HIDERS
 
 BOT, TANK, AIR, SHIP = ["BasicBotFactory"], ["BasicVehicleFactory"], ["BasicAirFactory"], ["BasicNavalFactory"]
 TANK_2, BOT_2, AIR_2, SHIP_2 = ["HwVehicleWorks2"], ["HwBotWorks2"], ["HwAirWorks2"], ["HwNavalWorks2"]
@@ -10,6 +11,7 @@ TANKS = "Tank & Mobile & Offense & Land - AirDefense - Scout"
 TANKS_2 = "Tank & Advanced & Mobile & Offense & Land"
 BOTS_2 = "Bot & Advanced & Mobile & Offense & Land"
 BOTS = "Bot & Mobile & Offense & Land - AirDefense"
+LAND_SCOUTS = "Scout & Land & Mobile"
 ROVERS = "Tank & Hover & Basic & Mobile & Offense & Land"
 SPIES = "(Scout | Recon) & Land & Basic & Mobile"
 FLAK_UNITS = "Mobile & Land & AirDefense"
@@ -210,7 +212,10 @@ class Factories:
         def fight(name, key, priority, builders, tests):
             return make(name, key, priority, builders, self.busy([tests or [always()]]))
         return [
-            make("Skitter", "HwSkitter", 460, TANK, [([count_all(EXTRACTORS, ">=", p["eyes_land_mex"])] if p["eyes_land_mex"] else []) + [count("Scout & Land & Mobile", "<", p["eyes_land"])]], n=1),
+            make("Skitter", "HwSkitter", 460, TANK, [([count_all(EXTRACTORS, ">=", p["eyes_land_mex"])] if p["eyes_land_mex"] else []) + [count(LAND_SCOUTS, "<", p["eyes_land"])]], n=1),
+            *([make("Mine Eyes", "HwSkitter", 461, TANK, [
+                [seen(HIDERS), count(EXTRACTORS, ">=", p["mine_eyes_mex"]), few_eyes] for few_eyes in (count(LAND_SCOUTS, "<", 2 + p["mine_eyes_out"]), ratio(LAND_SCOUTS, HOME_ARMY, "<", p["mine_eyes"]))], n=1)]
+              if p["mine_eyes"] else []),
             *([make("Skitter First", "HwSpy", 503, TANK, [[count(FABBERS, ">=", p["spy_fab"]), count(SPIES, "<", p["spy"])]], n=1)] if p["spy"] else []),
             *([make("Stryker", "HwStryker", 455, TANK, [[SEA, count(ROVERS, "<", p["rovers"]), *few]], n=2)] if p["rovers"] else []),
             make("Spinner Sky", "HwSpinner", 435, TANK, [

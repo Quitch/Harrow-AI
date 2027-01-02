@@ -908,6 +908,28 @@ class Options(unittest.TestCase):
         self.assertGreater(raid["priority"], named(platoons)["Horde"]["priority"])
         self.assertNotIn("HarrowRaid", make()[4])
 
+    def test_scouts_go_with_the_army_against_units_that_only_mine_vision_sees(self):
+        given = {"races": ALL, "mine_eyes": "0.1", "exiles.mine_eyes": "0"}
+        factories, platoons, templates = make(**given)[2:]
+        ours = [name for name in named(factories) if name.endswith("Mine Eyes")]
+        self.assertEqual(ours, ["Mine Eyes", "Lg Mine Eyes", "Bg Mine Eyes"])   # the Exiles' Meerkats see mines
+        for group in named(factories)["Lg Mine Eyes"]["build_conditions"]:
+            self.assertEqual((group[0]["test_type"], group[0]["unit_type_string0"]), ("HaveSeenEnemyUnits", "Mobile & Custom6"))
+        groups = named(platoons)
+        for name in ("Band", "Host", "Horde", "Away Host", "Away Band"):
+            plain, eyes = groups[name], groups[name + " Eyes"]
+            self.assertEqual(eyes["priority"], plain["priority"])
+            for group, tests in zip(plain["build_conditions"], eyes["build_conditions"]):   # never both at once
+                self.assertEqual((group[:-1], group[-1]["boolean"], tests[-1]["boolean"]), (tests[:-1], False, True))
+            self.assertEqual(templates[eyes["to_build"]]["units"][:-1], templates[plain["to_build"]]["units"])
+            squad = templates[eyes["to_build"]]["units"][-1]
+            self.assertEqual((squad["min_count"], squad["unit_types"]), (0, "Scout & Land & Mobile & (Custom58 | Custom1 | Custom2)"))
+        self.assertEqual([(groups[name]["to_build"], groups[name]["instance_count"]) for name in ("Eye Land", "Eye Land Eyes")], [("HarrowEyeLand", -1), ("HarrowEyeLand", 2)])
+        alone = make(races=ALL, **{"legion.mine_eyes": "0.1"})
+        self.assertIn("Scout & Land & Mobile & (Custom1)", [squad["unit_types"] for squad in alone[4]["HarrowBandEyes"]["units"]])
+        self.assertNotIn("Mine Eyes", named(alone[2]))
+        self.assertNotIn("HarrowBandEyes", make(races=ALL)[4])
+
     def test_fighters_scout_where_nothing_else_can(self):
         platoons, templates = make(races="bugs", eye_wing="2")[3:]
         self.assertGreater(named(platoons)["Eye Wing"]["priority"], named(platoons)["Watch"]["priority"])

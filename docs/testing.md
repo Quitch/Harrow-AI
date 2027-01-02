@@ -82,6 +82,24 @@ Between two equal AIs that only ever win or lose by luck it would be 0.5. So aga
 - **Second look:** every pairing with a difference below 10 points is played once more (`--rounds 2`, its yardstick too).
 - **Worked on:** the pairings whose difference over 48 games is below zero, and if there are none, the two lowest. Legion and the Exiles are already weak against Q-Uber's same faction where the starting planets are separate. So a low score of theirs on those maps is first compared with that one.
 
+**What the survey shows of the Exiles' Gremlin, and series me1** (written on 2027-01-02, before me1's first game). After the survey's first 23 games of each pairing, against Q-Uber's Exiles:
+
+| Harrow's faction | Games with six Gremlins or more: won | Games without one: won | Metal in Gremlins by 1,000 s | Share of it that Harrow destroyed | Share that Q-Uber destroyed with the same faction |
+|---|---|---|---|---|---|
+| Base game | 2 of 14 | 6 of 8 | 5,957 | 15% | 21% |
+| Legion | 0 of 15 | 3 of 6 | 7,130 | 5% | 18% |
+| Bugs | 3 of 13 | 7 of 7 | | | |
+
+The first Gremlin is there at 750 to 870 s (median of the games that have one or not). Longer games have more of them, so a part of this is only that long games are lost more often. But no other unit of an opponent lives so well against Harrow.
+At 600 s the same army, income, and number of fabbers promise Legion 46% against the Exiles, and it scored 17%. For the base game it's 50% and 32%. In the pairings without the Exiles the difference is between +12 and -10 points.
+
+`mine_eyes=0.08` is an answer that waits for the Exiles: once one of their mobile units has been seen and 14 extractors stand, land scouts are kept up to 8% of the land army, at least four. Two of them scout alone, and the others go with the attack groups.
+All of them have mine vision: the Skitter within 200, Legion's Investigator within 150, and the Bugs' Runner within 160. The Exiles have their Meerkats, so it's off for them. Against the other factions nothing changes.
+
+- **`me1`** is `p3` with `mine_eyes=0.08 exiles.mine_eyes=0`. It plays the survey's games of the base game, Legion, and the Bugs against Q-Uber's Exiles, 12 maps from both seats, twice: 144 games. `p3` plays the same ones.
+- **Goes in** when the three pairings together are 2 standard errors above `p3` (one is about 6 points), and none of them is more than one below it.
+- **Also read:** the share of the Gremlins that is destroyed.
+
 ## Later: other economy rates, and more than two players
 
 Suggested by Quitch on 2026-12-28, for when every faction has passed and the big gains are made. Until then the readme says that neither has been tested.

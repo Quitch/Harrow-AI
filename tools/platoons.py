@@ -1,10 +1,11 @@
 """Which groups the units form, and what each group does"""
 from conditions import (
     AWAY, CANNONS, ENEMY_HERE, EXTRACTORS, FABBERS, GATES, HERE, MANY_PLANETS, NO_ENEMY_HERE, PADS, SILOS, WORKS, check, count, count_all, elsewhere, enemy_commander, enemy_ratio, no, pool, ratio, value, yes)
-from races import RACES
+from races import HIDERS, RACES
 
 SURFACE, SKY, ORBIT = "WL_AnySurface", "WL_Air", "WL_Orbital"
 ON_THE_GROUND = "Structure & (Economy | Factory | Teleporter) - Orbital | Fabber & Mobile - Orbital"   # what gives an attack from orbit its rally point
+EYES = "Eyes"   # the end of the names of the groups and templates with scouts that see mines
 ASKED = "OtherPlanetCanReceiveLandUnitAssistance"
 
 
@@ -47,6 +48,7 @@ class Platoons:
         self.flak = "Land & AirDefense" + mine
         self.prowlers = "Bot & Basic & Land & Offense" + mine + " - Heavy - Artillery - AirDefense - SelfDestruct - Scout - Construction"
         self.scouts = {"Land": "Scout & Land" + mine, "Air": "Scout & Air" + mine}
+        self.mine_eyes = self.scouts["Land"] + limit(params["mine_eyes_of"]) if params["mine_eyes_of"] else ""
         self.spies = "(Scout | Recon) & Land & Basic" + mine + limit(params["spy_of"])
         self.fighters = "Fighter & Air" + mine
         self.bombers = "Bomber & Air" + mine
@@ -70,9 +72,24 @@ class Platoons:
             row(self.guns, 0, most // 2, "Artillery"), row(self.flak, 0, max(2, most // 8), self.p["flak_in"]), row(self.boom, 0, most, "Suicide"),
             *([row(self.seers, 0, max(2, most // 10), "Defense")] if self.p["seers"] else [])]}
 
+    def hosts(self):
+        """The attack groups' templates, and for each one with scouts that see mines"""
+        most = {**{band: sizes["band_max"] for _, band, sizes, _ in self.sizes()}, "HarrowHost": 70, "HarrowHorde": 160}
+        out = {name: self.host(number) for name, number in most.items()}
+        for name, number in most.items() if self.mine_eyes else ():
+            out[name + EYES] = {"units": out[name]["units"] + [row(self.mine_eyes, 0, max(1, number // 12), "Defense")]}
+        return out
+
+    def with_eyes(self, groups):
+        """Against a faction with units that only mine vision sees, each attack group takes scouts along"""
+        if not self.mine_eyes:
+            return groups
+        return [dict(group, name=" ".join(filter(None, (group["name"], more))), to_build=group["to_build"] + more, build_conditions=[tests + [known("HaveSeenEnemyUnits", unit_type_string0=HIDERS)]
+                     for tests in group["build_conditions"]]) for group in groups for more, known in (("", no), (EYES, yes))]
+
     def templates(self):
         return {
-            **self.orbital_hosts(), **{band: self.host(sizes["band_max"]) for _, band, sizes, _ in self.sizes()}, "HarrowHost": self.host(70), "HarrowHorde": self.host(160),
+            **self.orbital_hosts(), **self.hosts(),
             "HarrowCrossing": {"units": [
                 row(self.crossers, self.p["cross_min"], 60), row(self.flak, 0, 6, "Escort"), *([row(self.seers, 0, 6, "Defense")] if self.p["seers"] else [])]},
             **{name: {"units": [squad]} for name, squad in self.squads().items()}}
@@ -145,14 +162,19 @@ class Platoons:
         prowlers = [form("Prowl", "HarrowProwl", 325, "Scout", [[pool(self.prowlers, ">=", p["prowl_n"])]], n=p["prowl"])] if p["prowl"] else []
         # one or two units find what a whole army is too slow for, and a threat at home empties the pool before three have come together
         raiders = [form("Raid", "HarrowRaid", 312, "LandAttack", [[ENEMY_HERE, pool(self.army, ">=", 1), self.can_attack]], n=p["raid"], layers=[SURFACE])] if p["raid"] else []
-        return prowlers + raiders + rovers + [group for kind in self.sizes() for group in self.attacks(*kind)]
+        return prowlers + raiders + rovers + self.with_eyes([group for kind in self.sizes() for group in self.attacks(*kind)])
 
     def scouting(self):
         # the Bugs have no scout that swims or flies, and an army that has seen nothing doesn't attack
         wing = [form("Eye Wing", "HarrowEyeWing", 270, "Scout", [[pool(self.fighters, ">=", 1), count("Scout & Mobile", "<", 1)]], n=self.p["eye_wing"])] if self.p["eye_wing"] else []
         # ahead of the attack groups, which would take a unit with radar along
         spies = [form("Spy", "HarrowSpy", 326, "Scout", [[pool(self.spies, ">=", 1)]], n=self.p["spy_n"])] if self.p["spy"] or self.p["spy_of"] else []
-        return wing + spies + [form("Eye " + k, "HarrowEye" + k, 190, "Scout", [[pool(types, ">=", 1)]]) for k, types in self.scouts.items()]
+        eyes = {k: form("Eye " + k, "HarrowEye" + k, 190, "Scout", [[pool(types, ">=", 1)]]) for k, types in self.scouts.items()}
+        if not self.mine_eyes:
+            return wing + spies + list(eyes.values())
+        every, few = self.with_eyes([eyes["Land"]])
+        few.update(to_build=every["to_build"], instance_count=self.p["mine_eyes_out"])   # the others wait for an attack group
+        return wing + spies + [every, few, eyes["Air"]]
 
     def air(self):
         support = check("CanProvideAirSupportWithPoolUnits", string0="fighter_attack", string1=SKY, string2=SKY, unit_type_string0="Mobile | Structure")
@@ -237,10 +259,10 @@ class Platoons:
 
     def away(self):
         """Where the Commander isn't, nothing may have scouted the enemy yet, so these don't ask whether one has been seen"""
-        return [group for end, small, sizes, whose in self.sizes() for group in (
+        return self.with_eyes([group for end, small, sizes, whose in self.sizes() for group in (
             form("Away Host" + end, "HarrowHost", 285, "LandAttack", [[*whose, AWAY, pool(self.army, ">=", sizes["att_mid"]), self.can_attack]], layers=[SURFACE]),
             form("Away Band" + end, small, 284, "LandAttack", [
-                [*whose, AWAY, NO_ENEMY_HERE, pool(self.army, ">=", self.p["away_n"]), self.can_attack]], n=3, layers=[SURFACE]))]
+                [*whose, AWAY, NO_ENEMY_HERE, pool(self.army, ">=", self.p["away_n"]), self.can_attack]], n=3, layers=[SURFACE]))])
 
     def inward(self, *groups, quiet=False):
         """A planet with a request of its own sees only one from a planet that matters more: first where our Commander is outgunned, then where the enemy's is.
