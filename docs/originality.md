@@ -5,7 +5,7 @@ Harrow must not copy AI files or values from the base game or from Queller AI.
 ## Rules
 
 1. The design comes from the Queller AI documentation, the unit specs under `media/pa/units` and `media/pa_ex1/units`, games played for this project,
-   answers from the game's developers (rule 8), and the AI engine's source code (rule 9).
+   answers from the game's developers (rule 8), the AI engine's source code (rule 9), and players' ideas and reports (rule 10).
 2. AI data files (`pa/ai`, `pa_ex1/ai`, `pa_ex1/ai_queller`, Queller AI's and AI-Bugfixes' `pa/`, and the personality tables in the lobby scripts) are
    opened only to confirm JSON structure. `tools/skeleton.js` does that: it prints keys and value types, and no values.
 3. The game loads the opponents' files in matches, and `tools/personalities.js` reads their personalities for the runner. It never prints them.

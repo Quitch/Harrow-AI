@@ -46,10 +46,15 @@ body:
     id: version
     attributes:
       label: Harrow's version
-      description: Community Mods in the game's main menu shows it under Harrow AI.
+      description: Community Mods in the game's main menu shows it under Harrow AI. If you joined somebody else's game, the host's version counts, so ask them or write that you joined.
       placeholder: 1.3.0
     validations:
       required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Harrow's Commander and faction, and the map
+      description: Leave this empty if you didn't get as far as setting up a game.
   - type: input
     id: build
     attributes:
@@ -71,7 +76,7 @@ body:
     id: mods
     attributes:
       label: Active mods
-      description: All of them, client and server mods. Screenshots of the installed mods in Community Mods are fine. Does it still happen with only Harrow AI and the mods that it needs?
+      description: All of them, client and server mods. Screenshots of the installed mods in Community Mods are fine. If you joined somebody else's game, the host's server mods count. Does it still happen with only Harrow AI and the mods that it needs?
     validations:
       required: true
   - type: textarea
@@ -81,6 +86,6 @@ body:
       description: |
         Put the [logs](https://support.planetaryannihilation.com/kb/faq.php?id=182) of that session into a ZIP file and drop it here: the client log, and also the server log if the game ran on your computer. They are in the [Planetary Annihilation Data Directory](https://support.planetaryannihilation.com/kb/faq.php?id=176).
 
-        Everyone can download the file, and logs hold folder paths with the name of your computer account. Replace that name first if you don't want to show it.
+        Everyone can download the file. Logs can hold your player name and account ID, a lobby's password, and folder paths with the name of your computer account. Replace what you don't want to show.
     validations:
       required: true

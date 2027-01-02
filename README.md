@@ -41,6 +41,13 @@ The rules and every result are in [testing](https://github.com/Quitch/Harrow-AI/
 - **More than two players.** Every test game had one AI on each side, so team games and free-for-alls are untested.
 - **Economy modifiers.** Its results are all at the normal economy rate of 1.0. How well it plays with a lower or a higher one isn't known.
 
+## Current goal
+
+**Playing well against every other faction** (since 2 January 2027). Up to version 1.3.0, both sides of a test game nearly always had the same faction. Now each of Harrow's armies plays against the three other factions led by Q-Uber.
+The goal is to win at least as often as Q-Uber does with the same army in the same games. The biggest gap is Exiles against Legion. What is being tested is another mix of units for each enemy faction, and scouts that find the Exiles' hidden units.
+
+After that come Exiles armies that beat Q-Uber where the two sides start on different planets.
+
 ## How it differs from Queller
 
 **Queller was developed by a person.** Quitch has worked on it since 2014: watching games, seeing what went wrong, and changing it. Since August 2026 an AI has converted its MLA build orders for Bugs and Exiles armies and applied other changes, all directed by Quitch.
@@ -83,7 +90,7 @@ Pull requests are closed to others: most of Harrow's files are generated, and ev
 ## Where it comes from
 
 It was designed from the [Queller AI documentation](https://github.com/Quitch/Queller-AI/tree/develop/docs), the game's unit specs, its own test games, and answers from the
-game's developers about how the AI engine works. Since January 2027, work on it may also use the engine's source code.
+game's developers about how the AI engine works. Since January 2027, work on it may also use the engine's source code, and players' ideas and reports.
 It doesn't copy AI files or values from the base game or from Queller: see [originality](https://github.com/Quitch/Harrow-AI/blob/develop/docs/originality.md).
 
 To change it, or to run its test matches, start with [developing](https://github.com/Quitch/Harrow-AI/blob/develop/docs/developing.md). What changed in each version is in the

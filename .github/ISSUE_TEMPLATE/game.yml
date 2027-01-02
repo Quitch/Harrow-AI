@@ -82,7 +82,7 @@ body:
     id: version
     attributes:
       label: Harrow's version
-      description: Community Mods in the game's main menu shows it under Harrow AI.
+      description: Community Mods in the game's main menu shows it under Harrow AI. If you joined somebody else's game, the host's version counts, so ask them or write that you joined.
       placeholder: 1.3.0
     validations:
       required: true
@@ -100,5 +100,6 @@ body:
       description: |
         Not needed, but nothing shows more than the game itself.
 
-        - **If you were the only person in it:** open the menu when the game is over, before you leave, and choose Save Game. The file ends in `.par.gz` and is in the [Planetary Annihilation Data Directory](https://support.planetaryannihilation.com/kb/faq.php?id=176). Drop it here.
+        - **Screenshots:** of the moments that matter.
+        - **If you were the only person in it:** open the menu when the game is over, before you leave, and choose Save Game. The file ends in `.par.gz` and is in the [Planetary Annihilation Data Directory](https://support.planetaryannihilation.com/kb/faq.php?id=176). GitHub takes files up to 25 MB, and most saved games are bigger. So keep the file and say that you have it.
         - **If it ran on the game's own online servers:** give the replay's ID. The mod Copy Replay ID shows it in the list of replays.
