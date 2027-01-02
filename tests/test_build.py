@@ -168,6 +168,19 @@ class Options(unittest.TestCase):
         stored = [test["value0"] for item in parts[1] + parts[2] for group in item["build_conditions"] for test in group if test["test_type"] == "MetalStorageFrac"]
         self.assertNotIn(0, stored)
 
+    def test_income_that_nothing_can_use_brings_factories(self):
+        self.assertEqual([name for name in named(make()[1]) if name.startswith("Flood")], [])
+        fabbers = named(make(flood="0.5", flood_adv="10")[1])
+        for name in ("Flood Tank Works", "Flood Bot Works", "Flood Heavy Works"):
+            tests = [test["test_type"] for test in fabbers[name]["build_conditions"][0]]
+            self.assertEqual(tests[:3], ["MetalStorageFrac", "EnergyStorageFrac", "PotentialMetalEfficiency"])
+        self.assertNotIn("Flood Heavy Works", named(make(flood="0.5")[1]))
+
+    def test_air_factories_can_come_before_land_factories(self):
+        for pri, first in (("815", False), ("870", True)):
+            fabbers = named(make(air_more_pri=pri)[1])
+            self.assertEqual(fabbers["Air Works More"]["priority"] > fabbers["Tank Works"]["priority"], first)
+
     def test_a_launcher_never_stands_without_its_missile(self):
         for off in ({"anti": "0"}, {"anti_all": "0"}, {"quiet": "0"}):
             parts = make(**off)

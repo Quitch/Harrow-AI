@@ -121,8 +121,19 @@ The Bugs did better with Belchers and Needlers only, by 0.1 to 0.35. Neither is 
 **The first report from a game against a person** ([#49](https://github.com/Quitch/Harrow-AI/issues/49), 2027-01-02). A strong ladder player beat version 1.2.0 on The Marne, MLA against MLA, with Harrow at an economy rate of 1.6. Five points: a third of its economy unspent, nothing advanced, nearly the whole army on one path and weak raids,
 too little anti-air for the player's Bumblebees, and anti-air towers in the base too early. First looks, before any change, on The Marne and five Land maps from both seats, 12 games each:
 
-- `i49-bomb`: `p3` against `bomb`, which is `p3` with up to 70% of its factories for aircraft (`air_more=0.7 air_mex=2`) and early bombers in groups (`sting=30 sting_n=6`). `p3` should win clearly. If it doesn't, the answer to bombers needs work, and `bomb` is the opponent to work with.
+- `i49-bomb`: `p3` against `bomb`, which is `p3` with `air_more=0.7 air_mex=2` and early bombers in groups (`sting=30 sting_n=6`). It was meant to mass bombers, and didn't: it kept one air factory, as `p3` does. On land the entry for more air factories (priority 815) never got its turn,
+  because the entries for land factories (868) want the same room at all times. So `p3`'s 5 wins of 12 say nothing about bombers, and earlier series that changed `air_more` on land tested next to nothing.
+- `i49-rain1`: the same look with `rain1`, `p3` with `air_more=0.6 air_more_pri=870 rain=12`. The new option `air_more_pri` puts air factories ahead of land factories until they have their share. `p3` should win clearly. If it doesn't, the answer to bombers needs work, and `rain1` is the opponent to work with.
 - `i49-eco16` and `i49-eco10`: `p3` against Q-Uber with both at a rate of 1.6 and of 1.0, for 1,500 s. What is read is the metal that its extractors gave and the share of it that became units.
+
+**At a rate of 1.6 the report is right.** After ten games Harrow had turned 83% of the metal into units at 300 s, 71% at 600, 62% at 900, and 59% at 1,080, and Q-Uber 82%, 93%, 81%, and 83%. Harrow had no advanced unit before 1,080 s, when Q-Uber had 135.
+Both follow from counting extractors. An extractor gives 11 metal a second there, not seven, but still brings 0.3 factories, or 0.6 with metal in store, and with one planet the count stops at 16. The first advanced factory waits for 40 extractors.
+
+**Series fl** tests an answer that doesn't name a rate: when the store is half full and the income is more than 1.1 times what every factory and fabber could use at once (`PotentialMetalEfficiency`), more factories come, however few extractors there are. `fl1` is `p3` with `flood=0.5`.
+`fl2` also starts the first advanced factory then, from ten basic ones on (`flood_adv=10`). Both play `p3` on the six maps above from both seats, twice, to 2,400 s: 24 games each at 1.6.
+
+- The one with the higher score goes on if it has 55% or more, and if it turns at least ten points more of its metal into units at 900 s than `p3` does. It then plays 24 more at 1.6 and 48 at 1.0.
+- **Goes in** with 60% or more over its 48 games at 1.6, and 45% or more over the 48 at 1.0, where the new entries should hardly ever act.
 
 ## Later: other economy rates, and more than two players
 

@@ -38,7 +38,7 @@ class Fabbers:
 
     def entries(self):
         """Order matters only between entries of the same priority"""
-        parts = (self.opening, self.blue_opening, self.power, self.metal, self.works, self.late_works, self.sea_answer, self.wet_works,
+        parts = (self.opening, self.blue_opening, self.power, self.metal, self.works, self.late_works, self.flood_works, self.sea_answer, self.wet_works,
                  self.diver_works, self.heavy_works, self.shore_works, self.won_works, self.engines, self.catalysts, self.swim_works, self.space, self.grid,
                  self.flags, self.forts, self.fields, self.shields, self.eyes_and_towers, self.lend_a_hand, self.probes)
         entries = [e for part in parts for e in part()]
@@ -301,12 +301,30 @@ class Fabbers:
             self.factory(second, "Second Works", 825, [[count(WORKS_OF[second], "<", 1), LAND, count(EXTRACTORS, ">=", 6)]], shared="hw-works"),
             *self.own_works(self.land_pair("{} Works", 868, lambda mix: [[self.room, self.cap, LAND, mix]], shared="hw-works")),
             *self.land_pair("{} Works Bank", 869, lambda mix: [self.bank + [self.cap, LAND, mix, self.hot]], n=p["bank_n"], shared="hw-works-bank"),
-            self.factory("air", "Air Works More", 815, (self.few if p["rest_air"] else list)([
+            self.factory("air", "Air Works More", p["air_more_pri"], (self.few if p["rest_air"] else list)([
                 [self.room, self.cap, LAND, ratio(AIR_WORKS, WORKS, "<", p["air_more"])], [self.room, self.cap, NO_LAND] + few_air]), shared="hw-works"),
             self.factory("sea", "Sea Works", 818, [
                 [SEA, NO_LAND, count(SEA_WORKS, "<", 4), self.room, count(AIR_WORKS, ">=", 1)], [SEA, seen(SHIPS), count(SEA_WORKS, "<", 2)]],
                          shared="hw-works"),
         ]
+
+    def flooded(self):
+        """More income than everything that builds could use, whatever the economy rate is"""
+        p = self.p
+        return [metal_banked(p["flood"]), energy_banked(0.3), value("PotentialMetalEfficiency", ">", p["flood_eff"])]
+
+    def flood_works(self):
+        p = self.p
+        if not p["flood"]:
+            return []
+        out = self.land_pair("Flood {} Works", 869, lambda mix: [self.flooded() + [LAND, count(WORKS, ">=", 3), count(WORKS, "<", p["flood_top"]), mix]],
+                             n=p["flood_n"], shared="hw-works-flood")
+        if p["flood_adv"]:
+            key, basic, heavy = HEAVY_LAND[p["works2"]]
+            out.append(entry("Flood Heavy Works", key, 870, MASTERS[key], [
+                self.flooded() + [RICH, LAND, count(heavy, "<", 1), count(basic, ">=", 1), count(WORKS, ">=", p["flood_adv"]), place(key)]],
+                             helpers=(p["adv_lo"], 8), shared="hw-works2", placement=rules(buffer=5)))
+        return out
 
     def late_works(self):
         p = self.p
