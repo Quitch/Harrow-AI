@@ -100,6 +100,24 @@ All of them have mine vision: the Skitter within 200, Legion's Investigator with
 - **Goes in** when the three pairings together are 2 standard errors above `p3` (one is about 6 points), and none of them is more than one below it.
 - **Also read:** the share of the Gremlins that is destroyed.
 
+**An army for each enemy faction, and series cf1** (written on 2027-01-02, before its first game). Until now a faction's army was the same against every enemy, and it was chosen in games against its own faction. `tools/duel.py --other` lets groups of two factions that cost the same meet,
+so the mixes met the army that Q-Uber has at 700 s in the survey. 4,000 metal on each side, 10 fights for each row, and the figure is the share of the metal that is left, from +1 (ours) to -1 (theirs):
+
+| Exiles' army | Against Legion | Against the Bugs | Against the base game |
+|---|---|---|---|
+| Now: Bolts, Cans, Meerkats, Tins, and a few Hunters | +0.33 | +0.03 | -0.49 |
+| Bolts only | +0.68 | +0.20 | +0.02 |
+| 80% Bolts, 20% Cans | +0.58 | +0.20 | -0.33 |
+| 80% Bolts, 20% Tins | +0.52 | +0.15 | +0.02 |
+| 60% Bolts, 40% Cans | +0.44 | +0.12 | -0.26 |
+
+The Meerkat is there to see mines, and only the Exiles have mines. The same bench for the others, without a change for now: Legion's army beat each of its units alone against all three enemies. The base game's was as good as any mix, except against Legion, where 70% Ants and 30% Drifters got +0.49 and the army of now +0.27.
+The Bugs did better with Belchers and Needlers only, by 0.1 to 0.35. Neither is among the survey's weak pairings.
+
+- **`cf1`** is `p3` with other armies for the Exiles, from the moment that they have seen a unit of the enemy faction: no Meerkats and one bot factory for five tank factories (`exiles.v_<enemy>.heavy=0.2`, 0.55 otherwise), whose bots are Tins against the base game and Cans against Legion and the Bugs. Against other Exiles nothing changes.
+- It plays the survey's games of the Exiles against Q-Uber's Legion, Bugs, and base game, 12 maps from both seats, twice: 144 games. `p3` plays the same ones.
+- **Goes in** when the three pairings together are 1 standard error above `p3` (about 6 points), and none of them is more than one below it. One is enough here because the bench already tells the armies apart.
+
 ## Later: other economy rates, and more than two players
 
 Suggested by Quitch on 2026-12-28, for when every faction has passed and the big gains are made. Until then the readme says that neither has been tested.
