@@ -12,11 +12,13 @@ body:
     id: kind
     attributes:
       label: What doesn't work?
+      multiple: true
       options:
         - Harrow isn't in the list of AIs
         - The lobby or the game doesn't start
         - Harrow does nothing from the start of the game
-        - An error, a crash, or a freeze
+        - The game crashes or freezes
+        - There's an error message
         - Something else
     validations:
       required: true
@@ -35,6 +37,7 @@ body:
     id: server
     attributes:
       label: Where did the game run?
+      multiple: true
       options:
         - On my computer (local server)
         - On someone else's computer
@@ -66,6 +69,7 @@ body:
     id: system
     attributes:
       label: Operating system
+      multiple: true
       options:
         - Windows
         - Linux

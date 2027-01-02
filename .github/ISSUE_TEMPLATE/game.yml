@@ -28,16 +28,18 @@ body:
     id: result
     attributes:
       label: Who won?
+      multiple: true
       options:
-        - Harrow, or its team
-        - Harrow lost
-        - Nobody, the game was stopped early
+        - Harrow or its team
+        - Somebody else
+        - Nobody because the game was stopped early
     validations:
       required: true
   - type: dropdown
     id: often
     attributes:
       label: How often have you seen this?
+      multiple: true
       options:
         - In every game I played against it
         - In several games
