@@ -205,7 +205,7 @@ def take(lock):
 
 def may_start(wanted):
     """Whether a game may start now. If so, it goes into the list of starts that all runners share: a new server needs a minute before its memory shows,
-    so each start of the last minute asks for as much again. Only one thread of one runner looks at a time; the others get a no."""
+    so each start of the last minute asks for as much again, or for HARROW_CLAIM GB. Only one thread of one runner looks at a time; the others get a no."""
     starts = os.path.join(WORK, "last-start")
     with open(starts + ".lock", "a", encoding="utf8") as lock:
         if not take(lock):
@@ -214,7 +214,7 @@ def may_start(wanted):
         with open(starts, "a+", encoding="utf8") as f:
             f.seek(0)
             recent = [start for start in map(float, f) if now - start < 60]
-        if memory()[0] < wanted * (1 + len(recent)):
+        if memory()[0] < wanted + float(os.environ.get("HARROW_CLAIM", wanted)) * len(recent):
             return False
         with open(starts, "w", encoding="utf8") as f:
             f.writelines("%.0f\n" % start for start in [*recent, now])

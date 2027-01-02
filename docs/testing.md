@@ -236,7 +236,7 @@ Six of the 96 games were stopped for memory at first and played again. With `lb7
 Don't run it unthrottled (`--speed 0`). In the one mirror match checked, the simulation outran the AI: 4 and 5 units after a minute, against 8 and 8
 at speeds 3, 10 and 20. That is one game on one map, so treat it as provisional.
 
-A server on an Orbital map can grow to 4.5 GB. With `HARROW_FREE=6` in the environment, `play.py` starts a game only while 6 GB of memory are free, and 6 more for each game that a runner with this variable started in the last minute. `duel.py` doesn't wait.
+A server on an Orbital map can grow to 4.5 GB. With `HARROW_FREE=6` in the environment, `play.py` starts a game only while 6 GB of memory are free, and 6 more for each game that a runner with this variable started in the last minute. `HARROW_CLAIM=1.5` makes that 1.5 GB for each. `duel.py` doesn't wait.
 
 ## Counted series
 

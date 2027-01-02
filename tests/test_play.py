@@ -146,6 +146,10 @@ class Matches(unittest.TestCase):
             with self.subTest(free=free, started=started), self.memory(free, started=started):
                 self.assertEqual(play.may_start(6), starts)
 
+    def test_a_start_can_ask_for_less_than_the_first(self):
+        with self.memory(*[9] * 5), mock.patch.dict(os.environ, {"HARROW_CLAIM": "1.5"}):
+            self.assertEqual([play.may_start(6) for _ in range(5)], [True, True, True, False, False])
+
     def test_starts_add_up(self):
         with self.memory(*[13] * 5):
             self.assertEqual([play.may_start(6) for _ in range(5)], [True, True, False, False, False])
