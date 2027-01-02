@@ -22,8 +22,8 @@ Harrow must not copy AI files or values from the base game or from Queller AI.
    No source code is copied into this repository.
 10. **Added 2027-01-02.** Anyone can open an issue, and a report can quote another AI's files. So an agent that shares no context with the work on Harrow reads the issues, comments, and attached files, and passes them on without such content.
     A change that started as somebody's idea or report names the issue, and it still has to win in test games.
-11. **Added 2027-01-02.** Harrow has no neural networks of its own, so its attacks are decided by the base game's. Work on Harrow may now read those, in `pa_ex1/ai/neural_networks`. No weights are copied into this repository,
-    and all other networks stay closed.
+11. **Added 2027-01-02.** Harrow has no neural networks of its own, so its attacks are decided by the base game's. Work on Harrow may now read those, in `pa_ex1/ai/neural_networks`, and all other networks stay closed.
+    Their weights are the one thing that Harrow may copy, so that it can change one value without making a whole network anew. It hasn't copied any so far. If it does, this page says which.
 
 ## AI files opened
 
