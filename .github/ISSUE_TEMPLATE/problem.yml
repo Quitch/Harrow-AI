@@ -12,8 +12,8 @@ body:
     id: kind
     attributes:
       label: What doesn't work?
-      multiple: true
       options:
+        - NO VALUE SELECTED
         - Harrow isn't in the list of AIs
         - The lobby or the game doesn't start
         - Harrow does nothing from the start of the game
@@ -37,8 +37,8 @@ body:
     id: server
     attributes:
       label: Where did the game run?
-      multiple: true
       options:
+        - NO VALUE SELECTED
         - On my computer (local server)
         - On someone else's computer
         - On an online server
@@ -69,8 +69,8 @@ body:
     id: system
     attributes:
       label: Operating system
-      multiple: true
       options:
+        - NO VALUE SELECTED
         - Windows
         - Linux
         - macOS
