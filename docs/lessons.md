@@ -99,5 +99,5 @@ What Harrow's test games taught about play: units, factions, maps, and what wins
   - Their basic fabbers help only with what they can build themselves, so a minimum of helpers on an advanced building leaves them idle: 9 to 10% of them had a job during it, and 35 to 37% before. It cost less than it looks (gap G75).
   - None of their own fabbers can build the geothermal plant. A base game fabber from the orbital launcher can, and until one does, an empty energy spot stops new bases (gap G73).
   - A Gremlin (`stalker`) is only good against an army without a detector. On the bench it scored +0.83 against basic units, and -0.63 when both sides had 6% of their metal in Meerkats. Q-Uber's kill more of Harrow's fabbers and extractors than any other unit from 620 s on.
-  - A tenth of submarines, larger attack groups, and raiders in threes each helped a little on Hybrid maps. A fifth of submarines didn't (-6% ±5).
+  - A tenth of submarines, large groups that wait for more units, small ones of at most six, and raiders in threes each helped a little on Hybrid maps (4 to 9%, ±5; fe29 and fe30). A fifth of submarines didn't (-6% ±5).
 - **With every faction Harrow loses more fabbers than Q-Uber does** by 540 s, on land and in the air.
