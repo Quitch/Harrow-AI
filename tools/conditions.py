@@ -142,6 +142,11 @@ def energy_banked(share):
     return value("EnergyStorageFrac", ">", share)
 
 
+def flooded(p):
+    """More metal comes in than everything that builds uses, whatever the economy rate is"""
+    return [metal_banked(p["flood"]), energy_banked(0.3)] + ([value("PotentialMetalEfficiency", ">", p["flood_eff"])] if p["flood_eff"] else [])
+
+
 def energy_below(share):
     return value("EnergyStorageFrac", "<", share)
 

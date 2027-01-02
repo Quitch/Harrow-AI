@@ -137,6 +137,33 @@ Both follow from counting extractors. An extractor gives 11 metal a second there
 - The one with the higher score goes on if it has 55% or more, and if it turns at least ten points more of its metal into units at 900 s than `p3` does. It then plays 24 more at 1.6 and 48 at 1.0.
 - **Goes in** with 60% or more over its 48 games at 1.6, and 45% or more over the 48 at 1.0, where the new entries should hardly ever act.
 
+Series fl was stopped after six games (`p3` won five). The new versions had as many factories as `p3`, 16 and 17 at 480 s, so they tested nothing: every factory and fabber at full work would use about what comes in. But they don't work all the time.
+
+**Where the metal stays** (probe entries for Harrow's own stores, `probe=2`; `p3` against Q-Uber on the same maps; the share of checks with the store more than 95% full and, for comparison, with more than half of the energy store):
+
+| Seconds | 300 | 420 | 540 | 600 | 660 | 720 | 780 | 840 | 900 | 960 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Metal, rate 1.6 | 34 | 71 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 94 |
+| Energy, rate 1.6 | 94 | 100 | 100 | 100 | 100 | 100 | 100 | 90 | 83 | 91 |
+| Metal, rate 1.0 | 0 | 2 | 21 | 36 | 48 | 47 | 37 | 60 | 68 | 77 |
+| Energy, rate 1.0 | 70 | 78 | 93 | 87 | 88 | 80 | 82 | 86 | 100 | 100 |
+
+So power isn't what is short. And the metal runs over **at the normal rate too**, only later: about half of the time from 11 minutes on, and two thirds from 14. Six games for each rate, none of them lost.
+
+**Series fd1 and fd2** ask what to spend it on. The trigger is now a store more than 90% full, with energy in store (`flood=0.9`). Four changes, each on in half of eight versions, against Q-Uber on the eight Land maps of the development pool:
+
+| Change | Settings |
+|---|---|
+| `works`: three more basic factories at a time, up to 45 | `flood_n=3` |
+| `adv`: the first advanced factory, from eight basic ones on | `flood_adv=8` |
+| `hands`: up to 16 land fabbers, in place of eight | `flood_fab=16` |
+| `air`: banked metal buys air factories too, up to a third of all factories | `air_bank=1 air_more_pri=870` |
+
+fd1 plays at a rate of 1.0, every version on every map from both seats: 128 games. fd2 plays at 1.6, 64 games. Both stop at 2,400 s, or when one side is worth twice the other for two minutes. The lead is read at 900, 1,080, and 1,260 s, because the store is full only from about 660 s on.
+
+- A change goes on if its effect on the score and on the lead is above zero with both series together, and one of the two by 1.5 standard errors or more.
+- What goes on is put together in one version. **It goes in** if it has more points than `p3` over 96 whole games each against Q-Uber at 1.0 (Land, Hybrid, and Orbital alike), and isn't more than one standard error behind on any map type.
+
 ## Later: other economy rates, and more than two players
 
 Suggested by Quitch on 2026-12-28, for when every faction has passed and the big gains are made. Until then the readme says that neither has been tested.

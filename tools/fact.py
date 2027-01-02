@@ -198,7 +198,8 @@ class Series:
     def settings(self):
         """What the games depend on, so a series only goes on with what it began with"""
         a = self.args
-        return {"factors": a.factors, "base": a.base, "opp": a.opp, "race": a.race, "maps": a.maps, "draw": a.draw, "adj": a.adj, "both": a.both, "full": a.full}
+        return {"factors": a.factors, "base": a.base, "opp": a.opp, "race": a.race, "maps": a.maps, "draw": a.draw, "adj": a.adj, "both": a.both, "full": a.full,
+                **({"econ": a.econ} if a.econ != 1 else {})}
 
     def begin(self):
         """Refuses a tag that has games, unless --resume goes on with the same settings"""
@@ -236,7 +237,7 @@ class Series:
 
     def play(self, number):
         levels, name, seat = self.jobs[number]
-        play_one(self.entrant(levels), self.enemy(), name, seat, self.folder(number), self.args.port + 4 * number, self.args.draw, self.args.wall, self.args.adj)
+        play_one(self.entrant(levels), self.enemy(), name, seat, self.folder(number), self.args.port + 4 * number, self.args.draw, self.args.wall, self.args.adj, self.args.econ)
 
     def read(self, folder):
         """A game from its folder's name and its result, so --show doesn't need the opponent and maps that the series was played with"""
@@ -287,6 +288,7 @@ def main(argv=None):
     ap.add_argument("--wall", type=int, default=2400, help="seconds of real time after which a game is void. Late games with thousands of units run slowly")
     ap.add_argument("--adj", type=float, default=0, help="end a game when one side is worth this many times the other for two minutes, after 10 minutes. "
                     "With 2, on maps with one planet, that side won 339 of 340 games that weren't drawn. On Orbital maps it won only 171 of 186.")
+    ap.add_argument("--econ", type=float, default=1.0, help="the economy rate of both sides")
     ap.add_argument("--lead-at", type=lambda text: tuple(map(int, text.split(","))), default=LEAD_AT, help="the seconds that the lead is the average of")
     ap.add_argument("--income", action="store_true", help="the lead is that of the income, not of the standing metal")
     ap.add_argument("--both", action="store_true", help="every version plays every map from both seats")

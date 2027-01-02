@@ -168,13 +168,17 @@ class Options(unittest.TestCase):
         stored = [test["value0"] for item in parts[1] + parts[2] for group in item["build_conditions"] for test in group if test["test_type"] == "MetalStorageFrac"]
         self.assertNotIn(0, stored)
 
-    def test_income_that_nothing_can_use_brings_factories(self):
-        self.assertEqual([name for name in named(make()[1]) if name.startswith("Flood")], [])
-        fabbers = named(make(flood="0.5", flood_adv="10")[1])
-        for name in ("Flood Tank Works", "Flood Bot Works", "Flood Heavy Works"):
-            tests = [test["test_type"] for test in fabbers[name]["build_conditions"][0]]
+    def test_a_full_store_brings_factories_and_fabbers(self):
+        def flood(**given):
+            parts = make(**given)
+            return {name: [test["test_type"] for test in item["build_conditions"][0]] for name, item in {**named(parts[1]), **named(parts[2])}.items() if "Flood" in name}
+        self.assertEqual(flood(), {})
+        found = flood(flood="0.9", flood_eff="1.1", flood_adv="10", flood_fab="16")
+        self.assertEqual(set(found), {"Flood Tank Works", "Flood Bot Works", "Flood Heavy Works", "Tank Hands Flood", "Bot Hands Flood"})
+        for tests in found.values():
             self.assertEqual(tests[:3], ["MetalStorageFrac", "EnergyStorageFrac", "PotentialMetalEfficiency"])
-        self.assertNotIn("Flood Heavy Works", named(make(flood="0.5")[1]))
+        self.assertEqual(set(flood(flood="0.9")), {"Flood Tank Works", "Flood Bot Works"})
+        self.assertEqual(set(flood(flood="0.9", flood_n="0", flood_adv="8")), {"Flood Heavy Works"})
 
     def test_air_factories_can_come_before_land_factories(self):
         for pri, first in (("815", False), ("870", True)):

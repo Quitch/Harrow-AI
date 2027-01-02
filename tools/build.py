@@ -27,9 +27,10 @@ PARAMS = {
     # basic factories: how many for each extractor, and what banked metal adds
     "air_mex": 4, "air_pri": 830, "fac_per_mex": 0.3, "fac_alone": 0.45, "fac_hot": 0.6, "fac_max": 26, "bank": 0.3, "bank_n": 1, "heavy": 0.35, "air_more": 0.33, "air_more_pri": 815, "air_bank": 0, "fall": 2, "sea_buf": 5,
     "late": 4, "late_mex": 8, "late_m": 0.4, "late_cap": 45, "late_one": 16,
-    # flood: from that share of the metal store on, and while the income is more than flood_eff times what every factory and fabber could use at once, factories
-    # come up to flood_top however few extractors there are. flood_adv: with so many basic ones, the first advanced factory comes then too
-    "flood": 0.0, "flood_eff": 1.1, "flood_top": 45, "flood_n": 3, "flood_adv": 0,
+    # flood: the share of the metal store from which the income is more than Harrow uses. flood_eff: also only while the income is so many times what every factory
+    # and fabber could use at once. Then factories come, flood_n at a time up to flood_top, however few extractors there are. flood_adv: with so many basic ones,
+    # the first advanced factory comes too. flood_fab: land fabbers up to so many
+    "flood": 0.0, "flood_eff": 0.0, "flood_top": 45, "flood_n": 3, "flood_adv": 0, "flood_fab": 0,
     # surge: how many times our naval threat the enemy's has to be for more naval factories, up to surge_max. Without a ship of ours the engine's ratio is 2, so stay below that
     "surge": 0.0, "surge_max": 5,
     "sea_r": 1.0, "sea_max": 5, "sea_share": 0.45, "sea_n": 2, "shore": 6, "shore_fac": 2, "swim": 2, "swim_r": 0.6, "swim_army": 30, "blue": 3, "blue_fab": 2,

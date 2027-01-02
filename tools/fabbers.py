@@ -3,7 +3,7 @@ from conditions import (
     ADVANCED_SPOT, AIR_FABBERS_2, AIR_WORKS, AIR_WORKS_2, AWAY, BEAMS, BOARDERS_2, BOMBERS, BOT_WORKS, BOT_WORKS_2, CANNONS, CATALYSTS, ENEMY_HERE, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAGS, FLAK, FREE_BODY,
     FREE_PLANET, FULL_PLANET, GAS_GIANT, GATES, HEAVY_WORKS, HELD, HERE, HOME_ARMY, HOME_BASE, JIGS, LAND, LAND_WORKS, MANY_PLANETS, MARKS, METAL_SPOT, NO_ENEMY_HERE, NO_FREE_PLANET,
     NO_LAND, NO_METAL_SPOT, NO_ORBITAL_FABBER_THERE, NO_SEA, ONE_PLANET, ORBITAL_FABBERS, ORBITAL_FLEET, PADS, POWER, RADARS, RAIDERS_AIR, RICH, SAFE_PLANET, SEA, SEA_WORKS, SEA_WORKS_2, SHIELDS,
-    SHIPS, SILOS, SKY_TITANS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, calm_start, check, count, count_all, elsewhere, enemy_commander, enemy_ratio, energy_banked, energy_below, entry, ferry_crew, here, in_base, in_transit, launch_site, metal_banked, no, place, pool, quiet, raiders_near, ratio, ruled, rules, sailing, sailing_time, seen, spare, unmet, value, weapon_site, weapon_wings, yes)
+    SHIPS, SILOS, SKY_TITANS, SOLID, TANK_WORKS, TANK_WORKS_2, UMBRELLAS, UNREACHED_SPOT, WORKS, YARDS, awake, calm_start, check, count, count_all, elsewhere, enemy_commander, enemy_ratio, energy_banked, energy_below, entry, ferry_crew, flooded, here, in_base, in_transit, launch_site, metal_banked, no, place, pool, quiet, raiders_near, ratio, ruled, rules, sailing, sailing_time, seen, spare, unmet, value, weapon_site, weapon_wings, yes)
 
 COMMANDER, BASIC, ADVANCED = ["HwCommander"], ["HwFabs"], ["HwFabs2"]
 ANY = COMMANDER + BASIC + ADVANCED
@@ -310,21 +310,16 @@ class Fabbers:
                          shared="hw-works"),
         ]
 
-    def flooded(self):
-        """More income than everything that builds could use, whatever the economy rate is"""
-        p = self.p
-        return [metal_banked(p["flood"]), energy_banked(0.3), value("PotentialMetalEfficiency", ">", p["flood_eff"])]
-
     def flood_works(self):
         p = self.p
         if not p["flood"]:
             return []
-        out = self.land_pair("Flood {} Works", 869, lambda mix: [self.flooded() + [LAND, count(WORKS, ">=", 3), count(WORKS, "<", p["flood_top"]), mix]],
-                             n=p["flood_n"], shared="hw-works-flood")
+        out = self.land_pair("Flood {} Works", 869, lambda mix: [flooded(p) + [LAND, count(WORKS, ">=", 3), count(WORKS, "<", p["flood_top"]), mix]],
+                             n=p["flood_n"], shared="hw-works-flood") if p["flood_n"] else []
         if p["flood_adv"]:
             key, basic, heavy = HEAVY_LAND[p["works2"]]
             out.append(entry("Flood Heavy Works", key, 870, MASTERS[key], [
-                self.flooded() + [RICH, LAND, count(heavy, "<", 1), count(basic, ">=", 1), count(WORKS, ">=", p["flood_adv"]), place(key)]],
+                flooded(p) + [RICH, LAND, count(heavy, "<", 1), count(basic, ">=", 1), count(WORKS, ">=", p["flood_adv"]), place(key)]],
                              helpers=(p["adv_lo"], 8), shared="hw-works2", placement=rules(buffer=5)))
         return out
 
