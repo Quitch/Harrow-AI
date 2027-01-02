@@ -4940,6 +4940,12 @@ If the Exiles don't pass, the re-checks are played all the same. They stand for 
 
 **In the real client** the packaged `lbe1` played Absurd on Bulkhead, Aquilaris, and Snowball from both seats, and won five of six. It lost Aquilaris from one seat. These games aren't counted.
 
+**To try after release 1.3.0** (2027-01-02). Nothing of this is tested:
+
+- **The Exiles' walls where both sides start on one planet.** With `near.flag_won=0` the two lasting conditions for the walls go, and so does the one that stops them once the storage that marks a shared home stands. `AloneOnPlanet` can pass for a moment while the enemy lands again and again, and one such moment is enough to build a wall, after which the AI takes the planet for its own. The setting came with the base from Legion, where series shb gave it +14% ± 8, and part of that is luck: it's the best of 16 versions.
+- **Slower new bases, `exp_delay` above 0.** Harrow has no delay, and had up to 36 bases on one moon. With that many, its ground fabbers stall at many more places. All four factions share the personality, so every one of them has to be checked. The setting has been in a list of options once (45 s), without a series of its own.
+- **The anti-nuke above the planet engine** for the Exiles, as named above.
+
 ## Settings of the recent versions
 
 These are the arguments for `tools/build.py` as it was at commit `6cfe7f9`, where the defaults are `absurd-1` and anything not named keeps its default.
