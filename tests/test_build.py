@@ -187,6 +187,11 @@ class Options(unittest.TestCase):
             self.assertNotIn("Air Works Bank", fabbers)
         self.assertIn("Air Works Bank", named(make(air_bank="1")[1]))
 
+    def test_more_air_factories_answer_enemy_aircraft(self):
+        self.assertNotIn("Air Works Answer", named(make()[1]))
+        tests = [test["test_type"] for test in named(make(air_answer="3")[1])["Air Works Answer"]["build_conditions"][0]]
+        self.assertIn("PlanetHighestEnemyArmyThreatRatio", tests)
+
     def test_a_launcher_never_stands_without_its_missile(self):
         for off in ({"anti": "0"}, {"anti_all": "0"}, {"quiet": "0"}):
             parts = make(**off)

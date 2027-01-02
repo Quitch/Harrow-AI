@@ -305,6 +305,8 @@ class Fabbers:
                 [self.room, self.cap, LAND, ratio(AIR_WORKS, WORKS, "<", p["air_more"])], [self.room, self.cap, NO_LAND] + few_air]), shared="hw-works"),
             *([self.factory("air", "Air Works Bank", p["air_more_pri"], [self.bank + [self.cap, LAND, self.hot, ratio(AIR_WORKS, WORKS, "<", p["air_more"])]], n=p["bank_n"],
                             shared="hw-works-bank")] if p["air_bank"] else []),
+            *([self.factory("air", "Air Works Answer", 871, [[seen(RAIDERS_AIR), enemy_ratio(">", p["air_answer_r"], "Air", "AntiAir"), count(WORKS, ">=", 4),
+                                                              count(AIR_WORKS, "<", p["air_answer"])]], shared="hw-works-answer")] if p["air_answer"] else []),
             self.factory("sea", "Sea Works", 818, [
                 [SEA, NO_LAND, count(SEA_WORKS, "<", 4), self.room, count(AIR_WORKS, ">=", 1)], [SEA, seen(SHIPS), count(SEA_WORKS, "<", 2)]],
                          shared="hw-works"),

@@ -165,6 +165,37 @@ fd1 plays at a rate of 1.0, every version on every map from both seats: 128 game
 - A change goes on if its effect on the score and on the lead is above zero with both series together, and one of the two by 1.5 standard errors or more.
 - What goes on is put together in one version. **It goes in** if it has more points than `p3` over 96 whole games each against Q-Uber at 1.0 (Land, Hybrid, and Orbital alike), and isn't more than one standard error behind on any map type.
 
+**Result** (121 games of fd1, 63 of fd2; the lead in natural logarithms of the standing metal):
+
+| Change | Score at 1.0 | Lead at 1.0 | Score at 1.6 | Lead at 1.6 |
+|---|---|---|---|---|
+| `works` | +5% ±8 | -0.03 ±0.17 | **+26% ±11** | **+0.64 ±0.26** |
+| `adv` | -17% ±8 | -0.38 ±0.17 | -35% ±10 | -0.82 ±0.25 |
+| `hands` | -8% ±8 | -0.13 ±0.17 | +7% ±11 | +0.32 ±0.27 |
+| `air` | -18% ±8 | -0.36 ±0.17 | -3% ±11 | -0.01 ±0.27 |
+
+- **Only `works` goes on.** With it Harrow has 25 factories at 780 s at 1.6, in place of 17, and turns 86% of its metal into units by 900 s, in place of 73%.
+- **An early advanced factory costs games even when the metal for it lies around,** and most of all at 1.6. So a player who sees no advanced units from Harrow sees a choice that has won its games, not an oversight. Whether the advanced factory should come once there are many basic ones is open.
+- At 1.0 there is little to win on Land: the version without any of the four, which is `p3`, won 15 of its 16 games. `i49-eco10` says the same, 10 of 12. At 1.6 `p3` has 10 of 20 in both series together.
+
+**Series fw** (written before its first game, and it replaces the last rule above, which asked for more points at a rate where the change has no work to do). `fw1` is `p3` with `flood=0.9`, as tested. `fw2` also has `flood_eff=0.9`: the income has to be 0.9 times what every factory and fabber at full work would use.
+By unit counts that is so from about 500 s on at 1.6, and hardly ever at 1.0. Both and `p3` play Q-Uber at 1.6 on the eight Land and eight Hybrid development maps from both seats, 32 games each.
+
+- The one with more points goes on, if it is at least 1.5 standard errors (about 17 points) above `p3`. Within one game of each other, `fw2` goes on, because it changes less at 1.0.
+- **It goes in** if it then isn't more than one standard error behind `p3` over 96 whole games each against Q-Uber at 1.0, 32 for each map type, and not more than one behind on any type.
+
+**Series an1: an answer to bombers** (written before its first game). Every version plays `rain2` at 1.0 on the eight Land maps, 64 games to 2,400 s. The engine sends free fighters against aircraft at a base, and gives free anti-air vehicles no order, so two of the four changes are about fighters.
+The tests on enemy aircraft divide their health by the damage a second of Harrow's anti-air. Harrow's limit of 4 was never reached before a game was lost: the median was 0.2 to 0.7 against Q-Uber, and 0.4 to 4 against `rain2`.
+
+| Change | Settings |
+|---|---|
+| `answer`: up to three air factories while that ratio is above 0.8 | `air_answer=3 air_answer_r=0.8` |
+| `sky`: fighters before anything else, and more anti-air vehicles, from a ratio of 1 on, and still more from 2.5 on | `aa_ratio=1 aa_panic=2.5` |
+| `kites`: up to 16 fighters once enemy aircraft have been seen, in place of eight | `duel_n=16` |
+| `flak`: twice as many anti-air towers | `flak=0.2` |
+
+- A change goes on if its effect on the score and the lead is above zero, and one of the two by 1.5 standard errors or more. What goes on then plays Q-Uber at 1.0 beside `p3` under the same rule as series fw: not more than one standard error behind.
+
 ## Later: other economy rates, and more than two players
 
 Suggested by Quitch on 2026-12-28, for when every faction has passed and the big gains are made. Until then the readme says that neither has been tested.
