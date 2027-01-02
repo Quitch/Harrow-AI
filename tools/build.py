@@ -25,7 +25,7 @@ PARAMS = {
     "first": "tank", "open_mex": 3, "open_pw": 3, "fab_early": 4, "fab_free": 4, "fab_max": 8, "air_fab": 3, "wet_fab": 7, "sea_fab": 3, "dive": 5,
     "vfab": 2, "vfab_mex": 6, "mine_n": 10, "mine_pri": 860, "com_mine": 20, "com_pri": 850, "mine_sort": "FromBuilder", "mine_area": 1, "mine_safe": 0, "calm": 250, "calm_n": 1,
     # basic factories: how many for each extractor, and what banked metal adds
-    "air_mex": 4, "air_pri": 830, "fac_per_mex": 0.3, "fac_alone": 0.45, "fac_hot": 0.6, "fac_max": 26, "bank": 0.3, "bank_n": 1, "heavy": 0.35, "air_more": 0.33, "air_more_pri": 815, "fall": 2, "sea_buf": 5,
+    "air_mex": 4, "air_pri": 830, "fac_per_mex": 0.3, "fac_alone": 0.45, "fac_hot": 0.6, "fac_max": 26, "bank": 0.3, "bank_n": 1, "heavy": 0.35, "air_more": 0.33, "air_more_pri": 815, "air_bank": 0, "fall": 2, "sea_buf": 5,
     "late": 4, "late_mex": 8, "late_m": 0.4, "late_cap": 45, "late_one": 16,
     # flood: from that share of the metal store on, and while the income is more than flood_eff times what every factory and fabber could use at once, factories
     # come up to flood_top however few extractors there are. flood_adv: with so many basic ones, the first advanced factory comes then too
@@ -80,6 +80,7 @@ PARAMS = {
     # mine_eyes_out of them scout alone. At least two more than that are kept. mine_eyes_mex: from so many extractors on
     "mine_eyes": 0.0, "mine_eyes_mex": 14, "mine_eyes_out": 2, "mine_eyes_of": "",
     # air_more: the share of the factories that air factories may have. On land they only come when nothing wants a land factory, unless air_more_pri is above 868
+    # air_bank: 1 = banked metal may buy them too. It nearly always does the buying: with it there are soon more factories than fac_per_mex asks for
     # sting: that many early bombers. From then on every bomber raids in a group of sting_n to sting_n + 2, so there are hardly ever enough for rain
     # spy: land scouts right after the first spy_fab fabbers. The army has no target before a scout has been at the enemy's
     "spy": 0, "spy_fab": 3, "spy_n": 2, "spy_of": "",

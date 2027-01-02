@@ -180,6 +180,8 @@ class Options(unittest.TestCase):
         for pri, first in (("815", False), ("870", True)):
             fabbers = named(make(air_more_pri=pri)[1])
             self.assertEqual(fabbers["Air Works More"]["priority"] > fabbers["Tank Works"]["priority"], first)
+            self.assertNotIn("Air Works Bank", fabbers)
+        self.assertIn("Air Works Bank", named(make(air_bank="1")[1]))
 
     def test_a_launcher_never_stands_without_its_missile(self):
         for off in ({"anti": "0"}, {"anti_all": "0"}, {"quiet": "0"}):

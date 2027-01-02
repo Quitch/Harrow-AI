@@ -303,6 +303,8 @@ class Fabbers:
             *self.land_pair("{} Works Bank", 869, lambda mix: [self.bank + [self.cap, LAND, mix, self.hot]], n=p["bank_n"], shared="hw-works-bank"),
             self.factory("air", "Air Works More", p["air_more_pri"], (self.few if p["rest_air"] else list)([
                 [self.room, self.cap, LAND, ratio(AIR_WORKS, WORKS, "<", p["air_more"])], [self.room, self.cap, NO_LAND] + few_air]), shared="hw-works"),
+            *([self.factory("air", "Air Works Bank", p["air_more_pri"], [self.bank + [self.cap, LAND, self.hot, ratio(AIR_WORKS, WORKS, "<", p["air_more"])]], n=p["bank_n"],
+                            shared="hw-works-bank")] if p["air_bank"] else []),
             self.factory("sea", "Sea Works", 818, [
                 [SEA, NO_LAND, count(SEA_WORKS, "<", 4), self.room, count(AIR_WORKS, ">=", 1)], [SEA, seen(SHIPS), count(SEA_WORKS, "<", 2)]],
                          shared="hw-works"),

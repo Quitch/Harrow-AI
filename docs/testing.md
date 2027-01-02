@@ -123,7 +123,9 @@ too little anti-air for the player's Bumblebees, and anti-air towers in the base
 
 - `i49-bomb`: `p3` against `bomb`, which is `p3` with `air_more=0.7 air_mex=2` and early bombers in groups (`sting=30 sting_n=6`). It was meant to mass bombers, and didn't: it kept one air factory, as `p3` does. On land the entry for more air factories (priority 815) never got its turn,
   because the entries for land factories (868) want the same room at all times. So `p3`'s 5 wins of 12 say nothing about bombers, and earlier series that changed `air_more` on land tested next to nothing.
-- `i49-rain1`: the same look with `rain1`, `p3` with `air_more=0.6 air_more_pri=870 rain=12`. The new option `air_more_pri` puts air factories ahead of land factories until they have their share. `p3` should win clearly. If it doesn't, the answer to bombers needs work, and `rain1` is the opponent to work with.
+- `i49-rain1`: the same look with `rain1`, `p3` with `air_more=0.6 air_more_pri=870 rain=12`. The new option `air_more_pri` puts air factories ahead of land factories. Stopped after five games (`p3` won three), because it had two air factories, as `p3` has. The entry asks for room, fewer than 0.3 factories for each extractor,
+  and there is never any: banked metal buys factories up to 0.6 from the first minutes on, and that entry only knows land factories. So `fac_per_mex` and `air_more` both do next to nothing on land.
+- `i49-rain2`: the same look with `rain2`, which is `rain1` with `air_bank=1`, so that banked metal buys air factories too. `p3` should win clearly. If it doesn't, the answer to bombers needs work, and `rain2` is the opponent to work with.
 - `i49-eco16` and `i49-eco10`: `p3` against Q-Uber with both at a rate of 1.6 and of 1.0, for 1,500 s. What is read is the metal that its extractors gave and the share of it that became units.
 
 **At a rate of 1.6 the report is right.** After ten games Harrow had turned 83% of the metal into units at 300 s, 71% at 600, 62% at 900, and 59% at 1,080, and Q-Uber 82%, 93%, 81%, and 83%. Harrow had no advanced unit before 1,080 s, when Q-Uber had 135.
