@@ -7,7 +7,7 @@ Harrow must not copy AI files or values from the base game or from Queller AI.
 1. The design comes from the Queller AI documentation, the unit specs under `media/pa/units` and `media/pa_ex1/units`, games played for this project,
    answers from the game's developers (rule 8), and the AI engine's source code (rule 9).
 2. AI data files (`pa/ai`, `pa_ex1/ai`, `pa_ex1/ai_queller`, Queller AI's and AI-Bugfixes' `pa/`, and the personality tables in the lobby scripts) are
-   opened only to confirm JSON structure. `tools/skeleton.js` does that: it prints keys and value types, and no values.
+   opened only to confirm JSON structure. `tools/skeleton.js` does that: it prints keys and value types, and no values. Rule 10 has the one exception.
 3. The game loads the opponents' files in matches, and `tools/personalities.js` reads their personalities for the runner. It never prints them.
 4. The personality is written out in full. Nothing is cloned from Absurd.
 5. When Legion, Bugs and Exiles are added, the same rules cover those mods' own `pa/ai` files and Queller's faction folders.
@@ -20,6 +20,8 @@ Harrow must not copy AI files or values from the base game or from Queller AI.
 9. **Added 2027-01-01.** Work on Harrow may now read the AI engine's C++ source code. The JS and JSON files beside it stay closed, because they include the AI
    files of the base game and Queller. So does the C++ file with the engine's default personality. The Queller AI documentation lists the engine's defaults.
    No source code is copied into this repository.
+10. **Added 2027-01-02.** Harrow has no neural networks of its own, so its attacks are decided by the base game's. Work on Harrow may now read those, in `pa_ex1/ai/neural_networks`. No weights are copied into this repository,
+    and all other networks stay closed.
 
 ## AI files opened
 

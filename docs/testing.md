@@ -91,7 +91,7 @@ Between two equal AIs that only ever win or lose by luck it would be 0.5. So aga
 | Bugs | 3 of 13 | 7 of 7 | | | |
 
 The first Gremlin is there at 750 to 870 s (median of the games that have one or not). Longer games have more of them, so a part of this is only that long games are lost more often. But no other unit of an opponent lives so well against Harrow.
-At 600 s the same army, income, and number of fabbers promise Legion 46% against the Exiles, and it scored 17%. For the base game it's 50% and 32%. In the pairings without the Exiles the difference is between +12 and -10 points.
+At 600 s the same army, income, and number of fabbers promise Legion 46% against the Exiles, and it scored 17%. For the base game it's 50% and 32%. In the pairings without the Exiles the difference is between +13 and -10 points.
 
 `mine_eyes=0.08` is an answer that waits for the Exiles: once one of their mobile units has been seen and 14 extractors stand, land scouts are kept up to 8% of the land army, at least four. Two of them scout alone, and the others go with the attack groups.
 All of them have mine vision: the Skitter within 200, Legion's Investigator within 150, and the Bugs' Runner within 160. The Exiles have their Meerkats, so it's off for them. Against the other factions nothing changes.
