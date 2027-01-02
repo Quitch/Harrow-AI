@@ -4935,6 +4935,22 @@ Most of the difference is on Zaphod, and four of the seven maps show almost none
 - In 22 of `lbe1`'s 30 games the last base at home was founded before 400 s. All of `p3`'s games still founded some at 570 s or later.
 - The plant comes late: at 450 s or so, in six games not before 600 s. The launcher stands at about 180 s. The orbital fabber costs 1,300 metal and is ready between 210 and 560 s. In the games where it's late, the launcher had begun a satellite before the spot counted.
 
+**The second half: the repair goes in** (`pl2`, 2027-01-02, all 112 games count). `p3` has 19.6% ±8.6 more metal income than `lbe1` at 600 to 800 s, 2.3 standard errors. It was allowed to lose one. Metal per second, and the bases founded on the home planet:
+
+| Map | Income, `lbe1` | Income, `p3` | Home bases, `lbe1` | Home bases, `p3` |
+| --- | --- | --- | --- | --- |
+| Annihilator System | 233 | 339 | 28 | 42 |
+| Demon's Den System | 474 | 468 | 40 | 46 |
+| Gaf System | 287 | 341 | 34 | 39 |
+| Monday Night System | 258 | 314 | 19 | 31 |
+| Pax | 353 | 392 | 45 | 45 |
+| Piratical System | 305 | 425 | 30 | 43 |
+| Zaphod System | 283 | 346 | 33 | 42 |
+
+- The plant was built in 27 of `p3`'s 56 games. On Pax no game needed one.
+- `p3` is the base for the improvement round of all four factions. For the base game's army it only adds the same way out to the plant's entry, and nothing changes for Legion and the Bugs.
+- The survey is played with `p3` in place of `lbe1`, decided before Harrow's first game in it. It looks for holes, and this one is known.
+
 ### The Exiles against Absurd
 
 Under the rules of 2027-01-01 the Exiles can be released against Absurd alone, so that target comes first. `ew2` against Q-Uber is paused after 50 valid games of its 112. Nobody has read it, and it goes on later by its own rule.
