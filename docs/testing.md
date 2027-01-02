@@ -4947,6 +4947,7 @@ Most of the difference is on Zaphod, and four of the seven maps show almost none
 | Piratical System | 305 | 425 | 30 | 43 |
 | Zaphod System | 283 | 346 | 33 | 42 |
 
+- **The 19.6% says too much.** It's a mean of logarithms, as the rule for this bench asks, and two games of `lbe1` that stood still at three bases to the end weigh most in it. By plain means `lbe1` has 356 metal/s and `p3` 396, which is 11% more, ±6. So the gain is mostly that the bad games are gone: 5 of `lbe1`'s 56 games have less than 200, and one of `p3`'s. The table above has means of logarithms too. The rule is met either way. Another session found this when it counted the same logs again.
 - The plant was built in 27 of `p3`'s 56 games. On Pax no game needed one.
 - `p3` is the base for the improvement round of all four factions. For the base game's army it only adds the same way out to the plant's entry, and nothing changes for Legion and the Bugs.
 - The survey is played with `p3` in place of `lbe1`, decided before Harrow's first game in it. It looks for holes, and this one is known.
