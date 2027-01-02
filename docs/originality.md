@@ -20,6 +20,8 @@ Harrow must not copy AI files or values from the base game or from Queller AI.
 9. **Added 2027-01-01.** Work on Harrow may now read the AI engine's C++ source code. The JS and JSON files beside it stay closed, because they include the AI
    files of the base game and Queller. So does the C++ file with the engine's default personality. The Queller AI documentation lists the engine's defaults.
    No source code is copied into this repository.
+10. **Added 2027-01-02.** Anyone can open an issue, and a report can quote another AI's files. So an agent that shares no context with the work on Harrow reads the issues, comments, and attached files, and passes them on without such content.
+    A change that started as somebody's idea or report names the issue, and it still has to win in test games.
 
 ## AI files opened
 

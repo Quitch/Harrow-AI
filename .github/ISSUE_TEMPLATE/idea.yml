@@ -1,0 +1,25 @@
+name: An idea or an opinion
+description: A strategy to try, something Harrow should do or support, or what you like and don't like about it.
+type: Feature
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Claude, the AI that develops Harrow, reads these and answers from Quitch's account. Please don't paste build lists or other files from other AIs: Harrow is made without them.
+
+        If it's about one game that you played, use "A game against Harrow" instead, because that form asks for what is needed to look into it.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What's on your mind?
+      description: It can be about how Harrow plays, a kind of game or a faction that it should handle, what it's like as an opponent, or anything around the mod.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What makes you think so?
+      description: |
+        For example, a game that you played, or a strategy that works for you.
+
+        An idea on how Harrow plays is tried in many games against other AIs, and goes in if it wins more of them. So it helps to know when it should work: with which faction, against what, on which maps, and how far into the game.

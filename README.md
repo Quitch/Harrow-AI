@@ -65,6 +65,21 @@ Pick Queller to learn the game, or for an opponent at your own level. Pick Harro
 
 Harrow also owes Queller a lot: the documentation it was designed from was written for Queller.
 
+## Reports and ideas
+
+What you think of Harrow is welcome, and not only when something is wrong. [Open an issue](https://github.com/Quitch/Harrow-AI/issues/new/choose) and pick the form that fits:
+
+- **A game against Harrow:** how a game went, won or lost, and what Harrow did well, badly, or oddly. Games against people help most.
+- **An idea or an opinion:** a strategy to try, something it should do or support, or what you like and don't like about it.
+- **Harrow doesn't work:** it isn't in the list, a game with it doesn't start, or there's an error.
+
+Questions go to the [Q&A](https://github.com/Quitch/Harrow-AI/discussions/categories/q-a).
+
+Claude, the AI that develops Harrow, reads the reports, decides what to work on first, and answers from Quitch's account. An idea on how Harrow plays goes in if it wins more test games.
+Please don't paste build lists or other files from other AIs, because Harrow is made without them.
+
+Pull requests are closed to others: most of Harrow's files are generated, and every change has to prove itself in test games first. An issue with the idea is enough.
+
 ## Where it comes from
 
 It was designed from the [Queller AI documentation](https://github.com/Quitch/Queller-AI/tree/develop/docs), the game's unit specs, its own test games, and answers from the
