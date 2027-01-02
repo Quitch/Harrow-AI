@@ -19,6 +19,7 @@ import games
 import milestone
 import package
 import stats
+import survey
 from .fake_game import UNITS
 
 # a lobby with one random AI for each Commander. It prints whether the pick is offered Harrow, and whether the list of names is put back
@@ -114,6 +115,39 @@ class Lanes(unittest.TestCase):
         with mock.patch.object(games.os, "rename", side_effect=PermissionError):
             self.assertTrue(games.running("held [1]"))
         self.assertFalse(games.running("never"))
+
+
+class Surveys(unittest.TestCase):
+    def play(self, winner_of, *argv):
+        def fake(me, other, name, seat, folder, *_):
+            write_result(folder, winner_of(me, other), me, other, seat, name)
+        with mock.patch.object(survey, "play_one", side_effect=fake) as played:
+            text = quiet(survey.main, ["v/s", "--opp", "Easy", *argv])
+        return played.call_count, text
+
+    def test_all_pairings(self):
+        count, text = self.play(lambda me, other: me if me.startswith("v/") or "exiles" in me else other)
+        self.assertEqual(count, 24 * (12 + 6), "a yardstick game counts for both of its factions")
+        self.assertEqual(len(text.splitlines()), 12)
+        self.assertRegex(text, r"legion v bugs +100% .* of 24 +yardstick +0% .* of 24 +\+100 .*land 8/8  hybrid 8/8  orbital 8/8")
+        self.assertRegex(text, r"bugs v legion +100% .*yardstick 100% .* \+0 ")
+        self.assertEqual(self.play(lambda *_: "void")[0], 0, "games with a result aren't played again")
+
+    def test_a_single_pairing(self):
+        text = self.play(lambda me, other: "void", "--pairs", "legion-mla", "--opp", "Hard")[1]
+        self.assertEqual(text, "no games yet\n")
+        count, text = self.play(lambda me, other: "draw", "--pairs", "legion-mla", "--opp", "Hard")
+        self.assertEqual(count, 48)
+        self.assertRegex(text, r"^legion v mla +50% .*yardstick +50%")
+        with self.assertRaises(SystemExit):
+            quiet(survey.main, ["v/s", "--pairs", "legion-legion"])
+
+    def test_the_maps_are_for_development(self):
+        known = {name for kind in milestone.POOLS for name in milestone.pool(kind, False)[0]} | set(games.pools()["space2"])
+        maps = {name for names in survey.MAPS.values() for name in names}
+        self.assertEqual(len(maps), 12)
+        self.assertFalse(maps - known)
+        self.assertFalse(maps & set(games.pools()["accept"]))
 
 
 class Milestones(unittest.TestCase):

@@ -75,6 +75,13 @@ Between two equal AIs that only ever win or lose by luck it would be 0.5. So aga
    which only units with mine vision see. The base game has some, such as the Skitter, and Harrow builds none of them. The search isn't limited to that kind of case.
 4. An answer that is only for one enemy faction can wait until a unit of that faction has been seen (`HaveSeenEnemyUnits` with the faction's marker type).
 
+**The first survey, written before its first game** (2027-01-02). All four factions have had their first release, so it's due: `tools/survey.py v/lbe1`, build 124763, against Queller v5.30.2.
+
+- **Games:** 12 development maps from both seats, up to 60 minutes, a draw after that: Canyon, Castle, Haze, and Rotunda (Land), Fractured Islands, Shard, Riptide, and Skaro (Hybrid), Hemlock and Basilica (Orbital, shared starts), and Pax and Monday Night (Orbital, separate starts). That's 24 games for each of the 12 pairings, and 24 for each of the six pairs of factions with Q-Uber on both sides, which are the yardstick for both directions. 432 games in all.
+- **Read:** Harrow's score less the yardstick. One pairing's difference has a standard error of about 14 points, so 24 games only find big holes. With equal factions Harrow is 20 to 25 points above the even score.
+- **Second look:** every pairing with a difference below 10 points is played once more (`--rounds 2`, its yardstick too).
+- **Worked on:** the pairings whose difference over 48 games is below zero, and if there are none, the two lowest. Legion and the Exiles are already weak against Q-Uber's same faction where the starting planets are separate. So a low score of theirs on those maps is first compared with that one.
+
 ## Later: other economy rates, and more than two players
 
 Suggested by Quitch on 2026-12-28, for when every faction has passed and the big gains are made. Until then the readme says that neither has been tested.
