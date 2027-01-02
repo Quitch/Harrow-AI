@@ -4841,6 +4841,19 @@ What stands at 800 s, Harrow / Q-Uber:
   3. Both have to hold. Then `off` and what else passed go to shared starts, before anything is frozen.
 - **What to expect:** ew1 had 16%. `twin` and `rout` would bring that to 25% if both are as good as they looked, and es4 and gr1 have measured income, not wins. So the likely result is that the Exiles are parked.
 
+**Result of ew2: the Exiles' target against Q-Uber is parked** (2027-01-02). All 112 games count: 24 won, 74 lost, and 14 drawn, 31 points, 28%.
+
+| Change | ew1 | ew2 | Both | Standard errors |
+| --- | --- | --- | --- | --- |
+| `any` | | +7% ±7 | +7% ±7 | 1.0 |
+| `twin` | +5% ±6 | +0% ±7 | +3% ±5 | 0.6 |
+| `rout` | +4% ±6 | +5% ±7 | +4% ±5 | 1.0 |
+
+- Nothing reaches 1.5, so the sum is the base alone: 22%, and 40% was asked for. Even all three effects together would bring it to no more than 36%.
+- By map, out of 16: Monday Night 7, Pax 6.5, Demon's Den 6, Annihilator 4, Piratical 3.5, Gaf 2.5, and Zaphod 1.5.
+- `off` stays in, as es4 decided.
+- This base has the fault that zs2 found a day later: an empty energy spot stops new bases on the home planet. That isn't a reason to count the series again. The improvement rounds begin now for all four factions, and the repair is the first change in them. When a repaired version is played on separate starts for another reason and reaches 40%, the target is taken up again.
+
 **Openings that stop growing** (2027-01-01). About 1 in 100 of Harrow's whole games has seven extractors or fewer at 300 s, and most of those are on Monday Night and Zaphod. 32 openings of `g7` on Monday Night, 400 s long, against an enemy that does nothing, with probe entries in the log, show the same cause as the pauses on Zaphod ([G73](documentation-gaps.md)):
 
 | What Harrow's bases on the home planet had | Time in the log | New bases there |

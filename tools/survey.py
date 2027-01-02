@@ -72,6 +72,7 @@ def main(argv=None):
     ap.add_argument("--draw", type=int, default=3600)
     ap.add_argument("--wall", type=int, default=7200)
     ap.add_argument("--port", type=int, default=42000)
+    ap.add_argument("--yardstick", action="store_true", help="only the opponent's games against itself, which every version is compared with")
     ap.add_argument("--show", action="store_true", help="only print the results so far")
     args = ap.parse_args(argv)
     version, pairs = tidy(args.version), list(itertools.permutations(RACES, 2))
@@ -88,7 +89,7 @@ def main(argv=None):
             number, job = numbered
             me, other = entrants(version, args.opp, job)
             play_one(me, other, job[3], job[4], folder(version, args.opp, job), args.port + 4 * number, args.draw, args.wall)
-        in_lanes(work, [(n, job) for n, job in enumerate(jobs) if job not in done], args.jobs)
+        in_lanes(work, [(n, job) for n, job in enumerate(jobs) if job not in done and not (args.yardstick and job[0])], args.jobs)
     print("\n".join(report(scores(version, args.opp, jobs), pairs)) or "no games yet")
 
 

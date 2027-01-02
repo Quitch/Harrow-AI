@@ -142,6 +142,10 @@ class Surveys(unittest.TestCase):
         with self.assertRaises(SystemExit):
             quiet(survey.main, ["v/s", "--pairs", "legion-legion"])
 
+    def test_the_yardstick_alone(self):
+        self.assertEqual(self.play(lambda me, other: me, "--yardstick", "--opp", "Normal"), (24 * 6, "no games yet\n"))
+        self.assertEqual(self.play(lambda me, other: me, "--opp", "Normal")[0], 24 * 12)
+
     def test_the_maps_are_for_development(self):
         known = {name for kind in milestone.POOLS for name in milestone.pool(kind, False)[0]} | set(games.pools()["space2"])
         maps = {name for names in survey.MAPS.values() for name in names}
