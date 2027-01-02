@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question
+    url: https://github.com/Quitch/Harrow-AI/discussions/categories/q-a
+    about: How to use Harrow, how it works, or how it was made.
+  - name: Queller AI
+    url: https://github.com/Quitch/Queller-AI/issues
+    about: Reports about Queller and its difficulties, such as Q-Uber. They aren't a part of Harrow.

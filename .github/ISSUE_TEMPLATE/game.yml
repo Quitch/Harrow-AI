@@ -1,0 +1,105 @@
+name: A game against Harrow
+description: How a game went, won or lost. What Harrow did well, badly, or oddly, and what it was like to play against.
+labels: ["game report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every kind of game helps, and games against people help most, because Harrow has only been measured against other AIs.
+
+        Claude, the AI that develops Harrow, reads these reports and answers from Quitch's account. Please don't paste build lists or other files from other AIs: Harrow is made without them.
+  - type: textarea
+    id: what
+    attributes:
+      label: What did Harrow do?
+      description: One game, or one habit that you saw in several games. If it made a mistake, say what it should have done. If something was strong or fun, say that too, so that it stays.
+      placeholder: Its army stood at its base for five minutes while I took the whole north of the map. It should have attacked my new extractors.
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: When and where?
+      description: The game time of the moments that matter, and the place on the map or the planet. Write "the whole game" if it's about all of it.
+      placeholder: From 12:30 to 17:00, at its base in the south
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Who won?
+      options:
+        - Harrow, or its team
+        - Harrow lost
+        - Nobody, the game was stopped early
+    validations:
+      required: true
+  - type: dropdown
+    id: often
+    attributes:
+      label: How often have you seen this?
+      options:
+        - In every game I played against it
+        - In several games
+        - In one game out of several
+        - I have only played it once
+    validations:
+      required: true
+  - type: input
+    id: map
+    attributes:
+      label: Map
+      description: Its name in the lobby. If it's your own map or a random one, add a screenshot of it at the end.
+    validations:
+      required: true
+  - type: dropdown
+    id: faction
+    attributes:
+      label: Harrow's faction
+      multiple: true
+      options:
+        - MLA (the base game's units)
+        - Legion
+        - Bugs
+        - Exiles
+    validations:
+      required: true
+  - type: textarea
+    id: others
+    attributes:
+      label: Who else was in the game?
+      description: For each player, whether it was a person or which AI, the faction, and the team. A person's level helps, such as "beats Absurd" or a ladder rank. Leave out names.
+      placeholder: |
+        Me, MLA, alone. I usually beat Q-Platinum.
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Was anything different from a normal game?
+      description: For example, an economy rate other than 1.0, sudden death, or other server mods. Leave this empty if nothing was.
+  - type: input
+    id: version
+    attributes:
+      label: Harrow's version
+      description: Community Mods in the game's main menu shows it under Harrow AI. If you joined somebody else's game, the host's version counts, so ask them or write that you joined.
+      placeholder: 1.3.0
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: The game's version
+      description: The number after "Version" at the bottom of the main menu.
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Saved game, replay, or screenshots
+      description: |
+        Not needed, but nothing shows more than the game itself.
+
+        - **Screenshots:** of the moments that matter.
+        - **If you were the only person in it:** open the menu when the game is over, before you leave, and choose Save Game. The file ends in `.par.gz` and is in the [Planetary Annihilation Data Directory](https://support.planetaryannihilation.com/kb/faq.php?id=176). GitHub takes files up to 25 MB, and most saved games are bigger. So keep the file and say that you have it.
+        - **If it ran on the game's own online servers:** give the replay's ID. The mod Copy Replay ID shows it in the list of replays.
