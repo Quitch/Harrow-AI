@@ -4647,7 +4647,7 @@ Extractors of Harrow minus Q-Uber's. On Annihilator and Zaphod the two agree. On
 | Hovering | 3 of 12 | 8 | 1 without room |
 
 - With a `buffer` of 4, the only one until now, there was no room at any place. With 2 there was room for 22 of the 24.
-- At eight places the test passed for the hovering fabber at every check, and the AI gave it nothing else to do. Three places, all of them 600 from the first, worked. The missing route to the middle of a site ([gap G76](documentation-gaps.md)) would explain all eight: 4.9 to 5.1 passes in each second of game time mean that the task did find a site (read on 2027-01-02).
+- At eight places the test passed for the hovering fabber at every check, and the AI gave it nothing else to do. Three places, all of them 600 from the first, worked. The missing route to the middle of a site ([gap G76](documentation-gaps.md)) would explain all eight: 4.9 to 5.1 passes in each second of game time mean that the task did find a site (read on 2027-01-02). The twelve places are one point and eleven more at 200, 400, and 600 from it, and all eight are within 400. So this doesn't say how often it happens on the moon.
 - So the list of clearances is now 4, 2, 1, 0, and `gate_fits=1` adds the 2.
 - In the recordings Q-Uber's hovering fabbers stood idle there too.
 
