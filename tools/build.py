@@ -2,7 +2,8 @@
 Every number here is Harrow's own: chosen from unit specs and tuned in the rig's games. The defaults are version m2d.
 A parameter can start with a faction's name (bugs.first=tank), when races=legion+bugs+exiles or some of them. Such a parameter reaches the faction's
 fabbers and factories only: the platoons are the same for every faction. With near after the name (legion.near.lasers=40) it counts only where the enemy
-starts on the same planet, from the moment that the mark of flag_mark stands."""
+starts on the same planet, from the moment that the mark of flag_mark stands. With v_ and a faction (legion.v_exiles.spark=0.3, or mla.v_bugs.spark=0.3
+for the base game's own entries) it counts on a planet where the army has seen a unit of that enemy."""
 import copy
 import json
 import os
@@ -10,7 +11,7 @@ import re
 import shutil
 import sys
 
-from conditions import MARKS, count_all
+from conditions import MARKS, count_all, no, seen
 from fabbers import HEAVY_LAND, Fabbers
 from factories import Factories, fighter_room, support
 from nets import networks
@@ -233,6 +234,8 @@ NEEDED = {
 FOR_THE_TREE = {"name", "path", "races", "seers", "dbg", "net", "net_go", "net_run", "net_few", "net_aim", "net_mode", "net_com", "rain_aim", "rain_go", "rain_run", "rain_few", "kite_go", "kite_run",
                  "mdrain", "edrain", "mdem", "edem", "micro", "neural", "adv_mod", "adv_alone", "unable", "exp_delay", "spots"}
 
+MARK_OF = {"mla": "Custom58", **{race: table["mark"] for race, table in RACES.items()}}   # a faction's units have this type
+
 SIZES = ("rout", "keep", "band_max", "att_min", "att_mid", "att_big", "beh_band", "beh_host")
 
 
@@ -269,12 +272,15 @@ def lists(params, quiet=0):
 
 
 def whose(name):
-    """(faction, whether it's for games in which the enemy starts on the same planet, setting) for an argument such as lasers, legion.lasers, or legion.near.lasers"""
+    """(faction, which games it's for, setting) for an argument such as lasers, legion.lasers, legion.near.lasers, or legion.v_bugs.lasers. mla is the base
+    game's own faction, and only settings against an enemy can name it."""
     race, _, key = name.rpartition(".")
-    race, _, start = race.partition(".")
-    if start not in ("", "near"):
-        sys.exit(name + ": a faction's settings can only have near before them")
-    return race, start == "near", key
+    race, _, games = race.partition(".")
+    if games not in ("", "near", *("v_" + enemy for enemy in MARK_OF if enemy != race)):
+        sys.exit(name + ": a faction's settings can only have near or v_ and another faction before them")
+    if race == "mla" and not games.startswith("v_"):
+        sys.exit(name + ": mla only goes with v_ and an enemy. Without a faction, a setting is the base game's")
+    return race, games, key
 
 
 def refuse_mistakes(given):
@@ -286,7 +292,7 @@ def refuse_mistakes(given):
         race, _, key = whose(name)
         if key not in PARAMS:
             sys.exit("unknown parameter " + name)
-        if race and race not in races:
+        if race and race not in ["mla", *races]:
             sys.exit(name + ": not one of the factions in races")
         if race and key in FOR_THE_TREE:
             sys.exit(name + ": the same for every faction, so give it without the faction")
@@ -298,19 +304,20 @@ def settle(given):
     refuse_mistakes(given)
     everyone, factions = {}, {}
     for name, text in given.items():
-        race, near, key = whose(name)
+        race, games, key = whose(name)
         kind = type(PARAMS[key])
         found = kind(float(text)) if kind in (int, float) else text
         if kind is int and found != float(text):
             sys.exit("%s takes whole numbers, and got %s" % (name, text))
-        if near:
-            factions.setdefault(race, {}).setdefault("near", {})[key] = found
+        if games:
+            factions.setdefault(race, {}).setdefault(games, {})[key] = found
         elif race:
             factions.setdefault(race, {})[key] = found
         else:
             everyone[key] = found
     each = {key: value for key, value in everyone.items() if key not in FOR_THE_TREE}
-    return {**PARAMS, **everyone}, {race: {**each, **factions.get(race, {})} for race in everyone.get("races", "").split("+") if race}
+    own = {race: {**each, **factions.get(race, {})} for race in everyone.get("races", "").split("+") if race}
+    return {**PARAMS, **everyone}, {**own, **({"mla": factions["mla"]} if "mla" in factions else {})}
 
 
 def personality(p):
@@ -350,38 +357,57 @@ def only(item, test, opposite, end=""):
     return [{**item, "name": item["name"] + end, "build_conditions": groups}] if groups else []
 
 
-def by_start(far, close):
-    """Joins two trees into one. An entry that both have alike stays single. Of the others the first tree's asks that no storage marks a shared start, and the second one's that one does"""
-    unmarked, marked = count_all(MARKS, "<", 1), count_all(MARKS, ">=", 1)
-
-    def join(ours, theirs):
-        rest = {item["name"]: item for item in theirs}
+def join(first, others):
+    """Joins trees into one. others: (tree, the test that holds in its games, the opposite test, the end of its names). An entry that all have alike stays single.
+    Where another tree has it different, the first tree's entry asks for the opposite test, and the other one's for its own."""
+    def lists_of(part):
+        rest = [({item["name"]: item for item in tree[part]}, holds, fails, end) for tree, holds, fails, end in others]
         out = []
-        for item in ours:
-            other = rest.pop(item["name"], None)
-            if item == other:
-                out.append(item)
-            else:
-                out += only(item, unmarked, marked) + (only(other, marked, unmarked, " Near") if other else [])
-        return out + [item for left in rest.values() for item in only(left, marked, unmarked, " Near")]
+        for item in first[part]:
+            mine, theirs = [item], []
+            for names, holds, fails, end in rest:
+                other = names.pop(item["name"], None)
+                if other != item:
+                    mine = [kept for one in mine for kept in only(one, fails, holds)]
+                    theirs += only(other, holds, fails, end) if other else []
+            out += mine + theirs
+        return out + [item for names, holds, fails, end in rest for left in names.values() for item in only(left, holds, fails, end)]
 
-    if far[3:] != close[3:]:
-        sys.exit("a setting for shared starts changes the platoons, and those are the same for both")
-    return {**far[0], **close[0]}, join(far[1], close[1]), join(far[2], close[2]), *far[3:]
+    if any(tree[3:] != first[3:] for tree, *_ in others):
+        sys.exit("a setting for shared starts or against a faction changes the platoons, and those are the same for all games")
+    units = {key: unit for tree, *_ in others for key, unit in tree[0].items()}
+    return {**first[0], **units}, lists_of(1), lists_of(2), *first[3:]
+
+
+def settings_of(race, own, params, enemy=None):
+    """A faction's settings where the enemy starts elsewhere, and where it starts on the same planet"""
+    far = {key: value for key, value in own.items() if not isinstance(value, dict)}
+    apart = drop_unused({**params, **RACES[race]["params"], **far})["flag_mark"]   # what tells the starts apart
+    if own.get("near") and not apart:
+        sys.exit("%s.near: nothing tells the starts apart without flag, flag_mex, and flag_mark" % race)
+    table = {key: value for key, value in RACES[race].get("near", {}).items() if apart and key not in far}
+    against = own.get(enemy, {})
+    return {**far, **against}, {**far, **table, **own.get("near", {}), **against}
 
 
 def tree(params, factions):
-    """What lists() gives, with the factions' entries in it, and with a second set of them for a faction that has other settings where the enemy starts on the same planet"""
-    far = {race: {key: value for key, value in own.items() if key != "near"} for race, own in factions.items()}
-    close = {}
-    for race, own in factions.items():
-        apart = drop_unused({**params, **RACES[race]["params"], **far[race]})["flag_mark"]   # what tells the starts apart
-        if own.get("near") and not apart:
-            sys.exit("%s.near: nothing tells the starts apart without flag, flag_mex, and flag_mark" % race)
-        table = {key: value for key, value in RACES[race].get("near", {}).items() if apart and key not in far[race]}
-        close[race] = {**far[race], **table, **own.get("near", {})}
-    found = one_tree(params, far, (far, close))
-    return found if far == close else by_start(found, one_tree(params, close, (far, close)))
+    """What lists() gives, with the factions' entries in it. A faction with other settings where the enemy starts on the same planet, or against one enemy, has more sets of them"""
+    mla, factions = factions.get("mla", {}), {race: own for race, own in factions.items() if race != "mla"}
+    enemies = ["v_" + enemy for enemy in MARK_OF if any("v_" + enemy in own for own in (mla, *factions.values()))]
+    sets = {}
+    for enemy in (None, *enemies):
+        both = {race: settings_of(race, own, params, enemy) for race, own in factions.items()}
+        sets[enemy] = [{race: pair[start] for race, pair in both.items()} for start in (0, 1)]
+    starts = [settings for pair in sets.values() for settings in pair]
+
+    def one(enemy):
+        far, close = sets[enemy]
+        found = one_tree(params, far, starts, mla.get(enemy, {}))
+        unmarked, marked = count_all(MARKS, "<", 1), count_all(MARKS, ">=", 1)   # a storage marks a shared start
+        return found if far == close else join(found, [(one_tree(params, close, starts, mla.get(enemy, {})), marked, unmarked, " Near")])
+
+    unit = {enemy: "Mobile & (Land | Air | Naval) & " + MARK_OF[enemy[2:]] for enemy in enemies}   # without Orbital: all factions use the base game's units there
+    return join(one(None), [(one(enemy), seen(types), no("HaveSeenEnemyUnits", unit_type_string0=types), " " + enemy) for enemy, types in unit.items()])
 
 
 def with_marks(params, races, starts):
@@ -424,13 +450,13 @@ def refuse_race(race, own, params):
         sys.exit("the %s need the flag too, as the titans' groups are shared" % race)
 
 
-def one_tree(params, factions, starts):
-    """What lists() gives, with the factions' entries in it. The platoons serve every kind of start"""
+def one_tree(params, factions, starts, mla):
+    """What lists() gives, with the factions' entries in it. The platoons serve every kind of start. mla: settings for the base game's entries only"""
     races = params["races"].split("+") if params["races"] else ()
     params = with_numbers(with_marks(params, races, starts), {race: {**RACES[race]["params"], **factions[race]} for race in races})
-    units, fabbers, factories, platoons, templates = lists(params)
+    units, fabbers, factories, platoons, templates = lists({**params, **mla})
     units, fabbers = without_hover(units, fabbers)
-    refuse(params, platoons, "the base game")
+    refuse({**params, **mla}, platoons, "the base game")
     for race in races:
         own = {**params, **RACES[race]["params"], **factions[race], **{key: params[key] for key in SIZES}}
         refuse_race(race, own, params)

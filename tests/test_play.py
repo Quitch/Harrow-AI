@@ -186,10 +186,13 @@ class Matches(unittest.TestCase):
     def bench(self, *args, unended=0):
         """duel.py with a server that lets half of the tanks win, and leaves the first few fights without an end"""
         tank, fights = UNITS + "land/tank/tank.json", []
+        self.led = []
 
         def fake(line, log, *_):
             with open(os.path.join(line[line.index("--download-dir") + 1].rstrip("\\"), "match.json"), encoding="utf8") as f:
-                drops = json.load(f)["match"]["drops"]
+                match = json.load(f)
+            drops = match["match"]["drops"]
+            self.led.append([army["slots"][0]["commander"] for army in match["armies"]])
             groups = [[path for army, path, _ in drops["units"] if army == side] for side in (0, 1)]
             fights.append(groups)
             samples = [{"t": t, "units": [{path: left(path, len(group)) for path in group} for group in groups]} for t, left in (
@@ -207,6 +210,13 @@ class Matches(unittest.TestCase):
         self.assertEqual([sorted(map(len, groups)) for groups in fights], [[8, 12], [8, 12]])
         self.assertNotEqual(*fights)   # both seats
         self.assertIn("+0.50", text)
+
+    def test_a_fight_between_two_factions(self):
+        text, _ = self.bench("--repeat", "1", "--other", "legion")
+        self.assertEqual(self.led, [[play.COMMANDERS[""], play.COMMANDERS["legion"]], [play.COMMANDERS["legion"], play.COMMANDERS[""]]])
+        self.assertIn("+0.50", text)
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            duel.options(["tank", "--lead", "v/mine", "--other", "legion"])
 
     def test_a_fight_that_never_ended_does_not_count(self):
         text, _ = self.bench("--repeat", "1", unended=2)

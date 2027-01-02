@@ -11,7 +11,7 @@ import build
 import races
 from conditions import (
     BOARDERS_2, BOMBERS, CATALYSTS, DEEP_EXTRACTORS, ENGINES, EXTRACTORS, FABBERS, FABBERS_2, FERRIES, FLAGS, FLAK, HEAVY_WORKS, HERE, HOME_ARMY, HOME_BASE, MARKS, ONE_PLANET, ORBITAL_FABBERS, TANK_WORKS, SHIELDS, SILOS, UMBRELLAS, WORKS, count, count_all,
-    elsewhere, enemy_commander, enemy_ratio, energy_below, entry, in_base, metal_banked, no, ratio, rules, yes)
+    elsewhere, enemy_commander, enemy_ratio, energy_below, entry, in_base, metal_banked, no, ratio, rules, seen, yes)
 
 ALL = "legion+bugs+exiles"
 PLAIN = {"exiles.flag": "0", "exiles.quiet": "0", "exiles.quiet_air": "0"}   # the Exiles without the settings for an enemy on another planet, which the other factions don't all share
@@ -1344,28 +1344,42 @@ class Factions(unittest.TestCase):
                 self.assertFalse(free(named(without[part])[name]))
                 self.assertTrue(free(named(with_it[part])[name]))
 
+    def where(self, entries, holds, fails, end=" Near"):
+        """The groups that can be true where one of the two tests holds, by the entry's name"""
+        found = {}
+        for item in entries:
+            groups = [[test for test in group if test != holds] for group in item["build_conditions"] if fails not in group]
+            if groups:
+                name = item["name"].removesuffix(end)
+                self.assertNotIn(name, found)
+                found[name] = {**item, "name": name, "build_conditions": groups}
+        return found
+
+    def test_settings_against_one_enemy(self):
+        """They count where a unit of that enemy was seen, and only for the faction that has them"""
+        plain = {"races": "legion+bugs"}
+        both = make(**plain, **{"legion.v_bugs.inferno": "0.33", "mla.v_bugs.inferno": "0.37"})
+        first = make(**plain)
+        bugs = "Mobile & (Land | Air | Naval) & Custom2"
+        met, unmet = seen(bugs), no("HaveSeenEnemyUnits", unit_type_string0=bugs)
+        self.assertEqual(both[3:], first[3:])
+        self.assertEqual(self.where(both[2], unmet, met), self.where(first[2], unmet, met))
+        against, alone = named(self.where(both[2], met, unmet, " v_bugs").values()), named(make(**{"races": "legion+bugs", "inferno": "0.37", "legion.inferno": "0.33"})[2])
+        self.assertEqual([against[name] for name in ("Inferno", "Lg Inferno")], [alone[name] for name in ("Inferno", "Lg Inferno")])
+        self.assertEqual(sorted(name for name in named(both[2]) if name.endswith("v_bugs")), ["Inferno v_bugs", "Lg Inferno v_bugs"])
+        two = named(make(**plain, **{"legion.v_bugs.inferno": "0.33", "legion.v_mla.inferno": "0.31"})[2])
+        self.assertEqual([sum(test["test_type"] == "HaveSeenEnemyUnits" for test in two[name]["build_conditions"][0]) for name in ("Lg Inferno", "Lg Inferno v_bugs", "Lg Inferno v_mla")], [2, 1, 1])
+
     def test_shared_starts_have_settings_of_their_own(self):
         """A storage marks a start that is shared with the enemy. Without the tests for it, each side is the tree that its own settings alone give"""
         flag = {"races": "legion", "legion.flag": "3", "legion.flag_mex": "20", "legion.flag_mark": "900", "legion.silo": "8"}
         both = make(**flag, **{"legion.near.silo": "0", "legion.near.lasers": "40", "legion.near.com_stay": "2"})
         far, close = make(**flag), make(**{**flag, "legion.silo": "0", "legion.lasers": "40", "legion.com_stay": "2"})
         unmarked, marked = count_all(MARKS, "<", 1), count_all(MARKS, ">=", 1)
-
-        def seen(entries, holds, fails):
-            """The groups that can be true where one of the two tests holds, by the entry's name"""
-            found = {}
-            for item in entries:
-                groups = [[test for test in group if test != holds] for group in item["build_conditions"] if fails not in group]
-                if groups:
-                    name = item["name"].removesuffix(" Near")
-                    self.assertNotIn(name, found)
-                    found[name] = {**item, "name": name, "build_conditions": groups}
-            return found
-
         self.assertEqual(both[3:], far[3:])
         for part in (1, 2):
-            self.assertEqual(seen(both[part], unmarked, marked), seen(far[part], unmarked, marked))
-            self.assertEqual(seen(both[part], marked, unmarked), seen(close[part], marked, unmarked))
+            self.assertEqual(self.where(both[part], unmarked, marked), self.where(far[part], unmarked, marked))
+            self.assertEqual(self.where(both[part], marked, unmarked), self.where(close[part], marked, unmarked))
         self.assertNotIn("Lg Mine Near", named(both[1]))
         self.assertNotIn("Lg Flag Mark Near", named(both[1]))
         self.assertIn(unmarked, named(both[1])["Lg Silo"]["build_conditions"][0])
@@ -1407,6 +1421,8 @@ class Command(unittest.TestCase):
     def test_faction_settings_that_would_change_nothing(self):
         for given in ({"bugs.first": "tank"}, {"races": "legion", "legoin.first": "tank"}, {"races": "legion+legion"},
                       {"races": "bees"}, {"races": "legion", "legion.neural": "2"}, {"races": "legion", "legion.near.silo": "8"},
+                      {"races": "legion", "legion.v_legion.silo": "8"}, {"races": "legion", "mla.silo": "8"}, {"races": "legion", "mla.near.silo": "8"},
+                      {"races": "legion", "legion.v_bugs.band_max": "3"}, {"races": "legion", "mla.v_bugs.band_max": "3"},
                       {"races": "legion", "legion.far.silo": "8"}, {"races": "legion", "legion.near.neural": "2"},
                       {"races": "legion", "legion.away_n": "9"}):
             with self.subTest(given), tempfile.TemporaryDirectory() as out, self.assertRaises(SystemExit):

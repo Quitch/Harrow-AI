@@ -1,4 +1,4 @@
-"""python duel.py --race bugs --metal 3000 bug_grunt bug_belcher ... [--against bug_scorcher ...]: a bench for units.
+"""python duel.py --race bugs --metal 3000 bug_grunt bug_belcher ... [--against bug_scorcher ...] [--other legion]: a bench for units.
 Two groups that cost the same are dropped close to each other on open ground, and the same version of Harrow leads both, with no income. Every unit meets every other one, or
 only those of --against, each time from both seats at the same place (--at gives other places, for ships). Prints the share of its metal that the row's group keeps, less the share that the
 column's group keeps. A mix is one entry: tin:0.5+can:0.5. Towers, terrain, and mixed armies aren't tested, so a change still needs a series."""
@@ -111,6 +111,7 @@ def options(argv):
     ap.add_argument("--against", nargs="+", default=[])
     ap.add_argument("--at", nargs="+", default=[], help="places to fight at, for example Skaro:659,196,35, in place of open ground on flat maps")
     ap.add_argument("--race", default="", help="legion, bugs, or exiles")
+    ap.add_argument("--other", help="the faction of the groups of --against, where it's another one. mla is the base game's")
     ap.add_argument("--lead", required=True, help="the version that leads both sides, for example v/mine")
     ap.add_argument("--metal", type=float, default=3000)
     ap.add_argument("--gap", type=float, default=100, help="between the front rows. Groups that don't see each other don't fight")
@@ -118,21 +119,24 @@ def options(argv):
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--port", type=int, default=26000)
     ap.add_argument("--out", default="duel")
-    return ap.parse_args(argv)
+    args = ap.parse_args(argv)
+    if args.other and not args.against:
+        ap.error("--other needs --against")
+    return args
 
 
 def main(argv=None):
     args = options(argv)
     known = table()
     armies = {entry: group(entry, args.metal, known) for entry in args.units + args.against}
-    who = tidy(args.lead) + ("@" + args.race if args.race else "")
+    who = [tidy(args.lead) + ("@" + race if race not in ("", "mla") else "") for race in (args.race, args.other or args.race)]
     game = play.options(["--out", args.out, "--draw", "130", "--sample", "5", "--econ", "0", "--port", str(args.port), "--wall", "240"])
     game.cores, game.free, game.costs = play.cores(), 0, {}   # a fight is short and has no economy, so it takes little memory
     game.systems = {system["name"]: system for system in read_json(play.SYSTEMS)}
     folder = os.path.join(WORK, "games", args.out)
     shutil.rmtree(folder, ignore_errors=True)
     os.makedirs(folder)
-    entrants = play.Entrants((who, who))
+    entrants = play.Entrants(who)
     entrants.zip_all(folder)
     found = {}
 
@@ -140,7 +144,7 @@ def main(argv=None):
         number, (row, column, place, seat) = job
         name, spot = ground(args.at, place, game.systems)
         sides, dropped = drops(armies[row], armies[column], seat, spot, args.gap)
-        done = play.play((number, "%03d" % number, (who, who), name), folder, entrants, game, {"at": DROP_AT, "units": dropped})
+        done = play.play((number, "%03d" % number, tuple(who[::-1] if seat else who), name), folder, entrants, game, {"at": DROP_AT, "units": dropped})
         score = judge(read_json(os.path.join(folder, done["gid"], "samples.json")), sides, known)
         if done["result"] == "void" or score is None:
             print("%s v %s on %s: %s" % (row, column, name, "the fight never ended" if done["result"] == "void" else "not all of them got to the ground"), flush=True)
