@@ -14621,3 +14621,123 @@ rc124763-lbe1-qUber,lbe1,qUber,Trench,orbital,0,win,10.7,124763
 rc124763-lbe1-qUber,lbe1,qUber,Trench,orbital,1,win,32.8,124763
 rc124763-lbe1-qUber,lbe1,qUber,Ulmost,orbital,0,win,37.2,124763
 rc124763-lbe1-qUber,lbe1,qUber,Ulmost,orbital,1,win,47.8,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Angel's Causeway,hybrid,0,loss,37.9,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Angel's Causeway,hybrid,1,win,15.7,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Aquilaris,hybrid,0,win,25.4,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Aquilaris,hybrid,1,loss,38.5,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Basin,hybrid,0,win,21.7,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Basin,hybrid,1,win,16.6,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Canals,hybrid,0,win,11.1,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Canals,hybrid,1,loss,29.8,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Clutch,hybrid,0,loss,19.1,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Clutch,hybrid,1,win,19.0,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Diahydri,hybrid,0,loss,25.1,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Diahydri,hybrid,1,loss,18.4,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Disparity,hybrid,0,win,26.4,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Disparity,hybrid,1,win,28.9,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Hopper,hybrid,0,win,19.2,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Hopper,hybrid,1,win,15.1,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Nogolia,hybrid,0,loss,18.1,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Nogolia,hybrid,1,win,26.5,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Pier,hybrid,0,win,15.2,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Pier,hybrid,1,win,17.1,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,A-SAT,land,0,win,14.4,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,A-SAT,land,1,win,17.0,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Alloy,land,0,win,16.9,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Alloy,land,1,win,14.8,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Bulkhead,land,0,win,18.8,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Bulkhead,land,1,win,18.1,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,District,land,0,loss,57.2,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,District,land,1,loss,19.5,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Echo,land,0,win,11.9,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Echo,land,1,win,16.9,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Niflhel,land,0,loss,29.2,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Niflhel,land,1,win,18.4,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Plenty,land,0,win,13.5,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Plenty,land,1,win,20.2,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Surface,land,0,win,13.2,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Surface,land,1,win,13.6,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,The Ardennes,land,0,win,16.6,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,The Ardennes,land,1,win,15.3,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,The Marne,land,0,win,16.5,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,The Marne,land,1,win,17.9,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Backbone,orbital,0,loss,26.7,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Backbone,orbital,1,loss,21.8,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Current,orbital,0,loss,20.8,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Current,orbital,1,win,11.0,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Fulcrum,orbital,0,win,48.1,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Fulcrum,orbital,1,draw,60.0,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,PAX Frontier,orbital,0,loss,48.1,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,PAX Frontier,orbital,1,win,14.9,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Riddler,orbital,0,win,12.4,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Riddler,orbital,1,win,14.7,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Shackle,orbital,0,win,15.1,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Shackle,orbital,1,win,25.6,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Snowball,orbital,0,win,13.4,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Snowball,orbital,1,win,37.0,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Tempo,orbital,0,win,17.5,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Tempo,orbital,1,win,34.4,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Trench,orbital,0,win,40.5,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Trench,orbital,1,win,18.1,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Ulmost,orbital,0,win,53.9,124763
+rc124763-lbe1-bugs-qUber-bugs,lbe1@bugs,qUber@bugs,Ulmost,orbital,1,draw,60.0,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Angel's Causeway,hybrid,0,win,22.9,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Angel's Causeway,hybrid,1,win,17.9,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Aquilaris,hybrid,0,loss,25.8,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Aquilaris,hybrid,1,loss,15.3,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Basin,hybrid,0,loss,13.8,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Basin,hybrid,1,win,19.8,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Canals,hybrid,0,loss,24.2,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Canals,hybrid,1,win,9.8,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Clutch,hybrid,0,win,16.8,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Clutch,hybrid,1,win,22.4,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Diahydri,hybrid,0,win,13.6,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Diahydri,hybrid,1,loss,17.9,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Disparity,hybrid,0,win,28.9,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Disparity,hybrid,1,win,28.8,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Hopper,hybrid,0,win,15.6,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Hopper,hybrid,1,win,24.0,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Nogolia,hybrid,0,loss,19.8,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Nogolia,hybrid,1,win,12.7,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Pier,hybrid,0,win,20.7,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Pier,hybrid,1,win,13.1,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,A-SAT,land,0,win,12.4,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,A-SAT,land,1,loss,28.7,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Alloy,land,0,win,18.7,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Alloy,land,1,win,16.0,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Bulkhead,land,0,draw,60.0,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Bulkhead,land,1,loss,39.4,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,District,land,0,win,19.3,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,District,land,1,win,20.1,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Echo,land,0,win,21.2,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Echo,land,1,win,26.1,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Niflhel,land,0,win,15.4,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Niflhel,land,1,win,16.4,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Plenty,land,0,win,16.1,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Plenty,land,1,win,17.1,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Surface,land,0,win,19.9,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Surface,land,1,win,13.5,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,The Ardennes,land,0,win,19.1,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,The Ardennes,land,1,win,16.6,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,The Marne,land,0,win,11.6,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,The Marne,land,1,loss,38.6,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Backbone,orbital,0,loss,15.9,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Backbone,orbital,1,loss,15.1,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Current,orbital,0,win,13.6,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Current,orbital,1,loss,45.3,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Fulcrum,orbital,0,loss,41.6,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Fulcrum,orbital,1,draw,60.0,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,PAX Frontier,orbital,0,loss,37.9,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,PAX Frontier,orbital,1,loss,16.8,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Riddler,orbital,0,win,28.6,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Riddler,orbital,1,win,14.0,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Shackle,orbital,0,win,13.7,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Shackle,orbital,1,win,18.9,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Snowball,orbital,0,win,12.3,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Snowball,orbital,1,loss,57.0,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Tempo,orbital,0,win,23.8,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Tempo,orbital,1,win,15.6,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Trench,orbital,0,win,15.1,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Trench,orbital,1,win,19.7,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Ulmost,orbital,0,draw,60.0,124763
+rc124763-lbe1-legion-qUber-legion,lbe1@legion,qUber@legion,Ulmost,orbital,1,draw,60.0,124763

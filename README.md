@@ -18,18 +18,21 @@ Legion, Bugs, and Exiles armies build anti-nuke launchers near their Commander, 
 
 ## How strong it is
 
-Results of version 1.2.0 on 30 ladder maps that were kept apart from the maps it was tuned on, though earlier versions had played them too. Both sides play the same faction. Each type is 10 maps from both seats, and a draw counts half:
+Results of version 1.3.0 on 30 ladder maps that were kept apart from the maps it was tuned on, though earlier versions had played them too. Both sides play the same faction. Each type is 10 maps from both seats, and a draw counts half:
 
 | Army | Opponent | Land | Hybrid (land and sea) | Orbital (more than one planet) | All 60 games |
 |---|---|---|---|---|---|
-| MLA | Absurd | 100% | 82% | 75% | **86%** |
-| MLA | Q-Uber | 75% | 65% | 78% | **72%** |
-| Legion | Absurd | 90% | 75% | 52% | **72%** |
-| Legion | Q-Uber | 90% | 80% | 50% | **73%** |
-| Bugs | Absurd | 100% | 80% | 80% | **87%** |
-| Bugs | Q-Uber | 90% | 75% | 68% | **78%** |
+| MLA | Absurd | 95% | 75% | 80% | **83%** |
+| MLA | Q-Uber | 95% | 60% | 62% | **72%** |
+| Legion | Absurd | 100% | 70% | 55% | **75%** |
+| Legion | Q-Uber | 82% | 70% | 57% | **70%** |
+| Bugs | Absurd | 100% | 90% | 88% | **92%** |
+| Bugs | Q-Uber | 85% | 65% | 75% | **75%** |
+| Exiles | Absurd | 95% | 90% | 85% | **90%** |
 
-A faction is released against an opponent when it wins 60% of all its games and is at least even on every map type. The first releases had a harder goal, 70% and 60%, and Legion missed it on Orbital maps against Q-Uber and Absurd. Version 1.1.0 had 62% there against both, on an earlier build of the game. On eight other Orbital maps, with 48 games against Q-Uber for each version, Legion scored 62% with 1.1.0 and 60% with 1.2.0. So expect it to be a close match for Q-Uber there.
+A faction is released against an opponent when it wins 60% of all its games and is at least even on every map type. Legion is closest to that line, on Orbital maps: expect an even match there.
+
+**Exiles don't beat Q-Uber yet.** Earlier versions of them won most of their games on Land and Hybrid maps, but at most three in ten where the two armies start on different planets.
 
 The rules and every result are in [testing](https://github.com/Quitch/Harrow-AI/blob/develop/docs/testing.md).
 

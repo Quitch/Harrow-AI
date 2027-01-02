@@ -31,16 +31,16 @@ The terms:
 
 **Q-Platinum is an optional step on the way to Q-Uber,** for a faction that has passed Absurd and is stuck below Q-Uber: step 1, once, without a rising bar. Q-Gold isn't used. One early version for the base game's units played all three: 71% against Absurd, 68% against Q-Gold, and 40% against Q-Platinum, in 20 to 34 games each.
 
-**Where the targets stand** (release 1.2.0, 60 games each on build 124761, read by the table above):
+**Where the targets stand** (release 1.3.0, version `lbe1`, 60 games each on build 124763). In brackets is release 1.2.0 on build 124761:
 
 | Faction | Absurd | Q-Uber |
 | --- | --- | --- |
-| MLA | 86%, weakest type 75%: step 4 | 72%, weakest type 65%: step 2 |
-| Legion | 72%, weakest type 52%: step 1 | 73%, weakest type 50%: step 1 |
-| Bugs | 87%, weakest type 80%: step 4 | 78%, weakest type 68%: step 3 |
-| Exiles | - | - |
+| MLA | 83%, weakest type 75%: step 4 (86%) | 72%, weakest type 60%: step 2 (72%) |
+| Legion | 75%, weakest type 55%: step 1 (72%) | 70%, weakest type 57%: step 1 (73%) |
+| Bugs | 92%, weakest type 88%: step 4 (87%) | 75%, weakest type 65%: step 3 (78%) |
+| Exiles | 90%, weakest type 85%: step 1 | not passed yet |
 
-Those above step 1 come from 60 games and not from 240, so they can be too high by luck. The next re-check decides.
+Those above step 1 come from 60 games and not from 240, so they can be too high by luck. They have now held in two lots of 60 games, each on a build of its own.
 
 ### The re-check
 
@@ -207,6 +207,8 @@ Absurd up to here were played without it, and those against Q-Uber with it. The 
 | 20 | `lbe1`, Bugs on both sides, build 124763 | Absurd with AI Bugfixes 3.1.4 | 55-4-1 over 60 games (92%). Land 20-0, Hybrid 18-2, Orbital 17-2-1. **Re-check: step 4 holds**, 2027-01-01 |
 | 21 | `lbe1`, Legion on both sides, build 124763 | Absurd with AI Bugfixes 3.1.4 | 43-13-4 over 60 games (75%). Land 20-0, Hybrid 14-6, Orbital 9-7-4. **Re-check: step 1 holds**, 2027-01-01 |
 | 22 | `lbe1`, MLA on both sides, build 124763 | Q-Uber (Queller 5.30.2) | 43-16-1 over 60 games (72%). Land 19-1, Hybrid 12-8, Orbital 12-7-1. **Re-check: step 2 holds**, 2027-01-01 |
+| 23 | `lbe1`, Bugs on both sides, build 124763 | Q-Uber (Queller 5.30.2) | 44-14-2 over 60 games (75%). Land 17-3, Hybrid 13-7, Orbital 14-4-2. **Re-check: step 3 holds**, 2027-01-02. It needed 70.7% |
+| 24 | `lbe1`, Legion on both sides, build 124763 | Q-Uber (Queller 5.30.2) | 40-16-4 over 60 games (70%). Land 16-3-1, Hybrid 14-6, Orbital 10-7-3. **Re-check: step 1 holds**, 2027-01-02 |
 
 **Series 10 to 15, on build 124761.** One frozen version, `lb7`, plays MLA, Legion, and Bugs against both opponents, 60 games each. Its opponents' files are the ones of series 8 and 9 (Queller v5.30.2 and AI Bugfixes 3.1.4), except that the Legion mod is now release 1.35.2, whose transfers need a teleporter. That is one file, and only stock's AI reads it. The two series of each faction decide for that faction alone, by the rule above. If Legion needs another change, its two series start again, and the others stand as long as the new tree differs in Legion's entries only.
 
